@@ -9,6 +9,8 @@ status: in-progress
 
 2026-12-21 사용자 승인 [H06 신체 기록](body-records-redesign-proposal.html)과 [H21 인바디 결과](inbody-detail-redesign-proposal.html)는 측정 이벤트·출처와 지표별 추이, 결과지 전체의 시각화 계약을 보존한다. 예시는 합성 데이터로 실제 앱 캡처와 구분한다.
 
+2026-12-21 [운동 후 App Store 평점 요청 시안](app-store-rating-proposal.html)은 W10의 강도 입력·메모·공유를 마치고 기존 화면으로 돌아온 뒤의 제안이다. [운동 완료](app-store-rating-proposal.html?state=done) · [2초 대기](app-store-rating-proposal.html?state=wait) · [iPad 다크](app-store-rating-proposal.html?device=ipad&surface=dark) · [다른 작업 시작](app-store-rating-proposal.html?state=cancel) · [시스템 미표시](app-store-rating-proposal.html?state=silent)를 비교한다. 기존 앱 캡처에 시스템 창 예시를 합성한 승인 전 시안이다.
+
 2026-12-21 [운동 폼 코치 고도화 시안](exercise-form-coach-proposal.html)은 P02 실시간 자세 분석, P03 운동 선택, W27 근력 운동 상세를 촬영과 영상 입력, 반복별 점수·각도·템포, 재생 및 세트 비교 흐름으로 확장하는 Astra의 구현 전 디자인 제안이다. 예시 운동과 모의 측정값으로 구성했다. 비표시 WebKit에서 390px·1280px 폭, DUNE·OCEAN 라이트·다크, 화면 26개로 208개 배치를 검증했고 반복 선택·재생·스크럽, 가림·미보정·오류·재시도와 저장 후 열기 흐름을 확인했다. 사용자 승인 후 구현했다. [실제 화면과 기기별 검증 상태](../phone-design-map/actual/exercise-form-coach-2026-12-21/index.html)를 확인한다.
 
 2026-12-21 [H05·H20·H21 다중 날짜 CSV 가져오기와 기록 입력 버튼](inbody-csv-import.md)의 배치와 상태를 정의했다. [한국어 다크 실제 화면](../phone-design-map/actual/inbody-csv-import-2026-12-21/index.html)에서 확인했다.
@@ -428,3 +430,5 @@ H05 구현 검증: iPhone·iPad·Duo 접힘·펼침의 기존 검사 5건과 실
 2026-12-20 연도 에디션 교정: [2026/2027 비교](seasonal-missions-proposal.html#annualCompare)는 같은 기념일 13쌍의 실루엣·프레임·재질·중앙 모티프가 다른 독립 작품이다. 2027 원안은 보존하고 2026 빛의 정원은 실제 운영 이력이 없는 가상 과거 에디션으로 구분한다.
 
 2026-12-20 [세계·국가별 통합 컬렉션](regional-missions-proposal.html): 세계 13종과 국가·지역 42곳의 연구 후보 59종을 구분하는 iPhone 탐색 시안. 관심 국가·검색·대륙·상태·연도·국가 상세·미션·획득 흐름을 제공한다. 2026 국가별은 아트 미제작 보관함으로 표시하며 2027 아트를 복제하지 않는다. 기존 2026/2027 세계 에디션을 보존한다. 실제 앱 미적용.
+
+2026-12-21 운동·기구 심볼을 공유 카탈로그로 통합했다. W02에는 운동 동작 심볼을 선행 아이콘으로 배치하고 W01·W03·W05·W06 및 Watch H01–H03의 기존 운동 아이콘 위치에 운동 ID 기반 심볼을 적용한다. 기구 설명과 선택 목록은 기구 심볼을 사용한다. [W02 배치 기준](exercise-picker-w02.html) · [Watch 홈 배치](watch-home-scroll.html) · [실제 화면](../phone-design-map/actual/index.html).

@@ -384,13 +384,13 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
 
     func testCaptureHomeCardsDesignMap() throws {
         launchApp(with: LaunchConfiguration(scenario: .responsiveLayout,
-                                           additionalArguments: ["--ui-watch-design-routine"]))
+                                           additionalArguments: ["--ui-watch-design-routine", "--ui-watch-symbol-catalog"]))
         let routine = "watch-home-card-routine-00000000-0000-4000-8000-000000000001"
         captureDesignState("H01", visible: routine)
 
         launchApp(with: LaunchConfiguration(scenario: .defaultSeeded,
-                                           additionalArguments: ["--ui-watch-recent-card"]))
-        captureDesignState("H02", visible: "watch-home-card-recent-ui-test-squat")
+                                           additionalArguments: ["--ui-watch-recent-card", "--ui-watch-symbol-catalog"]))
+        captureDesignState("H02", visible: "watch-home-card-recent-barbell-squat")
 
         launchApp(with: LaunchConfiguration(scenario: .responsiveLayout))
         app.swipeUp()
@@ -1070,6 +1070,28 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         XCTAssertTrue(tapElement(WatchAXID.sessionControlsEndButton))
         XCTAssertTrue(app.buttons["AX_ActionContentControllerCancelButton"].firstMatch.waitForExistence(timeout: 5))
         addScreenshotAttachment(named: "watch-design-map-X06")
+    }
+
+    func testCaptureCanonicalSquatSymbolDesignMap() throws {
+        launchApp(with: LaunchConfiguration(
+            scenario: .defaultSeeded,
+            additionalArguments: ["--ui-watch-symbol-catalog", "--ui-watch-recent-card"]
+        ))
+        captureDesignState("H02", visible: "watch-home-card-recent-barbell-squat")
+
+        openAllExercises()
+        let squatID = "watch-quickstart-exercise-barbell-squat"
+        guard let squat = findQuickStartExercise(identifier: squatID) else {
+            XCTFail("Canonical squat must be reachable")
+            return
+        }
+        captureDesignState("D01", visible: squatID)
+        squat.tap()
+        captureDesignState("P01", visible: WatchAXID.workoutPreviewScreen)
+        XCTAssertTrue(tapElement(WatchAXID.workoutPreviewStartButton))
+        captureDesignState("S04", visible: WatchAXID.setInputScreen)
+        dismissSetInputSheetIfNeeded()
+        captureDesignState("S01", visible: WatchAXID.sessionMetricsScreen)
     }
 
     func testCaptureStrengthDesignMap() throws {

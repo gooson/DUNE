@@ -5356,11 +5356,52 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         try verifyManualWorkoutCompletion(showsShareSheet: true)
     }
 
-    private func verifyManualWorkoutCompletion(showsShareSheet: Bool) throws {
+    func testNativeWorkoutReviewAppearsOnlyAfterThirdCompletedWorkout() throws {
+        for attempt in 1...4 {
+            try verifyManualWorkoutCompletion(showsShareSheet: false, reviewAttempt: attempt)
+        }
+    }
+
+    func testNativeWorkoutReviewUsingIncrementControls() throws {
+        // The fixture supplies two completed sessions. The third workout still uses
+        // the production save and dismissal paths.
+        try verifyManualWorkoutCompletion(showsShareSheet: false, reviewAttempt: 3, reviewFixture: .twoSessions)
+    }
+
+    func testNativeWorkoutReviewExistingVersionDoesNotAppear() throws {
+        // Run independently so device-specific animation delays in the first test
+        // cannot consume this test's execution allowance.
+        try verifyManualWorkoutCompletion(showsShareSheet: false, reviewAttempt: 4, reviewFixture: .requestedVersion)
+    }
+
+    private enum WorkoutReviewFixture {
+        case twoSessions
+        case requestedVersion
+    }
+
+    private func verifyManualWorkoutCompletion(
+        showsShareSheet: Bool,
+        reviewAttempt: Int? = nil,
+        reviewFixture: WorkoutReviewFixture? = nil
+    ) throws {
         var configuration = launchConfiguration
         configuration.additionalArguments.append(contentsOf: [
             "-AppleLanguages", "(en)", "-AppleLocale", "en_US"
         ])
+        if let reviewAttempt {
+            // --ui-reset clears UserDefaults, including the review attempt count.
+            configuration.resetState = reviewAttempt == 1 || reviewFixture != nil
+            switch reviewFixture {
+            case .twoSessions:
+                configuration.additionalArguments.append("--ui-test-workout-review-two-sessions")
+            case .requestedVersion:
+                configuration.additionalArguments.append("--ui-test-workout-review-version-requested")
+            case nil:
+                configuration.additionalArguments.append(
+                    reviewAttempt == 1 ? "--ui-test-workout-review-reset" : "--ui-test-workout-review"
+                )
+            }
+        }
         launchApp(with: configuration)
         openExerciseSingleExercisePicker()
         startQuickStartExerciseFromDetail(search: "Bench Press", exerciseID: Fixture.benchPressID)
@@ -5427,17 +5468,27 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         let incrementedReps = try XCTUnwrap(repsField.value as? String, "Repetitions should expose an input value")
         XCTAssertFalse(incrementedReps.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, "Incrementing repetitions should populate the field")
         XCTAssertGreaterThan(Int(incrementedReps) ?? 0, 0, "Incremented repetitions should be valid before completing the set")
-        repsField.auditTap()
-        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 3), "Repetition entry should open the keyboard")
-        XCTAssertTrue(
-            completeSetButton.isHittable,
-            "Complete Set should remain accessible while entering repetitions\n\(app.debugDescription)"
-        )
-        XCTAssertTrue(app.windows.firstMatch.frame.contains(completeSetButton.frame),
-                      "The whole completion control must remain on screen while editing")
-        XCTAssertLessThanOrEqual(completeSetButton.frame.maxY, app.keyboards.firstMatch.frame.minY,
-                                 "The completion control must stay above the keyboard")
-        VisualAudit.capture("Workout complete set fully above active keyboard")
+        if reviewAttempt == nil {
+            repsField.auditTap()
+            XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 3), "Repetition entry should open the keyboard")
+            XCTAssertTrue(
+                completeSetButton.isHittable,
+                "Complete Set should remain accessible while entering repetitions\n\(app.debugDescription)"
+            )
+            XCTAssertTrue(app.windows.firstMatch.frame.contains(completeSetButton.frame),
+                          "The whole completion control must remain on screen while editing")
+            XCTAssertLessThanOrEqual(completeSetButton.frame.maxY, app.keyboards.firstMatch.frame.minY,
+                                     "The completion control must stay above the keyboard")
+            VisualAudit.capture("Workout complete set fully above active keyboard")
+        } else {
+            // The weight/reps increments already enter a valid set. Rating tests use this
+            // normal path so the iPad's floating number pad cannot intercept Complete Set.
+            if !completeSetButton.isHittable {
+                XCTAssertTrue(scrollToWorkoutControl(AXID.workoutSessionCompleteSet, maxSwipes: 10))
+            }
+            XCTAssertTrue(completeSetButton.isHittable && completeSetButton.isEnabled,
+                          "Complete Set should be available after entering valid increments")
+        }
         completeSetButton.auditTap()
 
         for _ in 0..<6 where !(doneButton.exists && doneButton.isHittable) {
@@ -5464,6 +5515,10 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         let completionSummary = app.staticTexts["\(Fixture.benchPressLocalizedName) · 1 set"].firstMatch
         XCTAssertTrue(completionSummary.waitForExistence(timeout: 5),
                       "Completion should display the saved exercise and set count")
+        if reviewAttempt != nil {
+            XCTAssertFalse(nativeWorkoutReviewDismissButton().exists,
+                           "The review request must wait until the completion sheet is dismissed")
+        }
 
         if showsShareSheet {
             XCTAssertTrue(app.scrollToHittableElementIfNeeded("workout-completion-share", maxSwipes: 6))
@@ -5501,6 +5556,52 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
             app.descendants(matching: .any)[AXID.exerciseViewScreen].firstMatch.waitForExistence(timeout: 10),
             "Completion sheet dismissal should return to Exercise root"
         )
+        XCTAssertTrue(
+            app.descendants(matching: .any)[AXID.exerciseStartScreen].firstMatch.waitForNonExistence(timeout: 8),
+            "The outer workout preparation sheet must close before asking for a review"
+        )
+        if let reviewAttempt {
+            let promptAppears = XCTNSPredicateExpectation(
+                predicate: NSPredicate { _, _ in self.nativeWorkoutReviewDismissButton().exists }, object: app
+            )
+            if reviewAttempt != 3 {
+                XCTAssertEqual(XCTWaiter.wait(for: [promptAppears], timeout: 2), .timedOut,
+                               "Review should not appear after completed workout \(reviewAttempt)")
+            } else {
+                // StoreKit displays the native dialog in development mode. The shipping
+                // app can legitimately suppress it according to App Store policy.
+                XCTAssertEqual(XCTWaiter.wait(for: [promptAppears], timeout: 12), .completed,
+                              "The native StoreKit review prompt should appear after workout three.\n\(app.debugDescription)")
+                let dismiss = nativeWorkoutReviewDismissButton()
+                let promptHost = nativeWorkoutReviewHost()
+                let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+                screenshot.name = "Native StoreKit review after third completed workout"
+                screenshot.lifetime = .keepAlways
+                add(screenshot)
+                XCTAssertTrue(promptHost.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", "Dune")).firstMatch.exists,
+                              "The native review prompt should name DUNE.\n\(promptHost.debugDescription)")
+                XCTAssertEqual(promptHost.buttons.matching(identifier: "star").count, 5,
+                               "The native StoreKit prompt should expose five star controls")
+                dismiss.tap()
+                let dismissed = XCTNSPredicateExpectation(
+                    predicate: NSPredicate(format: "exists == false"), object: dismiss
+                )
+                XCTAssertEqual(XCTWaiter.wait(for: [dismissed], timeout: 8), .completed)
+                XCTAssertTrue(app.descendants(matching: .any)[AXID.exerciseViewScreen].firstMatch.exists,
+                              "Not Now should leave the saved workout flow on Exercise")
+            }
+        }
+    }
+
+    private func nativeWorkoutReviewDismissButton() -> XCUIElement {
+        nativeWorkoutReviewHost().buttons.matching(NSPredicate(format: "label IN %@", ["Not Now", "지금 안 함", "今はしない"])).firstMatch
+    }
+
+    private func nativeWorkoutReviewHost() -> XCUIApplication {
+        // The operating system's language may differ from the app's language, and
+        // the actual StoreKit view can be exposed as buttons rather than XCUI alerts.
+        if app.buttons.matching(identifier: "star").firstMatch.exists { return app }
+        return XCUIApplication(bundleIdentifier: "com.apple.springboard")
     }
 
     func testWeeklyPlanExerciseNoteSavesAndReopensWithPreviousSets() throws {

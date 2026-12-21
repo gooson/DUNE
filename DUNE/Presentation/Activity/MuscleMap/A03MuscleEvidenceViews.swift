@@ -264,7 +264,7 @@ struct A03RecordedVolumeCard: View {
 
     private func volumeStatus(_ title: LocalizedStringKey, note: LocalizedStringKey?, id: String) -> some View {
         HStack(alignment: .top, spacing: DS.Spacing.sm) {
-            recordIcon("list.bullet.clipboard", tint: .secondary)
+            recordIcon(.system("list.bullet.clipboard"), tint: .secondary)
             VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
                 Text(title)
                     .font(.headline)
@@ -367,7 +367,7 @@ struct A03RecordedVolumeCard: View {
                     : AnyLayout(HStackLayout(spacing: DS.Spacing.sm))
                 HStack(spacing: DS.Spacing.sm) {
                     recordIcon(
-                        (record.activityType ?? .other).iconName,
+                        (record.activityType ?? .other).workoutSymbol,
                         tint: record.activityType == .walking ? DS.Color.positive : theme.accentColor
                     )
                     layout {
@@ -409,9 +409,8 @@ struct A03RecordedVolumeCard: View {
         }
     }
 
-    private func recordIcon(_ symbol: String, tint: Color) -> some View {
-        Image(systemName: symbol)
-            .font(.title3)
+    private func recordIcon(_ symbol: WorkoutSymbol, tint: Color) -> some View {
+        WorkoutSymbolView(symbol: symbol, size: 24)
             .foregroundStyle(tint)
             .frame(width: 36, height: 36)
             .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: DS.Radius.md))

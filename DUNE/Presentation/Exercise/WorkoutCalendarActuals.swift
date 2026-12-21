@@ -336,7 +336,7 @@ private struct WorkoutCalendarActualRow: View {
             }
         } label: {
             HStack(spacing: DS.Spacing.sm) {
-                Image(systemName: item.activityType.iconName)
+                WorkoutSymbolView(symbol: WorkoutSymbolCatalog.exercise(id: item.record?.exerciseDefinitionID, equipment: nil, activity: item.activityType), size: 20)
                     .foregroundStyle(DS.Color.activity)
                 VStack(alignment: .leading) {
                     Text(item.displayName)

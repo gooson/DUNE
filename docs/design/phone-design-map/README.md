@@ -7,6 +7,10 @@ category: plan
 status: in-progress
 ---
 
+2026-12-21 [인바디 상세와 출처별 통합 기록 실제 화면](actual/inbody-visual-history-2026-12-21/index.html)에 H06·H21–H24의 iPad 실기기와 전용 iPhone 시뮬레이터 PNG 33장을 추가했다. 합성 결과 119건으로 인바디·건강 앱·직접 입력 출처 필터와 BMI 통합 120건, 인체도와 세부 조작, 개별 측정 상세를 검증했다. 인바디 전용 추이 H22는 시뮬레이터에서 확인했다. [테스트와 캡처 출처](actual/inbody-visual-history-2026-12-21/evidence.json)에 기기·소스 커밋·결과 번들과 단위 테스트 38건 결과를 남겼다.
+
+2026-12-21 [운동 후 Apple 평점 요청 창 실제 화면](actual/workout-rating-2026-12-21/index.html)을 등록했다. 전용 iPhone 17, iPad Pro 13형, Duo 접힘·펼침에서 한국어 StoreKit 창 표시·닫기 및 동일 버전 재요청 제한을 실제 UI 테스트로 확인했다. 통과한 실행의 네 기기 캡처와 출처를 보존했다.
+
 2026-12-21 [인바디 CSV 다중 날짜·한국어 입력 버튼 실제 화면](actual/inbody-csv-import-2026-12-21/index.html)은 iPhone 18 Pro Max iOS 27.3 한국어 Red Breath 다크 테마에서 촬영한 실제 PNG 11장이다. CSV를 Files에서 두 번 선택하고 기존 측정값 갱신 후 통합 이력과 상세를 열었으며, 수동 기록 입력의 상단 취소·하단 저장을 검증했다. 지정 UI 2/2 통과. 키보드 진입 시 프레임 경고 한 건을 기록했다. iPad와 Duo는 미촬영이다.
 
 2026-12-21 [신체 변화 균형 그리드와 인바디 판정 보완 실제 화면](actual/inbody-balanced-grid-2026-12-21/index.html)을 등록했다. iPhone 18 Pro Max iOS 27.3 합성 데이터에서 입력 버튼 양쪽의 실제 이동, 같은 결과 재가져오기 및 통합 상세의 보완된 판정을 확인했다. 최종 소스의 신체 그리드와 저장 상태 9장, 선행 성공 실행의 이력과 저장 안내 2장은 개별 리비전 및 XCTest 출처를 함께 기록했다. iPad·Duo, 다크·한국어는 이번 실행에서 다시 촬영하지 않았다.
@@ -14,6 +18,9 @@ status: in-progress
 2026-10-28 후속 최종 카드 비교 수정 후 [새 Today iPhone4장과 검증 출처](../full-redesign-map/review/wellness-followup-ship-2026-10-28/index.html)를 통합 포털에 추가했다. 과거 기록만 바뀌는 Observation 단위 회귀와 관련 UI2개 고유 selector가 각각 통과했다. Wellness body는 최초 테스트 스크롤 방향 실패를 보존하고 해당1개만 보정 후 재실행했다. 기존 iPad/큰 글씨 PNG를 최종 equality delta의 새 실행으로 표시하지 않으며 Duo/full UI는 미검증이다.
 
 # DUNE 전체 디자인맵
+
+2026-12-21 운동·기구 심볼 적용 후 [통합 실제 화면 지도](actual/index.html)의 W01·W02·W03·W05·W06·W31을 일반 iPhone·iPad·Duo 접힘/펼침에서, A20을 iPhone에서, H01·H02·H03·D01·P01·S04·S01을 Watch 46mm에서 갱신했다 (32개 화면). 시뮬레이터 iOS/watchOS 27.3의 관련 UI 12개 및 단위 25개가 통과했다. 최신 운동 평가 PR 통합 후 W05·W06·W31의 iPhone 경로를 1회 추가 실행해 새 캡처로 갱신했다. Duo는 LCD/LCD-1 활성 상태 전후 readback과 동기화한 원본 PNG+AX를 사용했으며, 수치 힌지 각도는 조회되지 않았다. 기기별 인덱스에 새 캡처의 리비전과 해시를 기록했다. A20의 iPad·Duo 및 아이콘만 교체한 A01·A05·A06·A07·A13·A24, P04·P06, W14·W16·W20·W21·W22·W23·W24·W27·W28·W32·W33, S02·S04와 그 외 Watch 상태는 이번 선택 경로에서 별도 갱신하지 않았다. [구현·검증 기록](../../solutions/architecture/2026-12-21-exercise-workout-symbol-catalog.md) 참조.
+
 
 2026-12-21 [운동 폼 코치 실제 화면](actual/exercise-form-coach-2026-12-21/index.html)에 P02·P03·P09–P13·W27과 Watch 폼 코치 요청의 실제 캡처 38장 및 기기별 검증 범위를 등록한다. iPhone 10개·iPad 3개·Duo 접힘/펼침 각 3개·Watch 1개 테스트가 통과했고 Duo는 활성 LCD·LCD-1을 전후 대조했다. 합성 관절 데이터와 테스트 영상으로 얻은 캡처이며, 화면별 소스와 테스트의 통과 여부를 [검증 출처](actual/exercise-form-coach-2026-12-21/evidence.json)에 기록한다.
 

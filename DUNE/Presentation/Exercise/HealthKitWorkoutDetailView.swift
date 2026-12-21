@@ -200,8 +200,7 @@ struct HealthKitWorkoutDetailView: View {
                 ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.md))
                 : AnyLayout(HStackLayout(spacing: DS.Spacing.md))
             headerLayout {
-                Image(systemName: workout.activityType.iconName)
-                    .font(.title)
+                WorkoutSymbolView(symbol: workout.activityType.workoutSymbol, size: 32)
                     .foregroundStyle(workout.activityType.color)
 
                 VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
