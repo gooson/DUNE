@@ -115,8 +115,8 @@ final class WorkoutReviewRequester {
     }
 
     func scheduleAfterDismissal(in window: UIWindow?) {
-        cancel()
-        guard enabled, policy.isEligible, let window, window.isKeyWindow,
+        // A completion in another window must not replace an already eligible request.
+        guard requestTask == nil, enabled, policy.isEligible, let window, window.isKeyWindow,
               let scene = window.windowScene, scene.activationState == .foregroundActive,
               let controller = Self.visibleController(in: window.rootViewController) else { return }
 

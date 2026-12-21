@@ -5357,7 +5357,7 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
     }
 
     func testNativeWorkoutReviewAppearsOnlyAfterThirdCompletedWorkout() throws {
-        for attempt in 1...3 {
+        for attempt in 1...4 {
             try verifyManualWorkoutCompletion(showsShareSheet: false, reviewAttempt: attempt)
         }
     }
@@ -5522,10 +5522,12 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
             let promptAppears = XCTNSPredicateExpectation(
                 predicate: NSPredicate { _, _ in self.nativeWorkoutReviewDismissButton().exists }, object: app
             )
-            if reviewAttempt < 3 {
+            if reviewAttempt != 3 {
                 XCTAssertEqual(XCTWaiter.wait(for: [promptAppears], timeout: 2), .timedOut,
                                "Review should not appear after completed workout \(reviewAttempt)")
             } else {
+                // StoreKit displays the native dialog in development mode. The shipping
+                // app can legitimately suppress it according to App Store policy.
                 XCTAssertEqual(XCTWaiter.wait(for: [promptAppears], timeout: 12), .completed,
                               "The native StoreKit review prompt should appear after workout three.\n\(app.debugDescription)")
                 let dismiss = nativeWorkoutReviewDismissButton()
