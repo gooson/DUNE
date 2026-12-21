@@ -3,7 +3,7 @@ import Combine
 import SwiftData
 
 enum BadgeCollectionScope: String, Hashable {
-    case all, workout, seasonal
+    case all, universe, workout, seasonal
 }
 
 struct SeasonalMissionHubView: View {
@@ -122,7 +122,17 @@ struct SeasonalMissionHubView: View {
                 collectionScopePicker
                 switch collectionScope {
                 case .all:
-                    allCollection
+                    BadgeUniverseCollectionView(model: .shared, canLoadHealthKitData: canLoadHealthKitData)
+                    HStack {
+                        Button("Workout and PR Badges") { collectionScope = .workout }
+                            .accessibilityIdentifier("badge-legacy-workout-entry")
+                        Spacer()
+                        Button("World and Country Events") { collectionScope = .seasonal }
+                            .accessibilityIdentifier("badge-legacy-seasonal-entry")
+                    }
+                    .font(.subheadline.weight(.semibold))
+                case .universe:
+                    BadgeUniverseCollectionView(model: .shared, canLoadHealthKitData: canLoadHealthKitData)
                 case .workout:
                     WorkoutBadgeCollectionView(badges: workoutBadges)
                 case .seasonal:
@@ -155,8 +165,18 @@ struct SeasonalMissionHubView: View {
         let items: [BadgeShareItem]
         let title: String
         switch collectionScope {
-        case .all:
-            items = workout + seasonal
+        case .all, .universe:
+            let universe = BadgeUniverseModel.shared
+            let byID = Dictionary(universe.definitions.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+            let modern = universe.awards.values.compactMap { award -> BadgeShareItem? in
+                guard let definition = byID[award.badgeID] else { return nil }
+                return .universe(definition, award, nil, false)
+            }
+            let represented = Set(universe.awards.values.compactMap { byID[$0.badgeID]?.legacyKey }.filter { !$0.isEmpty })
+            items = workout.filter { item in
+                if case .workout(let badge) = item { return !represented.contains(badge.id) }
+                return true
+            } + seasonal + modern
             title = String(localized: "Badge Collection")
         case .workout:
             items = workout
@@ -184,6 +204,7 @@ struct SeasonalMissionHubView: View {
             : AnyLayout(HStackLayout(spacing: DS.Spacing.lg))
         return layout {
             collectionScopeButton("All", scope: .all)
+            collectionScopeButton("Universe", scope: .universe)
             collectionScopeButton("Workout", scope: .workout)
             collectionScopeButton("Seasonal", scope: .seasonal)
         }

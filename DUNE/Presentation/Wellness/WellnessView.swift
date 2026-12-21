@@ -136,6 +136,8 @@ struct WellnessView: View {
                             WellnessSleepPredictionCard(prediction: viewModel.sleepPrediction)
                         }
 
+                        SeasonalMissionEntryCard(model: .shared, entryIdentifier: "wellness-badge-universe-entry")
+
                         WellnessVitalSourceSummary(
                             refreshSignal: refreshSignal,
                             refreshGeneration: vitalSourceRefreshGeneration

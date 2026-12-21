@@ -113,7 +113,12 @@ enum TestDataSeeder {
     @MainActor
     static func seed(into context: ModelContext, scenario: UITestSeedScenario = .defaultSeeded) {
         resetUserDefaults()
-        defer { FormCoachUITestFixture.seedIfRequested(context: context) }
+        defer {
+            FormCoachUITestFixture.seedIfRequested(context: context)
+            if ProcessInfo.processInfo.arguments.contains("--ui-test-badge-universe") {
+                seedBadgeUniverseHistory(into: context)
+            }
+        }
         if ProcessInfo.processInfo.arguments.contains("--ui-cardio-detail-reset") {
             for sport in [CardioDetailSport.running, .cycling, .stairs] {
                 UserDefaults.standard.removeObject(forKey: sport.preferenceKey)
@@ -951,6 +956,47 @@ enum TestDataSeeder {
     }
 
     /// Explicit UI-only regression fixture: a newer distance PR and a legacy stair badge without an award value.
+    private static func seedBadgeUniverseHistory(into context: ModelContext) {
+        let calendar = Calendar.current
+        let now = Date()
+        func date(_ daysAgo: Int) -> Date {
+            calendar.date(byAdding: .day, value: -daysAgo, to: calendar.startOfDay(for: now))!
+                .addingTimeInterval(36_000)
+        }
+        let previousYear = calendar.component(.year, from: now) - 1
+        if let january = calendar.date(from: DateComponents(year: previousYear, month: 1, day: 1, hour: 10)) {
+            for offset in 0..<25 {
+                if let day = calendar.date(byAdding: .day, value: offset, to: january) {
+                    context.insert(ExerciseRecord(date: day, exerciseType: WorkoutActivityType.walking.rawValue,
+                                                  duration: 1_800, distance: 2_000))
+                }
+            }
+        }
+        for (daysAgo, distance) in [(25, 5_100.0), (15, 15_240.0), (5, 17_320.0)] {
+            context.insert(ExerciseRecord(date: date(daysAgo), exerciseType: WorkoutActivityType.running.rawValue,
+                                          duration: 5_000, calories: 600, distance: distance))
+        }
+        for (daysAgo, floors) in [(15, 108.0), (5, 118.0)] {
+            context.insert(ExerciseRecord(date: date(daysAgo), exerciseType: WorkoutActivityType.stairClimbing.rawValue,
+                                          duration: 2_500, floorsAscended: floors))
+        }
+        let bench = ExerciseRecord(date: date(8), exerciseType: "Bench Press", duration: 900,
+                                   exerciseDefinitionID: "barbell-bench-press", equipment: .barbell)
+        context.insert(bench)
+        for (index, weight, reps) in [(1, 60.0, 10), (2, 80.0, 5)] {
+            let set = WorkoutSet(setNumber: index, weight: weight, reps: reps, isCompleted: true)
+            context.insert(set)
+            set.exerciseRecord = bench
+            bench.sets?.append(set)
+        }
+        for index in 1...14 {
+            context.insert(HourlyScoreSnapshot(date: date(index), conditionScore: 84, wellnessScore: 90,
+                                               readinessScore: 91, hrvValue: 50, rhrValue: 62,
+                                               sleepScore: index > 7 ? 82 : 84, stressScore: 30))
+        }
+        do { try context.save() } catch { assertionFailure("Could not seed badge universe fixture") }
+    }
+
     private static func seedCurrentBadgeRecordFixture(into context: ModelContext) {
         let now = Date()
         let firstDate = now.addingTimeInterval(-86_400 * 20)

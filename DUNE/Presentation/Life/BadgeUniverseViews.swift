@@ -1,0 +1,449 @@
+import SwiftUI
+import SwiftData
+
+/// Series-first browsing keeps the 7,000+ catalog entries out of the view tree.
+struct BadgeUniverseCollectionView: View {
+    let model: BadgeUniverseModel
+    let canLoadHealthKitData: Bool
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.appTheme) private var theme
+    @State private var query = ""
+    @State private var area = ""
+    @State private var status = BadgeUniverseStatus.all
+    @State private var selectedYear: Int?
+    @State private var sharing: BadgeCollectionShare?
+    @State private var visibleLimit = 40
+
+    private var areas: [String] { Array(Set(model.definitions.map(\.collection))).sorted() }
+    private var years: [Int] { model.years.sorted(by: >) }
+    private var series: [(String, [BadgeUniverseDefinition])] {
+        let filtered = model.definitions.filter { definition in
+            (area.isEmpty || definition.collection == area)
+                && (selectedYear == nil || definition.isAnnual)
+                && (query.isEmpty || definition.titleForDisplay.localizedStandardContains(query)
+                    || definition.series.localizedStandardContains(query)
+                    || definition.collection.localizedStandardContains(query))
+                && (status == .all || status.matches(definition, model: model, year: selectedYear))
+        }
+        let keys = Set(filtered.map(\.series))
+        let grouped = Dictionary(grouping: model.definitions.filter { keys.contains($0.series) }, by: \.series)
+        return grouped.keys.sorted().compactMap { key in
+            guard let definitions = grouped[key]?.sorted(by: { $0.lowerIsBetter ? $0.threshold > $1.threshold : $0.threshold < $1.threshold }) else { return nil }
+            return (key, definitions)
+        }
+    }
+
+    var body: some View {
+        let groups = series
+        VStack(alignment: .leading, spacing: DS.Spacing.lg) {
+            header
+            controls
+            if area.isEmpty && query.isEmpty && selectedYear == nil && status == .all { areaGrid }
+            if groups.isEmpty {
+                ContentUnavailableView("No matching badges", systemImage: "medal", description: Text("Try another search or filter."))
+            } else {
+                LazyVStack(alignment: .leading, spacing: DS.Spacing.lg) {
+                    ForEach(groups.prefix(visibleLimit).indices, id: \.self) { index in
+                        let name = groups[index].0
+                        let definitions = groups[index].1
+                        NavigationLink {
+                            BadgeUniverseSeriesView(model: model, definitions: definitions, year: selectedYear)
+                        } label: {
+                            BadgeUniverseSeriesCard(model: model, definitions: definitions, year: selectedYear)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("badge-universe-series-\(name)")
+                    }
+                }
+                if groups.count > visibleLimit {
+                    Button("More Series") { visibleLimit += 40 }
+                        .buttonStyle(.bordered).frame(maxWidth: .infinity)
+                        .accessibilityIdentifier("badge-universe-more-series")
+                }
+            }
+        }
+        .onChange(of: query) { visibleLimit = 40 }
+        .onChange(of: area) { visibleLimit = 40 }
+        .onChange(of: status) { visibleLimit = 40 }
+        .onChange(of: selectedYear) { visibleLimit = 40 }
+        .accessibilityIdentifier("badge-universe-collection")
+        .task { await model.refresh(context: modelContext, canLoadHealthKitData: canLoadHealthKitData) }
+        .refreshable { await model.refresh(context: modelContext, canLoadHealthKitData: canLoadHealthKitData) }
+        .sheet(item: $sharing) { snapshot in
+            ShareImageSheet(source: .badges(snapshot), title: snapshot.title)
+        }
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            Text("Badge Universe").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+            Text("\(model.awards.count) earned · \(model.definitions.count) stages · \(Set(model.definitions.map(\.series)).count) series")
+                .font(.subheadline).foregroundStyle(.secondary)
+            if model.isRefreshing { ProgressView("Updating badges").accessibilityIdentifier("badge-universe-refreshing") }
+            if model.refreshFailed { Text("Could not update badges. Pull to refresh.").font(.caption).foregroundStyle(.secondary) }
+            let recent = model.awards.values.sorted { $0.earnedAt > $1.earnedAt }.prefix(3)
+            if !recent.isEmpty {
+                Text("Recently Earned").font(.headline)
+                ForEach(Array(recent), id: \.id) { award in
+                    if let definition = model.definitions.first(where: { $0.id == award.badgeID }) {
+                        NavigationLink {
+                            BadgeUniverseDetailView(model: model, definition: definition, year: award.year)
+                        } label: {
+                            HStack(spacing: DS.Spacing.md) {
+                                BadgeUniverseArtwork(model: model, definition: definition, year: award.year, unlocked: true).frame(width: 88, height: 88)
+                                VStack(alignment: .leading) {
+                                    Text(definition.titleForDisplay).font(.subheadline.bold())
+                                    Text("\(award.value.formatted()) \(definition.unitForDisplay)").font(.caption.bold())
+                                    Text(award.earnedAt, format: .dateTime.year().month(.abbreviated).day())
+                                        .font(.caption).foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                        .padding(DS.Spacing.sm)
+                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
+                        .accessibilityIdentifier("badge-universe-recent-\(definition.id)")
+                    }
+                }
+            }
+        }
+    }
+
+    private var areaGrid: some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 144), spacing: 10)], spacing: 10) {
+            ForEach(areas, id: \.self) { key in
+                let matching = model.definitions.filter { $0.collection == key }
+                if let featured = matching.first(where: { $0.artworkName != nil }) ?? matching.first {
+                    Button { area = key } label: {
+                        HStack(spacing: 8) {
+                            BadgeUniverseArtwork(model: model, definition: featured, year: selectedYear, unlocked: true)
+                                .frame(width: 46, height: 46)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(featured.collectionForDisplay).font(.caption.weight(.semibold)).lineLimit(2)
+                                Text("\(matching.count) stages").font(.caption2).foregroundStyle(.secondary)
+                            }
+                            Spacer(minLength: 0)
+                        }
+                        .padding(8)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    private var controls: some View {
+        VStack(spacing: DS.Spacing.sm) {
+            TextField("Search badges", text: $query).textFieldStyle(.roundedBorder)
+                .accessibilityIdentifier("badge-universe-search")
+            HStack {
+                Picker("Area", selection: $area) {
+                    Text("All Areas").tag("")
+                    ForEach(areas, id: \.self) { raw in
+                        Text(model.definitions.first(where: { $0.collection == raw })?.collectionForDisplay ?? raw).tag(raw)
+                    }
+                }
+                .accessibilityIdentifier("badge-universe-area")
+                Picker("Status", selection: $status) {
+                    ForEach(BadgeUniverseStatus.allCases) { Text($0.label).tag($0) }
+                }
+                .accessibilityIdentifier("badge-universe-status")
+                Picker("Year", selection: $selectedYear) {
+                    Text("Lifetime").tag(Optional<Int>.none)
+                    ForEach(years, id: \.self) { Text(String($0)).tag(Optional($0)) }
+                }
+                .accessibilityIdentifier("badge-universe-year")
+            }
+            .font(.subheadline)
+        }
+    }
+}
+
+private enum BadgeUniverseStatus: String, CaseIterable, Identifiable {
+    case all, earned, progress, locked, pending
+    var id: String { rawValue }
+    var label: LocalizedStringKey {
+        switch self {
+        case .all: "All"
+        case .earned: "Earned"
+        case .progress: "In Progress"
+        case .locked: "Locked"
+        case .pending: "Awaiting Evidence"
+        }
+    }
+    func matches(_ definition: BadgeUniverseDefinition, model: BadgeUniverseModel, year: Int?) -> Bool {
+        let earned = model.isEarned(definition, year: year)
+        let best = model.best(for: definition, year: year)
+        switch self {
+        case .all: return true
+        case .earned: return earned
+        case .progress: return !earned && best != nil
+        case .locked: return !earned && best == nil && !model.isAwaitingEvidence(definition, year: year)
+        case .pending: return !earned && best == nil && model.isAwaitingEvidence(definition, year: year)
+        }
+    }
+}
+
+private struct BadgeUniverseSeriesCard: View {
+    let model: BadgeUniverseModel
+    let definitions: [BadgeUniverseDefinition]
+    let year: Int?
+    @Environment(\.appTheme) private var theme
+    private var earned: [BadgeUniverseDefinition] { definitions.filter { model.isEarned($0, year: year) } }
+    private var featured: BadgeUniverseDefinition { earned.last ?? definitions[0] }
+    var body: some View {
+        HStack(spacing: DS.Spacing.md) {
+            BadgeUniverseArtwork(model: model, definition: featured, year: year, unlocked: !earned.isEmpty)
+                .frame(width: 80, height: 80)
+            VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                Text(definitions[0].collectionForDisplay).font(.caption).foregroundStyle(theme.accentColor)
+                Text(definitions[0].seriesForDisplay).font(.headline).lineLimit(2)
+                Text("\(earned.count) / \(definitions.count) stages")
+                    .font(.subheadline).foregroundStyle(.secondary)
+                if let next = definitions.first(where: { !model.isEarned($0, year: year) }),
+                   let best = model.best(for: next, year: year) {
+                    ProgressView(value: next.lowerIsBetter ? min(1, next.threshold / max(best.value, 0.001)) : min(1, best.value / max(next.threshold, 0.001)))
+                        .tint(theme.accentColor)
+                    Text("Next: \(next.titleForDisplay)").font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                }
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary)
+        }
+        .padding(DS.Spacing.md)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
+    }
+}
+
+struct BadgeUniverseSeriesView: View {
+    let model: BadgeUniverseModel
+    let definitions: [BadgeUniverseDefinition]
+    let year: Int?
+    private let columns = [GridItem(.adaptive(minimum: 110, maximum: 180), spacing: 12)]
+    var body: some View {
+        ScrollView {
+            LazyVGrid(columns: columns, spacing: DS.Spacing.lg) {
+                ForEach(definitions) { definition in
+                    NavigationLink {
+                        BadgeUniverseDetailView(model: model, definition: definition, year: year)
+                    } label: {
+                        VStack(spacing: DS.Spacing.xs) {
+                            BadgeUniverseArtwork(model: model, definition: definition, year: year, unlocked: model.isEarned(definition, year: year))
+                                .frame(height: 110)
+                            Text(definition.titleForDisplay).font(.subheadline.bold()).lineLimit(2)
+                            if let award = model.award(for: definition, year: year) {
+                                Text(award.earnedAt, format: .dateTime.year().month(.abbreviated).day())
+                                    .foregroundStyle(.green)
+                            } else if model.isEarned(definition, year: year) {
+                                if let date = model.legacyEarnedDate(for: definition) { Text(date, format: .dateTime.year().month(.abbreviated).day()).foregroundStyle(.green) }
+                                else { Text("Earned · Date Unknown").foregroundStyle(.green) }
+                            } else if let best = model.best(for: definition, year: year) {
+                                Text("\(best.value.formatted()) / \(definition.threshold.formatted()) \(definition.unitForDisplay)")
+                                    .foregroundStyle(.secondary)
+                            } else {
+                                Text(model.isAwaitingEvidence(definition, year: year) ? String(localized: "Awaiting Evidence") : String(localized: "Locked"))
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        .font(.caption).multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("badge-universe-tier-\(definition.id)")
+                }
+            }
+            .padding(DS.Spacing.lg)
+            .frame(maxWidth: 920)
+            .frame(maxWidth: .infinity)
+        }
+        .background { DetailWaveBackground() }
+        .navigationTitle(definitions.first?.seriesForDisplay ?? String(localized: "Badges"))
+        .accessibilityIdentifier("badge-universe-series")
+    }
+}
+
+struct BadgeUniverseDetailView: View {
+    let model: BadgeUniverseModel
+    let definition: BadgeUniverseDefinition
+    let year: Int?
+    @State private var includeValues = false
+    @State private var sharing: BadgeCollectionShare?
+    private var award: BadgeUniverseAward? { model.award(for: definition, year: year) }
+    private var best: BadgeUniverseEvidence? { model.best(for: definition, year: year) }
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: DS.Spacing.lg) {
+                VStack(spacing: DS.Spacing.sm) {
+                    BadgeUniverseArtwork(model: model, definition: definition, year: year, unlocked: model.isEarned(definition, year: year)).frame(width: 250, height: 250)
+                    Text(definition.titleForDisplay).font(.title2.bold())
+                    Text(definition.collectionForDisplay).font(.subheadline).foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity)
+                GroupBox("Achievement Record") {
+                    VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                        if let award {
+                            LabeledContent("First Earned", value: award.earnedAt.formatted(date: .abbreviated, time: .omitted))
+                                .accessibilityIdentifier("badge-universe-first-date")
+                            LabeledContent("First Value", value: "\(award.value.formatted()) \(definition.unitForDisplay)")
+                                .accessibilityIdentifier("badge-universe-first-value")
+                        } else if model.isEarned(definition, year: year) {
+                            if let date = model.legacyEarnedDate(for: definition) {
+                                LabeledContent("First Earned", value: date.formatted(date: .abbreviated, time: .omitted))
+                            } else {
+                                Text("Earned · Date Unknown").foregroundStyle(.secondary)
+                            }
+                        } else {
+                            Text(model.isAwaitingEvidence(definition, year: year) ? String(localized: "Awaiting Evidence") : String(localized: "Not earned yet"))
+                                .foregroundStyle(.secondary).accessibilityIdentifier("badge-universe-detail-status")
+                        }
+                        if let best {
+                            LabeledContent("Current Best", value: "\(best.value.formatted()) \(definition.unitForDisplay)")
+                                .accessibilityIdentifier("badge-universe-best-value")
+                            LabeledContent("Record Date", value: best.date.formatted(date: .abbreviated, time: .omitted))
+                                .accessibilityIdentifier("badge-universe-best-date")
+                            LabeledContent("Source", value: definition.sourceForDisplay)
+                        }
+                    }
+                }
+                if award == nil, let best {
+                    GroupBox("Next Stage") {
+                        VStack(alignment: .leading) {
+                            ProgressView(value: definition.lowerIsBetter ? min(1, definition.threshold / max(best.value, 0.001)) : min(1, best.value / max(definition.threshold, 0.001)))
+                            Text("\(best.value.formatted()) / \(definition.threshold.formatted()) \(definition.unitForDisplay)")
+                        }
+                    }
+                }
+                GroupBox("How to Earn") { Text(definition.criterionForDisplay).frame(maxWidth: .infinity, alignment: .leading) }
+                if award != nil {
+                    Toggle("Include values when sharing", isOn: $includeValues)
+                        .accessibilityIdentifier("badge-universe-share-values")
+                    Button {
+                        if let award { sharing = BadgeCollectionShare(title: definition.titleForDisplay, items: [.universe(definition, award, includeValues ? best : nil, includeValues)]) }
+                    } label: { Label("Share Badge", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("badge-universe-share")
+                }
+            }
+            .padding(DS.Spacing.lg).frame(maxWidth: 720).frame(maxWidth: .infinity)
+        }
+        .background { DetailWaveBackground() }
+        .navigationTitle(definition.titleForDisplay)
+        .accessibilityIdentifier("badge-universe-detail-\(definition.id)")
+        .sheet(item: $sharing) { snapshot in ShareImageSheet(source: .badges(snapshot), title: snapshot.title) }
+    }
+}
+
+struct BadgeUniverseArtwork: View {
+    let model: BadgeUniverseModel
+    let definition: BadgeUniverseDefinition
+    let year: Int?
+    let unlocked: Bool
+
+    // An engraved threshold is never reused for a different rule. Representative Astra art
+    // has a fixed asset; other medals use the unlettered source sculpture or a metal/enamel plate.
+    private var tiers: [BadgeUniverseDefinition] {
+        (model.definitionsBySeries[definition.series] ?? []).sorted {
+            definition.lowerIsBetter ? $0.threshold > $1.threshold : $0.threshold < $1.threshold
+        }
+    }
+    private var tier: Double {
+        let values = tiers
+        let index = values.firstIndex(where: { $0.id == definition.id }) ?? 0
+        return Double(index) / Double(max(1, values.count - 1))
+    }
+    private var metal: Color {
+        if tier < 0.34 { return Color(red: 0.78, green: 0.43, blue: 0.24) }
+        if tier < 0.67 { return Color(red: 0.74, green: 0.81, blue: 0.85) }
+        return Color(red: 0.96, green: 0.76, blue: 0.32)
+    }
+    private var motif: (String, Color) {
+        switch definition.collection {
+        case "수면": ("moon.stars.fill", .indigo)
+        case "컨디션": ("waveform.path.ecg", .teal)
+        case "레디니스": ("location.north.line", .green)
+        case "웰니스": ("leaf.fill", .pink)
+        case "생체·신체 기록": ("heart.text.square.fill", .red)
+        case "Life·습관": ("drop.fill", .cyan)
+        case "복합·연간": ("sparkles", .purple)
+        case "근력·세부 운동": ("dumbbell.fill", .blue)
+        default: ("figure.run", .orange)
+        }
+    }
+    private var template: String? {
+        let s = definition.series
+        if definition.lowerIsBetter { return "forge-8" }
+        if s.hasPrefix("sport.running.") { return tier < 0.25 ? "runs-1" : tier < 0.5 ? "runs-4" : tier < 0.8 ? "runs-6" : "runs-9" }
+        if s.hasPrefix("sport.stairClimbing.") || s.hasPrefix("sport.stairStepper.") { return tier < 0.34 ? "sport-1" : tier < 0.67 ? "sport-2" : "sport-3" }
+        if s.hasPrefix("sport.cycling.") { return "edition-7" }
+        if s.hasPrefix("sport.swimming.") { return "edition-8" }
+        if s.hasPrefix("sport.rowing.") { return "edition-9" }
+        if s.hasPrefix("sport.hiking.") { return "sport-5" }
+        if s.hasPrefix("sport.basketball.") { return "sport-8" }
+        if s.hasPrefix("sport.tennis.") { return "sport-9" }
+        if s.hasPrefix("exercise.") {
+            if s.contains("push-up") { return "sport-6" }
+            if s.contains("plank") { return "sport-7" }
+            if s.contains(".load") || s.contains(".volume") || s.contains(".repmax") {
+                return tier < 0.34 ? "forge-1" : tier < 0.67 ? "forge-4" : "forge-7"
+            }
+        }
+        if s.contains("journey") || s.contains("total-") || s.hasPrefix("annual.") { return "sport-4" }
+        return nil
+    }
+    private var engraving: String {
+        if definition.lowerIsBetter {
+            let sec = Int(definition.threshold)
+            if sec >= 3600 { return String(format: "%d:%02d:%02d", sec / 3600, sec / 60 % 60, sec % 60) }
+            return String(format: "%d:%02d", sec / 60, sec % 60)
+        }
+        return definition.threshold.formatted(.number.precision(.fractionLength(0...4)))
+    }
+
+    var body: some View {
+        GeometryReader { geometry in
+            let side = min(geometry.size.width, geometry.size.height)
+            ZStack {
+                if let name = model.artworkName(for: definition, year: year) {
+                    Image(name).resizable().scaledToFit()
+                } else {
+                    if let template {
+                        Image("BadgeUniverseTemplate-\(template)").resizable().scaledToFit()
+                    } else {
+                        Circle().fill(LinearGradient(colors: [metal, .white.opacity(0.85), metal, .black.opacity(0.8)],
+                                                      startPoint: .topLeading, endPoint: .bottomTrailing))
+                        Circle().fill(.black.opacity(0.9)).padding(side * 0.055)
+                        Circle().fill(RadialGradient(colors: [motif.1.opacity(0.85), motif.1.opacity(0.3), .black],
+                                center: .top, startRadius: 0, endRadius: side * 0.85)).padding(side * 0.09)
+                        Circle().stroke(metal.opacity(0.8), lineWidth: max(0.5, side * 0.012)).padding(side * 0.10)
+                        Image(systemName: motif.0).font(.system(size: side * 0.39, weight: .semibold))
+                            .foregroundStyle(metal.gradient).offset(y: -side * 0.075)
+                    }
+                    VStack(spacing: 0) {
+                        Spacer(minLength: 0)
+                        HStack(spacing: side * 0.025) {
+                            if definition.isAnnual, let year { Text(String(year)).font(.system(size: side * 0.09, weight: .bold)) }
+                            Text(engraving).font(.system(size: side * 0.17, weight: .black, design: .rounded)).monospacedDigit()
+                            if !definition.lowerIsBetter && !definition.unit.isEmpty {
+                                Text(definition.unitForDisplay).font(.system(size: side * 0.075, weight: .bold)).lineLimit(1)
+                            }
+                        }
+                        .foregroundStyle(.white)
+                        .lineLimit(1).minimumScaleFactor(0.55)
+                        .padding(.horizontal, side * 0.055).padding(.vertical, side * 0.025)
+                        .background(.black.opacity(0.89), in: RoundedRectangle(cornerRadius: side * 0.035))
+                        .overlay(RoundedRectangle(cornerRadius: side * 0.035).stroke(metal, lineWidth: max(0.5, side * 0.014)))
+                        .padding(.bottom, side * 0.13)
+                    }
+                }
+            }
+            .frame(width: side, height: side)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .grayscale(unlocked ? 0 : 1).opacity(unlocked ? 1 : 0.52)
+        .accessibilityLabel(definition.titleForDisplay)
+    }
+}
