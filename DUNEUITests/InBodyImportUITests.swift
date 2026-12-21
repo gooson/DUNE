@@ -1,15 +1,124 @@
 @preconcurrency import XCTest
 
-/// A synthetic report exercises the review and local-save path without camera, files, or HealthKit access.
+/// Exercises the actual source controls as well as the synthetic multi-record flow.
 @MainActor
 final class InBodyImportUITests: UITestBaseCase {
     override var initialTabSelectionArgument: String? { "wellness" }
     override var additionalLaunchArguments: [String] {
-        ["--uitest-inbody-import", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        var arguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        if name.contains("testFixtureImportReviewSaveDetailAndHistory") {
+            arguments.append("--uitest-inbody-import")
+        }
+        return arguments
     }
 
     private func element(_ id: String) -> XCUIElement {
         app.descendants(matching: .any)[id].firstMatch
+    }
+
+    private func openSourceChoices() {
+        navigateToWellness()
+        waitForElement("wellness-toolbar-add", timeout: 15).tap()
+        waitForElement("wellness-menu-inbody-import").tap()
+        XCTAssertTrue(waitForElement("inbody-import-screen").exists)
+        XCTAssertFalse(element("inbody-review-continue").exists, "Source choices open their destinations directly")
+        for identifier in ["camera", "photo", "pdf", "manual"] {
+            let control = waitForElement("inbody-import-\(identifier)")
+            XCTAssertTrue(control.isEnabled)
+            XCTAssertGreaterThanOrEqual(control.frame.height, 44)
+        }
+    }
+
+    func testSourceChooserManualEntryAndVisibleValidation() {
+        openSourceChoices()
+        addScreenshotAttachment(named: "inbody-source-choices-active")
+        let camera = waitForElement("inbody-import-camera")
+        XCTAssertTrue(camera.isEnabled)
+        camera.tap()
+        XCTAssertTrue(waitForElement("inbody-import-feedback").exists)
+        addScreenshotAttachment(named: "inbody-camera-unavailable-feedback")
+
+        let manual = waitForElement("inbody-import-manual")
+        XCTAssertTrue(manual.isEnabled)
+        manual.tap()
+        XCTAssertTrue(waitForElement("inbody-review-screen").exists)
+        let next = waitForElement("inbody-review-continue")
+        XCTAssertGreaterThanOrEqual(next.frame.height, 44)
+        next.tap()
+        let error = waitForElement("inbody-import-feedback")
+        XCTAssertTrue(error.label.contains("Enter at least one measurement"))
+        XCTAssertTrue(error.isHittable)
+        addScreenshotAttachment(named: "inbody-validation-visible-near-continue")
+
+        let weight = app.textFields["inbody-metric-weight"].firstMatch
+        XCTAssertTrue(weight.waitForExistence(timeout: 5))
+        weight.tap()
+        weight.typeText("70.2")
+        next.tap()
+        let save = waitForElement("inbody-review-save")
+        XCTAssertGreaterThanOrEqual(save.frame.height, 44)
+        addScreenshotAttachment(named: "inbody-manual-save-destination")
+        save.tap()
+        XCTAssertTrue(element("inbody-review-screen").waitForNonExistence(timeout: 10))
+        XCTAssertTrue(revealFully("wellness-link-bodyhistory").exists)
+        XCTAssertTrue(element("wellness-inbody-latest").exists)
+    }
+
+    func testSourceChooserOpensNativePhotoPicker() throws {
+        openSourceChoices()
+        let photo = waitForElement("inbody-import-photo")
+        XCTAssertTrue(photo.isEnabled)
+        photo.tap()
+        let photosTitle = app.descendants(matching: .any).matching(NSPredicate(format: "label IN %@", ["Photos", "사진", "Photo Library", "사진 보관함"])).firstMatch
+        XCTAssertTrue(photosTitle.waitForExistence(timeout: 10), "Native photo picker should open")
+        addScreenshotAttachment(named: "inbody-native-photo-picker")
+        // The Photos extension refreshes its remote accessibility tree while
+        // loading thumbnails. Use the stable header and the phone's three-column
+        // grid geometry for the first asset's actual touch.
+        let screen = app.frame
+        guard screen.width < 600 else { throw XCTSkip("The wide photo picker needs its own thumbnail geometry") }
+        let tile = screen.width / 3
+        let point = CGPoint(x: tile / 2, y: photosTitle.frame.maxY + tile / 2)
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0))
+            .withOffset(CGVector(dx: point.x, dy: point.y)).tap()
+        let review = element("inbody-review-screen")
+        let feedback = element("inbody-import-feedback")
+        let finished = XCTNSPredicateExpectation(
+            predicate: NSPredicate { _, _ in review.exists || feedback.exists },
+            object: nil
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [finished], timeout: 30), .completed)
+        if review.exists {
+            XCTAssertEqual(app.textFields["inbody-metric-weight"].firstMatch.value as? String, "70.2")
+        }
+        addScreenshotAttachment(named: "inbody-native-photo-selection-result")
+    }
+
+    func testSourceChooserOpensNativePDFPicker() {
+        openSourceChoices()
+        let pdf = waitForElement("inbody-import-pdf")
+        XCTAssertTrue(pdf.isEnabled)
+        pdf.tap()
+        let filesTitle = app.descendants(matching: .any).matching(NSPredicate(format: "label IN %@", ["Browse", "둘러보기", "Recents", "최근 항목", "파일"])).firstMatch
+        XCTAssertTrue(filesTitle.waitForExistence(timeout: 10), "Native Files picker should open")
+        addScreenshotAttachment(named: "inbody-native-pdf-picker")
+        // The dedicated simulator can be seeded with a synthetic PDF through
+        // the Files provider. Its presence enables an end-to-end assertion.
+        let report = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label BEGINSWITH[c] %@", "DUNE InBody Test")).firstMatch
+        if !report.exists {
+            let browse = app.buttons["Browse"].firstMatch
+            if browse.isHittable { browse.tap() }
+            let local = app.descendants(matching: .any)
+                .matching(NSPredicate(format: "label IN %@", ["On My iPhone", "On My iPad"])).firstMatch
+            if local.isHittable { local.tap() }
+        }
+        if report.waitForExistence(timeout: 3) {
+            report.tap()
+            XCTAssertTrue(element("inbody-review-screen").waitForExistence(timeout: 30))
+            XCTAssertEqual(app.textFields["inbody-metric-weight"].firstMatch.value as? String, "70.2")
+            addScreenshotAttachment(named: "inbody-native-pdf-recognized")
+        }
     }
 
     /// Scroll until an element clears the translucent navigation and tab bars.
@@ -52,11 +161,7 @@ final class InBodyImportUITests: UITestBaseCase {
     }
 
     func testFixtureImportReviewSaveDetailAndHistory() {
-        navigateToWellness()
-        let addMenu = waitForElement("wellness-toolbar-add", timeout: 15)
-        addMenu.tap()
-        waitForElement("wellness-menu-inbody-import").tap()
-        XCTAssertTrue(waitForElement("inbody-import-screen").exists)
+        openSourceChoices()
         addScreenshotAttachment(named: "inbody-import-choices")
 
         waitForElement("inbody-import-fixture").tap()
@@ -106,3 +211,82 @@ final class InBodyImportUITests: UITestBaseCase {
         addScreenshotAttachment(named: "inbody-two-record-trend")
     }
 }
+
+#if !targetEnvironment(simulator)
+/// Runs only when explicitly selected for a development phone. Launch normally
+/// with the installed store and settings; cancel every path without saving.
+@MainActor
+final class InBodyDeviceReadOnlyUITests: XCTestCase {
+    func testSourceControlsRemainResponsive() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = []
+        app.launch()
+        XCTAssertTrue(app.hasPrimaryNavigation(timeout: 30))
+        app.navigateToTab("Wellness")
+
+        func element(_ id: String) -> XCUIElement {
+            app.descendants(matching: .any)[id].firstMatch
+        }
+        func tap(_ id: String) {
+            let control = element(id)
+            XCTAssertTrue(control.waitForExistence(timeout: 15))
+            let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in control.isHittable }, object: nil)
+            XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 20), .completed,
+                           "The visible control should accept a tap: \(id)")
+            control.tap()
+        }
+        func closePicker() {
+            let buttons = app.buttons.matching(NSPredicate(format: "label IN %@",
+                ["Close", "Cancel", "닫기", "취소", "完了", "キャンセル", "閉じる"]))
+                .allElementsBoundByIndex.filter { $0.isHittable && $0.identifier != "inbody-import-back" }
+            let top = buttons.min { $0.frame.minY < $1.frame.minY }
+            XCTAssertNotNil(top, "The presented picker should expose a close or cancel control")
+            top?.tap()
+            XCTAssertTrue(element("inbody-import-manual").waitForExistence(timeout: 15))
+        }
+
+        tap("wellness-toolbar-add")
+        tap("wellness-menu-inbody-import")
+        XCTAssertTrue(element("inbody-import-screen").waitForExistence(timeout: 15))
+        for _ in 0..<3 {
+            tap("inbody-import-manual")
+            XCTAssertTrue(element("inbody-review-screen").waitForExistence(timeout: 10))
+            XCTAssertGreaterThanOrEqual(element("inbody-review-continue").frame.height, 44)
+            tap("inbody-review-continue")
+            XCTAssertTrue(element("inbody-import-feedback").waitForExistence(timeout: 5))
+            tap("inbody-import-back")
+        }
+        tap("inbody-import-photo")
+        let photos = app.descendants(matching: .any).matching(NSPredicate(format: "label IN %@",
+            ["Photos", "Photo Library", "사진", "사진 보관함", "写真"])).firstMatch
+        XCTAssertTrue(photos.waitForExistence(timeout: 15))
+        closePicker()
+        XCTAssertTrue(photos.waitForNonExistence(timeout: 10))
+
+        tap("inbody-import-pdf")
+        let files = app.descendants(matching: .any).matching(NSPredicate(format: "label IN %@",
+            ["Browse", "Recents", "둘러보기", "최근 항목", "파일", "ブラウズ", "最近使った項目"])).firstMatch
+        XCTAssertTrue(files.waitForExistence(timeout: 15))
+        closePicker()
+        XCTAssertTrue(files.waitForNonExistence(timeout: 10))
+
+        tap("inbody-import-camera")
+        // The native iOS 27 scanner labels its mode control "Shutter"
+        // ("셔터" in Korean) and displays an instruction to position the document.
+        let scanner = app.descendants(matching: .any).matching(NSPredicate(
+            format: "label CONTAINS[c] %@ OR label CONTAINS[c] %@ OR label CONTAINS[c] %@ OR label CONTAINS[c] %@",
+            "Shutter", "셔터", "문서가 보이게", "シャッター"
+        )).firstMatch
+        XCTAssertTrue(scanner.waitForExistence(timeout: 15), "The real document scanner should present its capture controls")
+        closePicker()
+
+        tap("inbody-import-manual")
+        XCTAssertTrue(element("inbody-review-screen").waitForExistence(timeout: 10))
+        tap("inbody-import-back")
+        tap("inbody-import-back")
+        XCTAssertTrue(element("inbody-import-screen").waitForNonExistence(timeout: 10))
+        XCTAssertEqual(app.state, .runningForeground)
+    }
+}
+#endif

@@ -17,6 +17,20 @@ struct InBodyReportRecognizer: Sendable {
         case invalidDocument, exceedsLimit
     }
 
+    /// Decode only the requested display size, without caching the full-resolution photo.
+    static func thumbnail(from data: Data, maxEdge: Int) -> CGImage? {
+        guard data.count <= maxBytes, maxEdge > 0,
+              let source = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary)
+        else { return nil }
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: maxEdge,
+            kCGImageSourceShouldCacheImmediately: true
+        ]
+        return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
+    }
+
     @concurrent
     func recognize(images: [Data]) async throws -> [InBodyMeasurement] {
         guard !images.isEmpty else { throw RecognitionError.invalidDocument }
@@ -28,13 +42,7 @@ struct InBodyReportRecognizer: Sendable {
         for data in images {
             try Task.checkCancellation()
             let page = try autoreleasepool {
-                let options: [CFString: Any] = [
-                    kCGImageSourceCreateThumbnailFromImageAlways: true,
-                    kCGImageSourceCreateThumbnailWithTransform: true,
-                    kCGImageSourceThumbnailMaxPixelSize: Self.maxEdge
-                ]
-                guard let source = CGImageSourceCreateWithData(data as CFData, nil),
-                      let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
+                guard let image = Self.thumbnail(from: data, maxEdge: Self.maxEdge)
                 else { throw RecognitionError.invalidDocument }
                 return try recognizePage(image)
             }
