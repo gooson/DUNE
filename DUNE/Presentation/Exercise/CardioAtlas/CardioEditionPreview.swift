@@ -33,6 +33,7 @@ struct CardioEditionPreview: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var format: HeroShareFormat = .feed
     @State private var showsDate = false
+    @State private var showsQR = false
     @State private var theme: AppTheme
     @State private var appearance: ColorScheme
     @State private var result: RenderResult?
@@ -48,7 +49,7 @@ struct CardioEditionPreview: View {
     }
 
     private var request: String {
-        "\(retry)|\(format.rawValue)|\(showsDate)|\(theme.rawValue)|\(appearance)|\(locale.identifier)"
+        "\(retry)|\(format.rawValue)|\(showsDate)|\(showsQR)|\(theme.rawValue)|\(appearance)|\(locale.identifier)"
     }
 
     private var currentResult: RenderResult? {
@@ -108,6 +109,8 @@ struct CardioEditionPreview: View {
                 .accessibilityIdentifier("edition-appearance")
                 Toggle("Show date", isOn: $showsDate)
                     .accessibilityIdentifier("edition-date")
+                Toggle("Show app QR code", isOn: $showsQR)
+                    .accessibilityIdentifier("edition-qr")
                 if let currentResult, let image = currentResult.image {
                     actions(image)
                 }
@@ -129,7 +132,7 @@ struct CardioEditionPreview: View {
             let missingMap = !input.location.route.isEmpty && map == nil
             let image = Self.renderPoster(input, map: map, locale: locale,
                                           format: format, showsDate: showsDate,
-                                          theme: theme, scheme: appearance)
+                                          theme: theme, scheme: appearance, showsQR: showsQR)
             guard !Task.isCancelled, self.request == request else { return }
             result = RenderResult(request: request, image: image, missingMap: missingMap)
         }
@@ -184,7 +187,8 @@ struct CardioEditionPreview: View {
 
     static func renderPoster(_ input: Input, map: UIImage?, locale: Locale,
                              format: HeroShareFormat, showsDate: Bool,
-                             theme: AppTheme? = nil, scheme: ColorScheme? = nil) -> UIImage? {
+                             theme: AppTheme? = nil, scheme: ColorScheme? = nil,
+                             showsQR: Bool = false) -> UIImage? {
         let chosenTheme = theme ?? input.theme
         let chosenScheme = scheme ?? (input.layout == .record ? .light : .dark)
         let card = CardioEditionCard(
@@ -199,7 +203,7 @@ struct CardioEditionPreview: View {
         renderer.scale = 3
         guard let image = renderer.uiImage else { return nil }
         return SpecializedSharePoster.render(card: image, format: format,
-                                             theme: chosenTheme, scheme: chosenScheme)
+                                             theme: chosenTheme, scheme: chosenScheme, showsQR: showsQR)
     }
 
     static func render(_ input: Input, map: UIImage?, locale: Locale) -> UIImage? {

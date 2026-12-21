@@ -8,6 +8,14 @@ import Testing
 @MainActor
 struct WorkoutShareServiceTests {
 
+    @Test("app QR is opt-in")
+    func qrChoice() {
+        let data = WorkoutShareService.buildShareData(from: makeInput())
+        let hidden = WorkoutShareService.renderPoster(data: data, weightUnit: .kg, format: .feed, theme: .desertWarm, scheme: .light, showsDate: false)
+        let shown = WorkoutShareService.renderPoster(data: data, weightUnit: .kg, format: .feed, theme: .desertWarm, scheme: .light, showsDate: false, showsQR: true)
+        #expect(hidden?.pngData() != shown?.pngData())
+    }
+
     @Test("social workout posters have exact feed and story pixels")
     func socialPosterDimensions() {
         let data = WorkoutShareService.buildShareData(from: makeInput())

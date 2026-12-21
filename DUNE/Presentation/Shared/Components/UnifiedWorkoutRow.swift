@@ -59,7 +59,7 @@ struct UnifiedWorkoutRow: View {
 
     private var compactContent: some View {
         rowLayout {
-            activityIcon(size: 28, font: .body)
+            activityIcon(size: 28)
 
             VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                 titleRow
@@ -114,7 +114,7 @@ struct UnifiedWorkoutRow: View {
 
     private var fullContent: some View {
         rowLayout {
-            activityIcon(size: 32, font: .title3)
+            activityIcon(size: 32)
 
             VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                 titleRow
@@ -150,19 +150,13 @@ struct UnifiedWorkoutRow: View {
 
     // MARK: - Shared Sub-views
 
-    @ViewBuilder
-    private func activityIcon(size: CGFloat, font: Font) -> some View {
-        if let equipment = item.equipment {
-            equipment.svgIcon(size: size)
-                .foregroundStyle(item.activityType.color)
-                .accessibilityHidden(true)
-        } else {
-            Image(systemName: item.activityType.iconName)
-                .font(.system(size: size * 0.75))
-                .foregroundStyle(item.activityType.color)
-                .frame(width: size, height: size)
-                .accessibilityHidden(true)
-        }
+    private func activityIcon(size: CGFloat) -> some View {
+        WorkoutSymbolView(symbol: WorkoutSymbolCatalog.exercise(
+            id: item.exerciseDefinitionID,
+            equipment: item.equipment?.rawValue,
+            activity: item.activityType
+        ), size: size)
+        .foregroundStyle(item.activityType.color)
     }
 
     private var titleRow: some View {

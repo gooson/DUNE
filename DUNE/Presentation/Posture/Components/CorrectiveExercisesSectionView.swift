@@ -15,8 +15,7 @@ struct CorrectiveExercisesSectionView: View {
                 ForEach(recommendations) { rec in
                     let metricsDescription = rec.targetMetrics.map(\.displayName).joined(separator: ", ")
                     HStack(spacing: DS.Spacing.md) {
-                        Image(systemName: rec.exercise.equipment.iconName)
-                            .font(.title3)
+                        WorkoutSymbolView(symbol: rec.exercise.workoutSymbol, size: 24)
                             .foregroundStyle(.secondary)
                             .frame(minWidth: 32)
 

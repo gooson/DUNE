@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUNE · 실제 평점 요청 창</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#f7f3ed;color:#31282a;margin:0;padding:32px}
+main{max-width:1260px;margin:auto}h1{font-size:clamp(28px,5vw,48px)}h2{font-size:20px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+article{background:#fffaf5;border-radius:24px;padding:24px}img{display:block;max-width:100%;max-height:620px;object-fit:contain;margin:auto;border-radius:16px;box-shadow:0 10px 28px #59453622}
+a{color:#94492f}p{line-height:1.65}@media(max-width:680px){body{padding:18px}.gallery{grid-template-columns:1fr}article{padding:18px}}
+</style>
+</head>
+<body><main>
+<p><a href="../index.html">← 실제 화면 통합 디자인맵</a></p>
+<h1>운동 후 실제 평점 요청</h1>
+<p>전용 iPhone 17, iPad Pro 및 Duo 접힘·펼침 시뮬레이터에서 실제 개발 빌드로 검증했다. 운동을 저장하고 Exercise 목록으로 복귀하면 다섯 별점과 ‘지금 안 함’이 표시되는 Apple 시스템 창이다. 모든 캡처는 통과한 XCTest 실행에서 가져왔다. 사전 운동 이력은 테스트용이며 별점 제출은 하지 않았다.</p>
+<section class="gallery">
+<article><h2>iPhone 17</h2><a href="iphone-native-review-ko-passed.png"><img src="iphone-native-review-ko-passed.png" alt="iPhone 17 실제 Apple StoreKit 평가 창과 다섯 별점 버튼"></a><p>실제 세 번째 운동 저장 후 평점 창을 닫고, 재실행 후 네 번째 운동에도 다시 나타나지 않는 것을 확인했다.</p></article>
+<article><h2>iPad Pro 13형</h2><a href="ipad-native-review-ko.png"><img src="ipad-native-review-ko.png" alt="iPad Pro 13형 실제 Apple StoreKit 평가 창과 다섯 별점 버튼"></a><p>세 번째 운동 저장 후 창이 가운데 표시되고 정상적으로 닫혔다. 별도 동일 버전 요청 이력에서 실제 운동 저장 후 재표시되지 않았다.</p></article>
+<article><h2>iPhone Duo 접힘</h2><a href="duo-folded-native-review-ko.png"><img src="duo-folded-native-review-ko.png" alt="iPhone Duo 접힘 실제 Apple StoreKit 평가 창과 다섯 별점 버튼"></a><p>외부 LCD가 활성화된 세로 화면이다. 실제 창 표시·닫기와 동일 버전 재요청 제한을 각각 통과했다.</p></article>
+<article><h2>iPhone Duo 펼침</h2><a href="duo-unfolded-native-review-ko.png"><img src="duo-unfolded-native-review-ko.png" alt="iPhone Duo 펼침 실제 Apple StoreKit 평가 창과 다섯 별점 버튼"></a><p>내부 LCD가 활성화된 가로 화면이다. 실제 창 표시·닫기와 동일 버전 재요청 제한을 각각 통과했다.</p></article>
+</section>
+<p><a href="evidence.json">실행 결과와 캡처 출처</a> · <a href="../../../layout-map/app-store-rating-proposal.html">승인된 시안</a> · <a href="iphone-native-review-ko.png">초기 실제 세 회 운동 저장 캡처</a></p>
+</main></body></html>

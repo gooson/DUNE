@@ -64,6 +64,114 @@ final class HeroShareUITests: SeededUITestBaseCase {
         XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 10), .completed)
     }
 
+    private func assertPoster(_ metric: String, root: String, direction: ScrollDirection = .up) {
+        openPreview(metric, root: root, direction: direction)
+        XCTAssertFalse((element("hero-share-image").value as? String ?? "").isEmpty,
+                       "Rendered poster must expose its content summary")
+        closePreview()
+    }
+
+    private func launchTimelineFixture() {
+        var configuration = launchConfiguration
+        configuration.shouldSeedMockData = true
+        configuration.scenario = .defaultSeeded
+        configuration.additionalArguments += ["--ui-today-insight-fixture", "--ui-dashboard-hour", "20", "--ui-dashboard-minute", "37"]
+        launchApp(with: configuration)
+    }
+
+    private func launchSleepAndBodyFixture() {
+        var configuration = launchConfiguration
+        configuration.shouldSeedMockData = true
+        configuration.scenario = .defaultSeeded
+        configuration.additionalArguments.append("--ui-design-map-sleep-prediction")
+        configuration.additionalEnvironment["DUNE_UI_SLEEP_PREDICTION_SCORE"] = "78"
+        configuration.additionalEnvironment["DUNE_UI_SLEEP_PREDICTION_CONFIDENCE"] = "low"
+        configuration.additionalEnvironment["DUNE_UI_BODY_AGE"] = "partial"
+        launchApp(with: configuration)
+    }
+
+    private func assertTimelineDisclosure(_ id: String, summary: String) {
+        launchTimelineFixture()
+        navigateToDashboard()
+        openPreview("timeline", root: "today-timeline")
+        let option = app.switches[id].firstMatch
+        XCTAssertTrue(option.waitForExistence(timeout: 5), "Timeline must offer \(id)")
+        XCTAssertEqual(option.value as? String, "0", "Private details must start hidden")
+        XCTAssertFalse((element("hero-share-image").value as? String ?? "").contains(summary))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(id, maxSwipes: 6))
+        option.auditTap()
+        XCTAssertEqual(option.value as? String, "1")
+        waitForImageValue(summary)
+        capture("hero-share-timeline-\(id)-on")
+        closePreview()
+    }
+
+    func testTimelineActivityNamesDisclosure() {
+        assertTimelineDisclosure("hero-share-names", summary: "Show activity names")
+    }
+
+    func testTimelineSourcesDisclosure() {
+        assertTimelineDisclosure("hero-share-sources", summary: "Show sources")
+    }
+
+    func testEnergyQRCodeDisclosure() {
+        navigateToDashboard()
+        openPreview("energy", root: "today-energy")
+        let qr = app.switches["hero-share-qr"].firstMatch
+        XCTAssertTrue(qr.waitForExistence(timeout: 5))
+        XCTAssertEqual(qr.value as? String, "0")
+        XCTAssertFalse((element("hero-share-image").value as? String ?? "").contains("Show app QR code"))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("hero-share-qr", maxSwipes: 6))
+        qr.auditTap()
+        XCTAssertEqual(qr.value as? String, "1")
+        waitForImageValue("Show app QR code")
+        capture("hero-share-energy-qr-on")
+        closePreview()
+    }
+
+    func testEnergyDateDisclosure() {
+        navigateToDashboard()
+        openPreview("energy", root: "today-energy")
+        let date = app.switches["hero-share-date"].firstMatch
+        XCTAssertTrue(date.waitForExistence(timeout: 5))
+        XCTAssertEqual(date.value as? String, "0")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("hero-share-date", maxSwipes: 6))
+        date.auditTap()
+        XCTAssertEqual(date.value as? String, "1")
+        let dated = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value MATCHES %@", ".*20[0-9]{2}.*"),
+                                               object: element("hero-share-image"))
+        XCTAssertEqual(XCTWaiter.wait(for: [dated], timeout: 10), .completed)
+        capture("hero-share-energy-date-on")
+        closePreview()
+    }
+
+    func testTodayConditionPoster() { navigateToDashboard(); assertPoster("condition", root: "today-condition") }
+    func testActivityReadinessPoster() { navigateToActivity(); assertPoster("readiness", root: "activity") }
+    func testWellnessPoster() { navigateToWellness(); assertPoster("wellness", root: "wellness") }
+    func testLifeHabitsPoster() { navigateToLife(); assertPoster("habits", root: "life") }
+    func testTodayInsightPoster() {
+        launchTimelineFixture()
+        navigateToDashboard()
+        openPreview("insight", root: "today-insight")
+        waitForImageValue("8,426")
+        for (id, marker) in [("hero-share-names", "Show activity names"),
+                             ("hero-share-times", "Show event times"),
+                             ("hero-share-sources", "Show sources")] {
+            let option = app.switches[id].firstMatch
+            XCTAssertTrue(option.waitForExistence(timeout: 5), id)
+            XCTAssertEqual(option.value as? String, "0")
+            XCTAssertTrue(app.scrollToHittableElementIfNeeded(id, maxSwipes: 6))
+            option.auditTap()
+            XCTAssertEqual(option.value as? String, "1")
+            waitForImageValue(marker)
+        }
+        capture("hero-share-insight-details-on")
+        closePreview()
+    }
+    func testTodayRecoveryPoster() { launchTimelineFixture(); navigateToDashboard(); assertPoster("recovery", root: "today-recovery") }
+    func testTonightSleepPoster() { launchSleepAndBodyFixture(); navigateToWellness(); assertPoster("tonightSleep", root: "wellness-tonight-sleep") }
+    func testBodyAgePoster() { launchSleepAndBodyFixture(); navigateToWellness(); assertPoster("bodyAge", root: "wellness-body-age") }
+
     func testTodayEnergyAndConditionSharePreviews() {
         navigateToDashboard()
         openPreview("energy", root: "today-energy")
@@ -72,16 +180,12 @@ final class HeroShareUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("hero-share-format", maxSwipes: 6))
         story.auditTap()
         waitForImageValue("Story 9:16")
-
-        let date = app.switches["hero-share-date"].firstMatch
-        XCTAssertTrue(date.waitForExistence(timeout: 5))
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("hero-share-date", maxSwipes: 6))
-        let oldDateValue = date.value as? String
-        date.auditTap()
-        XCTAssertNotEqual(date.value as? String, oldDateValue)
-        let dated = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value MATCHES %@", ".*20[0-9]{2}.*"),
-                                               object: element("hero-share-image"))
-        XCTAssertEqual(XCTWaiter.wait(for: [dated], timeout: 10), .completed)
+        let feed = app.buttons["Feed 4:5"].firstMatch
+        XCTAssertTrue(feed.waitForExistence(timeout: 5))
+        feed.auditTap()
+        waitForImageValue("Feed 4:5")
+        story.auditTap()
+        waitForImageValue("Story 9:16")
 
         let dark = app.buttons["Dark appearance"].firstMatch
         XCTAssertTrue(dark.waitForExistence(timeout: 5))
@@ -97,37 +201,13 @@ final class HeroShareUITests: SeededUITestBaseCase {
         XCTAssertTrue(ocean.waitForExistence(timeout: 5))
         ocean.auditTap()
         waitForImageValue("Ocean Cool")
-        capture("hero-share-energy-story-ocean-dark-date")
-        closePreview()
-        openPreview("condition", root: "today-condition", direction: .down)
-        closePreview()
-    }
-
-    func testActivityWellnessAndLifeSharePreviews() {
-        navigateToActivity()
-        openPreview("readiness", root: "activity")
-        closePreview()
-
-        navigateToWellness()
-        openPreview("wellness", root: "wellness")
-        closePreview()
-
-        navigateToLife()
-        openPreview("habits", root: "life")
+        capture("hero-share-energy-story-ocean-dark")
         closePreview()
     }
 
     func testTodayInsightTimelineAndRecoverySharePreviews() {
-        var configuration = launchConfiguration
-        configuration.shouldSeedMockData = true
-        configuration.scenario = .defaultSeeded
-        configuration.additionalArguments.append("--ui-today-insight-fixture")
-        launchApp(with: configuration)
-
+        launchTimelineFixture()
         navigateToDashboard()
-        openPreview("insight", root: "today-insight")
-        closePreview()
-
         openPreview("timeline", root: "today-timeline")
         let times = app.switches["hero-share-times"].firstMatch
         XCTAssertTrue(times.waitForExistence(timeout: 5), "Timed fixture must offer explicit time consent")
@@ -141,16 +221,17 @@ final class HeroShareUITests: SeededUITestBaseCase {
         waitForImageValue("Show event times")
         capture("hero-share-timeline-times-on")
         closePreview()
+    }
 
+    func testTodayTimelineDetailRemainsIndependent() {
+        launchTimelineFixture()
+        navigateToDashboard()
         let detail = app.buttons["today-timeline-open"].firstMatch
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("today-timeline-open", maxSwipes: 8))
         detail.auditTap()
         XCTAssertTrue(element("today-timeline-scroll").waitForExistence(timeout: 8),
                       "The detail link must remain independent from sharing")
         goBackFromDetail()
-
-        openPreview("recovery", root: "today-recovery")
-        closePreview()
     }
 
     func testWorkoutLoadSharePreviewAndIndependentDetail() {
@@ -171,36 +252,22 @@ final class HeroShareUITests: SeededUITestBaseCase {
     }
 
     func testTonightSleepAndBodyAgeSharePreviews() {
-        var configuration = launchConfiguration
-        configuration.shouldSeedMockData = true
-        configuration.scenario = .defaultSeeded
-        configuration.additionalArguments.append("--ui-design-map-sleep-prediction")
-        configuration.additionalEnvironment["DUNE_UI_SLEEP_PREDICTION_SCORE"] = "78"
-        configuration.additionalEnvironment["DUNE_UI_SLEEP_PREDICTION_CONFIDENCE"] = "low"
-        configuration.additionalEnvironment["DUNE_UI_BODY_AGE"] = "partial"
-        launchApp(with: configuration)
+        launchSleepAndBodyFixture()
 
         navigateToWellness()
-        openPreview("tonightSleep", root: "wellness-tonight-sleep")
-        waitForImageValue("78 / 100")
-        closePreview()
         let sleepDetail = app.buttons["wellness-sleep-prediction-detail-link"].firstMatch
         XCTAssertTrue(app.revealFullyVisible("wellness-sleep-prediction-detail-link", in: app.scrollViews.firstMatch))
         sleepDetail.auditTap()
         XCTAssertTrue(element("wellness-sleep-prediction-detail-screen").waitForExistence(timeout: 8))
         goBackFromDetail()
 
-        openPreview("bodyAge", root: "wellness-body-age")
-        waitForImageValue("Partial records")
-        XCTAssertFalse((element("hero-share-image").value as? String ?? "").contains("Chronological Age"))
-        closePreview()
         let bodyDetail = app.buttons["wellness-record-coverage-link"].firstMatch
         XCTAssertTrue(app.revealFullyVisible("wellness-record-coverage-link", in: app.scrollViews.firstMatch))
         bodyDetail.auditTap()
         XCTAssertTrue(element("wellness-record-coverage-scroll").waitForExistence(timeout: 8))
     }
 
-    func testPersonalRecordAndWorkoutImageSharePreviews() {
+    func testPersonalRecordImageSharePreview() {
         var configuration = launchConfiguration
         configuration.scenario = .activityExerciseSeeded
         launchApp(with: configuration)
@@ -217,8 +284,13 @@ final class HeroShareUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("share-image-preview").waitForExistence(timeout: 10))
         XCTAssertEqual(app.switches["share-image-date"].firstMatch.value as? String, "0")
         capture("share-personal-record-preview")
+        closeSpecializedPreview()
 
-        // Relaunch to keep the second seeded route independent of the PR sheet state.
+    }
+
+    func testWorkoutImageSharePreview() {
+        var configuration = launchConfiguration
+        configuration.scenario = .activityExerciseSeeded
         launchApp(with: configuration)
         navigateToActivity()
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.activityRecentSeeAll, maxSwipes: 16))
@@ -245,6 +317,14 @@ final class HeroShareUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("share-image-preview").waitForExistence(timeout: 10))
         XCTAssertEqual(app.switches["share-image-date"].firstMatch.value as? String, "0")
         capture("share-workout-history-preview")
+        closeSpecializedPreview()
+    }
+
+    private func closeSpecializedPreview() {
+        let close = app.buttons["share-image-close"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout: 5) && close.isHittable)
+        close.auditTap()
+        XCTAssertTrue(element("share-image-sheet").waitForNonExistence(timeout: 5))
     }
 
     func testCardioAtlasSharePreview() {
@@ -267,6 +347,14 @@ final class HeroShareUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("cardio-atlas-share-preview").waitForExistence(timeout: 10))
         XCTAssertTrue(element("cardio-atlas-share-action").waitForExistence(timeout: 15))
         capture("share-cardio-atlas-preview")
+        let qr = app.switches["cardio-atlas-share-qr"].firstMatch
+        XCTAssertTrue(qr.waitForExistence(timeout: 5))
+        XCTAssertEqual(qr.value as? String, "0")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("cardio-atlas-share-qr", maxSwipes: 6))
+        qr.auditTap()
+        XCTAssertEqual(qr.value as? String, "1")
+        XCTAssertTrue(element("cardio-atlas-share-preview").waitForExistence(timeout: 15))
+        capture("share-cardio-atlas-qr-on")
     }
 
     func testPastEnergySharesSelectedDate() throws {

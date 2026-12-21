@@ -99,8 +99,7 @@ struct ExerciseDefaultsListView: View {
 
     private func exerciseRow(exercise: ExerciseDefinition, record: ExerciseDefaultRecord?) -> some View {
         HStack(spacing: DS.Spacing.md) {
-            Image(systemName: exercise.resolvedActivityType.iconName)
-                .font(.system(size: 18, weight: .medium))
+            WorkoutSymbolView(symbol: exercise.workoutSymbol, size: 28)
                 .foregroundStyle(theme.accentColor)
                 .frame(width: 28, height: 28)
                 .background(theme.accentColor.opacity(0.10), in: RoundedRectangle(cornerRadius: DS.Radius.sm))

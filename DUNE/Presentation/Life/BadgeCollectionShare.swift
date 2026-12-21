@@ -96,10 +96,10 @@ struct BadgeCollectionShare: Identifiable {
     static func displayLimit(for format: HeroShareFormat) -> Int { format == .story ? 9 : 6 }
 
     @MainActor
-    func render(format: HeroShareFormat, theme: AppTheme, scheme: ColorScheme, showsDate: Bool) -> UIImage? {
+    func render(format: HeroShareFormat, theme: AppTheme, scheme: ColorScheme, showsDate: Bool, showsQR: Bool = false) -> UIImage? {
         guard !items.isEmpty else { return nil }
         let poster = BadgeCollectionSharePoster(collection: self, format: format,
-                                                theme: theme, scheme: scheme, showsDate: showsDate)
+                                                theme: theme, scheme: scheme, showsDate: showsDate, showsQR: showsQR)
         let renderer = ImageRenderer(content: poster)
         renderer.proposedSize = ProposedViewSize(format.size)
         renderer.scale = 3
@@ -113,6 +113,7 @@ private struct BadgeCollectionSharePoster: View {
     let theme: AppTheme
     let scheme: ColorScheme
     let showsDate: Bool
+    let showsQR: Bool
 
     private var style: SocialShareCardStyle { .init(theme: theme, scheme: scheme) }
     private var isStory: Bool { format == .story }
@@ -133,6 +134,16 @@ private struct BadgeCollectionSharePoster: View {
                 badgeGrid
             }
             Spacer(minLength: 0)
+            if showsQR, let qr = UIImage(named: "HeroShareStoreQR") {
+                HStack(spacing: 10) {
+                    Text("DUNE on the App Store")
+                        .font(.system(size: 11, weight: .semibold))
+                    Spacer()
+                    Image(uiImage: qr).resizable().interpolation(.none)
+                        .frame(width: 50, height: 50)
+                }
+                .foregroundStyle(style.ink)
+            }
             if showsDate, collection.items.count > 1, let date = collection.displayedDate {
                 VStack(spacing: 2) {
                     Text(date, format: .dateTime.year().month(.abbreviated).day())
@@ -143,14 +154,23 @@ private struct BadgeCollectionSharePoster: View {
         .padding(24)
         .frame(width: format.size.width, height: format.size.height)
         .foregroundStyle(style.ink)
-        .background { style.background }
+        .background(alignment: .top) {
+            ZStack(alignment: .top) {
+                style.background
+                style.artwork(.life, height: isStory ? 275 : 210)
+            }
+        }
         .environment(\.colorScheme, scheme)
         .environment(\.appTheme, theme)
     }
 
     private func singleBadge(_ item: BadgeShareItem, metric: BadgeShareMetric?) -> some View {
-        let artworkSize: CGFloat = isStory ? 264 : (metric == nil ? 215 : 160)
-        return VStack(spacing: isStory ? 18 : (metric == nil ? 12 : 6)) {
+        let artworkSize: CGFloat = if showsQR {
+            isStory ? (metric == nil ? 240 : 206) : (metric == nil ? 185 : 128)
+        } else {
+            isStory ? 264 : (metric == nil ? 215 : 160)
+        }
+        return VStack(spacing: isStory ? (showsQR ? 10 : 18) : (metric == nil ? 12 : 6)) {
             Text(verbatim: item.subtitle).font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(style.accent).multilineTextAlignment(.center).lineLimit(2)
             artwork(item)
@@ -234,8 +254,9 @@ private struct BadgeCollectionSharePoster: View {
     }
 
     private func badgeTile(_ item: BadgeShareItem, metric: BadgeShareMetric?) -> some View {
-        VStack(spacing: 4) {
-            artwork(item).frame(width: isStory ? 83 : 74, height: isStory ? 83 : 74)
+        let artworkSize: CGFloat = showsQR ? (isStory ? 75 : 65) : (isStory ? 83 : 74)
+        return VStack(spacing: 4) {
+            artwork(item).frame(width: artworkSize, height: artworkSize)
             if let value = metric?.currentValue {
                 Text(verbatim: (metric?.recentStairLabel.map { $0 + " · " } ?? "") + value).font(.system(size: 11, weight: .bold, design: .rounded))
                     .foregroundStyle(style.accent).lineLimit(1).minimumScaleFactor(0.65)

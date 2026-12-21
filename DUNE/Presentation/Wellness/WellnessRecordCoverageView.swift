@@ -1169,7 +1169,7 @@ extension HeroShareSnapshot {
         let observedDays = result.days.filter {
             $0.restingBPM != nil || $0.sleepMinutes != nil || $0.zoneMinutes != nil || $0.strengthMinutes != nil
         }.count
-        return Self(metric: .bodyAge, value: estimate, total: nil, date: day,
+        var snapshot = Self(metric: .bodyAge, value: estimate, total: nil, date: day,
                     evidence: .facts([
                         Fact(title: String(localized: "14 completed days"),
                              value: "\(observedDays.formatted()) / \(WellnessBodyAgeExperiment.dayCount.formatted())"),
@@ -1178,5 +1178,7 @@ extension HeroShareSnapshot {
                     unit: String(localized: "years"),
                     status: result.isPartial ? String(localized: "Partial DUNE Estimate") : String(localized: "DUNE Estimate"),
                     footerNote: String(localized: "Beta"), isPartial: result.isPartial)
+        snapshot.bodyAgeCoverageCount = min(observedDays, WellnessBodyAgeExperiment.dayCount)
+        return snapshot
     }
 }

@@ -1,0 +1,724 @@
+<!doctype html>
+<!--
+---
+tags: [design, share, today, prototype]
+date: 2026-12-21
+category: plan
+status: draft
+---
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>DUNE · 공유 이미지 시안</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color-scheme:dark;color:#fff8ed;background:#111112;--fog:#bab5b0;--accent:#ffac8e;--line:#fff2de20;word-break:keep-all}
+*{box-sizing:border-box}
+body,p,h1,h2,h3,figure{margin:0}
+body{background:radial-gradient(ellipse 70% 700px at 20% 0,#39272890,transparent),#111112;min-height:100vh}
+main{max-width:1340px;margin:auto;padding:0 clamp(16px,4vw,66px) 48px}
+header,nav,.row,.item,.toolbar,.seg,.brand,.label,.meta,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,.item,.label,.meta,footer{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:740;letter-spacing:.2em;font-size:18px;gap:9px}
+.brand img{width:30px;border-radius:9px}
+.brand b{font-size:15px;letter-spacing:-.035em;border-left:1px solid #fff3;padding-left:16px;margin-left:5px}
+a,button,select{font:inherit;color:inherit;cursor:pointer}
+button,select,a.action{border:0;border-radius:26px;background:transparent;font-weight:560;min-height:44px;padding:0 16px;font-size:14px}
+button:hover,a:hover{filter:brightness(1.17)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #8dceff;outline-offset:3px}
+nav,.seg{gap:2px;background:#ffffff0a;border:1px solid var(--line);border-radius:30px;padding:3px;color:var(--fog)}
+[aria-pressed=true]{background:#fff4e7;color:#282224}
+h1{font-size:clamp(24px,2.5vw,36px);letter-spacing:-.045em;line-height:1.25}
+h2{font-size:19px;letter-spacing:-.03em}
+p,small,.meta,footer{font-size:14px;line-height:1.55;color:var(--fog)}
+.row{margin:28px 0 22px;gap:18px}
+.row p{margin-top:7px}
+.toolbar{gap:8px}
+select,.btn{background:#252426;border:1px solid var(--line);max-width:100%}
+.btn[aria-pressed=true]{color:var(--accent);border-color:#ffac8e70}
+select{appearance:none;padding:0 33px 0 14px;background:#252426 url("data:image/svg+xml,%3Csvg width='14' height='14' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 5l5 5 5-5' stroke='%23eadac9' fill='none' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 11px center}
+.seg button{padding:0 14px}
+.pair,.compare,.grid,.edit{display:grid;gap:24px}
+.pair{grid-template-columns:minmax(0,1fr) minmax(0,.703125fr);max-width:922px;margin:auto;gap:clamp(16px,3.2vw,50px)}
+.label{padding:0 0 14px;gap:8px}
+.label small{font-variant-numeric:tabular-nums}
+.label button{color:var(--accent);padding:0 3px}
+.card{display:block;width:100%;border-radius:17px;overflow:hidden;box-shadow:0 10px 26px #0003,0 0 0 1px #fff2;padding:0;position:relative}
+canvas{display:block;width:100%;height:auto}
+.card:hover{filter:brightness(1.05);box-shadow:0 0 0 2px var(--accent)}
+.meta{padding:14px 1px 16px}
+.meta strong{color:#fff6ed;font-size:16px}
+.grid .meta{display:block}
+.grid .meta strong{display:block;margin-bottom:2px}
+.grid .meta span{font-size:13px;color:#d1b89e}
+.pair.energy{grid-template-columns:repeat(2,minmax(0,1fr))}
+.energy figcaption{font-size:14px;line-height:1.55;color:var(--fog);margin-top:16px}
+.energy button[disabled]{cursor:default;filter:none;box-shadow:none}
+@media(max-width:720px){.pair.energy{grid-template-columns:minmax(0,1fr)}}
+footer{margin-top:28px;padding:20px 0 0;border-top:1px solid var(--line)}
+footer a{color:var(--accent);text-underline-offset:4px}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 22px}
+.edit{grid-template-columns:minmax(300px,1.15fr) minmax(320px,1fr);max-width:970px;margin:auto;align-items:start;gap:clamp(20px,4vw,64px)}
+.sheet{padding:22px 24px;border-radius:26px;background:linear-gradient(#2c2929,#222123);border:1px solid var(--line);box-shadow:0 12px 28px #0002;min-width:0}
+.item{border-bottom:1px solid var(--line);padding:8px 0;min-height:56px;font-size:15px}
+.item .seg{background:#1114}
+.item input{appearance:none;width:46px;height:28px;border-radius:20px;background:#5c5756;padding:3px;margin:0;cursor:pointer}
+.item input:after{content:"";display:block;width:22px;height:22px;border-radius:50%;background:white;box-shadow:0 2px 3px #0004}
+.item input:checked{background:#c25c46}
+.item input:checked:after{margin-left:auto}
+.item:has(input){cursor:pointer}
+.sheet h2{margin:0 0 8px}
+.sheet p{margin:16px 0}
+.primary{width:100%;border-radius:26px;background:#ffb095;color:#32170d;min-height:52px;font-size:16px;font-weight:700}
+.primary:disabled{opacity:.45;cursor:default}
+#proof{max-width:100%;margin:auto}
+#proof.story{max-width:364px}
+#proof .card{border-radius:4px}
+.unavailable{background:#ffffff08;border-radius:20px;text-align:center;padding:20% 16px}
+.unavailable p{margin-top:8px}
+.compare{grid-template-columns:1fr 1fr 1.32fr;max-width:1080px;margin:auto;align-items:start}
+.compare img{display:block;width:100%;border-radius:18px}
+.compare.story{grid-template-columns:1fr 1fr 1.05fr}
+.compare p{padding-top:12px}
+.compare button:has(img){padding:0;width:100%}
+dialog{padding:0;border:none;background:#181718;max-width:96vw;max-height:96dvh;border-radius:16px}
+dialog img,dialog canvas{display:block;width:auto;max-width:96vw;max-height:84dvh;margin:auto}
+dialog::backdrop{background:#000d}
+dialog .item{justify-content:center;padding:6px 12px;border:0}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){
+ .edit,.pair{grid-template-columns:minmax(0,1fr);max-width:464px;gap:16px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+ nav{display:grid;grid-template-columns:repeat(4,1fr);width:100%;border-radius:15px}
+ nav button{padding:0 2px;font-size:13px;border-radius:12px}
+ .compare,.compare.story{grid-template-columns:1fr 1fr;gap:12px}
+ .compare figure:last-child{grid-column:1 / -1}
+ .sheet{padding:17px}.label{padding-bottom:9px}
+ .row{margin:18px 0 14px}.meta{font-size:13px}
+ .pair figure{margin:auto;width:100%}
+ .pair figure:last-child,.compare.story figure:last-child{max-width:356px;margin:auto}
+}
+@media(max-width:480px){
+ .grid{grid-template-columns:minmax(0,1fr)}.item{gap:6px}
+ .seg button,.btn{padding:0 10px;font-size:13px}
+ select{max-width:100%;min-width:0}
+ .item:has(.seg){justify-content:center}.item .seg{flex:auto}.item .seg button{flex:auto}
+ .brand b{font-size:14px}.toolbar{gap:6px}
+ h2{font-size:17px}p,footer,small{font-size:13px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><img alt="" id="logo">DUNE <b>공유 이미지 시안</b></div><nav aria-label="시안 보기"></nav></header>
+<div id="content"></div>
+<footer><span id="source"></span><span id="links"></span></footer>
+</main>
+<dialog><div id="zoom"></div><div class="item"><button class="btn" data-close>닫기</button></div></dialog>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const root = '../../../DUNE/Resources/';
+const assets = root+'Assets.xcassets/';
+const art = root+'ArtistEditions/';
+const captures = '../phone-design-map/actual/unified-share-2026-12-18/iphone/';
+const pictures = {
+  logo:assets+'HeroShareAppIcon.imageset/Icon.png', qr:assets+'HeroShareStoreQR.imageset/QRCode.png',
+  evening:assets+'TodayInsightEvening.imageset/landscape.jpg',
+  morning:assets+'TodayInsightMorning.imageset/landscape.jpg',
+  night:assets+'TodayInsightNight.imageset/landscape.jpg',
+  nightLight:assets+'TodayInsightNight.imageset/landscape-light.jpg',
+  running:assets+'SeasonalMissionBadges/SeasonalMission-running-day.imageset/badge.png',
+  earth:assets+'SeasonalMissionBadges/SeasonalMission-earth-day.imageset/badge.png',
+  sleep:assets+'SeasonalMissionBadges/SeasonalMission-sleep-day.imageset/badge.png',
+  home:captures+'today-insight-root.png',day:captures+'today-timeline-root.png',
+  beforeInsight:captures+'insight-preview.png',beforeTimeline:captures+'timeline-preview.png'
+};
+const themes = {
+
+  desertWarm: ["Desert Warm", "#26201d", "#fff2e1", "#edb475", "#faf2e5", "#3a2c24", "#87502f"],
+  oceanCool: ["Ocean Cool", "#101e28", "#edf8f5", "#83d6e1", "#edf7f7", "#1a3541", "#13667b"],
+  forestGreen: ["Forest Green", "#172720", "#f3f4e7", "#a8cda8", "#f1f2e6", "#223d31", "#376348"],
+  sakuraCalm: ["Sakura Calm", "#2b2029", "#fff2ec", "#eeb1bd", "#fcf1ed", "#4a313d", "#944b62"],
+  arcticDawn: ["Arctic Dawn", "#142235", "#edf7ff", "#91dcd4", "#eaf3f7", "#233d54", "#39677f"],
+  solarPop: ["Solar Pop", "#2c2524", "#fff3d8", "#edb477", "#fcf1dc", "#473124", "#934a27"],
+  contourAtlas: ["컨투어 아틀라스", "#262a22", "#f3f0d9", "#c3d18f", "#f0efdf", "#374035", "#526638"],
+  waterLilies: ["수련", "#202b31", "#edf3ef", "#b8bddf", "#eaf1ec", "#2c474a", "#4e667e"],
+  patisserie: ["파티스리", "#2b2832", "#fff1dd", "#e9b2bc", "#fbf1e6", "#463341", "#855161"],
+  crimsonWake: ["붉은 항적", "#101D27", "#F4EEE3", "#E9ABA1", "#F2EFE9", "#17232C", "#793239"],
+  quietHand: ["정적을 가르는 손", "#191411", "#F0ECE3", "#E9ABA1", "#F2EFE9", "#241D1A", "#793338"],
+  redBreath: ["붉은 호흡", "#252321", "#F6EEE3", "#FF7C6B", "#F3EDE2", "#24211E", "#BA3026"],
+};
+Object.keys(themes).forEach(id=>pictures[id]=art+id+'.jpg');
+for(const tab of ['','-activity','-wellness','-life']) for(const mode of ['','-dark']){
+  const id = 'redBreath'+tab+mode;
+  pictures[id]=art+id+'.jpg';
+}
+const data = {
+  private:false, date:'10월 18일', checked:'19:10', now:'19:12', steps:'12,480',
+  workouts:[['레그 프레스',12,''],['케이블 로우',15,'16:20'],['달리기',55,'16:40']]
+};
+const bundled = null;
+const cards = {
+  insight:['오늘 인사이트','Today'],timeline:['하루 타임라인','Today'],energy:['에너지 잔량','Today'],
+  condition:['컨디션','Today'],recovery:['회복과 수면','Today'],readiness:['운동 준비도','Activity'],
+  workoutLoad:['오늘 운동량','Activity'],wellness:['웰니스','Wellness'],tonightSleep:['오늘 밤 수면','Wellness'],
+  bodyAge:['신체 나이','Wellness'],habits:['오늘 습관','Life'],badges:['배지 컬렉션','Life'],
+  workout:['운동 기록','운동'],pr:['개인 기록','운동'],atlas:['유산소 아틀라스','운동']
+};
+const signatures = {
+  insight:'시간대별 풍경 · 운동 비중 막대',timeline:'24시간 시계 · 시각을 끄면 기록 구성',
+  energy:'잔량에 맞춰 채운 배터리 · 추세선',condition:'컨디션 점수 링 · 7일 추세선',
+  recovery:'침대 · 수면 부족 링 · 7일 막대',readiness:'준비도 링 · 항목별 점수 막대',
+  workoutLoad:'파형 · 권장 구간과 현재 운동량',wellness:'웰니스 링 · 항목별 점수 막대',
+  tonightSleep:'달과 별 · 예상 점수 막대',bodyAge:'추정 나이와 베타 표시 · 14칸은 제안',
+  habits:'완료 비율 링 · 익명 체크 칸',badges:'획득한 배지 원화',
+  workout:'종목 아이콘 · 세트별 기록',pr:'트로피와 기록 유형 · 비교 막대는 제안',
+  atlas:'달리기 아이콘 · 경로는 선택 시 표시'
+};
+const byTab={Today:'',Activity:'-activity',Wellness:'-wellness',Life:'-life','운동':'-activity'};
+const images={};
+const demoDate = '10월 18일';
+const presets = {
+  view:'pair', card:'insight', format:'feed', theme:'redBreath', mode:'dark', focus:'activity',
+  details:false, times:false, date:false, qr:false, missing:false, heart:false, route:false, pace:true,
+  weather:true, single:false, style:'record',mix:true
+};
+const state={...presets};
+const views={pair:'대표 시안',compare:'기존과 비교',edit:'이미지 편집',gallery:'15종 보기'};
+const formats={feed:'피드 4:5',story:'스토리 9:16'};
+const modes={dark:'다크',light:'라이트'};
+const focuses={activity:'하루 활동',workout:'운동 한 건',sleep:'지난 수면'};
+const styles={record:'기록',poster:'포스터'};
+const options={view:views,card:cards,theme:themes,mode:modes,format:formats,focus:focuses,style:styles};
+function readLocation(){
+  Object.assign(state,presets);
+  const query = new URLSearchParams(location.hash.slice(1)||location.search);
+  for(const [k,v] of query) {
+    if(Object.hasOwn(options,k)&&Object.hasOwn(options[k],v)) state[k]=v;
+    if(typeof presets[k]==='boolean')state[k]=v==='1';
+  }
+  if(query.has('card')&&!query.has('view'))state.view='edit';
+}
+function go(changes){
+  const query=new URLSearchParams();
+  Object.assign(state,changes);
+  for(const [k,v] of Object.entries(state)) if(k==='view'||v!==presets[k])query.set(k,typeof v==='boolean'?Number(v):v);
+  if(location.hash!=='#'+query)location.hash=query.toString();
+  else render();
+}
+function minutes(n){
+  return [Math.floor(n/60)?Math.floor(n/60)+'시간':'',n%60?n%60+'분':''].filter(Boolean).join(' ');
+}
+const total=data.workouts.reduce((a,d)=>a+d[1],0);
+const iconPaths={
+  strength:'M3 8v8m3-11v14m12-14v14m3-11v8M6 12h12',
+  trophy:'M6 3h12v5a6 6 0 0 1-12 0zM6 5H2q0 7 5 6m11-6h4q0 7-5 6M12 14v5m-5 2h10M9 19h6',
+  waveform:'M2 10v4m4-8v12m4-16v20m4-15v10m4-13v16m4-10v4',
+  bed:'M2 6v14m0-5h20v5M5 12h4V9H5zM12 12V8h6q4 0 4 4z',
+  sparkle:'M13 3q0 4-4 4 4 0 4 4 0-4 4-4-4 0-4-4M20 9v5m-2.5-2.5h5',
+  run:'M14 5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 1 0 0 3M4 11l3-4h5l4 5h4M12 7l-3 6 6 3-2 6M10 14l-4 5H2',
+  moon:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z',
+  check:'M5 12l5 5 9-10',
+  steps:'M6 13c-4-1-1-10 2-10s4 5 2 10zM6 16h4v2a2 2 0 0 1-4 0zM14 10c-2-7 0-9 2-9s5 5 3 9zM15 13h4v2a2 2 0 0 1-4 0z'
+};
+// Draw once at 3×. The preview and the downloaded PNG share the exact same pixels.
+function draw(canvas,s,previousEnergy=false){
+  const id=s.card, story=s.format==='story', light=s.mode==='light', h=story?640:450;
+  const [title,tab]=cards[id], t=themes[s.theme], [bg,ink,accent]=t.slice(light?4:1);
+  const c=canvas.getContext('2d');
+  const muted=ink+'c5',rule=ink+'26',sea=light?'#236966':'#94d6cf',gold=light?'#975723':'#fcc084',lilac=light?'#695490':'#c2b4f0';
+  const shades=[gold,accent,sea];
+  const result=[];
+  canvas.width=1080;canvas.height=3*h;c.scale(3,3);
+  const txt=(v,x,y,size=13,weight=550,color=ink,align='left',width=316)=>{
+    c.fillStyle=color;c.textAlign=align;
+    c.font=weight+' '+size+'px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif';
+    c.fillText(v,x,y,width);
+    result.push(v);
+    return Math.min(width,c.measureText(v).width);
+  };
+  const box=(x,y,w,height,r,fill)=>{
+    c.fillStyle=fill;c.beginPath();c.roundRect(x,y,w,height,r);c.fill();
+  };
+  function line(x,y,X,Y,color=rule,w=.7){
+    c.strokeStyle=color;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke();
+  }
+  function arc(x,y,r,from,to,color,w){
+    c.strokeStyle=color;c.lineWidth=w;c.beginPath();c.arc(x,y,r,Math.PI*2*from,Math.PI*2*to);c.stroke();
+  }
+  function dot(x,y,r,color){box(x-r,y-r,2*r,2*r,r,color)}
+  function icon(name,x,y,color,size=19){
+    c.save();c.translate(x-size/2,y-size/2);c.scale(size/24,size/24);
+    c.lineCap='round';c.lineJoin='round';c.strokeStyle=color;c.lineWidth=2;c.stroke(new Path2D(iconPaths[name]));c.restore();
+  }
+  function gradient(x,y,X,Y,stops){
+    const g=c.createLinearGradient(x,y,X,Y);stops.forEach(([a,b])=>g.addColorStop(a,b));return g;
+  }
+  function number(v,unit,x,y,size=60){
+    const w=txt(v,x,y,size,705,ink);
+    if(unit)txt(unit,x+w+5,y-3,Math.max(16,size*.39),630,ink);
+  }
+  function duration(n,y){
+    let x=22;
+    for(const [v,u] of [[Math.floor(n/60),'시간'],[n%60,'분']]){
+      if(!v)continue;
+      x+=txt(v,x,y,54,710)+2;
+      x+=txt(u,x,y-3,22,645)+8;
+    }
+  }
+  function battery(percent,y){
+    const x=164,w=157,height=48;
+    c.save();
+    c.shadowColor=bg;c.shadowBlur=14;
+    box(x,y,w,height,12,bg+'ee');
+    c.shadowBlur=0;
+    box(x,y,w,height,12,gold+'18');
+    c.strokeStyle=gold;c.lineWidth=2;c.stroke();
+    box(x+w+3,y+11,14,26,7,bg);
+    box(x+w+5,y+13,10,22,5,gold);
+    box(x+5,y+5,(w-10)*percent/100,height-10,8,
+      gradient(x+5,0,x+5+(w-10)*percent/100,0,[[0,gold+'a6'],[1,gold]]));
+    c.restore();
+    result.push('배터리 '+percent+'%');
+  }
+  function ring(fraction,x,y,r,width,colors){
+    dot(x,y,r+width,bg+'be');
+    arc(x,y,r,0,1,ink+'26',width);
+    c.lineCap='round';
+    if(fraction>0)arc(x,y,r,-.25,fraction-.25,
+      gradient(x-r,y-r,x+r,y+r,[[0,colors[0]],[.55,colors[1]],[1,colors[2]]]),width);
+    c.lineCap='butt';
+  }
+  function scoreRing(value,limit=100){
+    const x=story?87:75,y=valueY-1,r=story?55:44;
+    ring(value/limit,x,y,r,story?9:8,[id==='wellness'?sea:accent,ink,gold]);
+    txt(limit===100?value:value+' / '+limit,x,y+(story?8:6),limit===100?(story?40:33):(story?26:21),730,ink,'center');
+    txt(limit===100?'100점 만점':'완료',x,y+(story?27:21),story?11:9.5,570,muted,'center');
+  }
+  const head=story?78:32;
+  const foot=story?558:422;
+  const bottom=foot-(s.qr?50:34);
+  const a=id==='insight', daily=a&&s.focus==='activity', timeline=id==='timeline';
+  const sunset=daily||timeline;
+  const date=sunset?data.date:demoDate;
+  const themed=s.theme==='redBreath'?'redBreath'+byTab[tab]+(light?'':'-dark'):s.theme;
+  const scene=daily?'evening':a&&s.focus==='sleep'?'morning':id==='recovery'||id==='tonightSleep'?'night'+(light?'Light':''):themed;
+  const height=story?288:194;
+  box(0,0,360,h,0,bg);
+  const artWidth=height*images[scene].naturalWidth/images[scene].naturalHeight;
+  const shift=scene==='evening'?(story?98:54):story?140:63;
+  const artX=360-artWidth+shift, floor=bg+'00';
+  c.drawImage(images[scene],artX,0,artWidth,height);
+  if(artX>0)box(artX-1,0,90,height,0,gradient(artX,0,artX+89,0,[[0,bg],[1,floor]]));
+  box(0,0,360,height,0,gradient(0,0,360,0,[[0,bg+'f9'],[.32,bg+'cf'],[.65,bg+'3c'],[.87,floor]]));
+  box(0,0,360,height,0,gradient(0,0,0,height,[[0,bg+'65'],[.25,floor],[.59,floor],[1,bg]]));
+  if(story)box(0,0,360,65,0,gradient(0,0,0,65,[[0,bg+'b5'],[1,floor]]));
+  c.save();c.beginPath();c.roundRect(22,head-14,19,19,5);c.clip();
+  c.drawImage(images.logo,22,head-14,19,19);c.restore();
+  txt('D U N E',47,head,12,730);
+  if(s.date){
+    box(256,head-17,82,24,12,bg+'de');
+    txt(date,297,head,12,610,ink,'center');
+  }
+  const top=head+35+(story?10:0);
+  const mark={recovery:'bed',workoutLoad:'waveform',workout:'strength',pr:'trophy',atlas:'run'}[id];
+  if(mark)icon(mark,33,top-7,id==='recovery'?lilac:id==='pr'?gold:accent,22);
+  txt(title,mark?52:22,top,19,650);
+  const valueY=top+57+(story?10:0);
+  const start=story?282:196;
+  const span=bottom-start;
+  const band=(pairs,y)=>{
+    const col=316/pairs.length;
+    pairs.forEach(([k,v],i)=>{
+      if(i)line(22+col*i,y-12,22+col*i,y+25);
+      const x=22+col*i+(i?13:0);
+      txt(k,x,y,12,530,muted);txt(v,x,y+25,19,665,ink,'left',col-15);
+    });
+  };
+  function rows(values,y= start,end=bottom){
+    const stride=(end-y)/values.length;
+    values.forEach(([key,val,color],i)=>{
+      const Y=y+stride*i;
+      line(22,Y,338,Y);txt(key,22,Y+stride/2+5,15,550,muted);
+      txt(val,338,Y+stride/2+5,16,650,color||ink,'right',176);
+    });
+  }
+  function axis(points,min,max,left,right,y= start+35,end= bottom-26,bars=false){
+    const x=i=>55+i*269/(points.length-1),pos=v=>end-(v-min)/(max-min)*(end-y);
+    [min,(max+min)/2,max].forEach(v=>{
+      txt(v,43,pos(v)+3,10,520,muted,'right');line(55,pos(v),334,pos(v));
+    });
+    txt(left,51,end+20,11,550,muted);txt(right,338,end+20,11,550,muted,'right');
+    if(bars){
+      points.forEach((v,i)=>box(x(i)-6,pos(v),15,end-pos(v),5,i===6?accent:lilac+'a0'));
+    }else{
+      c.beginPath();c.moveTo(x(0),end);
+      points.forEach((v,i)=>c.lineTo(x(i),pos(v)));c.lineTo(x(points.length-1),end);
+      c.fillStyle=gradient(0,y,0,end,[[0,accent+'69'],[1,accent+'00']]);c.fill();
+      points.forEach((v,i)=>{
+        if(i)line(x(i-1),pos(points[i-1]),x(i),pos(v),accent,2.5);
+        dot(x(i),pos(v),3,accent);
+      });
+      dot(324,pos(points.at(-1)),6,ink);dot(324,pos(points.at(-1)),4,accent);
+    }
+  }
+  function meter(p,y,width=316){
+    box(22,y,width,10,5,rule);
+    if(p)box(22,y,width*p,10,5,gradient(22,0,338,0,[[0,gold],[1,accent]]));
+  }
+  if(daily){
+    duration(total,valueY);
+    const sy=valueY+(story?48:36);
+    icon('run',31,sy-5,accent,18);let x=45;
+    x+=txt('운동 3건',x,sy,15,620)+14;
+    line(x,sy-13,x,sy);icon('steps',x+20,sy-5,sea,18);txt(data.steps+'걸음',x+32,sy,15,620);
+    const barY=start+(story?16:4);
+    txt('운동별 시간',22,barY,13,590,muted);
+    if(s.times)txt(data.checked+'까지',338,barY,12,550,muted,'right');
+    let left=22;
+    data.workouts.forEach(([,n],i)=>{
+      const width=n/total*310;box(left,barY+14,width,12,4,shades[i]);left+=width+3;
+    });
+    const rowY=barY+(story?55:37), step=(bottom-rowY)/3;
+    data.workouts.forEach(([name,n],i)=>{
+      const y=rowY+step*(i+.5);
+      if(i)line(60,y-step/2,338,y-step/2);
+      dot(36,y,14,shades[i]+'23');
+      if(s.details)icon(i===2?'run':'strength',36,y,shades[i]);
+      else txt('0'+(i+1),36,y+4,12,660,shades[i],'center');
+      txt(s.details?name:'운동 '+(i+1),60,y+5,15,560);
+      txt(minutes(n),338,y+5,16,650,ink,'right');
+    });
+  }else if(timeline){
+    const y0=story?324:229;
+    const cx=story?105:91,cy=(top+y0)/2+2,r=story?81:65;
+    const angle=str=>{const [h,m]=str.split(':').map(Number);return (h*60+m)/1440-.25};
+    const polar=(v,r)=>[cx+Math.cos(v*Math.PI*2)*r,cy+Math.sin(v*Math.PI*2)*r];
+    dot(cx,cy,r+6,bg+'d9');arc(cx,cy,r+5,0,1,rule,1);
+    if(s.times){
+      for(let i=0;i<96;i++){
+        const v=i/96-.25;
+        line(...polar(v,r),...polar(v,r-(i%4?3:7)),i%4?ink+'55':muted,i%4?.7:1.2);
+      }
+      for(let i=0;i<24;i+=6)txt(String(i).padStart(2,'0'),...polar(i/24-.25,r-18).map((v,i)=>i?v+3:v),10,590,muted,'center');
+      data.workouts.forEach(([,n,time],i)=>{
+        if(!time)return;
+        arc(cx,cy,r-4,angle(time),angle(time)+n/1440,shades[i],6);
+        dot(...polar(angle(time),r-4),3.8,shades[i]);
+      });
+      line(...polar(angle(data.now),r-14),...polar(angle(data.now),r+4),accent,2.4);
+      dot(...polar(angle(data.now),r),3.6,accent);
+      txt(data.now,cx,cy+6,story?21:17,690,ink,'center');
+    }else{
+      [lilac,...shades].forEach((color,i)=>arc(cx,cy,r-5,i/4+.008,(i+1)/4-.008,color,8));
+      txt('기록',cx,cy-9,12,560,muted,'center');
+      txt('4건',cx,cy+20,26,680,ink,'center');
+    }
+    const right=story?210:185;
+    const label=(v,y,size,weight)=>{c.save();c.shadowColor=bg;c.shadowBlur=12;txt(v,right,y,size,weight);c.restore()};
+    const shade=c.createRadialGradient(right+40,cy,17,right+40,cy,98);
+    shade.addColorStop(0,bg+'ef');shade.addColorStop(1,floor);
+    box(0,0,360,h,0,shade);
+    label(s.times?'기록 4건':'운동 시간',cy-16,15,640);
+    label(s.times?'수면 1건':minutes(total),cy+11,20,690);
+    label('운동 3건',cy+35,16,615);
+    const events=[['수면',null,''],...data.workouts];
+    line(22,y0,338,y0);const step=(bottom-y0)/4;
+    events.forEach(([name,n,time],i)=>{
+      const y=y0+step*(i+.5);
+      if(i<3)line(32,y+6,32,y+step-6,rule,1.5);
+      const color=i?shades[i-1]:lilac;
+      dot(32,y,6,color+'37');dot(32,y,3,color);
+      if(s.times&&time)txt(time,49,y+5,13,620,muted);
+      const text=s.details||!i?name:'운동 '+i;
+      const source=s.details&&time;
+      txt(text,s.times?100:51,y+(source?-2:5),14.5,600,ink,'left',146);
+      if(source)txt('Apple 건강',s.times?100:51,y+12,10.5,530,muted);
+      if(n)txt(minutes(n),338,y+5,14.5,650,ink,'right');
+      else icon('moon',327,y,lilac,18);
+    });
+  }else if(a){
+    if(s.focus==='sleep'){
+      duration(451,valueY);
+      txt('지난 수면',22,valueY+28,15,600);
+      txt('평균과 비교',22,start+12,14,620,muted);
+      [['평균',427],['지난 수면',451]].forEach(([label,v],i)=>{
+        const y=start+span*(.36+i*.4);
+        txt(label,22,y,14,560);txt(minutes(v),338,y,16,630,ink,'right');
+        box(22,y+11,316*v/480,12,6,i?accent:rule);
+      });
+    }else{
+      duration(45,valueY);
+      txt('운동 시간',22,valueY+26,15,600);
+      rows([['거리','7.50 km'],['평균 페이스','6′00″ /km',accent]]);
+    }
+  }else if(id==='energy'||id==='condition'){
+    const energy=id==='energy',list=energy?[73,86,84,80,75,72,69,58,62,59,54]:[74,80,77,85,71,79,86];
+    if(energy){
+      number(list.at(-1),'%',22,valueY);
+      txt('추정 잔량',22,valueY+27,15,580);
+      if(!previousEnergy)battery(list.at(-1),valueY-43);
+    }else scoreRing(list.at(-1));
+    txt(energy?'오늘의 에너지 변화':'최근 7일 컨디션',22,start+8,14,620);
+    txt(energy?'%':'점',338,start+8,12,600,muted,'right');
+    axis(list,0,100,energy?'첫 추정':'6일 전',energy?'마지막 추정':'오늘');
+  }else if(id==='recovery'){
+    duration(438,valueY);
+    ring(84/600,288,valueY-12,25,5,[lilac,accent,gold]);
+    icon('moon',287,valueY-11,lilac,23);
+    txt('z',296,valueY-16,10,710,lilac,'center');
+    txt('지난 수면',22,valueY+27,15,580);
+    txt('수면 부족',288,valueY+32,12,650,ink,'center');
+    txt('최근 7일 수면',22,start+8,14,620);
+    txt('시간',338,start+8,12,600,muted,'right');
+    axis([7.1,6.4,8.3,6.5,6.8,7.5,7.3],0,10,'6일 전','오늘',start+26,bottom-56,true);
+    txt('추정 수면 부족',22,bottom-3,13,550,muted);txt('1시간 24분',338,bottom-3,14,660,ink,'right');
+  }else if(id==='readiness'||id==='wellness'){
+    const ready=id==='readiness',score=ready?78:83;
+    scoreRing(score);
+    const list=ready?[['HRV',74,gold],['수면',84,lilac],['회복',78,sea]]:
+      [['수면',84,lilac],['컨디션',86,accent],['신체',80,gold],['자세',82,sea]];
+    txt('항목별 점수',22,start+12,15,640);
+    txt('각 100점 만점',338,start+12,12,520,muted,'right');
+    list.forEach(([name,value,color],i)=>{
+      const y=start+24+(span-24)*(i+.5)/list.length;
+      txt(name,22,y+5,14,580);txt(value,338,y+5,16,660,ink,'right');
+      box(101,y-4,188,9,4.5,rule);box(101,y-4,188*value/100,9,4.5,color);
+    });
+  }else if(id==='workoutLoad'||id==='tonightSleep'){
+    const load=id==='workoutLoad';
+    number(load?68:82,load?'':'/ 100',22,valueY);
+    txt(load?'권장 범위 안':'예상 수면 점수',22,valueY+27,15,590);
+    const y=start+span*.32;
+    txt(load?'오늘 운동량과 권장 범위':'수면 전망',22,y-22,14,590);
+    if(load){
+      const pos=v=>22+316*v/104;
+      meter(68/104,y);
+      c.save();box(pos(45),y,pos(90)-pos(45),10,3,sea);c.clip();
+      for(let x=pos(45)-10;x<pos(90);x+=6)line(x,y+10,x+10,y,bg,1.6);
+      c.restore();box(pos(68)-3,y-7,6,24,3,bg);box(pos(68)-2,y-6,4,22,2,ink);
+      txt(45,pos(45),y+33,12,520,muted,'center');txt(90,pos(90),y+33,12,520,muted,'center');
+    }else{
+      box(256,valueY-53,68,68,19,bg+'e6');
+      box(256,valueY-53,68,68,19,lilac+'26');
+      icon('moon',288,valueY-17,lilac,39);icon('sparkle',293,valueY-26,lilac,25);
+      box(22,y,316,10,5,rule);box(22,y,316*.82,10,5,lilac);
+    }
+    txt('0',22,y+33,12,520,muted);txt(load?104:100,338,y+33,12,520,muted,'right');
+    rows(load?[['권장 범위','45 – 90',sea]]:[['예상 수면의 질','좋음'],['예측 신뢰도','보통']],y+45,bottom);
+  }else if(id==='bodyAge'||id==='habits'){
+    const age=id==='bodyAge';
+    if(age){
+      number(32,'세',22,valueY);
+      txt('DUNE 추정치',22,valueY+27,15,580);
+      box(116,top-18,44,22,11,bg+'e6');txt('베타',138,top-2,12,630,accent,'center');
+    }else scoreRing(5,7);
+    const n=age?14:7,count=age?12:5;
+    txt(age?'지난 14일 중 기록이 있는 날':'오늘의 달성률',22,start+20,14,600);
+    const y=start+span*.38;
+    for(let i=0;i<n;i++){
+      const w=320/n;
+      box(22+w*i,y,w-5,age?28:39,age?6:13,i<count?accent:rule);
+      if(!age&&i<count)icon('check',22+w*(i+.5)-2,y+20,bg,21);
+    }
+    band(age?[['기록일','12 / 14일'],['반영한 항목','4개']]:[['달성률','71%'],['남은 습관','2개']],bottom-32);
+  }else if(id==='workout'){
+    txt('스쿼트',22,valueY,34,700);
+    band([['운동 시간','28분'],['세트','4세트'],['총 반복','32회']],start);
+    rows([['1세트','60 kg  ×  10'],['2세트','70 kg  ×  8'],['3세트','75 kg  ×  8'],['4세트','80 kg  ×  6',accent]],start+42);
+  }else if(id==='pr'){
+    number(120,'kg',22,valueY);
+    icon('strength',32,valueY+21,accent,19);
+    txt('데드리프트 · 최대 중량',49,valueY+27,15,620);
+    txt('직전 기록보다',22,start+22,14,560,muted);
+    txt('+5 kg',338,start+22,24,670,accent,'right');
+    [115,120].forEach((v,i)=>{
+      const y=start+span*(.45+i*.38);
+      txt(i?'새 기록':'직전 기록',22,y,14,580);txt(v+' kg',338,y,15,620,ink,'right');
+      box(22,y+9,v*316/120,12,6,i?accent:rule);
+    });
+  }else if(id==='atlas'){
+    number('10.00','km',22,valueY);
+    txt('야외 달리기',22,valueY+28,15,600);
+    const poster=s.style==='poster';
+    const y=start+(poster?89:0);
+    if(poster&&s.route){
+      const path=new Path2D('M49 45L83 59L102 43L145 57L185 52L254 70L284 44L279 27L233 29L174 11L154 20L95 13L63 26');
+      c.save();c.translate(0,start-12);c.lineJoin='round';c.lineWidth=4;c.strokeStyle=accent;c.stroke(path);
+      dot(49,45,5,sea);dot(63,26,5,accent);c.restore();
+    }else if(poster){
+      txt('54:10',22,start+40,35,680);
+      txt('운동 시간',338,start+38,14,580,muted,'right');
+    }
+    const values=[...(!poster||s.route?[['운동 시간','54:10']]:[]),...(s.pace?[['평균 페이스','5′25″ /km']]:[]),
+      ...(s.heart?[['평균 심박수','142 BPM']]:[]),...(s.weather?[['날씨','맑음  ·  17 °C']]:[])];
+    rows(values,y);
+  }else if(id==='badges'){
+    const list=s.single?[['running','러닝 데이']]:[['running','러닝 데이'],['earth','지구의 날'],['sleep','수면의 날']];
+    number(list.length,'개',22,valueY);
+    txt('획득한 시즌 배지',22,valueY+25,15,570);
+    const w=s.single?Math.min(span-39,160):100;
+    list.forEach(([key,name],i)=>{
+      const x=180+(i-(list.length-1)/2)*109,y=start+(span-w)/2-14;
+      c.drawImage(images[key],x-w/2,y,w,w);
+      txt(name,x,y+w+21,14,610,ink,'center');
+    });
+  }
+  const caption={
+    insight:daily?'오늘 활동':s.focus==='sleep'?'지난 수면':'운동 기록',
+    timeline:'수면과 운동',energy:'에너지 추정치',condition:'일주일 기록',recovery:'수면 기록',readiness:'운동 준비도',
+    wellness:'웰니스 점수',bodyAge:'지난 14일',tonightSleep:'수면 예측',workoutLoad:'운동량 추정치',habits:'오늘의 달성률',
+    badges:'시즌 미션',atlas:'야외 달리기',pr:'개인 기록',workout:'근력 운동'
+  }[id];
+  line(22,bottom+6,338,bottom+6);
+  txt(caption,22,foot,12,570,muted);
+  if(s.qr)c.drawImage(images.qr,290,foot-32,48,48);
+  else{
+    for(let i=0;i<4;i++){
+      c.beginPath();c.moveTo(272,foot-3+i*1.8);c.bezierCurveTo(290,foot-25+i*3,305,foot+7+i,338,foot-10+i*3);
+      c.lineWidth=1.15;c.strokeStyle=accent;c.stroke();
+    }
+  }
+  canvas.setAttribute('aria-label',result.join(' · '));
+}
+const seg=(key,items)=>'<div class="seg">'+Object.entries(items).map(([v,n])=>'<button data-key="'+key+'" data-value="'+v+'" aria-pressed="'+(v===state[key])+'">'+n+'</button>').join('')+'</div>';
+const choose=(key,label,items)=>'<select aria-label="'+label+'" data-select="'+key+'">'+Object.entries(items).map(([v,n])=>'<option value="'+v+'" '+(state[key]===v?'selected':'')+'>'+n[0]+'</option>').join('')+'</select>';
+const toggle=(k,title)=>'<label class="item">'+title+'<input aria-label="'+title+'" type="checkbox" data-flag="'+k+'" '+(state[k]?'checked':'')+'></label>';
+const themePicker=()=>choose('theme','테마',themes);
+const note=id=>data.private&&['insight','timeline'].includes(id)&&(id==='timeline'||state.focus==='activity')?'첨부 화면 기준':'예시 기록';
+const sourcePicker=()=>choose('card','공유할 카드',cards);
+let queue=[];
+function poster(id,changes={},zoom=false){
+  const s={...state,card:id,...changes};
+  const i=queue.push(s)-1;
+  return '<button class="card" data-'+(zoom?'zoom':'open')+'="'+i+'" aria-label="'+cards[id][0]+(zoom?' 확대':' 편집')+'"><canvas role="img"></canvas></button>';
+}
+function featured(id){
+  const format=id==='timeline'?'story':'feed';
+  return {format,focus:'activity',view:'edit',details:true,times:true,date:false,missing:false,qr:false};
+}
+function panel(id){
+  const s=featured(id);
+  return '<figure><div class="label"><h2>'+cards[id][0]+'</h2><small>'+formats[s.format]+'</small><button data-open="'+queue.length+'">편집 ↗</button></div>'+poster(id,s)+'<div class="meta">'+(id==='insight'?'운동별 시간과 걸음 수':'기록 시각과 운동별 시간')+'</div></figure>';
+}
+function compare(){
+  if(state.card==='energy'){
+    const options={format:'feed',theme:'desertWarm',mode:'dark',qr:false,date:false,missing:false};
+    return '<div class="pair energy">'+
+      '<figure><div class="label"><h2>이전 시안</h2><small>숫자와 추세선</small></div>'+
+      '<button class="card" disabled><canvas role="img"></canvas></button>'+
+      '<figcaption>기존 Today 카드의 배터리가 공유할 때 빠졌어요.</figcaption></figure>'+
+      '<figure><div class="label"><h2>수정 시안</h2><small>배터리와 추세선</small></div>'+
+      poster('energy',options)+'<figcaption>배터리 안쪽을 추정 잔량만큼 채워요. 카드를 누르면 테마와 비율을 바꿀 수 있어요.</figcaption></figure></div>';
+  }
+  const id=state.card==='timeline'?'timeline':'insight',timeline=id==='timeline';
+  return '<div class="compare '+(timeline?'story':'')+'">'+
+    [[timeline?'day':'home','Today'],[timeline?'beforeTimeline':'beforeInsight','기존 공유 이미지']].map(([key,name])=>'<figure><div class="label"><h2>'+name+'</h2></div><button data-image="'+key+'"><img src="'+images[key].src+'" alt="'+name+' 원본 확대"></button></figure>').join('')+
+    '<figure><div class="label"><h2>공유 시안</h2><small>눌러서 편집</small></div>'+poster(id,featured(id))+'<p>'+(timeline?'시간을 확인한 운동만 시계에 표시해요. 수면과 첫 운동은 시각을 비워 뒀어요.':'Today의 노을 배경에 운동 시간과 걸음 수를 담고, 각 운동의 시간 비중을 아래 막대에 표시해요.')+'</p></figure></div>';
+}
+function editor(){
+  const {card:id,format,focus,missing}=state;
+  const isToday=id==='timeline'||(id==='insight'&&focus==='activity');
+  const control=(name,key,items)=>'<div class="item"><span>'+name+'</span>'+seg(key,items)+'</div>';
+  return '<div class="edit"><div id="proof" class="'+format+'">'+
+    (missing?'<div class="unavailable"><h2>공유할 기록이 없어요</h2><p>기록이 생기면 이미지를 만들 수 있어요.</p></div>':poster(id,{},true))+
+    '<div class="meta"><span>'+note(id)+'</span><span>'+(missing?'미리보기 없음':'1080 × '+(format==='feed'?'1350':'1920')+' · PNG')+'</span></div></div>'+
+    '<section class="sheet"><h2>공유 이미지</h2>'+control('비율','format',formats)+
+    '<div class="item">테마'+themePicker()+'</div>'+control('화면','mode',modes)+
+    (id==='insight'?'<div class="item">인사이트'+choose('focus','인사이트',Object.fromEntries(Object.entries(focuses).map(([v,k])=>[v,[k]])))+'</div>':'')+
+    (id==='atlas'?control('스타일','style',styles)+(state.style==='poster'?toggle('route','경로 표시 · 가상 경로'):'')+toggle('pace','페이스 표시')+toggle('heart','심박수 표시')+toggle('weather','날씨 표시'):'')+
+    (id==='badges'?toggle('single','배지 한 개만 표시'):'')+
+    (isToday?toggle('details',id==='timeline'?'운동명과 출처 표시':'운동명 표시')+toggle('times',id==='timeline'?'기록 시각 표시':'확인 시각 표시'):'')+
+    toggle('date','날짜 표시')+toggle('qr','앱 QR 코드 표시')+
+    '<p>'+(isToday?'운동명과 시각은 선택한 경우에만 담겨요. ':id==='habits'?'습관 이름은 이미지에 담기지 않아요. ':'')+'미리보기 이미지만 저장해요.</p>'+
+    '<button class="primary" data-save '+(missing?'disabled':'')+'>PNG 저장</button>'+
+    '<p role="status" id="saveNotice" hidden></p>'+
+    '<div class="meta"><button class="btn" data-reset>공개 설정 초기화</button><button class="btn" data-empty>'+(missing?'기록 보기':'기록 없음 보기')+'</button></div></section></div>';
+}
+function render(){
+  const v=state.view;
+  queue=[];
+  $('nav').innerHTML=seg('view',views).replace('<div class="seg">','').replace('</div>','');
+  const titles={
+    pair:['오늘의 운동과 하루의 흐름', '운동명과 시각을 켠 예시예요. 카드를 누르면 공개할 정보와 비율을 바꿀 수 있어요.'],
+    compare:state.card==='energy'?['에너지 잔량','같은 예시 기록으로 배터리 추가 전후를 비교해 보세요.']:
+      ['Today에서 공유까지',data.private?'같은 날의 원본 화면과 새 시안을 비교해 보세요.':'기존 앱 캡처와 시안에 사용한 예시 기록은 서로 달라요.'],
+    edit:[cards[state.card][0],cards[state.card][1]+' · 이미지를 누르면 크게 볼 수 있어요.'],
+    gallery:['공유 이미지 15종','각 카드 아래에서 앱의 대표 그래픽과 새로 제안한 표현을 확인해 보세요.']
+  };
+  const toolbar=v==='edit'?sourcePicker():v==='compare'?seg('card',{insight:'인사이트',timeline:'타임라인',energy:'에너지 잔량'}):
+    '<button class="btn" data-energy>배터리 전후 비교 ↗</button>'+
+    (v==='gallery'?seg('format',formats)+'<button class="btn" data-mix aria-pressed="'+state.mix+'">테마별 예시</button>':'')+
+      (v==='gallery'&&state.mix?'':themePicker()+seg('mode',modes));
+  const content=v==='pair'?'<div class="pair">'+panel('insight')+panel('timeline')+'</div>':
+    v==='compare'?compare():v==='edit'?editor():
+      '<div class="grid">'+Object.keys(cards).map((id,i)=>'<figure>'+poster(id,{focus:'activity',missing:false,view:'edit',
+        ...(state.mix?{theme:Object.keys(themes)[(i+10)%12],mode:[1,2,5,7,9,12,14].includes(i)?'dark':'light'}:{})})+
+      '<div class="meta"><strong>'+cards[id][0]+'</strong><span>'+signatures[id]+'</span></div></figure>').join('')+'</div>';
+  $('#content').innerHTML='<div class="row"><div><h1>'+titles[v][0]+'</h1><p>'+titles[v][1]+'</p></div><div class="toolbar">'+toolbar+'</div></div>'+content;
+  document.querySelectorAll('canvas').forEach((el,i)=>{
+    const before=v==='compare'&&state.card==='energy';
+    draw(el,queue[before?0:i],before&&i===0);
+  });
+  $('#source').textContent='Astra · 구현 전 시안  /  '+(data.private?'하루 활동과 타임라인은 첨부 화면 기준입니다. 나머지는 예시 기록입니다.':'모든 수치와 경로는 예시입니다.');
+  $('#links').innerHTML=bundled?'개인용 · 오프라인':'<a href="../phone-design-map/actual/unified-share-2026-12-18/index.html">기존 앱 캡처 보기 ↗</a>';
+}
+function resetPrivacy(){
+  return {date:false,times:false,details:false,qr:false,heart:false,route:false,weather:true,pace:true};
+}
+document.addEventListener('change',e=>{
+  const {flag,select}=e.target.dataset;
+  if(flag)go({[flag]:e.target.checked});
+  if(select)go({...(select==='card'?{...resetPrivacy(),focus:'activity',missing:false}:{}),[select]:e.target.value});
+});
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('button');if(!btn)return;
+  const d=btn.dataset;
+  if(d.key){
+    if(d.key==='view'||(d.key==='card'&&state.view==='compare'))window.scrollTo(0,0);
+    const isolated=d.key==='view'?{...resetPrivacy(),missing:false,focus:'activity'}:{};
+    if(d.value==='compare'&&!['insight','timeline','energy'].includes(state.card))isolated.card='insight';
+    go({...isolated,[d.key]:d.value});
+  }
+  if('open' in d){go({...queue[+d.open],view:'edit'});window.scrollTo(0,0)}
+  if('close' in d)$('dialog').close();
+  if('empty' in d)go({missing:!state.missing});
+  if('reset' in d)go(resetPrivacy());
+  if('mix' in d)go({mix:!state.mix});
+  if('energy' in d){go({view:'compare',card:'energy',...resetPrivacy()});window.scrollTo(0,0)}
+  if('zoom' in d||'image' in d){
+    const el=d.image?images[d.image].cloneNode():document.createElement('canvas');
+    if(!d.image)draw(el,queue[+d.zoom]);
+    $('#zoom').replaceChildren(el);$('dialog').showModal();
+  }
+  if('save' in d&&!state.missing){
+    const a=document.createElement('a');a.download='DUNE-'+state.card+'-'+state.format+'.png';
+    try{
+      a.href=$('#proof canvas').toDataURL('image/png');a.click();
+    }catch(error){
+      const notice=$('#saveNotice');notice.hidden=false;
+      notice.textContent=error.name==='SecurityError'?'브라우저가 로컬 원화가 포함된 이미지 저장을 차단했어요. 원화가 내장된 개인용 시안에서 저장해 주세요.':'이미지를 만들지 못했어요. 다시 시도해 주세요.';
+    }
+  }
+});
+addEventListener('hashchange',()=>{
+  const focus=document.activeElement.dataset;
+  readLocation();render();
+  if(focus.flag||focus.select||focus.key){
+    const active=focus.flag?'[data-flag="'+focus.flag+'"]':focus.select?'[data-select="'+focus.select+'"]':'[data-key="'+focus.key+'"][aria-pressed=true]';
+    $(active)?.focus({preventScroll:true});
+  }
+});
+const ready=Promise.all(Object.entries(bundled||pictures).map(([name,path])=>new Promise((resolve,reject)=>{
+  const img=images[name]=new Image();
+  img.onload=resolve;img.onerror=()=>reject(new Error(name));img.src=path;
+}))).then(()=>{
+  $('#logo').src=images.logo.src;
+  readLocation();render();document.body.dataset.ready='true';
+}).catch(e=>{$('#content').textContent='이미지를 불러올 수 없어요. '+e.message});
+</script>
+</body></html>

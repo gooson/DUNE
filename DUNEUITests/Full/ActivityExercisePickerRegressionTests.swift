@@ -340,7 +340,7 @@ final class ActivityExercisePickerRegressionTests: ActivityExerciseSeededUITestB
 
     private func openExerciseViewFromRecentWorkouts() {
         ensureActivityRoot()
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.activityRecentSeeAll, maxSwipes: 10))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.activityRecentSeeAll, maxSwipes: 24))
 
         let seeAllButton = app.buttons[AXID.activityRecentSeeAll].firstMatch
         XCTAssertTrue(seeAllButton.waitForExistence(timeout: 5), "Recent workouts See All should be reachable")

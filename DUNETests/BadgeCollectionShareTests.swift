@@ -36,6 +36,14 @@ struct BadgeCollectionShareTests {
         #expect(artwork.plaque == "30 MIN")
     }
 
+    @Test("app QR is opt-in")
+    func qrChoice() {
+        let collection = BadgeCollectionShare(title: "Badges", items: [.workout(badge)])
+        let hidden = collection.render(format: .feed, theme: .desertWarm, scheme: .light, showsDate: false)
+        let shown = collection.render(format: .feed, theme: .desertWarm, scheme: .light, showsDate: false, showsQR: true)
+        #expect(hidden?.pngData() != shown?.pngData())
+    }
+
     @Test("feed and story exports have exact pixels")
     func dimensions() {
         let collection = BadgeCollectionShare(title: "Badges", items: [.workout(badge)])
@@ -43,6 +51,25 @@ struct BadgeCollectionShareTests {
             let image = collection.render(format: format, theme: .desertWarm, scheme: .light, showsDate: false)
             #expect(image?.cgImage?.width == 1080)
             #expect(image?.cgImage?.height == height)
+        }
+    }
+
+    @Test("current and first record poster renders both formats with date and QR")
+    func recordPosterWithQR() {
+        let award = WorkoutBadgeAward(activityType: .running,
+            kind: .personalRecord(.longestDistance, value: 4_460))
+        var record = WorkoutCollectionBadge(id: "pr-running-longestDistance", award: award,
+            definition: nil, earnedAt: badge.earnedAt, isUnlocked: true, workoutID: nil)
+        record.currentRecord = .init(value: 15_000, date: Date(), workoutID: "private")
+        let collection = BadgeCollectionShare(title: record.collectionTitle, items: [.workout(record)])
+        for (format, height) in [(HeroShareFormat.feed, 1350), (.story, 1920)] {
+            let image = collection.render(format: format, theme: .oceanCool, scheme: .dark,
+                                          showsDate: true, showsQR: true)
+            #expect(image?.cgImage?.width == 1080)
+            #expect(image?.cgImage?.height == height)
+            let noQR = collection.render(format: format, theme: .oceanCool, scheme: .dark,
+                                         showsDate: true, showsQR: false)
+            #expect(image?.pngData() != noQR?.pngData())
         }
     }
 

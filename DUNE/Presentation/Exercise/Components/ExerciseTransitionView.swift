@@ -24,7 +24,7 @@ struct ExerciseTransitionView: View {
                 .tracking(2)
 
             // Exercise icon
-            exercise.equipment.svgIcon(size: 48)
+            WorkoutSymbolView(symbol: exercise.workoutSymbol, size: 48)
                 .foregroundStyle(exercise.resolvedActivityType.color)
                 .frame(width: 80, height: 80)
                 .background(
@@ -107,7 +107,9 @@ struct ExerciseTransitionView: View {
                     Label("\(Int(weight)) kg", systemImage: "scalemass")
                 }
             } else {
-                Label(profile.primarySummaryLabel, systemImage: exercise.resolvedActivityType.iconName)
+                Label { Text(profile.primarySummaryLabel) } icon: {
+                    WorkoutSymbolView(symbol: exercise.workoutSymbol, size: 16)
+                }
                 if let secondary = profile.secondarySummaryLabel {
                     Label(secondary, systemImage: "ruler")
                 }

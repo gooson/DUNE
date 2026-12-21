@@ -68,13 +68,11 @@ struct ExerciseTypeSummaryRow: View {
         return personalRecordStore.hasUnlockedBadge(for: activityType.rawValue)
     }
 
-    @ViewBuilder
     private var typeIcon: some View {
-        if let equipment = exerciseType.equipment {
-            equipment.svgIcon(size: 18)
-        } else {
-            Image(systemName: exerciseType.iconName)
-                .font(.system(size: 16))
-        }
+        WorkoutSymbolView(symbol: WorkoutSymbolCatalog.exercise(
+            id: exerciseType.typeKey,
+            equipment: exerciseType.equipmentRawValue,
+            activity: WorkoutActivityType(rawValue: exerciseType.typeKey)
+        ), size: 18)
     }
 }
