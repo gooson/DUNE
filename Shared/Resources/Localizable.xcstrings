@@ -521,6 +521,16 @@
         }
       }
     },
+    "%@ / %@ stages" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ / %2$@ stages"
+          }
+        }
+      }
+    },
     "%@ / 100" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -811,6 +821,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ 상세"
+          }
+        }
+      }
+    },
+    "%@ earned · %@ stages · %@ series" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ earned · %2$@ stages · %3$@ series"
           }
         }
       }
@@ -1826,6 +1846,9 @@
     },
     "%@ sets have no primary muscle data and are excluded from these percentages." : {
       "extractionState" : "manual"
+    },
+    "%@ stages" : {
+
     },
     "%@ steps" : {
       "extractionState" : "manual",
