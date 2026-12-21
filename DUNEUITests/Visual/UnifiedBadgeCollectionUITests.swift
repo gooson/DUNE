@@ -5,7 +5,8 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
     override var additionalLaunchArguments: [String] {
         var arguments = ["--ui-unified-badges", "--ui-seasonal-missions", "-AppleLanguages", "(en)",
                          "-AppleLocale", "en_US", "-morningBriefingDisabled", "YES"]
-        if name.contains("testCurrentWorkoutBadgeRecordsFromHistory") {
+        if name.contains("testCurrentWorkoutBadgeRecordsFromHistory") ||
+            name.contains("testCurrentRunningRecordSharePreview") {
             arguments.append("--ui-current-badge-records")
         }
         return arguments
@@ -102,6 +103,8 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         XCTAssertTrue(current.waitForExistence(timeout: 20))
         XCTAssertEqual(current.label, "15.0 km")
         XCTAssertTrue(app.staticTexts["Record Date"].exists)
+        XCTAssertTrue(app.staticTexts["Duration"].exists)
+        XCTAssertTrue(app.staticTexts["1:15:00"].exists)
         XCTAssertTrue(app.staticTexts["Value at First Unlock"].exists)
         XCTAssertTrue(app.staticTexts["4.46 km"].exists)
         addScreenshotAttachment(named: "badge-current-running-distance")
@@ -131,6 +134,54 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         addScreenshotAttachment(named: "badge-current-cumulative-progress")
     }
 
+    func testCurrentRunningRecordSharePreview() {
+        navigateToLife()
+        openCollection(from: "life-seasonal-missions")
+        tap("badge-collection-scope-workout")
+        tap("badge-collection-workout-filter-earned")
+        tap("badge-collection-workout-item-pr-running-longestDistance")
+
+        let current = item("badge-current-record-value")
+        XCTAssertTrue(current.waitForExistence(timeout: 20))
+        XCTAssertEqual(current.label, "15.0 km")
+        XCTAssertTrue(app.staticTexts["Record Date"].exists)
+        XCTAssertTrue(app.staticTexts["Value at First Unlock"].exists)
+        XCTAssertTrue(app.staticTexts["4.46 km"].exists)
+        addScreenshotAttachment(named: "badge-current-running-share-source")
+
+        tap("badge-detail-share")
+        assertSharePreview(named: "badge-current-running-share-feed")
+
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("share-image-format", maxSwipes: 6))
+        let story = app.buttons["Story 9:16"].firstMatch
+        XCTAssertTrue(story.waitForExistence(timeout: 5))
+        story.tap()
+        assertSharePreview(named: "badge-current-running-share-story")
+
+        let date = app.switches["share-image-date"].firstMatch
+        XCTAssertTrue(date.waitForExistence(timeout: 5))
+        let previousDateValue = date.value as? String
+        tap("share-image-date", maxSwipes: 6)
+        XCTAssertNotEqual(date.value as? String, previousDateValue)
+        assertSharePreview(named: "badge-current-running-share-story-date")
+        closeSharePreview()
+    }
+
+    func testLockedWorkoutGoalDetailShowsProgressWithoutShare() {
+        navigateToLife()
+        openCollection(from: "life-seasonal-missions")
+        tap("badge-collection-scope-workout")
+        tap("badge-collection-workout-filter-locked")
+        tap("badge-collection-workout-item-badge-50-prs")
+
+        XCTAssertTrue(item("badge-collection-workout-detail").waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["Locked"].exists)
+        XCTAssertTrue(app.staticTexts["Goal Progress"].exists)
+        XCTAssertTrue(item("badge-goal-progress-value").exists)
+        XCTAssertFalse(item("badge-detail-share").exists)
+        addScreenshotAttachment(named: "badge-workout-locked-goal-detail")
+    }
+
     func testTodayAndActivityCollectionRoutes() {
         navigateToDashboard()
         openCollection(from: "today-seasonal-missions")
@@ -155,6 +206,9 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         navigateToActivity()
         tap("activity-section-pr")
         XCTAssertTrue(item("activity-personal-records-detail-screen").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("activity-personal-records-badges-scroll", maxSwipes: 25))
+        XCTAssertTrue(item("activity-personal-records-reward-progress").exists)
+        addScreenshotAttachment(named: "badge-activity-reward-gallery")
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("badge-collection-personal-records-entry", maxSwipes: 25))
         addScreenshotAttachment(named: "badge-collection-personal-records-entry")
         tap("badge-collection-personal-records-entry")
