@@ -169,6 +169,23 @@ class SessionWindowTests(unittest.TestCase):
         self.assertEqual(result["before"]["coverage"]["read_error_count"], 1)
         self.assertNotIn("/raw/private-path", json.dumps(result))
 
+    def test_native_agent_approval_categories_remain_distinct(self):
+        before, after = audit(BEFORE), audit(AFTER)
+        before["workflow"]["approval_requests_by_project"] = {"DUNE": {
+            "review_turns_observed": 3, "requests_observed": 3, "parsed_requests": 3,
+            "review_fresh_tokens": 150, "parsed_review_fresh_tokens": 150,
+            "repeat_candidate_requests": 1, "repeat_candidate_review_fresh_tokens": 30,
+            "categories": {"native_agent_spawn": 2, "native_agent_followup": 1},
+            "category_review_fresh_tokens": {"native_agent_spawn": 100, "native_agent_followup": 50},
+            "repeat_candidate_categories": {"native_agent_spawn": 1}}}
+        metrics = comparison.compare(before, after)["before"]["workflow"]["approval_requests"]
+        self.assertEqual(metrics["categories"]["native_agent_spawn"], 2)
+        self.assertEqual(metrics["categories"]["native_agent_followup"], 1)
+        self.assertEqual(metrics["categories"]["unrecognized_category"], 0)
+        self.assertEqual(metrics["category_review_fresh_tokens"]["native_agent_spawn"], 100)
+        self.assertEqual(metrics["category_review_fresh_tokens"]["native_agent_followup"], 50)
+        self.assertEqual(metrics["repeat_candidate_categories"]["native_agent_spawn"], 1)
+
     def test_disordered_overlapping_unequal_naive_and_empty_windows_are_rejected(self):
         for after in (BEFORE, {"start": "2026-12-02T00:00:00Z", "end_exclusive": "2026-12-04T00:00:00Z"},
                       {"start": "2026-12-03T00:00:00", "end_exclusive": "2026-12-04T00:00:00"},

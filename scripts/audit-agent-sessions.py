@@ -40,6 +40,9 @@ WRAPPED_PROCESS_WAIT = re.compile(
 ESCALATION_SIGNAL = re.compile(r"""(?<![\w.])sandbox_permissions["']?\s*:\s*["']require_escalated["']""")
 APPROVAL_START = ">>> APPROVAL REQUEST START"
 APPROVAL_END = ">>> APPROVAL REQUEST END"
+NATIVE_APPROVAL_START = APPROVAL_START + "\nThe following native agent call is awaiting approval."
+NATIVE_APPROVAL_ARGUMENT_LIMIT = 1_000_000
+NATIVE_AGENT_CATEGORIES = {"spawn_agent": "native_agent_spawn", "followup_task": "native_agent_followup"}
 SIMPLE_READ_COMMAND = re.compile(
     r"(?:git status(?: --short| --porcelain(?:=v1)?| -sb)?|git diff --check|"
     r"git rev-parse(?: --show-toplevel| --abbrev-ref HEAD| HEAD)|pwd)"
@@ -286,14 +289,18 @@ def approval_command_category(command: list[str]) -> str:
     return "exec_other"
 
 
-def approval_observation(payload: dict[str, Any]) -> tuple[str, bytes | None, str | None] | None:
+def approval_message_body(payload: dict[str, Any]) -> str:
     if payload.get("type") != "message" or payload.get("role") != "user":
-        return None
+        return ""
     content = payload.get("content")
     if not isinstance(content, list):
-        return None
-    body = "\n".join(block["text"] for block in content if isinstance(block, dict)
+        return ""
+    return "\n".join(block["text"] for block in content if isinstance(block, dict)
                      and isinstance(block.get("text"), str))
+
+
+def approval_observation(payload: dict[str, Any]) -> tuple[str, bytes | None, str | None] | None:
+    body = approval_message_body(payload)
     if APPROVAL_START not in body and APPROVAL_END not in body:
         return None
     if body.count(APPROVAL_START) > 1 or body.count(APPROVAL_END) > 1:
@@ -335,6 +342,57 @@ def approval_observation(payload: dict[str, Any]) -> tuple[str, bytes | None, st
     except (ValueError, RecursionError):
         return "unparsed", None, None
     return "parsed", hashlib.sha256(encoded.encode("utf-8")).digest(), category
+
+
+class NativeApprovalRequest:
+    """Collect only the bounded native call/output bracket within one guardian turn."""
+
+    def __init__(self, review: tuple[str, str], when: datetime):
+        self.review = review
+        self.when = when
+        self.call_id: str | None = None
+        self.action: tuple[str, bytes | None, str | None] = ("unparsed", None, None)
+        self.call_seen = False
+        self.output_seen = False
+        self.conflict = False
+
+    def consume(self, payload: dict[str, Any]) -> None:
+        subtype = payload.get("type")
+        if subtype == "function_call":
+            if self.call_seen or self.output_seen:
+                self.conflict = True
+                return
+            self.call_seen = True
+            self.call_id = identifier(payload.get("call_id"))
+            name = identifier(payload.get("name"))
+            args = payload.get("arguments")
+            if (not self.call_id or payload.get("namespace") != "collaboration" or name not in NATIVE_AGENT_CATEGORIES
+                    or not isinstance(args, str) or len(args) > NATIVE_APPROVAL_ARGUMENT_LIMIT):
+                return
+            try:
+                arguments = json.loads(args, object_pairs_hook=unique_json_object)
+                if not isinstance(arguments, dict) or not identifier(arguments.get("message")):
+                    return
+                if not identifier(arguments.get("task_name" if name == "spawn_agent" else "target")):
+                    return
+                encoded = json.dumps({"namespace": "collaboration", "name": name, "arguments": arguments},
+                                     sort_keys=True, separators=(",", ":"), allow_nan=False)
+            except (ValueError, RecursionError):
+                return
+            self.action = "parsed", hashlib.sha256(encoded.encode("utf-8")).digest(), NATIVE_AGENT_CATEGORIES[name]
+        elif subtype == "function_call_output":
+            if self.output_seen or not self.call_id or payload.get("call_id") != self.call_id or "output" not in payload:
+                self.conflict = True
+            self.output_seen = True
+        else:
+            self.conflict = True
+
+    def observation(self, closed: bool) -> tuple[str, bytes | None, str | None]:
+        if self.conflict:
+            return "conflict", None, None
+        if not closed or not self.call_seen or not self.output_seen:
+            return "unparsed", None, None
+        return self.action
 
 
 def approval_metrics() -> dict[str, Any]:
@@ -388,6 +446,10 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
     approval_starts: dict[tuple[str, str], datetime] = {}
     approval_parent_links: dict[tuple[str, str], set[str]] = defaultdict(set)
     approval_observations: dict[tuple[str, str], dict[tuple[str, bytes | None, str | None], datetime]] = defaultdict(dict)
+    def record_approval(review: tuple[str, str], when: datetime, observation: tuple[str, bytes | None, str | None]) -> None:
+        observed = approval_observations[review]
+        observed[observation] = min(when, observed.get(observation, when))
+
     subagent_links: set[tuple[str, str]] = set()
     evidence_gaps_by_session: dict[str, Counter[str]] = defaultdict(Counter)
     unattributed_evidence_gaps: Counter[str] = Counter()
@@ -404,6 +466,7 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
         wait_calls: dict[str, tuple[str, str, tuple[str, str]]] = {}
         last_wait: dict[tuple[str, tuple[str, str]], bytes] = {}
         current_turn = "unknown"
+        native_pending: NativeApprovalRequest | None = None
         session_in_window = False
         first_observed = last_observed = None
         file_evidence_gaps: Counter[str] = Counter()
@@ -472,6 +535,11 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                 if current and row["first_line"] is None:
                     row["first_line"] = line_no
                 if provider == "codex":
+                    if native_pending and ((kind in {"turn_context", "event_msg"}
+                                            and identifier(payload.get("turn_id")) not in {None, native_pending.review[1]})
+                                           or (kind == "event_msg" and payload.get("type") in {"task_complete", "turn_aborted"})):
+                        record_approval(native_pending.review, native_pending.when, native_pending.observation(closed=False))
+                        native_pending = None
                     if kind == "event_msg" and payload.get("type") in ("task_started", "task_complete", "turn_aborted"):
                         session_id = row["session_id"]
                         task_event = (when, line_no, payload["type"])
@@ -572,15 +640,6 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                         if identity not in seen_events:
                             seen_events.add(identity)
                             row["events"]["compacted"] += 1
-                    elif (kind == "response_item" and payload.get("type") == "message" and row["role"] == "guardian"):
-                        observation = approval_observation(payload)
-                        if observation is not None:
-                            if current_turn == "unknown":
-                                coverage["approval_request_messages_without_turn"] += int(current)
-                            else:
-                                review = (row["session_id"], current_turn)
-                                observed = approval_observations[review]
-                                observed[observation] = min(when, observed.get(observation, when))
                     elif kind == "response_item" and current:
                         subtype = payload.get("type")
                         if subtype in ("function_call", "custom_tool_call"):
@@ -616,6 +675,26 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                                     if digest is not None:
                                         metrics["unchanged_running_results"] += int(digest == previous)
                                         last_wait[key] = digest
+                    if kind == "response_item" and row["role"] == "guardian":
+                        body = approval_message_body(payload)
+                        if native_pending:
+                            if APPROVAL_END in body and APPROVAL_START not in body and body.count(APPROVAL_END) == 1:
+                                marker_at_line_start = body.startswith(APPROVAL_END) or "\n" + APPROVAL_END in body
+                                record_approval(native_pending.review, native_pending.when,
+                                                native_pending.observation(closed=marker_at_line_start))
+                                native_pending = None
+                            else:
+                                native_pending.consume(payload)
+                        elif (current_turn != "unknown" and body.count(APPROVAL_START) == 1 and APPROVAL_END not in body
+                              and (body.startswith(NATIVE_APPROVAL_START) or "\n" + NATIVE_APPROVAL_START in body)):
+                            native_pending = NativeApprovalRequest((row["session_id"], current_turn), when)
+                        else:
+                            observation = approval_observation(payload)
+                            if observation is not None:
+                                if current_turn == "unknown":
+                                    coverage["approval_request_messages_without_turn"] += int(current)
+                                else:
+                                    record_approval((row["session_id"], current_turn), when, observation)
                 else:
                     cwd = str(event.get("cwd") or "")
                     if cwd:
@@ -690,6 +769,8 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
             file_evidence_gaps["read_errors"] += 1
         else:
             coverage["files_scanned"] += 1
+        if native_pending:
+            record_approval(native_pending.review, native_pending.when, native_pending.observation(closed=False))
         row["in_window"] = session_in_window
         if provider == "codex" and file_evidence_gaps:
             gaps = evidence_gaps_by_session[owner_id] if owner_id else unattributed_evidence_gaps

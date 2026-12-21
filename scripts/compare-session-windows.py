@@ -31,7 +31,8 @@ REQUEST_FIELDS = ("review_turns_observed", "requests_observed", "parsed_requests
                   "review_turns_with_usage", "review_turns_with_incomplete_usage", "review_fresh_tokens", "parsed_review_fresh_tokens",
                   "repeat_candidate_review_fresh_tokens")
 REQUEST_CATEGORIES = ("exec_simple_read_candidate", "exec_git_remote_read", "exec_git", "exec_xcode_simulator",
-                      "exec_script", "exec_other", "mcp_tool_call", "apply_patch", "write_stdin", "other_tool")
+                      "exec_script", "exec_other", "mcp_tool_call", "apply_patch", "write_stdin", "other_tool",
+                      "native_agent_spawn", "native_agent_followup")
 MODEL_EFFORT_LABEL = re.compile(r"[a-zA-Z0-9_.-]+ / [a-zA-Z0-9_.-]+")
 
 
