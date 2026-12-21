@@ -13,7 +13,7 @@ extension CompetitionModel {
             client: GameCenterCompetitionService(),
             evidence: CompetitionEvidenceService(),
             store: CompetitionParticipationStore(directory: .applicationSupportDirectory.appending(path: "Competition")),
-            canSubmit: phone
+            canSubmit: phone, publicationAvailable: GameCenterCompetitionService.publishingEnabled
         )
     }()
 }
@@ -24,11 +24,18 @@ extension CompetitionModel {
         let client = CompetitionFixture(arguments: arguments)
         let store = CompetitionParticipationStore()
         let connected = arguments.contains("--competition-connected")
-        if connected, phone, let account = client.player?.account {
+        let available = !arguments.contains("--competition-publication-disabled")
+        if connected, phone, available, let account = client.player?.account {
             try? store.save(CompetitionParticipation(account: account, events: Set(CompetitionEvent.allCases)))
         }
-        let model = CompetitionModel(client: client, evidence: client, store: store, canSubmit: phone)
-        if connected { Task { await model.connect() } }
+        let model = CompetitionModel(
+            client: client, evidence: client, store: store, canSubmit: phone, publicationAvailable: available
+        )
+        if connected {
+            Task {
+                if phone && available { await model.refreshIfParticipating() } else { await model.connect() }
+            }
+        }
         return model
     }
 }
@@ -39,14 +46,21 @@ private final class CompetitionFixture: CompetitionClient, CompetitionEvidenceFe
     let arguments: [String]
     let player: CompetitionPlayer? = CompetitionPlayer(account: "fixture", nickname: "DUNE")
     var onPlayerChange: (() -> Void)?
+    private var waiting: CheckedContinuation<Void, Error>?
 
     init(arguments: [String]) { self.arguments = arguments }
 
     func authenticate(interactive: Bool) async throws {
         if arguments.contains("--competition-unavailable") { throw CompetitionError.unavailable }
+        if arguments.contains("--competition-connecting") {
+            try await withCheckedThrowingContinuation { waiting = $0 }
+        }
     }
 
-    func disconnect() {}
+    func disconnect() {
+        waiting?.resume(throwing: CancellationError())
+        waiting = nil
+    }
     func show(event: CompetitionEvent, challenge: Bool) throws { throw CompetitionError.unavailable }
 
     nonisolated func fetchScores(week: CompetitionWeek, now: Date) async throws -> CompetitionScores {
@@ -71,17 +85,21 @@ private final class CompetitionFixture: CompetitionClient, CompetitionEvidenceFe
         if arguments.contains("--competition-offline") { throw URLError(.notConnectedToInternet) }
         return FixtureBoard(
             week: .containing(Date().addingTimeInterval(previous ? -604_800 : 0)),
-            event: event, previous: previous, empty: arguments.contains("--competition-empty")
+            client: self, event: event, previous: previous, empty: arguments.contains("--competition-empty")
         )
     }
 
+    private var published: [CompetitionEvent: Int] = [:]
+
     private struct FixtureBoard: CompetitionBoard {
         let week: CompetitionWeek
+        let client: CompetitionFixture
         let event: CompetitionEvent
         let previous: Bool
         let empty: Bool
 
-        func submit(_ score: Int) async throws {}
+        func publishedScore() async throws -> Int? { client.published[event] }
+        func submit(_ score: Int) async throws { client.published[event] = score }
 
         func ranking(scope: CompetitionScope, validate: () throws -> Void) async throws -> CompetitionRanking {
             try validate()

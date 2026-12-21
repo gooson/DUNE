@@ -15,14 +15,14 @@ struct CompetitionModelTests {
         #expect(model.localScores?.activityPoints == 80)
         #expect(model.enabledEvents.isEmpty)
         #expect(client.sent.isEmpty)
-        await model.updateConsent(events: [.weeklyActivity])
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores)
         await model.refreshIfParticipating()
         #expect(client.sent == [80])
         #expect(client.events == [.weeklyActivity])
         client.points = 40
         await model.refresh()
         #expect(client.sent == [80, 40])
-        await model.updateConsent(events: [.fiveK])
+        await model.updateConsent(events: [.fiveK], preview: model.localScores)
         #expect(client.sent == [80, 40, 1_300])
         #expect(model.ranking(event: .weeklyActivity, scope: .world, previous: false) == nil)
         #expect(client.store.state?.receipts.count == 1)
@@ -33,7 +33,7 @@ struct CompetitionModelTests {
         let client = Client()
         let model = client.model()
         await model.connect()
-        await model.updateConsent(events: [.weeklyActivity])
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores)
         let restored = client.model()
         await restored.refreshIfParticipating()
         #expect(restored.connection == .connected)
@@ -53,7 +53,7 @@ struct CompetitionModelTests {
         let model = client.model()
         await model.connect()
         client.beforeReturn = { client.account = "another" }
-        await model.updateConsent(events: [.weeklyActivity])
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores)
         #expect(model.connection == .disconnected)
         #expect(model.nickname == nil)
         #expect(model.localScores == nil)
@@ -68,7 +68,7 @@ struct CompetitionModelTests {
         var summary: CompetitionRank?
         model.onSummaryChange = { entry, _ in summary = entry }
         await model.connect()
-        await model.updateConsent(events: [.weeklyActivity])
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores)
         #expect(summary?.rank == 4)
         client.points = 90
         client.beforeReturn = { await model.updateConsent(events: []) }
@@ -85,7 +85,7 @@ struct CompetitionModelTests {
         client.points = points
         let model = client.model()
         await model.connect()
-        await model.updateConsent(events: [.weeklyActivity])
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores)
         #expect(client.sent.isEmpty)
         if points == nil { #expect(model.status == .noEvidence) }
     }
@@ -96,7 +96,7 @@ struct CompetitionModelTests {
         let model = client.model()
         await model.connect()
         client.returnOld = true
-        await model.updateConsent(events: [.weeklyActivity])
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores)
         #expect(model.status == .unavailable)
         client.returnOld = false
         client.beforeReturn = { client.date.addTimeInterval(604_800) }
@@ -113,7 +113,7 @@ struct CompetitionModelTests {
         client.failSubmission = true
         let model = client.model()
         await model.connect()
-        await model.updateConsent(events: [.weeklyActivity])
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores)
         #expect(client.store.state?.receipts.isEmpty == true)
         #expect(model.status == .offline)
         client.failSubmission = false
@@ -130,7 +130,7 @@ struct CompetitionModelTests {
         await model.connect()
         #expect(model.localScores?.activityPoints == 80)
         client.failEvidence = true
-        await model.updateConsent(events: [.weeklyActivity, .fiveK])
+        await model.updateConsent(events: [.weeklyActivity, .fiveK], preview: model.localScores)
         #expect(model.localScores == nil)
         #expect(model.status == .unavailable)
         #expect(client.sent.isEmpty)
@@ -142,7 +142,7 @@ struct CompetitionModelTests {
         let model = client.model()
         await model.connect()
         client.afterSubmission = { await model.updateConsent(events: []) }
-        await model.updateConsent(events: [.weeklyActivity, .fiveK])
+        await model.updateConsent(events: [.weeklyActivity, .fiveK], preview: model.localScores)
         #expect(client.sent == [80])
         #expect(client.store.state == nil)
         #expect(model.enabledEvents.isEmpty)
@@ -154,7 +154,7 @@ struct CompetitionModelTests {
         let client = Client()
         let model = client.model(phone: false)
         await model.connect()
-        await model.updateConsent(events: [.weeklyActivity])
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores)
         #expect(model.enabledEvents.isEmpty)
         #expect(model.localScores == nil)
         #expect(model.ranking(event: .weeklyActivity, scope: .world, previous: false)?.localEntry?.rank == 4)
@@ -162,6 +162,111 @@ struct CompetitionModelTests {
         let previous = await model.loadRanking(event: .weeklyActivity, scope: .world, previous: true)
         #expect(previous?.week.end == CompetitionWeek.containing(client.date).start)
         #expect(client.sent.isEmpty)
+    }
+
+    @Test("Production gate denies consent and publication but allows preview and rankings")
+    func publicationGate() async {
+        let client = Client()
+        let model = client.model(publishing: false)
+        await model.connect()
+        #expect(model.canSubmit && !model.publicationAvailable)
+        #expect(model.localScores?.activityPoints == 80)
+        #expect(model.ranking(event: .weeklyActivity, scope: .world, previous: false) != nil)
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores)
+        #expect(!model.hasSavedConsent)
+        #expect(client.store.state == nil)
+        #expect(client.sent.isEmpty)
+    }
+
+    @Test("An automatic sign-in failure revokes persisted consent before reconnecting")
+    func silentFailure() async throws {
+        let client = Client()
+        try client.store.save(.init(account: client.account, events: [.weeklyActivity]))
+        let model = client.model()
+        client.failAuthentication = true
+        await model.refreshIfParticipating()
+        #expect(!model.hasSavedConsent)
+        #expect(client.store.state == nil)
+        client.failAuthentication = false
+        await model.connect()
+        #expect(model.enabledEvents.isEmpty)
+        #expect(client.sent.isEmpty)
+    }
+
+    @Test("Disconnect without authenticating removes saved consent")
+    func offlineWithdrawal() throws {
+        let client = Client()
+        try client.store.save(.init(account: client.account, events: [.weeklyActivity]))
+        let model = client.model()
+        #expect(model.hasSavedConsent)
+        model.disconnect()
+        #expect(!model.hasSavedConsent)
+        #expect(client.store.state == nil)
+        #expect(client.interactive.isEmpty)
+    }
+
+    @Test("A score on a second phone is never adopted, even when the preview matches", arguments: [40, 80])
+    func existingRemote(score: Int) async {
+        let client = Client()
+        client.published[.weeklyActivity] = score
+        let model = client.model()
+        await model.connect()
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores)
+        #expect(model.status == .publishingConflict)
+        #expect(client.store.state?.receipts.isEmpty == true)
+        #expect(client.sent.isEmpty)
+    }
+
+    @Test("A changed remote score blocks automatic correction on this installation")
+    func remoteCorrectionConflict() async {
+        let client = Client()
+        let model = client.model()
+        await model.connect()
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores)
+        client.published[.weeklyActivity] = 100
+        client.points = 65
+        await model.refreshIfParticipating()
+        #expect(client.requested.last == [.weeklyActivity])
+        #expect(model.status == .publishingConflict)
+        #expect(client.sent == [80])
+        #expect(client.store.state?.receipts[CompetitionEvent.weeklyActivity.leaderboardID]?.score == 80)
+    }
+
+    @Test("A changed score and a new week both require a fresh acknowledgment")
+    func stalePreview() async {
+        let client = Client()
+        let model = client.model()
+        await model.connect()
+        client.points = 65
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores)
+        #expect(model.status == .previewChanged)
+        #expect(model.localScores?.activityPoints == 65)
+        client.date.addTimeInterval(604_800)
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores)
+        #expect(model.status == .previewChanged)
+        #expect(!model.hasSavedConsent)
+        #expect(client.sent.isEmpty)
+    }
+
+    @Test("An old response cannot replace a newer result and previous cache expires on Monday")
+    func rankingOrder() async {
+        let client = Client()
+        let model = client.model(phone: false)
+        await model.connect()
+        client.beforeRanking = {
+            client.published[.weeklyActivity] = 120
+            await model.loadRanking(event: .weeklyActivity, scope: .world, previous: true)
+        }
+        await model.loadRanking(event: .weeklyActivity, scope: .world, previous: true)
+        #expect(model.ranking(event: .weeklyActivity, scope: .world, previous: true)?.localEntry?.score == 120)
+        client.date.addTimeInterval(604_800)
+        #expect(model.ranking(event: .weeklyActivity, scope: .world, previous: true) == nil)
+        client.failRanking = true
+        await model.loadRanking(event: .weeklyActivity, scope: .world, previous: true)
+        #expect(model.status == .offline)
+        client.failRanking = false
+        await model.loadRanking(event: .weeklyActivity, scope: .world, previous: true)
+        #expect(model.status == .loaded)
     }
 
     @Test("An old consent file restored after revocation cannot grant access")
@@ -196,6 +301,11 @@ struct CompetitionModelTests {
         var points: Int? = 80
         var returnOld = false
         var failEvidence = false
+        var failAuthentication = false
+        var failRanking = false
+        var published: [CompetitionEvent: Int] = [:]
+        var requested: [Set<CompetitionEvent>] = []
+        var beforeRanking: (() async -> Void)?
         var afterSubmission: (() async -> Void)?
         var failSubmission = false
         var sent: [Int] = []
@@ -203,8 +313,18 @@ struct CompetitionModelTests {
         var interactive: [Bool] = []
         let store = CompetitionParticipationStore()
 
-        func model(phone: Bool = true) -> CompetitionModel {
-            CompetitionModel(client: self, evidence: self, store: store, canSubmit: phone, now: { self.date })
+        func model(phone: Bool = true, publishing: Bool = true) -> CompetitionModel {
+            CompetitionModel(
+                client: self, evidence: self, store: store, canSubmit: phone,
+                publicationAvailable: publishing, now: { self.date }
+            )
+        }
+
+        func fetchScores(
+            week: CompetitionWeek, now: Date, events: Set<CompetitionEvent>
+        ) async throws -> CompetitionScores {
+            requested.append(events)
+            return try await fetchScores(week: week, now: now)
         }
 
         func fetchScores(week: CompetitionWeek, now: Date) async throws -> CompetitionScores {
@@ -212,7 +332,10 @@ struct CompetitionModelTests {
             return CompetitionScores(week: week, days: [], activityPoints: points, fiveKSeconds: 1_300, updatedAt: now)
         }
 
-        func authenticate(interactive: Bool) async throws { self.interactive.append(interactive) }
+        func authenticate(interactive: Bool) async throws {
+            self.interactive.append(interactive)
+            if failAuthentication { throw CompetitionError.unavailable }
+        }
         func disconnect() {}
         func show(event: CompetitionEvent, challenge: Bool) throws {}
 
@@ -233,8 +356,11 @@ struct CompetitionModelTests {
         let week: CompetitionWeek
         let event: CompetitionEvent
 
+        func publishedScore() async throws -> Int? { client.published[event] }
+
         func submit(_ score: Int) async throws {
             if client.failSubmission { throw URLError(.notConnectedToInternet) }
+            client.published[event] = score
             client.sent.append(score)
             client.events.append(event)
             let action = client.afterSubmission
@@ -243,8 +369,13 @@ struct CompetitionModelTests {
         }
 
         func ranking(scope: CompetitionScope, validate: () throws -> Void) async throws -> CompetitionRanking {
+            if client.failRanking { throw URLError(.notConnectedToInternet) }
+            let score = client.published[event] ?? 80
+            let action = client.beforeRanking
+            client.beforeRanking = nil
+            await action?()
             let row = CompetitionRank(
-                id: "local", nickname: "DUNE", score: 80, rank: scope == .world ? 4 : 2, isLocalPlayer: true
+                id: "local", nickname: "DUNE", score: score, rank: scope == .world ? 4 : 2, isLocalPlayer: true
             )
             return CompetitionRanking(entries: [row], localEntry: row, totalCount: 5, updatedAt: client.date, week: week)
         }

@@ -4,6 +4,14 @@ import UIKit
 
 @MainActor
 final class GameCenterCompetitionService: CompetitionClient {
+    static var publishingEnabled: Bool {
+        let key = "DUNEGameCenterCompetitionPublishingEnabled"
+        guard let flag = Bundle.main.object(forInfoDictionaryKey: key) as? NSNumber,
+              CFGetTypeID(flag) == CFBooleanGetTypeID() else { return false }
+        return flag.boolValue
+    }
+
+    private weak var authenticationController: UIViewController?
     private var authentication: CheckedContinuation<Void, Error>?
     private var attempt: UUID?
     var onPlayerChange: (() -> Void)?
@@ -24,6 +32,12 @@ final class GameCenterCompetitionService: CompetitionClient {
               authentication == nil else { throw CompetitionError.unavailable }
         let token = UUID()
         attempt = token
+        let timeout = Task { @MainActor [weak self] in
+            try await Task.sleep(for: .seconds(interactive ? 120 : 15))
+            guard let self, attempt == token, authentication != nil else { return }
+            disconnect()
+        }
+        defer { timeout.cancel() }
         try await withTaskCancellationHandler {
             try Task.checkCancellation()
             try await withCheckedThrowingContinuation { continuation in
@@ -36,9 +50,11 @@ final class GameCenterCompetitionService: CompetitionClient {
                             return
                         }
                         if interactive, let controller, let presenter = Self.presenter {
+                            authenticationController = controller
                             presenter.present(controller, animated: true)
                             return
                         }
+                        authenticationController = nil
                         let result = authentication
                         authentication = nil
                         if controller == nil, error == nil, player != nil {
@@ -69,6 +85,8 @@ final class GameCenterCompetitionService: CompetitionClient {
         guard attempt != nil else { return }
         attempt = nil
         GKLocalPlayer.local.authenticateHandler = nil
+        authenticationController?.dismiss(animated: true)
+        authenticationController = nil
         authentication?.resume(throwing: CancellationError())
         authentication = nil
     }
@@ -132,9 +150,21 @@ private struct GameCenterBoard: CompetitionBoard {
     let week: CompetitionWeek
     let account: String
 
+    func publishedScore() async throws -> Int? {
+        try Task.checkCancellation()
+        guard GKLocalPlayer.local.gamePlayerID == account else { throw CompetitionError.unavailable }
+        let (entry, _, _) = try await board.loadEntries(
+            for: .global, timeScope: .allTime, range: NSRange(location: 1, length: 1)
+        )
+        guard GKLocalPlayer.local.gamePlayerID == account,
+              entry == nil || entry?.player.gamePlayerID == account else { throw CompetitionError.unavailable }
+        return entry?.score
+    }
+
     func submit(_ score: Int) async throws {
         try Task.checkCancellation()
-        guard GKLocalPlayer.local.isAuthenticated, GKLocalPlayer.local.gamePlayerID == account,
+        guard GameCenterCompetitionService.publishingEnabled,
+              GKLocalPlayer.local.isAuthenticated, GKLocalPlayer.local.gamePlayerID == account,
               UIDevice.current.userInterfaceIdiom == .phone,
               week == CompetitionWeek.containing(Date()) else { throw CompetitionError.unavailable }
         try await board.submitScore(score, context: 0, player: GKLocalPlayer.local)

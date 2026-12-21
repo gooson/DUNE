@@ -33,6 +33,7 @@ enum CompetitionError: Error {
 @MainActor
 protocol CompetitionBoard {
     var week: CompetitionWeek { get }
+    func publishedScore() async throws -> Int?
     func submit(_ score: Int) async throws
     func ranking(scope: CompetitionScope, validate: () throws -> Void) async throws -> CompetitionRanking
 }
