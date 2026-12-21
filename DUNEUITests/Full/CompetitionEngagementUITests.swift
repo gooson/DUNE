@@ -45,6 +45,11 @@ final class CompetitionEngagementUITests: SeededUITestBaseCase {
         XCTAssertTrue(target("settings-game-center-connection").waitForExistence(timeout: 8))
     }
 
+    private func tapReminderSwitch(_ element: XCUIElement) {
+        // The native switch's AX frame spans its label. Tap its visible trailing thumb.
+        element.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+    }
+
     private func assertToggleValue(_ element: XCUIElement, _ value: String) {
         let expectation = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "value == %@", value), object: element
@@ -112,7 +117,7 @@ final class CompetitionEngagementUITests: SeededUITestBaseCase {
         XCTAssertTrue(toggle.isEnabled)
         assertConnection("Connected")
         XCTAssertEqual(toggle.value as? String, "0")
-        toggle.tap()
+        tapReminderSwitch(toggle)
         assertToggleValue(toggle, "1")
         capture("competition-engagement-settings-reminders-on")
 
@@ -124,7 +129,7 @@ final class CompetitionEngagementUITests: SeededUITestBaseCase {
         let persisted = target("competition-weekly-reminders-toggle")
         XCTAssertTrue(persisted.waitForExistence(timeout: 8))
         XCTAssertEqual(persisted.value as? String, "1")
-        persisted.tap()
+        tapReminderSwitch(persisted)
         assertToggleValue(persisted, "0")
         capture("competition-engagement-settings-reminders-off")
     }
@@ -158,7 +163,7 @@ final class CompetitionEngagementUITests: SeededUITestBaseCase {
             XCTAssertTrue(app.scrollToHittableElementIfNeeded("competition-weekly-reminders-toggle", maxSwipes: 8))
         }
         XCTAssertEqual(leagueToggle.value as? String, "0")
-        leagueToggle.tap()
+        tapReminderSwitch(leagueToggle)
         assertToggleValue(leagueToggle, "1")
         capture("competition-engagement-league-settings-reminders-on")
         var relaunch = launchConfiguration
@@ -174,9 +179,10 @@ final class CompetitionEngagementUITests: SeededUITestBaseCase {
         openSettingsGameCenter()
         let toggle = target("competition-weekly-reminders-toggle")
         XCTAssertTrue(toggle.waitForExistence(timeout: 8) && toggle.isEnabled)
-        toggle.tap()
+        tapReminderSwitch(toggle)
         let openSystemSettings = target("competition-weekly-reminders-open-settings")
         XCTAssertTrue(openSystemSettings.waitForExistence(timeout: 8))
+        assertToggleValue(toggle, "1")
         capture("competition-engagement-reminder-denied")
         openSystemSettings.tap()
         let systemSettings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
@@ -226,7 +232,9 @@ final class CompetitionEngagementUITests: SeededUITestBaseCase {
         XCTAssertTrue(target("workout-completion-sheet").waitForExistence(timeout: 10))
         let summary = reveal("workout-completion-competition", scrollID: "workout-completion-scroll")
         XCTAssertTrue(summary.exists)
-        XCTAssertTrue(target("competition-engagement-rank").waitForExistence(timeout: 8))
+        let rank = target("competition-engagement-rank")
+        XCTAssertTrue(rank.waitForExistence(timeout: 8))
+        XCTAssertTrue(rank.label.contains("440 pts") && rank.label.contains("Rank 8"))
         capture("competition-engagement-workout-completion")
     }
 }

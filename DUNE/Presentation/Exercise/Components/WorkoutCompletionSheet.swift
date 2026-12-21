@@ -128,6 +128,7 @@ struct WorkoutCompletionSheet: View {
                             CompetitionEngagementSummary(model: competition, week: .containing(.now))
                         }
                         .padding(.horizontal, DS.Spacing.lg)
+                        .accessibilityElement(children: .contain)
                         .accessibilityIdentifier("workout-completion-competition")
                     }
 

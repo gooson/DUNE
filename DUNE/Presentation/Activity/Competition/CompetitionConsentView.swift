@@ -106,6 +106,11 @@ struct CompetitionConsentView: View {
                 }
             }
             if model.canSubmit, model.publicationAvailable {
+                if !joining {
+                    StandardCard {
+                        CompetitionWeeklyReminderControl(model: model)
+                    }
+                }
                 Text("Events and This Week’s Scores").font(DS.Typography.sectionTitle)
                 StandardCard(padding: 0) {
                     VStack(spacing: 0) {
@@ -128,12 +133,6 @@ struct CompetitionConsentView: View {
                         .accessibilityIdentifier("competition-preview-refresh")
                 }
                 disclosure
-                if !joining {
-                    StandardCard {
-                        CompetitionWeeklyReminderControl(model: model)
-                    }
-                    .accessibilityIdentifier("competition-weekly-reminders-section")
-                }
                 if adding {
                     acknowledgment
                 }

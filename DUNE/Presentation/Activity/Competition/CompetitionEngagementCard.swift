@@ -24,7 +24,9 @@ struct TodayCompetitionCard: View {
                         HStack(alignment: .top, spacing: DS.Spacing.md) {
                             CompetitionMedal(event: .weeklyActivity, size: 56)
                             VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                                Text("This Week’s Workout League").font(.headline)
+                                Text("This Week’s Workout League")
+                                    .font(.headline)
+                                    .accessibilityIdentifier("today-competition-invitation")
                                 Text(model.canSubmit && model.connection == .disconnected
                                      ? LocalizedStringKey("Connect Game Center to compete with friends.")
                                      : LocalizedStringKey("Compare this week’s workouts with friends."))
@@ -53,7 +55,6 @@ struct TodayCompetitionCard: View {
                         .tint(theme.accentColor)
                         .accessibilityIdentifier("today-competition-join")
                     }
-                    .accessibilityIdentifier("today-competition-invitation")
                 }
             }
         }
