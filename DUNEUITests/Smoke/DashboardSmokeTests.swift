@@ -63,29 +63,31 @@ final class DashboardSmokeTests: UITestBaseCase {
         let release = app.buttons[AXID.notificationsNewsRelease].firstMatch
         XCTAssertTrue(release.waitForExistence(timeout: 5), "The current release should appear in News")
         XCTAssertEqual(app.buttons.matching(identifier: AXID.notificationsNewsRelease).count, 1)
-        captureStoreEvidence("T11 current release in News")
+        XCTAssertTrue(release.label.contains("1.3.0") || app.staticTexts["1.3.0"].firstMatch.exists)
+        captureStoreEvidence("T11 current release 1.3.0 in News")
         release.tap()
 
         let screen = app.descendants(matching: .any)[AXID.whatsNewScreen].firstMatch
         XCTAssertTrue(screen.waitForExistence(timeout: 5), "Release detail should open from the News filter")
-        XCTAssertTrue(app.staticTexts["1.2.0"].firstMatch.exists)
+        XCTAssertTrue(app.staticTexts["1.3.0"].firstMatch.exists)
         XCTAssertFalse(app.staticTexts["0.9.0"].firstMatch.exists)
         captureStoreEvidence("S05 public release")
 
-        let feature = app.descendants(matching: .any)[AXID.whatsNewRow("todayDailyBrief")].firstMatch
+        let feature = app.descendants(matching: .any)[AXID.whatsNewRow("badgeUniverse")].firstMatch
         XCTAssertTrue(feature.waitForExistence(timeout: 5) && feature.isHittable)
         feature.tap()
 
-        let detail = app.descendants(matching: .any)["whatsnew-detail-todayDailyBrief"].firstMatch
+        let detail = app.descendants(matching: .any)["whatsnew-detail-badgeUniverse"].firstMatch
         XCTAssertTrue(detail.waitForExistence(timeout: 5), "The feature shown in the release opens its detail")
         XCTAssertTrue(app.descendants(matching: .any)["whatsnew-feature-path"].firstMatch.exists)
         captureStoreEvidence("S06 public release feature")
 
-        let artwork = AXID.whatsNewArtwork("todayDailyBrief", style: "hero")
+        let artwork = AXID.whatsNewArtwork("badgeUniverse", style: "hero")
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(artwork))
         app.buttons[artwork].firstMatch.tap()
         let done = app.buttons["whatsnew-image-done"].firstMatch
         XCTAssertTrue(done.waitForExistence(timeout: 5), "Feature artwork opens at full size")
+        captureStoreEvidence("S06 public release badgeUniverse full resolution")
         done.tap()
         XCTAssertTrue(done.waitForNonExistence(timeout: 5))
         XCTAssertTrue(detail.exists, "Closing the artwork returns to the feature")

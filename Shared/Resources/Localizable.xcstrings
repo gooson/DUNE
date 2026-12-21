@@ -526,20 +526,20 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@ / %2$@ stages"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ / %@段階"
+            "value" : "%1$@ / %2$@段階"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ / %@ 단계"
+            "value" : "%1$@ / %2$@ 단계"
           }
         }
       }
@@ -846,20 +846,20 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@ earned · %2$@ stages · %3$@ series"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "獲得%@個・%@段階・%@シリーズ"
+            "value" : "獲得%1$@個・%2$@段階・%3$@シリーズ"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "획득 %@개 · %@단계 · %@개 시리즈"
+            "value" : "획득 %1$@개 · %2$@단계 · %3$@개 시리즈"
           }
         }
       }
@@ -7800,6 +7800,29 @@
         }
       }
     },
+    "Add Body Record screen with scan, photo, PDF, CSV and manual input choices" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Body Record screen with scan, photo, PDF, CSV and manual input choices"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スキャン、写真、PDF、CSV、手入力を選べる身体記録追加画面"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "스캔·사진·PDF·CSV·직접 입력을 제공하는 신체 기록 추가 화면"
+          }
+        }
+      }
+    },
     "Add DUNE widgets to your Home Screen and glance at your key scores without opening the app." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13021,6 +13044,29 @@
         }
       }
     },
+    "Badge filter sheet with area, achievement status, period and matching-series button" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Badge filter sheet with area, achievement status, period and matching-series button"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "領域、獲得状況、期間、該当シリーズ数のボタンを表示するバッジの絞り込み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "영역, 획득 상태, 기간과 검색된 시리즈 수 버튼이 보이는 배지 필터"
+          }
+        }
+      }
+    },
     "Badge Universe" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -15316,6 +15362,29 @@
         }
       }
     },
+    "Body records with source filters and weight, fat, lean mass and BMI charts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Body records with source filters and weight, fat, lean mass and BMI charts"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録元フィルターと体重・体脂肪率・除脂肪量・BMIグラフがある身体記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "출처 필터와 체중·체지방률·제지방량·BMI 그래프가 보이는 신체 기록"
+          }
+        }
+      }
+    },
     "Body score is derived from 7-day trend stability and direction changes." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -15782,6 +15851,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "데이터를 미리 불러오고 체중 그래프의 눈금을 안정적으로 유지해 과거 기록을 더 편하게 탐색할 수 있습니다."
+          }
+        }
+      }
+    },
+    "Browse recent medals or search the collection." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Browse recent medals or search the collection."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近獲得したメダルを確認するか、バッジを検索します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 획득 메달을 보거나 배지를 검색해요."
           }
         }
       }
@@ -18544,6 +18636,29 @@
         }
       }
     },
+    "Choose a feed or story image and review which details are visible." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a feed or story image and review which details are visible."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フィードまたはストーリー向けの形式を選び、表示される情報を確認します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "피드 또는 스토리 형식을 고르고 공개할 정보를 확인해요."
+          }
+        }
+      }
+    },
     "Choose a folder on a connected external drive." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -18591,6 +18706,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "질문을 해석하지 못했어요. 건강 항목과 기간을 선택하면 기록을 볼 수 있어요."
+          }
+        }
+      }
+    },
+    "Choose a Korean running voice" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a Korean running voice"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国語のランニング案内音声"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한국어 러닝 안내 목소리"
           }
         }
       }
@@ -18779,6 +18917,29 @@
         }
       }
     },
+    "Choose a theme and appearance before sharing the image." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a theme and appearance before sharing the image."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有する前にテーマと外観を選びます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공유하기 전에 테마와 밝기를 선택해요."
+          }
+        }
+      }
+    },
     "Choose a theme for your health screens and change the app icon in Settings." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -18876,6 +19037,52 @@
         }
       }
     },
+    "Choose a voice and tap Play to hear the sample split announcement." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a voice and tap Play to hear the sample split announcement."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音声を選び、再生ボタンを押して区間案内のサンプルを試聴します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목소리를 선택하고 재생 버튼을 눌러 예시 구간 안내를 들어봐요."
+          }
+        }
+      }
+    },
+    "Choose a workout for an active mission on Apple Watch." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a workout for an active mission on Apple Watch."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watchで進行中のミッションに合ったワークアウトを選びます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch에서 진행 중인 미션에 맞는 운동을 선택해요."
+          }
+        }
+      }
+    },
     "Choose an available workout set." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -18912,6 +19119,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "아래 메뉴에서 수면 구간을 선택할 수 있어요."
+          }
+        }
+      }
+    },
+    "Choose and preview four AI-generated Korean running guidance voices: Arin, Seoha, Ian and Taeo." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose and preview four AI-generated Korean running guidance voices: Arin, Seoha, Ian and Taeo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AIで生成された4種類の韓国語ランニング案内音声、アリン、ソハ、イアン、テオから選んで試聴できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아린, 서하, 이안, 태오 중 한국어 러닝 안내 목소리를 선택하고 미리 들어보세요. 네 가지 내장 음성은 AI로 제작됐어요."
           }
         }
       }
@@ -19055,6 +19285,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "공개할 종목 선택"
+          }
+        }
+      }
+    },
+    "Choose how to add your body composition results." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose how to add your body composition results."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "体組成の結果を追加する方法を選びます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "체성분 결과를 추가할 방법을 선택해요."
           }
         }
       }
@@ -19210,6 +19463,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "경로 포스터를 선택한 뒤 미리보기 전에 위치 공개 설정을 확인하세요."
+          }
+        }
+      }
+    },
+    "Choose Seasonal in the Badge Collection to browse world and country missions." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Seasonal in the Badge Collection to browse world and country missions."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バッジコレクションの記念日を選び、世界・国別ミッションを確認します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "배지 컬렉션의 기념일을 선택해 세계·국가별 미션을 살펴봐요."
           }
         }
       }
@@ -20386,6 +20662,75 @@
         }
       }
     },
+    "Collect illustrated medals for running distance, strength and stair climbing. For an earned badge in Universe, choose whether to share its values and date in a feed or story image." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collect illustrated medals for running distance, strength and stair climbing. For an earned badge in Universe, choose whether to share its values and date in a feed or story image."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ランニングの距離、筋力トレーニング、階段昇降などの達成をメダルとして集めましょう。図鑑で獲得したバッジは、フィードやストーリー用画像に記録値や日付を表示するか選べます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "러닝 거리, 근력 운동, 계단 등반 성취를 메달로 모아요. 도감에서 획득한 배지는 피드나 스토리 이미지에 기록 수치와 날짜를 표시할지 선택할 수 있어요."
+          }
+        }
+      }
+    },
+    "Collect milestones from workouts, sleep, health and daily habits. See when you first earned a badge, your current best and the next goal when records are available." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collect milestones from workouts, sleep, health and daily habits. See when you first earned a badge, your current best and the next goal when records are available."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウト、睡眠、健康、習慣の記録から達成したバッジを集めましょう。確認できる記録があれば、初回獲得日、現在の最高記録、次の目標を確認できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동, 수면, 건강, 습관 기록으로 달성한 배지를 모아 보세요. 확인 가능한 기록이 있으면 첫 획득일과 현재 최고 기록, 다음 목표를 살펴볼 수 있어요."
+          }
+        }
+      }
+    },
+    "Collect new achievements, revisit your body measurements and review your exercise form." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collect new achievements, revisit your body measurements and review your exercise form."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しい達成を集め、身体の変化や運動フォームを振り返りましょう。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새로운 성취를 모으고 신체 변화와 운동 자세를 살펴보세요."
+          }
+        }
+      }
+    },
     "Collecting Data" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -20776,6 +21121,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "추정치와 실제 나이를 비교해 보세요."
+          }
+        }
+      }
+    },
+    "Compare the first earned record with your current best and next goal." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compare the first earned record with your current best and next goal."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "初回獲得時の記録、現在の最高記録、次の目標を比較します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "첫 획득 기록과 현재 최고 기록, 다음 목표를 비교해요."
           }
         }
       }
@@ -25473,6 +25841,29 @@
         }
       }
     },
+    "CSV review showing two selected body composition measurements by date" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV review showing two selected body composition measurements by date"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日付別の体組成測定2件が選択されたCSV確認画面"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "날짜별 체성분 측정 두 건이 선택된 CSV 검토 화면"
+          }
+        }
+      }
+    },
     "CSV values replace matching records. Fields missing from the file are kept." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -25629,6 +26020,29 @@
     },
     "Current adjustment %@" : {
       "extractionState" : "manual"
+    },
+    "Current Badge Collection with the Seasonal scope at the top" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current Badge Collection with the Seasonal scope at the top"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上部に記念日の選択肢が表示される最新バッジコレクション"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상단에 기념일 선택지가 표시된 최신 배지 컬렉션"
+          }
+        }
+      }
     },
     "Current Best" : {
       "extractionState" : "manual",
@@ -28248,6 +28662,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "연결 안 됨"
+          }
+        }
+      }
+    },
+    "Discover your Badge Collection" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discover your Badge Collection"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分のバッジコレクション"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나의 배지 컬렉션"
           }
         }
       }
@@ -32089,6 +32526,29 @@
         }
       }
     },
+    "Even when the video is not retained, open a saved repetition to review its movement phases and measurements." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Even when the video is not retained, open a saved repetition to review its movement phases and measurements."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動画を保存していない場合も、保存した反復の動作フェーズと測定値を確認できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "영상을 보관하지 않은 경우에도 저장한 반복을 열어 동작 구간과 측정값을 확인해요."
+          }
+        }
+      }
+    },
     "Evening" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -33312,6 +33772,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "모든 국가를 둘러보고 관심 국가를 추가하세요."
+          }
+        }
+      }
+    },
+    "Explore body changes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explore body changes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "身体の変化をまとめて確認"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "신체 변화 한눈에 보기"
           }
         }
       }
@@ -36947,6 +37430,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "세계 러닝의 날"
+          }
+        }
+      }
+    },
+    "Global Running Day medal with its annual edition, target and earned progress" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Global Running Day medal with its annual edition, target and earned progress"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "グローバルランニングデーの年版メダル、目標、達成進捗"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "세계 러닝의 날 연도별 메달, 목표와 획득 진행 기록"
           }
         }
       }
@@ -42441,6 +42947,29 @@
         }
       }
     },
+    "Import your InBody results" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import your InBody results"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InBody結果の取り込み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인바디 결과 가져오기"
+          }
+        }
+      }
+    },
     "Imported from Apple Health" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -42649,6 +43178,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "활동에서 오늘의 운동량 카드를 눌러 운동별 기여와 권장 범위의 근거를 한 화면에서 확인하세요."
+          }
+        }
+      }
+    },
+    "In Badge Collection, choose Universe and open an earned badge. Choose whether to include values, tap Share Badge, then customize the image." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Badge Collection, choose Universe and open an earned badge. Choose whether to include values, tap Share Badge, then customize the image."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バッジコレクションで「図鑑」を選び、獲得したバッジを開きます。記録値の表示を選び、バッジを共有して画像をカスタマイズします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "배지 컬렉션에서 도감을 선택하고 획득한 배지를 열어요. 수치 포함 여부를 선택하고 배지 공유를 눌러 이미지를 꾸며 보세요."
           }
         }
       }
@@ -42917,6 +43469,29 @@
         }
       }
     },
+    "In Settings, open Workout and Running Voice. Select a voice or tap its play button to preview. On Apple Watch, open Guidance Voice from the running feedback settings." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Settings, open Workout and Running Voice. Select a voice or tap its play button to preview. On Apple Watch, open Guidance Voice from the running feedback settings."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定でワークアウトのランニング案内音声を開きます。音声を選ぶか再生ボタンで試聴します。Apple Watchではランニングフィードバック設定から案内音声を開きます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정에서 운동 설정의 안내 목소리를 열어요. 원하는 목소리를 선택하거나 재생 버튼으로 미리 들어보세요. Apple Watch에서는 러닝 피드백 설정에서 안내 목소리를 열어요."
+          }
+        }
+      }
+    },
     "In Settings, open Workout and turn on Detect Gym Equipment." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -43112,6 +43687,29 @@
         }
       }
     },
+    "In Wellness, open Body Changes. Choose a measurement record or the metric trends tab, then select a metric or source." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Wellness, open Body Changes. Choose a measurement record or the metric trends tab, then select a metric or source."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ウェルネス」の体の変化を開き、測定記録または指標別の変化を選びます。指標や記録元を選択してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "웰니스의 신체 변화에서 측정 기록이나 지표별 변화를 열어요. 확인할 지표나 출처를 선택해요."
+          }
+        }
+      }
+    },
     "In Wellness, open Record Coverage under Measurements. Choose a metric and a date to see its sources." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -43131,6 +43729,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "웰니스의 측정 기록에서 기록 범위를 열어요. 지표와 날짜를 선택해 출처를 확인할 수 있어요."
+          }
+        }
+      }
+    },
+    "In Wellness, tap Add record and Import InBody Results. Select an input method, review the results and choose a save destination." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Wellness, tap Add record and Import InBody Results. Select an input method, review the results and choose a save destination."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ウェルネス」で記録を追加し、「InBodyの結果を読み込む」を選びます。入力方法を選び、結果を確認して保存先を指定します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "웰니스에서 기록 추가를 누르고 인바디 결과 가져오기를 선택해요. 입력 방식을 고른 뒤 결과를 확인하고 저장 위치를 선택해요."
+          }
+        }
+      }
+    },
+    "In Wellness, tap Add record, then Realtime Analysis. Choose an exercise and record a set or select a video from your album. Review the analysis before saving it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Wellness, tap Add record, then Realtime Analysis. Choose an exercise and record a set or select a video from your album. Review the analysis before saving it."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ウェルネス」で記録追加からリアルタイム分析を開きます。運動を選び、セットを撮影するかアルバムの動画を選んで解析結果を確認し保存します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "웰니스에서 기록 추가, 실시간 분석을 차례로 눌러요. 운동을 선택하고 세트를 녹화하거나 앨범에서 영상을 선택한 뒤 분석 결과를 확인하고 저장해요."
           }
         }
       }
@@ -43315,6 +43959,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "인바디 결과"
+          }
+        }
+      }
+    },
+    "InBody result detail with score ring, measurement charts and body composition bar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InBody result detail with score ring, measurement charts and body composition bar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スコアリング、測定グラフ、体組成バーが表示されたInBody結果詳細"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인바디 점수 링과 측정 그래프, 체성분 구성 막대가 보이는 상세 화면"
           }
         }
       }
@@ -50760,6 +51427,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "심장 박동 간의 변이를 측정합니다. HRV가 높을수록 자율신경계가 유연하고 회복이 양호함을 나타냅니다."
+          }
+        }
+      }
+    },
+    "Medal poster with the theme selection menu open" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medal poster with the theme selection menu open"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "テーマ選択メニューを開いたメダルポスター"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "테마 선택 메뉴가 열린 메달 포스터"
           }
         }
       }
@@ -59524,6 +60214,29 @@
         }
       }
     },
+    "Open a mission to see its dates, target and earned badge." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open a mission to see its dates, target and earned badge."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ミッションを開いて開催期間、目標、獲得したバッジを確認します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "미션을 열어 기간, 목표와 획득한 배지를 확인해요."
+          }
+        }
+      }
+    },
     "Open a recorded outdoor workout in Activity and select its route." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -59652,6 +60365,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동에서 계단 운동 기록을 열어 층수를 확인하거나 수정해요. Apple Watch에서는 운동을 마친 뒤 요약을 확인하세요."
+          }
+        }
+      }
+    },
+    "Open a trend to see dated measurements." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open a trend to see dated measurements."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推移グラフを開いて日付別の測定値を確認します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추이 그래프를 열어 날짜별 측정값을 확인해요."
           }
         }
       }
@@ -59824,6 +60560,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동을 준비할 때 운동 메모를 열어요. iPhone이나 Apple Watch에서 운동을 마친 뒤에는 소감을 남길 수 있어요."
+          }
+        }
+      }
+    },
+    "Open Badge Collection from Life, choose Seasonal, then browse World or Countries and select a mission. For a synced active workout mission on Watch Home, choose a workout." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Badge Collection from Life, choose Seasonal, then browse World or Countries and select a mission. For a synced active workout mission on Watch Home, choose a workout."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ライフ」のバッジコレクションから「記念日」を選び、世界または国別のミッションを確認します。Watchホームに同期された進行中の運動ミッションがあれば、ワークアウトを選びます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "라이프에서 배지 컬렉션의 기념일을 열고 세계 또는 국가별을 선택해 미션을 살펴봐요. Watch 홈에 동기화된 진행 중 운동 미션이 있다면 운동을 선택해요."
+          }
+        }
+      }
+    },
+    "Open Badge Collection from Today, Activity, Wellness or Life. Search for a badge or tap Filter to choose an area, achievement status and period, then open a badge." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Badge Collection from Today, Activity, Wellness or Life. Search for a badge or tap Filter to choose an area, achievement status and period, then open a badge."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「今日」「アクティビティ」「ウェルネス」「ライフ」からバッジコレクションを開きます。検索するか、絞り込みで領域・獲得状況・期間を選び、バッジを開きます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘, 활동, 웰니스 또는 라이프의 배지 컬렉션을 열어요. 배지를 검색하거나 필터에서 영역, 획득 상태와 기간을 선택한 뒤 배지를 열어 보세요."
           }
         }
       }
@@ -67821,6 +68603,29 @@
         }
       }
     },
+    "Record a set or analyze a video to review estimated repetition scores, angles and tempo for supported exercises. Save an analysis, replay repetitions when available and compare earlier sets." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Record a set or analyze a video to review estimated repetition scores, angles and tempo for supported exercises. Save an analysis, replay repetitions when available and compare earlier sets."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "対応する運動の1セットを撮影するか動画を解析して、反復ごとの推定スコア、角度、テンポを確認できます。解析を保存し、利用できる反復の再生や前のセットとの比較ができます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지원 운동의 한 세트를 녹화하거나 영상을 분석해 반복별 추정 점수, 각도와 템포를 확인해요. 분석을 저장하고 반복을 다시 보거나 이전 세트와 비교할 수 있어요."
+          }
+        }
+      }
+    },
     "Record Actions" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -69583,6 +70388,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "붉은 호흡"
+          }
+        }
+      }
+    },
+    "Redesigned Badge Collection with the search, filter button, recent medals and category grid" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redesigned Badge Collection with the search, filter button, recent medals and category grid"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "検索と絞り込みボタン、最近のメダル、カテゴリーを表示する新しいバッジコレクション"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "검색창과 필터, 최근 획득 메달과 영역별 배지가 보이는 새 배지 컬렉션"
           }
         }
       }
@@ -72050,6 +72878,29 @@
         }
       }
     },
+    "Review InBody scores and body composition visually. Explore trends from InBody, Apple Health and manual measurements, with the source and date of each record." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review InBody scores and body composition visually. Explore trends from InBody, Apple Health and manual measurements, with the source and date of each record."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InBodyのスコアと体組成をグラフで確認できます。InBody、ヘルスケア、手入力の測定記録を指標ごとの推移、日付、記録元とともに確認しましょう。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인바디 점수와 체성분 결과를 그래프로 살펴봐요. 인바디, 건강 앱, 직접 입력한 측정 기록의 지표별 추이를 날짜와 출처와 함께 확인해요."
+          }
+        }
+      }
+    },
     "Review sleep stages when available, then plan bedtime around your wake goal." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -72159,6 +73010,29 @@
         }
       }
     },
+    "Review the dated CSV measurements and select the records to continue." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review the dated CSV measurements and select the records to continue."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSVの検査日と測定値を確認し、保存する記録を選択します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV의 검사 날짜와 수치를 확인한 후 저장할 기록을 선택해요."
+          }
+        }
+      }
+    },
     "Review the day's total and its sources before adding a record." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -72228,6 +73102,29 @@
         }
       }
     },
+    "Review the InBody score, measurements and body composition." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review the InBody score, measurements and body composition."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InBodyスコア、測定値、体組成を確認します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인바디 점수, 측정값과 체성분 구성을 확인해요."
+          }
+        }
+      }
+    },
     "Review the pace for each recorded split." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -72270,6 +73167,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "저장된 경로를 지도에서 다시 봐요."
+          }
+        }
+      }
+    },
+    "Review the set summary and choose a repetition." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review the set summary and choose a repetition."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セットの概要を確認し、反復を選びます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "세트 요약을 확인하고 반복을 선택해요."
           }
         }
       }
@@ -72344,6 +73264,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "근력은 중량 추세를, 유산소는 페이스/거리 추세를 확인하세요"
+          }
+        }
+      }
+    },
+    "Review your exercise form" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review your exercise form"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "運動フォームを振り返る"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 자세를 다시 확인해요"
           }
         }
       }
@@ -73320,6 +74263,29 @@
         }
       }
     },
+    "Running badge with first earned date, first value, current best and next distance tier" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Running badge with first earned date, first value, current best and next distance tier"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "初回獲得日、獲得時の値、現在の最高記録、次の距離段階を示すランニングバッジ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "첫 획득일, 획득 수치, 현재 최고 기록과 다음 거리 단계가 보이는 러닝 배지"
+          }
+        }
+      }
+    },
     "Running card with distance, time and pace, without location or heart rate" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -73406,6 +74372,29 @@
         }
       }
     },
+    "Running medal share preview with optional distance and date, feed and story choices" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Running medal share preview with optional distance and date, feed and story choices"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "距離や日付を表示できるランニングメダルの共有プレビューとフィード・ストーリーの選択肢"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "거리와 날짜를 표시할 수 있는 러닝 메달 공유 미리보기와 피드·스토리 선택"
+          }
+        }
+      }
+    },
     "Running split" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -73488,6 +74477,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "안내 목소리"
+          }
+        }
+      }
+    },
+    "Running Voice settings with four named Korean voices, waveforms, selection indicators and playback buttons" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Running Voice settings with four named Korean voices, waveforms, selection indicators and playback buttons"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4種類の韓国語音声の名前、波形、選択表示、再生ボタンがあるランニング案内音声の設定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한국어 목소리 네 개의 이름, 파형, 선택 표시와 재생 버튼이 있는 안내 목소리 설정"
           }
         }
       }
@@ -74420,6 +75432,29 @@
         }
       }
     },
+    "Saved repetition analysis with no retained video, showing movement phases, range of motion and timing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved repetition analysis with no retained video, showing movement phases, range of motion and timing"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動画を保存していない反復解析の動作フェーズ、可動域、時間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "영상이 보관되지 않은 반복 분석에 표시된 동작 구간·가동 범위·시간"
+          }
+        }
+      }
+    },
     "Saved Score" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -74768,6 +75803,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "저장 중..."
+          }
+        }
+      }
+    },
+    "Scan a result sheet or import a photo, PDF or CSV. Review the recognized measurements and dates, then choose the records you want to save. You can also enter a result manually." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan a result sheet or import a photo, PDF or CSV. Review the recognized measurements and dates, then choose the records you want to save. You can also enter a result manually."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結果用紙をスキャンするか、写真、PDF、CSVを取り込めます。読み取った測定値と検査日を確認し、保存する記録を選びます。手入力もできます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "결과지를 스캔하거나 사진, PDF, CSV를 가져와요. 인식된 수치와 검사 날짜를 확인한 뒤 저장할 기록을 선택해요. 결과를 직접 입력할 수도 있어요."
           }
         }
       }
@@ -75589,6 +76647,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기념일"
+          }
+        }
+      }
+    },
+    "Seasonal missions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seasonal missions"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記念日ミッション"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기념일 미션"
           }
         }
       }
@@ -77550,6 +78631,29 @@
         }
       }
     },
+    "Set analysis example with estimated scores, repetition times and previous analysis" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set analysis example with estimated scores, repetition times and previous analysis"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推定スコア、反復時間、前の解析が表示されたセット解析例"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예상 점수, 반복별 시간과 이전 분석이 표시된 세트 분석 예시"
+          }
+        }
+      }
+    },
     "Set daily total" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -78343,6 +79447,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 공유"
+          }
+        }
+      }
+    },
+    "Share your medals" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share your medals"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メダルで残す達成の記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "메달로 남기는 성취"
           }
         }
       }
@@ -86240,6 +87367,29 @@
         }
       }
     },
+    "Take on time-limited missions for global and regional events. Discover new annual medals and keep your earned editions. On Apple Watch, see active workout missions when synced." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take on time-limited missions for global and regional events. Discover new annual medals and keep your earned editions. On Apple Watch, see active workout missions when synced."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "世界や地域の記念日に合わせた期間限定ミッションに挑戦しましょう。毎年新しいメダルを探し、獲得した年版を残せます。Apple Watchでは同期されたワークアウトミッションを確認できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "세계와 지역의 기념일에 맞춘 기간 한정 미션에 도전해 보세요. 해마다 새로운 메달을 만나고 획득한 배지를 간직할 수 있어요. Apple Watch에서는 동기화된 운동 미션을 확인해요."
+          }
+        }
+      }
+    },
     "Take Vitamins" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -86339,6 +87489,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "고정한 습관을 눌러 기록해요."
+          }
+        }
+      }
+    },
+    "Tap Filter to choose the area, achievement status and period." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Filter to choose the area, achievement status and period."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "絞り込みを開き、領域・獲得状況・期間を選びます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "필터를 눌러 영역, 획득 상태와 기간을 선택해요."
           }
         }
       }
@@ -94281,6 +95454,29 @@
         }
       }
     },
+    "Use the source filters and choose a metric to review its changes." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use the source filters and choose a metric to review its changes."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録元フィルターを使い、変化を確認したい指標を選びます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "출처 필터를 사용하고 변화가 궁금한 지표를 선택해요."
+          }
+        }
+      }
+    },
     "Use the tabs to open record details. To see release notes, open Notifications from Today, then News." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -96969,6 +98165,29 @@
         }
       }
     },
+    "Watch Home showing an active running mission and workout selection" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch Home showing an active running mission and workout selection"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "進行中のランニングミッションとワークアウト選択を表示するWatchホーム"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "진행 중 러닝 미션과 운동 선택이 표시된 Watch 홈"
+          }
+        }
+      }
+    },
     "Watch incline editor with minus and plus buttons" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -98650,6 +99869,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "웨이트 트레이닝"
+          }
+        }
+      }
+    },
+    "Weight trend chart and dated InBody measurements" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weight trend chart and dated InBody measurements"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "体重の推移グラフと日付別InBody測定記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "체중 추이 그래프와 날짜별 인바디 측정 기록"
           }
         }
       }

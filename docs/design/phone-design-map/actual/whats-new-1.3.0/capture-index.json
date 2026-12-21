@@ -1,0 +1,373 @@
+{
+  "version": "1.3.0",
+  "sourceRevision": "401edc22e8429a24d95dbb5d984d0a53ec2b4bca",
+  "baseRevision": "cbc8efcc6a4066ad52dea49784c41c2d3e3db577",
+  "verification": {
+    "unit": "20/20 (WhatsNewManager, WhatsNewStore)",
+    "iphone": "11/11",
+    "ipad": "1/1 maximum accessibility",
+    "duo": "not verified: foreground-independent display posture readback was delayed and user requested abbreviated verification before further execution"
+  },
+  "captures": [
+    {
+      "file": "iphone-T11.png",
+      "screen": "T11",
+      "state": "알림함의 1.3.0 공지",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "7b557f2c27db5842d29f5af10badf3e249b6950e66e90cad4004a05e7cf1f7b3",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.22_02-06-12-+0900.xcresult",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "checkpoint": "T11 current release 1.3.0 in News",
+        "attachment": "screen-0-1320x2868-T11 current release 1.3.0 in News_0_12F7F17C-EC62-44E4-8A27-A456E3D72F19.png",
+        "deviceId": "5EAB8E8A-2191-43EB-8CA5-258977AAFEBA"
+      }
+    },
+    {
+      "file": "iphone-S05.png",
+      "screen": "S05",
+      "state": "현재 버전 공지 목록",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "6bf8ed556a468c161f6bf71cc93d9647d0a96c102369afd746f6063e0163c3d5",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.22_02-06-12-+0900.xcresult",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "checkpoint": "S05 public release",
+        "attachment": "screen-0-1320x2868-S05 public release_0_07774A2C-581E-4AB4-82A3-D271A1B7935E.png",
+        "deviceId": "5EAB8E8A-2191-43EB-8CA5-258977AAFEBA"
+      }
+    },
+    {
+      "file": "iphone-S06-full-image.png",
+      "screen": "S06",
+      "state": "대표 공지 사진 전체 화면",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "0a7d38e978ae4c3fb4be144af4fbda752fa20d8f271b27b5dfb72b40856cdf6e",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.22_02-06-12-+0900.xcresult",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "checkpoint": "S06 public release badgeUniverse full resolution",
+        "attachment": "screen-0-1320x2868-S06 public release badgeUniverse full resolution_0_3ACCF5A6-7763-4C55-94F1-192C68123280.png",
+        "deviceId": "5EAB8E8A-2191-43EB-8CA5-258977AAFEBA"
+      }
+    },
+    {
+      "file": "iphone-S06-badgeUniverse.png",
+      "screen": "S06",
+      "state": "배지 컬렉션과 검색 필터",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "fc87b64218d2cb6ef0f1b00918cbdc0f4150ca0b55465b756c9a705464ca76a0",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.22_02-06-12-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testBundledAnnouncementArtworkOpensEveryStep()",
+        "checkpoint": "S06 1.3.0 badgeUniverse detail",
+        "attachment": "screen-0-1320x2868-S06 1.3.0 badgeUniverse detail_0_B3479840-7EE2-449E-AFB0-FA6B2B197B58.png",
+        "deviceId": "5EAB8E8A-2191-43EB-8CA5-258977AAFEBA"
+      }
+    },
+    {
+      "file": "iphone-S06-workoutMedalSharing.png",
+      "screen": "S06",
+      "state": "운동 메달 공유",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "c4d9a107efdb729454b03c314d90fa71b16a0778c9d1f2205f01a18e7568914c",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.22_02-06-12-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testWorkoutMedalSharingAnnouncement()",
+        "checkpoint": "S06 1.3.0 workoutMedalSharing detail",
+        "attachment": "screen-0-1320x2868-S06 1.3.0 workoutMedalSharing detail_0_7C039174-C811-4139-81F2-AF6561250B0E.png",
+        "deviceId": "5EAB8E8A-2191-43EB-8CA5-258977AAFEBA"
+      }
+    },
+    {
+      "file": "iphone-S06-seasonalMissions.png",
+      "screen": "S06",
+      "state": "기념일 미션",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "6f21a50d14d2adbc38360ebd095bafbb78dd7c13f914531ba108749d79e375cb",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.22_02-06-12-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testSeasonalMissionsAnnouncement()",
+        "checkpoint": "S06 1.3.0 seasonalMissions detail",
+        "attachment": "screen-0-1320x2868-S06 1.3.0 seasonalMissions detail_0_FC93DCF3-FE92-4A55-9EE4-5EB52615932E.png",
+        "deviceId": "5EAB8E8A-2191-43EB-8CA5-258977AAFEBA"
+      }
+    },
+    {
+      "file": "iphone-S06-inbodyImport.png",
+      "screen": "S06",
+      "state": "인바디 가져오기",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "4ba00ad33a922dda4b0351568501bd22d8ed614ab6f9a71516e974ec16412599",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.22_02-06-12-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testInbodyImportAnnouncement()",
+        "checkpoint": "S06 1.3.0 inbodyImport detail",
+        "attachment": "screen-0-1320x2868-S06 1.3.0 inbodyImport detail_0_706EDC0F-5D6F-4B31-BC9F-161360C452CD.png",
+        "deviceId": "5EAB8E8A-2191-43EB-8CA5-258977AAFEBA"
+      }
+    },
+    {
+      "file": "iphone-S06-bodyMetricHistory.png",
+      "screen": "S06",
+      "state": "신체 변화",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "db4a55e2af7e14b5fe40f54bdd924a45e0e42d044f51faaa520ce429001b34de",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.22_02-06-12-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testBodyMetricHistoryAnnouncement()",
+        "checkpoint": "S06 1.3.0 bodyMetricHistory detail",
+        "attachment": "screen-0-1320x2868-S06 1.3.0 bodyMetricHistory detail_0_E48F7663-0DA0-4315-BD97-3EC41D67E212.png",
+        "deviceId": "5EAB8E8A-2191-43EB-8CA5-258977AAFEBA"
+      }
+    },
+    {
+      "file": "iphone-S06-exerciseFormCoach.png",
+      "screen": "S06",
+      "state": "운동 자세 코칭",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "6146ceeacacfa81f61f41b76f8ac51f000d0591a5f929ce28cb285cc03b274b8",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.22_02-06-12-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testExerciseFormCoachAnnouncement()",
+        "checkpoint": "S06 1.3.0 exerciseFormCoach detail",
+        "attachment": "screen-0-1320x2868-S06 1.3.0 exerciseFormCoach detail_0_D07C267C-EFC2-49CC-ADC6-9604DE3B979F.png",
+        "deviceId": "5EAB8E8A-2191-43EB-8CA5-258977AAFEBA"
+      }
+    },
+    {
+      "file": "iphone-S06-koreanRunningGuidanceVoice.png",
+      "screen": "S06",
+      "state": "한국어 러닝 음성",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "2b98a8c568b0b67c0a2596bb3d107ad13d7a5030a78e81a28068117da2319acb",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.22_02-06-12-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testKoreanRunningGuidanceVoiceAnnouncement()",
+        "checkpoint": "S06 1.3.0 koreanRunningGuidanceVoice detail",
+        "attachment": "screen-0-1320x2868-S06 1.3.0 koreanRunningGuidanceVoice detail_0_9B20C57C-6D02-4401-8D2A-EAFFFD66CD5F.png",
+        "deviceId": "5EAB8E8A-2191-43EB-8CA5-258977AAFEBA"
+      }
+    },
+    {
+      "file": "iphone-S06-filter-full.png",
+      "screen": "S06",
+      "state": "배지 필터 사진 전체 화면",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "386293b7c6c865a16db2ef8ca00b71a7d17d66a5a3ea1e34e40a6ba763843ce3",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.22_02-06-12-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testBundledAnnouncementArtworkOpensEveryStep()",
+        "checkpoint": "S06 1.3.0 badgeUniverse full resolution step-2",
+        "attachment": "screen-0-1320x2868-S06 1.3.0 badgeUniverse full resolution step-2_0_B74C1101-8779-43E1-B60D-FCDE53D65C41.png",
+        "deviceId": "5EAB8E8A-2191-43EB-8CA5-258977AAFEBA"
+      }
+    },
+    {
+      "file": "iphone-S10.png",
+      "screen": "S10",
+      "state": "이전 버전 이력",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "ec12e8d15c5477f42307f5d015740bf772bc4a7bf4d79fe3bf7bab30e3fe9ae9",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.22_02-06-12-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+        "checkpoint": "tap whatsnew-history-link",
+        "attachment": "screen-0-1320x2868-tap whatsnew-history-link_0_64C2C49C-3790-4E26-8341-662C08FF5BB1.png",
+        "deviceId": "5EAB8E8A-2191-43EB-8CA5-258977AAFEBA"
+      }
+    },
+    {
+      "file": "iphone-S06-prior.png",
+      "screen": "S06",
+      "state": "이전 1.2.0 공지 상세",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "eba4488c9adae4971f91c8d51a6a8a19fcc781e368b3126d7e4fb8fc94132855",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.22_02-06-12-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+        "checkpoint": "S06 Historical 1.2.0 feature detail",
+        "attachment": "screen-0-1320x2868-S06 Historical 1.2.0 feature detail_0_6080DC0A-988D-4195-B5F3-2AAC9C2C74AB.png",
+        "deviceId": "5EAB8E8A-2191-43EB-8CA5-258977AAFEBA"
+      }
+    },
+    {
+      "file": "iphone-S05-max.png",
+      "screen": "S05",
+      "state": "최대 글씨 현재 버전",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "ed1079990ca4121414eec86f9bab6d9b696c78d7818510cf4ed3488c6d42aa32",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.22_02-06-12-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "checkpoint": "S05 MAX version header",
+        "attachment": "screen-0-1320x2868-S05 MAX version header_0_E13576F9-6B94-4353-99AB-72F3EEAD5488.png",
+        "deviceId": "5EAB8E8A-2191-43EB-8CA5-258977AAFEBA"
+      }
+    },
+    {
+      "file": "iphone-S06-max.png",
+      "screen": "S06",
+      "state": "최대 글씨 공지 상세",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "e3e0ce2491e5c179758d93353ce77db0a4a66da34c6f1338b1788bcae3d6a74c",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.22_02-06-12-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "checkpoint": "S06 MAX readable summary",
+        "attachment": "screen-0-1320x2868-S06 MAX readable summary_0_92D65A03-18F9-4922-B29B-C5CF8F5C9B62.png",
+        "deviceId": "5EAB8E8A-2191-43EB-8CA5-258977AAFEBA"
+      }
+    },
+    {
+      "file": "iphone-S10-max.png",
+      "screen": "S10",
+      "state": "최대 글씨 이전 이력",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "bcd60530846165f9c935c126cd2397dac9f941531b974bb36fd4b6232aff2c7e",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.22_02-06-12-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "checkpoint": "S10 MAX history",
+        "attachment": "screen-0-1320x2868-S10 MAX history_0_C1AC9605-73C1-47FF-B843-8AEBB073C6BB.png",
+        "deviceId": "5EAB8E8A-2191-43EB-8CA5-258977AAFEBA"
+      }
+    },
+    {
+      "file": "ipad-T11-max.png",
+      "screen": "T11",
+      "state": "최대 글씨 알림함",
+      "device": "iPad Pro 13-inch (M5)",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "4456505d5720542910d775936e9523fca9075f7197ff120f9298f0b000dd867c",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.22_02-22-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "checkpoint": "T11 current release in News",
+        "attachment": "screen-0-2064x2752-T11 current release in News_0_CAE0D283-67FD-4ECD-8106-08CD59E1EE03.png",
+        "deviceId": "38CAC6AA-7C59-4AC0-B38E-B6DD960787BA"
+      }
+    },
+    {
+      "file": "ipad-S05-max.png",
+      "screen": "S05",
+      "state": "최대 글씨 현재 버전",
+      "device": "iPad Pro 13-inch (M5)",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "abf493782122b7edb234f16a1a40193acf71e863def555e788c55adb31c3e028",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.22_02-22-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "checkpoint": "S05 MAX version header",
+        "attachment": "screen-0-2064x2752-S05 MAX version header_0_4E765FB9-FEEC-48DA-B5DA-F530ED81AC59.png",
+        "deviceId": "38CAC6AA-7C59-4AC0-B38E-B6DD960787BA"
+      }
+    },
+    {
+      "file": "ipad-S06-max.png",
+      "screen": "S06",
+      "state": "최대 글씨 공지 상세",
+      "device": "iPad Pro 13-inch (M5)",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "c19ab4e753019833b02a07c932771baa2789d2a5c4e6d0fc51f2a5831af16bb6",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.22_02-22-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "checkpoint": "S06 MAX readable summary",
+        "attachment": "screen-0-2064x2752-S06 MAX readable summary_0_E59F863E-B4AD-46A3-A2B5-12E677A98BDB.png",
+        "deviceId": "38CAC6AA-7C59-4AC0-B38E-B6DD960787BA"
+      }
+    },
+    {
+      "file": "ipad-S10-max.png",
+      "screen": "S10",
+      "state": "최대 글씨 이전 이력",
+      "device": "iPad Pro 13-inch (M5)",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "b6ad09f8a85311564e61bf81f25823f02a4497a27e125feb5fff0f22ffb4a758",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.22_02-22-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "checkpoint": "S10 MAX history",
+        "attachment": "screen-0-2064x2752-S10 MAX history_0_BE59B670-3840-4184-B4B5-4A5D513566A4.png",
+        "deviceId": "38CAC6AA-7C59-4AC0-B38E-B6DD960787BA"
+      }
+    }
+  ]
+}
