@@ -86,7 +86,10 @@ final class CompetitionEngagementUITests: SeededUITestBaseCase {
 
     func testTodayInvitationOpensExistingLeague() {
         reveal("today-competition-invitation")
-        reveal("today-competition-join").tap()
+        let join = target("today-competition-join")
+        XCTAssertTrue(app.revealFullyVisible("today-competition-join", in: app.scrollViews["dashboard-root-scroll"].firstMatch, maxMoves: 8))
+        capture("competition-engagement-today-invitation")
+        join.tap()
         XCTAssertTrue(target("competition-connect").waitForExistence(timeout: 12))
         capture("competition-engagement-today-to-league")
         var relaunch = launchConfiguration
@@ -196,6 +199,31 @@ final class CompetitionEngagementUITests: SeededUITestBaseCase {
         XCTAssertTrue(systemSettings.wait(for: .runningForeground, timeout: 10))
     }
 
+    private func revealWorkoutControl(_ identifier: String, maxSwipes: Int = 10) -> Bool {
+        let control = target(identifier)
+        let container = app.scrollViews["workout-session-controls"].firstMatch
+        guard container.waitForExistence(timeout: 5) else { return false }
+        for _ in 0..<maxSwipes {
+            let containerFrame = container.frame
+            let viewport = containerFrame.intersection(app.windows.firstMatch.frame).insetBy(dx: 8, dy: 8)
+            if control.exists {
+                let midpoint = CGPoint(x: control.frame.midX, y: control.frame.midY)
+                if viewport.contains(midpoint) && control.isHittable { return true }
+                let delta = midpoint.y - viewport.midY
+                let travel = min(max(abs(delta), 20), containerFrame.height * 0.25) / max(containerFrame.height, 1)
+                let startY: CGFloat = delta < 0 ? 0.3 : 0.7
+                let endY = startY + (delta < 0 ? travel : -travel)
+                container.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: startY))
+                    .press(forDuration: 0.05, thenDragTo: container.coordinate(
+                        withNormalizedOffset: CGVector(dx: 0.5, dy: endY)
+                    ), withVelocity: .slow, thenHoldForDuration: 0.2)
+            } else {
+                container.swipeUp(velocity: .slow)
+            }
+        }
+        return control.exists && control.isHittable
+    }
+
     func testWorkoutCompletionShowsCurrentLeagueStanding() throws {
         try XCTSkipIf(UIDevice.current.userInterfaceIdiom == .pad, "iPad league is read-only and has no saved participation fixture")
         navigateToActivity()
@@ -212,15 +240,18 @@ final class CompetitionEngagementUITests: SeededUITestBaseCase {
         XCTAssertTrue(target(AXID.exerciseStartScreen).waitForExistence(timeout: 8))
         target(AXID.exerciseStartButton).tap()
         XCTAssertTrue(target(AXID.workoutSessionScreen).waitForExistence(timeout: 10))
-        for id in ["+2.5", "+1"] {
-            XCTAssertTrue(app.scrollToHittableElementIfNeeded(id, maxSwipes: 10))
-            app.buttons[id].firstMatch.tap()
-        }
         let complete = app.buttons[AXID.workoutSessionCompleteSet].firstMatch
-        XCTAssertTrue(complete.waitForExistence(timeout: 5) && complete.isEnabled)
-        if !complete.isHittable {
-            XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.workoutSessionCompleteSet, maxSwipes: 8))
+        XCTAssertTrue(complete.waitForExistence(timeout: 5))
+        if !complete.isEnabled {
+            for id in ["+2.5", "+1"] {
+                XCTAssertTrue(revealWorkoutControl(id))
+                app.buttons[id].firstMatch.tap()
+            }
         }
+        if !complete.isHittable {
+            XCTAssertTrue(revealWorkoutControl(AXID.workoutSessionCompleteSet))
+        }
+        XCTAssertTrue(complete.isEnabled && complete.isHittable)
         complete.tap()
         let lastSet = app.scrollViews["workout-session-last-set-sheet"].firstMatch
         if lastSet.waitForExistence(timeout: 5) {
