@@ -1,0 +1,281 @@
+{
+  "date": "2026-12-21",
+  "fixture": "DEBUG synthetic pose observations and repository patisserie.mp4; simulator camera unavailable. All PNGs are original XCTest app screenshots.",
+  "captures": [
+    {
+      "screen_id": "P03",
+      "title": "운동 선택과 선택 상태",
+      "file": "iphone-exercise-picker.png",
+      "sha256": "fd3ac5e1c92dffda3066a8e86da7816d508bcf8dbe69e8c30f3d90e21dbfb808",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "source_revision": "79ecab522de5bcfd535e7a9e2bd301726036bd15",
+      "device": "iPhone 17-wt-DUNE-ios-910d932b-1ce1-4e55-846c-d91733561f6e-b027228e3a18",
+      "device_id": "BDF76659-DA66-4611-8A85-229342FA662D",
+      "platform": "iPhone 17 · iOS 27.3",
+      "test": "ExerciseFormCoachUITests/testCameraFallbackAndExercisePicker()",
+      "test_status": "통과",
+      "attachment": "Form Coach camera unavailable and squat selected_0_C59ABD37-997A-462B-9DC6-B36A3BD1A2DA.png",
+      "xcresult": "Test-DUNEUITests-2026.12.21_19-24-11-+0900.xcresult",
+      "captured_at": 1797848869.069
+    },
+    {
+      "screen_id": "P02",
+      "title": "카메라가 없는 환경의 촬영·앨범 제어",
+      "file": "iphone-camera-fallback.png",
+      "sha256": "8b367f111a0cf80589ab07c28e32f1b3cb83e27ebcdf464b29dfd792d6044a92",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "source_revision": "79ecab522de5bcfd535e7a9e2bd301726036bd15",
+      "device": "iPhone 17-wt-DUNE-ios-910d932b-1ce1-4e55-846c-d91733561f6e-b027228e3a18",
+      "device_id": "BDF76659-DA66-4611-8A85-229342FA662D",
+      "platform": "iPhone 17 · iOS 27.3",
+      "test": "ExerciseFormCoachUITests/testCameraFallbackAndExercisePicker()",
+      "test_status": "통과",
+      "attachment": "Form Coach camera fallback and recording controls_0_48316BFA-3CE7-44C6-A328-1FE4F06FDC70.png",
+      "xcresult": "Test-DUNEUITests-2026.12.21_19-24-11-+0900.xcresult",
+      "captured_at": 1797848861.138
+    },
+    {
+      "screen_id": "P11",
+      "title": "분석 삭제 후 목록",
+      "file": "iphone-library-after-delete.png",
+      "sha256": "bb58c1ea061cde3e5df11ba8ec676930297b20d8452914c29fabd1192125974c",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "source_revision": "79ecab522de5bcfd535e7a9e2bd301726036bd15",
+      "device": "iPhone 17-wt-DUNE-ios-910d932b-1ce1-4e55-846c-d91733561f6e-b027228e3a18",
+      "device_id": "BDF76659-DA66-4611-8A85-229342FA662D",
+      "platform": "iPhone 17 · iOS 27.3",
+      "test": "ExerciseFormCoachUITests/testDeleteSavedReportPersistsInLibrary()",
+      "test_status": "통과",
+      "attachment": "Form Coach library after report deletion_0_BFEDB1F5-5912-4171-9652-934A642CE197.png",
+      "xcresult": "Test-DUNEUITests-2026.12.21_19-24-11-+0900.xcresult",
+      "captured_at": 1797848891.51
+    },
+    {
+      "screen_id": "P02",
+      "title": "Watch 연결 상태 안내",
+      "file": "iphone-watch-connection.png",
+      "sha256": "8063011808a1bbb07adddab4a954819dbcd2f35d4c97d217f56a48cf06aac62d",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "source_revision": "79ecab522de5bcfd535e7a9e2bd301726036bd15",
+      "device": "iPhone 17-wt-DUNE-ios-910d932b-1ce1-4e55-846c-d91733561f6e-b027228e3a18",
+      "device_id": "BDF76659-DA66-4611-8A85-229342FA662D",
+      "platform": "iPhone 17 · iOS 27.3",
+      "test": "ExerciseFormCoachUITests/testPhoneWatchConnectionSheet()",
+      "test_status": "통과",
+      "attachment": "Form Coach iPhone Watch connection_0_AA3278BC-6431-4141-AD4E-D67CC0689AF7.png",
+      "xcresult": "Test-DUNEUITests-2026.12.21_19-24-11-+0900.xcresult",
+      "captured_at": 1797848962.411
+    },
+    {
+      "screen_id": "P10",
+      "title": "영상 없이 저장한 보고서의 반복 상세",
+      "file": "iphone-replay-without-video.png",
+      "sha256": "6d0a8698256bb7be8e71f6193051817e1fe63fc3b3d2588ba0069d770fe23346",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "source_revision": "79ecab522de5bcfd535e7a9e2bd301726036bd15",
+      "device": "iPhone 17-wt-DUNE-ios-910d932b-1ce1-4e55-846c-d91733561f6e-b027228e3a18",
+      "device_id": "BDF76659-DA66-4611-8A85-229342FA662D",
+      "platform": "iPhone 17 · iOS 27.3",
+      "test": "ExerciseFormCoachUITests/testPriorReportWithoutVideo()",
+      "test_status": "통과",
+      "attachment": "Form Coach saved report without video_0_ABC24236-EE77-4E8C-93EC-480503A00ED1.png",
+      "xcresult": "Test-DUNEUITests-2026.12.21_19-24-11-+0900.xcresult",
+      "captured_at": 1797849029.838
+    },
+    {
+      "screen_id": "P02",
+      "title": "영상 분석 오류와 재시도",
+      "file": "iphone-analysis-error.png",
+      "sha256": "21adbd27aa1e725ec43e2ce6ac2fb1932aedfae8f580da5b34503a901d9dc3c9",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "source_revision": "41c381064501a3205787f84173edad757ecaa0c3",
+      "device": "iPhone 17-wt-DUNE-ios-910d932b-1ce1-4e55-846c-d91733561f6e-b027228e3a18",
+      "device_id": "BDF76659-DA66-4611-8A85-229342FA662D",
+      "platform": "iPhone 17 · iOS 27.3",
+      "test": "ExerciseFormCoachUITests/testAnalysisErrorRetryCancellation()",
+      "test_status": "통과",
+      "attachment": "Form Coach analysis processing failure_0_ED240AB5-209D-412D-9299-B4EC2B4BEA8D.png",
+      "xcresult": "Test-DUNEUITests-2026.12.21_19-38-35-+0900.xcresult",
+      "captured_at": 1797849564.173
+    },
+    {
+      "screen_id": "P02",
+      "title": "네이티브 비디오 선택기",
+      "file": "iphone-album-picker.png",
+      "sha256": "590dd57747309fa56041be2c694c337992fd7614865380f62252d12b4a1178ed",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "source_revision": "41c381064501a3205787f84173edad757ecaa0c3",
+      "device": "iPhone 17-wt-DUNE-ios-910d932b-1ce1-4e55-846c-d91733561f6e-b027228e3a18",
+      "device_id": "BDF76659-DA66-4611-8A85-229342FA662D",
+      "platform": "iPhone 17 · iOS 27.3",
+      "test": "ExerciseFormCoachUITests/testVideoImportAndSaveStandaloneAnalysis()",
+      "test_status": "영상 가져오기 확인 · 이후 저장 스위치 테스트 실패",
+      "attachment": "Form Coach native video picker_0_F6BA7E15-7CA4-4334-8438-0620793FDA47.png",
+      "xcresult": "Test-DUNEUITests-2026.12.21_19-38-35-+0900.xcresult",
+      "captured_at": 1797849693.186
+    },
+    {
+      "screen_id": "W27",
+      "title": "기존 근력 운동 기록에서 분석 열기",
+      "file": "iphone-linked-workout.png",
+      "sha256": "6bfe68e4f1839edd2d247baa49a2ca91961b8dab5a27dbf2f3b164e00f890298",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "source_revision": "41c381064501a3205787f84173edad757ecaa0c3",
+      "device": "iPhone 17-wt-DUNE-ios-910d932b-1ce1-4e55-846c-d91733561f6e-b027228e3a18",
+      "device_id": "BDF76659-DA66-4611-8A85-229342FA662D",
+      "platform": "iPhone 17 · iOS 27.3",
+      "test": "ExerciseFormCoachUITests/testLinkedWorkoutOpensSavedAnalysis()",
+      "test_status": "통과",
+      "attachment": "Form Coach linked workout record_0_978EFDFA-2442-4AA7-B745-185A8453088D.png",
+      "xcresult": "Test-DUNEUITests-2026.12.21_19-38-35-+0900.xcresult",
+      "captured_at": 1797849593.395
+    },
+    {
+      "screen_id": "P10",
+      "title": "두 번째 반복과 구간 재생 제어",
+      "file": "iphone-replay-controls.png",
+      "sha256": "bafbd98e5c3358c43ec9cfcc59176c317950cd67fea58474cd99eda0a67b170f",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "source_revision": "41c381064501a3205787f84173edad757ecaa0c3",
+      "device": "iPhone 17-wt-DUNE-ios-910d932b-1ce1-4e55-846c-d91733561f6e-b027228e3a18",
+      "device_id": "BDF76659-DA66-4611-8A85-229342FA662D",
+      "platform": "iPhone 17 · iOS 27.3",
+      "test": "ExerciseFormCoachUITests/testPlaybackControlsAndScrubber()",
+      "test_status": "통과",
+      "attachment": "Form Coach replay controls and second rep_0_E5A681CB-1F6D-41D8-B03F-2FFC5963743D.png",
+      "xcresult": "Test-DUNEUITests-2026.12.21_19-38-35-+0900.xcresult",
+      "captured_at": 1797849623.871
+    },
+    {
+      "screen_id": "P09",
+      "title": "이전 세트와 현재 분석 비교",
+      "file": "iphone-previous-set.png",
+      "sha256": "f03bbc42bf9bb4f05fe04c6deb9d587115de6a675d2a2a4a542d564bb86ade2a",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "source_revision": "41c381064501a3205787f84173edad757ecaa0c3",
+      "device": "iPhone 17-wt-DUNE-ios-910d932b-1ce1-4e55-846c-d91733561f6e-b027228e3a18",
+      "device_id": "BDF76659-DA66-4611-8A85-229342FA662D",
+      "platform": "iPhone 17 · iOS 27.3",
+      "test": "ExerciseFormCoachUITests/testPreviousSetAndMissingCalibration()",
+      "test_status": "비교 진입 확인 · 이후 탐색 테스트 실패",
+      "attachment": "Form Coach previous set comparison_0_AA16BBB4-AA55-49A5-A845-70DBC563172B.png",
+      "xcresult": "Test-DUNEUITests-2026.12.21_19-38-35-+0900.xcresult",
+      "captured_at": 1797849644.706
+    },
+    {
+      "screen_id": "P10",
+      "title": "세 번째 반복과 보존된 테스트 영상",
+      "file": "iphone-replay-third-rep.png",
+      "sha256": "a4b562b1765875604bbdaadd665a641097270a752fa5f985c8bf9caf4bf0b7ae",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "source_revision": "41c381064501a3205787f84173edad757ecaa0c3",
+      "device": "iPhone 17-wt-DUNE-ios-910d932b-1ce1-4e55-846c-d91733561f6e-b027228e3a18",
+      "device_id": "BDF76659-DA66-4611-8A85-229342FA662D",
+      "platform": "iPhone 17 · iOS 27.3",
+      "test": "ExerciseFormCoachUITests/testReportLibrarySummaryAndRepetitionReplay()",
+      "test_status": "통과",
+      "attachment": "Form Coach replay third rep with retained video_0_D537A056-A698-4713-949D-32911BFF0D2F.png",
+      "xcresult": "Test-DUNEUITests-2026.12.21_19-38-35-+0900.xcresult",
+      "captured_at": 1797849678.793
+    },
+    {
+      "screen_id": "P09",
+      "title": "세트 요약과 반복별 점수",
+      "file": "iphone-report-summary.png",
+      "sha256": "b78ecfdb27ca534084d307f25fc205b589b0374280b78e0b95fae7f9a0bc8da0",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "source_revision": "41c381064501a3205787f84173edad757ecaa0c3",
+      "device": "iPhone 17-wt-DUNE-ios-910d932b-1ce1-4e55-846c-d91733561f6e-b027228e3a18",
+      "device_id": "BDF76659-DA66-4611-8A85-229342FA662D",
+      "platform": "iPhone 17 · iOS 27.3",
+      "test": "ExerciseFormCoachUITests/testReportLibrarySummaryAndRepetitionReplay()",
+      "test_status": "통과",
+      "attachment": "Form Coach saved report summary three reps_0_4F47CD02-CF66-4EE9-A59E-ABE6C5D5106B.png",
+      "xcresult": "Test-DUNEUITests-2026.12.21_19-38-35-+0900.xcresult",
+      "captured_at": 1797849668.611
+    },
+    {
+      "screen_id": "P09",
+      "title": "앨범 영상 분석 완료",
+      "file": "iphone-imported-report.png",
+      "sha256": "fb77e672923ba8b695c1f7c4bc179a22e7192a2f17098098a3182243cfe16768",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "source_revision": "41c381064501a3205787f84173edad757ecaa0c3",
+      "device": "iPhone 17-wt-DUNE-ios-910d932b-1ce1-4e55-846c-d91733561f6e-b027228e3a18",
+      "device_id": "BDF76659-DA66-4611-8A85-229342FA662D",
+      "platform": "iPhone 17 · iOS 27.3",
+      "test": "ExerciseFormCoachUITests/testVideoImportAndSaveStandaloneAnalysis()",
+      "test_status": "영상 가져오기 확인 · 이후 저장 스위치 테스트 실패",
+      "attachment": "Form Coach imported video analysis_0_B8BBFF9E-E2CF-4BA6-9AA9-F0940FAEFC06.png",
+      "xcresult": "Test-DUNEUITests-2026.12.21_19-38-35-+0900.xcresult",
+      "captured_at": 1797849697.592
+    }
+  ],
+  "runs": [
+    {
+      "slug": "iphone",
+      "platform": "iPhone 17 · iOS 27.3",
+      "revision": "79ecab522de5bcfd535e7a9e2bd301726036bd15",
+      "result": "Test-DUNEUITests-2026.12.21_19-24-11-+0900.xcresult",
+      "tests": {
+        "testCameraFallbackAndExercisePicker": "통과",
+        "testDeleteSavedReportPersistsInLibrary": "통과",
+        "testPhoneWatchConnectionSheet": "통과",
+        "testPriorReportWithoutVideo": "통과"
+      }
+    },
+    {
+      "slug": "iphone",
+      "platform": "iPhone 17 · iOS 27.3",
+      "revision": "41c381064501a3205787f84173edad757ecaa0c3",
+      "result": "Test-DUNEUITests-2026.12.21_19-38-35-+0900.xcresult",
+      "tests": {
+        "testAnalysisErrorRetryCancellation": "통과",
+        "testLinkedWorkoutOpensSavedAnalysis": "통과",
+        "testPlaybackControlsAndScrubber": "통과",
+        "testReportLibrarySummaryAndRepetitionReplay": "통과",
+        "testPreviousSetAndMissingCalibration": "비교 진입 확인 · 이후 탐색 테스트 실패",
+        "testVideoImportAndSaveStandaloneAnalysis": "영상 가져오기 확인 · 이후 저장 스위치 테스트 실패"
+      }
+    }
+  ]
+}

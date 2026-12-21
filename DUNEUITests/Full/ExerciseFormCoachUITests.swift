@@ -223,11 +223,14 @@ final class ExerciseFormCoachUITests: SeededUITestBaseCase {
         app.buttons["form-coach-library"].tap()
         let rows = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "form-library-report-"))
         XCTAssertGreaterThanOrEqual(rows.count, 3)
-        rows.firstMatch.tap()
+        let stored = rows.firstMatch
+        XCTAssertTrue(stored.label.contains("Analysis only"))
+        XCTAssertFalse(stored.label.contains("Video retained"))
+        stored.tap()
         XCTAssertTrue(summary.waitForExistence(timeout: 10))
         XCTAssertTrue(app.descendants(matching: .any)["form-report-saved"].firstMatch.exists)
-        app.buttons["form-report-rep-1"].tap()
-        XCTAssertTrue(app.descendants(matching: .any)["form-replay-no-video"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertEqual(app.descendants(matching: .any)["form-report-reps"].firstMatch.value as? String, "0")
+        XCTAssertFalse(app.buttons["form-report-rep-1"].exists)
     }
 
     func testAnalysisErrorRetryCancellation() throws {
