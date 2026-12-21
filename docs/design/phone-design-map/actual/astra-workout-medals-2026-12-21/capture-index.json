@@ -1,0 +1,225 @@
+{
+  "source_revision": "573e16d06c58bafa8f3d7b90c8046afa014471e5",
+  "device": "iPad Pro 13-inch (M5)",
+  "platform": "iOS Simulator 27.3",
+  "xcresult": "Test-DUNEUITests-2026.12.21_21-18-38-+0900.xcresult",
+  "passed": 9,
+  "failed": 0,
+  "fixture": "Synthetic workout and seasonal badge records; 15 km current running best and 4.46 km original record; stair session with 128 floors. Native iPad XCTest attachments.",
+  "not_captured": [
+    "physical iPad user HealthKit account",
+    "iPhone",
+    "Duo"
+  ],
+  "captures": [
+    {
+      "screen_id": "L01",
+      "label": "Life 배지 컬렉션 진입",
+      "file": "images/badge-collection-entry-life-seasonal-missions.png",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "4d53fa3de0933df73448eb6736af204ddb1b3acd2e1a173ad412de272bc76eb9",
+      "test": "UnifiedBadgeCollectionUITests/testLockedWorkoutGoalDetailShowsProgressWithoutShare()",
+      "attachment": "badge-collection-entry-life-seasonal-missions_0_2A4F1F6B-2AA4-4D73-956B-96456DBFDB47.png",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-ios-604e5baa-3560-44e3-9d92-130770a7abfb-f3c805c7714c"
+    },
+    {
+      "screen_id": "A10",
+      "label": "개인 기록 보상 갤러리",
+      "file": "images/badge-activity-reward-gallery.png",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "b1cf546ef4b2750f035944017e09b086284b1826314371db750d9aa1c580a81b",
+      "test": "UnifiedBadgeCollectionUITests/testPersonalRecordsTrophyCaseAndSeasonalYearCountry()",
+      "attachment": "badge-activity-reward-gallery_0_4450C587-E7D5-4E96-9C18-7D2601D37056.png",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-ios-604e5baa-3560-44e3-9d92-130770a7abfb-f3c805c7714c"
+    },
+    {
+      "screen_id": "L24",
+      "label": "종목별 메달과 누적 목표 컬렉션",
+      "file": "images/badge-collection-workout-all.png",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "828dc0a8e85567e3aa74399d98ac9ca1b03e56c48f42eb535f14998759cade40",
+      "test": "UnifiedBadgeCollectionUITests/testLifeCollectionDefaultWorkoutFiltersAndDetail()",
+      "attachment": "badge-collection-workout-all_0_6B438DE6-5E34-41D8-9B1A-EDEC572D299D.png",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-ios-604e5baa-3560-44e3-9d92-130770a7abfb-f3c805c7714c"
+    },
+    {
+      "screen_id": "L24",
+      "label": "획득한 운동 배지와 현재 기록",
+      "file": "images/badge-current-records-collection.png",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "81bb295fb894d22a205fc2ac8b611305e2dbc183509d087d2f386060e5cbfc23",
+      "test": "UnifiedBadgeCollectionUITests/testCurrentWorkoutBadgeRecordsFromHistory()",
+      "attachment": "badge-current-records-collection_0_B43DE64F-E27D-4063-964D-2A5800551E2D.png",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-ios-604e5baa-3560-44e3-9d92-130770a7abfb-f3c805c7714c"
+    },
+    {
+      "screen_id": "L24",
+      "label": "잠긴 누적 목표 디자인",
+      "file": "images/badge-collection-workout-locked.png",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "6cf6c30e602756069bb37c915154dc01331ad803816929b770de33042dccc684",
+      "test": "UnifiedBadgeCollectionUITests/testLifeCollectionDefaultWorkoutFiltersAndDetail()",
+      "attachment": "badge-collection-workout-locked_0_64885C05-73D5-4429-8E13-4C9C5ABA81A8.png",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-ios-604e5baa-3560-44e3-9d92-130770a7abfb-f3c805c7714c"
+    },
+    {
+      "screen_id": "L25",
+      "label": "달리기 최고 15.0 km · 최초 4.46 km · 운동 시간",
+      "file": "images/badge-current-running-distance.png",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "2657437d23856a714ed3d46328d814ed26b97399c764b8613277c2d1038a4996",
+      "test": "UnifiedBadgeCollectionUITests/testCurrentWorkoutBadgeRecordsFromHistory()",
+      "attachment": "badge-current-running-distance_0_19FC722A-8330-4A60-96D4-A3AD77FF13A1.png",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-ios-604e5baa-3560-44e3-9d92-130770a7abfb-f3c805c7714c"
+    },
+    {
+      "screen_id": "L25",
+      "label": "천국의 계단 최고 시간 · 실제 층수 · 레벨",
+      "file": "images/badge-current-stair-record.png",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "94c47f3395c0528c6315053755cff84769ee3ca991ae739a81824b72f4928a38",
+      "test": "UnifiedBadgeCollectionUITests/testCurrentWorkoutBadgeRecordsFromHistory()",
+      "attachment": "badge-current-stair-record_0_E2B75DC5-2A14-496E-B027-1DF3ECEB6F67.png",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-ios-604e5baa-3560-44e3-9d92-130770a7abfb-f3c805c7714c"
+    },
+    {
+      "screen_id": "L25",
+      "label": "거리 미기록 계단 배지 · 최근 운동 수치",
+      "file": "images/badge-current-stair-context-fallback.png",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "1645b2c7de01fd06c8d57d9316957cbd42df73fe8d3384e60b3a722efabd72c9",
+      "test": "UnifiedBadgeCollectionUITests/testCurrentWorkoutBadgeRecordsFromHistory()",
+      "attachment": "badge-current-stair-context-fallback_0_E77B9EBF-46D6-45E5-BFA8-F6F730AE65EF.png",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-ios-604e5baa-3560-44e3-9d92-130770a7abfb-f3c805c7714c"
+    },
+    {
+      "screen_id": "L25",
+      "label": "누적 목표 현재 진행 및 획득 정보",
+      "file": "images/badge-current-cumulative-progress.png",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "9efa918dac706379608bac43dc2103790bc8d08665b02be126fca82d9eae6bb6",
+      "test": "UnifiedBadgeCollectionUITests/testCurrentWorkoutBadgeRecordsFromHistory()",
+      "attachment": "badge-current-cumulative-progress_0_2617FA79-2148-4858-94BD-29EF360392BA.png",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-ios-604e5baa-3560-44e3-9d92-130770a7abfb-f3c805c7714c"
+    },
+    {
+      "screen_id": "L25",
+      "label": "잠긴 목표 · 달성 조건과 진행률",
+      "file": "images/badge-workout-locked-goal-detail.png",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "69f7b0dc45b08d0e52af5e80797a12be6eae0b943400d6c36a8cd7962b4c04f6",
+      "test": "UnifiedBadgeCollectionUITests/testLockedWorkoutGoalDetailShowsProgressWithoutShare()",
+      "attachment": "badge-workout-locked-goal-detail_0_1A178F8D-B126-47AE-98AE-6B96DC5659EC.png",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-ios-604e5baa-3560-44e3-9d92-130770a7abfb-f3c805c7714c"
+    },
+    {
+      "screen_id": "L26",
+      "label": "최고 기록 Feed 공유 포스터",
+      "file": "images/badge-current-running-share-feed.png",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "05ca3d48202a69832916b6fe8464d7d726f9161aa045c0c6b0080a546831a45d",
+      "test": "UnifiedBadgeCollectionUITests/testCurrentRunningRecordSharePreview()",
+      "attachment": "badge-current-running-share-feed_0_4ADC37D8-8F5E-43FB-89EB-79703C44CF18.png",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-ios-604e5baa-3560-44e3-9d92-130770a7abfb-f3c805c7714c"
+    },
+    {
+      "screen_id": "L26",
+      "label": "최고 기록 Story · 날짜 설정",
+      "file": "images/badge-current-running-share-story-date.png",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "60401fe38223068bcfef61d5898281e1794d567369d50b68aafb8732a8cd3bce",
+      "test": "UnifiedBadgeCollectionUITests/testCurrentRunningRecordSharePreview()",
+      "attachment": "badge-current-running-share-story-date_0_FC7F98CF-6884-4AE6-A76E-2A5531A8D25C.png",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-ios-604e5baa-3560-44e3-9d92-130770a7abfb-f3c805c7714c"
+    },
+    {
+      "screen_id": "L26",
+      "label": "테마 및 다크 모드 적용",
+      "file": "images/badge-current-running-share-story-ocean.png",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "3b091c486fe25dd002fb374ce476e6c44c578ab9d0228082b627da526e4d6e8d",
+      "test": "UnifiedBadgeCollectionUITests/testCurrentRunningRecordSharePreview()",
+      "attachment": "badge-current-running-share-story-ocean_0_D825DF69-1CD7-42FE-B698-553BD81770C1.png",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-ios-604e5baa-3560-44e3-9d92-130770a7abfb-f3c805c7714c"
+    },
+    {
+      "screen_id": "L26",
+      "label": "실제 iPad 시스템 공유 팝오버",
+      "file": "images/badge-current-running-system-share.png",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "1a0a6d7d7ecb57a2b27ea2c7bac18ff30c02185e0e74b03491fbd3c0e32b5c5c",
+      "test": "UnifiedBadgeCollectionUITests/testCurrentRunningRecordSharePreview()",
+      "attachment": "badge-current-running-system-share_0_0DA829B4-0A85-48F3-A66F-826D00E1B9ED.png",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-ios-604e5baa-3560-44e3-9d92-130770a7abfb-f3c805c7714c"
+    },
+    {
+      "screen_id": "L26",
+      "label": "전체 획득 컬렉션 공유 Feed",
+      "file": "images/badge-collection-share-feed-preview.png",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "50a3c992891a17c6ea041fd5c6ac792d9bbf78b9f6fcbb7bb70c70c6a487221d",
+      "test": "UnifiedBadgeCollectionUITests/testCollectionShareFormatAndDatePreview()",
+      "attachment": "badge-collection-share-feed-preview_0_1F327D61-CD56-42E5-9E14-5565C2181F51.png",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-ios-604e5baa-3560-44e3-9d92-130770a7abfb-f3c805c7714c"
+    },
+    {
+      "screen_id": "L26",
+      "label": "전체 획득 컬렉션 공유 Story",
+      "file": "images/badge-collection-share-story-date-preview.png",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "32dbad70a3de7198245260b0d26e38346bc1a704ae5c41ec54c8153b398debea",
+      "test": "UnifiedBadgeCollectionUITests/testCollectionShareFormatAndDatePreview()",
+      "attachment": "badge-collection-share-story-date-preview_0_53578226-974C-46E7-8180-31D8A23373F8.png",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-ios-604e5baa-3560-44e3-9d92-130770a7abfb-f3c805c7714c"
+    },
+    {
+      "screen_id": "L26",
+      "label": "종목 마일스톤 공유",
+      "file": "images/badge-workout-earned-share-preview.png",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "eacf8e0ae6f9bb05920fe8b9fa6f2ca69ff6455a81f1ba240985fc64e0eb57e2",
+      "test": "UnifiedBadgeCollectionUITests/testEarnedWorkoutBadgeDetailSharePreview()",
+      "attachment": "badge-workout-earned-share-preview_0_22560D9F-22E3-4F19-ACAE-C676235AF244.png",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-ios-604e5baa-3560-44e3-9d92-130770a7abfb-f3c805c7714c"
+    },
+    {
+      "screen_id": "L26",
+      "label": "기존 기념일 메달 공유",
+      "file": "images/badge-seasonal-earned-share-preview.png",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "0fbe1d6a00b8c8539ff5405daefd123cb9f10a08dc9ace5f8697f54f4581610c",
+      "test": "UnifiedBadgeCollectionUITests/testEarnedSeasonalBadgeDetailSharePreview()",
+      "attachment": "badge-seasonal-earned-share-preview_0_889C11BC-4D9A-4B1C-A934-597195D48155.png",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-ios-604e5baa-3560-44e3-9d92-130770a7abfb-f3c805c7714c"
+    },
+    {
+      "screen_id": "T26",
+      "label": "획득 연출 · 달리기 페이스 메달",
+      "file": "images/T26-badge-reveal.png",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "f5389393b38d6fe83ec941951928a4da427f8496925f4bb94a4f723fb01f8970",
+      "test": "NotificationBadgeRevealUITests/testSeededRunningBadgeRevealReplayAndRecordsAction()",
+      "attachment": "T26-badge-reveal_0_3704DEE9-C523-4A92-9AF6-AD97E6A2ECB1.png",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-ios-604e5baa-3560-44e3-9d92-130770a7abfb-f3c805c7714c"
+    }
+  ]
+}

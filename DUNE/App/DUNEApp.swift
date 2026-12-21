@@ -266,6 +266,9 @@ struct DUNEApp: App {
                 notificationEvaluator: evaluator,
                 refreshExerciseReminders: {
                     await LifeHealthKitWorkouts.shared.refreshReminders(in: modelContainer.mainContext)
+                },
+                refreshCompetition: {
+                    await CompetitionModel.shared.refreshIfParticipating()
                 }
             )
         } else {
@@ -576,6 +579,9 @@ struct DUNEApp: App {
                 await refreshLimitedReadAccessIfNeeded()
                 await requestDeferredNotificationAuthorizationIfNeeded()
                 await recheckNightlyHRVIfReady()
+                if hasStartedRuntimeServices, canLoadHealthKitData {
+                    await CompetitionModel.shared.refreshIfParticipating()
+                }
             }
         }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: NSUbiquitousKeyValueStore.didChangeExternallyNotification)) { notification in
@@ -875,11 +881,28 @@ struct DUNEApp: App {
         // Backfill MET-estimated calories for Watch strength records saved with nil calories
         CalorieBackfillMigration.migrateIfNeeded(in: modelContainer.mainContext)
 
+        // Clear the preceding process's Watch context before sending any new application context.
+        WatchSessionManager.shared.publishCompetitionSnapshot(.init(generatedAt: .now, record: nil))
         WatchSessionManager.shared.registerModelContainer(modelContainer)
         WatchSessionManager.shared.syncWorkoutTemplatesToWatch(using: modelContainer)
         WatchSessionManager.shared.syncExerciseLibraryToWatch(using: modelContainer)
         wireWatchWorkoutReceiver(modelContainer: modelContainer)
         WatchSessionManager.shared.activate()
+
+        CompetitionModel.shared.onSummaryChange = { rank, updatedAt in
+            let now = Date()
+            let record: WatchCompetitionSnapshot.Record?
+            if let rank, let updatedAt, CompetitionWeek.containing(updatedAt).end > now {
+                record = .init(score: rank.score, rank: rank.rank, updatedAt: updatedAt,
+                               weekEnd: CompetitionWeek.containing(updatedAt).end)
+            } else {
+                record = nil
+            }
+            WatchSessionManager.shared.publishCompetitionSnapshot(.init(generatedAt: now, record: record))
+        }
+        if canLoadHealthKitData {
+            Task { await CompetitionModel.shared.refreshIfParticipating() }
+        }
 
         // Request bulk sync of recent Watch workouts that may not have synced via CloudKit
         Task {

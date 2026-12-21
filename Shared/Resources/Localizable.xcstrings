@@ -1269,6 +1269,23 @@
         }
       }
     },
+    "%@ min · 30 min daily goal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@分 · 1日の目標30分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@분 · 하루 목표 30분"
+          }
+        }
+      }
+    },
     "%@ min estimated without heart rate" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5267,6 +5284,23 @@
         }
       }
     },
+    "5K Time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5Kタイム"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5K 타임"
+          }
+        }
+      }
+    },
     "6" : {
       "extractionState" : "manual"
     },
@@ -5685,6 +5719,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "30분"
+          }
+        }
+      }
+    },
+    "30 minutes earns 100 points per day, up to 700 per week. 24 minutes earns 80 points." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1日30分の運動で100ポイント、24分で80ポイント獲得できます。1週間で最大700ポイントです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 30분까지 하루 최대 100점을 받아요. 24분이면 80점이에요. 7일간 최대 700점이에요."
           }
         }
       }
@@ -6523,6 +6574,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "예약된 테스트가 있어요."
+          }
+        }
+      }
+    },
+    "A Weekly League With Friends" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フレンドと楽しむ週間リーグ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "친구와 함께하는 주간 리그"
           }
         }
       }
@@ -8339,6 +8407,23 @@
         }
       }
     },
+    "Agree and Join" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同意して参加"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "동의하고 참여"
+          }
+        }
+      }
+    },
     "AI posture analysis, morning briefings, RPE trend insights, an upgraded 3D muscle map, and smarter Watch workouts — DUNE now sees how you move." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9161,6 +9246,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "달성 알림에서 펼쳐 본 획득 배지"
+          }
+        }
+      }
+    },
+    "An existing published score could not be matched to this iPhone. Updates are paused for this round." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "公開済みのスコアをこのiPhoneの記録として確認できませんでした。この回の更新を保留します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이미 공개된 점수를 이 iPhone의 기록으로 확인할 수 없어요. 이번 회차의 갱신을 보류해요."
           }
         }
       }
@@ -11728,6 +11830,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "평균 6~9시간은 나이에 영향을 주지 않습니다. 6시간보다 1시간 짧을 때마다 약 1.8세, 9시간보다 1시간 길 때마다 약 2.9세를 더합니다."
+          }
+        }
+      }
+    },
+    "Average Speed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Average Speed"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均速度"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "평균 속도"
           }
         }
       }
@@ -17440,6 +17565,23 @@
         }
       }
     },
+    "Check your Game Center sign-in and restrictions in Settings, then try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定でGame Centerへのサインインと利用制限を確認し、再試行してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정에서 Game Center 로그인과 제한을 확인한 후 다시 시도해 주세요."
+          }
+        }
+      }
+    },
     "Check your HRV and resting heart rate to see how ready your body is each day." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -18366,6 +18508,23 @@
         }
       }
     },
+    "Choose Events to Share" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "公開する種目を選択"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공개할 종목 선택"
+          }
+        }
+      }
+    },
     "Choose information and a period." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -18804,6 +18963,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 이미지를 공유하기 전에 심박수와 위치를 포함할지 정할 수 있어요."
+          }
+        }
+      }
+    },
+    "Choose whether to share scores for 1-on-1 challenges." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1対1の対戦に使うスコアの公開設定を開きます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1대1 대결에 쓸 점수 공개를 설정해요."
           }
         }
       }
@@ -19414,7 +19590,27 @@
       }
     },
     "cm" : {
-      "extractionState" : "manual"
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cm"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cm"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cm"
+          }
+        }
+      }
     },
     "CO" : {
       "extractionState" : "manual",
@@ -20138,6 +20334,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이번 달 운동 횟수를 목표와 비교해요"
+          }
+        }
+      }
+    },
+    "Compare this week’s workouts with friends." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今週のワークアウトをフレンドと競いましょう。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이번 주 운동 기록을 친구들과 비교해 보세요."
           }
         }
       }
@@ -22047,6 +22260,40 @@
         }
       }
     },
+    "Connect to Game Center" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Centerに接続"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Center 연결"
+          }
+        }
+      }
+    },
+    "Connect to Game Center to compare weekly activity and outdoor 5K times." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Centerに接続して週間アクティビティや屋外5kmのタイムを競いましょう。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Center에 연결해 주간 활동과 실외 5km 기록을 비교해 보세요."
+          }
+        }
+      }
+    },
     "Connect to Workout" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -22098,6 +22345,23 @@
         }
       }
     },
+    "Connecting does not publish your scores." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接続しただけではスコアは公開されません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연결만 하면 기록이 공개되지는 않아요."
+          }
+        }
+      }
+    },
     "Connecting to Equipment…" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -22117,6 +22381,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기구에 연결 중…"
+          }
+        }
+      }
+    },
+    "Connecting to Game Center…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Centerに接続中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Center에 연결 중…"
           }
         }
       }
@@ -23920,6 +24201,23 @@
         }
       }
     },
+    "Couldn’t refresh. Check your connection and try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新できませんでした。接続を確認して再試行してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "갱신하지 못했어요. 연결을 확인하고 다시 시도해 주세요."
+          }
+        }
+      }
+    },
     "Couldn’t restore this file. Check the recovery key and backup file." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -24431,7 +24729,27 @@
       }
     },
     "CSV" : {
-      "extractionState" : "manual"
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV"
+          }
+        }
+      }
     },
     "CSV balance codes have no verified interpretation." : {
       "extractionState" : "manual",
@@ -25392,6 +25710,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "일별 운동 시간"
+          }
+        }
+      }
+    },
+    "Daily goal of 30 minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1日30分が目標"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하루 목표 30분"
           }
         }
       }
@@ -27186,6 +27521,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 녹화를 삭제할까요?"
+          }
+        }
+      }
+    },
+    "Disconnect Game Center" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Centerとの連携を解除"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Center 연결 해제"
           }
         }
       }
@@ -29412,6 +29764,23 @@
         }
       }
     },
+    "Eligible Activity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "対象アクティビティ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인정된 운동"
+          }
+        }
+      }
+    },
     "Eligible records are counted automatically during the mission period." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -29794,6 +30163,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "종료"
+          }
+        }
+      }
+    },
+    "Ends %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@に終了"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 종료"
           }
         }
       }
@@ -31012,6 +31398,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "저녁 운동? 짧은 운동도 충분해요"
+          }
+        }
+      }
+    },
+    "Events and This Week’s Scores" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "公開する種目と今週の記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공개할 종목과 이번 주 기록"
           }
         }
       }
@@ -32823,6 +33226,23 @@
         }
       }
     },
+    "Fastest outdoor 5K" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屋外5kmの最速記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가장 빠른 실외 5km 기록"
+          }
+        }
+      }
+    },
     "Fastest Pace" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -33641,6 +34061,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "첫 완료 기준"
+          }
+        }
+      }
+    },
+    "First Earned" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First Earned"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "初回獲得"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "처음 획득"
           }
         }
       }
@@ -34522,8 +34965,20 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Frames with detected joints: %1$@ / %2$@"
+            "state" : "translated",
+            "value" : "Frames with detected joints: %@ / %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "関節を検出したフレーム %1$@ / %2$@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "관절 감지 프레임 %1$@ / %2$@"
           }
         }
       }
@@ -34643,6 +35098,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "금"
+          }
+        }
+      }
+    },
+    "Friend Challenge" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フレンド対戦"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "친구 대결"
+          }
+        }
+      }
+    },
+    "Friend Rankings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フレンドランキング"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "친구 순위"
+          }
+        }
+      }
+    },
+    "Friends" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フレンド"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "친구"
           }
         }
       }
@@ -35183,6 +35689,74 @@
         }
       }
     },
+    "Game Center" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Center"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Center"
+          }
+        }
+      }
+    },
+    "Game Center Disconnected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Centerとの連携を解除しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Center 연결 해제됨"
+          }
+        }
+      }
+    },
+    "Game Center is unavailable. Check your account or try again later." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Centerを利用できません。アカウントを確認するか、時間をおいて再試行してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Center를 사용할 수 없어요. 계정을 확인하거나 잠시 후 다시 시도해 주세요."
+          }
+        }
+      }
+    },
+    "Game Center Unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Centerを利用できません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Center에 연결할 수 없어요"
+          }
+        }
+      }
+    },
     "Gate of Dawn" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -35498,6 +36072,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "습관의 이름과 아이콘을 정하세요."
+          }
+        }
+      }
+    },
+    "Global Rankings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "世界ランキング"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전 세계 순위"
           }
         }
       }
@@ -39713,6 +40304,23 @@
         }
       }
     },
+    "How Scores Work" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スコアの計算方法"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "점수 계산 기준"
+          }
+        }
+      }
+    },
     "How Sleep Debt Works" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -40374,6 +40982,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수분"
+          }
+        }
+      }
+    },
+    "I agree to publish my selected scores to Game Center each week." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択した種目のスコアを毎週Game Centerに公開することに同意します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 종목의 기록을 매주 Game Center에 공개하는 데 동의해요."
           }
         }
       }
@@ -42910,6 +43535,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "세포내수분"
+          }
+        }
+      }
+    },
+    "Invite a friend in Game Center." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Centerでフレンドを招待します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Center에서 친구를 초대해요."
           }
         }
       }
@@ -47016,6 +47658,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "로컬 저장 옵션"
+          }
+        }
+      }
+    },
+    "Local score: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ローカルスコア：%@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 기록 %@"
           }
         }
       }
@@ -51467,6 +52126,23 @@
         }
       }
     },
+    "My Rank" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分の順位"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 순위"
+          }
+        }
+      }
+    },
     "Name" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -53670,6 +54346,23 @@
         }
       }
     },
+    "No eligible workouts yet this week." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今週の対象ワークアウトはまだありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이번 주에 인정된 운동이 아직 없어요."
+          }
+        }
+      }
+    },
     "No Equipment Found" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -54560,6 +55253,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 운동의 이전 세트 기록이 없어요"
+          }
+        }
+      }
+    },
+    "No rankings available for this round." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この回のランキングはまだありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이번 회차에 확인할 수 있는 순위가 없어요."
           }
         }
       }
@@ -56267,6 +56977,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "관심 없음"
+          }
+        }
+      }
+    },
+    "Not Now" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あとで"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나중에"
           }
         }
       }
@@ -63232,6 +63959,23 @@
         }
       }
     },
+    "Previous Results" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回の結果"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지난 회차 결과"
+          }
+        }
+      }
+    },
     "Previous set" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -64339,6 +65083,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "범위 정보 없음"
+          }
+        }
+      }
+    },
+    "Rank %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@位"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@위"
+          }
+        }
+      }
+    },
+    "Rank Details" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "順位詳細"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "순위 상세"
+          }
+        }
+      }
+    },
+    "Rankings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ランキング"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "순위표"
           }
         }
       }
@@ -68270,7 +69065,27 @@
       }
     },
     "Rep %@" : {
-      "extractionState" : "manual"
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rep %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@回目"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@회차"
+          }
+        }
+      }
     },
     "Rep %lld" : {
       "extractionState" : "manual",
@@ -71886,6 +72701,23 @@
         }
       }
     },
+    "Save Sharing Settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "公開設定を保存"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공개 설정 저장"
+          }
+        }
+      }
+    },
     "Save supported values to Health App" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -72814,6 +73646,23 @@
         }
       }
     },
+    "Score Details" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スコア詳細"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "점수 상세"
+          }
+        }
+      }
+    },
     "Score evidence" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -72850,6 +73699,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "점수 가이드"
+          }
+        }
+      }
+    },
+    "Score publishing is coming soon. Preview your scores and browse rankings without sharing." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スコアの公開機能を準備中です。スコアのプレビューやランキングの閲覧ができます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "점수 공개를 준비 중이에요. 기록을 미리 보거나 순위를 둘러볼 수 있어요."
           }
         }
       }
@@ -72899,8 +73765,20 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Scored repetitions: %1$@ / %2$@"
+            "state" : "translated",
+            "value" : "Scored repetitions: %@ / %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "採点した反復 %1$@ / %2$@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "점수가 산출된 반복 %1$@ / %2$@"
           }
         }
       }
@@ -75938,6 +76816,23 @@
         }
       }
     },
+    "Share Weekly Activity Scores for 1-on-1 Challenges" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1対1の対戦で週間アクティビティのスコアを共有"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1대1 대결에 주간 활동 점수 공유"
+          }
+        }
+      }
+    },
     "Share workout" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -76235,6 +77130,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "SharePlay 워크아웃 공간"
+          }
+        }
+      }
+    },
+    "Sharing Settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "公開設定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공개 설정"
           }
         }
       }
@@ -82114,6 +83026,23 @@
         }
       }
     },
+    "Stop Sharing All Scores" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべてのスコアの公開を停止"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 종목 공개 중지"
+          }
+        }
+      }
+    },
     "Story 9:16" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -84809,6 +85738,23 @@
         }
       }
     },
+    "The friends filter does not make scores private." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フレンドの表示に切り替えても、スコアは非公開になりません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "친구 순위를 선택해도 전체 사용자가 기록을 볼 수 있어요."
+          }
+        }
+      }
+    },
     "The full backup includes 13 types of DUNE records, including workouts, sets, notes and posture photos, plus rewards. Save it on this device or a connected external drive. Keep a copy off this device to recover after loss." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -85536,6 +86482,23 @@
         }
       }
     },
+    "The week starts Monday at 00:00 UTC. Each scoring day starts at 00:00 UTC." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "毎週月曜日の00:00（UTC）に始まります。1日のスコアもUTCの午前0時を基準に集計します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "매주 월요일 오전 0시(UTC)에 시작해요. 일일 점수도 UTC 자정을 기준으로 계산해요."
+          }
+        }
+      }
+    },
     "The workout plan could not be loaded." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -86143,6 +87106,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "건강 앱에서 가져온 읽기 전용 기록이에요."
+          }
+        }
+      }
+    },
+    "This includes eligible workouts already completed this week. Only scores or times for the events you select are sent to Game Center." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今週すでに完了した対象ワークアウトも集計します。選択した種目のスコアまたはタイムだけをGame Centerに送信します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이번 주에 이미 마친 운동도 집계해요. 선택한 종목의 점수나 시간만 Game Center에 보내요."
           }
         }
       }
@@ -90226,6 +91206,23 @@
         }
       }
     },
+    "Turning off sharing on this iPhone stops new submissions from this iPhone. Previously published scores may remain visible." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このiPhoneで公開をオフにすると、このデバイスからの新しいスコアの送信を停止します。公開済みのスコアは残る場合があります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 iPhone에서 공개를 끄면 이 기기의 새 점수 제출을 중지해요. 이미 제출한 기록은 남을 수 있어요."
+          }
+        }
+      }
+    },
     "Two maritime themes" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -91022,6 +92019,23 @@
         }
       }
     },
+    "Updating rankings…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ランキングを更新中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "순위 갱신 중…"
+          }
+        }
+      }
+    },
     "Updating reminder…" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -91041,6 +92055,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "알림을 갱신하고 있어요"
+          }
+        }
+      }
+    },
+    "Updating scores…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スコアを更新中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "점수 갱신 중…"
           }
         }
       }
@@ -92538,6 +93569,23 @@
         }
       }
     },
+    "View Global Rankings in Game Center" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Centerで世界ランキングを見る"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Center에서 전체 순위 보기"
+          }
+        }
+      }
+    },
     "View history" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -92625,6 +93673,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "개인 기록 보기"
+          }
+        }
+      }
+    },
+    "View rankings here. Choose events and publish scores on iPhone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ここでランキングを確認できます。種目の選択とスコアの公開はiPhoneで設定してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "여기에서 순위를 볼 수 있어요. 종목 선택과 점수 공개는 iPhone에서 설정해 주세요."
           }
         }
       }
@@ -92972,22 +94037,19 @@
         }
       }
     },
-    "Visible observations: %@%%" : {
-      "extractionState" : "manual"
-    },
-    "Visible observations: %lld%%" : {
+    "Visible observations: %@" : {
       "extractionState" : "manual",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "測定可能な観測値 %lld%%"
+            "value" : "測定可能な観測値 %@"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "측정 가능한 관측값 %lld%%"
+            "value" : "측정 가능한 관측값 %@"
           }
         }
       }
@@ -95166,6 +96228,23 @@
         }
       }
     },
+    "Weekly Activity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "週間アクティビティ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주간 활동"
+          }
+        }
+      }
+    },
     "Weekly averages" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -96435,6 +97514,23 @@
         }
       }
     },
+    "Who Can See My Scores?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スコアを見られるのは誰ですか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "누가 볼 수 있나요?"
+          }
+        }
+      }
+    },
     "Whole Body Phase Angle" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -97393,6 +98489,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 분석"
+          }
+        }
+      }
+    },
+    "Workout League" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトリーグ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 리그"
           }
         }
       }
@@ -98405,6 +99518,23 @@
         }
       }
     },
+    "Workouts from other apps in Apple Health can count. Manual, duplicate and unverified records are excluded." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "他のアプリからAppleヘルスケアに記録されたワークアウトも対象です。手入力、重複、確認できない記録は除外します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다른 앱에서 Apple 건강에 기록한 운동도 인정돼요. 수동 입력, 중복 또는 확인할 수 없는 기록은 제외해요."
+          }
+        }
+      }
+    },
     "Workouts in File" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -98632,6 +99762,23 @@
         }
       }
     },
+    "Worldwide" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "世界"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전 세계"
+          }
+        }
+      }
+    },
     "Wrestling" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -98855,6 +100002,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "활동, 수면, 신체 측정, 바이탈 기록의 공유 범위를 선택할 수 있어요."
+          }
+        }
+      }
+    },
+    "You can invite a friend once your score syncs." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スコアが同期されるとフレンドを招待できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "점수가 동기화되면 친구를 초대할 수 있어요."
           }
         }
       }
@@ -99416,6 +100580,23 @@
         }
       }
     },
+    "Your best challenge score stays for the week, even after a downward correction. Turning this off does not erase submitted scores." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "運動記録の修正でスコアが下がっても、今週の対戦には最高スコアが残ります。共有をオフにしても送信済みのスコアは削除されません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 기록을 수정해 점수가 낮아져도 이번 주 대결에는 최고 점수가 남아요. 공유를 꺼도 이미 보낸 점수는 삭제되지 않아요."
+          }
+        }
+      }
+    },
     "Your body composition records will appear here." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -99626,6 +100807,23 @@
         }
       }
     },
+    "Your fastest continuous 5 km from a completed outdoor run counts, including stops. Indoor runs and estimates from average pace or total distance are excluded." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了した屋外ランニングで連続した最速5kmの経過時間を競います。停止時間も含みます。屋内ランニングや平均ペース・総距離からの推定値は対象外です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료한 실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 실내 달리기와 평균 페이스 또는 총거리로 추산한 기록은 제외해요."
+          }
+        }
+      }
+    },
     "Your habits are tracked on your iPhone. Open DUNE on your iPhone to view, create, and complete habits." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -99757,6 +100955,23 @@
         }
       }
     },
+    "Your nickname and scores may be visible to all Game Center players, even when you view only friends." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フレンドのランキングを表示していても、ニックネームとスコアは世界中のGame Centerプレイヤーに公開される場合があります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "친구 순위를 선택해도 닉네임과 점수는 전 세계 Game Center 사용자에게 공개될 수 있어요."
+          }
+        }
+      }
+    },
     "Your peak heart rate at the end of the workout is compared to the heart rate measured about 60 seconds after the workout ends. The difference is your HRR₁ value." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -99873,6 +101088,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "나의 루틴"
+          }
+        }
+      }
+    },
+    "Your scores changed. Review them and confirm again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スコアが変更されました。ご確認のうえ、再度同意してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "점수가 바뀌었어요. 확인하고 다시 동의해 주세요."
           }
         }
       }
@@ -100021,6 +101253,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이번 주 현황"
+          }
+        }
+      }
+    },
+    "Your workout details, location, heart rate, HRV and sleep stay private." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトの詳細、位置情報、心拍数、心拍変動、睡眠データは非公開です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 세부 기록, 위치, 심박수, 심박 변이도와 수면 정보는 공개하지 않아요."
           }
         }
       }

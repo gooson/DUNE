@@ -32,8 +32,8 @@ struct CardioEditionPreview: View {
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var format: HeroShareFormat = .feed
-    @State private var showsDate = false
-    @State private var showsQR = false
+    @State private var showsDate = true
+    @State private var showsQR = true
     @State private var theme: AppTheme
     @State private var appearance: ColorScheme
     @State private var result: RenderResult?

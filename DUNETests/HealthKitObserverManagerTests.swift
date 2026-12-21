@@ -203,6 +203,23 @@ struct HealthKitObserverManagerTests {
         #expect(completions.withLock { $0 } == 1)
     }
 
+    @Test("Workout delivery waits for the competition evidence refresh")
+    func workoutWaitsForCompetitionRefresh() async {
+        let gate = ObserverWorkGate()
+        let completions = Mutex(0)
+        let task = HealthKitObserverManager.handleObserverUpdate(
+            sampleType: HKSampleType.workoutType(), error: nil, coordinator: ObserverRefreshStub(),
+            notificationEvaluator: nil, watchReminder: nil,
+            refreshCompetition: { await gate.wait() },
+            completion: { completions.withLock { $0 += 1 } }
+        )
+        await gate.waitUntilStarted()
+        #expect(completions.withLock { $0 } == 0)
+        await gate.release()
+        await task?.value
+        #expect(completions.withLock { $0 } == 1)
+    }
+
     @Test("Heart-rate update completes after the Watch reminder is rechecked")
     func heartRateUpdateRechecksWatchReminder() async {
         let gate = ObserverWorkGate()

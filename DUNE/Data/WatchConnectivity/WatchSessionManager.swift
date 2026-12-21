@@ -62,6 +62,7 @@ final class WatchSessionManager: NSObject {
     /// Pending bulk sync date when Watch was unreachable at request time.
     private var pendingBulkSyncSince: Date?
     @ObservationIgnored private var cachedSeasonalMissionSnapshot: WatchSeasonalMissionSnapshot?
+    @ObservationIgnored private var cachedCompetitionSnapshot: WatchCompetitionSnapshot?
 
     private override init() {
         super.init()
@@ -116,7 +117,7 @@ final class WatchSessionManager: NSObject {
         do {
             var context = session.applicationContext
             context["weeklyWorkoutPlan"] = data
-            try session.updateApplicationContext(context)
+            try writeApplicationContext(context, using: session)
         } catch { AppLogger.data.error("Plan transfer pending: \(error.localizedDescription)") }
         // A context-size error must not prevent the independent durable data delivery.
         if !session.outstandingUserInfoTransfers.contains(where: { ($0.userInfo["weeklyWorkoutPlan"] as? Data) == data }) {
@@ -192,12 +193,12 @@ final class WatchSessionManager: NSObject {
                 if updateContext {
                     var context = session.applicationContext
                     context[WatchFitnessMachineWorkout.messageKey] = data
-                    try session.updateApplicationContext(context)
+                    try writeApplicationContext(context, using: session)
                 }
             } else if session.applicationContext[WatchFitnessMachineWorkout.messageKey] != nil {
                 var context = session.applicationContext
                 context.removeValue(forKey: WatchFitnessMachineWorkout.messageKey)
-                try session.updateApplicationContext(context)
+                try writeApplicationContext(context, using: session)
             }
         } catch {
             AppLogger.ui.error("Could not send equipment data: \(error.localizedDescription)")
@@ -511,6 +512,40 @@ final class WatchSessionManager: NSObject {
         flushSeasonalMissionSnapshot()
     }
 
+    func publishCompetitionSnapshot(_ snapshot: WatchCompetitionSnapshot) {
+        guard snapshot.shouldReplace(cachedCompetitionSnapshot) else { return }
+        cachedCompetitionSnapshot = snapshot
+        flushCompetitionSnapshot()
+    }
+
+    private func flushCompetitionSnapshot() {
+        guard WCSession.isSupported(), let snapshot = cachedCompetitionSnapshot else { return }
+        let session = WCSession.default
+        guard session.activationState == .activated, session.isWatchAppInstalled else { return }
+        guard let data = try? JSONEncoder().encode(snapshot) else { return }
+        do {
+            let context = session.applicationContext
+            guard context[WatchCompetitionSnapshot.contextKey] as? Data != data else { return }
+            try writeApplicationContext(context, using: session)
+        } catch {
+            AppLogger.data.error("Could not publish competition snapshot")
+            // A context-size or connectivity failure must not indefinitely retain a withdrawn score.
+            if snapshot.record == nil, !session.outstandingUserInfoTransfers.contains(where: {
+                $0.userInfo[WatchCompetitionSnapshot.contextKey] as? Data == data
+            }) {
+                session.transferUserInfo([WatchCompetitionSnapshot.contextKey: data])
+            }
+        }
+    }
+
+    private func writeApplicationContext(_ context: [String: Any], using session: WCSession) throws {
+        var merged = context
+        if let snapshot = cachedCompetitionSnapshot {
+            merged[WatchCompetitionSnapshot.contextKey] = try JSONEncoder().encode(snapshot)
+        }
+        try session.updateApplicationContext(merged)
+    }
+
     private func flushSeasonalMissionSnapshot() {
         guard WCSession.isSupported(), let snapshot = cachedSeasonalMissionSnapshot else { return }
         let session = WCSession.default
@@ -520,7 +555,7 @@ final class WatchSessionManager: NSObject {
             let data = try JSONEncoder().encode(snapshot)
             guard context[WatchSeasonalMissionSnapshot.contextKey] as? Data != data else { return }
             context[WatchSeasonalMissionSnapshot.contextKey] = data
-            try session.updateApplicationContext(context)
+            try writeApplicationContext(context, using: session)
         } catch {
             AppLogger.data.error("Could not publish Seasonal Mission snapshot")
         }
@@ -537,7 +572,7 @@ final class WatchSessionManager: NSObject {
         do {
             var context = session.applicationContext
             context[IntakeConnectivityKey.snapshot] = try JSONEncoder().encode(snapshot)
-            try session.updateApplicationContext(context)
+            try writeApplicationContext(context, using: session)
         } catch {
             AppLogger.data.error("Could not publish intake state")
         }
@@ -582,7 +617,7 @@ final class WatchSessionManager: NSObject {
         context["globalRestSeconds"] = WorkoutSettingsStore.shared.restSeconds
         context["workoutBodyWeightKg"] = WorkoutSettingsStore.shared.bodyWeightKg
         context["appTheme"] = currentThemeRawValue
-        try WCSession.default.updateApplicationContext(context)
+        try writeApplicationContext(context, using: WCSession.default)
     }
 }
 
@@ -627,6 +662,7 @@ extension WatchSessionManager: WCSessionDelegate {
                 loadCachedWatchContext()
                 publishIntakeSnapshot()
                 flushSeasonalMissionSnapshot()
+                flushCompetitionSnapshot()
                 do { transferWeeklyWorkoutPlan(try WeeklyWorkoutPlanStore.shared.encodedPlan()) }
                 catch { AppLogger.data.error("Could not encode workout plan: \(error.localizedDescription)") }
                 if let registeredModelContainer {
@@ -656,6 +692,7 @@ extension WatchSessionManager: WCSessionDelegate {
         Task { @MainActor in
             isReachable = session.isReachable
             if session.isReachable {
+                flushCompetitionSnapshot()
                 do { transferWeeklyWorkoutPlan(try WeeklyWorkoutPlanStore.shared.encodedPlan()) }
                 catch { AppLogger.data.error("Could not encode workout plan: \(error.localizedDescription)") }
                 syncExerciseLibraryToWatch()
@@ -663,6 +700,14 @@ extension WatchSessionManager: WCSessionDelegate {
             if session.isReachable, let since = pendingBulkSyncSince {
                 requestWorkoutBulkSync(since: since)
             }
+        }
+    }
+
+    nonisolated func sessionWatchStateDidChange(_ session: WCSession) {
+        Task { @MainActor in
+            isPaired = session.isPaired
+            isWatchAppInstalled = session.isWatchAppInstalled
+            if session.isWatchAppInstalled { flushCompetitionSnapshot() }
         }
     }
 

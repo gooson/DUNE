@@ -94,8 +94,8 @@ final class CardioEditionUITests: ActivityExerciseSeededUITestBaseCase {
         )
         XCTAssertEqual(XCTWaiter.wait(for: [locationReady], timeout: 10), .completed,
                        "The seeded route should be available before checking privacy choices")
-        XCTAssertEqual(location.value as? String, "0", "Location must be private by default")
-        XCTAssertEqual(heart.value as? String, "0", "Heart rate must be private by default")
+        XCTAssertEqual(location.value as? String, "1", "Available location should start enabled")
+        XCTAssertEqual(heart.value as? String, route == "W28" ? "1" : "0", "Only available heart rate starts enabled")
         XCTAssertEqual(weather.isEnabled, route == "W28", "Only the imported fixture has recorded weather")
         XCTAssertEqual(heart.isEnabled, route == "W28", "Only the imported fixture has heart-rate samples")
         if weather.isEnabled {
@@ -114,18 +114,21 @@ final class CardioEditionUITests: ActivityExerciseSeededUITestBaseCase {
         XCTAssertTrue(image.waitForExistence(timeout: 15))
         let qr = app.switches["edition-qr"].firstMatch
         XCTAssertTrue(qr.waitForExistence(timeout: 5))
-        XCTAssertEqual(qr.value as? String, "0")
+        XCTAssertEqual(qr.value as? String, "1")
+        XCTAssertEqual(app.switches["edition-date"].firstMatch.value as? String, "1")
         assertFitsViewport("edition-image")
         XCTAssertTrue(item("edition-save").exists)
         XCTAssertTrue(item("edition-share").exists)
         captureEdition("\(route)P")
 
         tapWhenVisible("edition-qr")
-        XCTAssertEqual(qr.value as? String, "1")
+        XCTAssertEqual(qr.value as? String, "0")
         XCTAssertTrue(image.waitForExistence(timeout: 15))
-        captureEdition("\(route)P-qr")
+        captureEdition("\(route)P-qr-off")
 
         goBackToSettings()
+        XCTAssertEqual(location.value as? String, "1")
+        tapWhenVisible("edition-location")
         XCTAssertEqual(location.value as? String, "0")
         tapWhenVisible("edition-pace")
         XCTAssertEqual(pace.value as? String, "0")
@@ -156,6 +159,9 @@ final class CardioEditionUITests: ActivityExerciseSeededUITestBaseCase {
         tapWhenVisible("edition-location")
         XCTAssertEqual(location.value as? String, "0", "Turning location off must restore privacy")
         if heart.isEnabled {
+            XCTAssertEqual(heart.value as? String, "1")
+            tapWhenVisible("edition-heart")
+            XCTAssertEqual(heart.value as? String, "0")
             tapWhenVisible("edition-heart")
             XCTAssertEqual(heart.value as? String, "1")
         }

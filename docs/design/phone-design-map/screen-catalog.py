@@ -60,6 +60,12 @@ GROUPS = {
         "DailyWorkoutLoadEvidenceView|권장 운동량 범위|오늘 운동량 통합 상세|state|개인 기준선/준비도/수면/기록 대기",
         "DailyWorkoutLoadContributionsView|운동별 기여|오늘 운동량 통합 상세|state|운동 시각/활동 시간/강도 출처/기여 점수",
         "A03WorkoutRecordView|운동 원본 세트|A03 근육 지도 · 운동별 기록|push|세트 유형/중량/반복/합계/출처",
+        "CompetitionHubView|운동 경쟁|활동 경쟁 카드|push|주차/종목/점수/순위",
+        "CompetitionRankingView|운동 경쟁 순위와 지난 결과|운동 경쟁|push|종목/세계·친구/회차/순위",
+        "CompetitionRankDetail|운동 경쟁 순위 상세|운동 경쟁 순위|push|닉네임/점수/순위",
+        "CompetitionScoreView|운동 경쟁 점수 근거|운동 경쟁|push|점수/반영 근거/검증 상태",
+        "CompetitionSettingsView|운동 경쟁 설정|운동 경쟁|push|참여 종목/점수 공개 중지",
+        "CompetitionConsentView|운동 경쟁 참여 동의|운동 경쟁 설정|push|종목별 공개 범위/확인",
     ],
     "운동 · 계획 · 기록": [
         "ExerciseView|운동 목록|활동 최근 운동|push|운동 목록/검색/시작",

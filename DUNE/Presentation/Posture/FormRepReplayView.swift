@@ -208,7 +208,8 @@ struct FormRepReplayView: View {
                             Text(angleRange(checkpoint)).font(.subheadline.monospacedDigit())
                         }
                     }
-                    Text("Visible observations: \(Int(item.coverage * 100))%")
+                    let visibleRatio = (item.coverage * 100).rounded(.towardZero) / 100
+                    Text("Visible observations: \(visibleRatio.formatted(.percent.precision(.fractionLength(0))))")
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

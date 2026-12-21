@@ -7,7 +7,7 @@ category: plan
 status: in-progress
 ---
 
-2026-12-21 [공유 15종 재설계 실제 화면 31장](actual/share-redesign-2026-12-21/index.html)을 등록했다. iPhone 18 Pro의 전체 15종 및 최종 영향 경로, iPad Pro 13형과 Duo 접힘·펼침의 대표 경로를 합성 기록으로 검증했다. 실제 파일과 화면 ID, 기기, 테스트 selector, 코드 커밋, SHA256은 manifest에 기록했다.
+2026-12-21 [공유 15종 재설계 실제 화면 및 기본 ON 추가 검증](actual/share-redesign-2026-12-21/index.html)을 등록했다. iPhone 18 Pro의 전체 15종 및 최종 영향 경로, iPad Pro 13형과 Duo 접힘·펼침의 대표 경로를 합성 기록으로 검증했다. 실제 파일과 화면 ID, 기기, 테스트 selector, 코드 커밋, SHA256은 manifest에 기록했다.
 2026-12-21 [인바디 상세와 출처별 통합 기록 실제 화면](actual/inbody-visual-history-2026-12-21/index.html)에 H06·H21–H24의 iPad 실기기와 전용 iPhone 시뮬레이터 PNG 33장을 추가했다. 합성 결과 119건으로 인바디·건강 앱·직접 입력 출처 필터와 BMI 통합 120건, 인체도와 세부 조작, 개별 측정 상세를 검증했다. 인바디 전용 추이 H22는 시뮬레이터에서 확인했다. [테스트와 캡처 출처](actual/inbody-visual-history-2026-12-21/evidence.json)에 기기·소스 커밋·결과 번들과 단위 테스트 38건 결과를 남겼다.
 
 2026-12-21 [운동 후 Apple 평점 요청 창 실제 화면](actual/workout-rating-2026-12-21/index.html)을 등록했다. 전용 iPhone 17, iPad Pro 13형, Duo 접힘·펼침에서 한국어 StoreKit 창 표시·닫기 및 동일 버전 재요청 제한을 실제 UI 테스트로 확인했다. 통과한 실행의 네 기기 캡처와 출처를 보존했다.
@@ -123,6 +123,10 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 [T26 새 배지 획득과 T16 개인 기록 실제 화면](actual/badge-reveal-2026-12-12/index.html)에서 캡처 기기·테스트·출처를 확인할 수 있다.
 
 ## 화면 수정 시 갱신
+
+2026-12-21 [운동 리그 실제 화면](actual/game-center-competition-2026-12-21/index.html)에 A01, A25–A30의 실제 진입·점수 근거·동의 및 공개 설정·순위와 회차 상태를 등록했다. iPhone 12개 개별 경로 및 최신 7개 재검증, iPad 2개, Duo 접힘·펼침 각각 2개를 확인했다. 친구 대결 동의 전후와 재참여를 iPhone 및 Duo에서 검증했다. Watch H01·H02는 크라운·일반 및 빠른 스와이프로 전체 카드와 운동 시작 복귀를 확인했다. 스와이프 복귀 후 직접 시작으로 운동 세션이 열렸다. 이전 실패 증거도 보존했다. 실제 Game Center 계정 및 타사 HealthKit 실기기 검증은 남아 있다. [캡처 출처](actual/game-center-competition-2026-12-21/manifest.json) · [Duo 활성 패널](actual/game-center-competition-2026-12-21/duo-panels.json)
+
+2026-12-21 [Astra 운동 메달 실제 iPad 화면 19장](actual/astra-workout-medals-2026-12-21/index.html)을 추가했다. 누적 16종·종목별 메달, L24–L26의 최고 기록·첫 획득 기록·계단·잠긴 목표·Feed/Story·시스템 공유, A10 보상 갤러리와 T26 획득 연출을 전용 iPad Pro 13형(M5) iOS 27.3에서 확인했다. 최종 XCTest 9개 통과, 선행 9개 통과. 실제 PNG 및 검증 출처는 [캡처 인덱스](actual/astra-workout-medals-2026-12-21/capture-index.json)에 기록했다. iPhone·Duo·실물 계정 데이터는 이번 촬영 범위에 포함하지 않았다. 이후 공유 포스터 및 QR 옵션을 최신 main과 통합한 [추가 실제 iPad 화면 14장](actual/astra-workout-medals-2026-12-21/integrated-sharing/index.html)과 최종 선택 UI 5건 통과를 등록했다.
 
 2026-12-21 [운동 배지 최신 기록 iPad 실제 화면 5장](actual/workout-badge-current-records-2026-12-21/index.html)을 등록했다. iPad Pro 13형(M5) iOS 27.3의 합성 운동 기록에서 L24의 15km 최신 값·최근 계단 128층과 기록일, L25의 최초 4.46km, 계단 시간·층수·레벨, 누적 목표 진행도를 확인했다. [검증 출처](actual/workout-badge-current-records-2026-12-21/capture-index.json).
 

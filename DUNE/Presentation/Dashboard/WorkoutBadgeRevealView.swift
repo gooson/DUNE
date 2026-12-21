@@ -185,23 +185,10 @@ struct WorkoutBadgeRevealView: View {
 }
 
 private extension WorkoutBadgeAward {
-    var isPersonalRecord: Bool {
-        if case .personalRecord = kind { return true }
-        return false
-    }
-
     var displayName: String {
         switch kind {
         case .personalRecord(let type, _): type.localizedSubtitle
         case .milestone: String(localized: "Milestone Reached")
-        }
-    }
-
-    var symbol: String {
-        switch kind {
-        case .personalRecord(.fastestPace, _): activityType.iconName
-        case .personalRecord(let type, _): type.iconName
-        case .milestone: "flag.checkered.circle.fill"
         }
     }
 
@@ -223,8 +210,8 @@ private extension WorkoutBadgeAward {
 
 private enum BadgeRevealPalette {
     static let ground = Color("BadgeRevealGround")
-    static let enamel = Color("BadgeRevealEnamel")
     static let gold = Color("BadgeRevealGold")
+    static let enamel = Color("BadgeRevealEnamel")
     static let bronze = Color("BadgeRevealBronze")
     static let goldRamp = LinearGradient(stops: [
         .init(color: bronze, location: 0),
@@ -287,7 +274,7 @@ private struct BadgeRevealMedal: View {
 
     private var medal: some View {
         ZStack {
-            WorkoutBadgeMedalArtwork(symbol: award.symbol, isPersonalRecord: award.isPersonalRecord, diameter: diameter)
+            WorkoutBadgeMedalArtwork(artwork: .award(award), isUnlocked: true, diameter: diameter)
             if !reduceMotion { sheen }
         }
         .frame(width: diameter, height: diameter)
@@ -340,91 +327,160 @@ private struct BadgeRevealMedal: View {
     }
 }
 
-/// The original medal face shared by the reveal and the collectible badge gallery.
+/// Stable artwork identity and the engraved metric or goal threshold from the approved medal library.
+struct WorkoutMedalArtwork: Equatable {
+    let image: String
+    let plaque: String
+
+    static let fallback = Self(image: "WorkoutBadges/WorkoutBadgeGoalAllRounder", plaque: "DUNE")
+
+    static func goal(_ id: String) -> Self? {
+        switch id {
+        case "badge-first-pr": .init(image: "WorkoutBadges/WorkoutBadgeGoalFirstPR", plaque: "I")
+        case "badge-10-prs": .init(image: "WorkoutBadges/WorkoutBadgeGoalPRCollector", plaque: "X")
+        case "badge-50-prs": .init(image: "WorkoutBadges/WorkoutBadgeGoalPRMaster", plaque: "L")
+        case "badge-all-kinds": .init(image: "WorkoutBadges/WorkoutBadgeGoalAllRounder", plaque: "ALL")
+        case "badge-1k-volume": .init(image: "WorkoutBadges/WorkoutBadgeGoalVolume1K", plaque: "1K")
+        case "badge-10k-volume": .init(image: "WorkoutBadges/WorkoutBadgeGoalVolume10K", plaque: "10K")
+        case "badge-100k-volume": .init(image: "WorkoutBadges/WorkoutBadgeGoalVolume100K", plaque: "100K")
+        case "badge-7-streak": .init(image: "WorkoutBadges/WorkoutBadgeGoalStreak7", plaque: "7 D")
+        case "badge-30-streak": .init(image: "WorkoutBadges/WorkoutBadgeGoalStreak30", plaque: "30 D")
+        case "badge-100-streak": .init(image: "WorkoutBadges/WorkoutBadgeGoalStreak100", plaque: "100 D")
+        case "badge-first-workout": .init(image: "WorkoutBadges/WorkoutBadgeGoalFirstWorkout", plaque: "I")
+        case "badge-100-workouts": .init(image: "WorkoutBadges/WorkoutBadgeGoalWorkouts100", plaque: "C")
+        case "badge-365-days": .init(image: "WorkoutBadges/WorkoutBadgeGoalDays365", plaque: "365 D")
+        case "badge-10pct-improve": .init(image: "WorkoutBadges/WorkoutBadgeGoalProgress", plaque: "+10%")
+        case "badge-double-lift": .init(image: "WorkoutBadges/WorkoutBadgeGoalDoubleUp", plaque: "×2")
+        case "badge-sub5-pace": .init(image: "WorkoutBadges/WorkoutBadgeGoalSpeedDemon", plaque: "5 MIN")
+        default: nil
+        }
+    }
+
+    static func sport(_ activity: WorkoutActivityType) -> String {
+        let family: String = switch activity {
+        case .stairClimbing: "Stairs"
+        case .stairStepper, .stepTraining: "OutdoorStairs"
+        case .walking, .wheelchairWalkPace, .bowling, .golf, .fishing, .archery: "Walking"
+        case .running, .wheelchairRunPace, .elliptical, .jumpRope, .highIntensityIntervalTraining,
+             .mixedCardio, .crossTraining, .socialDance, .cardioDance, .basketball, .soccer,
+             .tennis, .badminton, .tableTennis, .volleyball, .baseball, .softball, .americanFootball,
+             .rugby, .hockey, .lacrosse, .cricket, .handball, .racquetball, .squash, .pickleball,
+             .discSports, .australianFootball, .trackAndField, .skating, .fitnessGaming, .play: "Running"
+        case .hiking, .climbing, .mountaineering, .equestrianSports, .hunting, .downhillSkiing,
+             .snowboarding, .crossCountrySkiing, .snowSports, .curling: "Hiking"
+        case .cycling, .handCycling, .swimBikeRun: "Cycling"
+        case .swimming, .rowing, .paddleSports, .surfingSports, .waterFitness, .waterPolo,
+             .waterSports, .sailing, .underwaterDiving: "Swimming"
+        case .traditionalStrengthTraining, .functionalStrengthTraining, .coreTraining, .boxing,
+             .martialArts, .wrestling, .kickboxing, .fencing, .gymnastics, .other: "Strength"
+        case .yoga, .pilates, .flexibility, .taiChi, .mindAndBody, .barre, .cooldown,
+             .preparationAndRecovery, .transition: "Yoga"
+        }
+        return "WorkoutBadges/WorkoutBadgeSport" + family
+    }
+
+    static func award(_ award: WorkoutBadgeAward) -> Self {
+        let plaque: String = switch award.kind {
+        case .personalRecord(let type, _): recordPlaque(type)
+        case .milestone(let milestone): milestonePlaque(milestone.metric, threshold: milestone.threshold)
+        }
+        return .init(image: sport(award.activityType), plaque: plaque)
+    }
+
+    static func collection(_ badge: WorkoutCollectionBadge) -> Self {
+        if let goal = goal(badge.id) { return goal }
+        if let award = badge.award { return .award(award) }
+        // Locked and legacy milestones may only have their original persisted key.
+        for activity in WorkoutActivityType.allCases {
+            let milestonePrefix = "milestone-\(activity.rawValue)-"
+            if badge.id.hasPrefix(milestonePrefix),
+               let condition = WorkoutActivityType.milestoneThreshold(forKey: String(badge.id.dropFirst(milestonePrefix.count))) {
+                return .init(image: sport(activity), plaque: milestonePlaque(condition.metric, threshold: condition.threshold))
+            }
+            let recordPrefix = "pr-\(activity.rawValue)-"
+            if badge.id.hasPrefix(recordPrefix),
+               let type = PersonalRecordType(rawValue: String(badge.id.dropFirst(recordPrefix.count))) {
+                return .init(image: sport(activity), plaque: recordPlaque(type))
+            }
+        }
+        return .fallback
+    }
+
+    private static func recordPlaque(_ type: PersonalRecordType) -> String {
+        switch type {
+        case .fastestPace: "PACE"
+        case .longestDistance: "DIST"
+        case .highestCalories: "KCAL"
+        case .longestDuration: "TIME"
+        case .highestElevation: "ELEV"
+        }
+    }
+
+    private static func milestonePlaque(_ metric: WorkoutMilestoneMetric, threshold: Double) -> String {
+        guard threshold.isFinite, threshold > 0, threshold < Double(Int.max) else { return "GOAL" }
+        switch metric {
+        case .distanceMeters: return "\((threshold / 1_000).formatted(.number.precision(.fractionLength(0...1)))) KM"
+        case .durationSeconds: return "\(Int(threshold / 60)) MIN"
+        case .stepCount: return "\((threshold / 1_000).formatted(.number.precision(.fractionLength(0...1))))K"
+        }
+    }
+}
+
+/// A single artwork implementation for award animations, earned/locked collections, and share images.
 struct WorkoutBadgeMedalArtwork: View {
-    let symbol: String
-    let isPersonalRecord: Bool
+    let artwork: WorkoutMedalArtwork
+    let isUnlocked: Bool
     let diameter: CGFloat
 
     var body: some View {
-        ZStack {
-            Circle().fill(BadgeRevealPalette.bronze).offset(y: diameter * 0.012)
-            Circle().fill(BadgeRevealPalette.goldRamp)
-            Circle()
-                .strokeBorder(BadgeRevealPalette.gold.opacity(0.9), lineWidth: 1)
-            Circle()
-                .fill(BadgeRevealPalette.bronze.opacity(0.30))
-                .frame(width: diameter * 0.94)
-            engravings
-            Circle()
-                .fill(.radialGradient(
-                    colors: [BadgeRevealPalette.enamel, BadgeRevealPalette.ground],
-                    center: .topLeading, startRadius: 0, endRadius: diameter * 0.86
-                ))
-                .overlay {
-                    Circle().strokeBorder(BadgeRevealPalette.gold.opacity(0.73), lineWidth: 1.5)
-                }
-                .frame(width: diameter * 0.83)
-            dial
-            Image(systemName: symbol)
-                .font(.system(size: diameter * 0.39, weight: .semibold))
-                .foregroundStyle(BadgeRevealPalette.goldRamp)
-                .shadow(color: .black.opacity(0.52), radius: 4, y: 5)
-                .offset(y: -diameter * 0.04)
-            if isPersonalRecord {
-                Text("Personal Best")
-                    .textCase(.uppercase)
-                    .font(.system(size: diameter * 0.032, weight: .bold))
-                    .tracking(diameter * 0.008)
-                    .foregroundStyle(BadgeRevealPalette.gold)
-                    .offset(y: diameter * 0.27)
-            }
+        ZStack(alignment: .bottom) {
+            Image(artwork.image)
+                .resizable()
+                .scaledToFit()
+            plaque
+                .padding(.bottom, diameter * 0.025)
         }
         .frame(width: diameter, height: diameter)
+        .saturation(isUnlocked ? 1 : 0.08)
+        .opacity(isUnlocked ? 1 : 0.58)
+        .shadow(color: .black.opacity(0.25), radius: diameter * 0.035, y: diameter * 0.025)
+        .accessibilityHidden(true)
     }
 
-    private var engravings: some View {
-        Canvas { context, size in
-            var marks = Path()
-            let center = size.width / 2
-            for index in 0..<104 {
-                let angle = Double(index) * .pi / 52
-                let inner = center * 0.885
-                let outer = center * 0.942
-                marks.move(to: CGPoint(x: center + cos(angle) * inner, y: center + sin(angle) * inner))
-                marks.addLine(to: CGPoint(x: center + cos(angle) * outer, y: center + sin(angle) * outer))
+    private var plaque: some View {
+        Text(verbatim: artwork.plaque)
+            .font(.system(size: diameter * 0.075, weight: .heavy, design: .serif))
+            .tracking(diameter * 0.008)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .foregroundStyle(BadgeRevealPalette.gold)
+            .padding(.horizontal, diameter * 0.055)
+            .fixedSize(horizontal: true, vertical: false)
+            .frame(minWidth: diameter * 0.28)
+            .frame(height: diameter * 0.135)
+            .background {
+                MedalPlaqueShape().fill(BadgeRevealPalette.goldRamp)
+                MedalPlaqueShape()
+                    .fill(LinearGradient(colors: [BadgeRevealPalette.enamel, BadgeRevealPalette.ground],
+                                         startPoint: .top, endPoint: .bottom))
+                    .padding(diameter * 0.012)
             }
-            context.stroke(marks, with: .color(BadgeRevealPalette.bronze.opacity(0.57)), lineWidth: 0.8)
+    }
+}
+
+private struct MedalPlaqueShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        let cut = rect.height * 0.35
+        return Path { path in
+            path.move(to: CGPoint(x: cut, y: 0))
+            path.addLine(to: CGPoint(x: rect.maxX - cut, y: 0))
+            path.addLine(to: CGPoint(x: rect.maxX, y: rect.midY))
+            path.addLine(to: CGPoint(x: rect.maxX - cut, y: rect.maxY))
+            path.addLine(to: CGPoint(x: cut, y: rect.maxY))
+            path.addLine(to: CGPoint(x: 0, y: rect.midY))
+            path.closeSubpath()
         }
-        .frame(width: diameter, height: diameter)
     }
-
-    private var dial: some View {
-        Canvas { context, size in
-            let center = size.width / 2
-            var marks = Path()
-            for index in 0..<40 {
-                let angle = Double(index) * .pi / 20
-                let outer = center * 0.92
-                let inner = center * (index.isMultiple(of: 5) ? 0.83 : 0.88)
-                marks.move(to: CGPoint(x: center + cos(angle) * inner, y: center + sin(angle) * inner))
-                marks.addLine(to: CGPoint(x: center + cos(angle) * outer, y: center + sin(angle) * outer))
-            }
-            context.stroke(marks, with: .color(BadgeRevealPalette.gold.opacity(0.48)), lineWidth: 1.25)
-
-            var contours = Path()
-            for index in 0..<13 {
-                let y = size.height * CGFloat(index) / 12
-                contours.move(to: CGPoint(x: 0, y: y))
-                contours.addQuadCurve(to: CGPoint(x: size.width, y: y),
-                                      control: CGPoint(x: center, y: y + size.height * 0.12))
-            }
-            context.stroke(contours, with: .color(.white.opacity(0.075)), lineWidth: 1)
-        }
-        .frame(width: diameter * 0.80, height: diameter * 0.80)
-        .clipShape(Circle())
-    }
-
 }
 
 #Preview {

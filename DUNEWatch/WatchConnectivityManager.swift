@@ -155,6 +155,8 @@ final class WatchConnectivityManager: NSObject {
     }
 
     private(set) var seasonalMissionSnapshot: WatchSeasonalMissionSnapshot?
+    private(set) var competitionSnapshot: WatchCompetitionSnapshot?
+    private static let competitionWithdrawalKey = "watch.competition.lastWithdrawal.v1"
 
     private var lastReachability = false
     private var expectedExerciseLibraryDigest: String?
@@ -526,6 +528,7 @@ final class WatchConnectivityManager: NSObject {
         handleParsedContext(parsed)
         if let data = context[IntakeConnectivityKey.snapshot] as? Data { receiveIntakeSnapshot(data) }
         if let data = context[WatchSeasonalMissionSnapshot.contextKey] as? Data { receiveSeasonalMissionSnapshot(data) }
+        if let data = context[WatchCompetitionSnapshot.contextKey] as? Data { receiveCompetitionSnapshot(data) }
     }
 
     func flushIntakeCommands(includeFailed: Bool = false) {
@@ -556,6 +559,18 @@ final class WatchConnectivityManager: NSObject {
               let snapshot = try? JSONDecoder().decode(WatchSeasonalMissionSnapshot.self, from: data),
               snapshot.shouldReplace(seasonalMissionSnapshot) else { return }
         seasonalMissionSnapshot = snapshot
+    }
+
+    private func receiveCompetitionSnapshot(_ data: Data) {
+        let lastWithdrawal = UserDefaults.standard.object(forKey: Self.competitionWithdrawalKey) as? Date
+        guard data.count <= 1024,
+              let snapshot = try? JSONDecoder().decode(WatchCompetitionSnapshot.self, from: data),
+              snapshot.canRestore(after: lastWithdrawal),
+              snapshot.shouldReplace(competitionSnapshot) else { return }
+        if snapshot.record == nil, lastWithdrawal.map({ snapshot.generatedAt > $0 }) ?? true {
+            UserDefaults.standard.set(snapshot.generatedAt, forKey: Self.competitionWithdrawalKey)
+        }
+        competitionSnapshot = snapshot
     }
 
     private func receiveIntakeSnapshot(_ data: Data) {
@@ -894,6 +909,10 @@ extension WatchConnectivityManager: WCSessionDelegate {
     }
 
     nonisolated func session(_ session: WCSession, didReceiveUserInfo userInfo: [String: Any]) {
+        if let data = userInfo[WatchCompetitionSnapshot.contextKey] as? Data {
+            Task { @MainActor in receiveCompetitionSnapshot(data) }
+            return
+        }
         if let data = userInfo[IntakeConnectivityKey.receipt] as? Data {
             Task { @MainActor in
                 if let receipt = try? JSONDecoder().decode(IntakeReceipt.self, from: data) {
@@ -912,10 +931,12 @@ extension WatchConnectivityManager: WCSessionDelegate {
         let parsed = ParsedWatchContext(from: applicationContext)
         let intake = applicationContext[IntakeConnectivityKey.snapshot] as? Data
         let seasonalMission = applicationContext[WatchSeasonalMissionSnapshot.contextKey] as? Data
+        let competition = applicationContext[WatchCompetitionSnapshot.contextKey] as? Data
         Task { @MainActor in
             handleParsedContext(parsed)
             if let intake { receiveIntakeSnapshot(intake) }
             if let seasonalMission { receiveSeasonalMissionSnapshot(seasonalMission) }
+            if let competition { receiveCompetitionSnapshot(competition) }
         }
     }
 }

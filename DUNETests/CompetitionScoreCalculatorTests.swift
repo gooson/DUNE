@@ -1,0 +1,192 @@
+import Foundation
+import Testing
+@testable import DUNE
+
+@Suite("CompetitionScoreCalculator")
+struct CompetitionScoreCalculatorTests {
+    private typealias Workout = CompetitionScoreCalculator.Workout
+    private typealias Sample = CardioWorkoutDetail.DistanceSample
+    private let week = CompetitionWeek.containing(Date(timeIntervalSinceReferenceDate: 0))
+
+    private func interval(_ offset: Double, _ seconds: Double) -> DateInterval {
+        DateInterval(start: week.start.addingTimeInterval(offset), duration: seconds)
+    }
+
+    private func workout(_ offset: Double, _ seconds: Double, active: Double? = nil) -> Workout {
+        Workout(id: UUID(), interval: interval(offset, seconds), activeSeconds: active ?? seconds)
+    }
+
+    private func scores(_ workouts: [Workout]) -> CompetitionScores {
+        CompetitionScoreCalculator.scores(week: week, now: week.end, workouts: workouts)
+    }
+
+    @Test("Week rolls over at Monday 00:00 UTC even across DST and calendar years")
+    func utcBoundary() throws {
+        let monday = try Date("2026-03-09T09:00:00+09:00", strategy: .iso8601)
+        let previous = CompetitionWeek.containing(monday.addingTimeInterval(-0.01))
+        #expect(previous.end == monday)
+        #expect(previous.end.timeIntervalSince(previous.start) == 604_800)
+        #expect(CompetitionWeek.containing(monday).start == monday)
+        #expect(CompetitionWeek.containing(week.start.addingTimeInterval(-1)).end == week.start)
+    }
+
+    @Test("Each day rounds down and caps independently")
+    func dailyPoints() {
+        let result = scores([17, 18, 1_440, 1_799, 1_800, 3_600].enumerated().map {
+            workout(Double($0.offset) * 86_400, Double($0.element))
+        })
+        #expect(result.days.map(\.points) == [0, 1, 80, 99, 100, 100, nil])
+        #expect(result.days.map(\.activeMinutes) == [0, 0, 24, 29, 30, 60, nil])
+        #expect(result.score(for: .weeklyActivity) == 380)
+        #expect(scores((0..<7).map { workout(Double($0) * 86_400, 3_600) }).activityPoints == 700)
+    }
+
+    @Test("Duplicates, adjacent periods, partial overlaps and unknown pause locations")
+    func overlappingWorkouts() {
+        let first = workout(0, 600)
+        var duplicate = workout(900, 600)
+        duplicate.externalID = first.id
+        #expect(scores([first, first, duplicate]).days.first?.activeMinutes == 10)
+        #expect(scores([first, workout(600, 600), workout(300, 600)]).days.first?.activeMinutes == 20)
+        #expect(scores([first, workout(300, 600, active: 480)]).days.first?.activeMinutes == 13)
+        #expect(scores([workout(0, 600, active: 420), workout(120, 600, active: 360)]).days.first?.activeMinutes == 7)
+    }
+
+    @Test("Only provable activity survives a UTC day or week boundary")
+    func crossingBoundaries() {
+        var crossing = workout(86_400 - 600, 1_200, active: 900)
+        #expect(scores([crossing]).days.prefix(2).map(\.activeMinutes) == [5, 5])
+        crossing.pauses = [interval(86_400 - 120, 300)]
+        #expect(scores([crossing]).days.prefix(2).map(\.activeMinutes) == [8, 7])
+        #expect(scores([workout(-600, 900)]).days.first?.activeMinutes == 5)
+        #expect(scores([workout(-600, 900, active: 600)]).activityPoints == nil)
+    }
+
+    @Test("Missing, deleted, future, invalid and sub-point workouts never trigger a zero submission")
+    func missingOrInvalid() {
+        #expect(scores([workout(0, 900)]).activityPoints == 50)
+        for workouts in [[], [workout(0, 17)], [workout(0, 0)], [workout(0, 3_600, active: .nan)],
+                         [workout(0, 900, active: -1)], [workout(0, 900, active: .infinity)],
+                         [workout(0, 900, active: 901)], [workout(0, 86_401)], [workout(604_799, 120)]] {
+            let result = scores(workouts)
+            #expect(result.activityPoints == nil)
+            #expect(result.fiveKSeconds == nil)
+        }
+    }
+
+    private func run(offset: Double = 0, seconds: Double = 60, gap: Double = 0) -> Workout {
+        var result = workout(offset, seconds * 25 + gap, active: seconds * 25)
+        result.outdoorRun = (0..<25).map { index in
+            let start = offset + seconds * Double(index) + (index >= 10 ? gap : 0)
+            return Sample(interval: interval(start, seconds), meters: 200)
+        }
+        if gap > 0 { result.pauses = [interval(offset + seconds * 10, gap)] }
+        return result
+    }
+
+    @Test("A 10-minute summary and 25-minute run share activity identity independently of 5K evidence")
+    func duplicateRuns() throws {
+        let summaryID = try #require(UUID(uuidString: "00000000-0000-0000-0000-000000000001"))
+        let runID = try #require(UUID(uuidString: "00000000-0000-0000-0000-000000000002"))
+        let sharedID = try #require(UUID(uuidString: "00000000-0000-0000-0000-000000000003"))
+        let bounds = interval(0, 1_500)
+        let imported = Workout(
+            id: summaryID, externalID: sharedID, interval: bounds, activeSeconds: 600,
+            outdoorRun: [Sample(interval: bounds, meters: 5_000)]
+        )
+        var measured = Workout(
+            id: runID, externalID: sharedID, interval: bounds, activeSeconds: 1_500,
+            outdoorRun: run().outdoorRun
+        )
+        let result = scores([imported, measured])
+        #expect(result == scores([measured, imported]))
+        #expect(result.fiveKSeconds == 1_500)
+        #expect(result.days.first?.activeMinutes == 10)
+        #expect(result.activityPoints == 33)
+        measured.outdoorRun = []
+        let weekly = CompetitionScoreCalculator.scores(
+            week: week, now: week.end, workouts: [measured, imported], events: [.weeklyActivity]
+        )
+        #expect(weekly.activityPoints == result.activityPoints)
+        #expect(weekly.days == result.days)
+        #expect(weekly.fiveKSeconds == nil)
+        measured.distanceUnavailable = true
+        #expect(scores([imported, measured]) == weekly)
+        #expect(scores([measured, imported]) == weekly)
+    }
+
+    @Test("Return only requested event scores")
+    func eventSelection() {
+        let activity = CompetitionScoreCalculator.scores(
+            week: week, now: week.end, workouts: [run()], events: [.weeklyActivity]
+        )
+        #expect(activity.fiveKSeconds == nil)
+        #expect(activity.activityPoints == 83)
+        let fiveK = CompetitionScoreCalculator.scores(
+            week: week, now: week.end, workouts: [run()], events: [.fiveK]
+        )
+        #expect(fiveK.fiveKSeconds == 1_500)
+        #expect(fiveK.activityPoints == nil)
+        #expect(fiveK.days.allSatisfy { $0.activeMinutes == nil })
+    }
+
+    @Test("A single distance read failure suppresses all 5K submissions and retains activity")
+    func unavailableRun() async throws {
+        let failed = try await CompetitionEvidenceService.addingDistances(to: workout(3_600, 300)) {
+            throw URLError(.cannotLoadFromNetwork)
+        }
+        let result = scores([run(), failed])
+        #expect(result.fiveKSeconds == nil)
+        #expect(result.activityPoints == 100)
+        await #expect(throws: CancellationError.self) {
+            try await CompetitionEvidenceService.addingDistances(to: failed) { throw CancellationError() }
+        }
+    }
+
+    @Test("A continuous run includes pauses in elapsed seconds and keeps the weekly best")
+    func fastestRun() {
+        let paused = run(gap: 95)
+        #expect(scores([paused]).score(for: .fiveK) == 1_595)
+        #expect(scores([paused]).days.first?.activeMinutes == 25)
+        let faster = run(offset: 3_600, seconds: 53)
+        #expect(scores([paused, faster, run(offset: 7_200)]).fiveKSeconds == 1_325)
+        #expect(scores([run(gap: 0.25)]).fiveKSeconds == 1_501)
+    }
+
+    @Test("Either 5 km endpoint can fall inside an individual distance sample")
+    func interpolatedEndpoints() {
+        var first = workout(0, 1_560)
+        first.outdoorRun = [Sample(interval: interval(0, 60), meters: 100)]
+        first.outdoorRun += run(offset: 60).outdoorRun.dropLast()
+        first.outdoorRun.append(Sample(interval: interval(1_500, 60), meters: 150))
+        #expect(scores([first]).fiveKSeconds == 1_530)
+        var last = first
+        last.outdoorRun[0] = Sample(interval: interval(0, 60), meters: 150)
+        last.outdoorRun[25] = Sample(interval: interval(1_500, 60), meters: 100)
+        #expect(scores([last]).fiveKSeconds == 1_530)
+    }
+
+    @Test("Reject totals, spikes, overlaps, missing evidence, and attempts assembled from separate workouts")
+    func invalidDistance() {
+        var entry = run()
+        entry.outdoorRun = [Sample(interval: entry.interval, meters: 5_000)]
+        #expect(scores([entry]).fiveKSeconds == nil)
+        for meters in [Double.nan, .infinity, -1, 1_000, 199] {
+            entry = run()
+            entry.outdoorRun[10] = Sample(interval: interval(600, 60), meters: meters)
+            #expect(scores([entry]).fiveKSeconds == nil)
+        }
+        entry = run()
+        entry.outdoorRun.insert(entry.outdoorRun[10], at: 10)
+        #expect(scores([entry]).fiveKSeconds == nil)
+        entry = run()
+        entry.outdoorRun[10] = Sample(interval: interval(601, 59), meters: 200)
+        #expect(scores([entry]).fiveKSeconds == nil)
+        #expect(scores([run(offset: -10)]).fiveKSeconds == nil)
+        var left = run()
+        var right = run(offset: 1_500)
+        left.outdoorRun.removeLast()
+        right.outdoorRun.removeFirst()
+        #expect(scores([left, right]).fiveKSeconds == nil)
+    }
+}

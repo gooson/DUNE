@@ -229,7 +229,8 @@ final class PersonalRecordStore: @unchecked Sendable {
                         if cachedRecords[activity] == nil { cachedRecords[activity] = readRecords(for: activity) }
                         if let record = cachedRecords[activity]?[type], record.value.isFinite, record.value > 0,
                            record.date.timeIntervalSinceReferenceDate.isFinite, !collectionExcludedWorkoutIDs.contains(record.workoutID) {
-                            let cached = WorkoutBadgeCurrentRecord(value: record.value, date: record.date, workoutID: record.workoutID)
+                            let cached = WorkoutBadgeCurrentRecord(value: record.value, date: record.date, workoutID: record.workoutID,
+                                                                  workoutContext: .init(record: record))
                             currentRecord = cached.preferred(to: currentRecord, lowerIsBetter: type == .fastestPace)
                         }
                     } else if key.hasPrefix(milestonePrefix),

@@ -145,7 +145,12 @@ struct WorkoutBadgeCollectionTests {
             #expect(restored.earnedAt == firstDate)
             #expect(restored.workoutID == "earliest")
             #expect(restored.isReconstructed)
-            #expect(store.collectionBadges().first { $0.id == confirmed.id } == confirmed)
+            let after = try #require(store.collectionBadges().first { $0.id == confirmed.id })
+            #expect(after.earnedAt == confirmed.earnedAt)
+            #expect(after.workoutID == confirmed.workoutID)
+            #expect(after.award == confirmed.award)
+            #expect(after.currentRecord?.value == confirmed.currentRecord?.value)
+            #expect(after.currentRecord?.workoutContext?.distance == latest.distance)
             #expect(store.rewardSummary() == before)
             #expect(store.unlockedBadgeKeySet() == keys)
             #expect(store.rewardHistory().isEmpty)
@@ -159,7 +164,8 @@ struct WorkoutBadgeCollectionTests {
             let first = WorkoutSummary(id: "first-446", type: "Running", activityType: .running,
                 duration: 1_500, calories: 260, distance: 4_460, date: firstDate)
             let newest = WorkoutSummary(id: "today-15k", type: "Running", activityType: .running,
-                duration: 4_500, calories: 850, distance: 15_000, date: date)
+                duration: 4_500, calories: 850, distance: 15_000, date: date,
+                heartRateAvg: 151, averagePace: 300, elevationAscended: 81, stepCount: 18_000)
             _ = store.updateIfNewRecords(first)
             _ = store.evaluateReward(for: first, newPRTypes: [.longestDistance])
             let before = store.rewardSummary()
@@ -169,6 +175,8 @@ struct WorkoutBadgeCollectionTests {
             #expect(badge.currentRecord?.value == 15_000)
             #expect(badge.currentRecord?.date == date)
             #expect(badge.currentRecord?.workoutID == newest.id)
+            #expect(badge.currentRecord?.workoutContext == .init(duration: 4_500, distance: 15_000,
+                calories: 850, averagePace: 300, averageHeartRate: 151, elevationAscended: 81, stepCount: 18_000))
             #expect(badge.earnedAt == firstDate)
             #expect(badge.award?.kind == .personalRecord(.longestDistance, value: 4_460))
             #expect(store.records(for: .running)[.longestDistance]?.value == 4_460)
@@ -177,6 +185,90 @@ struct WorkoutBadgeCollectionTests {
             // A subsequent actual workout callback can still award the new PR normally.
             #expect(store.updateIfNewRecords(newest).contains(.longestDistance))
         }
+    }
+
+    @Test func currentWinnerDoesNotBorrowMeasurementsFromAnotherWorkout() throws {
+        let best = WorkoutSummary(id: "best", type: "Running", activityType: .running,
+            duration: 0, calories: nil, distance: 15_000, date: date.addingTimeInterval(-100))
+        let rich = WorkoutSummary(id: "other", type: "Running", activityType: .running,
+            duration: 1_800, calories: 400, distance: 5_000, date: date, heartRateAvg: 140,
+            averagePace: 360, elevationAscended: 35, stepCount: 6_000)
+        let result = WorkoutBadgeHistoryRecovery.analyze(unlocked: ["pr-running-longestDistance"],
+            sessions: [.init(workout: rich), .init(workout: best)], history: [], records: [:],
+            now: date, calendar: .current)
+        let current = try #require(result.currentRecords["pr-running-longestDistance"])
+        #expect(current.workoutID == best.id)
+        #expect(current.workoutContext == .init(distance: 15_000))
+    }
+
+    @Test func changedSampleCannotEnrichADifferentRetainedWinningValue() throws {
+        let key = "pr-running-longestDistance"
+        let cached = PersonalRecord(type: .longestDistance, value: 15_000, date: date, workoutID: "changed")
+        let changed = WorkoutSummary(id: "changed", type: "Running", activityType: .running,
+            duration: 1_500, calories: 200, distance: 5_000, date: date, heartRateAvg: 140)
+        let result = WorkoutBadgeHistoryRecovery.analyze(unlocked: [key], sessions: [.init(workout: changed)],
+            history: [], records: [.running: [.longestDistance: cached]], now: date, calendar: .current)
+        let current = try #require(result.currentRecords[key])
+        #expect(current.value == 15_000)
+        #expect(current.workoutContext == .init(distance: 15_000))
+    }
+
+    @Test func missingPrimaryReadingDoesNotReplaceCachedWinnerContext() throws {
+        let key = "pr-running-longestDistance"
+        let cached = PersonalRecord(type: .longestDistance, value: 15_000, date: date,
+                                    workoutID: "partial", heartRateAvg: 150)
+        let partial = WorkoutSummary(id: "partial", type: "Running", activityType: .running,
+            duration: 1_500, calories: 200, distance: nil, date: date, heartRateAvg: 140)
+        let result = WorkoutBadgeHistoryRecovery.analyze(unlocked: [key], sessions: [.init(workout: partial)],
+            history: [], records: [.running: [.longestDistance: cached]], now: date, calendar: .current)
+        let current = try #require(result.currentRecords[key])
+        #expect(current.value == 15_000)
+        #expect(current.workoutContext == .init(distance: 15_000, averageHeartRate: 150))
+    }
+
+    @Test func workoutContextRejectsInvalidReadingsWithoutDerivingPace() {
+        let invalid = WorkoutBadgeWorkoutContext(duration: .infinity, distance: -.infinity, calories: -1,
+            averagePace: .nan, averageHeartRate: 0, elevationAscended: -1, stepCount: .nan)
+        #expect(invalid == .init())
+        let actual = WorkoutBadgeWorkoutContext(workout: workout("no-pace"))
+        #expect(actual.averagePace == nil)
+        #expect(actual.averageHeartRate == nil)
+        #expect(WorkoutBadgeWorkoutContext(elevationAscended: 0).elevationAscended == 0)
+    }
+
+    @Test func mergedHealthAndLocalHistoryPreservesAvailableHeartRate() throws {
+        let remote = WorkoutSummary(id: "linked", type: "Running", activityType: .running,
+            duration: 1_800, calories: nil, distance: 6_000, date: date, heartRateAvg: 145)
+        let local = WorkoutSummary(id: "linked", type: "Running", activityType: .running,
+            duration: 1_700, calories: 310, distance: nil, date: date,
+            heartRateAvg: 150, averagePace: 300, elevationAscended: 20, stepCount: 7_000)
+        let sessions = WorkoutBadgeHistoryRecovery.sessions(workouts: [remote], local: [.init(workout: local)], excluding: [])
+        let result = WorkoutBadgeHistoryRecovery.analyze(unlocked: ["pr-running-longestDistance"],
+            sessions: sessions, history: [], records: [:], now: date, calendar: .current)
+        #expect(result.currentRecords["pr-running-longestDistance"]?.workoutContext == .init(
+            duration: 1_800, distance: 6_000, calories: 310, averagePace: 300,
+            averageHeartRate: 145, elevationAscended: 20, stepCount: 7_000))
+    }
+
+    @Test func cachedWinnerContextSurvivesTiesAndUsesOnlyMatchingWorkout() throws {
+        let key = "pr-running-fastestPace"
+        let cached = PersonalRecord(type: .fastestPace, value: 300, date: date, workoutID: "cached", heartRateAvg: 155)
+        let other = WorkoutSummary(id: "other", type: "Running", activityType: .running,
+            duration: 1_500, calories: 200, distance: 5_000, date: date, averagePace: 300)
+        let matching = WorkoutSummary(id: "cached", type: "Running", activityType: .running,
+            duration: 3_000, calories: 500, distance: 10_000, date: date, averagePace: 300)
+        let result = WorkoutBadgeHistoryRecovery.analyze(unlocked: [key],
+            sessions: [.init(workout: other), .init(workout: matching)], history: [],
+            records: [.running: [.fastestPace: cached]], now: date, calendar: .current)
+        let current = try #require(result.currentRecords[key])
+        #expect(current.workoutID == "cached")
+        #expect(current.workoutContext?.distance == 10_000)
+        #expect(current.workoutContext?.averageHeartRate == 155)
+        let bare = WorkoutBadgeCurrentRecord(value: 300, date: date, workoutID: "cached",
+            workoutContext: .init(record: cached))
+        #expect(bare.preferred(to: current, lowerIsBetter: true).workoutContext == current.workoutContext)
+        let faster = WorkoutBadgeCurrentRecord(value: 299, date: date, workoutID: "faster")
+        #expect(faster.preferred(to: current, lowerIsBetter: true) == faster)
     }
 
     @Test func stairsWithMissingFirstAwardValueDisplaysActualDurationAndMachineRecords() throws {

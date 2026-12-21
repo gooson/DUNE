@@ -5,7 +5,8 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
     override var additionalLaunchArguments: [String] {
         var arguments = ["--ui-unified-badges", "--ui-seasonal-missions", "-AppleLanguages", "(en)",
                          "-AppleLocale", "en_US", "-morningBriefingDisabled", "YES"]
-        if name.contains("testCurrentWorkoutBadgeRecordsFromHistory") {
+        if name.contains("testCurrentWorkoutBadgeRecordsFromHistory") ||
+            name.contains("testCurrentRunningRecordSharePreview") {
             arguments.append("--ui-current-badge-records")
         }
         return arguments
@@ -105,6 +106,8 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         XCTAssertTrue(current.waitForExistence(timeout: 20))
         XCTAssertEqual(current.label, "15.0 km")
         XCTAssertTrue(app.staticTexts["Record Date"].exists)
+        XCTAssertTrue(app.staticTexts["Duration"].exists)
+        XCTAssertTrue(app.staticTexts["1:15:00"].exists)
         XCTAssertTrue(app.staticTexts["Value at First Unlock"].exists)
         XCTAssertTrue(app.staticTexts["4.46 km"].exists)
         addScreenshotAttachment(named: "badge-current-running-distance")
@@ -134,6 +137,103 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         addScreenshotAttachment(named: "badge-current-cumulative-progress")
     }
 
+    func testCurrentRunningRecordSharePreview() {
+        navigateToLife()
+        openCollection(from: "life-seasonal-missions")
+        tap("badge-collection-scope-workout")
+        tap("badge-collection-workout-filter-earned")
+        tap("badge-collection-workout-item-pr-running-longestDistance")
+
+        let current = item("badge-current-record-value")
+        XCTAssertTrue(current.waitForExistence(timeout: 20))
+        XCTAssertEqual(current.label, "15.0 km")
+        XCTAssertTrue(app.staticTexts["Record Date"].exists)
+        XCTAssertTrue(app.staticTexts["Value at First Unlock"].exists)
+        XCTAssertTrue(app.staticTexts["4.46 km"].exists)
+        addScreenshotAttachment(named: "badge-current-running-share-source")
+
+        tap("badge-detail-share")
+        assertSharePreview(named: "badge-current-running-share-feed")
+
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("share-image-format", maxSwipes: 6))
+        let story = app.buttons["Story 9:16"].firstMatch
+        XCTAssertTrue(story.waitForExistence(timeout: 5))
+        story.tap()
+        assertSharePreview(named: "badge-current-running-share-story")
+
+        let date = app.switches["share-image-date"].firstMatch
+        XCTAssertTrue(date.waitForExistence(timeout: 5))
+        let previousDateValue = date.value as? String
+        XCTAssertEqual(previousDateValue, "1")
+        tap("share-image-date", maxSwipes: 6)
+        XCTAssertNotEqual(date.value as? String, previousDateValue)
+        assertSharePreview(named: "badge-current-running-share-story-date")
+
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("share-image-appearance", maxSwipes: 6))
+        let dark = app.buttons["Dark appearance"].firstMatch
+        XCTAssertTrue(dark.waitForExistence(timeout: 5))
+        dark.tap()
+        assertSharePreview(named: "badge-current-running-share-story-dark")
+        tap("share-image-theme", maxSwipes: 6)
+        let ocean = app.buttons["Ocean Cool"].firstMatch
+        XCTAssertTrue(ocean.waitForExistence(timeout: 5))
+        ocean.tap()
+        assertSharePreview(named: "badge-current-running-share-story-ocean")
+
+        let qr = app.switches["share-image-qr"].firstMatch
+        XCTAssertTrue(qr.waitForExistence(timeout: 5))
+        XCTAssertEqual(qr.value as? String, "1")
+        let scroll = app.scrollViews["share-image-sheet"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible("share-image-qr", in: scroll))
+        qr.tap()
+        XCTAssertEqual(qr.value as? String, "0")
+        assertSharePreview(named: "badge-current-running-share-story-qr-off")
+        XCTAssertTrue(app.revealFullyVisible("share-image-qr", in: scroll))
+        qr.tap()
+        XCTAssertEqual(qr.value as? String, "1")
+        assertSharePreview(named: "badge-current-running-share-story-qr")
+        XCTAssertTrue(app.revealFullyVisible("share-image-format", in: scroll))
+        app.buttons["Feed 4:5"].firstMatch.tap()
+        assertSharePreview(named: "badge-current-running-share-feed-qr")
+
+        tap("share-image-send", maxSwipes: 6)
+        let shareSheet = item("ActivityListView")
+        XCTAssertTrue(shareSheet.waitForExistence(timeout: 20))
+        addScreenshotAttachment(named: "badge-current-running-system-share")
+        let dismiss = app.buttons["header.closeButton"].firstMatch
+        if dismiss.exists && dismiss.isHittable {
+            dismiss.tap()
+        } else {
+            let window = app.windows.firstMatch.frame
+            let popover = shareSheet.frame
+            let candidates = [CGPoint(x: window.midX, y: popover.minY - 24),
+                              CGPoint(x: popover.minX - 24, y: popover.midY),
+                              CGPoint(x: popover.maxX + 24, y: popover.midY)]
+            guard let point = candidates.first(where: {
+                window.insetBy(dx: 12, dy: 12).contains($0) && !popover.contains($0)
+            }) else { XCTFail("No safe cancellation point outside the share popover"); return }
+            app.coordinate(withNormalizedOffset: .zero)
+                .withOffset(CGVector(dx: point.x - window.minX, dy: point.y - window.minY)).tap()
+        }
+        XCTAssertTrue(shareSheet.waitForNonExistence(timeout: 8))
+        closeSharePreview()
+    }
+
+    func testLockedWorkoutGoalDetailShowsProgressWithoutShare() {
+        navigateToLife()
+        openCollection(from: "life-seasonal-missions")
+        tap("badge-collection-scope-workout")
+        tap("badge-collection-workout-filter-locked")
+        tap("badge-collection-workout-item-badge-50-prs")
+
+        XCTAssertTrue(item("badge-collection-workout-detail").waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["Locked"].exists)
+        XCTAssertTrue(app.staticTexts["Goal Progress"].exists)
+        XCTAssertTrue(item("badge-goal-progress-value").exists)
+        XCTAssertFalse(item("badge-detail-share").exists)
+        addScreenshotAttachment(named: "badge-workout-locked-goal-detail")
+    }
+
     func testTodayAndActivityCollectionRoutes() {
         navigateToDashboard()
         openCollection(from: "today-seasonal-missions")
@@ -158,6 +258,9 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         navigateToActivity()
         tap("activity-section-pr")
         XCTAssertTrue(item("activity-personal-records-detail-screen").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("activity-personal-records-badges-scroll", maxSwipes: 25))
+        XCTAssertTrue(item("activity-personal-records-reward-progress").exists)
+        addScreenshotAttachment(named: "badge-activity-reward-gallery")
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("badge-collection-personal-records-entry", maxSwipes: 25))
         addScreenshotAttachment(named: "badge-collection-personal-records-entry")
         tap("badge-collection-personal-records-entry")
@@ -198,6 +301,7 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         let date = app.switches["share-image-date"].firstMatch
         XCTAssertTrue(date.waitForExistence(timeout: 5))
         let previousDateValue = date.value as? String
+        XCTAssertEqual(previousDateValue, "1")
         let scroll = app.scrollViews["share-image-sheet"].firstMatch
         XCTAssertTrue(app.revealFullyVisible("share-image-date", in: scroll))
         date.tap()
@@ -216,15 +320,16 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         navigateToLife()
         openCollection(from: "life-seasonal-missions")
         tap("badge-collection-share")
-        assertSharePreview(named: "badge-collection-qr-off")
+        assertSharePreview(named: "badge-collection-qr-on")
         let qr = app.switches["share-image-qr"].firstMatch
         XCTAssertTrue(qr.waitForExistence(timeout: 5))
-        XCTAssertEqual(qr.value as? String, "0")
+        XCTAssertEqual(qr.value as? String, "1")
+        XCTAssertEqual(app.switches["share-image-date"].firstMatch.value as? String, "1")
         let scroll = app.scrollViews["share-image-sheet"].firstMatch
         XCTAssertTrue(app.revealFullyVisible("share-image-qr", in: scroll))
         qr.tap()
-        XCTAssertEqual(qr.value as? String, "1")
-        assertSharePreview(named: "badge-collection-qr-on")
+        XCTAssertEqual(qr.value as? String, "0")
+        assertSharePreview(named: "badge-collection-qr-off")
         closeSharePreview()
     }
 

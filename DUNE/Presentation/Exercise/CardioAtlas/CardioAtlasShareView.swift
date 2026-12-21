@@ -16,10 +16,10 @@ struct CardioAtlasShareView: View {
     @State private var format: HeroShareFormat = .feed
     @State private var selectedTheme: AppTheme = .desertWarm
     @State private var appearance: ColorScheme = .light
-    @State private var showsDate = false
-    @State private var showsQR = false
+    @State private var showsDate = true
+    @State private var showsQR = true
     @State private var style: CardioAtlasShareStyle = .atlas
-    @State private var showPlace = false
+    @State private var showPlace = true
     @State private var trimEnds = true
     @State private var includeJourney = true
     @State private var includePassport = true
@@ -102,6 +102,7 @@ struct CardioAtlasShareView: View {
                     }
                     .pickerStyle(.segmented)
                     Toggle("Show date", isOn: $showsDate)
+                        .accessibilityIdentifier("cardio-atlas-share-date")
                     Toggle("Show app QR code", isOn: $showsQR)
                         .accessibilityIdentifier("cardio-atlas-share-qr")
                     stylePicker
