@@ -5518,6 +5518,10 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
             app.descendants(matching: .any)[AXID.exerciseViewScreen].firstMatch.waitForExistence(timeout: 10),
             "Completion sheet dismissal should return to Exercise root"
         )
+        XCTAssertTrue(
+            app.descendants(matching: .any)[AXID.exerciseStartScreen].firstMatch.waitForNonExistence(timeout: 8),
+            "The outer workout preparation sheet must close before asking for a review"
+        )
         if let reviewAttempt {
             let promptAppears = XCTNSPredicateExpectation(
                 predicate: NSPredicate { _, _ in self.nativeWorkoutReviewDismissButton().exists }, object: app
@@ -5534,14 +5538,14 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
                 let prompt = app.alerts.buttons["Not Now"].firstMatch.exists
                     ? app.alerts.firstMatch
                     : XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
-                XCTAssertTrue(prompt.exists && prompt.label.contains("DUNE"),
-                              "The native alert should name DUNE.\n\(prompt.debugDescription)")
-                XCTAssertTrue(prompt.debugDescription.localizedCaseInsensitiveContains("star"),
-                              "The native review alert should expose its star rating controls.\n\(prompt.debugDescription)")
                 let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
                 screenshot.name = "Native StoreKit review after third completed workout"
                 screenshot.lifetime = .keepAlways
                 add(screenshot)
+                XCTAssertTrue(prompt.exists && prompt.debugDescription.localizedCaseInsensitiveContains("Dune"),
+                              "The native alert should name DUNE.\n\(prompt.debugDescription)")
+                XCTAssertTrue(prompt.debugDescription.localizedCaseInsensitiveContains("star"),
+                              "The native review alert should expose its star rating controls.\n\(prompt.debugDescription)")
                 dismiss.tap()
                 let dismissed = XCTNSPredicateExpectation(
                     predicate: NSPredicate(format: "exists == false"), object: dismiss

@@ -130,7 +130,7 @@ struct CompoundWorkoutView: View {
                             }
                         }
                     }
-                    dismiss()
+                    showingShareSheet = false
                 }
             )
             .presentationDetents([.large])
