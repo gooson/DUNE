@@ -58,8 +58,8 @@
       "media": [
         {
           "assetName": "WhatsNew/Release130/SeasonalCollection",
-          "captionKey": "Select Seasonal at the top of Badge Collection to browse missions.",
-          "altKey": "Current Badge Collection with the Seasonal scope available at the top"
+          "captionKey": "Browse the annual world collection or switch to country missions.",
+          "altKey": "Current Seasonal collection showing the selected year, world and country tabs, and mission filters"
         },
         {
           "assetName": "WhatsNew/Release130/SeasonalMission",
@@ -141,6 +141,23 @@
           "assetName": "WhatsNew/Release130/FormReplay",
           "captionKey": "Even when the video is not retained, open a saved repetition to review its movement phases and measurements.",
           "altKey": "Saved repetition analysis with no retained video, showing movement phases, range of motion and timing"
+        }
+      ]
+    },
+    {
+      "id": "koreanRunningGuidanceVoice",
+      "titleKey": "Choose a Korean running voice",
+      "summaryKey": "Choose and preview four AI-generated Korean running guidance voices: Arin, Seoha, Ian and Taeo.",
+      "symbolName": "waveform",
+      "area": "watch",
+      "pathKey": "In Settings, open Workout and Running Voice. Select a voice or tap its play button to preview. On Apple Watch, open Guidance Voice from the running feedback settings.",
+      "platformKey": "iPhone · iPad · Apple Watch",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/Release130/RunningVoiceChooser",
+          "captionKey": "Choose a voice and tap Play to hear the sample split announcement.",
+          "altKey": "Running Voice settings with four named Korean voices, waveforms, selection indicators and playback buttons"
         }
       ]
     },

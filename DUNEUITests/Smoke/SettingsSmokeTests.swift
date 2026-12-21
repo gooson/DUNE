@@ -540,6 +540,10 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         assertLatestAnnouncement("exerciseFormCoach", mediaCount: 2)
     }
 
+    func testKoreanRunningGuidanceVoiceAnnouncement() throws {
+        assertLatestAnnouncement("koreanRunningGuidanceVoice", mediaCount: 1)
+    }
+
     private func assertLatestAnnouncement(_ featureID: String, mediaCount: Int) {
         openSettingsForAudit()
         openManualReleaseFromSettings()
@@ -755,7 +759,7 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
             .firstMatch.waitForExistence(timeout: 5), "The current release shows its representative feature")
         let count = app.descendants(matching: .any)["whatsnew-current-count"].firstMatch
         XCTAssertTrue(count.waitForExistence(timeout: 5))
-        XCTAssertEqual(count.label, "6 features", "The current release contains 6 features")
+        XCTAssertEqual(count.label, "7 features", "The current release contains 7 features")
         VisualAudit.capture("S05 Current release")
         XCTAssertFalse(app.descendants(matching: .any)[AXID.whatsNewRow("todayDailyBrief")].firstMatch.exists)
         XCTAssertFalse(app.descendants(matching: .any)[AXID.whatsNewRow("sleepDebt")].firstMatch.exists,
@@ -850,11 +854,11 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         XCTAssertTrue(current.staticTexts["1.3.0"].firstMatch.waitForExistence(timeout: 5))
         let count = app.descendants(matching: .any)["whatsnew-current-count"].firstMatch
         XCTAssertTrue(count.waitForExistence(timeout: 5))
-        XCTAssertEqual(count.label, "6 features")
+        XCTAssertEqual(count.label, "7 features")
         VisualAudit.capture("S05 Latest 1.3.0 release count")
 
         for featureID in ["badgeUniverse", "workoutMedalSharing", "seasonalMissions",
-                          "inbodyImport", "bodyMetricHistory", "exerciseFormCoach"] {
+                          "inbodyImport", "bodyMetricHistory", "exerciseFormCoach", "koreanRunningGuidanceVoice"] {
             let rowID = AXID.whatsNewRow(featureID)
             XCTAssertTrue(app.scrollToHittableElementIfNeeded(rowID, maxSwipes: 12)
                           || app.scrollToHittableElementIfNeeded(rowID, maxSwipes: 12, direction: .down),
