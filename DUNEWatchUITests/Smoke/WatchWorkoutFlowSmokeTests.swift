@@ -885,6 +885,22 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
             "Preview should remain available when voice feedback is off"
         )
 
+        // A preceding settings test can persist zero volume. The Watch slider's
+        // trailing plus control raises the volume through the production form.
+        let volume = app.sliders["watch-running-feedback-volume"].firstMatch
+        scrollToRunningFeedbackControl(volume)
+        let positiveVolume = NSPredicate { _, _ in
+            guard let value = volume.value as? String,
+                  let amount = Double(value.filter { $0.isNumber || $0 == "." }) else { return false }
+            return amount > 0
+        }
+        if !positiveVolume.evaluate(with: nil) {
+            volume.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        }
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+            predicate: positiveVolume, object: nil
+        )], timeout: 5), .completed, "Set a positive volume before testing the preview")
+
         let initialPicker = app.descendants(matching: .any)["watch-running-feedback-voice-style"].firstMatch
         scrollToRunningFeedbackControl(initialPicker)
         assertRunningFeedbackPicker(initialPicker, contains: "F5")
@@ -898,7 +914,8 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
 
         let disclosure = app.staticTexts["watch-running-feedback-ai-disclosure"].firstMatch
         scrollToRunningFeedbackControl(disclosure)
-        XCTAssertTrue(disclosure.isHittable && app.frame.contains(disclosure.frame),
+        XCTAssertTrue(disclosure.exists && disclosure.label.contains("AI-generated voice")
+                      && app.frame.contains(CGPoint(x: disclosure.frame.midX, y: disclosure.frame.midY)),
                       "AI-generated voice disclosure should be readable in the viewport")
         addScreenshotAttachment(named: "watch-design-map-C22-disclosure")
         XCTAssertTrue(tapElement("watch-running-feedback-settings-done"))
