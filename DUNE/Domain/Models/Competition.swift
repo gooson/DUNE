@@ -24,6 +24,32 @@ struct CompetitionWeek: Codable, Hashable, Sendable {
     }
 }
 
+/// A prerelease occurrence with the regular week's scoring boundary and a later server start.
+enum CompetitionTestSeason {
+    static let serverStart = Date(timeIntervalSince1970: 1_797_861_600) // 2026-12-21 14:00 UTC
+    static let week = CompetitionWeek.containing(serverStart)
+    static let challengeLeaderboardID = "dune.test.activity.weekly.challenge.score.v1"
+    static let challengeDefinitionID = "dune.test.activity.weekly.challenge.v1"
+
+    static func leaderboardID(for event: CompetitionEvent) -> String {
+        switch event {
+        case .weeklyActivity: "dune.test.activity.weekly.v1"
+        case .fiveK: "dune.test.run.5k.weekly.v1"
+        }
+    }
+
+    static func usesTestBoards(at date: Date, verifiedTestInstall: Bool) -> Bool {
+        verifiedTestInstall && date >= week.start && date < week.end
+    }
+
+    static func weekForOccurrence(start: Date, duration: TimeInterval, nextStart: Date?, challenge: Bool) -> CompetitionWeek? {
+        let expectedNext = challenge ? week.end : serverStart.addingTimeInterval(7 * 86_400)
+        guard start == serverStart, duration == week.end.timeIntervalSince(serverStart),
+              nextStart == nil || nextStart == expectedNext else { return nil }
+        return week
+    }
+}
+
 struct CompetitionDay: Codable, Hashable, Sendable {
     let date: Date
     let points: Int?

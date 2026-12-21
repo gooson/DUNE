@@ -1,14 +1,54 @@
 import CryptoKit
 import GameKit
+import StoreKit
 import UIKit
 
 @MainActor
 final class GameCenterCompetitionService: CompetitionClient {
-    static var publishingEnabled: Bool {
-        let key = "DUNEGameCenterCompetitionPublishingEnabled"
+    static var productionPublishingEnabled: Bool {
+        booleanFlag("DUNEGameCenterCompetitionPublishingEnabled")
+    }
+
+    static var testPublishingConfigured: Bool {
+        !productionPublishingEnabled && booleanFlag("DUNEGameCenterCompetitionTestPublishingEnabled")
+    }
+
+    private static func booleanFlag(_ key: String) -> Bool {
         guard let flag = Bundle.main.object(forInfoDictionaryKey: key) as? NSNumber,
               CFGetTypeID(flag) == CFBooleanGetTypeID() else { return false }
         return flag.boolValue
+    }
+
+    private var testPublishingAuthorized = false
+
+    private var publishingEnabled: Bool {
+        Self.productionPublishingEnabled || testPublishingAuthorized
+    }
+
+    private var usesEarlyTestBoards: Bool {
+        CompetitionTestSeason.usesTestBoards(at: Date(), verifiedTestInstall: testPublishingAuthorized)
+    }
+
+    static func allowsTestPublishing(configured: Bool, verifiedSandbox: Bool, bundleMatches: Bool) -> Bool {
+        configured && verifiedSandbox && bundleMatches
+    }
+
+    /// Only a signed sandbox installation for this app can enable the test build's live submission.
+    func preparePublishing() async -> Bool {
+        if publishingEnabled { return true }
+        guard Self.testPublishingConfigured else { return false }
+        do {
+            guard case .verified(let transaction) = try await AppTransaction.shared,
+                  let bundleID = Bundle.main.bundleIdentifier else { return false }
+            testPublishingAuthorized = Self.allowsTestPublishing(
+                configured: Self.testPublishingConfigured,
+                verifiedSandbox: transaction.environment == .sandbox,
+                bundleMatches: transaction.bundleID == bundleID
+            )
+            return testPublishingAuthorized
+        } catch {
+            return false
+        }
     }
 
     private weak var authenticationController: UIViewController?
@@ -102,35 +142,42 @@ final class GameCenterCompetitionService: CompetitionClient {
         let access = GKAccessPoint.shared
         guard player != nil, !access.isPresentingGameCenter else { throw CompetitionError.unavailable }
         if challenge {
-            guard Self.publishingEnabled, event == .weeklyActivity,
+            guard publishingEnabled, event == .weeklyActivity,
                   !GKLocalPlayer.local.isMultiplayerGamingRestricted else {
                 throw CompetitionError.unavailable
             }
-            access.trigger(challengeDefinitionID: WeeklyActivityChallenge.definitionID, handler: nil)
+            let definition = usesEarlyTestBoards ? CompetitionTestSeason.challengeDefinitionID : WeeklyActivityChallenge.definitionID
+            access.trigger(challengeDefinitionID: definition, handler: nil)
         } else {
-            access.trigger(leaderboardID: event.leaderboardID, playerScope: .global, timeScope: .allTime, handler: nil)
+            let id = usesEarlyTestBoards ? CompetitionTestSeason.leaderboardID(for: event) : event.leaderboardID
+            access.trigger(leaderboardID: id, playerScope: .global, timeScope: .allTime, handler: nil)
         }
     }
 
     func board(
         event: CompetitionEvent, previous: Bool, validate: () throws -> Void
     ) async throws -> any CompetitionBoard {
-        try await loadBoard(id: event.leaderboardID, previous: previous, validate: validate)
+        let testing = usesEarlyTestBoards
+        let id = testing ? CompetitionTestSeason.leaderboardID(for: event) : event.leaderboardID
+        return try await loadBoard(id: id, previous: previous, testing: testing, validate: validate)
     }
 
     func challengeBoard(validate: () throws -> Void) async throws -> any CompetitionBoard {
-        guard Self.publishingEnabled else { throw CompetitionError.unavailable }
-        return try await loadBoard(id: WeeklyActivityChallenge.leaderboardID, previous: false, validate: validate)
+        guard publishingEnabled else { throw CompetitionError.unavailable }
+        let testing = usesEarlyTestBoards
+        let id = testing ? CompetitionTestSeason.challengeLeaderboardID : WeeklyActivityChallenge.leaderboardID
+        return try await loadBoard(id: id, previous: false, testing: testing, validate: validate)
     }
 
     private func loadBoard(
-        id: String, previous: Bool, validate: () throws -> Void
+        id: String, previous: Bool, testing: Bool, validate: () throws -> Void
     ) async throws -> any CompetitionBoard {
         try validate()
+        if testing, previous || Date() < CompetitionTestSeason.serverStart { throw CompetitionError.unavailable }
         let boards = try await GKLeaderboard.loadLeaderboards(IDs: [id])
         try validate()
         guard let current = boards.first(where: { $0.baseLeaderboardID == id }),
-              Self.week(of: current) == CompetitionWeek.containing(Date()) else {
+              Self.week(of: current, testing: testing) == CompetitionWeek.containing(Date()) else {
             throw CompetitionError.unavailable
         }
 
@@ -142,13 +189,20 @@ final class GameCenterCompetitionService: CompetitionClient {
         } else {
             board = current
         }
-        guard board.baseLeaderboardID == id, let week = Self.week(of: board),
+        guard board.baseLeaderboardID == id, let week = Self.week(of: board, testing: testing),
               !previous || week.end <= Date() else { throw CompetitionError.unavailable }
-        return GameCenterBoard(board: board, week: week, account: GKLocalPlayer.local.gamePlayerID)
+        return GameCenterBoard(board: board, week: week, account: GKLocalPlayer.local.gamePlayerID,
+                               publishingEnabled: publishingEnabled)
     }
 
-    private static func week(of board: GKLeaderboard) -> CompetitionWeek? {
+    private static func week(of board: GKLeaderboard, testing: Bool) -> CompetitionWeek? {
         guard board.type == .recurring, let start = board.startDate else { return nil }
+        if testing {
+            return CompetitionTestSeason.weekForOccurrence(
+                start: start, duration: board.duration, nextStart: board.nextStartDate,
+                challenge: board.baseLeaderboardID == CompetitionTestSeason.challengeLeaderboardID
+            )
+        }
         let week = CompetitionWeek.containing(start)
         guard week.start == start, board.duration == week.end.timeIntervalSince(start),
               board.nextStartDate == nil || board.nextStartDate == week.end else { return nil }
@@ -161,6 +215,7 @@ private struct GameCenterBoard: CompetitionBoard {
     let board: GKLeaderboard
     let week: CompetitionWeek
     let account: String
+    let publishingEnabled: Bool
 
     func publishedScore() async throws -> Int? {
         try Task.checkCancellation()
@@ -175,7 +230,7 @@ private struct GameCenterBoard: CompetitionBoard {
 
     func submit(_ score: Int) async throws {
         try Task.checkCancellation()
-        guard GameCenterCompetitionService.publishingEnabled,
+        guard publishingEnabled,
               GKLocalPlayer.local.isAuthenticated, GKLocalPlayer.local.gamePlayerID == account,
               UIDevice.current.userInterfaceIdiom == .phone,
               week == CompetitionWeek.containing(Date()) else { throw CompetitionError.unavailable }

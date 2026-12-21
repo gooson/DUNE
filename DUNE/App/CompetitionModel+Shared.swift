@@ -9,11 +9,21 @@ extension CompetitionModel {
             return .fixture(phone: phone, arguments: arguments)
         }
         #endif
+        let client = GameCenterCompetitionService()
+        let testing = GameCenterCompetitionService.testPublishingConfigured
+        let storeDirectory = testing ? "CompetitionTest" : "Competition"
+        let authorization: (@MainActor () async -> Bool)?
+        if testing {
+            authorization = { await client.preparePublishing() }
+        } else {
+            authorization = nil
+        }
         return CompetitionModel(
-            client: GameCenterCompetitionService(),
+            client: client,
             evidence: CompetitionEvidenceService(),
-            store: CompetitionParticipationStore(directory: .applicationSupportDirectory.appending(path: "Competition")),
-            canSubmit: phone, publicationAvailable: GameCenterCompetitionService.publishingEnabled
+            store: CompetitionParticipationStore(directory: .applicationSupportDirectory.appending(path: storeDirectory)),
+            canSubmit: phone, publicationAvailable: GameCenterCompetitionService.productionPublishingEnabled,
+            authorizePublication: authorization
         )
     }()
 }

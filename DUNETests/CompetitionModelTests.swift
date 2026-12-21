@@ -201,6 +201,70 @@ struct CompetitionModelTests {
         #expect(client.sent.isEmpty)
     }
 
+    @Test("Pre-release publication requires an enabled and verified app sandbox")
+    func testPublicationPolicy() {
+        for configured in [false, true] {
+            for sandbox in [false, true] {
+                for bundleMatches in [false, true] {
+                    #expect(GameCenterCompetitionService.allowsTestPublishing(
+                        configured: configured, verifiedSandbox: sandbox, bundleMatches: bundleMatches
+                    ) == (configured && sandbox && bundleMatches))
+                }
+            }
+        }
+    }
+
+    @Test("Early test boards retain the calendar week and expire at the regular Monday boundary")
+    func testSeasonBoundary() {
+        let start = CompetitionTestSeason.serverStart
+        let week = CompetitionTestSeason.week
+        let duration = week.end.timeIntervalSince(start)
+        #expect(start.timeIntervalSince(week.start) == 14 * 3600)
+        #expect(duration == 154 * 3600)
+        #expect(CompetitionTestSeason.usesTestBoards(at: start, verifiedTestInstall: true))
+        #expect(!CompetitionTestSeason.usesTestBoards(at: start, verifiedTestInstall: false))
+        #expect(!CompetitionTestSeason.usesTestBoards(at: week.end, verifiedTestInstall: true))
+        #expect(CompetitionTestSeason.weekForOccurrence(
+            start: start, duration: duration, nextStart: start.addingTimeInterval(7 * 86_400), challenge: false
+        ) == week)
+        #expect(CompetitionTestSeason.weekForOccurrence(
+            start: start, duration: duration, nextStart: week.end, challenge: true
+        ) == week)
+        #expect(CompetitionTestSeason.weekForOccurrence(
+            start: week.start, duration: duration, nextStart: week.end, challenge: true
+        ) == nil)
+        #expect(CompetitionTestSeason.weekForOccurrence(
+            start: start, duration: 7 * 86_400, nextStart: week.end, challenge: true
+        ) == nil)
+        #expect(CompetitionTestSeason.weekForOccurrence(
+            start: start, duration: duration, nextStart: start.addingTimeInterval(7 * 86_400), challenge: true
+        ) == nil)
+    }
+
+    @Test("Verified test publication still requires consent, and an unverified install never resumes it")
+    func testPublicationConsent() async {
+        let client = Client()
+        let beta = client.model(publishing: false, authorizePublication: { true })
+        #expect(!beta.publicationAvailable)
+        await beta.connect()
+        #expect(beta.publicationAvailable)
+        #expect(client.sent.isEmpty)
+        await beta.updateConsent(events: [.weeklyActivity], preview: beta.localScores)
+        #expect(client.sent == [80])
+
+        let unverified = client.model(publishing: false, authorizePublication: { false })
+        await unverified.refreshIfParticipating()
+        #expect(unverified.connection == .disconnected)
+        #expect(!unverified.publicationAvailable)
+        #expect(client.sent == [80])
+        #expect(client.store.state?.events == [.weeklyActivity])
+
+        let restored = client.model(publishing: false, authorizePublication: { true })
+        await restored.refreshIfParticipating()
+        #expect(restored.connection == .connected)
+        #expect(client.sent == [80])
+    }
+
     @Test("An automatic sign-in failure revokes persisted consent before reconnecting")
     func silentFailure() async throws {
         let client = Client()
@@ -553,10 +617,11 @@ struct CompetitionModelTests {
         var interactive: [Bool] = []
         let store = CompetitionParticipationStore()
 
-        func model(phone: Bool = true, publishing: Bool = true) -> CompetitionModel {
+        func model(phone: Bool = true, publishing: Bool = true,
+                   authorizePublication: (@MainActor () async -> Bool)? = nil) -> CompetitionModel {
             CompetitionModel(
                 client: self, evidence: self, store: store, canSubmit: phone,
-                publicationAvailable: publishing, now: { self.date }
+                publicationAvailable: publishing, authorizePublication: authorizePublication, now: { self.date }
             )
         }
 

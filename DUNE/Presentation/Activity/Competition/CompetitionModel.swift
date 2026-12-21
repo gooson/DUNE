@@ -18,6 +18,7 @@ final class CompetitionModel {
     private let client: any CompetitionClient
     private let evidence: any CompetitionEvidenceFetching
     private let store: any CompetitionParticipationStoring
+    private let authorizePublication: (@MainActor () async -> Bool)?
     private let now: () -> Date
     private var account: String?
     private(set) var generation = UUID()
@@ -29,7 +30,7 @@ final class CompetitionModel {
     @ObservationIgnored var onSummaryChange: (@MainActor (CompetitionRank?, Date?) -> Void)?
 
     let canSubmit: Bool
-    let publicationAvailable: Bool
+    private(set) var publicationAvailable: Bool
     private(set) var hasSavedConsent: Bool
     private(set) var connection = CompetitionConnection.disconnected
     private(set) var nickname: String?
@@ -46,6 +47,7 @@ final class CompetitionModel {
         store: any CompetitionParticipationStoring,
         canSubmit: Bool,
         publicationAvailable: Bool,
+        authorizePublication: (@MainActor () async -> Bool)? = nil,
         now: @escaping () -> Date = Date.init
     ) {
         self.client = client
@@ -53,21 +55,35 @@ final class CompetitionModel {
         self.store = store
         self.canSubmit = canSubmit
         self.publicationAvailable = canSubmit && publicationAvailable
+        self.authorizePublication = authorizePublication
         self.hasSavedConsent = store.state?.events.isEmpty == false
         self.now = now
         client.onPlayerChange = { [weak self] in self?.checkIdentity() }
     }
 
     func connect() async {
+        let token = generation
+        await preparePublication()
+        guard token == generation, !Task.isCancelled else { return }
         await connect(interactive: true)
+    }
+
+    private func preparePublication() async {
+        guard let authorizePublication else { return }
+        let authorized = await authorizePublication()
+        publicationAvailable = canSubmit && authorized
     }
 
     /// Lifecycle notifications may resume a previously opted-in phone, never present a sign-in sheet.
     func refreshIfParticipating() async {
         checkIdentity()
         guard hasSavedConsent else { return }
+        let token = generation
+        await preparePublication()
+        guard token == generation, hasSavedConsent, !Task.isCancelled else { return }
         guard publicationAvailable else {
-            disconnect()
+            // A failed beta-installation verification can be retried without publishing.
+            if authorizePublication == nil { disconnect() }
             return
         }
         if connection == .connected {
