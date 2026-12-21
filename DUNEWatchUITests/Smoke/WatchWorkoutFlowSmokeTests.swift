@@ -800,6 +800,7 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         XCTAssertTrue(elementExists("watch-running-distance-metrics", timeout: 10))
         app.swipeRight()
         openRunningFeedbackSettings()
+
         captureDesignState("C17", visible: "watch-running-feedback-settings")
 
         let distancePicker = app.descendants(matching: .any)["watch-running-feedback-distance"].firstMatch
@@ -863,6 +864,65 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
                                       targetPace: targetPace, tolerance: chosenTolerance)
     }
 
+    func testRunningVoiceStylesPersistAndPreviewWithFeedbackOff() throws {
+        var running = runningLaunchConfiguration()
+        running.additionalArguments.append("--ui-watch-direct-running")
+        launchApp(with: running)
+        XCTAssertTrue(elementExists("watch-running-distance-metrics", timeout: 10))
+        app.swipeRight()
+        openRunningFeedbackSettings()
+
+        let initialPicker = app.descendants(matching: .any)["watch-running-feedback-voice-style"].firstMatch
+        scrollToRunningFeedbackControl(initialPicker)
+        assertRunningFeedbackPicker(initialPicker, contains: "F5")
+        XCTAssertTrue(initialPicker.isHittable)
+        addScreenshotAttachment(named: "watch-design-map-C22-picker")
+
+        let feedback = app.switches["watch-running-feedback-enabled-toggle"].firstMatch
+        scrollToRunningFeedbackControl(feedback)
+        if feedback.value as? String != "0" { feedback.tap() }
+        XCTAssertEqual(feedback.value as? String, "0")
+
+        let initialPreview = app.buttons["watch-running-feedback-voice-preview"].firstMatch
+        scrollToRunningFeedbackControl(initialPreview)
+        XCTAssertTrue(initialPreview.isHittable)
+        captureDesignState("C22", visible: "watch-running-feedback-voice-preview")
+
+        let disclosure = app.staticTexts["watch-running-feedback-ai-disclosure"].firstMatch
+        scrollToRunningFeedbackControl(disclosure)
+        XCTAssertTrue(disclosure.exists)
+
+        for style in ["F5", "M1", "M5", "F1"] {
+            selectRunningFeedbackOption(style, in: "watch-running-feedback-voice-style")
+            let picker = app.descendants(matching: .any)["watch-running-feedback-voice-style"].firstMatch
+            assertRunningFeedbackPicker(picker, contains: style)
+
+            let preview = app.buttons["watch-running-feedback-voice-preview"].firstMatch
+            scrollToRunningFeedbackControl(preview)
+            XCTAssertTrue(preview.isEnabled && preview.isHittable,
+                          "Voice preview should work with feedback off and positive volume")
+            preview.tap()
+
+            XCTAssertTrue(tapElement("watch-running-feedback-settings-done"))
+            openRunningFeedbackSettings()
+            assertRunningFeedbackPicker(
+                app.descendants(matching: .any)["watch-running-feedback-voice-style"].firstMatch,
+                contains: style
+            )
+        }
+
+        XCTAssertTrue(tapElement("watch-running-feedback-settings-done"))
+        running.resetState = false
+        launchApp(with: running)
+        XCTAssertTrue(elementExists("watch-running-distance-metrics", timeout: 10))
+        app.swipeRight()
+        openRunningFeedbackSettings()
+        assertRunningFeedbackPicker(
+            app.descendants(matching: .any)["watch-running-feedback-voice-style"].firstMatch,
+            contains: "F1"
+        )
+    }
+
     private func openRunningFeedbackSettings() {
         let settingsButton = app.buttons["watch-running-feedback-settings-button"].firstMatch
         if !settingsButton.isHittable {
@@ -878,16 +938,19 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         let form = app.collectionViews["watch-running-feedback-settings"].firstMatch
         XCTAssertTrue(form.waitForExistence(timeout: 5))
         // Drag inside the form but outside the slider’s horizontal hit area.
-        let start = form.coordinate(withNormalizedOffset: CGVector(dx: 0.045, dy: 0.78))
-        let end = form.coordinate(withNormalizedOffset: CGVector(dx: 0.045, dy: 0.32))
-        for swipe in 0...10 {
+        let lower = form.coordinate(withNormalizedOffset: CGVector(dx: 0.045, dy: 0.78))
+        let upper = form.coordinate(withNormalizedOffset: CGVector(dx: 0.045, dy: 0.32))
+        for _ in 0..<12 {
             if element.exists && element.isHittable && form.frame.insetBy(dx: 0, dy: 12).contains(
                 CGPoint(x: element.frame.midX, y: element.frame.midY)
             ) { return }
-            if swipe < 10 {
-                start.press(forDuration: 0.1, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.1)
-            }
+            let isAbove = element.exists && element.frame.maxY < form.frame.midY
+            let start = isAbove ? upper : lower
+            let end = isAbove ? lower : upper
+            start.press(forDuration: 0.1, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.1)
         }
+        XCTAssertTrue(element.exists && element.isHittable,
+                      "Running feedback control should be reachable by scrolling")
     }
 
     private func selectRunningFeedbackOption(_ option: String, in identifier: String) {

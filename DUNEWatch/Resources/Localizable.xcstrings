@@ -63,7 +63,7 @@
       }
     },
     "%@ / 700" : {
-
+      "extractionState" : "manual"
     },
     "%@ %@" : {
       "extractionState" : "manual",
@@ -1350,6 +1350,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "시간 조절"
+          }
+        }
+      }
+    },
+    "AI-generated voice" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI-generated voice"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI生成の音声"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI로 생성한 음성"
           }
         }
       }
@@ -4891,6 +4914,29 @@
     "km/h" : {
       "extractionState" : "manual"
     },
+    "Korean Voice" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Korean Voice"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "韓国語の音声"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한국어 음성"
+          }
+        }
+      }
+    },
     "Lacrosse" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6535,6 +6581,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "추가한 운동 준비"
+          }
+        }
+      }
+    },
+    "Preview Voice" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview Voice"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音声を試聴"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음성 미리 듣기"
           }
         }
       }
