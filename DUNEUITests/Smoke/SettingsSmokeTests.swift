@@ -380,6 +380,7 @@ final class SettingsSmokeTests: UITestBaseCase {
 
     func testWhatsNewMuscleMapDetailExists() throws {
         openReleaseFromSettings()
+        openHistoricalRelease("1.2.0")
 
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.whatsNewRow("muscleMap"), maxSwipes: 18))
         let muscleMapRow = app.descendants(matching: .any)[AXID.whatsNewRow("muscleMap")].firstMatch
@@ -488,33 +489,103 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
     }
 
+    func testCaptureFinalRunningVoiceChooser() throws {
+        openSettingsForAudit()
+        openSettingsCategory(AXID.settingsHubWorkout)
+        let rowID = "settings-row-running-voice"
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(rowID, maxSwipes: 10))
+        app.buttons[rowID].firstMatch.auditTap()
+        XCTAssertTrue(app.navigationBars["Running Voice"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Running split"].firstMatch.exists)
+        let voices = [("F5", "Arin"), ("F1", "Seoha"), ("M1", "Ian"), ("M5", "Taeo")]
+        for (voiceID, name) in voices {
+            let option = app.buttons["settings-running-voice-style-\(voiceID)"].firstMatch
+            let preview = app.buttons["settings-running-voice-preview-\(voiceID)"].firstMatch
+            XCTAssertTrue(option.waitForExistence(timeout: 5))
+            XCTAssertEqual(option.label, name)
+            XCTAssertTrue(option.isEnabled)
+            XCTAssertTrue(preview.waitForExistence(timeout: 5) && preview.isEnabled)
+        }
+        let disclosure = app.staticTexts["settings-running-voice-disclosure"].firstMatch
+        XCTAssertTrue(disclosure.waitForExistence(timeout: 5))
+        XCTAssertEqual(disclosure.label, "Korean AI-generated voice")
+        VisualAudit.capture("Running Voice final chooser")
+        addScreenshotAttachment(named: "Running Voice final chooser")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("settings-running-voice-disclosure"))
+        VisualAudit.capture("Running Voice chooser with disclosure")
+        addScreenshotAttachment(named: "Running Voice chooser with disclosure")
+    }
+
     func testBundledAnnouncementArtworkOpensEveryStep() throws {
+        assertLatestAnnouncement("badgeUniverse", mediaCount: 2)
+    }
+
+    func testWorkoutMedalSharingAnnouncement() throws {
+        assertLatestAnnouncement("workoutMedalSharing", mediaCount: 2)
+    }
+
+    func testSeasonalMissionsAnnouncement() throws {
+        assertLatestAnnouncement("seasonalMissions", mediaCount: 3)
+    }
+
+    func testInbodyImportAnnouncement() throws {
+        assertLatestAnnouncement("inbodyImport", mediaCount: 2)
+    }
+
+    func testBodyMetricHistoryAnnouncement() throws {
+        assertLatestAnnouncement("bodyMetricHistory", mediaCount: 3)
+    }
+
+    func testExerciseFormCoachAnnouncement() throws {
+        assertLatestAnnouncement("exerciseFormCoach", mediaCount: 2)
+    }
+
+    private func assertLatestAnnouncement(_ featureID: String, mediaCount: Int) {
         openSettingsForAudit()
         openManualReleaseFromSettings()
-        let featureID = "todayDailyBrief"
+        let current = app.scrollViews[AXID.whatsNewScreen].firstMatch
+        XCTAssertTrue(current.staticTexts["1.3.0"].firstMatch.waitForExistence(timeout: 5))
         let rowID = AXID.whatsNewRow(featureID)
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded(rowID))
-        VisualAudit.capture("S05 bundled announcement card")
-        app.descendants(matching: .any)[rowID].firstMatch.tap()
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(rowID, maxSwipes: 12))
+        VisualAudit.capture("S05 1.3.0 \(featureID) card")
+        app.descendants(matching: .any)[rowID].firstMatch.auditTap()
+
         let detail = app.scrollViews["whatsnew-detail-\(featureID)"].firstMatch
         XCTAssertTrue(detail.waitForExistence(timeout: 8))
-        for step in ["hero", "step-2"] {
+        XCTAssertTrue(detail.staticTexts["1.3.0"].firstMatch.waitForExistence(timeout: 5))
+        VisualAudit.capture("S06 1.3.0 \(featureID) detail")
+        for index in 1...mediaCount {
+            let step = index == 1 ? "hero" : "step-\(index)"
             let artworkID = AXID.whatsNewArtwork(featureID, style: step)
-            XCTAssertTrue(app.scrollToHittableElementIfNeeded(artworkID))
-            VisualAudit.capture("S06 bundled announcement \(step)")
-            app.buttons[artworkID].firstMatch.tap()
+            XCTAssertTrue(app.scrollToHittableElementIfNeeded(artworkID, maxSwipes: 12))
+            let artwork = app.buttons[artworkID].firstMatch
+            XCTAssertTrue(artwork.isEnabled)
+            let altText = artwork.label
+            XCTAssertFalse(altText.isEmpty)
+            VisualAudit.capture("S06 1.3.0 \(featureID) \(step)")
+            artwork.auditTap()
+
             let done = app.buttons["whatsnew-image-done"].firstMatch
-            XCTAssertTrue(done.waitForExistence(timeout: 5))
-            VisualAudit.capture("S06 full resolution \(step)")
-            addScreenshotAttachment(named: "S06 full resolution \(step)")
-            done.tap()
+            XCTAssertTrue(done.waitForExistence(timeout: 5) && done.isHittable)
+            XCTAssertTrue(app.images.matching(NSPredicate(format: "label == %@", altText)).firstMatch.waitForExistence(timeout: 5),
+                          "Full-screen artwork retains its accessibility description")
+            VisualAudit.capture("S06 1.3.0 \(featureID) full resolution \(step)")
+            addScreenshotAttachment(named: "S06 1.3.0 \(featureID) full resolution \(step)")
+            done.auditTap()
             XCTAssertTrue(done.waitForNonExistence(timeout: 5))
+            XCTAssertTrue(detail.waitForExistence(timeout: 5))
         }
+
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("whatsnew-feature-path", maxSwipes: 8))
+        VisualAudit.capture("S06 1.3.0 \(featureID) path")
+        app.buttons["BackButton"].firstMatch.auditTap()
+        XCTAssertTrue(current.waitForExistence(timeout: 5))
     }
 
     func testBodyAgeAnnouncementShowsFourteenDayEstimateAndRecords() throws {
         openSettingsForAudit()
         openManualReleaseFromSettings()
+        openHistoricalReleaseForAudit("1.2.0")
         let featureID = "bodyAgeBeta"
         let row = AXID.whatsNewRow(featureID)
         let fold = ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_FOLD"] == "1"
@@ -561,12 +632,12 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         let captureDuo = ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_FOLD"] == "1"
         openManualReleaseFromSettings(captureFoldedNews: captureDuo)
         let release = app.scrollViews[AXID.whatsNewScreen].firstMatch
-        XCTAssertTrue(release.staticTexts["1.2.0"].firstMatch.waitForExistence(timeout: 5),
+        XCTAssertTrue(release.staticTexts["1.3.0"].firstMatch.waitForExistence(timeout: 5),
                       "Current manual release retains its catalog version")
-        let feature = app.descendants(matching: .any)[AXID.whatsNewRow("todayDailyBrief")].firstMatch
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.whatsNewRow("todayDailyBrief"), maxSwipes: 8),
+        let feature = app.descendants(matching: .any)[AXID.whatsNewRow("badgeUniverse")].firstMatch
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.whatsNewRow("badgeUniverse"), maxSwipes: 8),
                       "Current release feature stays reachable")
-        XCTAssertTrue(feature.label.contains("Today Insight"), "Feature keeps its supplied title")
+        XCTAssertTrue(feature.label.contains("Discover your Badge Collection"), "Feature keeps its supplied title")
         if captureDuo {
             VisualAudit.capture("FOLD:closed S05 release list")
             VisualAudit.capture("FOLD:openFlat S05 release list")
@@ -575,10 +646,10 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         VisualAudit.capture("S05 manual release list")
         feature.auditTap()
 
-        let detail = app.scrollViews["whatsnew-detail-todayDailyBrief"].firstMatch
+        let detail = app.scrollViews["whatsnew-detail-badgeUniverse"].firstMatch
         XCTAssertTrue(detail.waitForExistence(timeout: 5), "Manual release opens its feature detail")
-        XCTAssertTrue(app.descendants(matching: .any)[AXID.whatsNewArtwork("todayDailyBrief", style: "hero")]
-            .firstMatch.waitForExistence(timeout: 5), "The insight capture is bundled")
+        XCTAssertTrue(app.descendants(matching: .any)[AXID.whatsNewArtwork("badgeUniverse", style: "hero")]
+            .firstMatch.waitForExistence(timeout: 5), "The badge collection capture is bundled")
         XCTAssertFalse(app.buttons["whatsnew-close-button"].exists,
                        "Manual release uses native Back instead of Done")
         VisualAudit.capture("S06 manual feature detail")
@@ -588,7 +659,7 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
 
         let detailBack = captureDuo
             ? app.buttons["BackButton"].firstMatch
-            : app.navigationBars["Today Insight"].buttons["BackButton"].firstMatch
+            : app.navigationBars["Discover your Badge Collection"].buttons["BackButton"].firstMatch
         XCTAssertTrue(detailBack.waitForExistence(timeout: 5) && detailBack.isHittable,
                       "Feature detail keeps native Back")
         detailBack.auditTap()
@@ -604,14 +675,14 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         if captureDuo {
             VisualAudit.capture("FOLD:openFlat T11 current release after Back")
             XCTAssertTrue(app.buttons[AXID.notificationsNewsRelease].firstMatch.waitForExistence(timeout: 5),
-                          "News keeps the 1.2.0 release after unfolding")
+                          "News keeps the 1.3.0 release after unfolding")
         }
     }
 
     func testManualFeaturedReleaseArtworkAndVideo() throws {
         openSettingsForAudit()
         openManualReleaseFromSettings()
-        openHistoricalRelease110ForAudit()
+        openHistoricalReleaseForAudit("1.1.0")
 
         let featureID = "redBreathTheme"
         let featureRowID = AXID.whatsNewRow(featureID)
@@ -679,13 +750,14 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         openManualReleaseFromSettings()
 
         let current = app.scrollViews[AXID.whatsNewScreen].firstMatch
-        XCTAssertTrue(current.staticTexts["1.2.0"].firstMatch.waitForExistence(timeout: 5))
-        XCTAssertTrue(app.descendants(matching: .any)[AXID.whatsNewRow("todayDailyBrief")]
+        XCTAssertTrue(current.staticTexts["1.3.0"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)[AXID.whatsNewRow("badgeUniverse")]
             .firstMatch.waitForExistence(timeout: 5), "The current release shows its representative feature")
         let count = app.descendants(matching: .any)["whatsnew-current-count"].firstMatch
         XCTAssertTrue(count.waitForExistence(timeout: 5))
-        XCTAssertTrue(count.label.contains("17"), "The current release contains 17 features")
+        XCTAssertEqual(count.label, "6 features", "The current release contains 6 features")
         VisualAudit.capture("S05 Current release")
+        XCTAssertFalse(app.descendants(matching: .any)[AXID.whatsNewRow("todayDailyBrief")].firstMatch.exists)
         XCTAssertFalse(app.descendants(matching: .any)[AXID.whatsNewRow("sleepDebt")].firstMatch.exists,
                        "An older feature is absent from the current screen")
 
@@ -694,15 +766,35 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         let history = app.scrollViews["whatsnew-history-screen"].firstMatch
         XCTAssertTrue(history.waitForExistence(timeout: 5))
         XCTAssertTrue(app.navigationBars["Previous Versions"].firstMatch.waitForExistence(timeout: 5))
+        let release120 = app.buttons["whatsnew-history-release-1.2.0"].firstMatch
         let release110 = app.buttons["whatsnew-history-release-1.1.0"].firstMatch
         let release100 = app.buttons["whatsnew-history-release-1.0.0"].firstMatch
+        XCTAssertTrue(release120.waitForExistence(timeout: 5))
+        XCTAssertTrue(release120.label.contains("17"))
         XCTAssertTrue(release110.waitForExistence(timeout: 5))
         XCTAssertTrue(release100.waitForExistence(timeout: 5))
         XCTAssertTrue(release110.label.contains("32"))
         XCTAssertTrue(release100.label.contains("21"))
         XCTAssertFalse(app.buttons["whatsnew-history-release-1.0.1"].exists,
                        "The 1.0.1 patch is consolidated into 1.1.0")
-        VisualAudit.capture("S10 Release history")
+        VisualAudit.capture("S10 Release history 1.3.0")
+
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("whatsnew-history-release-1.2.0", maxSwipes: 8))
+        release120.auditTap()
+        VisualAudit.capture("S10 Expanded release 1.2.0")
+        let previousFeature = AXID.whatsNewRow("todayDailyBrief")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(previousFeature, maxSwipes: 8))
+        app.descendants(matching: .any)[previousFeature].firstMatch.auditTap()
+        let detail120 = app.scrollViews["whatsnew-detail-todayDailyBrief"].firstMatch
+        XCTAssertTrue(detail120.waitForExistence(timeout: 5))
+        XCTAssertTrue(detail120.staticTexts["1.2.0"].firstMatch.waitForExistence(timeout: 5))
+        VisualAudit.capture("S06 Historical 1.2.0 feature detail")
+        app.buttons["BackButton"].firstMatch.auditTap()
+        XCTAssertTrue(history.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("whatsnew-history-release-1.2.0", maxSwipes: 8, direction: .down))
+        XCTAssertEqual(release120.value as? String, "Expanded")
+        release120.auditTap()
+        XCTAssertEqual(release120.value as? String, "Collapsed")
 
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("whatsnew-history-release-1.1.0", maxSwipes: 8))
         release110.auditTap()
@@ -754,36 +846,53 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
     func testLatestReleaseAnnouncements() throws {
         openSettingsForAudit()
         openManualReleaseFromSettings()
-
         let current = app.scrollViews[AXID.whatsNewScreen].firstMatch
+        XCTAssertTrue(current.staticTexts["1.3.0"].firstMatch.waitForExistence(timeout: 5))
         let count = app.descendants(matching: .any)["whatsnew-current-count"].firstMatch
         XCTAssertTrue(count.waitForExistence(timeout: 5))
-        XCTAssertTrue(count.label.contains("17"))
-        VisualAudit.capture("S05 Latest release count")
+        XCTAssertEqual(count.label, "6 features")
+        VisualAudit.capture("S05 Latest 1.3.0 release count")
+
+        for featureID in ["badgeUniverse", "workoutMedalSharing", "seasonalMissions",
+                          "inbodyImport", "bodyMetricHistory", "exerciseFormCoach"] {
+            let rowID = AXID.whatsNewRow(featureID)
+            XCTAssertTrue(app.scrollToHittableElementIfNeeded(rowID, maxSwipes: 12)
+                          || app.scrollToHittableElementIfNeeded(rowID, maxSwipes: 12, direction: .down),
+                          "The latest announcement is reachable: \(featureID)")
+        }
+    }
+
+    func testPriorReleaseAnnouncements() throws {
+        openSettingsForAudit()
+        openManualReleaseFromSettings()
+        openHistoricalReleaseForAudit("1.2.0")
+
+        let current = app.scrollViews["whatsnew-history-screen"].firstMatch
 
         for featureID in ["healthTrendChanges", "watchCelebrationNotifications", "summaryCardSharing"] {
             let rowID = AXID.whatsNewRow(featureID)
             XCTAssertTrue(app.scrollToHittableElementIfNeeded(rowID, maxSwipes: 20),
-                          "The latest announcement is reachable: \(featureID)")
-            VisualAudit.capture("S05 Latest \(featureID)")
+                          "The prior announcement is reachable: \(featureID)")
+            VisualAudit.capture("S10 Prior \(featureID)")
             app.descendants(matching: .any)[rowID].firstMatch.auditTap()
             let detail = app.scrollViews["whatsnew-detail-\(featureID)"].firstMatch
             XCTAssertTrue(detail.waitForExistence(timeout: 5))
             XCTAssertTrue(detail.staticTexts["1.2.0"].firstMatch.waitForExistence(timeout: 5))
             let artworkID = AXID.whatsNewArtwork(featureID, style: "hero")
             XCTAssertTrue(app.scrollToHittableElementIfNeeded(artworkID, maxSwipes: 8))
-            VisualAudit.capture("S06 Latest \(featureID)")
+            VisualAudit.capture("S06 Prior \(featureID)")
             app.buttons["BackButton"].firstMatch.auditTap()
             XCTAssertTrue(current.waitForExistence(timeout: 5))
         }
     }
 
-    private func openHistoricalRelease110ForAudit() {
+    private func openHistoricalReleaseForAudit(_ version: String) {
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("whatsnew-history-link", maxSwipes: 12))
         app.buttons["whatsnew-history-link"].firstMatch.auditTap()
         XCTAssertTrue(app.scrollViews["whatsnew-history-screen"].firstMatch.waitForExistence(timeout: 5))
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("whatsnew-history-release-1.1.0", maxSwipes: 8))
-        app.buttons["whatsnew-history-release-1.1.0"].firstMatch.auditTap()
+        let releaseID = "whatsnew-history-release-\(version)"
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(releaseID, maxSwipes: 8))
+        app.buttons[releaseID].firstMatch.auditTap()
     }
 
 
@@ -797,6 +906,7 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         launchApp(with: configuration)
         let release = app.scrollViews[AXID.whatsNewScreen].firstMatch
         XCTAssertTrue(release.waitForExistence(timeout: 8), "Automatic release opens")
+        XCTAssertTrue(release.staticTexts["1.3.0"].firstMatch.waitForExistence(timeout: 5))
         let done = app.buttons["whatsnew-close-button"].firstMatch
         XCTAssertTrue(done.waitForExistence(timeout: 5) && done.isHittable,
                       "S05 MAX automatic release keeps Done reachable")
@@ -813,39 +923,39 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         openManualReleaseFromSettings()
         let window = app.windows.firstMatch.frame
         let release = app.scrollViews[AXID.whatsNewScreen].firstMatch
-        let version = release.staticTexts["1.2.0"].firstMatch
+        let version = release.staticTexts["1.3.0"].firstMatch
         XCTAssertTrue(version.waitForExistence(timeout: 5), "S05 MAX shows the catalog version")
         XCTAssertGreaterThan(version.frame.width, 0)
         XCTAssertLessThanOrEqual(version.frame.maxX, window.maxX - 4,
                                  "S05 MAX version stays inside the window")
         VisualAudit.capture("S05 MAX version header")
 
-        let feature = app.descendants(matching: .any)[AXID.whatsNewRow("todayDailyBrief")].firstMatch
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.whatsNewRow("todayDailyBrief"), maxSwipes: 8),
+        let feature = app.descendants(matching: .any)[AXID.whatsNewRow("badgeUniverse")].firstMatch
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.whatsNewRow("badgeUniverse"), maxSwipes: 8),
                       "S05 MAX feature row remains reachable")
-        XCTAssertTrue(feature.label.contains("Today Insight"), "S05 MAX keeps the full feature title")
+        XCTAssertTrue(feature.label.contains("Discover your Badge Collection"), "S05 MAX keeps the full feature title")
         XCTAssertLessThanOrEqual(feature.frame.maxX, window.maxX - 4)
         addScreenshotAttachment(named: "S05 MAX feature row")
         VisualAudit.capture("S05 MAX feature row")
         feature.auditTap()
 
-        let detail = app.scrollViews["whatsnew-detail-todayDailyBrief"].firstMatch
+        let detail = app.scrollViews["whatsnew-detail-badgeUniverse"].firstMatch
         XCTAssertTrue(detail.waitForExistence(timeout: 5), "S06 MAX feature detail opens")
-        let title = detail.staticTexts["Today Insight"].firstMatch
-        let summaryText = "See a summary that changes through the day, from how you slept to the activity you recorded."
+        let title = detail.staticTexts["Discover your Badge Collection"].firstMatch
+        let summaryText = "Collect milestones from workouts, sleep, health and daily habits. See when you first earned a badge, your current best and the next goal when records are available."
         let summary = detail.staticTexts.matching(NSPredicate(format: "label == %@", summaryText)).firstMatch
         XCTAssertTrue(title.waitForExistence(timeout: 5) && summary.waitForExistence(timeout: 5),
                       "S06 MAX retains its supplied title and summary")
         XCTAssertLessThanOrEqual(title.frame.maxX, window.maxX - 4)
         XCTAssertLessThanOrEqual(summary.frame.maxX, window.maxX - 4)
-        XCTAssertTrue(detail.staticTexts["1.2.0"].firstMatch.exists,
+        XCTAssertTrue(detail.staticTexts["1.3.0"].firstMatch.exists,
                       "S06 MAX retains the supplied version badge")
         VisualAudit.capture("S06 MAX feature header")
         for _ in 0..<4 where !summary.isHittable { detail.swipeUp() }
         XCTAssertTrue(summary.isHittable, "S06 MAX summary remains readable by scrolling")
         addScreenshotAttachment(named: "S06 MAX readable summary")
         VisualAudit.capture("S06 MAX readable summary")
-        let back = app.navigationBars["Today Insight"].buttons["BackButton"].firstMatch
+        let back = app.navigationBars["Discover your Badge Collection"].buttons["BackButton"].firstMatch
         XCTAssertTrue(back.waitForExistence(timeout: 5) && back.isHittable,
                       "S06 MAX native Back stays reachable")
         back.auditTap()
@@ -856,12 +966,12 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         historyLink.auditTap()
         let history = app.scrollViews["whatsnew-history-screen"].firstMatch
         XCTAssertTrue(history.waitForExistence(timeout: 5))
-        let previous = app.buttons["whatsnew-history-release-1.1.0"].firstMatch
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("whatsnew-history-release-1.1.0", maxSwipes: 8))
+        let previous = app.buttons["whatsnew-history-release-1.2.0"].firstMatch
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("whatsnew-history-release-1.2.0", maxSwipes: 8))
         XCTAssertLessThanOrEqual(previous.frame.maxX, window.maxX)
         VisualAudit.capture("S10 MAX history")
         previous.auditTap()
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.whatsNewRow("todayEnergy"), maxSwipes: 8),
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.whatsNewRow("todayDailyBrief"), maxSwipes: 8),
                       "S10 MAX expanded feature stays reachable")
         VisualAudit.capture("S10 MAX expanded history")
     }
@@ -901,6 +1011,7 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
                       "Settings opens the News filter")
         let release = app.buttons[AXID.notificationsNewsRelease].firstMatch
         XCTAssertTrue(release.waitForExistence(timeout: 5), "Current release is available")
+        XCTAssertTrue(release.label.contains("1.3.0") || app.staticTexts["1.3.0"].firstMatch.exists)
         VisualAudit.capture(captureFoldedNews ? "FOLD:closed T11 current release in News" : "T11 current release in News")
         release.auditTap()
         XCTAssertTrue(app.scrollViews[AXID.whatsNewScreen].firstMatch.waitForExistence(timeout: 5),
