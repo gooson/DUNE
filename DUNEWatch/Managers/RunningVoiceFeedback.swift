@@ -55,7 +55,7 @@ final class RunningVoiceFeedback {
         return formatter
     }()
     private var isSpeaking = false
-    private var isPreviewing = false
+    private(set) var previewingStyle: RunningVoiceStyle?
     private var pendingProgress: Event?
     @ObservationIgnored private var tracker: RunningFeedbackTracker
     private var speechGeneration = 0
@@ -80,6 +80,10 @@ final class RunningVoiceFeedback {
                 || oldValue.paceToleranceSecondsPerKm != normalized.paceToleranceSecondsPerKm {
                 if case .some(.tooFast) = pendingProgress { pendingProgress = nil }
                 if case .some(.tooSlow) = pendingProgress { pendingProgress = nil }
+            }
+            if oldValue.voiceStyle != normalized.voiceStyle,
+               RunningVoicePreference.read(from: defaults)?.style != normalized.voiceStyle {
+                _ = RunningVoicePreference.select(normalized.voiceStyle, in: defaults)
             }
             persistSettings()
             tracker.updateSettings(normalized)
@@ -159,13 +163,13 @@ final class RunningVoiceFeedback {
         }
 
         isSpeaking = true
-        isPreviewing = false
+        previewingStyle = nil
         speechGeneration += 1
         let generation = speechGeneration
         let onFinish: @MainActor () -> Void = { [weak self] in
             guard let self, self.speechGeneration == generation else { return }
             self.isSpeaking = false
-            self.isPreviewing = false
+            self.previewingStyle = nil
             guard let pending = self.pendingProgress else { return }
             self.pendingProgress = nil
             self.announce(event: pending)
@@ -178,25 +182,39 @@ final class RunningVoiceFeedback {
     }
 
     /// Plays the fixed Korean sample through the same audio owner as workout cues.
-    func preview() {
-        guard settings.volume > 0, !isSpeaking || isPreviewing else { return }
+    func preview(style: RunningVoiceStyle? = nil) {
+        guard settings.volume > 0, !isSpeaking || previewingStyle != nil else { return }
         speechGeneration += 1
-        if isPreviewing { speaker.stop() }
+        if previewingStyle != nil { speaker.stop() }
 
+        let style = style ?? settings.voiceStyle
         let text = "일 킬로미터, 오 분 십이 초."
-        let recording = RunningVoiceRecording(style: settings.voiceStyle,
+        let recording = RunningVoiceRecording(style: style,
             prompt: .split(distanceMeters: 1_000, durationSeconds: 312, paceSecondsPerKm: 312))
         isSpeaking = true
-        isPreviewing = true
+        previewingStyle = style
         let generation = speechGeneration
         speaker.speak(text, language: "ko-KR", volume: Float(settings.volume), recording: recording) { [weak self] in
             guard let self, self.speechGeneration == generation else { return }
             self.isSpeaking = false
-            self.isPreviewing = false
+            self.previewingStyle = nil
             if let pending = self.pendingProgress {
                 self.pendingProgress = nil
                 self.announce(event: pending)
             }
+        }
+    }
+
+    /// Stops only a sample, allowing queued workout feedback to continue.
+    func stopPreview() {
+        guard previewingStyle != nil else { return }
+        speechGeneration += 1
+        previewingStyle = nil
+        isSpeaking = false
+        speaker.stop()
+        if let pending = pendingProgress {
+            pendingProgress = nil
+            announce(event: pending)
         }
     }
 
@@ -225,7 +243,7 @@ final class RunningVoiceFeedback {
         speechGeneration += 1
         pendingProgress = nil
         isSpeaking = false
-        isPreviewing = false
+        previewingStyle = nil
         speaker.stop()
     }
 
@@ -270,7 +288,7 @@ final class RunningVoiceFeedback {
         return RunningFeedbackSettings(
             distanceIntervalMeters: number("distanceIntervalMeters", fallback: standard.distanceIntervalMeters),
             volume: number("volume", fallback: standard.volume),
-            voiceStyle: (defaults.string(forKey: settingsPrefix + "voiceStyle")
+            voiceStyle: RunningVoicePreference.read(from: defaults)?.style ?? (defaults.string(forKey: settingsPrefix + "voiceStyle")
                 .flatMap(RunningVoiceStyle.init(rawValue:))) ?? .defaultStyle,
             paceAlertsEnabled: defaults.object(forKey: settingsPrefix + "paceAlertsEnabled") as? Bool
                 ?? standard.paceAlertsEnabled,

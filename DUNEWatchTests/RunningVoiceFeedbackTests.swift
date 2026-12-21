@@ -126,9 +126,30 @@ struct RunningVoiceFeedbackTests {
         let feedback = RunningVoiceFeedback(defaults: defaults, speaker: speaker)
         #expect(feedback.settings.voiceStyle == .f5)
         feedback.settings.voiceStyle = .m1
+        let selected = try #require(RunningVoicePreference.read(from: defaults))
+        #expect(selected.style == .m1)
+        #expect(selected.updatedAt > 0)
+        #expect(RunningVoicePreference.decode(defaults.data(forKey: RunningVoicePreference.storageKey)) == selected)
+        feedback.preview(style: .f5)
+        #expect(RunningVoicePreference.read(from: defaults) == selected)
+        feedback.stopPreview()
         #expect(RunningVoiceFeedback(defaults: defaults, speaker: speaker).settings.voiceStyle == .m1)
+        let remote = RunningVoicePreference(style: .f1, updatedAt: selected.updatedAt + 1)
+        #expect(RunningVoicePreference.apply(remote, in: defaults))
+        feedback.settings.voiceStyle = .f1
+        #expect(RunningVoicePreference.read(from: defaults) == remote)
         defaults.set("unknown", forKey: "runningFeedback.voiceStyle")
+        #expect(RunningVoiceFeedback(defaults: defaults, speaker: speaker).settings.voiceStyle == .f1)
+        defaults.removeObject(forKey: RunningVoicePreference.storageKey)
         #expect(RunningVoiceFeedback(defaults: defaults, speaker: speaker).settings.voiceStyle == .f5)
+
+        defaults.set("F1", forKey: RunningVoicePreference.legacyStyleKey)
+        let legacy = RunningVoiceFeedback(defaults: defaults, speaker: speaker)
+        #expect(legacy.settings.voiceStyle == .f1)
+        legacy.settings.voiceStyle = .m5
+        let migrated = try #require(RunningVoicePreference.decode(defaults.data(forKey: RunningVoicePreference.storageKey)))
+        #expect(migrated.style == .m5)
+        #expect(migrated.updatedAt > 0)
     }
 
     @Test("Preview uses the selected Korean recording while feedback is disabled and replaces itself")
@@ -137,24 +158,49 @@ struct RunningVoiceFeedbackTests {
         feedback.isEnabled = false
         feedback.settings.voiceStyle = .m1
         feedback.preview()
+        #expect(feedback.previewingStyle == .m1)
         #expect(speaker.messages.last == "일 킬로미터, 오 분 십이 초.")
         #expect(speaker.recordings.last == RunningVoiceRecording(style: .m1,
             prompt: .split(distanceMeters: 1_000, durationSeconds: 312, paceSecondsPerKm: 312)))
-        feedback.settings.voiceStyle = .f5
-        feedback.preview()
+        feedback.preview(style: .f5)
         #expect(speaker.messages.count == 2)
         #expect(speaker.recordings.last.flatMap { $0 }?.style == .f5)
+        #expect(feedback.previewingStyle == .f5)
+        #expect(feedback.settings.voiceStyle == .m1)
+        speaker.finish()
+        #expect(feedback.previewingStyle == nil)
+        feedback.preview(style: .f1)
+        feedback.stopPreview()
+        #expect(feedback.previewingStyle == nil)
         feedback.settings.volume = 0
         feedback.preview()
-        #expect(speaker.messages.count == 2)
+        #expect(speaker.messages.count == 3)
     }
 
     @Test("Preview does not interrupt a running workout cue")
     func previewRespectsWorkoutAudio() {
         let (feedback, speaker) = makeFeedback()
         feedback.announce(event: .started)
+        let stopsBefore = speaker.stopCount
         feedback.preview()
+        feedback.stopPreview()
+        #expect(feedback.previewingStyle == nil)
+        #expect(speaker.stopCount == stopsBefore)
         #expect(speaker.messages == ["Run started."])
+    }
+
+    @Test("Stopping a sample forwards queued workout feedback without changing voice preference")
+    func stopPreviewResumesProgressCue() {
+        let (feedback, speaker) = makeFeedback(locale: Locale(identifier: "ko-KR"))
+        feedback.settings.voiceStyle = .m1
+        feedback.preview(style: .f1)
+        feedback.announce(event: .split(distanceMeters: 1_000, durationSeconds: 312, paceSecondsPerKm: 312))
+        #expect(speaker.messages.count == 1)
+        feedback.stopPreview()
+        #expect(feedback.previewingStyle == nil)
+        #expect(feedback.settings.voiceStyle == .m1)
+        #expect(speaker.recordings.last.flatMap { $0 }?.style == .m1)
+        #expect(speaker.messages.count == 2)
     }
 
     @Test("Only Korean cues request recordings with rounded split values")

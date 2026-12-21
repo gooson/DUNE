@@ -2,7 +2,7 @@ import SwiftUI
 
 enum SettingsHubRoute: Hashable, Identifiable {
     case home, search, gallery, preview(AppTheme), icons, tabs
-    case workout, exerciseDefaults, preferredExercises, liveActivity
+    case workout, exerciseDefaults, preferredExercises, liveActivity, runningVoice
     case alerts, healthAlerts, bedtime, otherAlerts, privacy, about, news, mockData, diagnostics
 
     var id: Self { self }
@@ -19,6 +19,7 @@ enum SettingsHubRoute: Hashable, Identifiable {
         case .exerciseDefaults: "Exercise Defaults"
         case .preferredExercises: "Preferred Exercises"
         case .liveActivity: "Workout Live Activity"
+        case .runningVoice: "Running Voice"
         case .alerts: "Notifications & Briefing"
         case .healthAlerts: "Health Alerts"
         case .bedtime: "Bedtime"
@@ -34,7 +35,7 @@ enum SettingsHubRoute: Hashable, Identifiable {
     var category: Self {
         switch self {
         case .preview: .gallery
-        case .liveActivity, .exerciseDefaults, .preferredExercises: .workout
+        case .liveActivity, .exerciseDefaults, .preferredExercises, .runningVoice: .workout
         case .healthAlerts, .bedtime, .otherAlerts: .alerts
         case .news: .about
         default: self

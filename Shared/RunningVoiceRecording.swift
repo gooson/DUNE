@@ -7,6 +7,91 @@ enum RunningVoiceStyle: String, Codable, CaseIterable, Sendable {
     case f5 = "F5"
 
     static let defaultStyle: Self = .f5
+    static let selectionOrder: [Self] = [.f5, .f1, .m1, .m5]
+
+    var displayName: String {
+        switch self {
+        case .f5: String(localized: "Arin")
+        case .f1: String(localized: "Seoha")
+        case .m1: String(localized: "Ian")
+        case .m5: String(localized: "Taeo")
+        }
+    }
+
+    var genderName: String {
+        switch self {
+        case .f1, .f5: String(localized: "Female")
+        case .m1, .m5: String(localized: "Male")
+        }
+    }
+}
+
+struct RunningVoicePreference: Codable, Equatable, Sendable {
+    let style: RunningVoiceStyle
+    let updatedAt: TimeInterval
+
+    static let storageKey = "runningFeedback.voicePreferenceV1"
+    static let legacyStyleKey = "runningFeedback.voiceStyle"
+    static let messageKey = "runningVoicePreference"
+    private static let maximumUpdatedAt = Date.distantFuture.timeIntervalSince1970
+
+    private static func isValid(_ timestamp: TimeInterval) -> Bool {
+        timestamp.isFinite && timestamp >= 0 && timestamp < maximumUpdatedAt
+    }
+
+    static func decode(_ data: Data?) -> Self? {
+        guard let data, data.count <= 512,
+              let preference = try? JSONDecoder().decode(Self.self, from: data),
+              isValid(preference.updatedAt) else { return nil }
+        return preference
+    }
+
+    func encoded() -> Data? {
+        guard Self.isValid(updatedAt),
+              let data = try? JSONEncoder().encode(self), data.count <= 512 else { return nil }
+        return data
+    }
+
+    static func read(from defaults: UserDefaults = .standard) -> Self? {
+        if let stored = decode(defaults.data(forKey: storageKey)) { return stored }
+        guard let raw = defaults.string(forKey: legacyStyleKey),
+              let style = RunningVoiceStyle(rawValue: raw) else { return nil }
+        return Self(style: style, updatedAt: 0)
+    }
+
+    @discardableResult
+    static func select(_ style: RunningVoiceStyle, in defaults: UserDefaults = .standard,
+                       now: Date = .now) -> Self {
+        if let current = read(from: defaults), current.style == style {
+            persist(current, in: defaults)
+            return current
+        }
+        let wallTime = now.timeIntervalSince1970
+        let validWallTime = isValid(wallTime) ? wallTime : 0
+        let prior = read(from: defaults)?.updatedAt ?? 0
+        let next = isValid(prior.nextUp) ? prior.nextUp : prior
+        let selected = Self(style: style, updatedAt: max(validWallTime, next))
+        persist(selected, in: defaults)
+        return selected
+    }
+
+    @discardableResult
+    static func apply(_ incoming: Self, in defaults: UserDefaults = .standard) -> Bool {
+        guard incoming.encoded() != nil else { return false }
+        if let current = read(from: defaults) {
+            guard incoming.updatedAt > current.updatedAt
+                    || (incoming.updatedAt == current.updatedAt
+                        && incoming.style.rawValue > current.style.rawValue) else { return false }
+        }
+        persist(incoming, in: defaults)
+        return true
+    }
+
+    private static func persist(_ preference: Self, in defaults: UserDefaults) {
+        guard let data = preference.encoded() else { return }
+        defaults.set(data, forKey: storageKey)
+        defaults.set(preference.style.rawValue, forKey: legacyStyleKey)
+    }
 }
 
 enum RunningVoicePrompt: Codable, Equatable, Sendable {

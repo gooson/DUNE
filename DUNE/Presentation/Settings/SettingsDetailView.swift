@@ -28,6 +28,7 @@ struct SettingsDetailView: View {
     @AppStorage(CloudSyncPreferenceStore.storageKey) private var storedCloudSyncEnabled: Bool?
     @AppStorage(NearbyWorkoutTransfer.preferenceKey) private var nearbyWorkoutTransferEnabled = NearbyWorkoutTransfer.defaultEnabled
     @AppStorage(SimulatorAdvancedMockDataModeStore.storageKey) private var isSimulatorMockEnabled = false
+    @AppStorage(RunningVoicePreference.storageKey) private var storedRunningVoicePreference: Data?
     @Environment(\.modelContext) private var modelContext
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
@@ -81,6 +82,8 @@ struct SettingsDetailView: View {
             ExerciseDefaultsListView()
         case .preferredExercises:
             PreferredExercisesListView()
+        case .runningVoice:
+            RunningVoiceSelectionSection(voice: runningVoiceBinding)
         case .news:
             NotificationHubView(
                 sharedHealthDataService: sharedHealthDataService,
@@ -98,6 +101,7 @@ struct SettingsDetailView: View {
             switch route {
             case .workout:
                 workoutDefaultsSection
+                runningVoiceLinkSection
                 exerciseDefaultsSection
                 workoutLinksSection
             case .liveActivity:
@@ -139,6 +143,44 @@ struct SettingsDetailView: View {
     }
 
     // MARK: - Workout Defaults
+
+    private var runningVoiceBinding: Binding<RunningVoiceStyle> {
+        Binding(
+            get: {
+                RunningVoicePreference.decode(storedRunningVoicePreference)?.style
+                    ?? RunningVoicePreference.read()?.style
+                    ?? .defaultStyle
+            },
+            set: { WatchSessionManager.shared.updateRunningVoiceStyle($0) }
+        )
+    }
+
+    private var runningVoiceLinkSection: some View {
+        Section {
+            Button {
+                onOpen(.runningVoice)
+            } label: {
+                HStack(spacing: DS.Spacing.sm) {
+                    Label("Running Voice", systemImage: "waveform")
+                        .foregroundStyle(.primary)
+                    Spacer(minLength: DS.Spacing.sm)
+                    Text(verbatim: runningVoiceBinding.wrappedValue.displayName)
+                        .foregroundStyle(.secondary)
+                    Image(systemName: "chevron.forward")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                        .accessibilityHidden(true)
+                }
+            }
+            .accessibilityLabel(Text("Running Voice"))
+            .accessibilityValue(Text(verbatim: runningVoiceBinding.wrappedValue.displayName))
+            .accessibilityIdentifier("settings-row-running-voice")
+        } header: {
+            settingsSectionHeader("Running")
+        } footer: {
+            Text("Korean AI-generated voice")
+        }
+    }
 
     private var workoutDefaultsSection: some View {
         Section {

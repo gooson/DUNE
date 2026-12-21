@@ -33,11 +33,27 @@ final class WorkoutManager: NSObject {
     var runningFeedbackSettings: RunningFeedbackSettings { runningVoiceFeedback.settings }
 
     func updateRunningFeedbackSettings(_ settings: RunningFeedbackSettings) {
+        let oldStyle = runningVoiceFeedback.settings.voiceStyle
         runningVoiceFeedback.settings = settings
+        if oldStyle != runningVoiceFeedback.settings.voiceStyle,
+           let preference = RunningVoicePreference.read(from: .standard) {
+            WatchConnectivityManager.shared.sendRunningVoicePreference(preference)
+        }
     }
 
-    func previewRunningVoice() {
-        runningVoiceFeedback.preview()
+    func applyRunningVoicePreference(_ preference: RunningVoicePreference) {
+        guard RunningVoicePreference.apply(preference, in: .standard) else { return }
+        runningVoiceFeedback.settings.voiceStyle = preference.style
+    }
+
+    var previewingRunningVoiceStyle: RunningVoiceStyle? { runningVoiceFeedback.previewingStyle }
+
+    func previewRunningVoice(style: RunningVoiceStyle? = nil) {
+        runningVoiceFeedback.preview(style: style)
+    }
+
+    func stopRunningVoicePreview() {
+        runningVoiceFeedback.stopPreview()
     }
 
     private func announceRunning(_ event: RunningVoiceFeedback.Event) {

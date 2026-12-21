@@ -154,6 +154,31 @@ final class WatchConnectivityManager: NSObject {
         )
     }
 
+    func sendRunningVoicePreference(_ preference: RunningVoicePreference) {
+        guard WCSession.isSupported(), WCSession.default.activationState == .activated,
+              let data = preference.encoded() else { return }
+        let session = WCSession.default
+        let payload = [RunningVoicePreference.messageKey: data]
+        if session.isReachable { session.sendMessage(payload, replyHandler: nil, errorHandler: nil) }
+        do {
+            var context = session.applicationContext
+            context[RunningVoicePreference.messageKey] = data
+            try session.updateApplicationContext(context)
+        } catch {
+            if !session.outstandingUserInfoTransfers.contains(where: {
+                $0.userInfo[RunningVoicePreference.messageKey] as? Data == data
+            }) {
+                session.transferUserInfo(payload)
+            }
+            Self.logger.error("Voice preference sync failed: \(error.localizedDescription, privacy: .public)")
+        }
+    }
+
+    private func receiveRunningVoicePreference(_ data: Data?) {
+        guard let preference = RunningVoicePreference.decode(data) else { return }
+        WorkoutManager.shared.applyRunningVoicePreference(preference)
+    }
+
     private(set) var seasonalMissionSnapshot: WatchSeasonalMissionSnapshot?
     private(set) var competitionSnapshot: WatchCompetitionSnapshot?
     private static let competitionWithdrawalKey = "watch.competition.lastWithdrawal.v1"
@@ -817,6 +842,7 @@ extension WatchConnectivityManager: WCSessionDelegate {
                 lastReachability = session.isReachable
                 syncStatus = .syncing
                 loadCachedContext()
+                if let preference = RunningVoicePreference.read() { sendRunningVoicePreference(preference) }
                 flushIntakeCommands()
                 do { transferWeeklyWorkoutPlan(try WeeklyWorkoutPlanStore.shared.encodedPlan()) }
                 catch { Self.logger.error("Could not encode workout plan: \(error.localizedDescription, privacy: .public)") }
@@ -836,6 +862,7 @@ extension WatchConnectivityManager: WCSessionDelegate {
         Task { @MainActor in
             observeReachability(reachable)
             if reachable {
+                if let preference = RunningVoicePreference.read() { sendRunningVoicePreference(preference) }
                 flushIntakeCommands()
                 requestIntakeSnapshot()
                 flushWorkoutCompletions()
@@ -954,6 +981,7 @@ private struct ParsedWatchMessage: Sendable {
     let workoutBodyWeightKg: Double?
     let appTheme: String?
     let deleteWorkoutUUID: String?
+    let runningVoicePreferenceData: Data?
 
     let requestBulkSyncSince: TimeInterval?
 
@@ -967,6 +995,7 @@ private struct ParsedWatchMessage: Sendable {
         workoutBodyWeightKg = message["workoutBodyWeightKg"] as? Double
         appTheme = message["appTheme"] as? String
         deleteWorkoutUUID = message["deleteWorkoutUUID"] as? String
+        runningVoicePreferenceData = message[RunningVoicePreference.messageKey] as? Data
         requestBulkSyncSince = message["requestWorkoutBulkSync"] as? TimeInterval
     }
 }
@@ -981,6 +1010,7 @@ private struct ParsedWatchContext: Sendable {
     let globalRestSeconds: Double?
     let workoutBodyWeightKg: Double?
     let appTheme: String?
+    let runningVoicePreferenceData: Data?
 
     init(from context: [String: Any]) {
         weeklyWorkoutPlanData = context["weeklyWorkoutPlan"] as? Data
@@ -991,6 +1021,7 @@ private struct ParsedWatchContext: Sendable {
         globalRestSeconds = context["globalRestSeconds"] as? Double
         workoutBodyWeightKg = context["workoutBodyWeightKg"] as? Double
         appTheme = context["appTheme"] as? String
+        runningVoicePreferenceData = context[RunningVoicePreference.messageKey] as? Data
     }
 }
 
@@ -1078,6 +1109,7 @@ extension WatchConnectivityManager {
     }
 
     private func handleParsedMessage(_ parsed: ParsedWatchMessage) {
+        receiveRunningVoicePreference(parsed.runningVoicePreferenceData)
         receiveWeeklyWorkoutPlan(parsed.weeklyWorkoutPlanData)
         receiveFitnessMachineWorkout(parsed.fitnessMachineWorkoutData)
         if let id = parsed.completedRecordID, let ticket = parsed.completionTicket {
@@ -1187,6 +1219,7 @@ extension WatchConnectivityManager {
     }
 
     private func handleParsedContext(_ parsed: ParsedWatchContext) {
+        receiveRunningVoicePreference(parsed.runningVoicePreferenceData)
         receiveWeeklyWorkoutPlan(parsed.weeklyWorkoutPlanData)
         receiveFitnessMachineWorkout(parsed.fitnessMachineWorkoutData)
         expectedExerciseLibraryDigest = parsed.exerciseLibraryDigest

@@ -11,6 +11,7 @@ final class AVRunningVoiceSpeaker: NSObject, @preconcurrency AVSpeechSynthesizer
     private var recordedPlayers: [AVAudioPlayer] = []
     private var cachedVoicePack: (style: RunningVoiceStyle, pack: RunningVoicePack)?
     private var playbackStartedAt: ContinuousClock.Instant?
+    private(set) var didCompleteRecordedPlayback = false
     private var isSessionActive = false
     private var requiresHeadphones = false
     private var headphoneSpeechDeadline: Task<Void, Never>?
@@ -91,6 +92,7 @@ final class AVRunningVoiceSpeaker: NSObject, @preconcurrency AVSpeechSynthesizer
         onFinish: @escaping @MainActor () -> Void
     ) -> Bool {
         stop()
+        didCompleteRecordedPlayback = false
         let recordedPlayers: [AVAudioPlayer]?
         if language == "ko-KR", let recording {
             recordedPlayers = players(for: recording)
@@ -183,7 +185,10 @@ final class AVRunningVoiceSpeaker: NSObject, @preconcurrency AVSpeechSynthesizer
 
     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
         guard let index = recordedPlayers.firstIndex(where: { $0 === player }) else { return }
-        if !flag || index == recordedPlayers.count - 1 { stop(notifyCompletion: true) }
+        if !flag || index == recordedPlayers.count - 1 {
+            didCompleteRecordedPlayback = flag
+            stop(notifyCompletion: true)
+        }
     }
 
     func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: Error?) {

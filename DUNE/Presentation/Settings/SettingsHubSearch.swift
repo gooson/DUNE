@@ -45,6 +45,8 @@ enum SettingsHubSearchIndex {
             item("app-icon", LocalizedStringResource("App Icon"), appearance, .icons),
             item("workout", workout, workout, .workout, aliases: ["Workout Settings"]),
             item("rest-time", LocalizedStringResource("Rest Time"), workout, .workout),
+            item("running-voice", LocalizedStringResource("Running Voice"), workout, .runningVoice,
+                 aliases: ["voice", "running", "Korean Voice", "러닝", "음성", "목소리", "ランニング", "音声"]),
             item("default-sets", LocalizedStringResource("Default Sets"), workout, .workout),
             item("body-weight", LocalizedStringResource("Body Weight"), workout, .workout),
             item("exercise-defaults", LocalizedStringResource("Exercise Defaults"), perExercise, .exerciseDefaults),
