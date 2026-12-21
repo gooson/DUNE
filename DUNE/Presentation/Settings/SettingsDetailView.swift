@@ -43,6 +43,9 @@ struct SettingsDetailView: View {
     @State private var recovery: SettingsWorkoutRecovery
     @State private var isSyncing = false
     @State private var lastCloudSyncDate: Date?
+    #if DEBUG
+    @State private var openedReviewURL: URL?
+    #endif
 
     private let store = WorkoutSettingsStore.shared
 
@@ -534,6 +537,19 @@ struct SettingsDetailView: View {
                     .accessibilityIdentifier("settings-row-whatsnew")
             }
 
+            if let reviewURL = DUNEPublicLinks.appStoreReview {
+                AppStoreReviewRow(url: reviewURL)
+                    #if DEBUG
+                    .environment(\.openURL, reviewOpenURL)
+                    #endif
+                #if DEBUG
+                if let openedReviewURL {
+                    Text(verbatim: openedReviewURL.absoluteString)
+                        .accessibilityIdentifier("settings-rate-dune-opened-url")
+                }
+                #endif
+            }
+
             HStack {
                 Text("Version")
                 Spacer()
@@ -561,6 +577,19 @@ struct SettingsDetailView: View {
             settingsSectionHeader("About")
         }
     }
+
+    #if DEBUG
+    private var reviewOpenURL: OpenURLAction {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard arguments.contains("--uitesting"), arguments.contains("--ui-test-rate-dune-url") else {
+            return openURL
+        }
+        return OpenURLAction { url in
+            openedReviewURL = url
+            return .handled
+        }
+    }
+    #endif
 
     // MARK: - App Info
 
@@ -607,9 +636,36 @@ struct SettingsDetailView: View {
     }
 }
 
+private struct AppStoreReviewRow: View {
+    let url: URL
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        Button {
+            openURL(url)
+        } label: {
+            HStack {
+                Label("Rate DUNE", systemImage: "star")
+                Spacer()
+                Image(systemName: "arrow.up.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(DS.Color.textSecondary)
+                    .accessibilityHidden(true)
+            }
+        }
+        .accessibilityIdentifier("settings-row-rate-dune")
+    }
+}
+
 #Preview {
     NavigationStack {
         SettingsDetailView(route: .workout, onOpen: { _ in })
+    }
+}
+
+#Preview("About") {
+    NavigationStack {
+        SettingsDetailView(route: .about, onOpen: { _ in })
     }
 }
 

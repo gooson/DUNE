@@ -70,6 +70,19 @@ struct SettingsHubSearchTests {
         #expect(SettingsHubSearchIndex.results(for: "휴식시간", bundle: koreanBundle, includeSimulator: false).contains { $0.id == "rest-time" })
     }
 
+    @Test("Rate DUNE searches lead to About")
+    func rateDUNESearch() throws {
+        let english = SettingsHubSearchIndex.results(for: "App Store", includeSimulator: false)
+        #expect(english.contains { $0.id == "rate-dune" && $0.route == .about })
+
+        for (locale, query) in [("ko", "DUNE 평가하기"), ("ja", "DUNEを評価する")] {
+            let url = try #require(Bundle.main.url(forResource: locale, withExtension: "lproj"))
+            let bundle = try #require(Bundle(url: url))
+            let result = SettingsHubSearchIndex.results(for: query, bundle: bundle, includeSimulator: false)
+            #expect(result.contains { $0.id == "rate-dune" && $0.route == .about })
+        }
+    }
+
     @Test("Whitespace and accents normalize without changing destinations")
     func normalization() {
         let result = SettingsHubSearchIndex.results(for: "  PATISSERIE   ", includeSimulator: false)
