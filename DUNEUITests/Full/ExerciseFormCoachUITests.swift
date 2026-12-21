@@ -74,12 +74,20 @@ final class ExerciseFormCoachUITests: SeededUITestBaseCase {
             let card = app.buttons["form-report-rep-\(number)"].firstMatch
             XCTAssertTrue(card.waitForExistence(timeout: 5))
         }
-        app.buttons["form-report-rep-1"].tap()
+        let summary = app.scrollViews["form-report-summary"].firstMatch
+        let firstRep = app.buttons["form-report-rep-1"].firstMatch
+        let footer = app.buttons["form-report-done"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible("form-report-rep-1", in: summary, maxMoves: 6))
+        for _ in 0..<3 where footer.exists && firstRep.frame.maxY >= footer.frame.minY { summary.swipeUp() }
+        XCTAssertTrue(firstRep.isHittable)
+        firstRep.tap()
         XCTAssertTrue(app.descendants(matching: .any)["form-replay-screen"].firstMatch.waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["form-replay-play"].exists)
+        let replay = app.scrollViews["form-replay-screen"].firstMatch
         for number in 1...3 {
             let rep = app.buttons["form-replay-rep-\(number)"].firstMatch
             XCTAssertTrue(rep.waitForExistence(timeout: 5))
+            XCTAssertTrue(app.revealFullyVisible("form-replay-rep-\(number)", in: replay, maxMoves: 6))
             rep.tap()
             XCTAssertEqual(app.staticTexts["form-replay-selected-rep"].label, "Rep \(number)")
         }
@@ -147,8 +155,10 @@ final class ExerciseFormCoachUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.descendants(matching: .any)["form-report-comparison"].firstMatch.waitForExistence(timeout: 5))
         XCTAssertFalse(app.staticTexts["No previous set"].exists)
         capture("Form Coach previous set comparison")
-        let back = app.navigationBars["Previous Set"].buttons["BackButton"].firstMatch
-        XCTAssertTrue(back.waitForExistence(timeout: 5))
+        let navBack = app.navigationBars["Previous Set"].buttons["BackButton"].firstMatch
+        let toolbarBack = app.toolbars.buttons["BackButton"].matching(NSPredicate(format: "label == %@", "Back")).firstMatch
+        let back = navBack.exists ? navBack : toolbarBack
+        XCTAssertTrue(back.waitForExistence(timeout: 5) && back.isHittable)
         back.tap()
         XCTAssertTrue(app.revealFullyVisible("form-report-barbell", in: summary, maxMoves: 6))
         let barbell = app.buttons["form-report-barbell"].firstMatch
