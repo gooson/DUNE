@@ -7,7 +7,7 @@ category: plan
 status: in-progress
 ---
 
-2026-12-21 [공유 15종 재설계 실제 화면 31장](actual/share-redesign-2026-12-21/index.html)을 등록했다. iPhone 18 Pro의 전체 15종 및 최종 영향 경로, iPad Pro 13형과 Duo 접힘·펼침의 대표 경로를 합성 기록으로 검증했다. 실제 파일과 화면 ID, 기기, 테스트 selector, 코드 커밋, SHA256은 manifest에 기록했다.
+2026-12-21 [공유 15종 재설계 실제 화면 및 기본 ON 추가 검증](actual/share-redesign-2026-12-21/index.html)을 등록했다. iPhone 18 Pro의 전체 15종 및 최종 영향 경로, iPad Pro 13형과 Duo 접힘·펼침의 대표 경로를 합성 기록으로 검증했다. 실제 파일과 화면 ID, 기기, 테스트 selector, 코드 커밋, SHA256은 manifest에 기록했다.
 2026-12-21 [인바디 상세와 출처별 통합 기록 실제 화면](actual/inbody-visual-history-2026-12-21/index.html)에 H06·H21–H24의 iPad 실기기와 전용 iPhone 시뮬레이터 PNG 33장을 추가했다. 합성 결과 119건으로 인바디·건강 앱·직접 입력 출처 필터와 BMI 통합 120건, 인체도와 세부 조작, 개별 측정 상세를 검증했다. 인바디 전용 추이 H22는 시뮬레이터에서 확인했다. [테스트와 캡처 출처](actual/inbody-visual-history-2026-12-21/evidence.json)에 기기·소스 커밋·결과 번들과 단위 테스트 38건 결과를 남겼다.
 
 2026-12-21 [운동 후 Apple 평점 요청 창 실제 화면](actual/workout-rating-2026-12-21/index.html)을 등록했다. 전용 iPhone 17, iPad Pro 13형, Duo 접힘·펼침에서 한국어 StoreKit 창 표시·닫기 및 동일 버전 재요청 제한을 실제 UI 테스트로 확인했다. 통과한 실행의 네 기기 캡처와 출처를 보존했다.
