@@ -166,11 +166,19 @@ struct WatchWorkoutMenuView: View {
                 .accessibilityIdentifier("watch-request-form-coach")
                 if !connectivity.isReachable {
                     Text("iPhone is not connected").font(.caption).foregroundStyle(.secondary)
+                        .accessibilityIdentifier("watch-form-coach-disconnected")
                 } else {
                     switch connectivity.formCoachRequestStatus {
-                    case .received: Text("Request sent").font(.caption).foregroundStyle(.secondary)
-                    case .failed: Text("Request failed").font(.caption).foregroundStyle(.secondary)
-                    case .idle, .sending: EmptyView()
+                    case .received:
+                        Text("iPhone received the request").font(.caption).foregroundStyle(.secondary)
+                            .accessibilityIdentifier("watch-form-coach-received")
+                    case .failed:
+                        Text("Request failed").font(.caption).foregroundStyle(.secondary)
+                            .accessibilityIdentifier("watch-form-coach-failed")
+                    case .sending:
+                        Text("Sending request…").font(.caption).foregroundStyle(.secondary)
+                            .accessibilityIdentifier("watch-form-coach-sending")
+                    case .idle: EmptyView()
                     }
                 }
                 NavigationLink {

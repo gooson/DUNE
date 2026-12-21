@@ -443,7 +443,7 @@ final class PostureCaptureService: NSObject, PostureCapturing, @unchecked Sendab
 
     /// The destination must be an owned, nonexisting local file URL.
     func startSetRecording(to url: URL) async throws {
-        try await withCheckedThrowingContinuation { continuation in
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
             sessionQueue.async { [self] in
                 guard captureSession.isRunning, !movieOutput.isRecording,
                       recordingStart == nil, recordingFinish == nil,
@@ -460,18 +460,24 @@ final class PostureCaptureService: NSObject, PostureCapturing, @unchecked Sendab
                 recordingURL = url
                 discardRecording = false
                 recordingStart = continuation
-                movieOutput.maxRecordedDuration = CMTime(seconds: Self.maxSetRecordingDuration, preferredTimescale: 600)
-                movieOutput.maxRecordedFileSize = Self.maxSetRecordingBytes
-                if let connection = movieOutput.connection(with: .video) {
-                    let angle = rotationCoordinator?.videoRotationAngleForHorizonLevelCapture ?? 0
-                    if connection.isVideoRotationAngleSupported(angle) { connection.videoRotationAngle = angle }
-                    if connection.isVideoMirroringSupported {
-                        connection.automaticallyAdjustsVideoMirroring = false
-                        connection.isVideoMirrored = false
-                    }
-                }
+                configureSetMovieOutput()
                 movieOutput.startRecording(to: url, recordingDelegate: self)
             }
+        }
+    }
+
+    /// Called only on sessionQueue, before startRecording.
+    private func configureSetMovieOutput() {
+        movieOutput.maxRecordedDuration = CMTime(seconds: Self.maxSetRecordingDuration, preferredTimescale: 600)
+        movieOutput.maxRecordedFileSize = Self.maxSetRecordingBytes
+        guard let connection = movieOutput.connection(with: .video) else { return }
+        let angle: CGFloat = rotationCoordinator?.videoRotationAngleForHorizonLevelCapture ?? 0
+        if connection.isVideoRotationAngleSupported(angle) {
+            connection.videoRotationAngle = angle
+        }
+        if connection.isVideoMirroringSupported {
+            connection.automaticallyAdjustsVideoMirroring = false
+            connection.isVideoMirrored = false
         }
     }
 

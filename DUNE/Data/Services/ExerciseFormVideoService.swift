@@ -48,6 +48,7 @@ struct ExerciseFormVideoService: Sendable {
         calibration: FormBarbellCalibration? = nil,
         progress: @escaping @Sendable (Double) -> Void = { _ in }
     ) async throws -> FormVideoSample {
+        try Task.checkCancellation()
         if let calibration, calibration.metersPerPixel(imageSize: CGSize(width: 100, height: 100)) == nil {
             throw ExerciseFormVideoError.invalidCalibration
         }
@@ -57,6 +58,7 @@ struct ExerciseFormVideoService: Sendable {
         }
         let asset = AVURLAsset(url: url)
         let duration = try await asset.load(.duration).seconds
+        try Task.checkCancellation()
         guard duration.isFinite, duration > 0, duration <= 300 else { throw ExerciseFormVideoError.invalidVideo }
         let worker = Task.detached(priority: .userInitiated) {
             let generator = AVAssetImageGenerator(asset: asset)

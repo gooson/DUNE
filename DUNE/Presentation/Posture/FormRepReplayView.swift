@@ -1,5 +1,6 @@
 #if !os(visionOS)
 import AVFoundation
+import Combine
 import SwiftUI
 
 struct FormRepReplayView: View {
@@ -174,6 +175,8 @@ struct FormRepReplayView: View {
             StandardCard {
                 VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                     Text("Movement Phases").font(.headline)
+                    phaseRow("Start of Rep", at: item.start, id: "form-replay-start")
+                    Divider()
                     phaseRow("Bottom Position", at: item.bottom, id: "form-replay-bottom")
                     Divider()
                     phaseRow("Top Position", at: item.peak, id: "form-replay-top")
@@ -223,6 +226,9 @@ struct FormRepReplayView: View {
     private func valueRow(_ title: LocalizedStringKey, value: String?) -> some View {
         HStack(alignment: .firstTextBaseline) { Text(title).foregroundStyle(.secondary); Spacer(); Text(value ?? "—").monospacedDigit() }
             .font(.subheadline)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(title))
+            .accessibilityValue(value == nil ? Text("Unable to measure") : Text(value ?? ""))
     }
 
     private func togglePlayback() {

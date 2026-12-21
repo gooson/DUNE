@@ -180,13 +180,13 @@ struct RealtimePostureView: View {
             .sheet(isPresented: $showWatch, onDismiss: viewModel.start) {
                 watchSheet
             }
-            .confirmationDialog("Discard this recording?", isPresented: $confirmDiscard, titleVisibility: .visible) {
-                Button("Discard", role: .destructive) {
+            .confirmationDialog(viewModel.isRecording || viewModel.isPreparingRecording ? Text("Discard this recording?") : Text("Cancel this analysis?"), isPresented: $confirmDiscard, titleVisibility: .visible) {
+                Button(role: .destructive) {
                     importTask?.cancel()
                     isImporting = false
                     viewModel.cancelWork(restartCamera: !closeAfterDiscard)
                     if closeAfterDiscard { dismiss() }
-                }
+                } label: { viewModel.isRecording || viewModel.isPreparingRecording ? Text("Discard") : Text("Cancel Analysis") }
                 Button("Continue", role: .cancel) { closeAfterDiscard = false }
             }
         }

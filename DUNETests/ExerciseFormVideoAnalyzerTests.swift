@@ -124,6 +124,7 @@ struct ExerciseFormVideoAnalyzerTests {
         let unknown = analyzer.analyze(frames: input, duration: 1, exerciseID: nil)
         #expect(unknown.exerciseID == "unknown")
         #expect(unknown.repetitions.isEmpty)
+        #expect(unknown.detectedFrameCount == input.count)
         let calibration = FormBarbellCalibration(region: CGRect(x: 0.1, y: 0.2, width: 0.3, height: 0.4), diameterMeters: 0.45)
         let original = analyzer.analyze(frames: input, duration: 1, exerciseID: "barbell-squat", calibration: calibration)
         let copy = try JSONDecoder().decode(FormVideoReport.self, from: JSONEncoder().encode(original))
@@ -147,6 +148,53 @@ struct ExerciseFormVideoAnalyzerTests {
         let report = ExerciseFormVideoAnalyzer().analyze(frames: input, duration: 1, exerciseID: "conventional-deadlift")
         #expect(report.repetitions.count == 1)
         #expect(report.repetitions[0].peak > report.repetitions[0].start)
+    }
+
+    @Test("Pull-up reports physical ascent before descent and never reports barbell velocity")
+    func pullUpPhysicalPhases() throws {
+        let input = frames([180, 130, 70, 90, 110, 130, 150, 180], press: true).map { frame in
+            FormVideoFrame(time: frame.time, imageSize: frame.imageSize, keypoints: frame.keypoints,
+                           barbellCenter: CGPoint(x: 0.5, y: 0.1 + frame.time))
+        }
+        let calibration = FormBarbellCalibration(region: CGRect(x: 0.1, y: 0.1, width: 0.2, height: 0.2), diameterMeters: 0.4)
+        let report = ExerciseFormVideoAnalyzer().analyze(frames: input, duration: 1, exerciseID: "pull-up", calibration: calibration)
+        let rep = try #require(report.repetitions.first)
+        #expect(report.repetitions.count == 1)
+        #expect(rep.bottom == rep.start)
+        #expect(abs(rep.peak - 0.2) < 0.001)
+        #expect(abs((rep.raisingDuration ?? 0) - 0.2) < 0.001)
+        #expect(abs((rep.loweringDuration ?? 0) - 0.5) < 0.001)
+        #expect(abs((rep.rangeOfMotionDegrees ?? 0) - 110) < 0.001)
+        #expect(rep.meanVelocity == nil)
+        #expect(rep.peakVelocity == nil)
+        #expect(report.meanAscentVelocity == nil)
+    }
+
+    @Test("Body detection count excludes invalid or unrelated points without requiring a known exercise")
+    func detectedBodiesWithoutExercise() {
+        let input = [
+            FormVideoFrame(time: 0, imageSize: CGSize(width: 100, height: 100), keypoints: ["leftShoulder": CGPoint(x: 0.5, y: 0.5)]),
+            FormVideoFrame(time: 0.1, imageSize: CGSize(width: 100, height: 100), keypoints: ["leftShoulder": CGPoint(x: Double.nan, y: 0.5)]),
+            FormVideoFrame(time: 0.2, imageSize: CGSize(width: 100, height: 100), keypoints: ["rectangle": CGPoint(x: 0.5, y: 0.5)]),
+            FormVideoFrame(time: 0.3, imageSize: CGSize(width: 100, height: 100), keypoints: [:])
+        ]
+        let report = ExerciseFormVideoAnalyzer().analyze(frames: input, duration: 1, exerciseID: nil)
+        #expect(report.exerciseID == "unknown")
+        #expect(report.detectedFrameCount == 1)
+        #expect(report.averageScore == nil)
+    }
+
+    @Test("Bodyweight squat does not turn a tracked region into a barbell measurement")
+    func bodyweightVelocityUnavailable() {
+        let input = frames([180, 150, 120, 90, 120, 150, 180]).map { frame in
+            FormVideoFrame(time: frame.time, imageSize: frame.imageSize, keypoints: frame.keypoints,
+                           barbellCenter: CGPoint(x: 0.5, y: 0.1 + frame.time))
+        }
+        let calibration = FormBarbellCalibration(region: CGRect(x: 0.1, y: 0.1, width: 0.2, height: 0.2), diameterMeters: 0.4)
+        let report = ExerciseFormVideoAnalyzer().analyze(frames: input, duration: 1, exerciseID: "bodyweight-squat", calibration: calibration)
+        #expect(report.repetitions.count == 1)
+        #expect(report.repetitions.first?.meanVelocity == nil)
+        #expect(report.meanAscentVelocity == nil)
     }
 
 }

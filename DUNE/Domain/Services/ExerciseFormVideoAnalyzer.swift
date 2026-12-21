@@ -75,7 +75,9 @@ struct ExerciseFormVideoAnalyzer {
             id: id, createdAt: createdAt, exerciseID: exerciseID,
             suggestedExerciseID: Self.pressSuggestion(frames: frames, reps: reps, rule: rule),
             duration: duration, frames: frames, repetitions: reps,
-            detectedFrameCount: angles.compactMap { $0 }.count,
+            detectedFrameCount: frames.filter { frame in
+                frame.keypoints.contains { Self.bodyJointNames.contains($0.key) && Self.validPoint($0.value) }
+            }.count,
             averageScore: scores.isEmpty ? nil : scores.reduce(0, +) / scores.count,
             meanAscentVelocity: velocities.isEmpty ? nil : velocities.reduce(0, +) / Double(velocities.count),
             peakVelocityLossPercent: loss, calibration: calibration
@@ -92,6 +94,12 @@ struct ExerciseFormVideoAnalyzer {
         let result = ExerciseFormAnalyzer.angle2D(a: a, vertex: vertex, c: c, imageSize: frame.imageSize)
         return result.isFinite ? result : nil
     }
+
+    private static let bodyJointNames: Set<String> = [
+        "nose", "neck", "root", "leftEye", "rightEye", "leftEar", "rightEar",
+        "leftShoulder", "rightShoulder", "leftElbow", "rightElbow", "leftWrist", "rightWrist",
+        "leftHip", "rightHip", "leftKnee", "rightKnee", "leftAnkle", "rightAnkle"
+    ]
 
     private static func validPoint(_ point: CGPoint) -> Bool {
         point.x.isFinite && point.y.isFinite && (0...1).contains(point.x) && (0...1).contains(point.y)
@@ -130,9 +138,19 @@ struct ExerciseFormVideoAnalyzer {
         let measurable = checkpoints.filter { $0.status != .unmeasurable }
         let score: Int? = coverage >= 0.7 && measurable.count == checkpoints.count && !measurable.isEmpty
             ? measurable.reduce(0) { $0 + scoreValue($1.status) } / measurable.count : nil
-        let ascentStart = rule.startsAtBottom ? start : bottom
-        let ascentEnd = rule.startsAtBottom ? peak : end
-        let velocity = trackedVelocity(frames: frames, start: ascentStart, end: ascentEnd, calibration: calibration)
+        // Checkpoint phases above follow the rule's angular convention. Report timing
+        // follows physical movement: elbow flexion raises the body during a pull-up.
+        let isPullUp = rule.exerciseID == "pull-up"
+        let physicalBottom = isPullUp ? start : bottom
+        let physicalPeak = isPullUp ? bottom : peak
+        let ascentStart = rule.startsAtBottom || isPullUp ? start : bottom
+        let ascentEnd = rule.startsAtBottom || isPullUp ? physicalPeak : end
+        let loweringDuration = rule.startsAtBottom || isPullUp
+            ? frames[end].time - frames[physicalPeak].time
+            : frames[bottom].time - frames[start].time
+        let supportsBarbell = ["barbell-squat", "conventional-deadlift", "overhead-press", "push-press"].contains(rule.exerciseID)
+        let velocity = supportsBarbell
+            ? trackedVelocity(frames: frames, start: ascentStart, end: ascentEnd, calibration: calibration) : nil
         let range = valid.compactMap { angles[$0] }
         var holding: TimeInterval = 0
         if end > start {
@@ -143,9 +161,9 @@ struct ExerciseFormVideoAnalyzer {
             }
         }
         return FormVideoRep(
-            number: number, start: frames[start].time, bottom: frames[bottom].time,
-            peak: frames[peak].time, end: frames[end].time, score: score,
-            loweringDuration: rule.startsAtBottom ? frames[end].time - frames[peak].time : frames[bottom].time - frames[start].time,
+            number: number, start: frames[start].time, bottom: frames[physicalBottom].time,
+            peak: frames[physicalPeak].time, end: frames[end].time, score: score,
+            loweringDuration: loweringDuration,
             raisingDuration: frames[ascentEnd].time - frames[ascentStart].time,
             holdingDuration: coverage >= 0.7 ? holding : nil,
             checkpoints: checkpoints, meanVelocity: velocity?.mean, peakVelocity: velocity?.peak,

@@ -29,5 +29,30 @@ struct ExerciseFormVideoServiceTests {
             Issue.record("Unexpected error: \(error)")
         }
     }
+    private func sampleURL() throws -> URL {
+        try #require(Bundle.main.url(forResource: "patisserie", withExtension: "mp4", subdirectory: "ArtistEditions"))
+    }
+
+    @Test func samplesBundledVideoWithRealTimelineAndNoUncalibratedBarPath() async throws {
+        let sample = try await ExerciseFormVideoService().sample(url: sampleURL())
+        #expect(sample.duration > 0)
+        #expect(!sample.frames.isEmpty)
+        #expect(sample.frames.allSatisfy { $0.time.isFinite && $0.time >= 0 && $0.time <= sample.duration + 0.1 })
+        #expect(zip(sample.frames, sample.frames.dropFirst()).allSatisfy { $0.0.time < $0.1.time })
+        #expect(sample.frames.allSatisfy { $0.imageSize.width > 0 && $0.imageSize.height > 0 })
+        #expect(sample.frames.allSatisfy { $0.barbellCenter == nil })
+    }
+
+    @Test func cancellationStopsOfflineSampling() async throws {
+        let url = try sampleURL()
+        let task = Task { try await ExerciseFormVideoService().sample(url: url) }
+        task.cancel()
+        do {
+            _ = try await task.value
+            Issue.record("Cancelled extraction unexpectedly finished")
+        } catch is CancellationError {
+            // Expected.
+        }
+    }
 }
 #endif

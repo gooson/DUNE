@@ -4675,6 +4675,23 @@
         }
       }
     },
+    "iPhone received the request" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneがリクエストを受信しました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone이 요청을 받았어요."
+          }
+        }
+      }
+    },
     "iPhone totals not received yet" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7591,6 +7608,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "모두 보기"
+          }
+        }
+      }
+    },
+    "Sending request…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リクエストを送信中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "요청하는 중…"
           }
         }
       }

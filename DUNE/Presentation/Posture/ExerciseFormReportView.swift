@@ -62,7 +62,7 @@ struct ExerciseFormReportView: View {
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("form-report-barbell")
                     NavigationLink(value: Destination.comparison) {
-                        navigationRow("Previous set", icon: "chart.line.uptrend.xyaxis", detail: previous.map { $0.report.createdAt.formatted(date: .abbreviated, time: .omitted) })
+                        navigationRow("Previous analysis", icon: "chart.line.uptrend.xyaxis", detail: previous.map { $0.report.createdAt.formatted(date: .abbreviated, time: .omitted) })
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("form-report-compare")
@@ -260,6 +260,7 @@ struct ExerciseFormReportView: View {
             Text(rep.score.map(String.init) ?? "—").font(.title2.bold().monospacedDigit())
             Text(rep.loweringDuration.map { formNumber($0) + " s" } ?? "—").font(.caption).foregroundStyle(.secondary)
         }
+        .accessibilityElement(children: .combine)
         .padding(DS.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.md))
@@ -358,6 +359,7 @@ struct ExerciseFormReportView: View {
                     StandardCard {
                         VStack(alignment: .leading, spacing: DS.Spacing.md) {
                             Text(prior.createdAt.formatted(date: .abbreviated, time: .omitted)).foregroundStyle(.secondary)
+                            Text("Comparing saved analyses of this exercise.").font(.caption).foregroundStyle(.secondary)
                             comparisonRow("Average Form Score", prior: prior.averageScore.map(String.init), current: report.averageScore.map(String.init))
                             Divider()
                             comparisonRow("Repetitions", prior: prior.repetitions.count.formattedWithSeparator, current: report.repetitions.count.formattedWithSeparator)
@@ -387,9 +389,13 @@ struct ExerciseFormReportView: View {
 
     private func metric(_ title: LocalizedStringKey, value: String, id: String? = nil) -> some View {
         VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-            Text(value).font(.headline.monospacedDigit()).accessibilityIdentifier(id ?? "")
+            Text(value).font(.headline.monospacedDigit())
             Text(title).font(.caption).foregroundStyle(.secondary)
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(title))
+        .accessibilityValue(value == "—" ? Text("Unable to measure") : Text(value))
+        .accessibilityIdentifier(id ?? "")
         .frame(maxWidth: .infinity, alignment: .leading)
         .fixedSize(horizontal: false, vertical: true)
     }
@@ -437,6 +443,7 @@ struct ExerciseFormReportView: View {
 
 struct FormReportLibraryView: View {
     @Environment(\.dismiss) private var dismiss
+    @Query private var records: [ExerciseRecord]
     @State private var reports: [SavedExerciseFormReport] = []
     @State private var selection: SavedExerciseFormReport?
 
@@ -452,6 +459,16 @@ struct FormReportLibraryView: View {
                             VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                                 Text(formExerciseName(saved.report.exerciseID)).font(.headline)
                                 Text(saved.report.createdAt.formatted(date: .abbreviated, time: .shortened)).font(.caption).foregroundStyle(.secondary)
+                                if let recordID = saved.recordID {
+                                    if let record = records.first(where: { $0.id == recordID }) {
+                                        Text(record.exerciseType).font(.caption).foregroundStyle(.secondary)
+                                        if let set = record.completedSets.first(where: { $0.id == saved.setID }) {
+                                            Text("Set \(set.setNumber)").font(.caption).foregroundStyle(.secondary)
+                                        }
+                                    } else { Text("Linked workout unavailable").font(.caption).foregroundStyle(.secondary) }
+                                }
+                                Label(saved.hasVideo ? "Video retained" : "Analysis only", systemImage: saved.hasVideo ? "film" : "doc.text")
+                                    .font(.caption).foregroundStyle(.secondary)
                             }
                             Spacer()
                             Text(saved.report.averageScore.map(String.init) ?? "—").font(.title2.bold().monospacedDigit())
@@ -487,6 +504,9 @@ private struct FormReportLinkSheet: View {
     @State private var errorMessage: String?
     @State private var isSaving = false
     private var selectedRecord: ExerciseRecord? { records.first { $0.id == recordID } }
+    private var compatibleRecords: [ExerciseRecord] {
+        records.filter { !$0.completedSets.isEmpty && isCompatible($0) }
+    }
 
     var body: some View {
         NavigationStack {
@@ -494,13 +514,16 @@ private struct FormReportLinkSheet: View {
                 Section("Connect to Workout") {
                     Picker("Workout Record", selection: $recordID) {
                         Text("Analysis only").tag(Optional<UUID>.none)
-                        ForEach(records.filter { !$0.completedSets.isEmpty }) { record in
+                        ForEach(compatibleRecords) { record in
                             Text("\(record.exerciseType) · \(record.date.formatted(date: .abbreviated, time: .omitted))")
                                 .tag(Optional(record.id))
                         }
                     }
                     .accessibilityIdentifier("form-link-record")
                     .onChange(of: recordID) { _, _ in setID = nil }
+                    if compatibleRecords.isEmpty {
+                        Text("No matching workout records").font(.footnote).foregroundStyle(.secondary)
+                    }
                     if let selectedRecord {
                         Picker("Set", selection: $setID) {
                             Text("Entire workout").tag(Optional<UUID>.none)
@@ -536,7 +559,7 @@ private struct FormReportLinkSheet: View {
 
     private func save() {
         guard !isSaving else { return }
-        guard recordID == nil || selectedRecord != nil,
+        guard recordID == nil || selectedRecord.map(isCompatible) == true,
               setID == nil || selectedRecord?.completedSets.contains(where: { $0.id == setID }) == true else {
             errorMessage = String(localized: "Choose an available workout set.")
             return
@@ -549,6 +572,28 @@ private struct FormReportLinkSheet: View {
                 onSaved(saved)
             } catch { errorMessage = String(localized: "Could not save the analysis") }
         }
+    }
+
+    private func isCompatible(_ record: ExerciseRecord) -> Bool {
+        FormWorkoutLinkPolicy.matches(exerciseID: report.exerciseID, definitionID: record.exerciseDefinitionID,
+                                      exerciseName: record.exerciseType)
+    }
+}
+
+enum FormWorkoutLinkPolicy {
+    static func matches(exerciseID: String, definitionID: String?, exerciseName: String) -> Bool {
+        guard ExerciseFormRule.allBuiltIn.contains(where: { $0.exerciseID == exerciseID }) else { return false }
+        // The existing catalog stores leg-assisted presses under overhead press and lunges under walking lunge.
+        let identifiers: Set<String>
+        switch exerciseID {
+        case "push-press": identifiers = ["push-press", "overhead-press"]
+        case "lunge": identifiers = ["lunge", "walking-lunge"]
+        default: identifiers = [exerciseID]
+        }
+        if let definitionID, !definitionID.isEmpty { return identifiers.contains(definitionID) }
+        let names = ExerciseFormRule.allBuiltIn.filter { identifiers.contains($0.exerciseID) }
+            .flatMap { [$0.displayName, formExerciseName($0.exerciseID)] }
+        return names.contains { $0.trimmingCharacters(in: .whitespacesAndNewlines).localizedCaseInsensitiveCompare(exerciseName.trimmingCharacters(in: .whitespacesAndNewlines)) == .orderedSame }
     }
 }
 

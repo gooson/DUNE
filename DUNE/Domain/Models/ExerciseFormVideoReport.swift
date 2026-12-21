@@ -114,6 +114,7 @@ struct FormVideoReport: Codable, Sendable, Identifiable {
     let duration: TimeInterval
     let frames: [FormVideoFrame]
     let repetitions: [FormVideoRep]
+    /// Frames containing at least one valid recognized body joint, independent of exercise classification.
     let detectedFrameCount: Int
     let averageScore: Int?
     let meanAscentVelocity: Double?

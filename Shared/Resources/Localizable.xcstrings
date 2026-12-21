@@ -15522,6 +15522,23 @@
         }
       }
     },
+    "Cancel Analysis" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分析をキャンセル"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분석 취소"
+          }
+        }
+      }
+    },
     "Cancel scheduled test" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -15535,6 +15552,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "예약 취소"
+          }
+        }
+      }
+    },
+    "Cancel this analysis?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この分析をキャンセルしますか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 분석을 취소할까요?"
           }
         }
       }
@@ -20019,6 +20053,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기간을 비교하려면"
+          }
+        }
+      }
+    },
+    "Comparing saved analyses of this exercise." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同じ種目の保存済み分析を比較します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "같은 운동의 저장된 분석을 비교해요."
           }
         }
       }
@@ -53012,6 +53063,23 @@
         }
       }
     },
+    "No matching workout records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同じ種目の記録がありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "같은 운동의 기록이 없어요."
+          }
+        }
+      }
+    },
     "No matching workout suggestions" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -61644,6 +61712,23 @@
         }
       }
     },
+    "Previous analysis" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以前の分析"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 분석"
+          }
+        }
+      }
+    },
     "Previous average" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -66797,6 +66882,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "결과지 인식은 이 기기에서 처리해요. 사진·PDF 원본과 회원 정보는 저장하지 않아요."
+          }
+        }
+      }
+    },
+    "Report only" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分析のみ保存"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분석만 보관됨"
           }
         }
       }
@@ -79156,6 +79258,23 @@
         }
       }
     },
+    "Start of Rep" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "反復開始"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "반복 시작"
+          }
+        }
+      }
+    },
     "Start on iPhone" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -89967,6 +90086,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "영상 위치"
+          }
+        }
+      }
+    },
+    "Video retained" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動画保存済み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "영상 보관됨"
+          }
+        }
+      }
+    },
+    "Video saved" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動画保存済み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "영상 보관됨"
           }
         }
       }

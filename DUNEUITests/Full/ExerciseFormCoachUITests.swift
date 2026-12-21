@@ -57,7 +57,8 @@ final class ExerciseFormCoachUITests: SeededUITestBaseCase {
 
     func testReportLibrarySummaryAndRepetitionReplay() {
         openCurrentReport()
-        XCTAssertEqual(app.staticTexts["form-report-reps"].label, "3")
+        let repetitions = app.descendants(matching: .any)["form-report-reps"].firstMatch
+        XCTAssertEqual(repetitions.value as? String, "3")
         XCTAssertEqual(app.staticTexts["form-report-score"].label, "84")
         capture("Form Coach saved report summary three reps")
         for number in 1...3 {
@@ -103,6 +104,12 @@ final class ExerciseFormCoachUITests: SeededUITestBaseCase {
         app.buttons["form-replay-next"].tap()
         app.buttons["form-replay-rep-2"].tap()
         XCTAssertEqual(app.staticTexts["form-replay-selected-rep"].label, "Rep 2")
+        let start = app.buttons["form-replay-start"].firstMatch
+        if !start.isHittable { app.swipeUp() }
+        XCTAssertTrue(start.waitForExistence(timeout: 5))
+        start.tap()
+        XCTAssertEqual(app.staticTexts["form-replay-position"].label, "2.00 s")
+        if !play.isHittable { app.swipeDown() }
         capture("Form Coach replay controls and second rep")
         play.tap()
         XCTAssertEqual(play.label, "Pause")
@@ -140,5 +147,37 @@ final class ExerciseFormCoachUITests: SeededUITestBaseCase {
         delete.tap()
         XCTAssertFalse(app.buttons["form-library-report-\(currentReportID)"].waitForExistence(timeout: 3))
         capture("Form Coach library after report deletion")
+    }
+
+    func testVideoImportAndSaveStandaloneAnalysis() throws {
+        openCoach()
+        let album = app.buttons["form-coach-album"].firstMatch
+        XCTAssertTrue(album.isEnabled)
+        album.tap()
+        let photos = app.descendants(matching: .any).matching(NSPredicate(format: "label IN %@", ["Photos", "Photo Library", "사진", "사진 보관함"])).firstMatch
+        XCTAssertTrue(photos.waitForExistence(timeout: 10))
+        capture("Form Coach native video picker")
+        guard app.frame.width < 600 else { throw XCTSkip("Native photo picker grid requires phone width") }
+        let tile = app.frame.width / 3
+        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: tile / 2, dy: photos.frame.maxY + tile / 2)).tap()
+        let summary = app.descendants(matching: .any)["form-report-summary"].firstMatch
+        XCTAssertTrue(summary.waitForExistence(timeout: 120), "A preloaded simulator video must open through the native picker")
+        capture("Form Coach imported video analysis")
+        app.buttons["form-report-save"].tap()
+        let keep = app.switches["form-link-keep-video"].firstMatch
+        XCTAssertTrue(keep.waitForExistence(timeout: 5))
+        keep.tap()
+        XCTAssertEqual(keep.value as? String, "0")
+        capture("Form Coach save analysis without video")
+        app.buttons["form-link-save"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["form-report-saved"].firstMatch.waitForExistence(timeout: 15))
+        app.buttons["form-report-done"].tap()
+        XCTAssertTrue(app.buttons["form-coach-library"].waitForExistence(timeout: 10))
+        app.buttons["form-coach-library"].tap()
+        let rows = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "form-library-report-"))
+        XCTAssertGreaterThanOrEqual(rows.count, 3)
+        rows.firstMatch.tap()
+        XCTAssertTrue(summary.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.descendants(matching: .any)["form-report-saved"].firstMatch.exists)
     }
 }

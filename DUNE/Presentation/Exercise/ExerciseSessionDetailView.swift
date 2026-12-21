@@ -130,6 +130,8 @@ struct ExerciseSessionDetailView: View {
                             } label: {
                                 HStack {
                                     Text(saved.report.createdAt, style: .date)
+                                    Image(systemName: saved.hasVideo ? "video.fill" : "chart.bar.doc.horizontal")
+                                        .accessibilityLabel(saved.hasVideo ? "Video saved" : "Report only")
                                     Spacer()
                                     if let setID = saved.setID,
                                        let workoutSet = record.completedSets.first(where: { $0.id == setID }) {

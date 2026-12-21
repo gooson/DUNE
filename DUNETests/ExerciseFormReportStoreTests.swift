@@ -5,6 +5,14 @@ import Testing
 @Suite("Exercise form report storage")
 @MainActor
 struct ExerciseFormReportStoreTests {
+    @Test("Workout links require a compatible exercise including recognized press variation")
+    func compatibleWorkoutLink() {
+        #expect(FormWorkoutLinkPolicy.matches(exerciseID: "barbell-squat", definitionID: "barbell-squat", exerciseName: "Squat"))
+        #expect(!FormWorkoutLinkPolicy.matches(exerciseID: "barbell-squat", definitionID: "barbell-bench-press", exerciseName: "Bench Press"))
+        #expect(FormWorkoutLinkPolicy.matches(exerciseID: "push-press", definitionID: "overhead-press", exerciseName: "Overhead Press"))
+        #expect(!FormWorkoutLinkPolicy.matches(exerciseID: "unknown", definitionID: nil, exerciseName: "Unknown"))
+        #expect(FormWorkoutLinkPolicy.matches(exerciseID: "barbell-squat", definitionID: nil, exerciseName: "Barbell Squat"))
+    }
     private func report(id: UUID = UUID(), exerciseID: String = "barbell-squat", date: Date = .now) -> FormVideoReport {
         FormVideoReport(id: id, createdAt: date, exerciseID: exerciseID, suggestedExerciseID: nil,
                         duration: 2, frames: [], repetitions: [], detectedFrameCount: 0,
