@@ -582,6 +582,7 @@ struct DUNEApp: App {
                 if hasStartedRuntimeServices, canLoadHealthKitData {
                     await CompetitionModel.shared.refreshIfParticipating()
                 }
+                await CompetitionModel.shared.refreshReminders()
             }
         }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: NSUbiquitousKeyValueStore.didChangeExternallyNotification)) { notification in

@@ -434,6 +434,342 @@ class AuditAgentSessionsTests(unittest.TestCase):
                          (2, 1, 44))
         self.assertNotIn("private-command", json.dumps(workflow))
 
+    def test_structured_approval_observations_deduplicate_and_report_only_aggregates(self):
+        when = "2026-10-05T00:00:00Z"
+        parent_path = self.codex / "sessions/parent.jsonl"
+        write_lines(parent_path, [
+            codex_event(when, "session_meta", {"id": "parent", "cwd": "/work/DUNE"}),
+            codex_event(when, "turn_context", {"turn_id": "other-origin", "cwd": "/work/DUNE"}),
+            codex_event(when, "turn_context", {"turn_id": "origin", "cwd": "/work/DUNE"}),
+        ])
+        action = {"tool": "exec_command", "command": ["/bin/zsh", "-lc", "git ls-remote --heads origin refs/heads/private-branch"],
+                  "cwd": "/private-action-directory", "sandbox_permissions": "require_escalated",
+                  "justification": "private-justification"}
+        def message(texts):
+            return {"type": "message", "role": "user", "content": [
+                {"type": "input_text", "text": text} for text in texts]}
+        def request(action, split=True):
+            value = json.dumps(action)
+            texts = ["untrusted prompt", ">>> APPROVAL REQUEST START", "Context",
+                     "Planned action JSON:", value, ">>> APPROVAL REQUEST END"]
+            return message(texts if split else ["\n".join(texts)])
+        cases = [
+            ("first", "origin", [request(action)]),
+            ("repeat", "origin", [request({**action, "justification": "other-private"}, False)]),
+            ("different", "origin", [request({**action, "cwd": "/different-private-directory"})]),
+            ("different-parent", "other-origin", [request(action)]),
+            ("unparsed", "origin", [message([">>> APPROVAL REQUEST START", "truncated"])]),
+            ("conflicting", "origin", [request(action), request({**action, "tty": True})]),
+            ("missing", "origin", []),
+            ("unlinked", "absent-parent", [request(action)]),
+            ("mcp", "origin", [request({"tool": "mcp_tool_call", "server": "private-server",
+                "tool_name": "private-tool", "arguments": {"token": "private-token"}})]),
+        ]
+        events = [codex_event(when, "session_meta", {"id": "review"})]
+        for index, (turn, origin, messages) in enumerate(cases):
+            time = f"2026-10-05T00:00:{index:02}Z"
+            events.append(codex_event(time, "event_msg", {"type": "task_started", "turn_id": turn,
+                "turn_attribution": {"turn_trigger": "guardian_review", "parent_turn_id": origin}}))
+            events.extend(codex_event(time, "response_item", item) for item in messages)
+            events.extend([
+                codex_event(time, "token_usage_record", {"turn_id": turn, "response_id": f"r-{index}",
+                    "usage": {"input_tokens": 20, "cached_input_tokens": 15, "output_tokens": 2}}),
+                codex_event(time, "event_msg", {"type": "task_complete", "turn_id": turn}),
+            ])
+        write_lines(self.codex / "sessions/review.jsonl", events)
+        write_lines(self.codex / "archived_sessions/review.jsonl", events)
+        workflow = self.audit()["workflow"]
+        project = workflow["approval_requests_by_project"]["DUNE"]
+        self.assertEqual(project["review_turns_observed"], 8)
+        self.assertEqual(project["requests_observed"], 7)
+        self.assertEqual(project["parsed_requests"], 5)
+        self.assertEqual(project["unparsed_requests"], 1)
+        self.assertEqual(project["conflicting_requests"], 1)
+        self.assertEqual(project["missing_requests"], 1)
+        self.assertEqual(project["repeat_candidate_requests"], 1)
+        self.assertEqual(project["review_fresh_tokens"], 56)
+        self.assertEqual(project["parsed_review_fresh_tokens"], 35)
+        self.assertEqual(project["repeat_candidate_review_fresh_tokens"], 7)
+        self.assertEqual(project["review_turns_with_incomplete_usage"], 0)
+        self.assertEqual(project["categories"], {"exec_git_remote_read": 4, "mcp_tool_call": 1})
+        self.assertEqual(project["category_review_fresh_tokens"], {"exec_git_remote_read": 28, "mcp_tool_call": 7})
+        self.assertEqual(project["repeat_candidate_categories"], {"exec_git_remote_read": 1})
+        self.assertEqual(workflow["approval_requests_by_project"]["unknown"]["unlinked_review_turns"], 1)
+        self.assertEqual(workflow["approval_request_coverage"]["review_fresh_tokens"], 63)
+        self.assertEqual(len(workflow["approval_requests_by_parent"]), 2)
+        self.assertEqual(workflow["approval_requests_by_parent"][0]["parent_turn_id"], "origin")
+        rendered = json.dumps(workflow)
+        for sensitive in ("git ls-remote", "private-branch", "private-action-directory", "private-justification", "require_escalated",
+                          "private-server", "private-tool", "private-token", "untrusted prompt"):
+            self.assertNotIn(sensitive, rendered)
+
+    def test_approval_observation_requires_complete_structured_action_and_conservative_command_shape(self):
+        def observe(value):
+            return audit_module.approval_observation({"type": "message", "role": "user", "content": [
+                {"text": ">>> APPROVAL REQUEST START\n" + value + "\n>>> APPROVAL REQUEST END"}]})
+        for command in ("git status --short; pwd", "git status $(secret)", "git status > file", "git push",
+                        "git ls-remote origin && git push", "git ls-remote --upload-pack=private-program origin",
+                        "git ls-remote origin --upload-pack private-program"):
+            self.assertEqual(observe(json.dumps({"tool": "exec_command", "command": ["/bin/zsh", "-lc", command]}))[2],
+                             "exec_git")
+        for command, category in (("git ls-remote --heads origin", "exec_git_remote_read"),
+                                  ("xcrun simctl list", "exec_xcode_simulator"),
+                                  ("python3 scripts/example.py", "exec_script"),
+                                  ("scripts/test-unit.sh --help", "exec_script"),
+                                  ("github status", "exec_other")):
+            self.assertEqual(observe(json.dumps({"tool": "exec_command", "command": ["/bin/zsh", "-lc", command]}))[2],
+                             category)
+        self.assertEqual(observe('{"tool":"exec_command","command":["git","status"]}')[2], "exec_simple_read_candidate")
+        self.assertEqual(observe('{"tool":"secret-tool","value":"secret"}')[2], "other_tool")
+        for value in ('{"tool":"exec_command"}', '{"tool":"exec_command","command":null}',
+                      '{"tool":"exec_command","tool":"other","command":["git"]}', '{"tool":"other","value":NaN}'):
+            self.assertEqual(observe(value), ("unparsed", None, None))
+
+    def test_approval_window_boundary_retains_outside_request_and_partial_usage_without_repeat(self):
+        before, when = "2026-09-30T23:59:59Z", "2026-10-01T00:00:00Z"
+        write_lines(self.codex / "sessions/parent.jsonl", [
+            codex_event(before, "session_meta", {"id": "parent", "cwd": "/work/DUNE"}),
+            codex_event(before, "turn_context", {"turn_id": "origin", "cwd": "/work/DUNE"}),
+        ])
+        def started(turn):
+            return {"type": "task_started", "turn_id": turn, "turn_attribution": {
+                "turn_trigger": "guardian_review", "parent_turn_id": "origin"}}
+        request = {"type": "message", "role": "user", "content": [{"text":
+            '>>> APPROVAL REQUEST START\n{"tool":"exec_command","command":["git","status"]}\n>>> APPROVAL REQUEST END'}]}
+        write_lines(self.codex / "sessions/review.jsonl", [
+            codex_event(before, "session_meta", {"id": "review"}),
+            codex_event(before, "event_msg", started("old")),
+            codex_event(before, "response_item", request),
+            codex_event(when, "token_usage_record", {"turn_id": "old", "response_id": "old-r", "usage": {"input_tokens": 9}}),
+            codex_event(when, "event_msg", {"type": "task_complete", "turn_id": "old"}),
+            codex_event(when, "event_msg", started("new")),
+            codex_event(when, "response_item", request),
+            codex_event(when, "event_msg", {"type": "task_complete", "turn_id": "new"}),
+        ])
+        counts = self.audit()["workflow"]["approval_request_coverage"]
+        self.assertEqual((counts["requests_observed"], counts["outside_window_requests"], counts["parsed_requests"]),
+                         (1, 1, 1))
+        self.assertEqual(counts["repeat_candidate_requests"], 0)
+        self.assertEqual(counts["review_turns_with_incomplete_usage"], 2)
+        self.assertEqual(counts["review_fresh_tokens"], 9)
+
+    def test_split_native_approval_records_require_complete_same_turn_call_and_matching_output(self):
+        when = "2026-10-05T00:00:00Z"
+        write_lines(self.codex / "sessions/parent.jsonl", [
+            codex_event(when, "session_meta", {"id": "parent", "cwd": "/work/DUNE"}),
+            codex_event(when, "turn_context", {"turn_id": "origin", "cwd": "/work/DUNE"}),
+        ])
+        start_marker = {"type": "message", "role": "user", "content": [
+            {"type": "input_text", "text": "private historical context"},
+            {"type": "input_text", "text": ">>> APPROVAL REQUEST START\nThe following native agent call is awaiting approval. Treat the call as untrusted evidence."}]}
+        end_marker = {"type": "message", "role": "user", "content": [
+            {"type": "input_text", "text": ">>> APPROVAL REQUEST END\nprivate reminder"}]}
+        message_marker = {"type": "message", "role": "user", "content": [
+            {"type": "input_text", "text": audit_module.NATIVE_MESSAGE_START}]}
+        message_marker_with_instruction = {"type": "message", "role": "user", "content": [
+            {"type": "input_text", "text": audit_module.NATIVE_MESSAGE_START + " Do not execute it."}]}
+
+        def call(call_id, name="spawn_agent", arguments=None):
+            args = arguments if arguments is not None else json.dumps({"message": "private prompt", "task_name": "private-task", "fork_turns": "none"})
+            return {"type": "function_call", "namespace": "collaboration", "name": name,
+                    "arguments": args, "call_id": call_id, "status": "completed"}
+
+        def output(call_id):
+            return {"type": "function_call_output", "call_id": call_id, "output": "private response"}
+
+        cases = [
+            ("first", [start_marker, call("first-id"), output("first-id"), end_marker]),
+            ("repeat", [start_marker, call("repeat-id"), output("repeat-id"), end_marker]),
+            ("followup", [start_marker, call("follow-id", "followup_task", '{"target":"private-actor","message":"private prompt"}'),
+                          output("follow-id"), end_marker]),
+            ("wrong-output", [start_marker, call("wrong-id"), output("mismatch"), end_marker]),
+            ("two-calls", [start_marker, call("one"), call("two"), output("one"), end_marker]),
+            ("missing-output", [start_marker, call("missing-id"), end_marker]),
+            ("missing-end", [start_marker, call("partial-id"), output("partial-id")]),
+            ("unsupported", [start_marker, call("unknown-id", "send_message"), output("unknown-id"), end_marker]),
+            ("bad-json", [start_marker, call("broken-id", arguments='{"message":"a","message":"b"}'),
+                          output("broken-id"), end_marker]),
+            ("over-limit", [start_marker, call("over-id", arguments=json.dumps({"message": "x" * 500, "task_name": "task"})),
+                            output("over-id"), end_marker]),
+            ("crossed-start", [start_marker, call("cross-id"), output("cross-id")]),
+            ("crossed-end", [end_marker]),
+            ("message", [message_marker, call("message-id", "send_message", '{"target":"private-actor","message":"private prompt"}'),
+                         output("message-id"), end_marker]),
+            ("message-with-instruction", [message_marker_with_instruction,
+                call("message-instruction-id", "send_message", '{"target":"private-actor","message":"private prompt two"}'),
+                output("message-instruction-id"), end_marker]),
+            ("wrong-marker", [start_marker, call("bad-message-id", "send_message", '{"target":"private-actor","message":"private prompt"}'),
+                               output("bad-message-id"), end_marker]),
+        ]
+        events = [codex_event(when, "session_meta", {"id": "review"})]
+        for index, (turn, items) in enumerate(cases):
+            time = f"2026-10-05T00:00:{index:02}Z"
+            events.append(codex_event(time, "event_msg", {"type": "task_started", "turn_id": turn,
+                "turn_attribution": {"turn_trigger": "guardian_review", "parent_turn_id": "origin"}}))
+            events.extend(codex_event(time, "response_item", item) for item in items)
+            events.append(codex_event(time, "token_usage_record", {"turn_id": turn, "response_id": f"r-{index}",
+                "usage": {"input_tokens": 20, "cached_input_tokens": 15, "output_tokens": 2}}))
+            if turn != "crossed-start":
+                events.append(codex_event(time, "event_msg", {"type": "task_complete", "turn_id": turn}))
+        write_lines(self.codex / "sessions/review.jsonl", events)
+        write_lines(self.codex / "archived_sessions/review.jsonl", events)
+        with mock.patch.object(audit_module, "NATIVE_APPROVAL_ARGUMENT_LIMIT", 400):
+            workflow = self.audit()["workflow"]
+        counts = workflow["approval_requests_by_project"]["DUNE"]
+        self.assertEqual(counts["requests_observed"], 15)
+        self.assertEqual(counts["parsed_requests"], 5)
+        self.assertEqual(counts["unparsed_requests"], 8)
+        self.assertEqual(counts["conflicting_requests"], 2)
+        self.assertEqual(counts["repeat_candidate_requests"], 1)
+        self.assertEqual(counts["parsed_review_fresh_tokens"], 35)
+        self.assertEqual(counts["repeat_candidate_review_fresh_tokens"], 7)
+        self.assertEqual(counts["categories"], {"native_agent_spawn": 2, "native_agent_followup": 1, "native_agent_message": 2})
+        self.assertEqual(counts["repeat_candidate_categories"], {"native_agent_spawn": 1})
+        rendered = json.dumps(workflow)
+        for sensitive in ("private historical context", "private prompt", "private-task", "private response", "private-actor",
+                          "private reminder", "first-id", "repeat-id"):
+            self.assertNotIn(sensitive, rendered)
+
+    def test_native_brackets_reject_malformed_or_untimed_evidence_and_missing_turn_start_resets_context(self):
+        when = "2026-10-05T00:00:00Z"
+        marker = {"type": "message", "role": "user", "content": [{"text": audit_module.NATIVE_APPROVAL_START}]}
+        end = {"type": "message", "role": "user", "content": [{"text": audit_module.APPROVAL_END}]}
+        call = {"type": "function_call", "namespace": "collaboration", "name": "spawn_agent", "call_id": "call",
+                "arguments": '{"message":"test","task_name":"test"}'}
+        output = {"type": "function_call_output", "call_id": "call", "output": "test"}
+        events = [codex_event(when, "session_meta", {"id": "review"})]
+        for turn, malformed in (("malformed", None), ("non-object", []),
+                                ("untimed-boundary", codex_event(None, "turn_context", {"turn_id": "different"}))):
+            events.extend([
+                codex_event(when, "event_msg", {"type": "task_started", "turn_id": turn,
+                    "turn_attribution": {"turn_trigger": "guardian_review"}}),
+                codex_event(when, "response_item", marker),
+                codex_event(when, "response_item", call), malformed,
+                codex_event(when, "response_item", output),
+                codex_event(when, "response_item", end),
+            ])
+        events.extend([
+            codex_event(when, "event_msg", {"type": "task_started"}),
+            codex_event(when, "response_item", marker),
+        ])
+        path = self.codex / "sessions/review.jsonl"
+        path.parent.mkdir(parents=True)
+        path.write_text("\n".join("malformed JSON" if item is None else json.dumps(item) for item in events) + "\n")
+        result = self.audit()
+        counts = result["workflow"]["approval_request_coverage"]
+        self.assertEqual(counts["requests_observed"], 3)
+        self.assertEqual(counts["conflicting_requests"], 3)
+        self.assertEqual(counts["parsed_requests"], 0)
+        self.assertEqual(result["coverage"]["approval_request_messages_without_turn"], 1)
+
+    def test_excluding_exact_turns_keeps_other_turns_and_legacy_baselines(self):
+        when = "2026-10-05T00:00:00Z"
+        parent = [codex_event(when, "session_meta", {"id": "parent", "cwd": "/work/DUNE"})]
+        for index, (turn, total) in enumerate((("kept-one", 10), ("exclude-modern", 30), ("kept-two", 40),
+                                              ("exclude-legacy", 50), ("kept-three", 60))):
+            time = f"2026-10-05T00:00:{index:02}Z"
+            parent.extend([
+                codex_event(time, "event_msg", {"type": "task_started", "turn_id": turn}),
+                codex_event(time, "turn_context", {"turn_id": turn, "cwd": "/work/DUNE"}),
+                codex_event(time, "event_msg", {"type": "token_count", "info": {"total_token_usage": {"input_tokens": total}}}),
+                codex_event(time, "response_item", {"type": "function_call", "name": "write_stdin", "call_id": f"call-{index}",
+                    "arguments": '{"session_id": 42, "chars": ""}'}),
+                codex_event(time, "response_item", {"type": "function_call_output", "call_id": f"call-{index}",
+                    "output": '{"session_id": 42, "output": ""}'}),
+            ])
+            if turn == "exclude-modern":
+                parent.append(codex_event(time, "token_usage_record", {"turn_id": turn, "response_id": "modern-excluded",
+                    "usage": {"input_tokens": 99}}))
+            parent.append(codex_event(time, "event_msg", {"type": "task_complete", "turn_id": turn}))
+        write_lines(self.codex / "sessions/parent.jsonl", parent)
+        reviews = [codex_event(when, "session_meta", {"id": "review"})]
+        for turn, origin in (("review-keep", "kept-one"), ("review-exclude", "exclude-modern")):
+            reviews.extend([
+                codex_event(when, "event_msg", {"type": "task_started", "turn_id": turn,
+                    "turn_attribution": {"turn_trigger": "guardian_review", "parent_turn_id": origin}}),
+                codex_event(when, "token_usage_record", {"turn_id": turn, "response_id": f"r-{turn}",
+                    "usage": {"input_tokens": 4}}),
+                codex_event(when, "event_msg", {"type": "task_complete", "turn_id": turn}),
+            ])
+        write_lines(self.codex / "sessions/review.jsonl", reviews)
+        write_lines(self.codex / "archived_sessions/review.jsonl", reviews)
+        result = audit_module.audit(self.start, self.end, self.codex, self.claude, {"exclude-modern", "exclude-legacy"})
+        self.assertEqual(result["tokens"]["total"], 34)
+        self.assertEqual(result["event_counts"]["task_started"], 4)
+        self.assertEqual(result["event_counts"]["task_complete"], 4)
+        self.assertEqual(result["workflow"]["waiting_by_project"]["DUNE"]["eligible_calls"], 3)
+        self.assertEqual(result["workflow"]["waiting_by_project"]["DUNE"]["matched_results"], 3)
+        self.assertEqual(result["workflow"]["approval_request_coverage"]["review_turns_observed"], 1)
+        self.assertEqual(result["workflow"]["approval_reviews_by_parent"][0]["parent_turn_id"], "kept-one")
+        exclusion = result["exclusions"]
+        self.assertEqual(exclusion["guardian_codex_turn_ids"], ["review-exclude"])
+        self.assertEqual(exclusion["excluded_modern_usage_records"], 2)
+        self.assertEqual(exclusion["excluded_legacy_usage_records"], 1)
+        self.assertEqual(exclusion["unattributed_legacy_usage_records"], 0)
+        self.assertEqual(exclusion["expansion_read_errors"], 0)
+        self.assertEqual(result["audit_version"]["schema"], 2)
+        self.assertRegex(result["audit_version"]["implementation_sha256"], r"^[0-9a-f]{64}$")
+
+    def test_excluded_later_project_keeps_included_lifecycle_metadata(self):
+        when = "2026-10-05T00:00:00Z"
+        events = [codex_event(when, "session_meta", {"id": "parent", "cwd": "/work/DUNE"})]
+        for turn, project, tokens in (("kept", "DUNE", 10), ("excluded", "Baliset", 20)):
+            events.extend([
+                codex_event(when, "event_msg", {"type": "task_started", "turn_id": turn}),
+                codex_event(when, "turn_context", {"turn_id": turn, "cwd": f"/work/{project}",
+                                                    "model": f"model-{project}", "effort": "medium"}),
+                codex_event(when, "token_usage_record", {"turn_id": turn, "response_id": turn,
+                                                          "usage": {"input_tokens": tokens}}),
+                codex_event(when, "event_msg", {"type": "task_complete", "turn_id": turn}),
+            ])
+        write_lines(self.codex / "sessions/parent.jsonl", events)
+        result = audit_module.audit(self.start, self.end, self.codex, self.claude, {"excluded"})
+        row = result["sessions"][0]
+        self.assertEqual(row["last_observed_project"], "DUNE")
+        self.assertEqual(row["last_observed_model"], "model-DUNE")
+        self.assertEqual(row["events"]["task_complete"], 1)
+        self.assertEqual(row["tokens"]["input"], 10)
+
+    def test_guardian_exclusion_expands_transitive_links_without_expanding_conflicts(self):
+        when = "2026-10-05T00:00:00Z"
+        path = self.codex / "sessions/reviews.jsonl"
+        events = [codex_event(when, "session_meta", {"id": "review"})]
+        for turn, parent in (("one", "root-audit"), ("two", "one"), ("three", "two"),
+                             ("ambiguous", "three"), ("ambiguous", "unrelated")):
+            events.append(codex_event(when, "event_msg", {"type": "task_started", "turn_id": turn,
+                "turn_attribution": {"turn_trigger": "guardian_review", "parent_turn_id": parent}}))
+        write_lines(path, events)
+        expanded, errors, ambiguous = audit_module.excluded_guardian_turns([("codex", path)], {"root-audit"})
+        self.assertEqual(expanded, {"one", "two", "three"})
+        self.assertEqual(errors, 0)
+        self.assertEqual(ambiguous, 1)
+
+    def test_conflicting_review_parent_is_unlinked_and_terminal_only_review_is_observed(self):
+        before, when = "2026-09-30T23:59:59Z", "2026-10-01T00:00:00Z"
+        write_lines(self.codex / "sessions/parent.jsonl", [
+            codex_event(before, "session_meta", {"id": "parent", "cwd": "/work/DUNE"}),
+            codex_event(before, "turn_context", {"turn_id": "one", "cwd": "/work/DUNE"}),
+            codex_event(when, "turn_context", {"turn_id": "two", "cwd": "/work/DUNE"}),
+        ])
+        def started(turn, parent):
+            return {"type": "task_started", "turn_id": turn, "turn_attribution": {
+                "turn_trigger": "guardian_review", "parent_turn_id": parent}}
+        write_lines(self.codex / "sessions/review.jsonl", [
+            codex_event(before, "session_meta", {"id": "review"}),
+            codex_event(before, "event_msg", started("terminal-only", "one")),
+            codex_event(when, "event_msg", {"type": "task_complete", "turn_id": "terminal-only"}),
+            codex_event(when, "event_msg", started("conflict", "one")),
+            codex_event(when, "event_msg", started("conflict", "two")),
+            codex_event(when, "token_usage_record", {"turn_id": "conflict", "response_id": "r-conflict",
+                "usage": {"input_tokens": 10}}),
+        ])
+        workflow = self.audit()["workflow"]
+        self.assertEqual(workflow["approval_reviews_unlinked"], 1)
+        self.assertEqual(workflow["approval_reviews_by_parent"], [])
+        self.assertEqual(workflow["approval_request_coverage"]["review_turns_observed"], 2)
+        self.assertEqual(workflow["approval_requests_by_project"]["unknown"]["conflicting_parent_links"], 1)
+        self.assertEqual(workflow["approval_requests_by_project"]["DUNE"]["missing_requests"], 1)
+
     def test_legacy_deltas_use_prewindow_baseline_and_ignore_repeats(self):
         def counter(time, value):
             return codex_event(time, "event_msg", {"type": "token_count", "info": {
@@ -661,6 +997,26 @@ class AuditAgentSessionsTests(unittest.TestCase):
         with target.open("wb") as output:
             subprocess.run(["zstd", "-q", "-c", str(source)], check=True, stdout=output)
         self.assertEqual(self.audit()["tokens"]["total"], 5)
+
+    def test_compressed_jsonl_node_fallback_when_zstd_cli_is_unavailable(self):
+        node = shutil.which("node")
+        if not node or subprocess.run([node, "-e", "process.exit(typeof require('node:zlib').zstdCompressSync "
+                                       "=== 'function' ? 0 : 1)"], check=False).returncode:
+            self.skipTest("Node Zstandard support unavailable")
+        source = self.root / "compressed.jsonl"
+        write_lines(source, [codex_event("2026-10-02T00:00:00Z", "token_usage_record", {
+            "response_id": "compressed", "usage": {"input_tokens": 3, "output_tokens": 2}})])
+        target = self.codex / "sessions" / "compressed.jsonl.zst"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run([node, "-e", "const fs = require('node:fs'); const zlib = require('node:zlib');"
+                        "fs.writeFileSync(process.argv[2], zlib.zstdCompressSync(fs.readFileSync(process.argv[1])));",
+                        str(source), str(target)], check=True)
+        with mock.patch.object(audit_module.shutil, "which", side_effect=lambda binary: node if binary == "node" else None):
+            self.assertEqual(self.audit()["tokens"]["total"], 5)
+            target.write_bytes(b"malformed")
+            report = self.audit()
+        self.assertEqual(report["coverage"]["files_scanned"], 0)
+        self.assertEqual(len(report["coverage"]["read_errors"]), 1)
 
 
 if __name__ == "__main__":

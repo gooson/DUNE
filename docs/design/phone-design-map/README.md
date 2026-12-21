@@ -22,6 +22,8 @@ status: in-progress
 
 # DUNE 전체 디자인맵
 
+2026-12-21 [P02 실시간 분석 촬영 버튼 정렬](actual/posture-camera-controls-2026-12-21/index.html)에 앨범·녹화·리포트 배치와 상단 Watch 연결의 한국어 실제 화면 및 기기별 검증 상태를 등록했다. 원본 캡처와 공식 Duo 디스플레이 출처는 갤러리의 evidence.json에 기록한다.
+
 2026-12-21 운동·기구 심볼 적용 후 [통합 실제 화면 지도](actual/index.html)의 W01·W02·W03·W05·W06·W31을 일반 iPhone·iPad·Duo 접힘/펼침에서, A20을 iPhone에서, H01·H02·H03·D01·P01·S04·S01을 Watch 46mm에서 갱신했다 (32개 화면). 시뮬레이터 iOS/watchOS 27.3의 관련 UI 12개 및 단위 25개가 통과했다. 최신 운동 평가 PR 통합 후 W05·W06·W31의 iPhone 경로를 1회 추가 실행해 새 캡처로 갱신했다. Duo는 LCD/LCD-1 활성 상태 전후 readback과 동기화한 원본 PNG+AX를 사용했으며, 수치 힌지 각도는 조회되지 않았다. 기기별 인덱스에 새 캡처의 리비전과 해시를 기록했다. A20의 iPad·Duo 및 아이콘만 교체한 A01·A05·A06·A07·A13·A24, P04·P06, W14·W16·W20·W21·W22·W23·W24·W27·W28·W32·W33, S02·S04와 그 외 Watch 상태는 이번 선택 경로에서 별도 갱신하지 않았다. [구현·검증 기록](../../solutions/architecture/2026-12-21-exercise-workout-symbol-catalog.md) 참조.
 
 
@@ -125,6 +127,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 [T26 새 배지 획득과 T16 개인 기록 실제 화면](actual/badge-reveal-2026-12-12/index.html)에서 캡처 기기·테스트·출처를 확인할 수 있다.
 
 ## 화면 수정 시 갱신
+
+2026-12-22 [운동 리그 참여와 주간 알림 실제 화면](actual/competition-engagement-2026-12-22/index.html)에 Today 참여 및 순위 카드, S01 Game Center 설정·알림 상태, A25 공유 설정, W10 운동 완료 요약의 원본 24장을 등록했다. iPhone 9개, iPad 2개, Duo 접힘·펼침 각 5개 사용자 경로를 통과했다. [캡처 출처 및 기기별 확인 상태](actual/competition-engagement-2026-12-22/manifest.json)에 합성 기록의 테스트와 원본을 기록한다.
 
 2026-12-21 [운동 리그 실제 화면](actual/game-center-competition-2026-12-21/index.html)에 A01, A25–A30의 실제 진입·점수 근거·동의 및 공개 설정·순위와 회차 상태를 등록했다. iPhone 12개 개별 경로 및 최신 7개 재검증, iPad 2개, Duo 접힘·펼침 각각 2개를 확인했다. 친구 대결 동의 전후와 재참여를 iPhone 및 Duo에서 검증했다. Watch H01·H02는 크라운·일반 및 빠른 스와이프로 전체 카드와 운동 시작 복귀를 확인했다. 스와이프 복귀 후 직접 시작으로 운동 세션이 열렸다. 이전 실패 증거도 보존했다. 실제 Game Center 계정 및 타사 HealthKit 실기기 검증은 남아 있다. [캡처 출처](actual/game-center-competition-2026-12-21/manifest.json) · [Duo 활성 패널](actual/game-center-competition-2026-12-21/duo-panels.json)
 

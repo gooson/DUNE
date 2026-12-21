@@ -138,6 +138,7 @@ struct DashboardView: View {
                 ) {
                     DashboardSkeletonView()
                 } else if !hasDashboardMetrics && !viewModel.isLoading {
+                    TodayCompetitionCard()
                     timelineEntry(on: DashboardClock.now(), includesBriefing: true, showsEmptyDashboardState: true)
                     todayQuickActions
                 } else {
@@ -483,6 +484,8 @@ struct DashboardView: View {
             .transition(Self.sectionTransition)
             .staggeredAppear(index: 0)
         }
+
+        TodayCompetitionCard()
 
         timelineEntry(on: DashboardClock.now(), includesBriefing: true)
 

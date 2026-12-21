@@ -63,7 +63,21 @@
       }
     },
     "%@ / 700" : {
-      "extractionState" : "manual"
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ / 700"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ / 700"
+          }
+        }
+      }
     },
     "%@ %@" : {
       "extractionState" : "manual",

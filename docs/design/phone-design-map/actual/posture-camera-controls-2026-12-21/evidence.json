@@ -1,0 +1,285 @@
+{
+  "source_revision": "4f6920938b8be3936040283939c7968a9c59ea5c",
+  "profiles": {
+    "iPhone": "3/3 (버튼 중심·간격과 Watch/리포트, 운동 선택, 앨범 분석·저장)",
+    "iPad": "1/1 (정렬 및 Watch/리포트)",
+    "Duo 접힘": "1/1 (정렬 및 Watch/리포트)",
+    "Duo 펼침": "1/1 (정렬 및 Watch/리포트)"
+  },
+  "selected_tests": 6,
+  "raw_captures": [
+    {
+      "screen_id": "P02",
+      "title": "Watch 연결 안내",
+      "profile": "iPhone 17",
+      "locale": "ko_KR",
+      "device": "iPhone 17-wt-DUNE-ios-910d932b-1ce1-4e55-846c-d91733561f6e-b027228e3a18",
+      "device_id": "BDF76659-DA66-4611-8A85-229342FA662D",
+      "source_revision": "4f6920938b8be3936040283939c7968a9c59ea5c",
+      "test": "ExerciseFormCoachUITests/testPhoneWatchConnectionSheet()",
+      "result": "Test-DUNEUITests-2026.12.21_23-38-47-+0900.xcresult",
+      "capture": "Form Coach iPhone Watch connection_0_AC63D3F3-235A-400A-AF87-1255C46BCCAE.png",
+      "file": "iphone-watch.png",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "sha256": "704303ac436d87a5de9e2455311b6624eefdb19b76bcd73f1b29a66f7ebd118f",
+      "timestamp": 1797864113.216
+    },
+    {
+      "screen_id": "P02",
+      "title": "촬영 조작 배치",
+      "profile": "iPhone 17",
+      "locale": "ko_KR",
+      "device": "iPhone 17-wt-DUNE-ios-910d932b-1ce1-4e55-846c-d91733561f6e-b027228e3a18",
+      "device_id": "BDF76659-DA66-4611-8A85-229342FA662D",
+      "source_revision": "4f6920938b8be3936040283939c7968a9c59ea5c",
+      "test": "ExerciseFormCoachUITests/testPhoneWatchConnectionSheet()",
+      "result": "Test-DUNEUITests-2026.12.21_23-38-47-+0900.xcresult",
+      "capture": "Form Coach aligned camera actions_0_CA875AAC-E456-4E13-9BB7-69833B5CF6DC.png",
+      "file": "iphone-controls.png",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "sha256": "b3a12742ff92041e8d6db521a0e44c81f1d166b2f9e16b7b4ad73d73ae20cfd3",
+      "timestamp": 1797864111.152
+    },
+    {
+      "screen_id": "P02",
+      "title": "Watch 연결 안내",
+      "profile": "iPad Pro 13형 M5",
+      "locale": "ko_KR",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-ios-910d932b-1ce1-4e55-846c-d91733561f6e-b027228e3a18",
+      "device_id": "20DC3423-A2AF-435A-8F8B-FAB78719D49E",
+      "source_revision": "4f6920938b8be3936040283939c7968a9c59ea5c",
+      "test": "ExerciseFormCoachUITests/testPhoneWatchConnectionSheet()",
+      "result": "Test-DUNEUITests-2026.12.21_23-43-30-+0900.xcresult",
+      "capture": "Form Coach iPhone Watch connection_0_43CE6C17-F737-4201-82D2-98A925247A3F.png",
+      "file": "ipad-watch.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "7480bc099dd6df2a4c006730c75d4127a7377f8c658e50f3e1e763dc4a1f79c5",
+      "timestamp": 1797864264.081
+    },
+    {
+      "screen_id": "P02",
+      "title": "촬영 조작 배치",
+      "profile": "iPad Pro 13형 M5",
+      "locale": "ko_KR",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-ios-910d932b-1ce1-4e55-846c-d91733561f6e-b027228e3a18",
+      "device_id": "20DC3423-A2AF-435A-8F8B-FAB78719D49E",
+      "source_revision": "4f6920938b8be3936040283939c7968a9c59ea5c",
+      "test": "ExerciseFormCoachUITests/testPhoneWatchConnectionSheet()",
+      "result": "Test-DUNEUITests-2026.12.21_23-43-30-+0900.xcresult",
+      "capture": "Form Coach aligned camera actions_0_66A2BA19-A4E6-4D87-B8B6-BF9BB923F328.png",
+      "file": "ipad-controls.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "3cd2bd7adc4bf80074c3a853e85bb222049471876c305c2b1b4bbf509358ffcb",
+      "timestamp": 1797864261.611
+    },
+    {
+      "screen_id": "P02",
+      "title": "Watch 연결 안내",
+      "profile": "Duo 접힘",
+      "locale": "ko_KR",
+      "device": "iPhone Duo-wt-DUNE-ios-910d932b-1ce1-4e55-846c-d91733561f6e-b027228e3a18",
+      "device_id": "8F515977-63F0-424C-A89F-4C0A9C5E12DD",
+      "source_revision": "4f6920938b8be3936040283939c7968a9c59ea5c",
+      "test": "ExerciseFormCoachUITests/testPhoneWatchConnectionSheet()",
+      "result": "Test-DUNEUITests-2026.12.21_23-45-52-+0900.xcresult",
+      "capture": "Form Coach iPhone Watch connection_0_C1AF879D-4A27-4D43-9339-90849533A56B.png",
+      "file": "duo-folded-watch.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "0f0ecff508dd37316af43dc5d58eb60b33cb50ce7da7a137c46b89ab5eca9c8a",
+      "timestamp": 1797864403.542
+    },
+    {
+      "screen_id": "P02",
+      "title": "촬영 조작 배치",
+      "profile": "Duo 접힘",
+      "locale": "ko_KR",
+      "device": "iPhone Duo-wt-DUNE-ios-910d932b-1ce1-4e55-846c-d91733561f6e-b027228e3a18",
+      "device_id": "8F515977-63F0-424C-A89F-4C0A9C5E12DD",
+      "source_revision": "4f6920938b8be3936040283939c7968a9c59ea5c",
+      "test": "ExerciseFormCoachUITests/testPhoneWatchConnectionSheet()",
+      "result": "Test-DUNEUITests-2026.12.21_23-45-52-+0900.xcresult",
+      "capture": "Form Coach aligned camera actions_0_FB997B6D-BEDF-4D4D-8BA6-DDB9A2B11157.png",
+      "file": "duo-folded-controls.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "e674c8f7f24a963d72495d26a1a2a05c381786440dfc17e34a83932c85d58b91",
+      "timestamp": 1797864401.404
+    },
+    {
+      "screen_id": "P02",
+      "title": "Watch 연결 안내",
+      "profile": "Duo 펼침",
+      "locale": "ko_KR",
+      "device": "iPhone Duo-wt-DUNE-ios-910d932b-1ce1-4e55-846c-d91733561f6e-b027228e3a18",
+      "device_id": "8F515977-63F0-424C-A89F-4C0A9C5E12DD",
+      "source_revision": "4f6920938b8be3936040283939c7968a9c59ea5c",
+      "test": "ExerciseFormCoachUITests/testPhoneWatchConnectionSheet()",
+      "result": "Test-DUNEUITests-2026.12.21_23-55-27-+0900.xcresult",
+      "capture": "Form Coach iPhone Watch connection_0_2901A570-97E2-4CED-B235-66B32A4F2DB3.png",
+      "file": "duo-unfolded-watch.png",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "sha256": "5abed2006c9fcaba3dc2635105486f481354bfb00cb490be4e382bfa89e497f8",
+      "timestamp": 1797864949.47
+    },
+    {
+      "screen_id": "P02",
+      "title": "촬영 조작 배치",
+      "profile": "Duo 펼침",
+      "locale": "ko_KR",
+      "device": "iPhone Duo-wt-DUNE-ios-910d932b-1ce1-4e55-846c-d91733561f6e-b027228e3a18",
+      "device_id": "8F515977-63F0-424C-A89F-4C0A9C5E12DD",
+      "source_revision": "4f6920938b8be3936040283939c7968a9c59ea5c",
+      "test": "ExerciseFormCoachUITests/testPhoneWatchConnectionSheet()",
+      "result": "Test-DUNEUITests-2026.12.21_23-55-27-+0900.xcresult",
+      "capture": "Form Coach aligned camera actions_0_D2404B41-C35F-414D-ACE9-E7B65A2F91F1.png",
+      "file": "duo-unfolded-controls.png",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "sha256": "b92e88b8e82d103ae3a9f04764640a1784781b5ad3640798ea7ec105570c04fa",
+      "timestamp": 1797864947.766
+    }
+  ],
+  "display_readbacks": {
+    "close-before": {
+      "orientation": {
+        "currentDeviceNonFlatOrientation": "portrait",
+        "currentDeviceOrientation": "portrait",
+        "currentDeviceOrientationLocked": false
+      },
+      "displays": [
+        {
+          "displayId": 1,
+          "name": "LCD",
+          "active": true,
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "currentOrientation": "rot0"
+        },
+        {
+          "displayId": 3,
+          "name": "LCD-1",
+          "active": false,
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "currentOrientation": "rot90"
+        }
+      ]
+    },
+    "close-after": {
+      "orientation": {
+        "currentDeviceNonFlatOrientation": "portrait",
+        "currentDeviceOrientation": "portrait",
+        "currentDeviceOrientationLocked": false
+      },
+      "displays": [
+        {
+          "displayId": 1,
+          "name": "LCD",
+          "active": true,
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "currentOrientation": "rot0"
+        },
+        {
+          "displayId": 3,
+          "name": "LCD-1",
+          "active": false,
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "currentOrientation": "rot90"
+        }
+      ]
+    },
+    "open-before": {
+      "orientation": {
+        "currentDeviceNonFlatOrientation": "landscapeRight",
+        "currentDeviceOrientation": "landscapeRight",
+        "currentDeviceOrientationLocked": false
+      },
+      "displays": [
+        {
+          "displayId": 1,
+          "name": "LCD",
+          "active": false,
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "currentOrientation": "rot0"
+        },
+        {
+          "displayId": 3,
+          "name": "LCD-1",
+          "active": true,
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "currentOrientation": "rot90"
+        }
+      ]
+    },
+    "open-after": {
+      "orientation": {
+        "currentDeviceNonFlatOrientation": "landscapeRight",
+        "currentDeviceOrientation": "landscapeRight",
+        "currentDeviceOrientationLocked": false
+      },
+      "displays": [
+        {
+          "displayId": 1,
+          "name": "LCD",
+          "active": false,
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "currentOrientation": "rot0"
+        },
+        {
+          "displayId": 3,
+          "name": "LCD-1",
+          "active": true,
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "currentOrientation": "rot90"
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "시뮬레이터 카메라 미가용 화면으로 촬영 조작 레이아웃을 검증했다. 실제 카메라 영상과 물리 Watch 연결은 미검증."
+  ]
+}
