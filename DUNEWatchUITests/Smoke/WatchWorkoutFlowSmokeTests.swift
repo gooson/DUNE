@@ -907,6 +907,7 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         for style in ["F5", "M1", "M5", "F1"] {
             selectRunningFeedbackOption(style, in: "watch-running-feedback-voice-style")
             let picker = app.descendants(matching: .any)["watch-running-feedback-voice-style"].firstMatch
+            scrollToRunningFeedbackControl(picker)
             assertRunningFeedbackPicker(picker, contains: style)
 
             let preview = app.buttons["watch-running-feedback-voice-preview"].firstMatch
