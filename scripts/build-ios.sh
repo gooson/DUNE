@@ -21,6 +21,7 @@ LOG_DIR=".xcodebuild"
 LOG_FILE="$LOG_DIR/ios-build.log"
 REGENERATE=1
 ARCHIVE_PATH=""
+ALLOW_PROVISIONING_UPDATES=0
 XCODEBUILD_SETTINGS=(
     CODE_SIGNING_ALLOWED=NO
     CODE_SIGNING_REQUIRED=NO
@@ -47,6 +48,10 @@ while [[ $# -gt 0 ]]; do
             LOG_FILE="$2"
             shift 2
             ;;
+        --allow-provisioning-updates)
+            ALLOW_PROVISIONING_UPDATES=1
+            shift
+            ;;
         --archive-path)
             if [[ $# -lt 2 || -z "$2" || "$2" == -* ]]; then
                 echo "--archive-path requires a new .xcarchive path" >&2
@@ -57,7 +62,7 @@ while [[ $# -gt 0 ]]; do
             ;;
         *)
             echo "Unknown option: $1"
-            echo "Usage: $0 [--no-regen] [--log-file <path>] [--archive-path <path>]"
+            echo "Usage: $0 [--no-regen] [--log-file <path>] [--archive-path <path>] [--allow-provisioning-updates]"
             exit 2
             ;;
     esac
@@ -65,6 +70,11 @@ done
 
 if [[ -n "$ARCHIVE_PATH" && ( "$ARCHIVE_PATH" != *.xcarchive || -e "$ARCHIVE_PATH" || -L "$ARCHIVE_PATH" ) ]]; then
     echo "Choose a new path ending in .xcarchive: $ARCHIVE_PATH" >&2
+    exit 2
+fi
+
+if [[ "$ALLOW_PROVISIONING_UPDATES" -eq 1 && -z "$ARCHIVE_PATH" ]]; then
+    echo "--allow-provisioning-updates requires --archive-path" >&2
     exit 2
 fi
 
@@ -92,6 +102,9 @@ build_cmd=(
     -derivedDataPath "$DERIVED_DATA_DIR"
     ${XCODEBUILD_RESOURCE_ARGS[@]+"${XCODEBUILD_RESOURCE_ARGS[@]}"}
 )
+if [[ "$ALLOW_PROVISIONING_UPDATES" -eq 1 ]]; then
+    build_cmd+=(-allowProvisioningUpdates)
+fi
 build_cmd+=("${XCODEBUILD_ACTION[@]}")
 
 if "${build_cmd[@]}" >"$LOG_FILE" 2>&1; then

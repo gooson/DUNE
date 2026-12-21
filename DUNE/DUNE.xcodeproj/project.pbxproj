@@ -842,6 +842,7 @@
 		6E3E1A91E785446F84790BBB /* NotificationInboxItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91943711B69E65E3D7576E0B /* NotificationInboxItem.swift */; };
 		6E8AA4AF237BA97313FB7A06 /* WeeklyStatsDetailViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD716AF5EEB04AC8E6DDD5B2 /* WeeklyStatsDetailViewModelTests.swift */; };
 		6EBCD087AA218888098D2A63 /* CalculateTodayEnergyUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01A16BACDACECD2A07B3D135 /* CalculateTodayEnergyUseCase.swift */; };
+		6EC2EF9D4EB639F628B2F6B6 /* GameKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CE04BB7F98A8F28436968DE2 /* GameKit.framework */; };
 		6F5E9ED640078C33C4DAFF6D /* MuscleFatigueStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2153DAB8E4EC88DC523B28ED /* MuscleFatigueStateTests.swift */; };
 		6FD220A10C7F1955BB5AFAD6 /* WellnessHeroCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46042A019450D3D3F1655E11 /* WellnessHeroCard.swift */; };
 		6FEDF2B38A9D38E920585AF3 /* WeatherSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B133F87C97D09195B9E69EC6 /* WeatherSnapshot.swift */; };
@@ -3596,6 +3597,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6EC2EF9D4EB639F628B2F6B6 /* GameKit.framework in Frameworks */,
 				78B37533AB93243EE9D5C9CF /* HealthKit.framework in Frameworks */,
 				BF772201BE0E7A0681D456C2 /* WatchConnectivity.framework in Frameworks */,
 				D442C330542CB1BE5E12D2A6 /* CoreMotion.framework in Frameworks */,
@@ -8579,7 +8581,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = ../DUNEWidget/Resources/DUNEWidget.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 4GWU9QB2JZ;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ../DUNEWidget/Resources/Info.plist;
@@ -8608,7 +8610,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Resources/DUNE.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Resources/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = DUNE;
@@ -8693,7 +8695,7 @@
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ../DUNEWatch/WidgetExtension/Resources/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = DUNE;
@@ -8832,7 +8834,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = ../DUNEWatch/DUNEWatch.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 4GWU9QB2JZ;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ../DUNEWatch/Resources/Info.plist;
@@ -8859,7 +8861,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_IDENTITY = "Apple Development";
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 4GWU9QB2JZ;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ../DUNEVisionWidgets/Resources/Info.plist;
@@ -8885,7 +8887,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = ../DUNEWatch/DUNEWatch.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 4GWU9QB2JZ;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ../DUNEWatch/Resources/Info.plist;
@@ -8914,7 +8916,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = VisionAppIcon;
 				CODE_SIGN_ENTITLEMENTS = ../DUNEVision/Resources/DUNEVision.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 4GWU9QB2JZ;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ../DUNEVision/Resources/Info.plist;
@@ -9035,7 +9037,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = VisionAppIcon;
 				CODE_SIGN_ENTITLEMENTS = ../DUNEVision/Resources/DUNEVision.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 4GWU9QB2JZ;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ../DUNEVision/Resources/Info.plist;
@@ -9064,7 +9066,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_IDENTITY = "Apple Development";
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 4GWU9QB2JZ;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ../DUNEVisionWidgets/Resources/Info.plist;
@@ -9089,7 +9091,7 @@
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ../DUNEWatch/WidgetExtension/Resources/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = DUNE;
@@ -9111,7 +9113,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = ../DUNEWidget/Resources/DUNEWidget.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 4GWU9QB2JZ;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ../DUNEWidget/Resources/Info.plist;
@@ -9158,7 +9160,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Resources/DUNE.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Resources/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = DUNE;

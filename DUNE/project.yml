@@ -204,7 +204,7 @@ targets:
         CODE_SIGN_ENTITLEMENTS: Resources/DUNE.entitlements
         PRODUCT_BUNDLE_IDENTIFIER: com.raftel.dailve
         PRODUCT_NAME: DUNE
-        CURRENT_PROJECT_VERSION: &currentProjectVersion "2"
+        CURRENT_PROJECT_VERSION: &currentProjectVersion "3"
         MARKETING_VERSION: &marketingVersion "1.3.0"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: "AppIcon-ocean-desertWarm AppIcon-flow-desertWarm"
@@ -358,6 +358,7 @@ targets:
       path: ../DUNEWatch/DUNEWatch.entitlements
       properties:
         com.apple.developer.usernotifications.time-sensitive: true
+        com.apple.developer.game-center: true
         com.apple.developer.healthkit: true
         com.apple.developer.healthkit.access: []
         com.apple.developer.icloud-container-identifiers:
@@ -365,6 +366,7 @@ targets:
         com.apple.developer.icloud-services:
           - CloudKit
     dependencies:
+      - sdk: GameKit.framework
       - sdk: HealthKit.framework
       - sdk: WatchConnectivity.framework
       - sdk: CoreMotion.framework
