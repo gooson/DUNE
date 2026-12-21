@@ -198,6 +198,7 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         let date = app.switches["share-image-date"].firstMatch
         XCTAssertTrue(date.waitForExistence(timeout: 5))
         let previousDateValue = date.value as? String
+        XCTAssertEqual(previousDateValue, "1")
         let scroll = app.scrollViews["share-image-sheet"].firstMatch
         XCTAssertTrue(app.revealFullyVisible("share-image-date", in: scroll))
         date.tap()
@@ -216,15 +217,16 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         navigateToLife()
         openCollection(from: "life-seasonal-missions")
         tap("badge-collection-share")
-        assertSharePreview(named: "badge-collection-qr-off")
+        assertSharePreview(named: "badge-collection-qr-on")
         let qr = app.switches["share-image-qr"].firstMatch
         XCTAssertTrue(qr.waitForExistence(timeout: 5))
-        XCTAssertEqual(qr.value as? String, "0")
+        XCTAssertEqual(qr.value as? String, "1")
+        XCTAssertEqual(app.switches["share-image-date"].firstMatch.value as? String, "1")
         let scroll = app.scrollViews["share-image-sheet"].firstMatch
         XCTAssertTrue(app.revealFullyVisible("share-image-qr", in: scroll))
         qr.tap()
-        XCTAssertEqual(qr.value as? String, "1")
-        assertSharePreview(named: "badge-collection-qr-on")
+        XCTAssertEqual(qr.value as? String, "0")
+        assertSharePreview(named: "badge-collection-qr-off")
         closeSharePreview()
     }
 

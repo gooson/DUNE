@@ -151,11 +151,11 @@ struct HeroSharePreview: View {
     @State private var theme: AppTheme
     @State private var appearance: Appearance
     @State private var format: HeroShareFormat = .feed
-    @State private var showsDate = false
-    @State private var showsEventTimes = false
-    @State private var showsNames = false
-    @State private var showsSources = false
-    @State private var showsQR = false
+    @State private var showsDate = true
+    @State private var showsEventTimes = true
+    @State private var showsNames = true
+    @State private var showsSources = true
+    @State private var showsQR = true
     @State private var retry = 0
     @State private var result: Result?
     @State private var linkCopied = false
