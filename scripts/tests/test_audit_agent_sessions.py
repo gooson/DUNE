@@ -586,6 +586,8 @@ class AuditAgentSessionsTests(unittest.TestCase):
                           output("broken-id"), end_marker]),
             ("over-limit", [start_marker, call("over-id", arguments=json.dumps({"message": "x" * 500, "task_name": "task"})),
                             output("over-id"), end_marker]),
+            ("crossed-start", [start_marker, call("cross-id"), output("cross-id")]),
+            ("crossed-end", [end_marker]),
         ]
         events = [codex_event(when, "session_meta", {"id": "review"})]
         for index, (turn, items) in enumerate(cases):
@@ -593,19 +595,18 @@ class AuditAgentSessionsTests(unittest.TestCase):
             events.append(codex_event(time, "event_msg", {"type": "task_started", "turn_id": turn,
                 "turn_attribution": {"turn_trigger": "guardian_review", "parent_turn_id": "origin"}}))
             events.extend(codex_event(time, "response_item", item) for item in items)
-            events.extend([
-                codex_event(time, "token_usage_record", {"turn_id": turn, "response_id": f"r-{index}",
-                    "usage": {"input_tokens": 20, "cached_input_tokens": 15, "output_tokens": 2}}),
-                codex_event(time, "event_msg", {"type": "task_complete", "turn_id": turn}),
-            ])
+            events.append(codex_event(time, "token_usage_record", {"turn_id": turn, "response_id": f"r-{index}",
+                "usage": {"input_tokens": 20, "cached_input_tokens": 15, "output_tokens": 2}}))
+            if turn != "crossed-start":
+                events.append(codex_event(time, "event_msg", {"type": "task_complete", "turn_id": turn}))
         write_lines(self.codex / "sessions/review.jsonl", events)
         write_lines(self.codex / "archived_sessions/review.jsonl", events)
         with mock.patch.object(audit_module, "NATIVE_APPROVAL_ARGUMENT_LIMIT", 400):
             workflow = self.audit()["workflow"]
         counts = workflow["approval_requests_by_project"]["DUNE"]
-        self.assertEqual(counts["requests_observed"], 10)
+        self.assertEqual(counts["requests_observed"], 12)
         self.assertEqual(counts["parsed_requests"], 3)
-        self.assertEqual(counts["unparsed_requests"], 5)
+        self.assertEqual(counts["unparsed_requests"], 7)
         self.assertEqual(counts["conflicting_requests"], 2)
         self.assertEqual(counts["repeat_candidate_requests"], 1)
         self.assertEqual(counts["parsed_review_fresh_tokens"], 21)

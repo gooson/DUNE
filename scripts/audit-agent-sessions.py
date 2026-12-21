@@ -446,6 +446,7 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
     approval_starts: dict[tuple[str, str], datetime] = {}
     approval_parent_links: dict[tuple[str, str], set[str]] = defaultdict(set)
     approval_observations: dict[tuple[str, str], dict[tuple[str, bytes | None, str | None], datetime]] = defaultdict(dict)
+
     def record_approval(review: tuple[str, str], when: datetime, observation: tuple[str, bytes | None, str | None]) -> None:
         observed = approval_observations[review]
         observed[observation] = min(when, observed.get(observation, when))
@@ -527,6 +528,8 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                     if (provider == "codex" and kind == "response_item" and row["role"] == "guardian"
                             and approval_observation(payload) is not None):
                         coverage["untimed_approval_request_messages"] += 1
+                    if native_pending and kind == "response_item":
+                        native_pending.conflict = True
                     continue
                 current = in_window(when, start, end)
                 first_observed = min(first_observed, when) if first_observed is not None else when
@@ -535,9 +538,10 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                 if current and row["first_line"] is None:
                     row["first_line"] = line_no
                 if provider == "codex":
-                    if native_pending and ((kind in {"turn_context", "event_msg"}
-                                            and identifier(payload.get("turn_id")) not in {None, native_pending.review[1]})
-                                           or (kind == "event_msg" and payload.get("type") in {"task_complete", "turn_aborted"})):
+                    if native_pending and (kind == "session_meta"
+                                           or (kind in {"turn_context", "event_msg"} and identifier(payload.get("turn_id"))
+                                               not in {None, native_pending.review[1]})
+                                           or (kind == "event_msg" and payload.get("type") in {"task_started", "task_complete", "turn_aborted"})):
                         record_approval(native_pending.review, native_pending.when, native_pending.observation(closed=False))
                         native_pending = None
                     if kind == "event_msg" and payload.get("type") in ("task_started", "task_complete", "turn_aborted"):
