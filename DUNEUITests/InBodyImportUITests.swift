@@ -5,6 +5,9 @@
 final class InBodyImportUITests: UITestBaseCase {
     override var initialTabSelectionArgument: String? { "wellness" }
     override var additionalLaunchArguments: [String] {
+        if name.contains("testKorean") {
+            return ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR", "--ui-test-theme", "redBreath", "--ui-test-style", "dark"]
+        }
         var arguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         if name.contains("testFixtureImportReviewSaveDetailAndHistory") || name.contains("testSameReportReimportFillsMissingAssessment") {
             arguments.append("--uitest-inbody-import")
@@ -25,11 +28,110 @@ final class InBodyImportUITests: UITestBaseCase {
         waitForElement("wellness-menu-inbody-import").tap()
         XCTAssertTrue(waitForElement("inbody-import-screen").exists)
         XCTAssertFalse(element("inbody-review-continue").exists, "Source choices open their destinations directly")
-        for identifier in ["camera", "photo", "pdf", "manual"] {
+        for identifier in ["camera", "photo", "pdf", "csv", "manual"] {
             let control = waitForElement("inbody-import-\(identifier)")
             XCTAssertTrue(control.isEnabled)
             XCTAssertGreaterThanOrEqual(control.frame.height, 44)
         }
+    }
+
+    func testKoreanNavigationAndManualButtons() {
+        openSourceChoices()
+        addScreenshotAttachment(named: "inbody-korean-input-choices")
+        waitForElement("inbody-import-manual").tap()
+        XCTAssertTrue(waitForElement("inbody-review-screen").exists)
+        let back = waitForElement("inbody-import-back")
+        XCTAssertEqual(back.label, "돌아가기")
+        XCTAssertLessThan(back.frame.midY, app.frame.height * 0.25)
+        addScreenshotAttachment(named: "inbody-korean-review-back")
+        back.tap()
+        XCTAssertTrue(waitForElement("inbody-import-screen").exists)
+        waitForElement("inbody-import-back").tap()
+        XCTAssertTrue(element("inbody-import-screen").waitForNonExistence(timeout: 10))
+
+        waitForElement("wellness-toolbar-add").tap()
+        waitForElement(AXID.wellnessMenuBodyRecord).tap()
+        XCTAssertTrue(waitForElement(AXID.bodyFormScreen).exists)
+        let cancel = waitForElement(AXID.bodyFormCancel)
+        let save = waitForElement(AXID.bodyFormSave)
+        XCTAssertEqual(cancel.label, "취소")
+        XCTAssertLessThan(cancel.frame.midY, app.frame.height * 0.25)
+        XCTAssertGreaterThan(save.frame.width, app.frame.width * 0.80)
+        XCTAssertGreaterThan(save.frame.midY, app.frame.height * 0.75)
+        XCTAssertFalse(save.isEnabled)
+        addScreenshotAttachment(named: "body-korean-manual-empty")
+        XCTAssertTrue(app.fillTextInput(AXID.bodyFormWeight, with: "72.5"))
+        let done = element("body-form-keyboard-done")
+        if done.isHittable { done.tap() }
+        XCTAssertTrue(save.isEnabled)
+        addScreenshotAttachment(named: "body-korean-manual-save-enabled")
+        save.tap()
+        XCTAssertTrue(element(AXID.bodyFormScreen).waitForNonExistence(timeout: 10))
+        waitForElement("wellness-toolbar-add").tap()
+        waitForElement(AXID.wellnessMenuBodyRecord).tap()
+        waitForElement(AXID.bodyFormCancel).tap()
+        XCTAssertTrue(element(AXID.bodyFormScreen).waitForNonExistence(timeout: 10))
+    }
+
+    private func chooseCSV(_ name: String) throws {
+        waitForElement("inbody-import-csv").tap()
+        let pickerTitle = app.descendants(matching: .any).matching(NSPredicate(format: "label IN %@", ["Browse", "Recents", "둘러보기", "최근 항목", "찾아보기", "파일"])).firstMatch
+        XCTAssertTrue(pickerTitle.waitForExistence(timeout: 10), "The native Files picker must open")
+        let file = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH[c] %@", name)).firstMatch
+        if !file.waitForExistence(timeout: 4) {
+            let browse = app.buttons.matching(NSPredicate(format: "label IN %@", ["Browse", "둘러보기", "찾아보기"])).firstMatch
+            if browse.isHittable { browse.tap() }
+            let local = app.descendants(matching: .any).matching(NSPredicate(format: "label IN %@", ["On My iPhone", "On My iPad", "나의 iPhone", "나의 iPad"])).firstMatch
+            if local.isHittable { local.tap() }
+        }
+        guard file.waitForExistence(timeout: 8) else {
+            throw XCTSkip("Seed scripts/fixtures/inbody-csv into the dedicated simulator's Files provider before running this workflow")
+        }
+        addScreenshotAttachment(named: "inbody-native-csv-picker-\(name.suffix(1))")
+        file.tap()
+        XCTAssertTrue(waitForElement("inbody-csv-review-screen", timeout: 15).exists)
+    }
+
+    private func assertCount(_ identifier: String, equals count: Int) {
+        let control = waitForElement(identifier)
+        let text = String(count)
+        XCTAssertTrue(control.label.contains(text) || (control.value as? String) == text || control.staticTexts[text].exists,
+                      "\(identifier) should contain \(count)")
+    }
+
+    func testKoreanCSVImportAndOverwrite() throws {
+        openSourceChoices()
+        try chooseCSV("DUNE InBody CSV A")
+        assertCount("inbody-csv-total", equals: 2)
+        assertCount("inbody-csv-selected", equals: 2)
+        waitForElement("inbody-csv-row-1").tap()
+        assertCount("inbody-csv-selected", equals: 1)
+        waitForElement("inbody-csv-row-1").tap()
+        assertCount("inbody-csv-selected", equals: 2)
+        addScreenshotAttachment(named: "inbody-csv-review-multiple")
+        waitForElement("inbody-review-continue").tap()
+        waitForElement("inbody-review-save").tap()
+        XCTAssertTrue(element("inbody-csv-review-screen").waitForNonExistence(timeout: 10))
+        XCTAssertTrue(revealFully("wellness-inbody-latest").exists)
+        revealFully("wellness-import-inbody").tap()
+        try chooseCSV("DUNE InBody CSV B")
+        XCTAssertTrue(waitForElement("inbody-csv-row-0").label.contains("기존 기록 덮어쓰기"))
+        addScreenshotAttachment(named: "inbody-csv-review-overwrite")
+        waitForElement("inbody-review-continue").tap()
+        assertCount("inbody-csv-overwrite-count", equals: 1)
+        assertCount("inbody-save-count", equals: 1)
+        addScreenshotAttachment(named: "inbody-csv-overwrite-destination")
+        waitForElement("inbody-review-save").tap()
+        XCTAssertTrue(revealFully("wellness-inbody-latest").exists)
+        XCTAssertTrue(waitForElement("wellness-inbody-receipt").label.contains("인바디 기록 1건 갱신"))
+        revealFully("wellness-link-bodyhistory").tap()
+        XCTAssertTrue(waitForElement("body-history-detail-screen").exists)
+        XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "body-history-inbody-row").count, 3)
+        addScreenshotAttachment(named: "inbody-csv-unified-history")
+        waitForElement("body-history-inbody-row").tap()
+        XCTAssertTrue(waitForElement("inbody-detail-screen").exists)
+        XCTAssertTrue(app.staticTexts["72.3 kg"].exists)
+        addScreenshotAttachment(named: "inbody-csv-updated-detail")
     }
 
     func testSourceChooserManualEntryAndVisibleValidation() {
