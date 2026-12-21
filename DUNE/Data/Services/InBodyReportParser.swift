@@ -80,48 +80,143 @@ struct InBodyReportParser: Sendable {
         }
         var records = parse(pageRows)
         if let current = records.first, !current.isHistorical {
-            parseGradeDiagrams(lines, into: &records[0])
+            applyDiagramGrades(boxes: ordered, to: &records[0])
         }
         return records
     }
 
-    // On paired diagrams, the printed left/right labels determine orientation.
-    // Do not silently mirror either map, or shift cells over an unreadable grade.
-    private func parseGradeDiagrams(_ lines: [[Box]], into result: inout InBodyMeasurement) {
-        guard let header = lines.firstIndex(where: { line in
-            line.contains { box in
-                box.bounds.minX > 0.25 && Self.normalize(box.text).contains(/부위별\s*(체)?지방|segmental fat|部位別脂肪|节段脂肪/)
-            }
-        }) else { return }
-        let diagram = lines.dropFirst(header + 1).prefix(while: { line in
-            guard let top = lines[header].first, let row = line.first else { return false }
-            return top.bounds.midY - row.bounds.midY < 0.23
-        })
-        let gradeRows = diagram.map { line in
-            line.filter { Self.grade(Self.normalize($0.text)) != nil }
-        }.filter { !$0.isEmpty }
-        guard gradeRows.map(\.count) == [4, 2, 4] else { return }
-        let sides = diagram.flatMap { $0 }.compactMap { box -> Bool? in
-            let label = Self.normalize(box.text)
-            if label.contains(/왼|left|左/) { return true }
-            if label.contains(/오른|right|右/) { return false }
-            return nil
+    private struct DiagramPanels {
+        let muscle: CGRect
+        let fat: CGRect
+    }
+
+    private static func diagramPanels(_ boxes: [Box]) -> DiagramPanels? {
+        let muscleHeaders = boxes.filter {
+            Self.normalize($0.text).contains(/부위별\s*근육|segmental (lean|muscle)|部位別筋肉|节段肌肉/)
         }
-        guard sides.count == 4, sides[0] != sides[1], sides[2] != sides[3] else { return }
-        for index in 0..<2 {
-            let offset = index * 2
-            let left = offset + (sides[offset] ? 0 : 1)
-            let right = offset + (sides[offset] ? 1 : 0)
-            let cells: [InBodyRegion: Box] = [
-                .leftArm: gradeRows[0][left], .rightArm: gradeRows[0][right],
-                .trunk: gradeRows[1][index],
-                .leftLeg: gradeRows[2][left], .rightLeg: gradeRows[2][right]
-            ]
-            for (region, cell) in cells where cell.confidence >= 0.6 {
-                let grade = Self.grade(Self.normalize(cell.text))
-                if index == 0 { result.muscleGrades[region] = grade }
-                else { result.fatGrades[region] = grade }
+        let fatHeaders = boxes.filter {
+            Self.normalize($0.text).contains(/부위별\s*(체)?지방|segmental fat|部位別脂肪|节段脂肪/)
+        }
+        for muscle in muscleHeaders {
+            guard let fat = fatHeaders.first(where: {
+                $0.bounds.minX > muscle.bounds.minX + 0.12 &&
+                abs($0.bounds.midY - muscle.bounds.midY) < 0.035
+            }) else { continue }
+            let spacing = fat.bounds.minX - muscle.bounds.minX
+            let left = max(0, muscle.bounds.minX - spacing * 0.22)
+            let split = fat.bounds.minX - spacing * 0.12
+            let right = min(1, fat.bounds.minX + spacing)
+            let top = min(1, max(muscle.bounds.maxY, fat.bounds.maxY) + 0.012)
+            let bottom = max(0, min(muscle.bounds.midY, fat.bounds.midY) - 0.23)
+            return DiagramPanels(
+                muscle: CGRect(x: left, y: bottom, width: split - left, height: top - bottom),
+                fat: CGRect(x: split, y: bottom, width: right - split, height: top - bottom)
+            )
+        }
+        return nil
+    }
+
+    func diagramBounds(boxes: [Box]) -> CGRect? {
+        guard let panels = Self.diagramPanels(boxes) else { return nil }
+        return panels.muscle.union(panels.fat)
+    }
+
+    // Printed side markers fix the orientation of each diagram. Assign cells
+    // independently using their positions; missing cells must not shift the map.
+    func applyDiagramGrades(boxes: [Box], to result: inout InBodyMeasurement) {
+        guard let panels = Self.diagramPanels(boxes) else { return }
+        for (panel, muscle) in [(panels.muscle, true), (panels.fat, false)] {
+            let cells = boxes.filter { panel.contains(CGPoint(x: $0.bounds.midX, y: $0.bounds.midY)) }
+            let sides = cells.compactMap { box -> (Box, Bool)? in
+                let label = Self.normalize(box.text).trimmingCharacters(in: .whitespacesAndNewlines)
+                if label.wholeMatch(of: /왼(쪽)?|left|左/) != nil { return (box, true) }
+                if label.wholeMatch(of: /오른(쪽)?|right|右/) != nil { return (box, false) }
+                return nil
             }
+            guard let left = sides.min(by: { $0.0.bounds.midX < $1.0.bounds.midX }),
+                  let right = sides.max(by: { $0.0.bounds.midX < $1.0.bounds.midX }),
+                  left.1 != right.1,
+                  right.0.bounds.midX - left.0.bounds.midX > panel.width * 0.45,
+                  abs(left.0.bounds.midY - right.0.bounds.midY) < 0.035 else { continue }
+            let centerX = (left.0.bounds.midX + right.0.bounds.midX) / 2
+            let centerY = (left.0.bounds.midY + right.0.bounds.midY) / 2
+            let span = right.0.bounds.midX - left.0.bounds.midX
+            var candidates: [InBodyRegion: Set<InBodyGrade>] = [:]
+            for cell in cells where cell.confidence >= 0.6 {
+                let label = Self.normalize(cell.text).trimmingCharacters(in: .whitespacesAndNewlines)
+                guard let grade = Self.diagramGrade(label) else { continue }
+                let dx = cell.bounds.midX - centerX
+                let dy = cell.bounds.midY - centerY
+                let region: InBodyRegion
+                if abs(dy) <= 0.018 {
+                    guard abs(dx) <= span * 0.25 else { continue }
+                    region = .trunk
+                } else {
+                    guard abs(dx) >= span * 0.12, abs(dx) <= span * 0.59, abs(dy) <= 0.12 else { continue }
+                    let leftSide = dx < 0 ? left.1 : right.1
+                    region = dy > 0 ? (leftSide ? .leftArm : .rightArm) : (leftSide ? .leftLeg : .rightLeg)
+                }
+                candidates[region, default: []].insert(grade)
+            }
+            for (region, grades) in candidates where grades.count == 1 {
+                if muscle { result.muscleGrades[region] = grades.first }
+                else { result.fatGrades[region] = grades.first }
+            }
+        }
+    }
+
+    private static func diagramGrade(_ text: String) -> InBodyGrade? {
+        guard text.wholeMatch(of: /표준\s*(이하|미만|이상|초과)?|정상|부족|과다|under|below|low|over|above|high|standard|normal|標準|标准|正常|低い|少ない|偏低|低于标准|高い|多い|偏高|高于标准/) != nil
+        else { return nil }
+        return grade(text)
+    }
+
+    struct ObesityAssessment {
+        let bounds: CGRect
+        let bmi: CGRect
+        let bodyFat: CGRect
+        let prefersKorean: Bool
+    }
+
+    func obesityAssessment(boxes: [Box]) -> ObesityAssessment? {
+        guard let heading = boxes.first(where: {
+            Self.normalize($0.text).contains(/비만\s*평가|obesity evaluation|肥満評価|肥胖评估|肥胖評估/)
+        }) else { return nil }
+        let options = boxes.filter {
+            $0.bounds.minX >= heading.bounds.minX - 0.025 &&
+            $0.bounds.minX < heading.bounds.minX + 0.10 &&
+            $0.bounds.midY < heading.bounds.midY &&
+            heading.bounds.midY - $0.bounds.midY < 0.10
+        }
+        guard let bmi = options.first(where: {
+            Self.normalize($0.text).wholeMatch(of: /bmi/) != nil
+        }), let fat = options.first(where: {
+            Self.normalize($0.text).wholeMatch(of: /체지방률|percent\s*body\s*fat|body\s*fat\s*percentage|体脂肪率|体脂率|體脂率/) != nil
+        }), bmi.bounds.midY > fat.bounds.midY else { return nil }
+        let left = max(0, heading.bounds.minX - 0.015)
+        let bottom = max(0, fat.bounds.minY - 0.016)
+        let top = min(1, heading.bounds.maxY + 0.012)
+        return ObesityAssessment(
+            bounds: CGRect(x: left, y: bottom, width: 1 - left, height: top - bottom),
+            bmi: bmi.bounds, bodyFat: fat.bounds,
+            prefersKorean: heading.text.contains(/비만/)
+        )
+    }
+
+    static func obesityOptions(in text: String) -> [(Range<String.Index>, InBodyGrade)] {
+        text.matches(of: /(?i)심한\s*과체중|경도\s*비만|저체중|과체중|표준|정상|비만|severely\s*overweight|underweight|overweight|obese|obesity|standard|normal|低体重|標準|肥満|低體重|正常|超重|肥胖/).map { match in
+            let label = normalize(String(match.0))
+            let value: InBodyGrade
+            if label.contains(/저체중|underweight|低体重|低體重/) { value = .below }
+            else if label.contains(/표준|정상|standard|normal|標準|正常/) { value = .standard }
+            else { value = .above }
+            return (match.range, value)
+        }
+    }
+
+    func hasAssessmentSections(text: String) -> Bool {
+        text.prefix(64_000).split(whereSeparator: \.isNewline).contains {
+            Self.normalize(String($0)).contains(/부위별\s*(근육|체?지방)|segmental (lean|muscle|fat)|비만\s*평가|obesity evaluation|部位別(筋肉|脂肪)|节段(肌肉|脂肪)/)
         }
     }
 
@@ -171,7 +266,7 @@ struct InBodyReportParser: Sendable {
             }
 
             for (metric, field) in fields {
-                if !row.uncertain, let grade = Self.grade(field) {
+                if !row.uncertain, Self.obesityOptions(in: text).count <= 1, let grade = Self.grade(field) {
                     if metric == .bodyMassIndex { result.bmiGrade = grade }
                     if metric == .bodyFatPercentage { result.bodyFatGrade = grade }
                 }

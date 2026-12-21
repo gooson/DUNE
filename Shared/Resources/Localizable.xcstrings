@@ -994,6 +994,16 @@
         }
       }
     },
+    "%@ kHz · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ kHz · %2$@"
+          }
+        }
+      }
+    },
     "%@ kilocalories" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1304,6 +1314,16 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ of %2$@ days"
+          }
+        }
+      }
+    },
+    "%@ of %@ earned" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@ earned"
           }
         }
       }
@@ -25748,19 +25768,19 @@
         }
       }
     },
-    "Diagnostics is available in verified TestFlight builds." : {
+    "Diagnostics is available in Debug and verified TestFlight builds." : {
       "extractionState" : "manual",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "診断は確認済みのTestFlightビルドで利用できます。"
+            "value" : "診断はDebugビルドと確認済みのTestFlightビルドで利用できます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "진단은 확인된 TestFlight 빌드에서 사용할 수 있어요."
+            "value" : "진단은 Debug 빌드와 확인된 TestFlight 빌드에서 사용할 수 있어요."
           }
         }
       }
@@ -28797,6 +28817,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "0보다 큰 값을 입력하세요"
+          }
+        }
+      }
+    },
+    "Enter at least one measurement." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter at least one measurement."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定値を1つ以上入力してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정값을 한 개 이상 입력해 주세요."
           }
         }
       }
@@ -69058,6 +69101,9 @@
           }
         }
       }
+    },
+    "Saved tests: %@" : {
+
     },
     "Saved tests: %lld" : {
       "extractionState" : "manual",

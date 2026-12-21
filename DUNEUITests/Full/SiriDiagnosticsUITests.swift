@@ -7,14 +7,19 @@ final class SiriDiagnosticsUITests: SeededUITestBaseCase {
          "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
     }
 
-    func testOrdinaryUITestLaunchHidesDiagnostics() {
+    func testOrdinaryDebugLaunchShowsDiagnostics() {
         var configuration = launchConfiguration
         configuration.additionalArguments.removeAll { $0 == "--uitesting-siri-diagnostics" }
         launchApp(with: configuration)
         navigateToSettings()
         XCTAssertTrue(app.descendants(matching: .any)["settings-hub-home"].firstMatch.waitForExistence(timeout: 8))
-        XCTAssertFalse(app.descendants(matching: .any)["settings-hub-diagnostics"].firstMatch.exists,
-                       "An ordinary UI test launch must not expose the TestFlight diagnostic")
+        let entry = element("settings-hub-diagnostics")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("settings-hub-diagnostics", maxSwipes: 8))
+        XCTAssertTrue(entry.exists, "A Debug build must expose diagnostics without a fixture launch argument")
+        addScreenshotAttachment(named: "S01 development diagnostics entry")
+        entry.auditTap()
+        XCTAssertTrue(element("diagnostics-target").waitForExistence(timeout: 8))
+        XCTAssertTrue(element("diagnostics-status").exists)
     }
 
     func testFixtureOpensDiagnosticsAndCapturesSettingsAndDetail() {

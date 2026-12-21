@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>인바디 입력 제어 · DUNE 실제 화면</title>
+<style>
+:root{color-scheme:light dark;font:16px/1.55 system-ui;background:light-dark(#f8f4ee,#171412);color:light-dark(#2e251e,#f5eade)}
+main{max-width:1240px;margin:auto;padding:clamp(16px,4vw,44px)}a{color:inherit}
+.captures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
+figure{margin:0}img{display:block;width:100%;border-radius:16px;max-height:730px;object-fit:contain;object-position:top}figcaption{margin-top:.5rem}
+</style>
+<main>
+<a href="../index.html">통합 실제 화면 디자인맵</a>
+<h1>인바디 입력 버튼과 저장</h1>
+<p>H20 · iPhone 18 Pro Max, iOS 27.3 시뮬레이터의 실제 UI 테스트 캡처. 입력 방식은 바로 열리고 검토부터 하단에 50pt 버튼을 표시한다.</p>
+<p><a href="evidence.json">검증 결과 및 촬영 출처</a> · <a href="../inbody-report-import-2026-12-19/index.html">이전 전체 흐름</a></p>
+<h2>입력과 인식</h2>
+<div class="captures">
+<figure><a href="inbody-source-choices-active.png"><img src="inbody-source-choices-active.png" alt="네 가지 입력 방식"></a><figcaption>입력 선택</figcaption></figure>
+<figure><a href="inbody-camera-unavailable-feedback.png"><img src="inbody-camera-unavailable-feedback.png" alt="카메라 미지원 안내"></a><figcaption>시뮬레이터 카메라 안내</figcaption></figure>
+<figure><a href="inbody-native-photo-picker.png"><img src="inbody-native-photo-picker.png" alt="시스템 사진 선택"></a><figcaption>사진 선택기</figcaption></figure>
+<figure><a href="inbody-native-photo-selection-result.png"><img src="inbody-native-photo-selection-result.png" alt="사진 인식 결과"></a><figcaption>선택한 사진의 인식 결과</figcaption></figure>
+<figure><a href="inbody-native-pdf-picker.png"><img src="inbody-native-pdf-picker.png" alt="시스템 파일 선택"></a><figcaption>PDF 선택기</figcaption></figure>
+<figure><a href="inbody-native-pdf-recognized.png"><img src="inbody-native-pdf-recognized.png" alt="PDF 인식 결과"></a><figcaption>PDF 인식 결과</figcaption></figure>
+</div>
+<h2>검토, 검증과 저장</h2>
+<div class="captures">
+<figure><a href="inbody-review-measurements.png"><img src="inbody-review-measurements.png" alt="측정값 검토"></a><figcaption>측정값 검토</figcaption></figure>
+<figure><a href="inbody-validation-visible-near-continue.png"><img src="inbody-validation-visible-near-continue.png" alt="측정값 미입력 안내"></a><figcaption>미입력 안내</figcaption></figure>
+<figure><a href="inbody-past-selection.png"><img src="inbody-past-selection.png" alt="이전 기록 선택"></a><figcaption>이전 기록 선택</figcaption></figure>
+<figure><a href="inbody-save-destination.png"><img src="inbody-save-destination.png" alt="기록 저장 위치"></a><figcaption>저장 위치</figcaption></figure>
+<figure><a href="inbody-manual-save-destination.png"><img src="inbody-manual-save-destination.png" alt="직접 입력 저장"></a><figcaption>직접 입력 저장</figcaption></figure>
+</div></main></html>

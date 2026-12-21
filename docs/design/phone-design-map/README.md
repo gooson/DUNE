@@ -110,6 +110,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-21 [인바디 입력 버튼과 검토·저장 화면](actual/inbody-input-actions-2026-12-21/index.html)에 H20의 입력 방식, 네이티브 선택기, 빈 값 검증, 50pt 하단 버튼을 다시 캡처했다. 사용된 기기 및 실기기 확인 범위는 [검증 출처](actual/inbody-input-actions-2026-12-21/evidence.json)에 기록한다.
+
 2026-12-19 [인바디 결과 가져오기와 통합 신체 기록](actual/inbody-report-import-2026-12-19/index.html)에 H01·H06·H20·H21·H22 입력, 과거 측정 선택, 저장, 통합 기록, 근육·체지방 판정 및 추이의 합성 결과지 실제 화면을 등록한다. 기기별 통과 여부, 원본 PNG와 앱 소스 커밋은 [캡처 출처](actual/inbody-report-import-2026-12-19/evidence.json)에 기록했다.
 
 2026-12-19 [TestFlight Siri 구간 안내 진단 실제 화면](actual/testflight-siri-diagnostics-2026-12-19/index.html)에 일반 iPhone·iPad·Duo 접힘·펼침의 S01 진입과 S12 옵션·예약·관찰을 확인한 원본 16장을 등록했다. [촬영 정보](actual/testflight-siri-diagnostics-2026-12-19/manifest.json)에 기기별 검증 범위와 합성 테스트 조건을 기록했다.

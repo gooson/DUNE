@@ -121,7 +121,7 @@ struct InBodyReportParserTests {
         #expect(records[2][.bodyFatPercentage] == 19.2)
     }
 
-    @Test("Reads paired segment diagrams only with explicit orientation and complete geometry")
+    @Test("Reads paired segment diagrams with explicit orientation and keeps readable parts")
     func diagrams() throws {
         let rows: [[(Double, String)]] = [
             [(0.1, "Weight 75 kg")],
@@ -136,7 +136,44 @@ struct InBodyReportParserTests {
         #expect(current.muscleGrades[.leftArm] == .above)
         #expect(current.fatGrades[.trunk] == .above)
         #expect(current.fatGrades[.leftLeg] == .standard)
-        #expect(parser.parse(boxes: Array(page.dropLast())).first?.muscleGrades.isEmpty == true)
+        let partial = try #require(parser.parse(boxes: Array(page.dropLast())).first)
+        #expect(partial.muscleGrades[.rightArm] == .below)
+        #expect(partial.muscleGrades.count == 5)
+        #expect(partial.fatGrades[.rightLeg] == .above)
+        #expect(partial.fatGrades[.leftLeg] == nil)
+    }
+
+    @Test("Reads staggered Korean grade cells without shifting the left and right body regions")
+    func staggeredDiagrams() throws {
+        func box(_ text: String, _ x: CGFloat, _ y: CGFloat, _ confidence: Float = 1) -> InBodyReportParser.Box {
+            .init(text: text, bounds: CGRect(x: x - 0.015, y: y - 0.006, width: 0.03, height: 0.012), confidence: confidence)
+        }
+        let page = [
+            box("Weight 67 kg", 0.15, 0.90),
+            box("부위별근육분석", 0.08, 0.42), box("부위별체지방분석", 0.38, 0.421),
+            box("표준 이하", 0.10, 0.36), box("표준", 0.24, 0.356),
+            box("표준", 0.40, 0.365), box("표준 이상", 0.54, 0.36),
+            box("왼", 0.04, 0.305), box("오른", 0.28, 0.307),
+            box("표준", 0.16, 0.301), box("왼", 0.35, 0.305),
+            box("오른", 0.59, 0.307), box("표준 이하", 0.47, 0.314, 0.3),
+            box("표준 이상", 0.10, 0.25), box("표준", 0.24, 0.254),
+            box("표준 이하", 0.40, 0.25), box("표준", 0.54, 0.255)
+        ]
+        var record = try #require(parser.parse(boxes: page).first)
+        #expect(record.muscleGrades == [.leftArm: .below, .rightArm: .standard,
+                                       .trunk: .standard, .leftLeg: .above, .rightLeg: .standard])
+        #expect(record.fatGrades[.trunk] == nil)
+        parser.applyDiagramGrades(boxes: page + [box("표준 이하", 0.47, 0.311)], to: &record)
+        #expect(record.fatGrades == [.leftArm: .standard, .rightArm: .above,
+                                    .trunk: .below, .leftLeg: .below, .rightLeg: .standard])
+    }
+
+    @Test("Unselected obesity options do not set a grade from the printed legend")
+    func printedObesityOptions() throws {
+        let record = try #require(parser.parse(text: "Weight 65 kg\nBMI 23.4 표준 저체중 과체중\n체지방률 21.4% 표준 경도비만 비만").first)
+        #expect(record.bmiGrade == nil)
+        #expect(record.bodyFatGrade == nil)
+        #expect(InBodyReportParser.obesityOptions(in: "표준 경도비만 비만").map(\.1) == [.standard, .above, .above])
     }
 
     @Test("Exercise tables use shared activity keys across languages")
@@ -225,6 +262,49 @@ struct InBodyReportParserTests {
     }
 
     #if os(iOS)
+    @MainActor
+    @Test("Distinguishes marked and empty printed assessment checkboxes")
+    func checkedBoxes() throws {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: 200, height: 80), format: format)
+        let image = renderer.image { output in
+            let context = output.cgContext
+            context.setFillColor(UIColor.white.cgColor)
+            context.fill(CGRect(x: 0, y: 0, width: 200, height: 80))
+            context.setStrokeColor(UIColor.black.cgColor)
+            context.setLineWidth(2)
+            context.stroke(CGRect(x: 24, y: 20, width: 14, height: 14))
+            context.stroke(CGRect(x: 104, y: 20, width: 14, height: 14))
+            context.setLineWidth(3)
+            context.move(to: CGPoint(x: 105, y: 25))
+            context.addLine(to: CGPoint(x: 110, y: 31))
+            context.addLine(to: CGPoint(x: 118, y: 21))
+            context.strokePath()
+        }
+        let cgImage = try #require(image.cgImage)
+        let raster = try #require(InBodyReportRecognizer.CheckboxRaster(image: cgImage))
+        #expect(!raster.isChecked(wordLeft: 42, centerY: 27, lineHeight: 17))
+        #expect(raster.isChecked(wordLeft: 122, centerY: 27, lineHeight: 17))
+        #expect(!raster.isChecked(wordLeft: 182, centerY: 27, lineHeight: 17))
+    }
+
+    @MainActor
+    @Test("Bounds report preview decoding to the requested pixel size")
+    func previewThumbnail() throws {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: 2400, height: 1600), format: format)
+        let data = renderer.pngData { context in
+            UIColor.white.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 2400, height: 1600))
+        }
+        let image = try #require(InBodyReportRecognizer.thumbnail(from: data, maxEdge: 1400))
+        #expect(image.width == 1400)
+        #expect(abs(image.height - 933) <= 1)
+        #expect(InBodyReportRecognizer.thumbnail(from: Data(), maxEdge: 1400) == nil)
+    }
+
     @Test("Rejects invalid files and excessive page counts before decoding them")
     func invalidFiles() async {
         let recognizer = InBodyReportRecognizer()

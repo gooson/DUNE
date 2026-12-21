@@ -10,6 +10,8 @@ struct InBodyImportSheet: View {
     let onSaved: (InBodyImportResult) -> Void
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.appTheme) private var theme
+    @Environment(\.colorScheme) private var colorScheme
     @Query private var records: [InBodyMeasurementRecord]
     @State private var photo: PhotosPickerItem?
     @State private var source: InBodyImportSource = .manual
@@ -20,6 +22,7 @@ struct InBodyImportSheet: View {
     @State private var date = Date()
     @State private var dateConfirmed = true
     @State private var stage: Stage = .choose
+    @State private var showPhotos = false
     @State private var showFiles = false
     @State private var showScanner = false
     @State private var showPreview = false
@@ -41,25 +44,27 @@ struct InBodyImportSheet: View {
                     .accessibilityElement()
                     .accessibilityIdentifier(stage == .choose ? "inbody-import-screen" : "inbody-review-screen")
                 Form {
-                if let previewImage, stage == .choose || stage == .review {
-                    Section("Report Preview") {
-                        Button { showPreview = true } label: {
-                            Image(uiImage: previewImage).resizable().scaledToFit().frame(maxHeight: 210)
-                                .accessibilityLabel("Selected report preview")
-                        }.buttonStyle(.plain)
+                    if let previewImage, stage == .choose || stage == .review {
+                        Section("Report Preview") {
+                            Button { showPreview = true } label: {
+                                Image(uiImage: previewImage).resizable().scaledToFit().frame(maxHeight: 210)
+                                    .accessibilityLabel("Selected report preview")
+                            }.buttonStyle(.plain)
+                        }
+                    }
+                    if busy { ProgressView("Reading measurements") }
+                    if stage == .choose, let message { feedback(message) }
+                    switch stage {
+                    case .choose: choiceContent
+                    case .review: reviewContent
+                    case .history: historyContent
+                    case .destination: destinationContent
                     }
                 }
-                if busy { ProgressView("Reading measurements") }
-                if let message { Text(message).foregroundStyle(DS.Color.caution) }
-                switch stage {
-                case .choose: choiceContent
-                case .review: reviewContent
-                case .history: historyContent
-                case .destination: destinationContent
-                }
-                }
                 .scrollContentBackground(.hidden)
+                .scrollDismissesKeyboard(.interactively)
                 .disabled(busy)
+                if stage != .choose { actionBar }
             }
             .background { SheetWaveBackground() }
             .englishNavigationTitle(title)
@@ -70,6 +75,7 @@ struct InBodyImportSheet: View {
                         if stage == .choose { dismiss() } else { stage = previousStage; message = nil }
                     }
                     .disabled(busy)
+                    .accessibilityIdentifier("inbody-import-back")
                 }
                 if stage == .review, previewImage != nil {
                     ToolbarItem(placement: .topBarTrailing) {
@@ -77,8 +83,8 @@ struct InBodyImportSheet: View {
                     }
                 }
             }
-            .safeAreaInset(edge: .bottom) { actionBar }
             .interactiveDismissDisabled(busy)
+            .photosPicker(isPresented: $showPhotos, selection: $photo, matching: .images)
             .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf]) { result in
                 switch result {
                 case .success(let url):
@@ -88,6 +94,7 @@ struct InBodyImportSheet: View {
                         let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
                         guard size <= InBodyReportRecognizer.maxBytes else { throw InBodyReportRecognizer.RecognitionError.exceedsLimit }
                         let data = try Data(contentsOf: url, options: .mappedIfSafe)
+                        guard data.count <= InBodyReportRecognizer.maxBytes else { throw InBodyReportRecognizer.RecognitionError.exceedsLimit }
                         previewImage = PDFDocument(data: data)?.page(at: 0)?.thumbnail(of: CGSize(width: 1000, height: 1400), for: .mediaBox)
                         readPDF(data)
                     }
@@ -96,9 +103,16 @@ struct InBodyImportSheet: View {
                 }
             }
             .sheet(isPresented: $showScanner) {
-                InBodyDocumentScanner { pages in
+                InBodyDocumentScanner { result in
                     showScanner = false
-                    if let pages { previewImage = pages.first.flatMap(UIImage.init(data:)); readImages(pages, source: .camera) }
+                    guard let result else { return }
+                    switch result {
+                    case .success(let pages):
+                        previewImage = pages.first.flatMap(makePreview)
+                        readImages(pages, source: .camera)
+                    case .failure:
+                        message = String(localized: "Could not read the report. Try another image or enter values directly.")
+                    }
                 }
             }
             .sheet(isPresented: $showPreview) {
@@ -120,7 +134,8 @@ struct InBodyImportSheet: View {
                 Task {
                     do {
                         guard let data = try await item.loadTransferable(type: Data.self) else { throw InBodyInputError.empty }
-                        previewImage = UIImage(data: data)
+                        guard data.count <= InBodyReportRecognizer.maxBytes else { throw InBodyReportRecognizer.RecognitionError.exceedsLimit }
+                        previewImage = makePreview(data)
                         readImages([data], source: .photo)
                     } catch {
                         message = String(localized: "Could not read the photo. Choose another photo or enter values directly.")
@@ -143,15 +158,26 @@ struct InBodyImportSheet: View {
 
     private var choiceContent: some View {
         Section {
-            Button { showScanner = true } label: { Label("Scan Report", systemImage: "camera.viewfinder") }
-                .disabled(!VNDocumentCameraViewController.isSupported)
+            sourceButton("Scan Report", icon: "camera.viewfinder") {
+                guard VNDocumentCameraViewController.isSupported else {
+                    message = String(localized: "Camera is not available")
+                    return
+                }
+                message = nil
+                showScanner = true
+            }
                 .accessibilityIdentifier("inbody-import-camera")
-            PhotosPicker(selection: $photo, matching: .images) {
-                Label("Choose Photo", systemImage: "photo.on.rectangle")
+            sourceButton("Choose Photo", icon: "photo.on.rectangle") {
+                message = nil
+                photo = nil
+                showPhotos = true
             }.accessibilityIdentifier("inbody-import-photo")
-            Button { showFiles = true } label: { Label("Import PDF", systemImage: "doc") }
+            sourceButton("Import PDF", icon: "doc") {
+                message = nil
+                showFiles = true
+            }
                 .accessibilityIdentifier("inbody-import-pdf")
-            Button { startManual() } label: { Label("Enter Manually", systemImage: "square.and.pencil") }
+            sourceButton("Enter Manually", icon: "square.and.pencil", action: startManual)
                 .accessibilityIdentifier("inbody-import-manual")
             if ProcessInfo.processInfo.arguments.contains("--uitest-inbody-import") {
                 Button("Load Sample Report") { loadFixture() }
@@ -160,6 +186,24 @@ struct InBodyImportSheet: View {
         } footer: {
             Text("Report images stay on this device. Photos, PDFs, and member details are not saved.")
         }
+    }
+
+    private func sourceButton(_ title: LocalizedStringKey, icon: String, action: @escaping @MainActor () -> Void) -> some View {
+        Button(action: action) {
+            Label(title, systemImage: icon)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(.tint)
+    }
+
+    private func feedback(_ message: String) -> some View {
+        Text(message)
+            .font(.footnote)
+            .foregroundStyle(DS.Color.caution)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityIdentifier("inbody-import-feedback")
     }
 
     private var reviewContent: some View {
@@ -259,6 +303,7 @@ struct InBodyImportSheet: View {
                 .multilineTextAlignment(.trailing).keyboardType(.numbersAndPunctuation)
                 .frame(maxWidth: 90)
                 .accessibilityLabel(metric.label)
+                .accessibilityIdentifier("inbody-metric-\(metric.rawValue)")
             Text(metric.unit).foregroundStyle(.secondary)
         }
     }
@@ -341,28 +386,42 @@ struct InBodyImportSheet: View {
         }
     }
     private var actionBar: some View {
-        Button {
-            switch stage {
-            case .choose: break
-            case .review:
-                guard validateDraft() else { return }
-                stage = reports.dropFirst().contains(where: { $0.isHistorical && $0.isValid() }) ? .history : .destination
-            case .history: stage = .destination
-            case .destination: save()
+        VStack(spacing: DS.Spacing.sm) {
+            if let message { feedback(message) }
+            Button {
+                switch stage {
+                case .choose: break
+                case .review:
+                    guard validateDraft() else { return }
+                    stage = reports.dropFirst().contains(where: { $0.isHistorical && $0.isValid() }) ? .history : .destination
+                case .history: stage = .destination
+                case .destination: save()
+                }
+            } label: {
+                Group {
+                    if stage == .destination { Text("Save Record") }
+                    else { Text("Continue") }
+                }
+                .font(.headline)
+                .foregroundStyle(theme.prominentButtonForegroundColor(for: colorScheme))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, DS.Spacing.sm)
             }
-        } label: {
-            if stage == .destination { Text("Save Record").frame(maxWidth: .infinity) }
-            else { Text("Continue").frame(maxWidth: .infinity) }
+            .buttonStyle(.borderedProminent)
+            .disabled(busy)
+            .accessibilityIdentifier(stage == .destination ? "inbody-review-save" : "inbody-review-continue")
         }
-        .buttonStyle(.borderedProminent)
-        .disabled(stage == .choose || busy)
-        .accessibilityIdentifier(stage == .destination ? "inbody-review-save" : "inbody-review-continue")
-        .padding(DS.Spacing.md)
-        .background(.bar)
+        .padding(DS.Spacing.lg)
+        // Keep the action area in the normal stack layout. A dynamically changing
+        // safe-area bar on a sheet's Form can repeatedly invalidate UIKit scroll pockets.
+        .background { DS.Color.cardBackground.ignoresSafeArea(edges: .bottom) }
     }
 
     private func startManual() {
         source = .manual; reports = []; draft = InBodyMeasurement(date: nil); date = Date(); dateConfirmed = true; previewImage = nil; fieldText = [:]; stage = .review; message = nil
+    }
+    private func makePreview(_ data: Data) -> UIImage? {
+        InBodyReportRecognizer.thumbnail(from: data, maxEdge: 1400).map { UIImage(cgImage: $0) }
     }
     private func readImages(_ images: [Data], source: InBodyImportSource) {
         busy = true; message = nil
@@ -400,6 +459,9 @@ struct InBodyImportSheet: View {
                 message = String(localized: "Check values outside the expected range."); return false
             }
             draft.values[metric] = value
+        }
+        guard draft.values.keys.contains(where: { $0 != .age }) else {
+            message = String(localized: "Enter at least one measurement."); return false
         }
         guard !records.contains(where: { Calendar.current.isDate($0.date, equalTo: date, toGranularity: .minute) }) else {
             message = String(localized: "A record already exists at this time. Check the measurement date."); return false
@@ -445,7 +507,7 @@ struct InBodyImportSheet: View {
 private enum InBodyInputError: Error { case empty }
 
 private struct InBodyDocumentScanner: UIViewControllerRepresentable {
-    let completion: ([Data]?) -> Void
+    let completion: (Result<[Data], Error>?) -> Void
     func makeCoordinator() -> Coordinator { Coordinator(completion: completion) }
     func makeUIViewController(context: Context) -> VNDocumentCameraViewController {
         let controller = VNDocumentCameraViewController()
@@ -454,13 +516,25 @@ private struct InBodyDocumentScanner: UIViewControllerRepresentable {
     }
     func updateUIViewController(_ controller: VNDocumentCameraViewController, context: Context) {}
     @MainActor final class Coordinator: NSObject, @preconcurrency VNDocumentCameraViewControllerDelegate {
-        let completion: ([Data]?) -> Void
-        init(completion: @escaping ([Data]?) -> Void) { self.completion = completion }
+        let completion: (Result<[Data], Error>?) -> Void
+        init(completion: @escaping (Result<[Data], Error>?) -> Void) { self.completion = completion }
         func documentCameraViewController(_ controller: VNDocumentCameraViewController, didFinishWith scan: VNDocumentCameraScan) {
-            let pages = (0..<min(scan.pageCount, InBodyReportRecognizer.maxPages)).compactMap { scan.imageOfPage(at: $0).jpegData(compressionQuality: 0.9) }
-            completion(pages)
+            guard scan.pageCount <= InBodyReportRecognizer.maxPages else {
+                completion(.failure(InBodyReportRecognizer.RecognitionError.exceedsLimit)); return
+            }
+            var pages: [Data] = []
+            var totalBytes = 0
+            for index in 0..<scan.pageCount {
+                guard let data = autoreleasepool(invoking: { scan.imageOfPage(at: index).jpegData(compressionQuality: 0.9) }),
+                      data.count <= InBodyReportRecognizer.maxBytes,
+                      totalBytes + data.count <= InBodyReportRecognizer.maxBatchBytes
+                else { completion(.failure(InBodyReportRecognizer.RecognitionError.exceedsLimit)); return }
+                totalBytes += data.count
+                pages.append(data)
+            }
+            completion(.success(pages))
         }
         func documentCameraViewControllerDidCancel(_ controller: VNDocumentCameraViewController) { completion(nil) }
-        func documentCameraViewController(_ controller: VNDocumentCameraViewController, didFailWithError error: Error) { completion(nil) }
+        func documentCameraViewController(_ controller: VNDocumentCameraViewController, didFailWithError error: Error) { completion(.failure(error)) }
     }
 }
