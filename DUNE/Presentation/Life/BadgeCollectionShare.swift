@@ -37,31 +37,56 @@ enum BadgeShareItem {
     }
 }
 
+/// Display-only evidence frozen when the sheet opens. No raw measurement or workout identity enters the poster.
+struct BadgeShareMetric {
+    let currentValue: String?
+    let firstValue: String?
+    let currentDate: Date?
+    let recentStairLabel: String?
+    let firstEarnedDate: Date?
+    let isReconstructed: Bool
+
+    init(badge: WorkoutCollectionBadge) {
+        let recent = badge.recentStairValueText
+        currentValue = badge.currentValueText ?? recent
+        recentStairLabel = recent == nil ? nil : (badge.recentStairIsEstimated ? String(localized: "Estimated Floors") : String(localized: "Recent Stair Workout"))
+        firstValue = badge.firstAwardValueText
+        currentDate = badge.currentRecord?.date ?? (recent == nil ? nil : badge.latestStairWorkout?.date)
+        firstEarnedDate = badge.earnedAt
+        isReconstructed = badge.isReconstructed
+    }
+}
+
 struct BadgeCollectionShare: Identifiable {
     let id = UUID()
     let title: String
     let items: [BadgeShareItem]
+    let metrics: [BadgeShareMetric?]
     let capturedAt: Date
 
     init(title: String, items: [BadgeShareItem], capturedAt: Date = .now) {
         self.title = title
         self.capturedAt = capturedAt
         // Strip internal workout identity before handing data to the image sheet.
-        let earned = items.compactMap { item -> BadgeShareItem? in
+        let earned = items.compactMap { item -> (BadgeShareItem, BadgeShareMetric?)? in
             switch item {
             case .workout(let badge):
                 guard badge.isUnlocked else { return nil }
-                return .workout(WorkoutCollectionBadge(id: badge.id, award: badge.award,
+                let metric = BadgeShareMetric(badge: badge)
+                let artworkBadge = WorkoutCollectionBadge(id: badge.id, award: badge.award,
                     definition: badge.definition, earnedAt: badge.earnedAt, isUnlocked: true, workoutID: nil,
-                    isReconstructed: badge.isReconstructed))
-            case .seasonal: return item
+                    isReconstructed: badge.isReconstructed)
+                return (.workout(artworkBadge), metric)
+            case .seasonal: return (item, nil)
             }
         }
-        self.items = earned.enumerated().sorted { lhs, rhs in
-            let left = lhs.element.earnedAt ?? .distantPast
-            let right = rhs.element.earnedAt ?? .distantPast
+        let sorted = earned.enumerated().sorted { lhs, rhs in
+            let left = lhs.element.0.earnedAt ?? .distantPast
+            let right = rhs.element.0.earnedAt ?? .distantPast
             return left == right ? lhs.offset < rhs.offset : left > right
         }.map(\.element)
+        self.items = sorted.map(\.0)
+        self.metrics = sorted.map(\.1)
     }
 
     var displayedDate: Date? { items.count == 1 ? items.first?.earnedAt : capturedAt }
@@ -100,16 +125,13 @@ private struct BadgeCollectionSharePoster: View {
             .foregroundStyle(style.accent)
             Spacer(minLength: 0)
             if collection.items.count == 1, let item = collection.items.first {
-                singleBadge(item)
+                singleBadge(item, metric: collection.metrics.first ?? nil)
             } else {
                 badgeGrid
             }
             Spacer(minLength: 0)
-            if showsDate, let date = collection.displayedDate {
+            if showsDate, collection.items.count > 1, let date = collection.displayedDate {
                 VStack(spacing: 2) {
-                    if collection.items.count == 1, collection.items.first?.isReconstructedDate == true {
-                        Text("Workout History Date")
-                    }
                     Text(date, format: .dateTime.year().month(.abbreviated).day())
                 }
                 .font(.system(size: 12, weight: .medium)).foregroundStyle(style.ink.opacity(0.64))
@@ -123,19 +145,63 @@ private struct BadgeCollectionSharePoster: View {
         .environment(\.appTheme, theme)
     }
 
-    private func singleBadge(_ item: BadgeShareItem) -> some View {
-        VStack(spacing: isStory ? 18 : 12) {
+    private func singleBadge(_ item: BadgeShareItem, metric: BadgeShareMetric?) -> some View {
+        VStack(spacing: isStory ? 18 : 6) {
             Text(verbatim: item.subtitle).font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(style.accent).multilineTextAlignment(.center).lineLimit(2)
             artwork(item)
-                .frame(width: isStory ? 264 : 215, height: isStory ? 264 : 215)
+                .frame(width: isStory ? 264 : 160, height: isStory ? 264 : 160)
             Text(verbatim: item.title).font(.system(size: 30, weight: .bold))
                 .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.7)
+            if let label = metric?.recentStairLabel {
+                Text(verbatim: label).font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(style.ink.opacity(0.70))
+            }
+            if let value = metric?.currentValue {
+                Text(verbatim: value).font(.system(size: isStory ? 44 : 38, weight: .heavy, design: .rounded))
+                    .foregroundStyle(style.accent).lineLimit(1).minimumScaleFactor(0.6)
+                    .accessibilityIdentifier("badge-share-current-value")
+            }
+            if let first = metric?.firstValue, first != metric?.currentValue {
+                HStack(spacing: 5) {
+                    if metric?.isReconstructed == true {
+                        Text("Earliest Recorded Value")
+                    } else {
+                        Text("Value at First Unlock")
+                    }
+                    Text(verbatim: first)
+                }
+                .font(.system(size: 12, weight: .medium)).foregroundStyle(style.ink.opacity(0.70))
+                .lineLimit(1).minimumScaleFactor(0.7)
+            }
             if collection.title != item.title {
                 Text(verbatim: collection.title).font(.system(size: 14, weight: .medium))
                     .foregroundStyle(style.ink.opacity(0.70)).multilineTextAlignment(.center).lineLimit(2)
             }
+            if showsDate {
+                if let date = metric?.currentDate {
+                    dateLine(metric?.recentStairLabel == nil ? "Record Date" : "Recent Stair Workout", date: date)
+                }
+                if let date = metric?.firstEarnedDate {
+                    if metric?.isReconstructed == true {
+                        dateLine("Workout History Date", date: date)
+                    } else {
+                        dateLine("First Earned", date: date)
+                    }
+                } else if metric == nil, let date = item.earnedAt {
+                    Text(date, format: .dateTime.year().month(.abbreviated).day())
+                        .font(.system(size: 12, weight: .medium)).foregroundStyle(style.ink.opacity(0.64))
+                }
+            }
         }
+    }
+
+    private func dateLine(_ label: LocalizedStringKey, date: Date) -> some View {
+        HStack(spacing: 5) {
+            Text(label)
+            Text(date, format: .dateTime.year().month(.abbreviated).day())
+        }
+        .font(.system(size: 12, weight: .medium)).foregroundStyle(style.ink.opacity(0.64))
     }
 
     private var badgeGrid: some View {
@@ -148,7 +214,7 @@ private struct BadgeCollectionSharePoster: View {
                 ForEach(Array(stride(from: 0, to: visible.count, by: 3)), id: \.self) { start in
                     GridRow {
                         ForEach(start..<min(start + 3, visible.count), id: \.self) { index in
-                            badgeTile(visible[index])
+                            badgeTile(visible[index], metric: collection.metrics[index])
                         }
                         ForEach(min(start + 3, visible.count)..<(start + 3), id: \.self) { _ in
                             Color.clear.frame(width: 92, height: 1)
@@ -163,9 +229,13 @@ private struct BadgeCollectionSharePoster: View {
         }
     }
 
-    private func badgeTile(_ item: BadgeShareItem) -> some View {
+    private func badgeTile(_ item: BadgeShareItem, metric: BadgeShareMetric?) -> some View {
         VStack(spacing: 4) {
             artwork(item).frame(width: isStory ? 83 : 74, height: isStory ? 83 : 74)
+            if let value = metric?.currentValue {
+                Text(verbatim: (metric?.recentStairLabel.map { $0 + " · " } ?? "") + value).font(.system(size: 11, weight: .bold, design: .rounded))
+                    .foregroundStyle(style.accent).lineLimit(1).minimumScaleFactor(0.65)
+            }
             Text(verbatim: item.title)
                 .font(.system(size: 10, weight: .semibold)).lineLimit(2)
                 .minimumScaleFactor(0.7).multilineTextAlignment(.center)

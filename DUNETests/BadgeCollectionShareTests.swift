@@ -10,6 +10,32 @@ struct BadgeCollectionShareTests {
                                earnedAt: Date(timeIntervalSince1970: 1_700_000_000), isUnlocked: true, workoutID: "private-health-id")
     }
 
+    @Test("all sixteen goal definitions resolve to separate bundled artworks")
+    func goalArtwork() {
+        let definitions = WorkoutBadgeDefinition.allDefinitions(unlockedKeys: [])
+        let artworks = definitions.compactMap { WorkoutMedalArtwork.goal($0.id) }
+        #expect(definitions.count == 16)
+        #expect(artworks.count == 16)
+        #expect(Set(artworks.map(\.image)).count == 16)
+        for artwork in artworks { #expect(UIImage(named: artwork.image) != nil) }
+    }
+
+    @Test("every sport resolves to one of nine bundled families and retains its metric plaque")
+    func sportArtwork() {
+        let families = Set(WorkoutActivityType.allCases.map(WorkoutMedalArtwork.sport))
+        #expect(families.count == 9)
+        for family in families { #expect(UIImage(named: family) != nil) }
+        let running = WorkoutMedalArtwork.award(.init(activityType: .running,
+            kind: .personalRecord(.longestDistance, value: 15_000)))
+        #expect(running.image == "WorkoutBadgeSportRunning")
+        #expect(running.plaque == "DIST")
+        let locked = WorkoutCollectionBadge(id: "milestone-stairClimbing-durationSeconds-tier-1",
+            award: nil, definition: nil, earnedAt: nil, isUnlocked: false, workoutID: nil)
+        let artwork = WorkoutMedalArtwork.collection(locked)
+        #expect(artwork.image == "WorkoutBadgeSportStairs")
+        #expect(artwork.plaque == "30 MIN")
+    }
+
     @Test("feed and story exports have exact pixels")
     func dimensions() {
         let collection = BadgeCollectionShare(title: "Badges", items: [.workout(badge)])
@@ -26,6 +52,44 @@ struct BadgeCollectionShareTests {
         let hidden = collection.render(format: .feed, theme: .desertWarm, scheme: .light, showsDate: false)
         let shown = collection.render(format: .feed, theme: .desertWarm, scheme: .light, showsDate: true)
         #expect(hidden?.pngData() != shown?.pngData())
+    }
+
+    @Test("current and first values and their dates freeze independently")
+    func frozenValues() {
+        let award = WorkoutBadgeAward(activityType: .running,
+            kind: .personalRecord(.longestDistance, value: 4_460))
+        var source = WorkoutCollectionBadge(id: "pr-running-longestDistance", award: award,
+            definition: nil, earnedAt: badge.earnedAt, isUnlocked: true, workoutID: "private-first-id")
+        source.currentRecord = WorkoutBadgeCurrentRecord(value: 15_000,
+            date: Date(timeIntervalSince1970: 1_710_000_000), workoutID: "private-current-id")
+        let collection = BadgeCollectionShare(title: "Badges", items: [.workout(source)])
+        let frozen = collection.metrics[0]
+        #expect(frozen?.currentValue != nil)
+        #expect(frozen?.firstValue != nil)
+        #expect(frozen?.currentValue != frozen?.firstValue)
+        #expect(frozen?.currentValue == source.currentValueText)
+        #expect(frozen?.firstValue == source.firstAwardValueText)
+        #expect(frozen?.currentDate == source.currentRecord?.date)
+        #expect(frozen?.firstEarnedDate == source.earnedAt)
+        source.currentRecord = nil
+        #expect(collection.metrics[0]?.currentValue == frozen?.currentValue)
+        if case .workout(let shared) = collection.items[0] {
+            #expect(shared.workoutID == nil)
+            #expect(shared.currentRecord == nil)
+            #expect(shared.goalProgress == nil)
+            #expect(shared.latestStairWorkout == nil)
+        } else { Issue.record("Missing frozen workout badge") }
+    }
+
+    @Test("undated and unknown values remain absent")
+    func missingEvidence() {
+        let undated = WorkoutCollectionBadge(id: "legacy", award: nil, definition: nil,
+            earnedAt: nil, isUnlocked: true, workoutID: "private-id")
+        let collection = BadgeCollectionShare(title: "Badges", items: [.workout(undated)])
+        #expect(collection.metrics[0]?.currentValue == nil)
+        #expect(collection.metrics[0]?.firstValue == nil)
+        #expect(collection.metrics[0]?.currentDate == nil)
+        #expect(collection.metrics[0]?.firstEarnedDate == nil)
     }
 
     @Test("only unlocked badges enter a poster")
