@@ -89,26 +89,44 @@ struct SeasonalMissionEntryCard: View {
 
     private func missionRow(_ occurrence: SeasonalMissionOccurrence) -> some View {
         let status = SeasonalMissionDisplayStatus(model: model, occurrence: occurrence)
+        let progress = status == .active ? model.progressByID[occurrence.id] : nil
         return HStack(spacing: DS.Spacing.sm) {
-            Text(status.title)
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(theme.accentColor)
-                .padding(.horizontal, DS.Spacing.sm)
-                .padding(.vertical, DS.Spacing.xs)
-                .background(theme.accentColor.opacity(0.12), in: Capsule())
-            Text(occurrence.definition.title.localized)
-                .font(.subheadline.weight(.semibold))
-                .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
-            if let progress = model.progressByID[occurrence.id], status == .active {
-                Text(verbatim: "\(progress.value.formatted(.number.precision(.fractionLength(0...1)))) / \(progress.goal.target.formatted(.number.precision(.fractionLength(0...1)))) \(progress.goal.metric.unitLabel)")
-                    .font(.caption.monospacedDigit()).foregroundStyle(theme.accentColor)
-                    .fixedSize(horizontal: true, vertical: false)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: DS.Spacing.sm) {
+                    statusBadge(status)
+                    Text(occurrence.definition.title.localized).font(.subheadline.weight(.semibold))
+                    if let progress { progressLabel(progress) }
+                }
+                .fixedSize(horizontal: true, vertical: false)
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    HStack(spacing: DS.Spacing.sm) {
+                        statusBadge(status)
+                        Text(occurrence.definition.title.localized)
+                            .font(.subheadline.weight(.semibold))
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    if let progress { progressLabel(progress) }
+                }
             }
+            Spacer(minLength: 0)
             Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
                 .accessibilityHidden(true)
         }
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+    }
+
+    private func statusBadge(_ status: SeasonalMissionDisplayStatus) -> some View {
+        Text(status.title)
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(theme.accentColor)
+            .padding(.horizontal, DS.Spacing.sm)
+            .padding(.vertical, DS.Spacing.xs)
+            .background(theme.accentColor.opacity(0.12), in: Capsule())
+    }
+
+    private func progressLabel(_ progress: SeasonalMissionProgress) -> some View {
+        Text(verbatim: "\(progress.value.formatted(.number.precision(.fractionLength(0...1)))) / \(progress.goal.target.formatted(.number.precision(.fractionLength(0...1)))) \(progress.goal.metric.unitLabel)")
+            .font(.caption.monospacedDigit()).foregroundStyle(theme.accentColor)
     }
 
     private func refreshWorkoutBadges() {

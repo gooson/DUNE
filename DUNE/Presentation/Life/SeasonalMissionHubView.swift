@@ -461,6 +461,7 @@ struct WorkoutCollectionBadgeArtwork: View {
             } else {
                 WorkoutBadgeMedalArtwork(symbol: badge.artworkSymbol, isPersonalRecord: badge.id.hasPrefix("pr-"), diameter: diameter)
                     .shadow(color: .black.opacity(0.25), radius: diameter * 0.03, y: diameter * 0.025)
+                    .opacity(badge.isUnlocked ? 1 : 0.42)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
@@ -477,6 +478,10 @@ private struct WorkoutCollectionBadgeTile: View {
             Text(badge.collectionTitle).font(.subheadline.weight(.semibold))
                 .foregroundStyle(.primary).multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
+            if let activityName = badge.collectionActivityName {
+                Text(activityName).font(.caption).foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
             if !badge.isUnlocked {
                 Text("Locked").font(.caption).foregroundStyle(.secondary)
             } else if let earnedAt = badge.earnedAt {
@@ -527,6 +532,7 @@ private struct WorkoutCollectionBadgeDetailView: View {
                                 }
                             case .milestone(let milestone):
                                 if badge.definition == nil { detailRow("Goal", value: milestone.thresholdLabel) }
+                                detailRow("Award Value", value: milestone.collectionValue)
                             }
                         }
                     }
@@ -552,6 +558,12 @@ private struct WorkoutCollectionBadgeDetailView: View {
 
 private extension WorkoutCollectionBadge {
     var isCumulativeGoal: Bool { definition != nil && !id.hasPrefix("milestone-") }
+
+    var collectionActivityName: String? {
+        if let award { return award.activityType.displayName }
+        guard id.hasPrefix("milestone-") else { return nil }
+        return WorkoutActivityType.allCases.first { id.hasPrefix("milestone-\($0.rawValue)-") }?.displayName
+    }
 
     var collectionTitle: String {
         if let award {
@@ -589,6 +601,19 @@ private extension WorkoutCollectionBadge {
             }
         }
         return id.hasPrefix("milestone-") ? "flag.checkered.circle.fill" : definition?.iconName ?? "medal.fill"
+    }
+}
+
+private extension WorkoutMilestoneAchievement {
+    var collectionValue: String {
+        switch metric {
+        case .distanceMeters:
+            return "\((achievedValue / 1000).formatted(.number.precision(.fractionLength(0...2)))) \(String(localized: "km"))"
+        case .stepCount:
+            return "\(achievedValue.formatted(.number.precision(.fractionLength(0)))) \(String(localized: "steps"))"
+        case .durationSeconds:
+            return "\((achievedValue / 60).formatted(.number.precision(.fractionLength(0...1)))) \(String(localized: "min"))"
+        }
     }
 }
 
