@@ -19,6 +19,14 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
     }
 
     private func openCollection(from entry: String) {
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(entry, maxSwipes: 25), entry)
+        let scroll = switch entry {
+        case "today-seasonal-missions": app.scrollViews["dashboard-root-scroll"].firstMatch
+        case "activity-seasonal-missions": app.scrollViews["activity-root-scroll"].firstMatch
+        default: app.scrollViews.firstMatch
+        }
+        XCTAssertTrue(app.revealFullyVisible(entry, in: scroll), entry)
+        addScreenshotAttachment(named: "badge-collection-entry-\(entry)")
         tap(entry, maxSwipes: 25)
         XCTAssertTrue(item("seasonal-mission-hub").waitForExistence(timeout: 10))
         XCTAssertTrue(item("badge-collection-scope-all").isSelected)
@@ -76,6 +84,8 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         navigateToActivity()
         tap("activity-section-pr")
         XCTAssertTrue(item("activity-personal-records-detail-screen").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("badge-collection-personal-records-entry", maxSwipes: 25))
+        addScreenshotAttachment(named: "badge-collection-personal-records-entry")
         tap("badge-collection-personal-records-entry")
         XCTAssertTrue(item("seasonal-mission-hub").waitForExistence(timeout: 10))
         XCTAssertTrue(item("badge-collection-scope-workout").isSelected)

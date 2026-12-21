@@ -1004,6 +1004,8 @@ extension AppOwnedBackupTests {
         var tables = try #require(archive["tables"] as? [String: [[String: Any]]])
         tables.removeValue(forKey: "ExerciseNoteRecord")
         tables.removeValue(forKey: "PendingWorkoutReflection")
+        // This pre-V21 fixture also predates the later additive InBody table.
+        tables.removeValue(forKey: "InBodyMeasurementRecord")
         archive["tables"] = tables
         let legacy = try binary(archive)
         for expectedInsertions in [1, 0] {
