@@ -1,7 +1,7 @@
 ---
 topic: InBody visual detail and source-aware body history
 date: 2026-12-21
-status: approved
+status: completed
 related_solutions:
   - docs/solutions/architecture/2026-12-19-inbody-report-import-unified-history.md
   - docs/solutions/testing/2026-12-21-inbody-csv-import-and-localization.md
@@ -28,3 +28,7 @@ related_solutions:
 ## 위험과 검증 범위
 
 통합 조회에서는 동일 날짜의 서로 다른 실제 측정 일시와 값을 보존한다. 이전에 승인된 CSV 가져오기 정책에 따라 하루에 기존 인바디 결과와 CSV 측정이 각각 한 건이면 날짜 단위 갱신을 유지한다. 같은 날짜에 여러 검사 시각이 포함된 CSV는 각 검사 시각을 구분한다. HealthKit의 시간과 값 일치 시 로컬 보고서/수동 기록과 통합하고 출처 연결 근거를 유지한다. 보호된 건강 앱 샘플이나 개인 데이터는 변경하지 않는다. 기존 단위·샘플 동기화 동작과 보고서 ID·연결·삭제 정책을 유지한다. 동기화 상태, 빈/일부 누락, 높은 데이터량, iPad와 iPhone의 카드/탭/차트 배치를 검증한다. 동일한 검증은 재실행하지 않으며 사용자가 승인한 전용 시뮬레이터와 연결된 물리 iPad Pro M4만 사용한다.
+
+## 구현 및 검증 결과
+
+실기기 iPad의 실제 저장소 탐색과 합성 119건 검증, 인바디 상세·개별 측정 화면을 통과했다. 전용 시뮬레이터에서 H06·H21–H24 진입과 상호작용을 확인했으며 지표별 통합·중복·가져오기 단위 테스트 38건이 통과했다. 최종 실제 화면과 출처는 [캡처 증거](../design/phone-design-map/actual/inbody-visual-history-2026-12-21/evidence.json)에 기록했다.
