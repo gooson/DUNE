@@ -19413,6 +19413,9 @@
         }
       }
     },
+    "cm" : {
+
+    },
     "CO" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -24409,6 +24412,9 @@
           }
         }
       }
+    },
+    "CSV" : {
+
     },
     "CSV balance codes have no verified interpretation." : {
       "extractionState" : "manual",
@@ -34490,6 +34496,16 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "frame %1$@x%2$@ %3$@"
+          }
+        }
+      }
+    },
+    "Frames with detected joints: %@ / %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Frames with detected joints: %1$@ / %2$@"
           }
         }
       }
@@ -68195,6 +68211,9 @@
         }
       }
     },
+    "Rep %@" : {
+
+    },
     "Rep %lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -72813,6 +72832,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "점수 추세"
+          }
+        }
+      }
+    },
+    "Scored repetitions: %@ / %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Scored repetitions: %1$@ / %2$@"
           }
         }
       }
@@ -92832,6 +92861,9 @@
           }
         }
       }
+    },
+    "Visible observations: %@%%" : {
+
     },
     "Visible observations: %lld%%" : {
       "extractionState" : "manual",
