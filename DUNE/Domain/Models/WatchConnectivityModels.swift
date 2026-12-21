@@ -77,11 +77,23 @@ struct WatchRunningVoiceCue: Codable, Sendable {
     let language: String
     let volume: Float
     let sentAt: Date
+    let recording: RunningVoiceRecording?
+
+    init(id: UUID, text: String, language: String, volume: Float, sentAt: Date,
+         recording: RunningVoiceRecording? = nil) {
+        self.id = id
+        self.text = text
+        self.language = language
+        self.volume = volume
+        self.sentAt = sentAt
+        self.recording = recording
+    }
 
     func canPlay(at now: Date) -> Bool {
         let age = now.timeIntervalSince(sentAt)
         return (-Self.clockSkewAllowance...Self.lifetime).contains(age) && !text.isEmpty && text.utf8.count <= 512
             && ["en-US", "ko-KR", "ja-JP"].contains(language) && volume > 0 && volume <= 1
+            && (recording == nil || (language == "ko-KR" && recording?.clipIDs != nil))
     }
 }
 

@@ -36,6 +36,10 @@ final class WorkoutManager: NSObject {
         runningVoiceFeedback.settings = settings
     }
 
+    func previewRunningVoice() {
+        runningVoiceFeedback.preview()
+    }
+
     private func announceRunning(_ event: RunningVoiceFeedback.Event) {
         guard case .cardio(.running, _) = workoutMode else { return }
         runningVoiceFeedback.announce(event: event)

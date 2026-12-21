@@ -108,12 +108,92 @@ struct RunningVoiceFeedbackTests {
         let restored = RunningVoiceFeedback(defaults: defaults, speaker: speaker)
         #expect(restored.settings.distanceIntervalMeters == 500)
         #expect(restored.settings.volume == 0.4)
+        #expect(restored.settings.voiceStyle == .f5)
         #expect(restored.settings.paceAlertsEnabled)
         #expect(restored.settings.targetPaceSecondsPerKm == 330)
         #expect(restored.settings.paceToleranceSecondsPerKm == 30)
         feedback.settings.volume = 0
         feedback.announce(event: .resumed)
         #expect(speaker.messages == ["Run started."])
+    }
+
+    @Test("Voice style defaults, persists, and rejects unknown saved values")
+    func voiceStylePersistence() throws {
+        let suite = "RunningVoiceStyleTests.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let speaker = MockRunningVoiceSpeaker()
+        let feedback = RunningVoiceFeedback(defaults: defaults, speaker: speaker)
+        #expect(feedback.settings.voiceStyle == .f5)
+        feedback.settings.voiceStyle = .m1
+        #expect(RunningVoiceFeedback(defaults: defaults, speaker: speaker).settings.voiceStyle == .m1)
+        defaults.set("unknown", forKey: "runningFeedback.voiceStyle")
+        #expect(RunningVoiceFeedback(defaults: defaults, speaker: speaker).settings.voiceStyle == .f5)
+    }
+
+    @Test("Preview uses the selected Korean recording while feedback is disabled and replaces itself")
+    func previewOwnership() {
+        let (feedback, speaker) = makeFeedback()
+        feedback.isEnabled = false
+        feedback.settings.voiceStyle = .m1
+        feedback.preview()
+        #expect(speaker.messages.last == "일 킬로미터, 오 분 십이 초.")
+        #expect(speaker.recordings.last == RunningVoiceRecording(style: .m1,
+            prompt: .split(distanceMeters: 1_000, durationSeconds: 312, paceSecondsPerKm: 312)))
+        feedback.settings.voiceStyle = .f5
+        feedback.preview()
+        #expect(speaker.messages.count == 2)
+        #expect(speaker.recordings.last.flatMap { $0 }?.style == .f5)
+        feedback.settings.volume = 0
+        feedback.preview()
+        #expect(speaker.messages.count == 2)
+    }
+
+    @Test("Preview does not interrupt a running workout cue")
+    func previewRespectsWorkoutAudio() {
+        let (feedback, speaker) = makeFeedback()
+        feedback.announce(event: .started)
+        feedback.preview()
+        #expect(speaker.messages == ["Run started."])
+    }
+
+    @Test("Only Korean cues request recordings with rounded split values")
+    func recordedCueSelection() {
+        let (korean, speaker) = makeFeedback(locale: Locale(identifier: "ko-KR"))
+        korean.settings.voiceStyle = .m5
+        korean.announce(event: .split(distanceMeters: 500, durationSeconds: 150.6, paceSecondsPerKm: 301.6))
+        #expect(speaker.recordings.last == RunningVoiceRecording(style: .m5,
+            prompt: .split(distanceMeters: 500, durationSeconds: 151, paceSecondsPerKm: 302)))
+        let (english, englishSpeaker) = makeFeedback()
+        english.announce(event: .started)
+        #expect(englishSpeaker.recordings == [nil])
+    }
+
+    @Test("Legacy phone cue decodes without a recording")
+    func legacyPhoneCue() throws {
+        let cue = WatchRunningVoiceCue(id: UUID(), text: "러닝", language: "ko-KR", volume: 1, sentAt: Date())
+        let data = try JSONEncoder().encode(cue)
+        let decoded = try JSONDecoder().decode(WatchRunningVoiceCue.self, from: data)
+        #expect(decoded.recording == nil)
+        #expect(decoded.canPlay(at: cue.sentAt))
+    }
+
+    @Test("Phone cue rejects invalid recording values while accepting legacy text")
+    func phoneCueRecordingValidation() throws {
+        let date = Date(timeIntervalSince1970: 1_000)
+        let invalid = RunningVoiceRecording(style: .f5,
+            prompt: .split(distanceMeters: 3_000, durationSeconds: 312, paceSecondsPerKm: 312))
+        let cue = WatchRunningVoiceCue(id: UUID(), text: "sample", language: "ko-KR",
+            volume: 1, sentAt: date, recording: invalid)
+        #expect(!cue.canPlay(at: date))
+        let decoded = try JSONDecoder().decode(WatchRunningVoiceCue.self, from: JSONEncoder().encode(cue))
+        #expect(!decoded.canPlay(at: date))
+        let wrongLanguage = WatchRunningVoiceCue(id: UUID(), text: "sample", language: "en-US",
+            volume: 1, sentAt: date, recording: RunningVoiceRecording(style: .f5, prompt: .started))
+        #expect(!wrongLanguage.canPlay(at: date))
+        let legacy = WatchRunningVoiceCue(id: UUID(), text: "sample", language: "en-US",
+            volume: 1, sentAt: date)
+        #expect(legacy.canPlay(at: date))
     }
 
     @Test("Interval changes remove queued splits from the old setting")
@@ -284,18 +364,20 @@ private final class MockRunningVoiceSpeaker: RunningVoiceSpeaking {
     var messages: [String] = []
     var distanceMessages: [String] = []
     var volumes: [Float] = []
+    var recordings: [RunningVoiceRecording?] = []
     var stopCount = 0
     private var completion: (@MainActor () -> Void)?
 
-    func speak(_ text: String, language: String, volume: Float, onFinish: @escaping @MainActor () -> Void) {
+    func speak(_ text: String, language: String, volume: Float, recording: RunningVoiceRecording?, onFinish: @escaping @MainActor () -> Void) {
         messages.append(text)
         volumes.append(volume)
+        recordings.append(recording)
         completion = onFinish
     }
 
-    func speakDistance(_ text: String, language: String, volume: Float, onFinish: @escaping @MainActor () -> Void) {
+    func speakDistance(_ text: String, language: String, volume: Float, recording: RunningVoiceRecording?, onFinish: @escaping @MainActor () -> Void) {
         distanceMessages.append(text)
-        speak(text, language: language, volume: volume, onFinish: onFinish)
+        speak(text, language: language, volume: volume, recording: recording, onFinish: onFinish)
     }
 
     func stop() {

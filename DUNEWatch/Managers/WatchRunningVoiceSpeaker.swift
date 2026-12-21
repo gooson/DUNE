@@ -7,16 +7,16 @@ final class WatchRunningVoiceSpeaker: RunningVoiceSpeaking {
     private var phoneCueID: UUID?
     private var phoneReplyDeadline: Task<Void, Never>?
 
-    func speak(_ text: String, language: String, volume: Float, onFinish: @escaping @MainActor () -> Void) {
+    func speak(_ text: String, language: String, volume: Float, recording: RunningVoiceRecording?, onFinish: @escaping @MainActor () -> Void) {
         stop()
-        if !localSpeaker.play(text, language: language, volume: volume, onFinish: onFinish) {
+        if !localSpeaker.play(text, language: language, volume: volume, recording: recording, onFinish: onFinish) {
             onFinish()
         }
     }
 
-    func speakDistance(_ text: String, language: String, volume: Float, onFinish: @escaping @MainActor () -> Void) {
+    func speakDistance(_ text: String, language: String, volume: Float, recording: RunningVoiceRecording?, onFinish: @escaping @MainActor () -> Void) {
         stop()
-        let cue = WatchRunningVoiceCue(id: UUID(), text: text, language: language, volume: volume, sentAt: Date())
+        let cue = WatchRunningVoiceCue(id: UUID(), text: text, language: language, volume: volume, sentAt: Date(), recording: recording)
         phoneCueID = cue.id
 
         // An idle Watch may remember a headset that is currently playing iPhone media.
@@ -27,13 +27,13 @@ final class WatchRunningVoiceSpeaker: RunningVoiceSpeaking {
                   guard let self, self.phoneCueID == cue.id else { return }
                   self.clearPhoneCue()
                   if !mayHavePlayed, cue.canPlay(at: Date()) {
-                      self.speak(text, language: language, volume: volume, onFinish: onFinish)
+                      self.speak(text, language: language, volume: volume, recording: recording, onFinish: onFinish)
                   } else {
                       onFinish()
                   }
               }) else {
             clearPhoneCue()
-            speak(text, language: language, volume: volume, onFinish: onFinish)
+            speak(text, language: language, volume: volume, recording: recording, onFinish: onFinish)
             return
         }
 

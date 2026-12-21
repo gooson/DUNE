@@ -85,7 +85,8 @@ final class WatchSessionManager: NSObject {
               playingRunningVoiceID == nil, cue.canPlay(at: now),
               AVAudioSession.sharedInstance().isOtherAudioPlaying else { return false }
         let started = runningVoiceSpeaker.play(
-            cue.text, language: cue.language, volume: cue.volume, requiresHeadphones: true
+            cue.text, language: cue.language, volume: cue.volume, requiresHeadphones: true,
+            recording: cue.recording
         ) { [weak self] in
             self?.playingRunningVoiceID = nil
             onFinish()

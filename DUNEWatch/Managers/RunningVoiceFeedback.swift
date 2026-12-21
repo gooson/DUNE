@@ -3,8 +3,8 @@ import Observation
 
 @MainActor
 protocol RunningVoiceSpeaking: AnyObject {
-    func speak(_ text: String, language: String, volume: Float, onFinish: @escaping @MainActor () -> Void)
-    func speakDistance(_ text: String, language: String, volume: Float, onFinish: @escaping @MainActor () -> Void)
+    func speak(_ text: String, language: String, volume: Float, recording: RunningVoiceRecording?, onFinish: @escaping @MainActor () -> Void)
+    func speakDistance(_ text: String, language: String, volume: Float, recording: RunningVoiceRecording?, onFinish: @escaping @MainActor () -> Void)
     func stop()
 }
 
@@ -55,6 +55,7 @@ final class RunningVoiceFeedback {
         return formatter
     }()
     private var isSpeaking = false
+    private var isPreviewing = false
     private var pendingProgress: Event?
     @ObservationIgnored private var tracker: RunningFeedbackTracker
     private var speechGeneration = 0
@@ -158,26 +159,73 @@ final class RunningVoiceFeedback {
         }
 
         isSpeaking = true
+        isPreviewing = false
         speechGeneration += 1
         let generation = speechGeneration
         let onFinish: @MainActor () -> Void = { [weak self] in
             guard let self, self.speechGeneration == generation else { return }
             self.isSpeaking = false
+            self.isPreviewing = false
             guard let pending = self.pendingProgress else { return }
             self.pendingProgress = nil
             self.announce(event: pending)
         }
         if case .split = event {
-            speaker.speakDistance(text, language: language, volume: Float(settings.volume), onFinish: onFinish)
+            speaker.speakDistance(text, language: language, volume: Float(settings.volume), recording: recording(for: event), onFinish: onFinish)
         } else {
-            speaker.speak(text, language: language, volume: Float(settings.volume), onFinish: onFinish)
+            speaker.speak(text, language: language, volume: Float(settings.volume), recording: recording(for: event), onFinish: onFinish)
         }
+    }
+
+    /// Plays the fixed Korean sample through the same audio owner as workout cues.
+    func preview() {
+        guard settings.volume > 0, !isSpeaking || isPreviewing else { return }
+        speechGeneration += 1
+        if isPreviewing { speaker.stop() }
+
+        let text = "일 킬로미터, 오 분 십이 초."
+        let recording = RunningVoiceRecording(style: settings.voiceStyle,
+            prompt: .split(distanceMeters: 1_000, durationSeconds: 312, paceSecondsPerKm: 312))
+        isSpeaking = true
+        isPreviewing = true
+        let generation = speechGeneration
+        speaker.speak(text, language: "ko-KR", volume: Float(settings.volume), recording: recording) { [weak self] in
+            guard let self, self.speechGeneration == generation else { return }
+            self.isSpeaking = false
+            self.isPreviewing = false
+            if let pending = self.pendingProgress {
+                self.pendingProgress = nil
+                self.announce(event: pending)
+            }
+        }
+    }
+
+    func recording(for event: Event) -> RunningVoiceRecording? {
+        guard language == "ko-KR" else { return nil }
+        let prompt: RunningVoicePrompt
+        switch event {
+        case .started: prompt = .started
+        case .paused: prompt = .paused
+        case .resumed: prompt = .resumed
+        case .ended: prompt = .ended
+        case .tooFast: prompt = .tooFast
+        case .tooSlow: prompt = .tooSlow
+        case .split(let distance, let duration, let pace):
+            guard distance > 0, duration.isFinite, duration > 0, duration <= 86_400,
+                  pace.isFinite, pace > 0, pace < 3_600 else { return nil }
+            prompt = .split(distanceMeters: distance,
+                            durationSeconds: Int(max(1, duration.rounded())),
+                            paceSecondsPerKm: Int(max(1, pace.rounded())))
+        }
+        let recording = RunningVoiceRecording(style: settings.voiceStyle, prompt: prompt)
+        return recording.clipIDs == nil ? nil : recording
     }
 
     func stop() {
         speechGeneration += 1
         pendingProgress = nil
         isSpeaking = false
+        isPreviewing = false
         speaker.stop()
     }
 
@@ -222,6 +270,8 @@ final class RunningVoiceFeedback {
         return RunningFeedbackSettings(
             distanceIntervalMeters: number("distanceIntervalMeters", fallback: standard.distanceIntervalMeters),
             volume: number("volume", fallback: standard.volume),
+            voiceStyle: (defaults.string(forKey: settingsPrefix + "voiceStyle")
+                .flatMap(RunningVoiceStyle.init(rawValue:))) ?? .defaultStyle,
             paceAlertsEnabled: defaults.object(forKey: settingsPrefix + "paceAlertsEnabled") as? Bool
                 ?? standard.paceAlertsEnabled,
             targetPaceSecondsPerKm: number("targetPaceSecondsPerKm", fallback: standard.targetPaceSecondsPerKm),
@@ -232,6 +282,7 @@ final class RunningVoiceFeedback {
     private func persistSettings() {
         defaults.set(settings.distanceIntervalMeters, forKey: Self.settingsPrefix + "distanceIntervalMeters")
         defaults.set(settings.volume, forKey: Self.settingsPrefix + "volume")
+        defaults.set(settings.voiceStyle.rawValue, forKey: Self.settingsPrefix + "voiceStyle")
         defaults.set(settings.paceAlertsEnabled, forKey: Self.settingsPrefix + "paceAlertsEnabled")
         defaults.set(settings.targetPaceSecondsPerKm, forKey: Self.settingsPrefix + "targetPaceSecondsPerKm")
         defaults.set(settings.paceToleranceSecondsPerKm, forKey: Self.settingsPrefix + "paceToleranceSecondsPerKm")
