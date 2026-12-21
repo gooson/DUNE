@@ -580,7 +580,8 @@ struct InBodyCSVParser: Sendable {
                         formatter.date(from: field).flatMap { formatter.string(from: $0) == field ? $0 : nil }
                     }.first
                 case .device:
-                    let model = field.hasPrefix("InBody") ? field : "InBody \(field)"
+                    let suffix = field.lowercased().hasPrefix("inbody") ? String(field.dropFirst(6)).trimmingCharacters(in: .whitespaces) : field
+                    let model = "InBody" + suffix.uppercased()
                     if model.wholeMatch(of: /InBody ?[A-Za-z]?[0-9]{1,3}[A-Za-z]{0,2}/) != nil { record.deviceModel = model }
                 default:
                     guard let number = Double(field), number.isFinite else { throw ParseError.invalidRow }
