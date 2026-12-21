@@ -95,6 +95,7 @@ final class WorkoutReviewPolicy {
 final class WorkoutReviewFlow {
     private let requester: WorkoutReviewRequester
     private let source: AppReviewSource
+    private let requestOwner = UUID()
     private weak var window: UIWindow?
     private var completed = false
     private var eligible = false
@@ -115,7 +116,7 @@ final class WorkoutReviewFlow {
         completed = false
         eligible = false
         if shouldSchedule {
-            requester.scheduleAfterDismissal(in: window, source: source)
+            requester.scheduleAfterDismissal(in: window, source: source, owner: requestOwner)
         }
     }
 
@@ -130,7 +131,7 @@ final class WorkoutReviewFlow {
     }
 
     func cancelPendingRequest() {
-        if let window { requester.cancel(in: window) }
+        if let window { requester.cancel(in: window, owner: requestOwner) }
     }
 }
 
@@ -142,6 +143,7 @@ final class WorkoutReviewRequester {
     private let enabled: Bool
     private var requestTask: Task<Void, Never>?
     private weak var observedWindow: UIWindow?
+    private var observedOwner: UUID?
     private var interactionObserver: WorkoutReviewInteractionObserver?
 
     init(
@@ -182,7 +184,7 @@ final class WorkoutReviewRequester {
         enabled && policy.recordEngagement(for: source)
     }
 
-    func scheduleAfterDismissal(in window: UIWindow?, source: AppReviewSource = .workout) {
+    func scheduleAfterDismissal(in window: UIWindow?, source: AppReviewSource, owner: UUID) {
         // A completion in another window must not replace an already eligible request.
         guard requestTask == nil, enabled, policy.isEligible(for: source), let window, window.isKeyWindow,
               let scene = window.windowScene, scene.activationState == .foregroundActive,
@@ -191,6 +193,7 @@ final class WorkoutReviewRequester {
         let observer = WorkoutReviewInteractionObserver { [weak self] in self?.cancel() }
         window.addGestureRecognizer(observer)
         observedWindow = window
+        observedOwner = owner
         interactionObserver = observer
 
         requestTask = Task { @MainActor [weak self, weak window, weak scene, weak controller] in
@@ -218,10 +221,11 @@ final class WorkoutReviewRequester {
         }
         interactionObserver = nil
         observedWindow = nil
+        observedOwner = nil
     }
 
-    func cancel(in window: UIWindow) {
-        if observedWindow === window { cancel() }
+    func cancel(in window: UIWindow, owner: UUID) {
+        if observedWindow === window, observedOwner == owner { cancel() }
     }
 
     private static func visibleController(in root: UIViewController?) -> UIViewController? {
