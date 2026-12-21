@@ -15,6 +15,7 @@ struct SeasonalMissionHubView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var selectedYear: Int
     @State private var collectionScope: BadgeCollectionScope
+    @State private var universeShowsResults = false
     @State private var workoutBadges: [WorkoutCollectionBadge] = []
     @State private var isRestoringBadgeDates = false
     @State private var sharingCollection: BadgeCollectionShare?
@@ -108,49 +109,50 @@ struct SeasonalMissionHubView: View {
     }
 
     private var collectionScroll: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: DS.Spacing.xl) {
-                if dynamicTypeSize.isAccessibilitySize {
-                    VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                        collectionTitle
-                        if collectionScope == .seasonal { yearPicker }
-                    }
-                } else {
-                    HStack {
-                        collectionTitle
-                        Spacer(minLength: DS.Spacing.sm)
-                        if collectionScope == .seasonal { yearPicker }
-                    }
-                }
-                collectionScopePicker
-                switch collectionScope {
-                case .all:
-                    HStack {
-                        Button("Workout and PR Badges") { collectionScope = .workout }
-                            .accessibilityIdentifier("badge-legacy-workout-entry")
-                        Spacer()
-                        Button("World and Country Events") { collectionScope = .seasonal }
-                            .accessibilityIdentifier("badge-legacy-seasonal-entry")
-                    }
-                    .font(.subheadline.weight(.semibold))
-                    BadgeUniverseCollectionView(model: .shared, canLoadHealthKitData: canLoadHealthKitData)
-                    allCollection
-                case .universe:
-                    BadgeUniverseCollectionView(model: .shared, canLoadHealthKitData: canLoadHealthKitData)
-                case .workout:
-                    WorkoutBadgeCollectionView(badges: workoutBadges)
-                case .seasonal:
-                    scopePicker
-                    if scope == .world {
-                        worldCollection
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(alignment: .leading, spacing: DS.Spacing.xl) {
+                    if dynamicTypeSize.isAccessibilitySize {
+                        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                            collectionTitle
+                            if collectionScope == .seasonal { yearPicker }
+                        }
                     } else {
-                        countryCollection
+                        HStack {
+                            collectionTitle
+                            Spacer(minLength: DS.Spacing.sm)
+                            if collectionScope == .seasonal { yearPicker }
+                        }
+                    }
+                    collectionScopePicker
+                    switch collectionScope {
+                    case .all:
+                        BadgeUniverseCollectionView(model: .shared, canLoadHealthKitData: canLoadHealthKitData) { isBrowsing in
+                            universeShowsResults = isBrowsing
+                        }
+                        if !universeShowsResults { allCollection }
+                    case .universe:
+                        BadgeUniverseCollectionView(model: .shared, canLoadHealthKitData: canLoadHealthKitData) { isBrowsing in
+                            universeShowsResults = isBrowsing
+                        }
+                    case .workout:
+                        WorkoutBadgeCollectionView(badges: workoutBadges)
+                    case .seasonal:
+                        scopePicker
+                        if scope == .world {
+                            worldCollection
+                        } else {
+                            countryCollection
+                        }
                     }
                 }
+                .padding(DS.Spacing.lg)
+                .frame(maxWidth: 920)
+                .frame(maxWidth: .infinity)
             }
-            .padding(DS.Spacing.lg)
-            .frame(maxWidth: 920)
-            .frame(maxWidth: .infinity)
+            .onChange(of: universeShowsResults) { _, isBrowsing in
+                if isBrowsing { proxy.scrollTo("badge-collection-top", anchor: .top) }
+            }
         }
     }
 
@@ -223,31 +225,35 @@ struct SeasonalMissionHubView: View {
     private var collectionTitle: some View {
         Text("Badge Collection").font(.largeTitle.bold())
             .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+            .id("badge-collection-top")
     }
 
     private var collectionScopePicker: some View {
         let layout = dynamicTypeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(spacing: DS.Spacing.xs))
-            : AnyLayout(HStackLayout(spacing: DS.Spacing.lg))
+            : AnyLayout(HStackLayout(spacing: DS.Spacing.xs))
         return layout {
             collectionScopeButton("All", scope: .all)
             collectionScopeButton("Universe", scope: .universe)
             collectionScopeButton("Workout", scope: .workout)
             collectionScopeButton("Seasonal", scope: .seasonal)
         }
+        .padding(4)
+        .background(Color.primary.opacity(0.07), in: RoundedRectangle(cornerRadius: 26))
+        .overlay(RoundedRectangle(cornerRadius: 26).strokeBorder(Color.primary.opacity(0.06), lineWidth: 1))
     }
 
     private func collectionScopeButton(_ title: LocalizedStringKey, scope item: BadgeCollectionScope) -> some View {
         Button {
+            if collectionScope != item { universeShowsResults = false }
             collectionScope = item
         } label: {
             Text(title)
                 .font(.subheadline.weight(.semibold))
                 .frame(maxWidth: .infinity, minHeight: 44)
-                .foregroundStyle(collectionScope == item ? theme.accentColor : .secondary)
-                .overlay(alignment: .bottom) {
-                    if collectionScope == item { Rectangle().fill(theme.accentColor).frame(height: 2) }
-                }
+                .foregroundStyle(collectionScope == item ? Color.primary : Color.secondary)
+                .background(collectionScope == item ? Color.primary.opacity(0.15) : Color.clear, in: Capsule())
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(collectionScope == item ? .isSelected : [])

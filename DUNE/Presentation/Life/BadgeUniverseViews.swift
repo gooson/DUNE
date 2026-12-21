@@ -1,67 +1,99 @@
 import SwiftUI
 import SwiftData
 
+private struct BadgeUniverseFilters: Equatable {
+    var area = ""
+    var status = BadgeUniverseStatus.all
+    var year: Int?
+
+    var activeCount: Int {
+        (area.isEmpty ? 0 : 1) + (status == .all ? 0 : 1) + (year == nil ? 0 : 1)
+    }
+}
+
 /// Series-first browsing keeps the 7,000+ catalog entries out of the view tree.
 struct BadgeUniverseCollectionView: View {
     let model: BadgeUniverseModel
     let canLoadHealthKitData: Bool
+    var onBrowsingChanged: (Bool) -> Void = { _ in }
     @Environment(\.modelContext) private var modelContext
     @Environment(\.appTheme) private var theme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.colorScheme) private var colorScheme
+    @FocusState private var searchFocused: Bool
     @State private var query = ""
-    @State private var area = ""
-    @State private var status = BadgeUniverseStatus.all
-    @State private var selectedYear: Int?
-    @State private var sharing: BadgeCollectionShare?
+    @State private var filters = BadgeUniverseFilters()
+    @State private var showingFilters = false
     @State private var visibleLimit = 40
 
     private struct RecentBadge: Identifiable {
         let definition: BadgeUniverseDefinition
         let year: Int?
         let date: Date
-        let value: String?
 
         var id: String { definition.awardID(year: year) }
     }
 
-    private var areas: [String] { Array(Set(model.definitions.map(\.collection))).sorted() }
-    private var years: [Int] { model.years.sorted(by: >) }
-    private var series: [(String, [BadgeUniverseDefinition])] {
-        let filtered = model.definitions.filter { definition in
-            (area.isEmpty || definition.collection == area)
-                && (selectedYear == nil ? (!definition.isAnnual || !query.isEmpty) : definition.isAnnual)
-                && (query.isEmpty || definition.titleForDisplay.localizedStandardContains(query)
-                    || definition.series.localizedStandardContains(query)
-                    || definition.collection.localizedStandardContains(query)
-                    || definition.collectionForDisplay.localizedStandardContains(query)
-                    || definition.seriesForDisplay.localizedStandardContains(query)
-                    || definition.criterionForDisplay.localizedStandardContains(query))
-                && (status == .all || status.matches(definition, model: model, year: selectedYear))
-        }
-        let keys = Set(filtered.map(\.series))
-        let grouped = Dictionary(grouping: model.definitions.filter { keys.contains($0.series) }, by: \.series)
-        return grouped.keys.sorted().compactMap { key in
-            guard let definitions = grouped[key]?.sorted(by: { $0.lowerIsBetter ? $0.threshold > $1.threshold : $0.threshold < $1.threshold }) else { return nil }
+    private var areas: [String] {
+        let available = Set(model.definitions.map(\.collection))
+        let ordered = ["운동 · 거리·구간", "운동 · 종목", "근력·세부 운동", "Life·습관", "수면",
+                       "생체·신체 기록", "웰니스", "컨디션", "레디니스", "활동·운동 습관", "복합·연간"]
+        return ordered.filter { available.contains($0) } + available.subtracting(ordered).sorted()
+    }
+
+    private var searchQuery: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private var isBrowsingResults: Bool { !searchQuery.isEmpty || filters.activeCount > 0 }
+
+    private func areaName(_ key: String) -> String {
+        if key == "운동 · 종목" { return String(localized: "Sport") }
+        return model.definitions.first(where: { $0.collection == key })?.collectionForDisplay ?? key
+    }
+
+    private func matchingSeriesKeys(for selection: BadgeUniverseFilters) -> Set<String> {
+        let search = searchQuery
+        return Set(model.definitions.lazy.filter { definition in
+            (selection.area.isEmpty || definition.collection == selection.area)
+                && (selection.year == nil ? (!definition.isAnnual || !search.isEmpty) : definition.isAnnual)
+                && (search.isEmpty || definition.titleForDisplay.localizedStandardContains(search)
+                    || definition.series.localizedStandardContains(search)
+                    || definition.collection.localizedStandardContains(search)
+                    || definition.collectionForDisplay.localizedStandardContains(search)
+                    || definition.seriesForDisplay.localizedStandardContains(search)
+                    || definition.criterionForDisplay.localizedStandardContains(search))
+                && (selection.status == .all || selection.status.matches(definition, model: model, year: selection.year))
+        }.map(\.series))
+    }
+
+    private func series(for keys: Set<String>) -> [(String, [BadgeUniverseDefinition])] {
+        return keys.sorted().compactMap { key in
+            guard let definitions = model.definitionsBySeries[key]?.sorted(by: {
+                $0.lowerIsBetter ? $0.threshold > $1.threshold : $0.threshold < $1.threshold
+            }) else { return nil }
             return (key, definitions)
         }
     }
 
     var body: some View {
-        let groups = series
+        let groups = series(for: matchingSeriesKeys(for: filters))
         VStack(alignment: .leading, spacing: DS.Spacing.lg) {
-            header
             controls
-            if area.isEmpty && query.isEmpty && selectedYear == nil && status == .all { areaGrid }
+            if model.isRefreshing { ProgressView("Updating badges").accessibilityIdentifier("badge-universe-refreshing") }
+            if model.refreshFailed { Text("Could not update badges. Pull to refresh.").font(.caption).foregroundStyle(.secondary) }
+            if isBrowsingResults {
+                resultHeader(count: groups.count)
+            } else {
+                recentSection
+                areaGrid
+            }
             if groups.isEmpty {
                 ContentUnavailableView("No matching badges", systemImage: "medal", description: Text("Try another search or filter."))
             } else {
-                LazyVStack(alignment: .leading, spacing: DS.Spacing.lg) {
-                    ForEach(groups.prefix(visibleLimit).indices, id: \.self) { index in
-                        let name = groups[index].0
-                        let definitions = groups[index].1
+                LazyVStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                    ForEach(groups.prefix(visibleLimit), id: \.0) { name, definitions in
                         NavigationLink {
-                            BadgeUniverseSeriesView(model: model, definitions: definitions, year: selectedYear)
+                            BadgeUniverseSeriesView(model: model, definitions: definitions, year: filters.year)
                         } label: {
-                            BadgeUniverseSeriesCard(model: model, definitions: definitions, year: selectedYear)
+                            BadgeUniverseSeriesCard(model: model, definitions: definitions, year: filters.year)
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("badge-universe-series-\(name)")
@@ -75,18 +107,25 @@ struct BadgeUniverseCollectionView: View {
             }
         }
         .onChange(of: query) { visibleLimit = 40 }
-        .onChange(of: area) { visibleLimit = 40 }
-        .onChange(of: status) { visibleLimit = 40 }
-        .onChange(of: selectedYear) { visibleLimit = 40 }
+        .onChange(of: filters) { visibleLimit = 40 }
+        .onChange(of: isBrowsingResults, initial: true) { onBrowsingChanged(isBrowsingResults) }
         .task { await model.refresh(context: modelContext, canLoadHealthKitData: canLoadHealthKitData) }
-        .sheet(item: $sharing) { snapshot in
-            ShareImageSheet(source: .badges(snapshot), title: snapshot.title)
+        .sheet(isPresented: $showingFilters) {
+            BadgeUniverseFilterSheet(
+                selection: filters,
+                areas: areas.map { ($0, areaName($0)) },
+                years: model.years.sorted(by: >),
+                count: { matchingSeriesKeys(for: $0).count },
+                onApply: { filters = $0 }
+            )
+            .presentationDetents([.fraction(0.8), .large])
+            .presentationDragIndicator(.visible)
         }
     }
 
-    private var header: some View {
+    private var recentSection: some View {
         let legacyOnly = model.definitions.compactMap { definition -> (BadgeUniverseDefinition, WorkoutCollectionBadge)? in
-            guard let badge = model.legacyBadge(for: definition), badge.isUnlocked,
+            guard !definition.legacyKey.isEmpty, let badge = model.legacyBadge(for: definition), badge.isUnlocked,
                   model.award(for: definition) == nil else { return nil }
             return (definition, badge)
         }
@@ -95,109 +134,312 @@ struct BadgeUniverseCollectionView: View {
             return a.id < b.id
         }.prefix(3).compactMap { award -> RecentBadge? in
             guard let definition = model.definitions.first(where: { $0.id == award.badgeID }) else { return nil }
-            return RecentBadge(definition: definition, year: award.year, date: award.earnedAt,
-                               value: definition.valueForDisplay(award.value))
+            return RecentBadge(definition: definition, year: award.year, date: award.earnedAt)
         }
         let recentLegacy = legacyOnly.compactMap { definition, badge -> RecentBadge? in
             guard let date = badge.earnedAt else { return nil }
-            return RecentBadge(definition: definition, year: nil, date: date, value: badge.firstAwardValueText)
+            return RecentBadge(definition: definition, year: nil, date: date)
         }
         let recent = (recentModern + recentLegacy).sorted { a, b in
             if a.date != b.date { return a.date > b.date }
             return a.id < b.id
         }.prefix(3)
-        return VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-            Text("Badge Universe").font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("badge-universe-collection")
-            Text("\(model.awards.count + legacyOnly.count) earned · \(model.definitions.count) stages · \(Set(model.definitions.map(\.series)).count) series")
-                .font(.subheadline).foregroundStyle(.secondary)
-            if model.isRefreshing { ProgressView("Updating badges").accessibilityIdentifier("badge-universe-refreshing") }
-            if model.refreshFailed { Text("Could not update badges. Pull to refresh.").font(.caption).foregroundStyle(.secondary) }
-            if !recent.isEmpty {
+        return VStack(alignment: .leading, spacing: DS.Spacing.md) {
+            HStack(alignment: .firstTextBaseline) {
                 Text("Recently Earned").font(.headline)
-                ForEach(Array(recent)) { badge in
-                    let definition = badge.definition
-                    NavigationLink {
-                        BadgeUniverseDetailView(model: model, definition: definition, year: badge.year)
-                    } label: {
-                        HStack(spacing: DS.Spacing.md) {
-                            BadgeUniverseArtwork(model: model, definition: definition, year: badge.year, unlocked: true).frame(width: 88, height: 88)
-                            VStack(alignment: .leading) {
-                                Text(definition.titleForDisplay).font(.subheadline.bold())
-                                if let value = badge.value { Text(verbatim: value).font(.caption.bold()) }
-                                Text(badge.date, format: .dateTime.year().month(.abbreviated).day())
-                                    .font(.caption).foregroundStyle(.secondary)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("badge-universe-collection")
+                Spacer(minLength: 4)
+                Text("\(model.awards.count + legacyOnly.count) earned")
+                    .font(.caption.weight(.medium)).foregroundStyle(.secondary)
+            }
+            if !recent.isEmpty {
+                let layout = dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(spacing: DS.Spacing.md))
+                    : AnyLayout(HStackLayout(alignment: .top, spacing: DS.Spacing.sm))
+                layout {
+                    ForEach(Array(recent)) { badge in
+                        NavigationLink {
+                            BadgeUniverseDetailView(model: model, definition: badge.definition, year: badge.year)
+                        } label: {
+                            VStack(spacing: DS.Spacing.xs) {
+                                BadgeUniverseArtwork(model: model, definition: badge.definition, year: badge.year, unlocked: true)
+                                    .frame(width: 68, height: 68)
+                                Text(badge.definition.titleForDisplay)
+                                    .font(.caption.weight(.semibold))
+                                    .multilineTextAlignment(.center)
+                                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
+                                Text(badge.date, format: .dateTime.month(.abbreviated).day())
+                                    .font(.caption2).foregroundStyle(.secondary)
                             }
-                            Spacer()
-                            Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, DS.Spacing.xs)
+                            .contentShape(Rectangle())
                         }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("badge-universe-recent-\(badge.definition.id)")
                     }
-                    .buttonStyle(.plain)
-                    .padding(DS.Spacing.sm)
-                    .background {
-                        RoundedRectangle(cornerRadius: 18).fill(LinearGradient(colors: [theme.accentColor.opacity(0.18), Color.primary.opacity(0.035)], startPoint: .topLeading, endPoint: .bottomTrailing))
-                    }
-                    .overlay(RoundedRectangle(cornerRadius: 18).stroke(theme.accentColor.opacity(0.35), lineWidth: 1))
-                    .accessibilityIdentifier("badge-universe-recent-\(definition.id)")
                 }
+                .padding(DS.Spacing.md)
+                .background {
+                    RoundedRectangle(cornerRadius: 18).fill(LinearGradient(colors: [theme.accentColor.opacity(0.15), Color.primary.opacity(0.04)], startPoint: .topLeading, endPoint: .bottomTrailing))
+                }
+                .overlay(RoundedRectangle(cornerRadius: 18).stroke(theme.accentColor.opacity(0.27), lineWidth: 1))
             }
         }
     }
 
+    private func resultHeader(count: Int) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text("Search Results").font(.headline)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("badge-universe-collection")
+            Spacer(minLength: 4)
+            Text("\(count) series").font(.caption.weight(.medium)).foregroundStyle(.secondary)
+        }
+    }
+
     private var areaGrid: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 144), spacing: 10)], spacing: 10) {
-            ForEach(areas, id: \.self) { key in
-                let matching = model.definitions.filter { $0.collection == key }
-                if let featured = matching.first(where: { $0.artworkName != nil }) ?? matching.first {
-                    Button { area = key } label: {
-                        HStack(spacing: 8) {
-                            BadgeUniverseArtwork(model: model, definition: featured, year: selectedYear, unlocked: true)
-                                .frame(width: 46, height: 46)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(featured.collectionForDisplay).font(.caption.weight(.semibold)).lineLimit(2)
-                                Text("\(matching.count) stages").font(.caption2).foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: DS.Spacing.md) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("Badge Areas").font(.headline).accessibilityAddTraits(.isHeader)
+                Spacer(minLength: 4)
+                Text("\(model.definitionsBySeries.count) series").font(.caption.weight(.medium)).foregroundStyle(.secondary)
+            }
+            let columns = dynamicTypeSize.isAccessibilitySize
+                ? [GridItem(.flexible())]
+                : [GridItem(.adaptive(minimum: 144), spacing: 10)]
+            LazyVGrid(columns: columns, spacing: 10) {
+                ForEach(areas, id: \.self) { key in
+                    let matching = model.definitions.filter { $0.collection == key }
+                    if let featured = matching.first(where: { $0.artworkName != nil }) ?? matching.first {
+                        Button { filters.area = key } label: {
+                            HStack(spacing: DS.Spacing.sm) {
+                                BadgeUniverseArtwork(model: model, definition: featured, year: nil, unlocked: true)
+                                    .frame(width: 48, height: 48)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(areaName(key)).font(.subheadline.weight(.semibold))
+                                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
+                                    Text("\(matching.count) stages").font(.caption2).foregroundStyle(.secondary)
+                                }
+                                Spacer(minLength: 0)
                             }
-                            Spacer(minLength: 0)
+                            .padding(DS.Spacing.sm)
+                            .frame(maxWidth: .infinity, minHeight: 76, alignment: .leading)
+                            .background(Color.primary.opacity(0.055), in: RoundedRectangle(cornerRadius: 16))
+                            .contentShape(Rectangle())
                         }
-                        .padding(8)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("badge-universe-area-card-\(key)")
                     }
-                    .buttonStyle(.plain)
                 }
             }
         }
     }
 
     private var controls: some View {
-        VStack(spacing: DS.Spacing.sm) {
-            TextField("Search badges", text: $query).textFieldStyle(.roundedBorder)
-                .accessibilityIdentifier("badge-universe-search")
-            ViewThatFits(in: .horizontal) {
-                HStack { filterPickers }
-                VStack(alignment: .leading, spacing: 8) { filterPickers }
+        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            let layout = dynamicTypeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.sm))
+                : AnyLayout(HStackLayout(spacing: DS.Spacing.sm))
+            layout {
+                searchField
+                filterButton
             }
-            .font(.subheadline)
+            if filters.activeCount > 0 {
+                let chipLayout = dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.sm))
+                    : AnyLayout(FlowLayout(spacing: DS.Spacing.sm))
+                chipLayout {
+                    if !filters.area.isEmpty {
+                        activeChip(Text(areaName(filters.area)), identifier: "badge-universe-active-area") { filters.area = "" }
+                    }
+                    if filters.status != .all {
+                        activeChip(Text(filters.status.label), identifier: "badge-universe-active-status") { filters.status = .all }
+                    }
+                    if let year = filters.year {
+                        activeChip(Text(year.formatted(.number.grouping(.never))), identifier: "badge-universe-active-year") { filters.year = nil }
+                    }
+                    Button("Reset") { filters = .init() }
+                        .font(.subheadline.weight(.semibold)).foregroundStyle(theme.accentColor)
+                        .frame(minHeight: 44).padding(.horizontal, DS.Spacing.sm)
+                        .accessibilityIdentifier("badge-universe-active-reset")
+                }
+            }
         }
     }
 
-    @ViewBuilder private var filterPickers: some View {
-                Picker("Area", selection: $area) {
-                    Text("All Areas").tag("")
-                    ForEach(areas, id: \.self) { raw in
-                        Text(model.definitions.first(where: { $0.collection == raw })?.collectionForDisplay ?? raw).tag(raw)
+    private var searchField: some View {
+        HStack(spacing: DS.Spacing.sm) {
+            Image(systemName: "magnifyingglass").font(.body.weight(.medium)).foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+            TextField("Search badges", text: $query)
+                .textFieldStyle(.plain)
+                .font(.subheadline)
+                .focused($searchFocused)
+                .submitLabel(.search)
+                .onSubmit { searchFocused = false }
+                .accessibilityIdentifier("badge-universe-search")
+            if !query.isEmpty {
+                Button {
+                    query = ""
+                } label: {
+                    Image(systemName: "xmark").font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary).frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Clear Search")
+                .accessibilityIdentifier("badge-universe-search-clear")
+            }
+        }
+        .padding(.leading, DS.Spacing.md)
+        .padding(.trailing, query.isEmpty ? DS.Spacing.md : DS.Spacing.xxs)
+        .frame(minHeight: 48)
+        .background(Color.primary.opacity(0.07), in: Capsule())
+        .overlay(Capsule().strokeBorder(searchFocused ? theme.accentColor.opacity(0.8) : Color.primary.opacity(0.10), lineWidth: 1))
+    }
+
+    private var filterButton: some View {
+        Button {
+            searchFocused = false
+            showingFilters = true
+        } label: {
+            HStack(spacing: DS.Spacing.xs) {
+                Image(systemName: "slider.horizontal.3").font(.body.weight(.semibold))
+                Text("Filter").font(.subheadline.weight(.semibold)).lineLimit(1)
+                if filters.activeCount > 0 {
+                    Text(filters.activeCount.formatted()).font(.caption2.bold())
+                        .padding(5).background(.black.opacity(0.18), in: Circle())
+                }
+            }
+            .foregroundStyle(filters.activeCount > 0 ? theme.prominentButtonForegroundColor(for: colorScheme) : theme.accentColor)
+            .padding(.horizontal, DS.Spacing.md)
+            .frame(minHeight: 48)
+            .background(filters.activeCount > 0 ? theme.accentColor : theme.accentColor.opacity(0.10), in: Capsule())
+            .overlay(Capsule().strokeBorder(theme.accentColor.opacity(0.25), lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+        .fixedSize(horizontal: true, vertical: false)
+        .accessibilityLabel("Filter")
+        .accessibilityValue(Text("\(filters.activeCount) selected"))
+        .accessibilityIdentifier("badge-universe-filter")
+    }
+
+    private func activeChip(_ title: Text, identifier: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: DS.Spacing.xs) {
+                title.font(.subheadline.weight(.semibold))
+                Image(systemName: "xmark").font(.caption2.weight(.semibold))
+            }
+            .foregroundStyle(theme.accentColor)
+            .padding(.horizontal, DS.Spacing.md).frame(minHeight: 44)
+            .background(theme.accentColor.opacity(0.10), in: Capsule())
+            .overlay(Capsule().strokeBorder(theme.accentColor.opacity(0.35), lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("Remove filter")
+        .accessibilityIdentifier(identifier)
+    }
+}
+
+private struct BadgeUniverseFilterSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.appTheme) private var theme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.colorScheme) private var colorScheme
+    @State var selection: BadgeUniverseFilters
+    let areas: [(String, String)]
+    let years: [Int]
+    let count: (BadgeUniverseFilters) -> Int
+    let onApply: (BadgeUniverseFilters) -> Void
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack {
+                Button { dismiss() } label: {
+                    Image(systemName: "xmark").font(.body.weight(.semibold))
+                        .frame(width: 44, height: 44)
+                        .background(Color.primary.opacity(0.09), in: Circle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Close")
+                .accessibilityIdentifier("badge-universe-filter-close")
+                Spacer()
+                Text("Filter").font(.headline).accessibilityAddTraits(.isHeader)
+                Spacer()
+                Button("Reset") { selection = .init() }
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(theme.accentColor)
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("badge-universe-filter-reset")
+            }
+            .padding(.horizontal, DS.Spacing.lg)
+            .padding(.vertical, DS.Spacing.sm)
+            ScrollView {
+                VStack(alignment: .leading, spacing: DS.Spacing.xl) {
+                    choicesSection("Area") {
+                        choice(Text("All"), selected: selection.area.isEmpty, id: "badge-universe-filter-area-all") { selection.area = "" }
+                        ForEach(areas, id: \.0) { key, title in
+                            choice(Text(title), selected: selection.area == key, id: "badge-universe-filter-area-\(key)") { selection.area = key }
+                        }
+                    }
+                    choicesSection("Achievement Status") {
+                        ForEach(BadgeUniverseStatus.allCases) { status in
+                            choice(Text(status.label), selected: selection.status == status, id: "badge-universe-filter-status-\(status.rawValue)") { selection.status = status }
+                        }
+                    }
+                    choicesSection("Period") {
+                        choice(Text("Lifetime"), selected: selection.year == nil, id: "badge-universe-filter-year-lifetime") { selection.year = nil }
+                        ForEach(years, id: \.self) { year in
+                            choice(Text(year.formatted(.number.grouping(.never))), selected: selection.year == year, id: "badge-universe-filter-year-\(year)") { selection.year = year }
+                        }
                     }
                 }
-                .accessibilityIdentifier("badge-universe-area")
-                Picker("Status", selection: $status) {
-                    ForEach(BadgeUniverseStatus.allCases) { Text($0.label).tag($0) }
-                }
-                .accessibilityIdentifier("badge-universe-status")
-                Picker("Year", selection: $selectedYear) {
-                    Text("Lifetime").tag(Optional<Int>.none)
-                    ForEach(years, id: \.self) { Text(String($0)).tag(Optional($0)) }
-                }
-                .accessibilityIdentifier("badge-universe-year")
+                .padding(DS.Spacing.lg)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            Button {
+                onApply(selection)
+                dismiss()
+            } label: {
+                Text("View \(count(selection)) series")
+                    .font(.headline)
+                    .foregroundStyle(theme.prominentButtonForegroundColor(for: colorScheme))
+                    .frame(maxWidth: .infinity, minHeight: 52)
+                    .background(theme.accentColor, in: Capsule())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("badge-universe-filter-apply")
+            .padding(DS.Spacing.lg)
+        }
+        .background(.regularMaterial)
+    }
+
+    private func choicesSection<Content: View>(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.md) {
+            Text(title).font(.headline).accessibilityAddTraits(.isHeader)
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: DS.Spacing.sm, content: content)
+            } else {
+                FlowLayout(spacing: DS.Spacing.sm) { content() }
+            }
+        }
+    }
+
+    private func choice(_ title: Text, selected: Bool, id: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: DS.Spacing.xs) {
+                if selected { Image(systemName: "checkmark").font(.subheadline.weight(.semibold)).accessibilityHidden(true) }
+                title.font(.subheadline.weight(.semibold))
+            }
+            .foregroundStyle(selected ? theme.accentColor : Color.primary)
+            .padding(.horizontal, DS.Spacing.md).frame(minHeight: 44)
+            .background(selected ? theme.accentColor.opacity(0.12) : Color.primary.opacity(0.06), in: Capsule())
+            .overlay(Capsule().strokeBorder(selected ? theme.accentColor.opacity(0.45) : Color.primary.opacity(0.08), lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityIdentifier(id)
     }
 }
 
@@ -210,7 +452,7 @@ private enum BadgeUniverseStatus: String, CaseIterable, Identifiable {
         case .earned: "Earned"
         case .progress: "In Progress"
         case .locked: "Locked"
-        case .pending: "Awaiting Evidence"
+        case .pending: "Evidence Pending"
         }
     }
     @MainActor
@@ -237,24 +479,19 @@ private struct BadgeUniverseSeriesCard: View {
     var body: some View {
         HStack(spacing: DS.Spacing.md) {
             BadgeUniverseArtwork(model: model, definition: featured, year: year, unlocked: !earned.isEmpty)
-                .frame(width: 80, height: 80)
+                .frame(width: 64, height: 64)
             VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                Text(definitions[0].collectionForDisplay).font(.caption).foregroundStyle(theme.accentColor)
                 Text(definitions[0].seriesForDisplay).font(.headline).lineLimit(2)
                 Text("\(earned.count) / \(definitions.count) stages")
                     .font(.subheadline).foregroundStyle(.secondary)
-                if let next = definitions.first(where: { !model.isEarned($0, year: year) }),
-                   let best = model.best(for: next, year: year) {
-                    ProgressView(value: next.lowerIsBetter ? min(1, next.threshold / max(best.value, 0.001)) : min(1, best.value / max(next.threshold, 0.001)))
-                        .tint(theme.accentColor)
-                    Text("Next: \(next.titleForDisplay)").font(.caption).foregroundStyle(.secondary).lineLimit(1)
-                }
+                ProgressView(value: Double(earned.count), total: Double(definitions.count))
+                    .tint(theme.accentColor)
             }
             Spacer(minLength: 0)
             Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary)
         }
         .padding(DS.Spacing.md)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
+        .background(Color.primary.opacity(0.055), in: RoundedRectangle(cornerRadius: 18))
     }
 }
 
