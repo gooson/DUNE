@@ -32,6 +32,12 @@ final class WorkoutBadgeDateRestore {
         let tombstones = DeletedWorkoutTombstoneStore.shared.tombstonedIDs
         let calendar = Calendar.current
         let recovery = Task.detached(priority: .utility) {
+#if DEBUG
+            // Let the UI regression observe the first render before the historical values arrive.
+            if ProcessInfo.processInfo.arguments.contains("--ui-delay-workout-badge-restore") {
+                try? await Task.sleep(for: .seconds(15))
+            }
+#endif
             let workouts: [WorkoutSummary]
             if canLoadHealthKitData {
                 do {

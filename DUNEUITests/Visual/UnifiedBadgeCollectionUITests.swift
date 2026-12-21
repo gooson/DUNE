@@ -1,4 +1,6 @@
 @preconcurrency import XCTest
+import ImageIO
+import Vision
 
 @MainActor
 final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase {
@@ -6,8 +8,13 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         var arguments = ["--ui-unified-badges", "--ui-seasonal-missions", "-AppleLanguages", "(en)",
                          "-AppleLocale", "en_US", "-morningBriefingDisabled", "YES"]
         if name.contains("testCurrentWorkoutBadgeRecordsFromHistory") ||
-            name.contains("testCurrentRunningRecordSharePreview") {
+            name.contains("testCurrentRunningRecordSharePreview") ||
+            name.contains("testWorkoutBadgeGridStaysStableDuringRestore") {
             arguments.append("--ui-current-badge-records")
+        }
+        if name.contains("testWorkoutBadgeGridStaysStableDuringRestore") {
+            arguments += ["--competition-fixture", "--competition-connected", "--ui-delay-workout-badge-restore",
+                          "--ui-test-theme", "redBreath", "--ui-test-style", "dark"]
         }
         return arguments
     }
@@ -135,6 +142,76 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         tap("badge-collection-workout-item-badge-first-pr")
         XCTAssertTrue(app.staticTexts["Goal Progress"].waitForExistence(timeout: 15))
         addScreenshotAttachment(named: "badge-current-cumulative-progress")
+    }
+
+    func testWorkoutBadgeGridStaysStableDuringRestore() throws {
+        navigateToActivity()
+        tap("activity-competition-entry", maxSwipes: 25)
+        XCTAssertTrue(item("competition-event-weekly").waitForExistence(timeout: 12))
+        tap("competition-badges")
+        XCTAssertTrue(item("badge-collection-scope-workout").waitForExistence(timeout: 10))
+        XCTAssertTrue(item("badge-collection-scope-workout").isSelected)
+
+        let running = item("badge-collection-workout-item-milestone-running-distanceMeters-tier-1")
+        XCTAssertTrue(running.waitForExistence(timeout: 5))
+        XCTAssertFalse(running.label.contains("15.0 km"), "The first render must precede history recovery")
+        let initialFrame = running.frame
+        XCTAssertFalse(initialFrame.isEmpty)
+        let stairs = item("badge-collection-workout-item-milestone-stairClimbing-durationSeconds-tier-1")
+        XCTAssertTrue(stairs.exists)
+        XCTAssertEqual(stairs.frame.minY, initialFrame.minY, accuracy: 1, "Medal artwork must align across a row")
+        let visibleTiles = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "badge-collection-workout-item-"))
+            .allElementsBoundByIndex.filter { $0.isHittable }
+        let initialFrames = Dictionary(visibleTiles.map { ($0.identifier, $0.frame) }, uniquingKeysWith: { first, _ in first })
+        XCTAssertGreaterThan(initialFrames.count, 1)
+        addScreenshotAttachment(named: "L24-workout-badge-grid-before-restore")
+
+        let recordReady = NSPredicate(format: "label CONTAINS %@", "15.0 km")
+        expectation(for: recordReady, evaluatedWith: running)
+        waitForExpectations(timeout: 25)
+        XCTAssertEqual(running.frame.height, initialFrame.height, accuracy: 1)
+        for (id, frame) in initialFrames {
+            XCTAssertEqual(item(id).frame.minY, frame.minY, accuracy: 1, "Badge moved after recovery: \(id)")
+        }
+        addScreenshotAttachment(named: "L24-workout-badge-grid-after-restore")
+        XCTAssertTrue(stairs.label.contains("42:18"))
+        try assertRenderedValuesAligned(running: running, stairs: stairs)
+
+        tapBack()
+        XCTAssertTrue(item("competition-badges").waitForExistence(timeout: 8))
+        tap("competition-badges")
+        XCTAssertTrue(running.waitForExistence(timeout: 5))
+        XCTAssertTrue(running.label.contains("15.0 km"), "Re-entry must keep the already recovered value")
+        XCTAssertEqual(running.frame.minY, initialFrame.minY, accuracy: 1)
+        XCTAssertEqual(running.frame.height, initialFrame.height, accuracy: 1)
+        addScreenshotAttachment(named: "L24-workout-badge-grid-reentry")
+    }
+
+    private func assertRenderedValuesAligned(running: XCUIElement, stairs: XCUIElement) throws {
+        let image = try XCTUnwrap(app.screenshot().image.cgImage)
+        let window = app.windows.firstMatch.frame
+        // Duo's inner panel can store its landscape screenshot in portrait raster orientation.
+        let orientation: CGImagePropertyOrientation = window.width > window.height && image.width < image.height
+            ? .right : .up
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = .accurate
+        request.recognitionLanguages = ["en-US"]
+        request.usesLanguageCorrection = false
+        try VNImageRequestHandler(cgImage: image, orientation: orientation).perform([request])
+
+        func valueTop(_ value: String, in tile: XCUIElement) throws -> CGFloat {
+            let frame = tile.frame
+            let observation = try XCTUnwrap(request.results?.first { result in
+                let box = result.boundingBox
+                let center = CGPoint(x: window.minX + box.midX * window.width,
+                                     y: window.minY + (1 - box.midY) * window.height)
+                return frame.contains(center) && result.topCandidates(1).first?.string.contains(value) == true
+            }, "Missing visible record value: \(value)")
+            return window.minY + (1 - observation.boundingBox.maxY) * window.height
+        }
+
+        XCTAssertEqual(try valueTop("15.0 km", in: running), try valueTop("42:18", in: stairs), accuracy: 2,
+                       "A hidden stair context label must not push the current value down")
     }
 
     func testCurrentRunningRecordSharePreview() {

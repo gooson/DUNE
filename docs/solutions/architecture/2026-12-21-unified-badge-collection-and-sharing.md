@@ -43,6 +43,7 @@ The image share surface reuses the native `ShareImageSheet` and system `ShareLin
 - Accept older archives without new optional metadata. Merge exact evidence before any new receipt enrichment and reject conflicting date or identity; do not sum reward points.
 - For a pre-V21 test archive remove both note entities and the later InBody table. Reject impossible partial table sets.
 - Use actual scroll reachability before asserting lazy grid content is absent; preserve selected filter and verify tap/detail. Break long SwiftUI modifier chains into named components when type checking times out.
+- Keep the workout tile's current value and record date visible throughout history recovery. Reserve intrinsic text space for initially unavailable records and locked goal descriptions, and align grid items at the top. Reserve optional stair context after the date when the current value is available to keep the value aligned with other medals. The recovery regression enters through the league, delays history publication, compares tile frames and rendered record text positions, and verifies the recovered value survives re-entry.
 - Render shared poster via exact format size and immutable input. Test date opt-in, unknown dates, locked exclusion, and both image dimensions. Preserve source provenance and synthetic data with actual screenshots.
 
 ## Evidence and announcement candidate

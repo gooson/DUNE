@@ -484,7 +484,7 @@ private struct UnifiedEarnedBadgeGrid: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: dynamicTypeSize.isAccessibilitySize ? 180 : 100), spacing: DS.Spacing.md)], spacing: DS.Spacing.xl) {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: dynamicTypeSize.isAccessibilitySize ? 180 : 100), spacing: DS.Spacing.md, alignment: .top)], spacing: DS.Spacing.xl) {
             ForEach(items) { item in
                 switch item.kind {
                 case .workout(let badge):
@@ -599,7 +599,7 @@ private struct WorkoutBadgeCollectionView: View {
 
     private func grid(_ entries: [WorkoutCollectionBadge]) -> some View {
         let minimum: CGFloat = dynamicTypeSize.isAccessibilitySize ? 180 : (horizontalSizeClass == .regular ? 140 : 100)
-        return LazyVGrid(columns: [GridItem(.adaptive(minimum: minimum), spacing: DS.Spacing.md)], spacing: DS.Spacing.xl) {
+        return LazyVGrid(columns: [GridItem(.adaptive(minimum: minimum), spacing: DS.Spacing.md, alignment: .top)], spacing: DS.Spacing.xl) {
             ForEach(entries) { badge in
                 NavigationLink { WorkoutCollectionBadgeDetailView(badge: badge) } label: {
                     WorkoutCollectionBadgeTile(badge: badge)
@@ -627,8 +627,19 @@ struct WorkoutCollectionBadgeArtwork: View {
 
 private struct WorkoutCollectionBadgeTile: View {
     let badge: WorkoutCollectionBadge
+
+    private var supportsRecentStairRecord: Bool {
+        [.stairClimbing, .stairStepper].contains { (activity: WorkoutActivityType) in
+            badge.award?.activityType == activity || badge.id.hasPrefix("milestone-\(activity.rawValue)-")
+        }
+    }
+
     var body: some View {
-        VStack(spacing: DS.Spacing.sm) {
+        let currentValue = badge.currentValueText
+        let recentValue = badge.recentStairValueText
+        let showsStairContext = currentValue == nil && recentValue != nil
+
+        return VStack(spacing: DS.Spacing.sm) {
             WorkoutCollectionBadgeArtwork(badge: badge).frame(maxWidth: 154)
             Text(badge.collectionTitle).font(.subheadline.weight(.semibold))
                 .foregroundStyle(.primary).multilineTextAlignment(.center)
@@ -637,31 +648,50 @@ private struct WorkoutCollectionBadgeTile: View {
                 Text(activityName).font(.caption).foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             }
-            if !WorkoutBadgeDateRestore.shared.isRestoring, let value = badge.currentValueText {
-                Text(value).font(.subheadline.weight(.bold)).monospacedDigit().foregroundStyle(.primary)
-                    .multilineTextAlignment(.center)
-            } else if !WorkoutBadgeDateRestore.shared.isRestoring, let value = badge.recentStairValueText {
-                Text(badge.recentStairIsEstimated ? String(localized: "Estimated Floors") : String(localized: "Recent"))
-                    .font(.caption2).foregroundStyle(.secondary)
-                Text(value).font(.subheadline.weight(.bold)).monospacedDigit().foregroundStyle(.primary)
-                    .multilineTextAlignment(.center)
+            if showsStairContext {
+                stairContext
             }
+            recordValue(currentValue ?? recentValue)
             if !badge.isUnlocked {
-                if badge.isCumulativeGoal, badge.currentValueText == nil, let definition = badge.definition {
-                    Text(definition.description).font(.caption2).foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
-                }
                 Text("Locked").font(.caption).foregroundStyle(.secondary)
-            } else if let date = !WorkoutBadgeDateRestore.shared.isRestoring
-                ? (badge.currentRecord?.date ?? (badge.recentStairValueText != nil ? badge.latestStairWorkout?.date : nil)
-                   ?? badge.earnedAt) : badge.earnedAt {
+            } else if let date = badge.currentRecord?.date
+                ?? (recentValue != nil ? badge.latestStairWorkout?.date : nil)
+                ?? badge.earnedAt {
                 Text(date, format: .dateTime.year().month(.abbreviated).day())
                     .font(.caption).foregroundStyle(.secondary)
             } else {
                 Text("Date Unknown").font(.caption).foregroundStyle(.secondary)
             }
+            if supportsRecentStairRecord && !showsStairContext {
+                // Reserve the optional context at the bottom rather than separating the value from its activity.
+                stairContext.hidden().accessibilityHidden(true)
+            }
         }
         .frame(maxWidth: .infinity).contentShape(Rectangle())
+    }
+
+    private var stairContext: some View {
+        ZStack {
+            Text("Estimated Floors").hidden().accessibilityHidden(true)
+            Text(badge.recentStairIsEstimated ? String(localized: "Estimated Floors") : String(localized: "Recent"))
+        }
+        .font(.caption2).foregroundStyle(.secondary).multilineTextAlignment(.center)
+    }
+
+    private func recordValue(_ value: String?) -> some View {
+        let goalDescription = !badge.isUnlocked && badge.isCumulativeGoal ? badge.definition?.description : nil
+
+        return ZStack {
+            // A late-arriving value must not insert a new row into the grid.
+            Text(value ?? "—")
+                .font(.subheadline.weight(.bold)).monospacedDigit().foregroundStyle(.primary)
+                .opacity(value == nil ? 0 : 1).accessibilityHidden(value == nil)
+            if let goalDescription {
+                Text(goalDescription).font(.caption2).foregroundStyle(.secondary)
+                    .opacity(value == nil ? 1 : 0).accessibilityHidden(value != nil)
+            }
+        }
+        .multilineTextAlignment(.center)
     }
 }
 
