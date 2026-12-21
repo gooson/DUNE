@@ -398,8 +398,17 @@ struct FormBarbellCalibrationSheet: View {
                                         .position(formVideoPoint(CGPoint(x: region.midX, y: region.midY), rect))
                                 }
                             }
+                            .frame(width: proxy.size.width, height: proxy.size.height)
                             .contentShape(Rectangle())
-                            .gesture(DragGesture(minimumDistance: 5).onChanged { value in select(from: value.startLocation, to: value.location, rect: rect) })
+                            .highPriorityGesture(
+                                DragGesture(minimumDistance: 3)
+                                    .onChanged { value in
+                                        select(from: value.startLocation, to: value.location, rect: rect)
+                                    }
+                                    .onEnded { value in
+                                        select(from: value.startLocation, to: value.location, rect: rect)
+                                    }
+                            )
                             .accessibilityLabel("Select the weight plate")
                             .accessibilityIdentifier("form-calibration-region")
                         }
