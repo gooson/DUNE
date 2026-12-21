@@ -4,6 +4,7 @@ import SwiftUI
 /// A single navigation surface for the planned, time-limited and recent workout paths.
 struct WorkoutMenuView: View {
     @State private var showsStairWorkout = false
+    @State private var workoutReview = WorkoutReviewFlow()
     @State private var planStore = WeeklyWorkoutPlanStore.shared
     @Query(sort: \WorkoutTemplate.name) private var templates: [WorkoutTemplate]
 
@@ -98,14 +99,17 @@ struct WorkoutMenuView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("workout-menu-fitness-machine")
-                    .sheet(isPresented: $showsStairWorkout) {
-                        CardioStartSheet(exercise: exercise, opensFitnessMachinePicker: true)
+                    .sheet(isPresented: $showsStairWorkout, onDismiss: workoutReview.didDismiss) {
+                        CardioStartSheet(exercise: exercise, opensFitnessMachinePicker: true) { _ in
+                            workoutReview.recordCompletion()
+                        }
                     }
                 }
             }
             .padding(DS.Spacing.lg)
         }
         .background { DetailWaveBackground() }
+        .workoutReviewHost(workoutReview)
         .navigationTitle("Workout Menu")
         .accessibilityIdentifier("workout-menu-screen")
     }

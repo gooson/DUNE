@@ -1,0 +1,249 @@
+<!doctype html>
+<!--
+---
+tags: [design, storekit, workout, W10, W01, A01]
+date: 2026-12-21
+category: plan
+status: draft
+---
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DUNE · 운동 후 App Store 평점 요청 시안</title>
+<style>
+:root{--ink:#302524;--muted:#715f56;--rule:#d9cfc4;--accent:#95432c;--paper:#faf7f2;--sand:#f0e8de}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;letter-spacing:-.02em}
+button,select{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
+button{background:none;border:none;padding:0}
+button,select{min-height:44px}
+button:hover,select:hover{filter:brightness(.92)}
+:focus-visible{outline:3px solid #0575df;outline-offset:3px}
+[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:4px}
+h1,h2,h3,p,figure{margin:0}
+.wrap{max-width:1320px;padding:0 clamp(18px,4.5vw,76px);margin:auto}
+header,footer,.brand,.controls,.inline,.actions{display:flex;align-items:center;gap:12px}
+header,footer{justify-content:space-between;font-size:13px;color:var(--muted);padding:19px 0}
+header{border-bottom:1px solid var(--rule)}
+.brand{font-size:15px;font-weight:750;color:var(--ink)}
+.mark{background:#342a2b;border-radius:24%;display:block;width:35px;height:35px}
+.brand b{font-size:19px;letter-spacing:.09em}
+.brand span{font-weight:500;border-left:1px solid var(--rule);padding-left:12px}
+main{display:grid;grid-template-columns:minmax(360px,.83fr) minmax(0,1.17fr);gap:clamp(26px,5vw,84px);align-items:center;margin:30px 0 48px}
+.kicker{color:var(--accent);font:bold 12px/1.6 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.09em}
+h1{font-size:clamp(37px,3.55vw,56px);line-height:1.17;letter-spacing:-.064em;margin:12px 0 18px}
+h1 span{color:var(--accent)}
+.lead{font-size:17px;color:#645048;max-width:27em}
+.steps{margin:27px 0 18px;border-top:1px solid var(--rule)}
+.step{display:grid;grid-template-columns:36px 1fr 18px;gap:13px;align-items:center;width:100%;text-align:left;padding:16px 3px;border-bottom:1px solid var(--rule)}
+.step b,.step small{display:block}
+.step b{font-size:17px}
+.step small{color:var(--muted);font-size:13px;margin-top:2px}
+.step i{display:grid;place-items:center;font:600 13px ui-monospace,monospace;width:35px;height:35px;border-radius:50%;border:1px solid #cfbeb2}
+.step:after{content:'›';font-size:22px;color:#947d6d}
+.step[aria-pressed=true] i{background:var(--accent);color:#fff;border-color:var(--accent)}
+.step[aria-pressed=true] b,.step[aria-pressed=true]:after{color:var(--accent)}
+.step:hover{background:#f3ede4}
+.inline{flex-wrap:wrap;gap:6px}
+.chip,.actions button{font-weight:600;font-size:14px;padding:9px 15px;border-radius:30px;border:1px solid #d1c1b3;background:var(--paper)}
+.chip[aria-pressed=true],.actions .go{color:#fff;background:var(--ink);border-color:var(--ink)}
+.viewer{min-width:0;position:relative}
+.controls{justify-content:space-between;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+select{font-size:14px;font-weight:650;background:transparent;border:0;max-width:100%}
+.stage{border-radius:30px;overflow:hidden;position:relative;isolation:isolate;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(ellipse at 25% 20%,#fbefdd,transparent 72%),linear-gradient(132deg,#f1e4d6,#dfc4b1)}
+.stage:before,.stage:after{content:"";position:absolute;z-index:-1;inset:45% -65% -88% -38%;border-radius:48%;transform:rotate(-24deg);box-shadow:0 0 0 1px #fffaef88,0 0 0 18px #f9eee235,0 0 0 19px #fffaef88,0 0 0 38px #f9eee235,0 0 0 39px #fffaef88,0 0 0 61px #f9eee235,0 0 0 62px #fffaef88,0 0 0 88px #f9eee235,0 0 0 89px #fffaef88}
+.stage:after{transform:rotate(26deg);top:77%;background:#b986661f}
+.frame{position:relative;width:min(100%,var(--width));aspect-ratio:var(--ratio);border-radius:var(--radius,14% / 6.4%);overflow:hidden;box-shadow:0 0 0 4px #251f1d,0 0 0 6px #78675b,0 18px 25px -8px #5131226e;background:#f8f1e4;container-type:inline-size}
+#capture{width:100%;height:100%;object-fit:cover;display:block}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#130f133f}
+.dialog{width:min(88%,300px);background:#f5f5f5eb;color:#09090a;-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);border-radius:2em;font-size:min(5.15cqw,16px);text-align:center;line-height:1.28;box-shadow:0 8px 42px #0002,inset 0 0 0 1px #ffffffa6;overflow:hidden;padding:1.27em .64em .65em}
+.dialog .mark{width:3.45em;height:3.45em;margin:0 auto .69em}
+.dialog h3{font-size:1.08em;margin:0 0 .24em;font-weight:650}
+.dialog p{font-size:.86em}
+.stars{display:flex;justify-content:center;margin:.66em auto;width:97%}
+.stars button{color:#007aff;width:20%;padding:0 .2em;min-height:max(44px,2.7em)}
+.stars svg{width:100%;display:block;stroke:currentColor;fill:none;stroke-linejoin:round;stroke-width:1.35}
+.stars [aria-pressed=true] svg{fill:currentColor}
+.options{display:flex;gap:6px}
+.options button{flex:1;border-radius:2em;background:#0000000e;font-size:1em;min-height:max(44px,2.75em)}
+.options #submit{background:#007aff;color:white}
+.dark .dialog{background:#282829ef;color:#fff;box-shadow:0 10px 40px #0003,inset 0 0 0 1px #ffffff36}
+.dark .stars button{color:#409cff}
+.dark .options #later{background:#ffffff21}
+.wide .dialog{width:clamp(193px,35cqw,246px);font-size:clamp(11px,2.04cqw,14px)}
+.wide .stars button,.wide .options button{min-height:2.8em}
+.explainer{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:16px 0 10px}
+.explainer strong{font-size:17px}
+.explainer p{font-size:14px;color:var(--muted);margin-top:4px}
+.explainer a{font-size:13px;white-space:nowrap;color:var(--muted);line-height:26px}
+.actions{flex-wrap:wrap;gap:7px}
+.notes{border-block:1px solid var(--rule);padding:30px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.notes h2{font-size:18px;margin-bottom:8px}
+.notes p{font-size:15px;color:var(--muted)}
+footer{flex-wrap:wrap;align-items:baseline;padding:22px 0 38px}
+footer nav{display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:815px){
+  main{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-top:22px}
+  .intro{display:contents}
+  .viewer{order:1}
+  .sequence{order:2}
+  .lead{font-size:15px}
+  h1{font-size:35px;margin:6px 0 12px}
+  .steps{margin-top:12px}
+  .notes{grid-template-columns:1fr;gap:20px}
+  .brand span{font-size:13px}
+  .brand{gap:8px}
+  .stage{padding-block:19px}
+  header{padding:12px 0}
+  .explainer{gap:10px}
+}
+@media(max-width:390px){.brand span{display:none}select{font-size:13px}.wrap{padding-inline:14px}.chip{padding:7px 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><img alt="" class="mark" decoding="sync" src="../../../DUNE/Resources/AppIcons/AppIcon.icon/Assets/Artwork.png"><b>DUNE</b><span>App Store 평점 요청</span></div><a href="index.html">레이아웃 맵 ↗</a></header>
+<main>
+<section class="intro" aria-label="평점 요청 시점">
+<div>
+<p class="kicker">W10 · 운동 완료 이후 &nbsp; / &nbsp; 디자인 시안</p>
+<h1>운동 기록을 마치고<br><span>2초가 지나면</span></h1>
+<p class="lead">세 번째 운동부터, 완료 화면을 닫고 잠시 머물 때만 App Store에 평점 요청을 맡겨요. 다른 일을 시작하면 이번 요청은 건너뛰어요.</p>
+</div>
+<div class="sequence">
+<div class="steps" aria-label="단계 선택">
+<button class="step" data-state="done"><i>01</i><span><b>운동 완료</b><small>운동 강도 선택, 메모와 회고, 이미지 공유</small></span></button>
+<button class="step" data-state="saved"><i>02</i><span><b>저장 결과 확인</b><small>메모를 저장했다면 결과를 읽고 닫을 때까지 대기</small></span></button>
+<button class="step" data-state="wait"><i>03</i><span><b>원래 화면으로 복귀</b><small>같은 화면에 머무르는 2초간 아무것도 띄우지 않음</small></span></button>
+<button class="step" data-state="prompt"><i>04</i><span><b>시스템 평점 창</b><small>표시 여부와 문구, 별점 제출은 운영체제가 관리</small></span></button>
+</div>
+<div class="inline" aria-label="다른 상황 보기">
+<button class="chip" data-state="early">첫 두 번의 운동</button>
+<button class="chip" data-state="cancel">다른 작업 시작</button>
+<button class="chip" data-state="silent">시스템 미표시</button>
+<button class="chip" data-state="later">나중에 선택</button>
+</div>
+</div>
+</section>
+<figure class="viewer" aria-label="기기별 화면 예시">
+<div class="controls">
+<select id="device" aria-label="미리 볼 기기"><option value="iphone">iPhone</option><option value="ipad">iPad</option><option value="duo-folded">Duo 접힘</option><option value="duo-unfolded">Duo 펼침</option></select>
+<select id="surface" aria-label="완료 후 돌아온 화면"><option value="list">운동 목록 · DUNE 라이트</option><option value="light">Activity · 붉은 호흡 라이트</option><option value="dark">Activity · 붉은 호흡 다크</option></select>
+</div>
+<div class="stage">
+<div class="frame" id="frame">
+<img id="capture" alt="">
+<div class="overlay" id="overlay" hidden>
+<div class="dialog" role="group" aria-label="시스템 평점 창 예시">
+<img class="mark" alt="" decoding="sync" src="../../../DUNE/Resources/AppIcons/AppIcon.icon/Assets/Artwork.png">
+<h3>DUNE 앱이 마음에 드시나요?</h3>
+<p>별을 탭하여 App Store에서 평가해 주세요.</p>
+<div class="stars" id="stars" aria-label="별점 선택 예시"></div>
+<div class="options"><button id="later">나중에</button><button id="submit" hidden>제출</button></div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>
+<div class="explainer"><div aria-live="polite"><strong id="label"></strong><p id="details"></p></div><a id="source" href="#">배경 원본 ↗</a></div>
+<div class="actions" id="actions"></div>
+</figcaption>
+</figure>
+</main>
+<section class="notes" aria-label="제안 기준">
+<div><h2>세션 단위로 한 번</h2><p>단일·복합·템플릿 운동을 직접 마치고 저장한 경우만 세요. 한 세션의 여러 종목은 한 번으로 계산해요. 가져온 운동, 동기화, 저장 실패, 중단한 운동은 제외해요.</p></div>
+<div><h2>운동 강도와 평점은 별개</h2><p>운동 강도, 개인 최고 기록, 메모 내용, 공유 여부는 조건에 넣지 않아요. 세 번째 세션부터 같은 앱 버전에서는 한 번만 요청해요. 기다리다 취소되면 다음 운동에서 다시 확인해요.</p></div>
+<div><h2>추가 안내 없이 끝내기</h2><p>시스템이 창을 띄우지 않아도 요청 횟수는 사용한 것으로 봐요. 앱은 표시나 응답 결과를 알 수 없어요. 별도 질문, 재촉하는 배너, 감사 창을 두지 않아요.</p></div>
+</section>
+<footer><p>기존 앱 캡처를 조합한 시안입니다. 시스템 창의 모양과 번역은 예시이며 평점은 전송되지 않습니다.</p>
+<nav><a href="workout-completion-w10.html">W10 배치</a><a href="https://developer.apple.com/documentation/storekit/requesting-app-store-reviews">StoreKit 예제</a><a href="https://developer.apple.com/design/human-interface-guidelines/ratings-and-reviews">Apple 디자인 지침</a></nav></footer>
+</div>
+<script>
+const byID = id => document.getElementById(id)
+const device = byID('device'), surface = byID('surface')
+const root = '../phone-design-map/actual/'
+const devices = {
+  iphone:['iphone-18-pro','iphone',402,874,300,'14% / 6.4%'],
+  ipad:['ipad-pro-13','ipad',1032,1376,520,'4% / 3%'],
+  'duo-folded':['duo-folded','duo-close',466,678,400,'10% / 7%'],
+  'duo-unfolded':['duo-unfolded','duo-open',951,669,700,'5% / 7%']
+}
+const states = {
+  done:['운동 완료 · 기존 W10','강도를 고르거나 메모를 쓰는 동안에는 평점 창이 뜨지 않아요.',[['메모와 회고 저장','saved'],['이미지 공유','share'],['메모 없이 마치기','wait']]],
+  share:['이미지 공유 · 기존 미리보기 예시','공유를 마치거나 취소하면 운동 완료 화면으로 돌아가요. 아직 2초를 세지 않아요.',[['공유 화면 닫기','done']]],
+  saved:['운동 메모를 저장했어요 · 기존 W10','저장한 내용을 읽거나 운동 상세로 갈 수 있어요. 완료 화면까지 닫아야 다음 단계로 넘어가요.',[['저장 결과 닫기','wait'],['처음부터','done']]],
+  wait:['2초 동안 대기 · 시안 재생 중','평소처럼 앱을 사용할 수 있어요. 탭 이동, 새 시트, 앱 전환이 있으면 즉시 취소해요.',[['다른 작업 시작','cancel'],['시스템 미표시 보기','silent']]],
+  prompt:['시스템 평점 창 · 합성 예시','별을 선택하거나 ‘나중에’를 눌러 보세요. 이 시안에서는 점수를 저장하거나 전송하지 않아요.',[['2초 재생','wait'],['운동 완료부터 보기','done']]],
+  later:['평점 창 닫힘','기존 화면이 그대로 남아요. 같은 버전에서는 다시 요청하지 않아요.',[['평점 창 다시 보기','prompt']]],
+  submitted:['제출 후 · 시안 종료','별점에 따라 앱의 동작이 달라지지 않아요. 실제 시스템은 리뷰 작성을 추가로 제안할 수 있어요.',[['평점 창 다시 보기','prompt']]],
+  early:['요청 대상이 아닌 운동','첫 번째와 두 번째 운동은 저장 후 원래 화면으로 돌아가면 끝이에요.',[['세 번째 운동 보기','done']]],
+  cancel:['다른 작업 시작 · 요청 취소','다른 탭이나 상세 화면으로 이동하면 요청을 취소해요. 돌아와도 이 운동으로 다시 요청하지 않아요.',[['2초 다시 재생','wait']]],
+  silent:['시스템 미표시 · 화면 유지','기기 설정이나 시스템 제한으로 창이 뜨지 않을 수 있어요. 앱은 별도 안내를 띄우지 않아요.',[['표시된 경우와 비교','prompt']]]
+}
+let timer, state
+const query = new URLSearchParams(location.search)
+if(Object.hasOwn(devices,query.get('device'))) device.value=query.get('device')
+if(['light','dark','list'].includes(query.get('surface'))) surface.value=query.get('surface')
+const stars = byID('stars')
+for(let i=1;i<=5;i++){
+  const star = document.createElement('button')
+  star.setAttribute('aria-label',i+'점 예시')
+  star.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 20 12 31 12 22.4 18.8 25.6 29.5 16 23 6.4 29.5 9.6 18.8 1 12 12 12Z"/></svg>'
+  star.onclick=()=>selectRating(i)
+  stars.append(star)
+}
+function selectRating(n){
+  Array.from(stars.children).forEach((star,i)=>star.setAttribute('aria-pressed',i<n))
+  byID('submit').hidden=!n
+  byID('later').textContent=n?'취소':'나중에'
+}
+function show(next){
+  clearTimeout(timer)
+  state=next
+  const [title,description,actions]=states[state]
+  const key=device.value, theme=surface.value
+  const [notes,list,width,height,maxWidth,radius]=devices[key]
+  const isSheet=['done','saved','share'].includes(state)
+  let path=theme==='list' ? 'exercise-inspector-2026-11-28/'+list+'-w01.png' : 'red-breath-2026-12-12/'+key+'/'+theme+'-A01.png'
+  if(state==='cancel') path=theme==='list' ? 'unified-share-2026-12-18/'+key+'/activity-root.png' : 'red-breath-2026-12-12/'+key+'/'+theme+'-A02.png'
+  if(state==='done'||state==='saved') path='workout-notes-2026-12-05/'+notes+(state==='done'?'-w10-completed-real-workout-before-notes.png':'-saved-exercise-note-and-session-reflection-result.png')
+  if(state==='share') path='unified-share-2026-12-18/'+key+'/workout-history-preview.png'
+  const capture=byID('capture'), frame=byID('frame')
+  capture.src=root+path
+  capture.alt=isSheet?title:state==='cancel'?(theme==='list'?'Activity 탭':'운동 준비도 상세'):(theme==='list'?'운동 목록':'Activity 탭')
+  byID('source').href=capture.src
+  frame.style.setProperty('--width',maxWidth+'px')
+  frame.style.setProperty('--ratio',width+'/'+height)
+  frame.style.setProperty('--radius',radius)
+  frame.classList.toggle('dark',theme==='dark'&&!isSheet)
+  frame.classList.toggle('wide',width>700)
+  byID('overlay').hidden=state!=='prompt'
+  selectRating(0)
+  byID('label').textContent=title
+  byID('details').textContent=description
+  document.querySelectorAll('[data-state]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.state===state))
+  byID('actions').replaceChildren(...actions.map(([name,target],i)=>{
+    const button=document.createElement('button')
+    button.textContent=name
+    if(!i) button.className='go'
+    button.onclick=()=>show(target)
+    return button
+  }))
+  if(state==='wait') timer=setTimeout(()=>show('prompt'),2000)
+}
+byID('later').onclick=()=>show('later')
+byID('submit').onclick=()=>show('submitted')
+document.querySelectorAll('[data-state]').forEach(b=>b.onclick=()=>{
+  show(b.dataset.state)
+  if(matchMedia('(max-width:815px)').matches) document.querySelector('.viewer').scrollIntoView({block:'start'})
+})
+device.onchange=()=>show(state)
+surface.onchange=()=>show('prompt')
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='wait') show('cancel')})
+show(Object.hasOwn(states,query.get('state'))?query.get('state'):'prompt')
+</script>
+</body>
+</html>
