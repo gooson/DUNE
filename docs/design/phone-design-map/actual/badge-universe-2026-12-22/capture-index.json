@@ -1,0 +1,85 @@
+{
+  "device": "iPad Pro 13-inch (M5)",
+  "os": "iOS 27.3",
+  "screenPixels": [
+    2064,
+    2752
+  ],
+  "result": "8 passed, 0 failed",
+  "syntheticData": true,
+  "source": "XCTest result: Test-DUNEUITests-2026.12.22_00-38-52-+0900.xcresult",
+  "captures": [
+    {
+      "path": "images/badge-universe-annual-2025.png",
+      "title": "2025 annual edition",
+      "test": "BadgeUniverseUITests/testAnnualEditionAndReadBackAfterRevisit()",
+      "sha256": "e2728debd03e0abff17bc5e0d67094165ec07dd61814f5f9e24b8972b5c12fec"
+    },
+    {
+      "path": "images/badge-universe-wellness-detail.png",
+      "title": "Wellness record",
+      "test": "BadgeUniverseUITests/testConditionReadinessAndWellnessRecords()",
+      "sha256": "8789e30ee2240717e04967670d8808f082769746663df2523860bb667ad6dd37"
+    },
+    {
+      "path": "images/badge-universe-running-20-locked.png",
+      "title": "Running 20 km locked tier",
+      "test": "BadgeUniverseUITests/testLifeRunningFirstAndCurrentRecordAndLockedTier()",
+      "sha256": "decde09a002e67fc1951ffcea3f0597f607a35bbd4c4635ae1ce7f419bb06f47"
+    },
+    {
+      "path": "images/badge-universe-running-15-detail.png",
+      "title": "Running 15 km: first achievement and current best",
+      "test": "BadgeUniverseUITests/testLifeRunningFirstAndCurrentRecordAndLockedTier()",
+      "sha256": "a9bab29c17e47de7d6120faf347a3296660f3e08a5bf919aea33ca2761b90277"
+    },
+    {
+      "path": "images/badge-universe-share-theme-options.png",
+      "title": "Share theme options",
+      "test": "BadgeUniverseUITests/testShareFeedStoryThemeDateAndValues()",
+      "sha256": "1f1a749effa3d6f5721ccd5236b82ed9e60d2d0f06cce3f76cc08e331e5b2ed6"
+    },
+    {
+      "path": "images/badge-universe-share-story.png",
+      "title": "Story 9:16",
+      "test": "BadgeUniverseUITests/testShareFeedStoryThemeDateAndValues()",
+      "sha256": "f964f184408ee7d7f24f68d3655a4d6fcb0cdf18277988072d313aab74213f70"
+    },
+    {
+      "path": "images/badge-universe-share-feed.png",
+      "title": "Feed 4:5",
+      "test": "BadgeUniverseUITests/testShareFeedStoryThemeDateAndValues()",
+      "sha256": "ece1e22327926e41bbdc593f399baa2bf3348432e958beb7f5ce43d630b21df7"
+    },
+    {
+      "path": "images/badge-universe-sleep-detail.png",
+      "title": "Sleep score history",
+      "test": "BadgeUniverseUITests/testSleepAndDailyScoresWithPrivateShare()",
+      "sha256": "a0db7a6887e48b4fbbbb97f9582ad07940dd4e57b6dac35f9883eff885f6c970"
+    },
+    {
+      "path": "images/badge-universe-bench-same-set.png",
+      "title": "Bench press same-set record",
+      "test": "BadgeUniverseUITests/testStairAndBenchEvidence()",
+      "sha256": "43bb030fa25179ab907c4c4cdc56712aafb6257b12e2086a5a8db3adc48bb1d5"
+    },
+    {
+      "path": "images/badge-universe-stair-100-detail.png",
+      "title": "Stair climbing 100 floors",
+      "test": "BadgeUniverseUITests/testStairAndBenchEvidence()",
+      "sha256": "afe8b842e0bc4a5a077e04eca56b0ad8b1357657322dd928919a846f4e887b0b"
+    },
+    {
+      "path": "images/badge-universe-activity-entry.png",
+      "title": "Activity collection entry",
+      "test": "BadgeUniverseUITests/testTodayAndActivityProductionEntrances()",
+      "sha256": "25cfb36509303165ab1f4ea5bc8fa74186d91ebe8b61ddc68a3073433650640a"
+    },
+    {
+      "path": "images/badge-universe-wellness-entry.png",
+      "title": "Wellness collection entry",
+      "test": "BadgeUniverseUITests/testWellnessProductionEntrance()",
+      "sha256": "a17e04ebdeb85c773993f372c38f273aed66731e9b970248b5bd9140ce9e040e"
+    }
+  ]
+}
