@@ -22,10 +22,20 @@ extension ExerciseRecord {
         let summary = WorkoutSummary(id: healthKitWorkoutID ?? "record-\(id.uuidString)",
             type: exerciseType, activityType: activity, duration: seconds,
             calories: bestCalories, distance: meters, date: date, averagePace: pace,
-            elevationAscended: elevationGainMeters, stepCount: stepCount.map(Double.init))
+            elevationAscended: elevationGainMeters, stepCount: stepCount.map(Double.init),
+            flightsClimbed: floorsAscended)
         let liftName = sets.isEmpty ? nil : (exerciseDefinitionID ?? exerciseType)
+        var stairs: WorkoutBadgeStairMetrics?
+        if activity == .stairClimbing || activity == .stairStepper {
+            let floorCount = StairMachineFloorCount.resolve(
+                measured: floorsAscended, estimate: stairFloorEstimate,
+                levelEstimate: StairMachineFloorCount.estimate(levelChanges: cardioMachineLevelChanges, duration: seconds),
+                correction: stairFloorCorrection)
+            stairs = WorkoutBadgeStairMetrics(floors: floorCount,
+                averageLevel: cardioMachineLevelAverage, maximumLevel: cardioMachineLevelMax)
+        }
         return .init(workout: summary, localRecordID: id, liftName: liftName,
-                     sets: sets, volume: completed.trainingVolume() ?? 0)
+                     sets: sets, volume: completed.trainingVolume() ?? 0, stairMetrics: stairs)
     }
 
     func snapshot(library: ExerciseLibraryQuerying) -> ExerciseRecordSnapshot {

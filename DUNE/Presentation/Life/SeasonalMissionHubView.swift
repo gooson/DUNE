@@ -79,7 +79,7 @@ struct SeasonalMissionHubView: View {
 
     @MainActor
     private func restoreBadgeDates() async {
-        guard !isRestoringBadgeDates, PersonalRecordStore.shared.needsBadgeDateRecovery() else { return }
+        guard !isRestoringBadgeDates else { return }
         isRestoringBadgeDates = true
         defer { isRestoringBadgeDates = false }
         await WorkoutBadgeDateRestore.shared.restore(context: modelContext, canLoadHealthKitData: canLoadHealthKitData)
@@ -587,6 +587,10 @@ private struct WorkoutCollectionBadgeTile: View {
                 Text(activityName).font(.caption).foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             }
+            if !WorkoutBadgeDateRestore.shared.isRestoring, let value = badge.currentValueText {
+                Text(value).font(.caption.weight(.semibold)).foregroundStyle(.primary)
+                    .multilineTextAlignment(.center)
+            }
             if !badge.isUnlocked {
                 Text("Locked").font(.caption).foregroundStyle(.secondary)
             } else if let earnedAt = badge.earnedAt {
@@ -638,19 +642,7 @@ private struct WorkoutCollectionBadgeDetailView: View {
                             }
                         }
                         if let definition = badge.definition { detailRow("Goal", value: definition.description) }
-                        if let award = badge.award {
-                            switch award.kind {
-                            case .personalRecord(let type, let value):
-                                detailRow("Record Type", value: type.localizedSubtitle)
-                                if let value, value.isFinite, value > 0,
-                                   let kind = ActivityPersonalRecord.Kind(personalRecordType: type) {
-                                    detailRow("Award Value", value: kind.formattedValue(value) + (kind.unitLabel.map { " " + $0 } ?? ""))
-                                }
-                            case .milestone(let milestone):
-                                if badge.definition == nil { detailRow("Goal", value: milestone.thresholdLabel) }
-                                detailRow("Award Value", value: milestone.collectionValue)
-                            }
-                        }
+                        recordDetails
                     }
                 }
             }
@@ -683,6 +675,72 @@ private struct WorkoutCollectionBadgeDetailView: View {
         updatedBadge = PersonalRecordStore.shared.collectionBadges().first { $0.id == originalBadge.id }
     }
 
+    @ViewBuilder
+    private var recordDetails: some View {
+        if let award = badge.award {
+            switch award.kind {
+            case .personalRecord(let type, _):
+                detailRow("Record Type", value: type.localizedSubtitle)
+            case .milestone(let milestone):
+                if badge.definition == nil { detailRow("Goal", value: milestone.thresholdLabel) }
+            }
+        }
+        if WorkoutBadgeDateRestore.shared.isRestoring {
+            ProgressView("Refreshing workout records").font(.footnote)
+        } else {
+            if let current = badge.currentRecord, let text = badge.currentValueText {
+                HStack(alignment: .firstTextBaseline) {
+                    Text("Current Best").foregroundStyle(.secondary)
+                    Spacer()
+                    Text(text).font(.title2.bold()).multilineTextAlignment(.trailing)
+                        .accessibilityIdentifier("badge-current-record-value")
+                }
+                .font(.subheadline)
+                detailRow("Record Date", value: current.date.formatted(.dateTime.year().month().day()))
+                if let stairs = current.stairs { stairDetails(stairs) }
+            } else if let goal = badge.goalProgress, let text = goal.recordedValueText {
+                detailRow(badge.isUnlocked && !goal.isQualifying ? "Recorded Value" : "Goal Progress", value: text)
+                    .accessibilityIdentifier("badge-goal-progress-value")
+            } else if badge.isUnlocked && !badge.isCumulativeGoal && badge.collectionActivityName != nil {
+                Text("Workout record unavailable").font(.footnote).foregroundStyle(.secondary)
+            }
+            if let firstValue = badge.firstAwardValueText, firstValue != badge.currentValueText {
+                detailRow("Value at First Unlock", value: firstValue)
+                    .accessibilityIdentifier("badge-first-award-value")
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func stairDetails(_ metrics: WorkoutBadgeStairMetrics) -> some View {
+        if let floors = metrics.floors {
+            switch floors {
+            case .console(let value):
+                detailRow("Floors Climbed", value: value.formatted())
+                    .accessibilityIdentifier("badge-stair-floors")
+            case .estimated(let value), .levelEstimated(let value):
+                detailRow("Estimated Floors", value: value.formatted())
+                    .accessibilityIdentifier("badge-stair-floors")
+            case .measured(let value):
+                detailRow("Floors Climbed", value: value.formatted(.number.precision(.fractionLength(0...1))))
+                    .accessibilityIdentifier("badge-stair-floors")
+            }
+        }
+        if let level = metrics.averageLevel, level.isFinite, level > 0 {
+            detailRow("Avg Level", value: level.formatted(.number.precision(.fractionLength(0...1))))
+        }
+        if let level = metrics.maximumLevel, level > 0 { detailRow("Max Level", value: level.formatted()) }
+        if let seconds = metrics.duration, badge.primaryRecordType != .longestDuration, badge.milestoneMetric != .durationSeconds {
+            detailRow("Duration", value: badgeDurationText(seconds))
+        }
+        if let calories = metrics.calories, badge.primaryRecordType != .highestCalories {
+            detailRow("Calories", value: calories.formatted(.number.precision(.fractionLength(0))) + " kcal")
+        }
+        if let steps = metrics.steps, badge.milestoneMetric != .stepCount {
+            detailRow("Steps", value: steps.formatted(.number.precision(.fractionLength(0))))
+        }
+    }
+
     private func detailRow(_ title: LocalizedStringKey, value: String) -> some View {
         HStack(alignment: .top, spacing: DS.Spacing.md) {
             Text(title).foregroundStyle(.secondary)
@@ -695,6 +753,56 @@ private struct WorkoutCollectionBadgeDetailView: View {
 
 extension WorkoutCollectionBadge {
     var isCumulativeGoal: Bool { definition != nil && !id.hasPrefix("milestone-") }
+
+    var primaryRecordType: PersonalRecordType? {
+        if case .personalRecord(let type, _)? = award?.kind { return type }
+        return nil
+    }
+
+    var milestoneMetric: WorkoutMilestoneMetric? {
+        if case .milestone(let milestone)? = award?.kind { return milestone.metric }
+        for activity in WorkoutActivityType.allCases {
+            let prefix = "milestone-\(activity.rawValue)-"
+            if id.hasPrefix(prefix) {
+                return WorkoutActivityType.milestoneThreshold(forKey: String(id.dropFirst(prefix.count)))?.metric
+            }
+        }
+        return nil
+    }
+
+    var currentValueText: String? {
+        if let currentRecord {
+            if let type = primaryRecordType { return formattedRecord(type, value: currentRecord.value) }
+            if let metric = milestoneMetric { return formattedMilestone(metric, value: currentRecord.value) }
+        }
+        return goalProgress?.recordedValueText
+    }
+
+    var firstAwardValueText: String? {
+        guard let award else { return nil }
+        switch award.kind {
+        case .personalRecord(let type, let value):
+            guard let value else { return nil }
+            return formattedRecord(type, value: value)
+        case .milestone(let milestone):
+            return formattedMilestone(milestone.metric, value: milestone.achievedValue)
+        }
+    }
+
+    private func formattedRecord(_ type: PersonalRecordType, value: Double) -> String? {
+        guard value.isFinite, value > 0, let kind = ActivityPersonalRecord.Kind(personalRecordType: type) else { return nil }
+        if type == .longestDuration { return badgeDurationText(value) }
+        return kind.formattedValue(value) + (kind.unitLabel.map { " " + $0 } ?? "")
+    }
+
+    private func formattedMilestone(_ metric: WorkoutMilestoneMetric, value: Double) -> String? {
+        guard value.isFinite, value > 0 else { return nil }
+        switch metric {
+        case .distanceMeters: return formattedRecord(.longestDistance, value: value)
+        case .stepCount: return value.formatted(.number.precision(.fractionLength(0))) + " " + String(localized: "steps")
+        case .durationSeconds: return formattedRecord(.longestDuration, value: value)
+        }
+    }
 
     var collectionActivityName: String? {
         if let award { return award.activityType.displayName }
@@ -741,15 +849,28 @@ extension WorkoutCollectionBadge {
     }
 }
 
-private extension WorkoutMilestoneAchievement {
-    var collectionValue: String {
-        switch metric {
-        case .distanceMeters:
-            return "\((achievedValue / 1000).formatted(.number.precision(.fractionLength(0...2)))) \(String(localized: "km"))"
-        case .stepCount:
-            return "\(achievedValue.formatted(.number.precision(.fractionLength(0)))) \(String(localized: "steps"))"
-        case .durationSeconds:
-            return "\((achievedValue / 60).formatted(.number.precision(.fractionLength(0...1)))) \(String(localized: "min"))"
+private func badgeDurationText(_ value: Double) -> String {
+    guard value.isFinite, value >= 0, value < Double(Int.max) else { return "—" }
+    let seconds = Int(value.rounded(.down))
+    if seconds >= 3_600 {
+        return String(format: "%d:%02d:%02d", seconds / 3_600, (seconds / 60) % 60, seconds % 60)
+    }
+    return String(format: "%d:%02d", seconds / 60, seconds % 60)
+}
+
+private extension WorkoutBadgeGoalProgress {
+    var recordedValueText: String? {
+        guard value.isFinite, target.isFinite else { return nil }
+        let number = value.formatted(.number.precision(.fractionLength(0...1)))
+        let goal = target.formatted(.number.precision(.fractionLength(0...1)))
+        switch unit {
+        case .pace:
+            guard value > 0, let kind = ActivityPersonalRecord.Kind(personalRecordType: .fastestPace) else { return nil }
+            return kind.formattedValue(value) + " /km"
+        case .kilograms: return number + " / " + goal + " " + String(localized: "kg")
+        case .days, .workoutDays: return number + " / " + goal + " " + String(localized: "days")
+        case .records, .categories: return number + " / " + goal
+        case .percent: return number + "% / " + goal + "%"
         }
     }
 }

@@ -8,6 +8,31 @@ enum WorkoutBadgeHistoryRecovery {
         var liftName: String? = nil
         var sets: [SetSnapshot] = []
         var volume: Double = 0
+        var stairMetrics: WorkoutBadgeStairMetrics? = nil
+
+        var resolvedStairMetrics: WorkoutBadgeStairMetrics? {
+            guard workout.activityType == .stairClimbing || workout.activityType == .stairStepper else { return nil }
+            var result = stairMetrics ?? WorkoutBadgeStairMetrics()
+            result.duration = workout.duration.isFinite && workout.duration > 0 ? workout.duration : nil
+            result.calories = workout.calories.flatMap { $0.isFinite && $0 > 0 ? $0 : nil }
+            result.steps = workout.stepCount.flatMap { $0.isFinite && $0 > 0 ? $0 : nil }
+            if case .console? = result.floors {
+                return result
+            }
+            if let measured = StairMachineFloorCount.validMeasurement(workout.flightsClimbed) {
+                result.floors = .measured(measured)
+            } else if result.floors == nil, let steps = result.steps, steps < 200_000,
+                      let estimate = StairMachineFloorCount.estimate(steps: Int(steps)) {
+                result.floors = .estimated(estimate)
+            }
+            return result
+        }
+    }
+
+    struct Analysis: Sendable {
+        let receipts: [String: WorkoutBadgeReceipt]
+        let currentRecords: [String: WorkoutBadgeCurrentRecord]
+        let stats: BadgeEvaluationStats
     }
 
     static func sessions(workouts: [WorkoutSummary], local: [Session], excluding tombstones: Set<String>) -> [Session] {
@@ -41,11 +66,13 @@ enum WorkoutBadgeHistoryRecovery {
                     calories: source.calories ?? workout.calories, distance: source.distance ?? workout.distance,
                     date: source.date, averagePace: source.averagePace ?? workout.averagePace,
                     elevationAscended: source.elevationAscended ?? workout.elevationAscended,
-                    stepCount: source.stepCount ?? workout.stepCount)
+                    stepCount: source.stepCount ?? workout.stepCount,
+                    flightsClimbed: source.flightsClimbed ?? workout.flightsClimbed)
                 byID[id] = Session(workout: combined, localRecordID: entry.localRecordID,
                     liftName: entry.liftName ?? remote.liftName,
                     sets: entry.sets.isEmpty ? remote.sets : entry.sets,
-                    volume: entry.volume > 0 ? entry.volume : remote.volume)
+                    volume: entry.volume > 0 ? entry.volume : remote.volume,
+                    stairMetrics: entry.stairMetrics ?? remote.stairMetrics)
             } else {
                 byID[id] = entry
             }
@@ -61,7 +88,34 @@ enum WorkoutBadgeHistoryRecovery {
         processedBadgeKeys: [String: Set<String>] = [:],
         now: Date, calendar: Calendar
     ) -> [String: WorkoutBadgeReceipt] {
+        analyze(unlocked: unlocked, sessions: sessions, history: history, records: records,
+                processedBadgeKeys: processedBadgeKeys, now: now, calendar: calendar).receipts
+    }
+
+    static func analyze(
+        unlocked: Set<String>, sessions: [Session], history: [WorkoutRewardEvent],
+        records: [WorkoutActivityType: [PersonalRecordType: PersonalRecord]],
+        processedBadgeKeys: [String: Set<String>] = [:],
+        now: Date, calendar: Calendar
+    ) -> Analysis {
         var candidates: [String: WorkoutBadgeReceipt] = [:]
+        var currentRecords: [String: WorkoutBadgeCurrentRecord] = [:]
+        func considerBest(_ key: String, value: Double, date: Date, workoutID: String,
+                          lowerIsBetter: Bool = false, stairs: WorkoutBadgeStairMetrics? = nil) {
+            guard unlocked.contains(key), date <= now, date.timeIntervalSinceReferenceDate.isFinite,
+                  value.isFinite, value > 0, !workoutID.isEmpty else { return }
+            let candidate = WorkoutBadgeCurrentRecord(value: value, date: date, workoutID: workoutID, stairs: stairs)
+            currentRecords[key] = candidate.preferred(to: currentRecords[key], lowerIsBetter: lowerIsBetter)
+        }
+        let milestoneKeys = Dictionary(grouping: unlocked.compactMap { key -> (WorkoutActivityType, String, WorkoutMilestoneMetric)? in
+            guard key.hasPrefix("milestone-") else { return nil }
+            let suffix = key.dropFirst("milestone-".count)
+            guard let separator = suffix.firstIndex(of: "-"),
+                  let activity = WorkoutActivityType(rawValue: String(suffix[..<separator])),
+                  let condition = WorkoutActivityType.milestoneThreshold(forKey: String(suffix[suffix.index(after: separator)...]))
+            else { return nil }
+            return (activity, key, condition.metric)
+        }, by: { $0.0 })
         func record(_ key: String, date: Date, workoutID: String? = nil, award: WorkoutBadgeAward? = nil) {
             guard unlocked.contains(key), date <= now, date.timeIntervalSinceReferenceDate.isFinite else { return }
             let receipt = WorkoutBadgeReceipt(award: award, earnedAt: date, workoutID: workoutID, reconstructed: true)
@@ -113,8 +167,22 @@ enum WorkoutBadgeHistoryRecovery {
         }
         for (activity, values) in records {
             for (type, value) in values where value.value > 0 && value.value.isFinite && value.date <= now {
-                record("pr-\(activity.rawValue)-\(type.rawValue)", date: value.date, workoutID: value.workoutID,
+                let key = "pr-\(activity.rawValue)-\(type.rawValue)"
+                record(key, date: value.date, workoutID: value.workoutID,
                     award: .init(activityType: activity, kind: .personalRecord(type, value: value.value)))
+                considerBest(key, value: value.value, date: value.date, workoutID: value.workoutID,
+                             lowerIsBetter: type == .fastestPace)
+                for (_, milestoneKey, metric) in milestoneKeys[activity, default: []] {
+                    let metricValue: Double?
+                    switch metric {
+                    case .distanceMeters: metricValue = type == .longestDistance ? value.value : nil
+                    case .durationSeconds: metricValue = type == .longestDuration ? value.value : nil
+                    case .stepCount: metricValue = value.stepCount
+                    }
+                    if let metricValue {
+                        considerBest(milestoneKey, value: metricValue, date: value.date, workoutID: value.workoutID)
+                    }
+                }
                 prDates[value.workoutID] = min(prDates[value.workoutID] ?? value.date, value.date)
                 recordKind(type, activity: activity, date: value.date)
                 if type == .longestDuration && value.value >= minimumStreakDuration { streakDates.append(value.date) }
@@ -141,6 +209,7 @@ enum WorkoutBadgeHistoryRecovery {
         for entry in validSessions {
             let workout = entry.workout
             let activity = workout.activityType
+            let stairs = entry.resolvedStairMetrics
             if workout.duration >= minimumStreakDuration && workout.duration.isFinite { streakDates.append(workout.date) }
             // Old signatures preserve the condition even if a HealthKit query now omits its original measurement.
             for key in processedBadgeKeys[workout.id, default: []]
@@ -167,6 +236,8 @@ enum WorkoutBadgeHistoryRecovery {
             let observed = PersonalRecordService.buildRecords(from: workout, types: types)
             for (type, value) in observed {
                 let key = "pr-\(activity.rawValue)-\(type.rawValue)"
+                considerBest(key, value: value.value, date: workout.date, workoutID: workout.id,
+                             lowerIsBetter: type == .fastestPace, stairs: stairs)
                 record(key, date: workout.date, workoutID: workout.id,
                     award: .init(activityType: activity, kind: .personalRecord(type, value: value.value)))
                 recordKind(type, activity: activity, date: workout.date)
@@ -175,6 +246,17 @@ enum WorkoutBadgeHistoryRecovery {
                 }
             }
             bestByActivity[activity] = best.merging(observed) { _, new in new }
+            for (_, key, metric) in milestoneKeys[activity, default: []] {
+                let value: Double?
+                switch metric {
+                case .distanceMeters: value = workout.distance
+                case .stepCount: value = workout.stepCount
+                case .durationSeconds: value = workout.duration
+                }
+                if let value {
+                    considerBest(key, value: value, date: workout.date, workoutID: workout.id, stairs: stairs)
+                }
+            }
             if let milestone = activity.milestoneAchievement(distanceMeters: workout.distance,
                 stepCount: workout.stepCount, durationSeconds: workout.duration) {
                 let key = "milestone-\(activity.rawValue)-\(milestone.key)"
@@ -222,7 +304,10 @@ enum WorkoutBadgeHistoryRecovery {
         }
         for (activity, values) in records where activity.isDistanceBased || activity.category == .cardio {
             for (type, value) in values where value.value > 0 && value.value.isFinite && value.date <= now {
-                if type == .fastestPace && value.value <= 300 { record("badge-sub5-pace", date: value.date) }
+                if type == .fastestPace {
+                    bestPace = bestPace == 0 ? value.value : min(bestPace, value.value)
+                    if value.value <= 300 { record("badge-sub5-pace", date: value.date) }
+                }
             }
         }
         let kindDates = firstKindDates.values.sorted()
@@ -269,6 +354,11 @@ enum WorkoutBadgeHistoryRecovery {
            let anniversary = calendar.date(byAdding: .day, value: 365, to: firstWorkout) {
             record("badge-365-days", date: anniversary)
         }
-        return candidates
+        let elapsedDays = availableDates.first.map { max(0, calendar.dateComponents([.day], from: $0, to: now).day ?? 0) } ?? 0
+        let stats = BadgeEvaluationStats(totalPRCount: chronologicalPRDates.count,
+            distinctPRKindCount: firstKindDates.count, totalVolumeKg: volume,
+            bestStreakDays: bestStreak, totalWorkoutCount: days, daysSinceFirstWorkout: elapsedDays,
+            bestImprovementPercent: improvement, bestPacePerKm: bestPace)
+        return Analysis(receipts: candidates, currentRecords: currentRecords, stats: stats)
     }
 }
