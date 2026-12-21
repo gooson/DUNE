@@ -172,19 +172,105 @@ class SessionWindowTests(unittest.TestCase):
     def test_native_agent_approval_categories_remain_distinct(self):
         before, after = audit(BEFORE), audit(AFTER)
         before["workflow"]["approval_requests_by_project"] = {"DUNE": {
-            "review_turns_observed": 3, "requests_observed": 3, "parsed_requests": 3,
-            "review_fresh_tokens": 150, "parsed_review_fresh_tokens": 150,
+            "review_turns_observed": 4, "requests_observed": 4, "parsed_requests": 4,
+            "review_fresh_tokens": 180, "parsed_review_fresh_tokens": 180,
             "repeat_candidate_requests": 1, "repeat_candidate_review_fresh_tokens": 30,
-            "categories": {"native_agent_spawn": 2, "native_agent_followup": 1},
-            "category_review_fresh_tokens": {"native_agent_spawn": 100, "native_agent_followup": 50},
+            "categories": {"native_agent_spawn": 2, "native_agent_followup": 1, "native_agent_message": 1},
+            "category_review_fresh_tokens": {"native_agent_spawn": 100, "native_agent_followup": 50,
+                                             "native_agent_message": 30},
             "repeat_candidate_categories": {"native_agent_spawn": 1}}}
         metrics = comparison.compare(before, after)["before"]["workflow"]["approval_requests"]
         self.assertEqual(metrics["categories"]["native_agent_spawn"], 2)
         self.assertEqual(metrics["categories"]["native_agent_followup"], 1)
+        self.assertEqual(metrics["categories"]["native_agent_message"], 1)
         self.assertEqual(metrics["categories"]["unrecognized_category"], 0)
         self.assertEqual(metrics["category_review_fresh_tokens"]["native_agent_spawn"], 100)
         self.assertEqual(metrics["category_review_fresh_tokens"]["native_agent_followup"], 50)
+        self.assertEqual(metrics["category_review_fresh_tokens"]["native_agent_message"], 30)
         self.assertEqual(metrics["repeat_candidate_categories"]["native_agent_spawn"], 1)
+
+    def test_audit_version_and_exclusion_comparability(self):
+        before, after = audit(BEFORE), audit(AFTER)
+        result = comparison.compare(before, after)
+        self.assertEqual(result["comparability"], {"audit_version_status": "unknown",
+                                                   "exclusion_mode_status": "unknown",
+                                                   "exclusion_selection_status": "unknown",
+                                                   "exclusion_coverage_before": "unknown",
+                                                   "exclusion_coverage_after": "unknown"})
+        self.assertIsNone(result["before"]["audit_version"])
+        self.assertIsNone(result["after"]["exclusions"])
+        version = {"schema": 2, "implementation_sha256": "a" * 64}
+        before["audit_version"] = version.copy()
+        after["audit_version"] = version.copy()
+        result = comparison.compare(before, after)
+        self.assertEqual(result["comparability"]["audit_version_status"], "match")
+        self.assertEqual(result["comparability"]["exclusion_mode_status"], "unknown")
+        self.assertEqual(result["before"]["audit_version"], version)
+
+        counts = {field: 0 for field in comparison.EXCLUSION_COUNT_FIELDS}
+        before["exclusions"] = {**counts, "requested_codex_turn_ids": ["private-excluded-before-id"],
+                                "guardian_codex_turn_ids": ["private-expanded-guardian-before-id"],
+                                "excluded_events": 11, "excluded_modern_usage_records": 7}
+        after["exclusions"] = {**counts, "requested_codex_turn_ids": ["private-excluded-after-id"],
+                               "guardian_codex_turn_ids": [], "excluded_events": 4,
+                               "excluded_legacy_usage_records": 3, "ambiguous_guardian_turns": 2}
+        result = comparison.compare(before, after)
+        statuses = result["comparability"]
+        self.assertEqual(statuses["audit_version_status"], "match")
+        self.assertEqual(statuses["exclusion_mode_status"], "match")
+        self.assertEqual(statuses["exclusion_selection_status"], "mismatch")
+        self.assertEqual(statuses["exclusion_coverage_before"], "no_reported_gaps")
+        self.assertEqual(statuses["exclusion_coverage_after"], "incomplete")
+        self.assertEqual(result["before"]["exclusions"]["requested_codex_turns"], 1)
+        self.assertEqual(result["before"]["exclusions"]["expanded_guardian_codex_turns"], 1)
+        self.assertEqual(result["before"]["exclusions"]["excluded_modern_usage_records"], 7)
+        self.assertEqual(result["after"]["exclusions"]["excluded_legacy_usage_records"], 3)
+        self.assertEqual(result["after"]["exclusions"]["ambiguous_guardian_turns"], 2)
+        serialized = json.dumps(result)
+        for private in ("private-excluded-before-id", "private-excluded-after-id", "private-expanded-guardian-before-id"):
+            self.assertNotIn(private, serialized)
+
+        after["audit_version"]["implementation_sha256"] = "b" * 64
+        self.assertEqual(comparison.compare(before, after)["comparability"]["audit_version_status"], "mismatch")
+        after["audit_version"] = {**version, "schema": 3}
+        result = comparison.compare(before, after)
+        self.assertEqual(result["comparability"]["audit_version_status"], "mismatch")
+        self.assertEqual(result["comparability"]["exclusion_mode_status"], "unknown")
+        self.assertEqual(result["comparability"]["exclusion_coverage_after"], "incomplete")
+        after["audit_version"] = version.copy()
+        after["exclusions"] = {**counts, "requested_codex_turn_ids": [], "guardian_codex_turn_ids": []}
+        self.assertEqual(comparison.compare(before, after)["comparability"]["exclusion_mode_status"], "mismatch")
+        before["exclusions"].pop("expansion_read_errors")
+        self.assertEqual(comparison.compare(before, after)["comparability"]["exclusion_coverage_before"], "unknown")
+        after.pop("audit_version")
+        result = comparison.compare(before, after)
+        self.assertEqual(result["comparability"]["audit_version_status"], "unknown")
+        self.assertEqual(result["comparability"]["exclusion_mode_status"], "unknown")
+
+    def test_unattributed_modern_usage_marks_exclusion_coverage_incomplete(self):
+        before, after = audit(BEFORE), audit(AFTER)
+        before["audit_version"] = {"schema": 2, "implementation_sha256": "a" * 64}
+        before["exclusions"] = {**{field: 0 for field in comparison.EXCLUSION_COUNT_FIELDS},
+                                "requested_codex_turn_ids": ["explicit-turn"], "guardian_codex_turn_ids": [],
+                                "unattributed_modern_usage_records": 2}
+        result = comparison.compare(before, after)
+        self.assertEqual(result["before"]["exclusions"]["unattributed_modern_usage_records"], 2)
+        self.assertEqual(result["comparability"]["exclusion_coverage_before"], "incomplete")
+
+    def test_malformed_provenance_and_exclusion_metadata_rejected(self):
+        before, after = audit(BEFORE), audit(AFTER)
+        before["audit_version"] = {"schema": 2, "implementation_sha256": "/private/invalid-hash"}
+        with self.assertRaises(ValueError):
+            comparison.compare(before, after)
+        before["audit_version"]["implementation_sha256"] = "a" * 64
+        before["exclusions"] = {"requested_codex_turn_ids": ["duplicate", "duplicate"],
+                                "guardian_codex_turn_ids": []}
+        with self.assertRaises(ValueError):
+            comparison.compare(before, after)
+        before["exclusions"]["requested_codex_turn_ids"] = ["valid"]
+        before["exclusions"]["excluded_events"] = -1
+        with self.assertRaises(ValueError):
+            comparison.compare(before, after)
 
     def test_disordered_overlapping_unequal_naive_and_empty_windows_are_rejected(self):
         for after in (BEFORE, {"start": "2026-12-02T00:00:00Z", "end_exclusive": "2026-12-04T00:00:00Z"},

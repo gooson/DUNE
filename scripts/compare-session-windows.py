@@ -32,8 +32,13 @@ REQUEST_FIELDS = ("review_turns_observed", "requests_observed", "parsed_requests
                   "repeat_candidate_review_fresh_tokens")
 REQUEST_CATEGORIES = ("exec_simple_read_candidate", "exec_git_remote_read", "exec_git", "exec_xcode_simulator",
                       "exec_script", "exec_other", "mcp_tool_call", "apply_patch", "write_stdin", "other_tool",
-                      "native_agent_spawn", "native_agent_followup")
+                      "native_agent_spawn", "native_agent_followup", "native_agent_message")
 MODEL_EFFORT_LABEL = re.compile(r"[a-zA-Z0-9_.-]+ / [a-zA-Z0-9_.-]+")
+EXCLUSION_COUNT_FIELDS = ("excluded_events", "excluded_modern_usage_records", "excluded_legacy_usage_records",
+                          "unattributed_legacy_usage_records", "unattributed_modern_usage_records",
+                          "expansion_read_errors", "ambiguous_guardian_turns")
+EXCLUSION_GAP_FIELDS = ("unattributed_legacy_usage_records", "unattributed_modern_usage_records",
+                        "expansion_read_errors", "ambiguous_guardian_turns")
 
 
 def mapping(value: Any, name: str) -> dict:
@@ -100,6 +105,56 @@ def window(audit: dict) -> tuple[datetime, datetime]:
     except (KeyError, AttributeError, TypeError, ValueError):
         raise ValueError("audit window must have ordered timezone-aware bounds") from None
     return start.astimezone(timezone.utc), end.astimezone(timezone.utc)
+
+
+def audit_version(audit: dict) -> dict | None:
+    value = audit.get("audit_version")
+    if value is None:
+        return None
+    version = mapping(value, "audit_version")
+    schema = count(version.get("schema"), "audit_version.schema")
+    checksum = version.get("implementation_sha256")
+    if schema == 0 or not isinstance(checksum, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", checksum):
+        raise ValueError("invalid audit version")
+    return {"schema": schema, "implementation_sha256": checksum.lower()}
+
+
+def exclusion_summary(audit: dict, version: dict | None) -> dict | None:
+    value = audit.get("exclusions")
+    if value is None:
+        return None
+    details = mapping(value, "exclusions")
+    def turn_count(field: str) -> int:
+        turn_ids = rows(details.get(field), field)
+        if any(not isinstance(turn_id, str) or not turn_id for turn_id in turn_ids):
+            raise ValueError("invalid excluded turn identity")
+        if len(set(turn_ids)) != len(turn_ids):
+            raise ValueError("duplicate excluded turn identity")
+        return len(turn_ids)
+    requested = turn_count("requested_codex_turn_ids")
+    guardian = turn_count("guardian_codex_turn_ids")
+    if guardian and not requested:
+        raise ValueError("expanded guardian exclusions require requested turns")
+    accounting = {field: optional_count(details, field) for field in EXCLUSION_COUNT_FIELDS}
+    mode = ("explicit_codex_turns_and_linked_guardians" if requested else "none") if (
+        version is not None and version["schema"] == 2) else None
+    # Each audit can exclude different exact turn IDs. Assess the filter mode,
+    # and report its observed accounting separately from scan coverage.
+    coverage_values = [accounting[field] for field in EXCLUSION_GAP_FIELDS]
+    if any(value for value in coverage_values if value is not None):
+        coverage_status = "incomplete"
+    elif mode is None or any(value is None for value in accounting.values()):
+        coverage_status = "unknown"
+    else:
+        coverage_status = "no_reported_gaps"
+    return {"mode": mode, "requested_codex_turns": requested, "expanded_guardian_codex_turns": guardian,
+            **accounting, "coverage_status": coverage_status}
+
+
+def match_status(before: Any, after: Any) -> str:
+    if before is None or after is None:
+        return "unknown"
+    return "match" if before == after else "mismatch"
 
 
 def coverage_summary(audit: dict, all_rows: list[dict]) -> dict:
@@ -308,7 +363,9 @@ def summarize(audit: dict, project: str, provider: str) -> dict:
                                  roles["guardian"], selected_sessions, events["guardian"]["task_complete"])
                 if provider == "codex" else None)
     start, end = window(audit)
+    version = audit_version(audit)
     return {"window": {"start": start.isoformat(), "end_exclusive": end.isoformat()},
+            "audit_version": version, "exclusions": exclusion_summary(audit, version),
             "coverage": coverage, "tokens": metrics, "roles": role_metrics,
             "root_events": {key: events["root"][key] for key in TASK_EVENTS},
             "root_and_subagent_fresh_tokens": task_fresh,
@@ -345,11 +402,24 @@ def compare(before: Any, after: Any, project: str = "DUNE", provider: str = "cod
     for label in sorted(models):
         first["root_fresh_tokens_by_model_effort"].setdefault(label, 0)
         second["root_fresh_tokens_by_model_effort"].setdefault(label, 0)
+    first_exclusions, second_exclusions = first["exclusions"] or {}, second["exclusions"] or {}
+    first_ids = set(before["exclusions"]["requested_codex_turn_ids"]) if first["exclusions"] is not None else None
+    second_ids = set(after["exclusions"]["requested_codex_turn_ids"]) if second["exclusions"] is not None else None
+    comparability = {
+        "audit_version_status": match_status(first["audit_version"], second["audit_version"]),
+        "exclusion_mode_status": match_status(first_exclusions.get("mode"), second_exclusions.get("mode")),
+        "exclusion_selection_status": match_status(first_ids, second_ids),
+        "exclusion_coverage_before": first_exclusions.get("coverage_status", "unknown"),
+        "exclusion_coverage_after": second_exclusions.get("coverage_status", "unknown"),
+    }
+    # Schema identifiers are provenance, not numeric performance metrics.
+    numeric_changes = differences({key: value for key, value in first.items() if key != "audit_version"},
+                                  {key: value for key, value in second.items() if key != "audit_version"})
     return {"project": project, "provider": provider, "duration_seconds": duration.total_seconds(),
-            "interpretation": "descriptive_observation",
+            "interpretation": "descriptive_observation", "comparability": comparability,
             "event_attribution": "last_observed_metadata_excluding_known_ambiguous_rows",
             "guardian_review_attribution": "parent_project_linked_usage; guardian lifecycle counts are separate",
-            "before": first, "after": second, "changes": differences(first, second) or {}}
+            "before": first, "after": second, "changes": numeric_changes or {}}
 
 
 def main() -> int:
