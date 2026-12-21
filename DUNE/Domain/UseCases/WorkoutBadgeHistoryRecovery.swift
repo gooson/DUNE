@@ -65,7 +65,8 @@ enum WorkoutBadgeHistoryRecovery {
                     activityType: source.activityType == .other ? workout.activityType : source.activityType,
                     duration: source.duration > 0 ? source.duration : workout.duration,
                     calories: source.calories ?? workout.calories, distance: source.distance ?? workout.distance,
-                    date: source.date, averagePace: source.averagePace ?? workout.averagePace,
+                    date: source.date, heartRateAvg: source.heartRateAvg ?? workout.heartRateAvg,
+                    averagePace: source.averagePace ?? workout.averagePace,
                     elevationAscended: source.elevationAscended ?? workout.elevationAscended,
                     stepCount: source.stepCount ?? workout.stepCount,
                     flightsClimbed: source.flightsClimbed ?? workout.flightsClimbed)
@@ -103,10 +104,12 @@ enum WorkoutBadgeHistoryRecovery {
         var currentRecords: [String: WorkoutBadgeCurrentRecord] = [:]
         var latestStairWorkouts: [WorkoutActivityType: WorkoutBadgeStairWorkout] = [:]
         func considerBest(_ key: String, value: Double, date: Date, workoutID: String,
-                          lowerIsBetter: Bool = false, stairs: WorkoutBadgeStairMetrics? = nil) {
+                          lowerIsBetter: Bool = false, stairs: WorkoutBadgeStairMetrics? = nil,
+                          context: WorkoutBadgeWorkoutContext? = nil) {
             guard unlocked.contains(key), date <= now, date.timeIntervalSinceReferenceDate.isFinite,
                   value.isFinite, value > 0, !workoutID.isEmpty else { return }
-            let candidate = WorkoutBadgeCurrentRecord(value: value, date: date, workoutID: workoutID, stairs: stairs)
+            let candidate = WorkoutBadgeCurrentRecord(value: value, date: date, workoutID: workoutID, stairs: stairs,
+                                                      workoutContext: context)
             currentRecords[key] = candidate.preferred(to: currentRecords[key], lowerIsBetter: lowerIsBetter)
         }
         let milestoneKeys = Dictionary(grouping: unlocked.compactMap { key -> (WorkoutActivityType, String, WorkoutMilestoneMetric)? in
@@ -173,7 +176,7 @@ enum WorkoutBadgeHistoryRecovery {
                 record(key, date: value.date, workoutID: value.workoutID,
                     award: .init(activityType: activity, kind: .personalRecord(type, value: value.value)))
                 considerBest(key, value: value.value, date: value.date, workoutID: value.workoutID,
-                             lowerIsBetter: type == .fastestPace)
+                             lowerIsBetter: type == .fastestPace, context: .init(record: value))
                 for (_, milestoneKey, metric) in milestoneKeys[activity, default: []] {
                     let metricValue: Double?
                     switch metric {
@@ -182,7 +185,8 @@ enum WorkoutBadgeHistoryRecovery {
                     case .stepCount: metricValue = value.stepCount
                     }
                     if let metricValue {
-                        considerBest(milestoneKey, value: metricValue, date: value.date, workoutID: value.workoutID)
+                        considerBest(milestoneKey, value: metricValue, date: value.date, workoutID: value.workoutID,
+                                     context: .init(record: value))
                     }
                 }
                 prDates[value.workoutID] = min(prDates[value.workoutID] ?? value.date, value.date)
@@ -365,6 +369,44 @@ enum WorkoutBadgeHistoryRecovery {
             distinctPRKindCount: firstKindDates.count, totalVolumeKg: volume,
             bestStreakDays: bestStreak, totalWorkoutCount: days, daysSinceFirstWorkout: elapsedDays,
             bestImprovementPercent: improvement, bestPacePerKm: bestPace)
+        // Enrich only the selected winner, even when it was not a new PR during replay (a tie).
+        // Matching activity and date prevents unrelated or stale cache entries borrowing measurements.
+        let sessionsByID = Dictionary(grouping: validSessions, by: { $0.workout.id })
+        for (key, current) in currentRecords {
+            guard let entry = sessionsByID[current.workoutID]?.first(where: {
+                $0.workout.date == current.date
+                    && (key.hasPrefix("pr-\($0.workout.activityType.rawValue)-")
+                        || key.hasPrefix("milestone-\($0.workout.activityType.rawValue)-"))
+            }) else { continue }
+            let workout = entry.workout
+            let prPrefix = "pr-\(workout.activityType.rawValue)-"
+            let milestonePrefix = "milestone-\(workout.activityType.rawValue)-"
+            let measuredValue: Double?
+            if key.hasPrefix(prPrefix),
+               let type = PersonalRecordType(rawValue: String(key.dropFirst(prPrefix.count))) {
+                switch type {
+                case .longestDuration: measuredValue = workout.duration > 0 ? workout.duration : nil
+                case .longestDistance: measuredValue = workout.distance
+                case .highestCalories: measuredValue = workout.calories
+                case .fastestPace: measuredValue = workout.averagePace
+                case .highestElevation: measuredValue = workout.elevationAscended
+                }
+            } else if let condition = WorkoutActivityType.milestoneThreshold(forKey: String(key.dropFirst(milestonePrefix.count))) {
+                switch condition.metric {
+                case .durationSeconds: measuredValue = workout.duration > 0 ? workout.duration : nil
+                case .distanceMeters: measuredValue = workout.distance
+                case .stepCount: measuredValue = workout.stepCount
+                }
+            } else {
+                continue
+            }
+            // A changed sample must not combine its context with a retained, different winning value.
+            guard measuredValue == nil || measuredValue == current.value else { continue }
+            var enriched = current
+            enriched.workoutContext = WorkoutBadgeWorkoutContext(workout: workout)
+                .supplementing(current.workoutContext)
+            currentRecords[key] = enriched
+        }
         return Analysis(receipts: candidates, currentRecords: currentRecords, stats: stats,
                         latestStairWorkouts: latestStairWorkouts)
     }
