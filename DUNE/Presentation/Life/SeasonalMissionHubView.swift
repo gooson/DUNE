@@ -473,6 +473,10 @@ private struct WorkoutBadgeCollectionView: View {
     @State private var filter: WorkoutCollectionFilter = .all
     @Environment(\.appTheme) private var theme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    private static let goalOrder = Dictionary(uniqueKeysWithValues: WorkoutBadgeDefinition
+        .allDefinitions(unlockedKeys: []).enumerated().map { ($0.element.id, $0.offset) })
 
     private var visible: [WorkoutCollectionBadge] {
         badges.filter {
@@ -522,7 +526,11 @@ private struct WorkoutBadgeCollectionView: View {
                 }
             }
             let activity = visible.filter { !$0.isCumulativeGoal }
-            let cumulative = visible.filter(\.isCumulativeGoal)
+            let cumulative = visible.filter(\.isCumulativeGoal).sorted {
+                let first = Self.goalOrder[$0.id] ?? Int.max
+                let second = Self.goalOrder[$1.id] ?? Int.max
+                return first == second ? $0.id < $1.id : first < second
+            }
             if !activity.isEmpty {
                 Text("Activity Medals").font(.title3.bold())
                 grid(activity)
@@ -536,7 +544,8 @@ private struct WorkoutBadgeCollectionView: View {
     }
 
     private func grid(_ entries: [WorkoutCollectionBadge]) -> some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: dynamicTypeSize.isAccessibilitySize ? 180 : 100), spacing: DS.Spacing.md)], spacing: DS.Spacing.xl) {
+        let minimum: CGFloat = dynamicTypeSize.isAccessibilitySize ? 180 : (horizontalSizeClass == .regular ? 140 : 100)
+        return LazyVGrid(columns: [GridItem(.adaptive(minimum: minimum), spacing: DS.Spacing.md)], spacing: DS.Spacing.xl) {
             ForEach(entries) { badge in
                 NavigationLink { WorkoutCollectionBadgeDetailView(badge: badge) } label: {
                     WorkoutCollectionBadgeTile(badge: badge)
@@ -554,21 +563,8 @@ struct WorkoutCollectionBadgeArtwork: View {
     var body: some View {
         GeometryReader { geometry in
             let diameter = min(geometry.size.width, geometry.size.height)
-            if let definition = badge.definition, badge.isCumulativeGoal {
-                ZStack {
-                    Circle().fill(badge.isUnlocked ? definition.category.tintColor.opacity(0.15) : DS.Color.textSecondary.opacity(0.1))
-                    Image(systemName: badge.isUnlocked ? definition.iconName : "lock.fill")
-                        .font(.system(size: diameter * 0.46, weight: .semibold))
-                        .foregroundStyle(badge.isUnlocked ? definition.category.tintColor : DS.Color.textSecondary)
-                }
-                .frame(width: diameter, height: diameter)
+            WorkoutBadgeMedalArtwork(artwork: .collection(badge), isUnlocked: badge.isUnlocked, diameter: diameter)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else {
-                WorkoutBadgeMedalArtwork(symbol: badge.artworkSymbol, isPersonalRecord: badge.id.hasPrefix("pr-"), diameter: diameter)
-                    .shadow(color: .black.opacity(0.25), radius: diameter * 0.03, y: diameter * 0.025)
-                    .opacity(badge.isUnlocked ? 1 : 0.42)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-            }
         }
         .aspectRatio(1, contentMode: .fit)
         .accessibilityHidden(true)
@@ -579,7 +575,7 @@ private struct WorkoutCollectionBadgeTile: View {
     let badge: WorkoutCollectionBadge
     var body: some View {
         VStack(spacing: DS.Spacing.sm) {
-            WorkoutCollectionBadgeArtwork(badge: badge).frame(maxWidth: 145)
+            WorkoutCollectionBadgeArtwork(badge: badge).frame(maxWidth: 154)
             Text(badge.collectionTitle).font(.subheadline.weight(.semibold))
                 .foregroundStyle(.primary).multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
@@ -588,15 +584,19 @@ private struct WorkoutCollectionBadgeTile: View {
                     .multilineTextAlignment(.center)
             }
             if !WorkoutBadgeDateRestore.shared.isRestoring, let value = badge.currentValueText {
-                Text(value).font(.caption.weight(.semibold)).foregroundStyle(.primary)
+                Text(value).font(.subheadline.weight(.bold)).monospacedDigit().foregroundStyle(.primary)
                     .multilineTextAlignment(.center)
             } else if !WorkoutBadgeDateRestore.shared.isRestoring, let value = badge.recentStairValueText {
                 Text(badge.recentStairIsEstimated ? String(localized: "Estimated Floors") : String(localized: "Recent"))
                     .font(.caption2).foregroundStyle(.secondary)
-                Text(value).font(.caption.weight(.semibold)).foregroundStyle(.primary)
+                Text(value).font(.subheadline.weight(.bold)).monospacedDigit().foregroundStyle(.primary)
                     .multilineTextAlignment(.center)
             }
             if !badge.isUnlocked {
+                if badge.isCumulativeGoal, badge.currentValueText == nil, let definition = badge.definition {
+                    Text(definition.description).font(.caption2).foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
                 Text("Locked").font(.caption).foregroundStyle(.secondary)
             } else if let date = !WorkoutBadgeDateRestore.shared.isRestoring
                 ? (badge.currentRecord?.date ?? (badge.recentStairValueText != nil ? badge.latestStairWorkout?.date : nil)
@@ -616,6 +616,8 @@ private struct WorkoutCollectionBadgeDetailView: View {
     @State private var updatedBadge: WorkoutCollectionBadge?
     @State private var showingShare = false
     @Environment(\.appTheme) private var theme
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     private var badge: WorkoutCollectionBadge { updatedBadge ?? originalBadge }
 
     init(badge: WorkoutCollectionBadge) {
@@ -624,21 +626,19 @@ private struct WorkoutCollectionBadgeDetailView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: DS.Spacing.xl) {
-                WorkoutCollectionBadgeArtwork(badge: badge).frame(maxWidth: 260)
-                Text(badge.collectionTitle).font(.title.bold()).multilineTextAlignment(.center)
-                Text(badge.isUnlocked ? String(localized: "Earned") : String(localized: "Locked"))
-                    .font(.subheadline.weight(.semibold)).foregroundStyle(theme.accentColor)
+            let wide = horizontalSizeClass == .regular && !dynamicTypeSize.isAccessibilitySize
+            let layout = wide ? AnyLayout(HStackLayout(alignment: .top, spacing: DS.Spacing.xl))
+                              : AnyLayout(VStackLayout(spacing: DS.Spacing.xl))
+            layout {
+                medalHero
+                    .frame(maxWidth: wide ? 370 : .infinity)
                 HeroCard(tintColor: theme.accentColor) {
                     VStack(alignment: .leading, spacing: DS.Spacing.md) {
                         detailRow("Source", value: badge.collectionSource)
                         if badge.isUnlocked {
                             if let earnedAt = badge.earnedAt {
-                                HStack {
-                                    Text(badge.isReconstructed ? String(localized: "Workout History Date") : String(localized: "Earned On"))
-                                    Spacer()
-                                    Text(earnedAt, format: .dateTime.year().month().day())
-                                }
+                                detailRow(badge.isReconstructed ? "Workout History Date" : "Earned On",
+                                          value: earnedAt.formatted(.dateTime.year().month().day()))
                             } else if WorkoutBadgeDateRestore.shared.isRestoring {
                                 ProgressView("Restoring badge dates from workout history")
                                     .font(.footnote)
@@ -652,8 +652,9 @@ private struct WorkoutCollectionBadgeDetailView: View {
                         recordDetails
                     }
                 }
+                .frame(maxWidth: 540)
             }
-            .padding(DS.Spacing.lg).frame(maxWidth: 680).frame(maxWidth: .infinity)
+            .padding(DS.Spacing.lg).frame(maxWidth: wide ? 960 : 680).frame(maxWidth: .infinity)
         }
         .background { DetailWaveBackground() }
         .navigationTitle("Workout Badge")
@@ -678,6 +679,48 @@ private struct WorkoutCollectionBadgeDetailView: View {
         }
     }
 
+    private var medalHero: some View {
+        VStack(spacing: DS.Spacing.sm) {
+            WorkoutCollectionBadgeArtwork(badge: badge)
+                .frame(maxWidth: 320)
+            Text(badge.collectionSource)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            Text(badge.collectionTitle)
+                .font(.title.bold()).multilineTextAlignment(.center)
+                .accessibilityAddTraits(.isHeader)
+            Text(badge.isUnlocked ? String(localized: "Earned") : String(localized: "Locked"))
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(theme.accentColor)
+            if !WorkoutBadgeDateRestore.shared.isRestoring {
+                if badge.currentRecord != nil, let text = badge.currentValueText {
+                    Text("Current Best").font(.subheadline).foregroundStyle(.secondary)
+                    Text(text).font(.largeTitle.bold()).monospacedDigit()
+                        .multilineTextAlignment(.center)
+                        .accessibilityIdentifier("badge-current-record-value")
+                } else if let goal = badge.goalProgress, let text = goal.recordedValueText {
+                    Text(badge.isUnlocked && !goal.isQualifying ? "Recorded Value" : "Goal Progress")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    Text(text).font(.title.bold()).monospacedDigit()
+                        .multilineTextAlignment(.center)
+                        .accessibilityIdentifier("badge-goal-progress-value")
+                    if goal.target > 0, goal.target.isFinite, goal.value.isFinite, !badge.isUnlocked {
+                        let fraction = goal.unit == .pace
+                            ? (goal.value > 0 ? goal.target / goal.value : 0)
+                            : goal.value / goal.target
+                        ProgressView(value: min(1, max(0, fraction)))
+                            .tint(theme.accentColor)
+                            .frame(maxWidth: 220)
+                            .accessibilityLabel("Goal Progress")
+                            .accessibilityValue(Text(verbatim: text))
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity)
+    }
+
     private func reloadBadge() {
         updatedBadge = PersonalRecordStore.shared.collectionBadges().first { $0.id == originalBadge.id }
     }
@@ -695,31 +738,62 @@ private struct WorkoutCollectionBadgeDetailView: View {
         if WorkoutBadgeDateRestore.shared.isRestoring {
             ProgressView("Refreshing workout records").font(.footnote)
         } else {
-            if let current = badge.currentRecord, let text = badge.currentValueText {
-                HStack(alignment: .firstTextBaseline) {
-                    Text("Current Best").foregroundStyle(.secondary)
-                    Spacer()
-                    Text(text).font(.title2.bold()).multilineTextAlignment(.trailing)
-                        .accessibilityIdentifier("badge-current-record-value")
-                }
-                .font(.subheadline)
+            if let current = badge.currentRecord, badge.currentValueText != nil {
                 detailRow("Record Date", value: current.date.formatted(.dateTime.year().month().day()))
                 if let stairs = current.stairs {
+                    Divider()
                     stairDetails(stairs)
-                } else if let latest = badge.latestStairWorkout {
+                }
+                if let context = current.workoutContext {
+                    workoutDetails(context, stairMetrics: current.stairs)
+                }
+                if current.stairs == nil, let latest = badge.latestStairWorkout {
+                    Divider()
                     recentStairWorkout(latest)
                 }
-            } else if let goal = badge.goalProgress, let text = goal.recordedValueText {
-                detailRow(badge.isUnlocked && !goal.isQualifying ? "Recorded Value" : "Goal Progress", value: text)
-                    .accessibilityIdentifier("badge-goal-progress-value")
             } else if badge.isUnlocked && !badge.isCumulativeGoal && badge.collectionActivityName != nil {
                 Text("Workout record unavailable").font(.footnote).foregroundStyle(.secondary)
                 if let latest = badge.latestStairWorkout { recentStairWorkout(latest) }
             }
             if let firstValue = badge.firstAwardValueText, firstValue != badge.currentValueText {
+                Divider()
                 detailRow(badge.isReconstructed ? "Earliest Recorded Value" : "Value at First Unlock", value: firstValue)
                     .accessibilityIdentifier("badge-first-award-value")
             }
+        }
+    }
+
+    @ViewBuilder
+    private func workoutDetails(_ context: WorkoutBadgeWorkoutContext, stairMetrics: WorkoutBadgeStairMetrics?) -> some View {
+        if let duration = context.duration, stairMetrics?.duration == nil,
+           badge.primaryRecordType != .longestDuration && badge.milestoneMetric != .durationSeconds {
+            detailRow("Duration", value: badgeDurationText(duration))
+        }
+        if let distance = context.distance,
+           badge.primaryRecordType != .longestDistance && badge.milestoneMetric != .distanceMeters {
+            detailRow("Distance", value: (distance / 1_000).formatted(.number.precision(.fractionLength(0...2))) + " km")
+        }
+        if badge.award?.activityType == .cycling || badge.award?.activityType == .handCycling {
+            if let distance = context.distance, let duration = context.duration {
+                let speed = distance / duration * 3.6
+                if speed.isFinite {
+                    detailRow("Average Speed", value: speed.formatted(.number.precision(.fractionLength(1))) + " km/h")
+                }
+            }
+        } else if let pace = context.averagePace, badge.primaryRecordType != .fastestPace {
+            detailRow("Average Pace", value: badgeDurationText(pace) + " /km")
+        }
+        if let rate = context.averageHeartRate {
+            detailRow("Average Heart Rate", value: rate.formatted(.number.precision(.fractionLength(0))) + " bpm")
+        }
+        if let calories = context.calories, stairMetrics?.calories == nil, badge.primaryRecordType != .highestCalories {
+            detailRow("Calories", value: calories.formatted(.number.precision(.fractionLength(0))) + " kcal")
+        }
+        if let elevation = context.elevationAscended, badge.primaryRecordType != .highestElevation {
+            detailRow("Elevation Gain", value: elevation.formatted(.number.precision(.fractionLength(0))) + " m")
+        }
+        if let steps = context.stepCount, stairMetrics?.steps == nil, badge.milestoneMetric != .stepCount {
+            detailRow("Steps", value: steps.formatted(.number.precision(.fractionLength(0))))
         }
     }
 
@@ -810,7 +884,7 @@ extension WorkoutCollectionBadge {
 
     /// A legacy machine badge can lack its original metric even though real stair data exists.
     /// The tile labels these values as recent context rather than a personal record in another unit.
-    fileprivate var recentStairValueText: String? {
+    var recentStairValueText: String? {
         guard currentRecord == nil, let metrics = latestStairWorkout?.metrics else { return nil }
         if let floors = metrics.floors {
             switch floors {
@@ -827,7 +901,7 @@ extension WorkoutCollectionBadge {
         return nil
     }
 
-    fileprivate var recentStairIsEstimated: Bool {
+    var recentStairIsEstimated: Bool {
         switch latestStairWorkout?.metrics.floors {
         case .estimated?, .levelEstimated?: return true
         default: return false
@@ -881,17 +955,7 @@ extension WorkoutCollectionBadge {
         if definition != nil { return String(localized: "Cumulative Goal") }
         return String(localized: "Workout Badge")
     }
-    var artworkSymbol: String {
-        if let definition, !id.hasPrefix("milestone-") { return definition.iconName }
-        if let award {
-            switch award.kind {
-            case .personalRecord(.fastestPace, _): return award.activityType.iconName
-            case .personalRecord(let type, _): return type.iconName
-            case .milestone: return "flag.checkered.circle.fill"
-            }
-        }
-        return id.hasPrefix("milestone-") ? "flag.checkered.circle.fill" : definition?.iconName ?? "medal.fill"
-    }
+
 }
 
 private func badgeDurationText(_ value: Double) -> String {

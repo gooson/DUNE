@@ -124,6 +124,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-21 [Astra 운동 메달 실제 iPad 화면 19장](actual/astra-workout-medals-2026-12-21/index.html)을 추가했다. 누적 16종·종목별 메달, L24–L26의 최고 기록·첫 획득 기록·계단·잠긴 목표·Feed/Story·시스템 공유, A10 보상 갤러리와 T26 획득 연출을 전용 iPad Pro 13형(M5) iOS 27.3에서 확인했다. 최종 XCTest 9개 통과, 선행 9개 통과. 실제 PNG 및 검증 출처는 [캡처 인덱스](actual/astra-workout-medals-2026-12-21/capture-index.json)에 기록했다. iPhone·Duo·실물 계정 데이터는 이번 촬영 범위에 포함하지 않았다. 이후 공유 포스터 및 QR 옵션을 최신 main과 통합한 [추가 실제 iPad 화면 14장](actual/astra-workout-medals-2026-12-21/integrated-sharing/index.html)과 최종 선택 UI 5건 통과를 등록했다.
+
 2026-12-21 [운동 배지 최신 기록 iPad 실제 화면 5장](actual/workout-badge-current-records-2026-12-21/index.html)을 등록했다. iPad Pro 13형(M5) iOS 27.3의 합성 운동 기록에서 L24의 15km 최신 값·최근 계단 128층과 기록일, L25의 최초 4.46km, 계단 시간·층수·레벨, 누적 목표 진행도를 확인했다. [검증 출처](actual/workout-badge-current-records-2026-12-21/capture-index.json).
 
 2026-12-21 [운동 배지 획득일 자동 복원 실제 화면 4장](actual/workout-badge-date-restore-2026-12-21/index.html)을 등록했다. iPhone 17 iOS 27.3 합성 기록에서 L23·L24 컬렉션과 L25의 미기록 날짜 복원, 기존 5K 획득일 유지 경로 1건을 확인했다. iPad·Duo와 복원 날짜 공유 포스터는 이번에 다시 촬영하지 않았다. [캡처 출처](actual/workout-badge-date-restore-2026-12-21/capture-index.json).
