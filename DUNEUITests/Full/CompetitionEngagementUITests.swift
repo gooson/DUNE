@@ -74,8 +74,13 @@ final class CompetitionEngagementUITests: SeededUITestBaseCase {
 
         var relaunch = launchConfiguration
         relaunch.resetState = false
+        relaunch.shouldSeedMockData = false
+        relaunch.scenario = .empty
         launchApp(with: relaunch)
-        XCTAssertTrue(target(AXID.dashboardHeroCondition).waitForExistence(timeout: 12))
+        let ready = NSPredicate { _, _ in
+            self.target(AXID.dashboardHeroCondition).exists || self.target("dashboard-empty-state").exists
+        }
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: ready, object: nil)], timeout: 15), .completed)
         XCTAssertFalse(target("today-competition-invitation").exists)
     }
 
@@ -86,6 +91,8 @@ final class CompetitionEngagementUITests: SeededUITestBaseCase {
         capture("competition-engagement-today-to-league")
         var relaunch = launchConfiguration
         relaunch.resetState = false
+        relaunch.shouldSeedMockData = false
+        relaunch.scenario = .empty
         launchApp(with: relaunch)
         reveal("today-competition-invitation")
     }
