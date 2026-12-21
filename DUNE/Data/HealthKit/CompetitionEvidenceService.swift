@@ -6,8 +6,12 @@ struct CompetitionEvidenceService: CompetitionEvidenceFetching {
     private let manager = HealthKitManager.shared
 
     func fetchScores(week: CompetitionWeek, now: Date) async throws -> CompetitionScores {
+        try await fetchScores(week: week, now: now, events: Set(CompetitionEvent.allCases))
+    }
+
+    func fetchScores(week: CompetitionWeek, now: Date, events: Set<CompetitionEvent>) async throws -> CompetitionScores {
         try Task.checkCancellation()
-        guard manager.isAvailable, week.start < now, week == .containing(week.start) else {
+        guard !events.isEmpty, manager.isAvailable, week.start < now, week == .containing(week.start) else {
             return CompetitionScoreCalculator.scores(week: week, now: now, workouts: [])
         }
 
@@ -16,11 +20,13 @@ struct CompetitionEvidenceService: CompetitionEvidenceFetching {
         let workoutType = HKObjectType.workoutType()
         let distanceType = HKQuantityType(.distanceWalkingRunning)
         let store = await manager.healthStore
-        let limits = try await store.earliestAuthorizedSampleDate(for: [workoutType, distanceType])
+        var types: Set<HKObjectType> = [workoutType]
+        if events.contains(.fiveK) { types.insert(distanceType) }
+        let limits = try await store.earliestAuthorizedSampleDate(for: types)
         guard Self.hasCoverage(from: limits[workoutType], week: week) else {
             return CompetitionScoreCalculator.scores(week: week, now: now, workouts: [])
         }
-        let includeRuns = Self.hasCoverage(from: limits[distanceType], week: week)
+        let includeRuns = events.contains(.fiveK) && Self.hasCoverage(from: limits[distanceType], week: week)
         // Include workouts that span Monday midnight. Clip only after reconstructing pauses.
         let predicate = HKQuery.predicateForSamples(withStart: week.start, end: min(week.end, now), options: [])
         let query = HKSampleQueryDescriptor(predicates: [.workout(predicate)], sortDescriptors: [])
@@ -35,12 +41,12 @@ struct CompetitionEvidenceService: CompetitionEvidenceFetching {
                       workout.duration > 0, workout.duration <= workout.endDate.timeIntervalSince(workout.startDate),
                       let source = Source(workout) else { continue }
                 let interval = DateInterval(start: workout.startDate, end: workout.endDate)
-                let events = (workout.workoutEvents ?? []).sorted { $0.dateInterval.start < $1.dateInterval.start }
+                let pauses = (workout.workoutEvents ?? []).sorted { $0.dateInterval.start < $1.dateInterval.start }
                 let id = workout.metadata?[HKMetadataKeyExternalUUID] as? String
                 let entry = Workout(
                     id: workout.uuid, externalID: id.flatMap(UUID.init(uuidString:)),
                     interval: interval, activeSeconds: workout.duration,
-                    pauses: CardioWorkoutDetailQuery.pauseIntervals(events, in: interval)
+                    pauses: CardioWorkoutDetailQuery.pauseIntervals(pauses, in: interval)
                 )
                 guard includeRuns, Self.isOutdoorRun(workout.workoutActivityType, metadata: workout.metadata) else {
                     result.append(entry)
@@ -51,19 +57,20 @@ struct CompetitionEvidenceService: CompetitionEvidenceFetching {
                     pending -= 1
                 }
                 group.addTask {
-                    var run = entry
-                    let samples = try await CardioWorkoutDetailQuery().distanceSamples(for: workout, sport: .running)
-                    try Task.checkCancellation()
-                    for sample in samples {
-                        guard Source(sample) == source,
-                              sample.startDate >= interval.start, sample.endDate <= interval.end,
-                              sample.startDate < sample.endDate else { return entry }
-                        run.outdoorRun.append(.init(
-                            interval: DateInterval(start: sample.startDate, end: sample.endDate),
-                            meters: sample.quantity.doubleValue(for: .meter())
-                        ))
+                    try await Self.addingDistances(to: entry) {
+                        let samples = try await CardioWorkoutDetailQuery().distanceSamples(for: workout, sport: .running)
+                        var result: [CardioWorkoutDetail.DistanceSample] = []
+                        for sample in samples {
+                            guard Source(sample) == source,
+                                  sample.startDate >= interval.start, sample.endDate <= interval.end,
+                                  sample.startDate < sample.endDate else { return [] }
+                            result.append(.init(
+                                interval: DateInterval(start: sample.startDate, end: sample.endDate),
+                                meters: sample.quantity.doubleValue(for: .meter())
+                            ))
+                        }
+                        return result
                     }
-                    return run
                 }
                 pending += 1
             }
@@ -71,7 +78,25 @@ struct CompetitionEvidenceService: CompetitionEvidenceFetching {
             return result
         }
         try Task.checkCancellation()
-        return CompetitionScoreCalculator.scores(week: week, now: now, workouts: evidence)
+        return CompetitionScoreCalculator.scores(week: week, now: now, workouts: evidence, events: events)
+    }
+
+    static func addingDistances(
+        to entry: CompetitionScoreCalculator.Workout,
+        fetch: () async throws -> [CardioWorkoutDetail.DistanceSample]
+    ) async throws -> CompetitionScoreCalculator.Workout {
+        var result = entry
+        do {
+            try Task.checkCancellation()
+            result.outdoorRun = try await fetch()
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch {
+            // A failed query could hide the fastest run, but its activity is still verified.
+            result.distanceUnavailable = true
+        }
+        try Task.checkCancellation()
+        return result
     }
 
     static func hasCoverage(from limit: Date?, week: CompetitionWeek) -> Bool {

@@ -9,38 +9,64 @@ enum CompetitionScoreCalculator {
         let activeSeconds: TimeInterval
         var pauses: [DateInterval] = []
         var outdoorRun: [CardioWorkoutDetail.DistanceSample] = []
+        var distanceUnavailable = false
     }
 
-    static func scores(week: CompetitionWeek, now: Date, workouts: [Workout]) -> CompetitionScores {
-        var ids = Set<UUID>()
-        var windows: [Window] = []
-        var bestRun: TimeInterval?
-        for workout in workouts.sorted(by: { $0.interval < $1.interval }) {
+    private struct Candidate {
+        let workout: Workout
+        let windows: [Window]
+        let seconds: TimeInterval?
+
+        // Query task completion order must not choose an imported summary over a verified run.
+        func precedes(_ other: Candidate) -> Bool {
+            if (seconds != nil) != (other.seconds != nil) { return seconds != nil }
+            if workout.interval != other.workout.interval { return workout.interval < other.workout.interval }
+            if workout.id != other.workout.id { return workout.id.uuidString < other.workout.id.uuidString }
+            if let seconds, let otherSeconds = other.seconds, seconds != otherSeconds { return seconds < otherSeconds }
+            return workout.activeSeconds < other.workout.activeSeconds
+        }
+    }
+
+    static func scores(
+        week: CompetitionWeek, now: Date, workouts: [Workout],
+        events: Set<CompetitionEvent> = Set(CompetitionEvent.allCases)
+    ) -> CompetitionScores {
+        let includeRuns = events.contains(.fiveK) && !workouts.contains(where: \.distanceUnavailable)
+        var candidates: [Candidate] = []
+        for workout in workouts {
             let bounds = workout.interval
             guard now.timeIntervalSinceReferenceDate.isFinite,
                   bounds.start.timeIntervalSinceReferenceDate.isFinite,
                   bounds.end > week.start, bounds.start < week.end, bounds.end <= now,
                   bounds.duration > 0, bounds.duration <= 86_400,
-                  workout.activeSeconds > 0, workout.activeSeconds <= bounds.duration,
-                  !ids.contains(workout.id),
+                  workout.activeSeconds > 0, workout.activeSeconds <= bounds.duration else { continue }
+            let active = activeIntervals(in: bounds, pauses: workout.pauses)
+            let known = active.reduce(0) { $0 + $1.duration }
+            let windows: [Window]
+            if known <= workout.activeSeconds {
+                windows = active.map { Window(interval: $0, missingTime: 0) }
+            } else {
+                // With unlocated pauses, they could all fall on either side of midnight.
+                windows = [Window(interval: bounds, missingTime: bounds.duration - workout.activeSeconds)]
+            }
+            let seconds = includeRuns && abs(known - workout.activeSeconds) <= 1
+                ? fastestRun(workout.outdoorRun, active: active, week: week) : nil
+            candidates.append(Candidate(workout: workout, windows: windows, seconds: seconds))
+        }
+
+        var ids = Set<UUID>()
+        var windows: [Window] = []
+        var bestRun: TimeInterval?
+        for candidate in candidates.sorted(by: { $0.precedes($1) }) {
+            let workout = candidate.workout
+            guard !ids.contains(workout.id),
                   workout.externalID.map({ !ids.contains($0) }) ?? true else { continue }
             ids.insert(workout.id)
             if let externalID = workout.externalID { ids.insert(externalID) }
-
-            let active = activeIntervals(in: bounds, pauses: workout.pauses)
-            let known = active.reduce(0) { $0 + $1.duration }
-            if known <= workout.activeSeconds {
-                windows += active.map { Window(interval: $0, missingTime: 0) }
-            } else {
-                // With unlocated pauses, they could all fall on either side of midnight.
-                windows.append(Window(interval: bounds, missingTime: bounds.duration - workout.activeSeconds))
-            }
-            if abs(known - workout.activeSeconds) <= 1,
-               let seconds = fastestRun(workout.outdoorRun, active: active, week: week) {
-                bestRun = min(bestRun ?? seconds, seconds)
-            }
+            if events.contains(.weeklyActivity) { windows += candidate.windows }
+            if let seconds = candidate.seconds { bestRun = min(bestRun ?? seconds, seconds) }
         }
-
+        windows.sort { $0.interval.end < $1.interval.end }
         let days = (0..<7).map { offset in
             let date = week.start.addingTimeInterval(Double(offset) * 86_400)
             let seconds = minimumActiveSeconds(in: DateInterval(start: date, duration: 86_400), windows: windows)
@@ -78,7 +104,7 @@ enum CompetitionScoreCalculator {
     /// recordings can reuse the same seconds, even when their pause locations are unknown.
     private static func minimumActiveSeconds(in day: DateInterval, windows: [Window]) -> TimeInterval {
         var covered: [DateInterval] = []
-        for window in windows.sorted(by: { $0.interval.end < $1.interval.end }) {
+        for window in windows {
             guard let range = day.intersection(with: window.interval) else { continue }
             var needed = range.duration - window.missingTime
             for prior in covered.reversed() {

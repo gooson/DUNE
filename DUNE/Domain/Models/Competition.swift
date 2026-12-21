@@ -47,4 +47,11 @@ struct CompetitionScores: Codable, Hashable, Sendable {
 
 protocol CompetitionEvidenceFetching: Sendable {
     func fetchScores(week: CompetitionWeek, now: Date) async throws -> CompetitionScores
+    func fetchScores(week: CompetitionWeek, now: Date, events: Set<CompetitionEvent>) async throws -> CompetitionScores
+}
+
+extension CompetitionEvidenceFetching {
+    func fetchScores(week: CompetitionWeek, now: Date, events: Set<CompetitionEvent>) async throws -> CompetitionScores {
+        try await fetchScores(week: week, now: now)
+    }
 }

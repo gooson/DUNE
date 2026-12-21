@@ -84,6 +84,49 @@ struct CompetitionScoreCalculatorTests {
         return result
     }
 
+    @Test("A verified 5K wins over duplicate summaries in either completion order")
+    func duplicateRuns() {
+        let measured = run()
+        var imported = workout(0, 1_500, active: 600)
+        imported.externalID = measured.id
+        imported.outdoorRun = [Sample(interval: imported.interval, meters: 5_000)]
+        let result = scores([imported, measured])
+        #expect(result == scores([measured, imported]))
+        #expect(result.fiveKSeconds == 1_500)
+        #expect(result.days.first?.activeMinutes == 25)
+        var other = workout(0, 1_500, active: 1_200)
+        other.externalID = measured.id
+        #expect(scores([other, imported]) == scores([imported, other]))
+    }
+
+    @Test("Return only requested event scores")
+    func eventSelection() {
+        let activity = CompetitionScoreCalculator.scores(
+            week: week, now: week.end, workouts: [run()], events: [.weeklyActivity]
+        )
+        #expect(activity.fiveKSeconds == nil)
+        #expect(activity.activityPoints == 83)
+        let fiveK = CompetitionScoreCalculator.scores(
+            week: week, now: week.end, workouts: [run()], events: [.fiveK]
+        )
+        #expect(fiveK.fiveKSeconds == 1_500)
+        #expect(fiveK.activityPoints == nil)
+        #expect(fiveK.days.allSatisfy { $0.activeMinutes == nil })
+    }
+
+    @Test("A single distance read failure suppresses all 5K submissions and retains activity")
+    func unavailableRun() async throws {
+        let failed = try await CompetitionEvidenceService.addingDistances(to: workout(3_600, 300)) {
+            throw URLError(.cannotLoadFromNetwork)
+        }
+        let result = scores([run(), failed])
+        #expect(result.fiveKSeconds == nil)
+        #expect(result.activityPoints == 100)
+        await #expect(throws: CancellationError.self) {
+            try await CompetitionEvidenceService.addingDistances(to: failed) { throw CancellationError() }
+        }
+    }
+
     @Test("A continuous run includes pauses in elapsed seconds and keeps the weekly best")
     func fastestRun() {
         let paused = run(gap: 95)
