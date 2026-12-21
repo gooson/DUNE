@@ -10,7 +10,11 @@ struct SeasonalMissionEntryCard: View {
 
     private var latestUniverse: BadgeUniverseAward? { universe.awards.values.max { $0.earnedAt < $1.earnedAt } }
 
-    private var workoutCount: Int { workoutBadges.count }
+    private var workoutCount: Int {
+        let byID = Dictionary(universe.definitions.map { ($0.id, $0.legacyKey) }, uniquingKeysWith: { first, _ in first })
+        let represented = Set(universe.awards.values.compactMap { byID[$0.badgeID] }.filter { !$0.isEmpty })
+        return workoutBadges.filter { !represented.contains($0.id) }.count
+    }
     private var latestWorkout: WorkoutCollectionBadge? { workoutBadges.first }
     private var seasonalArtwork: SeasonalMissionOccurrence? {
         if let award = model.latestEarned {

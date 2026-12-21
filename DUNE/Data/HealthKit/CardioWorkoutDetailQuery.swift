@@ -16,6 +16,11 @@ struct CardioWorkoutDetailQuery: Sendable {
         guard let workout = try await manager.execute(descriptor).first else {
             return CardioWorkoutDetail()
         }
+        return try await fetch(workout: workout, sport: sport)
+    }
+
+    /// Reuses a batched workout lookup for historical badge recovery.
+    func fetch(workout: HKWorkout, sport: CardioDetailSport) async throws -> CardioWorkoutDetail {
         let bounds = DateInterval(start: workout.startDate, end: max(workout.startDate, workout.endDate))
         let events = (workout.workoutEvents ?? []).sorted { $0.dateInterval.start < $1.dateInterval.start }
         var distanceUnavailable = false

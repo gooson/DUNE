@@ -99,7 +99,7 @@ struct BadgeUniverseCollectionView: View {
                                 BadgeUniverseArtwork(model: model, definition: definition, year: award.year, unlocked: true).frame(width: 88, height: 88)
                                 VStack(alignment: .leading) {
                                     Text(definition.titleForDisplay).font(.subheadline.bold())
-                                    Text("\(award.value.formatted()) \(definition.unitForDisplay)").font(.caption.bold())
+                                    Text(verbatim: definition.valueForDisplay(award.value)).font(.caption.bold())
                                     Text(award.earnedAt, format: .dateTime.year().month(.abbreviated).day())
                                         .font(.caption).foregroundStyle(.secondary)
                                 }
@@ -335,7 +335,7 @@ struct BadgeUniverseDetailView: View {
                         if let award {
                             LabeledContent("First Earned", value: award.earnedAt.formatted(date: .abbreviated, time: .omitted))
                                 .accessibilityIdentifier("badge-universe-first-date")
-                            LabeledContent("First Value", value: "\(award.value.formatted()) \(definition.unitForDisplay)")
+                            LabeledContent("First Value", value: definition.valueForDisplay(award.value))
                                 .accessibilityIdentifier("badge-universe-first-value")
                         } else if model.isEarned(definition, year: year) {
                             if let date = model.legacyEarnedDate(for: definition) {
@@ -348,7 +348,7 @@ struct BadgeUniverseDetailView: View {
                                 .foregroundStyle(.secondary).accessibilityIdentifier("badge-universe-detail-status")
                         }
                         if let best {
-                            LabeledContent("Current Best", value: "\(best.value.formatted()) \(definition.unitForDisplay)")
+                            LabeledContent("Current Best", value: definition.valueForDisplay(best.value))
                                 .accessibilityIdentifier("badge-universe-best-value")
                             LabeledContent("Record Date", value: best.date.formatted(date: .abbreviated, time: .omitted))
                                 .accessibilityIdentifier("badge-universe-best-date")
@@ -450,6 +450,7 @@ struct BadgeUniverseArtwork: View {
             if sec >= 3600 { return String(format: "%d:%02d:%02d", sec / 3600, sec / 60 % 60, sec % 60) }
             return String(format: "%d:%02d", sec / 60, sec % 60)
         }
+        if definition.isRepRecord { return definition.series.split(separator: ".").last.map(String.init) ?? "" }
         return definition.threshold.formatted(.number.precision(.fractionLength(0...4)))
     }
 
@@ -477,7 +478,7 @@ struct BadgeUniverseArtwork: View {
                         HStack(spacing: side * 0.025) {
                             if definition.isAnnual, let year { Text(String(year)).font(.system(size: side * 0.09, weight: .bold)) }
                             Text(engraving).font(.system(size: side * 0.17, weight: .black, design: .rounded)).monospacedDigit()
-                            if !definition.lowerIsBetter && !definition.unit.isEmpty {
+                            if !definition.lowerIsBetter && !definition.unit.isEmpty && !definition.isRepRecord {
                                 Text(definition.unitForDisplay).font(.system(size: side * 0.075, weight: .bold)).lineLimit(1)
                             }
                         }

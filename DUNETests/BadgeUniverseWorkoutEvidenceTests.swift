@@ -62,7 +62,7 @@ struct BadgeUniverseWorkoutEvidenceTests {
             session("first", date: date(2024)), session("later", date: date(2024, 2))
         ], details: ["first": detail, "later": later], now: date(2025), calendar: calendar)
         #expect(values("exercise.barbell-bench-press.load-reps.10", evidence) == [40, 60])
-        #expect(values("exercise.barbell-bench-press.repmax.10", evidence) == [1, 1])
+        #expect(values("exercise.barbell-bench-press.repmax.10", evidence) == [40, 60])
         #expect(values("exercise.barbell-bench-press.progress", evidence) == [50])
         #expect(values("exercise.barbell-bench-press.volume", evidence) == [500, 1_100])
     }

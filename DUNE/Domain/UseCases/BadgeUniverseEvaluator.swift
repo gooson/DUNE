@@ -18,7 +18,15 @@ enum BadgeUniverseEvaluator {
         var result = Result(awards: previous.awards, best: [:])
         let grouped = Dictionary(grouping: definitions.filter { !$0.isLegacyDefinition }, by: \.series)
         // Source adapters produce deterministic cumulative values. A later sync may introduce older evidence.
-        let observations = evidence.filter {
+        let exerciseDays = Dictionary(grouping: evidence.filter { $0.series == "all.active-days" }, by: { calendar.startOfDay(for: $0.date) })
+        let mindDays = Dictionary(grouping: evidence.filter { $0.series == "life.mindful-days" }, by: { calendar.startOfDay(for: $0.date) })
+        let completedDays = Set(exerciseDays.keys).intersection(mindDays.keys).sorted()
+        let combined = completedDays.enumerated().compactMap { index, day -> BadgeUniverseEvidence? in
+            guard let exercise = exerciseDays[day]?.first, let mindful = mindDays[day]?.first else { return nil }
+            return BadgeUniverseEvidence(series: "mix.active-mind", date: max(exercise.date, mindful.date),
+                                         value: Double(index + 1), sourceID: "active-mind-\(day.timeIntervalSince1970)")
+        }
+        let observations = (evidence + combined).filter {
             $0.value.isFinite && $0.value > 0 && !$0.sourceID.isEmpty && $0.date <= now
                 && $0.date.timeIntervalSinceReferenceDate.isFinite && grouped[$0.series] != nil
         }.sorted { a, b in

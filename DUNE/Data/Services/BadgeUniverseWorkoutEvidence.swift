@@ -23,7 +23,7 @@ enum BadgeUniverseWorkoutEvidence {
                 }, hasNote: !record.memo.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
         }
         let capturedDetails = localDetails
-        return await Task.detached(priority: .utility) {
+        let loaded = await Task.detached(priority: .utility) {
             let workouts: [WorkoutSummary]
             if canLoadHealthKitData {
                 workouts = (try? await WorkoutQueryService(manager: .shared)
@@ -53,9 +53,23 @@ enum BadgeUniverseWorkoutEvidence {
                 sessions: sessions, details: details, now: now, calendar: calendar)
             if canLoadHealthKitData {
                 evidence += await steps(now: now, calendar: calendar)
+                evidence += await BadgeUniverseCardioEvidence.shared.load(
+                    workouts: sessions.map(\.workout), excluding: tombstones, now: now)
             }
-            return evidence.sorted { $0.date < $1.date }
+            let archiveAliases = Dictionary(workouts.compactMap { workout -> (String, String)? in
+                workout.strengthArchive.map { (workout.id, "record-\($0.recordID.uuidString)") }
+            }, uniquingKeysWith: { first, _ in first })
+            return (evidence: evidence.sorted { $0.date < $1.date }, archiveAliases: archiveAliases)
         }.value
+        // Deletions may arrive while historical sample queries are in flight.
+        var deleted = DeletedWorkoutTombstoneStore.shared.tombstonedIDs
+        for record in records where deleted.contains("record-\(record.id.uuidString)") {
+            if let linkedID = record.healthKitWorkoutID { deleted.insert(linkedID) }
+        }
+        return loaded.evidence.filter {
+            !deleted.contains($0.sourceID)
+                && !(loaded.archiveAliases[$0.sourceID].map { deleted.contains($0) } ?? false)
+        }
     }
 
     /// Find the first actual sample before creating daily buckets, avoiding a distant-past enumeration.

@@ -28,6 +28,7 @@ struct BadgeUniverseDefinition: Codable, Sendable, Hashable, Identifiable {
 
     var isAnnual: Bool { series.hasPrefix("annual.") }
     var lowerIsBetter: Bool { series.split(separator: ".").contains("split") }
+    var isRepRecord: Bool { series.contains(".repmax.") }
     var isLegacyDefinition: Bool { series.hasPrefix("legacy.") }
     var requiresAdditionalEvidence: Bool { evidence.hasPrefix("조건부") || evidence.hasPrefix("확장") }
     var titleForDisplay: String { localized(ko: title, en: englishTitle ?? title, ja: japaneseTitle ?? englishTitle ?? title) }
@@ -50,7 +51,8 @@ struct BadgeUniverseDefinition: Codable, Sendable, Hashable, Identifiable {
         }
     }
     var unitForDisplay: String {
-        switch unit {
+        if isRepRecord { return "kg" }
+        return switch unit {
         case "일": String(localized: "days")
         case "회": String(localized: "times")
         case "분": String(localized: "min")
@@ -80,7 +82,16 @@ struct BadgeUniverseDefinition: Codable, Sendable, Hashable, Identifiable {
     var notesForDisplay: String { localized(ko: notes, en: "", ja: "") }
 
     func qualifies(_ value: Double) -> Bool {
-        value.isFinite && value > 0 && (lowerIsBetter ? value <= threshold : value >= threshold)
+        value.isFinite && value > 0 && (isRepRecord || (lowerIsBetter ? value <= threshold : value >= threshold))
+    }
+
+    func valueForDisplay(_ value: Double) -> String {
+        if lowerIsBetter && value.isFinite && value >= 0 && value < Double(Int.max) {
+            let seconds = Int(value.rounded())
+            if seconds >= 3600 { return String(format: "%d:%02d:%02d", seconds / 3600, seconds / 60 % 60, seconds % 60) }
+            return String(format: "%d:%02d", seconds / 60, seconds % 60)
+        }
+        return [value.formatted(.number.precision(.fractionLength(0...4))), unitForDisplay].filter { !$0.isEmpty }.joined(separator: " ")
     }
 
     func awardID(year: Int?) -> String {

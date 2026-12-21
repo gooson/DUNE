@@ -61,8 +61,8 @@ struct BadgeShareMetric {
     }
 
     init(definition: BadgeUniverseDefinition, award: BadgeUniverseAward, best: BadgeUniverseEvidence?, includesValues: Bool) {
-        currentValue = includesValues ? best.map { "\($0.value.formatted()) \(definition.unitForDisplay)" } : nil
-        firstValue = includesValues ? "\(award.value.formatted()) \(definition.unitForDisplay)" : nil
+        currentValue = includesValues ? best.map { definition.valueForDisplay($0.value) } : nil
+        firstValue = includesValues ? definition.valueForDisplay(award.value) : nil
         currentDate = best?.date
         recentStairLabel = nil
         firstEarnedDate = award.earnedAt

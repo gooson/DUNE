@@ -137,7 +137,7 @@ enum BadgeUniverseWorkoutAggregation {
                 emit("\(exercise).load", weight)
                 for count in [3, 5, 10] {
                     if reps >= count { emit("\(exercise).load-reps.\(count)", weight) }
-                    if reps == count { emit("\(exercise).repmax.\(count)", 1) }
+                    if reps == count { emit("\(exercise).repmax.\(count)", weight) }
                 }
                 // Compare only exact repetitions and explicitly recorded equipment.
                 if let equipment = detail.equipment, !equipment.isEmpty {
