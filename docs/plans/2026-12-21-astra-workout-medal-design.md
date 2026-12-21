@@ -1,7 +1,7 @@
 ---
 topic: Astra workout medal collection
 date: 2026-12-21
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - architecture/2026-12-21-unified-badge-collection-and-sharing.md
