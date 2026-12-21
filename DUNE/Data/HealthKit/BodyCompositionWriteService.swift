@@ -145,31 +145,67 @@ struct BodyCompositionWriteService: BodyCompositionWriting, Sendable {
     /// A result sheet may already have been synced by another device or app.
     /// Match equal values inside the same measurement minute when they are readable.
     /// The imported record owns only samples written with its own sync identifiers.
-    func saveImported(recordID: UUID, input: BodyCompositionWriteInput) async throws -> Bool {
+    func saveImported(recordID: UUID, input: BodyCompositionWriteInput,
+                      previousInput: BodyCompositionWriteInput? = nil) async throws -> Bool {
         let kinds = input.activeSampleKinds
         guard !kinds.isEmpty else { throw BodyCompositionWriteError.emptyMeasurements }
         if Self.shouldBypassHealthKitSyncForAutomatedUITests { return true }
-        try await manager.requestBodyCompositionWriteAuthorization(for: Set(kinds.map(\.quantityType)))
+        let requiredKinds = kinds.union(previousInput?.activeSampleKinds ?? [])
+        try await manager.requestBodyCompositionWriteAuthorization(for: Set(requiredKinds.map(\.quantityType)))
         let store = await manager.healthStore
         let proposed = input.makeSamples(recordID: recordID)
-        let allowed = proposed.filter { store.authorizationStatus(for: $0.quantityType) == .sharingAuthorized }
+        let allowed = Set(requiredKinds.filter { store.authorizationStatus(for: $0.quantityType) == .sharingAuthorized })
         let minute = Date(timeIntervalSince1970: floor(input.date.timeIntervalSince1970 / 60) * 60)
-        let predicate = HKQuery.predicateForSamples(withStart: minute, end: minute.addingTimeInterval(60), options: .strictStartDate)
+        let minutePredicate = HKQuery.predicateForSamples(withStart: minute, end: minute.addingTimeInterval(60), options: .strictStartDate)
         var newSamples: [HKQuantitySample] = []
-        for sample in allowed {
+        var removedKinds = allowed.subtracting(kinds)
+        for kind in BodyCompositionSampleKind.allCases where allowed.contains(kind) && kinds.contains(kind) {
+            guard let sample = proposed.first(where: { $0.quantityType == kind.quantityType }) else { continue }
             try Task.checkCancellation()
+            // Also read this report's own previous sample, which may have a
+            // different timestamp after an explicit CSV correction.
+            let ownPredicate = HKQuery.predicateForObjects(withMetadataKey: HKMetadataKeySyncIdentifier,
+                allowedValues: [BodyCompositionWriteInput.syncIdentifier(recordID: recordID, kind: kind)])
+            let predicate = NSCompoundPredicate(orPredicateWithSubpredicates: [minutePredicate, ownPredicate])
             let query = HKSampleQueryDescriptor(
                 predicates: [.quantitySample(type: sample.quantityType, predicate: predicate)],
-                sortDescriptors: [], limit: 100
+                sortDescriptors: [], limit: HKObjectQueryNoLimit
             )
             // HealthKit does not disclose read denial. A matching readable sample can be reused.
             let existing = try await manager.execute(query)
-            if !existing.contains(where: { $0.quantity.compare(sample.quantity) == .orderedSame }) {
-                newSamples.append(sample)
+            switch Self.importedDecision(proposed: sample, existing: existing) {
+            case .save: newSamples.append(sample)
+            case .reuse: break
+            case .removeStaleOwned: removedKinds.insert(kind)
             }
         }
         if !newSamples.isEmpty { try await store.save(newSamples) }
-        return allowed.count == proposed.count
+        if !removedKinds.isEmpty {
+            try await deleteSamples(recordID: recordID, kinds: removedKinds, store: store)
+        }
+        return allowed == requiredKinds
+    }
+
+    enum ImportedDecision: Equatable { case save, reuse, removeStaleOwned }
+
+    /// Only a matching identifier identifies an app-owned sample. An external
+    /// measurement is reusable when its quantity and measurement minute agree.
+    static func importedDecision(proposed: HKQuantitySample, existing: [HKQuantitySample]) -> ImportedDecision {
+        let identifier = proposed.metadata?[HKMetadataKeySyncIdentifier] as? String
+        let owned = existing.filter { sample in
+            identifier != nil && sample.metadata?[HKMetadataKeySyncIdentifier] as? String == identifier
+        }
+        if owned.contains(where: { $0.startDate == proposed.startDate && $0.quantity.compare(proposed.quantity) == .orderedSame }) {
+            return .reuse
+        }
+        let minute = floor(proposed.startDate.timeIntervalSince1970 / 60)
+        let externalMatch = existing.contains { sample in
+            (identifier == nil || sample.metadata?[HKMetadataKeySyncIdentifier] as? String != identifier)
+                && floor(sample.startDate.timeIntervalSince1970 / 60) == minute
+                && sample.quantity.compare(proposed.quantity) == .orderedSame
+        }
+        if externalMatch { return owned.isEmpty ? .reuse : .removeStaleOwned }
+        return .save
     }
 
     func update(recordID: UUID, previousInput: BodyCompositionWriteInput, input: BodyCompositionWriteInput) async throws {

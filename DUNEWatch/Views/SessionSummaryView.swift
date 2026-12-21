@@ -550,7 +550,7 @@ struct SessionSummaryView: View {
                     let volume = exerciseVolume(sets: sets)
                     let totalDuration = exerciseTotalDuration(sets: sets)
                     HStack(spacing: DS.Spacing.sm) {
-                        EquipmentIconView(equipment: entry.equipment, size: 16)
+                        EquipmentIconView(equipment: entry.equipment, size: 16, exerciseID: entry.exerciseDefinitionID)
                             .frame(width: 16, height: 16)
 
                         VStack(alignment: .leading, spacing: 0) {

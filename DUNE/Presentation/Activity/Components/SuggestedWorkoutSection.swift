@@ -571,7 +571,7 @@ struct SuggestedWorkoutSection: View {
                         Label {
                             Text(exercise.equipment.displayName)
                         } icon: {
-                            exercise.equipment.svgIcon(size: 12)
+                            exercise.equipment.svgIcon(size: 12, exerciseID: exercise.id)
                         }
                         .font(.caption)
                         .foregroundStyle(.tertiary)

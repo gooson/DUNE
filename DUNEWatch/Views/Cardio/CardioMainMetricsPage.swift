@@ -60,8 +60,7 @@ struct CardioMainMetricsPage: View {
         let calories = estimatedCalories ?? workoutManager.activeCalories
         return HStack(spacing: DS.Spacing.xxs) {
             if case .cardio(let type, _) = workoutManager.workoutMode {
-                Image(systemName: type.iconName)
-                    .font(.caption2)
+                WorkoutSymbolView(symbol: type.workoutSymbol, size: 12)
                     .foregroundStyle(DS.Color.activity)
 
                 Text(LocalizedStringKey(type.typeName))

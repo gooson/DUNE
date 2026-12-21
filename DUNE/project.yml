@@ -163,6 +163,8 @@ targets:
       # Shared Colors
       - path: ../Shared/Resources/Colors.xcassets
         group: Shared/Resources
+      - path: ../Shared/Resources/WorkoutSymbols.xcassets
+        group: Shared/Resources
       - path: ../Shared/WorkoutRestAttributes.swift
         group: Shared
       - path: ../Shared/WatchWorkoutAttributes.swift
@@ -256,6 +258,8 @@ targets:
       # Shared Colors
       - path: ../Shared/Resources/Colors.xcassets
         group: Shared/Resources
+      - path: ../Shared/Resources/WorkoutSymbols.xcassets
+        group: Shared/Resources
       # Shared persistence stores
       - path: Data/Persistence/Models
       - path: Data/Persistence/Migration
@@ -311,6 +315,8 @@ targets:
       - path: Data/HealthKit/ExerciseCategory+HealthKit.swift
       # Shared Presentation extensions
       - path: Presentation/Shared/Extensions/WorkoutActivityType+Icon.swift
+      - path: Presentation/Shared/Extensions/WorkoutSymbolCatalog.swift
+      - path: Presentation/Shared/Components/WorkoutSymbolView.swift
       - path: Presentation/Shared/Extensions/AppTheme+View.swift
       - path: Presentation/Shared/Components/ContourBackground.swift
     settings:
@@ -552,6 +558,9 @@ targets:
       - path: Resources/Models/muscle_body.usdz
       - path: Presentation/Shared/Components/MuscleMap3DScene.swift
       - path: Presentation/Shared/Extensions/Equipment+View.swift
+      - path: Presentation/Shared/Extensions/WorkoutActivityType+Icon.swift
+      - path: Presentation/Shared/Extensions/WorkoutSymbolCatalog.swift
+      - path: Presentation/Shared/Components/WorkoutSymbolView.swift
       - path: Presentation/Shared/Extensions/Double+Formatting.swift
       - path: Presentation/Shared/Extensions/TimeInterval+Formatting.swift
       - path: Presentation/Shared/Extensions/ExerciseRecord+WeeklyVolume.swift
@@ -564,6 +573,8 @@ targets:
         group: Shared
       # Shared Colors
       - path: ../Shared/Resources/Colors.xcassets
+        group: Shared/Resources
+      - path: ../Shared/Resources/WorkoutSymbols.xcassets
         group: Shared/Resources
     settings:
       base:

@@ -7,7 +7,7 @@ status: draft
 
 # 폰 계열 전체 화면 인벤토리
 
-SwiftUI View와 인라인 프레젠테이션 **164개**를 화면 단위로 대조한다. A04·W17·W18은 현재 iOS 앱의 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
+SwiftUI View와 인라인 프레젠테이션 **166개**를 화면 단위로 대조한다. A04·W17·W18은 현재 iOS 앱의 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
 
 ## 시작 · 오늘 · 알림 (29)
 
@@ -117,7 +117,7 @@ SwiftUI View와 인라인 프레젠테이션 **164개**를 화면 단위로 대�
 | W32 | 운동 분석 시트 | 운동 중 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Exercise/WorkoutSessionView.swift` |
 | W33 | 운동 이름 편집 | 운동 기록 상세 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Exercise/HealthKitWorkoutDetailView.swift` |
 
-## 웰니스 · 수면 · 신체 (22)
+## 웰니스 · 수면 · 신체 (24)
 
 | ID | 화면 | 진입 | 표시 방식 | 일반 iPhone | iPad | Duo | 코드 |
 |---|---|---|---|---|---|---|---|
@@ -126,7 +126,7 @@ SwiftUI View와 인라인 프레젠테이션 **164개**를 화면 단위로 대�
 | H03 | 수면 예측 | 웰니스 수면 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Wellness/SleepPredictionDetail/SleepPredictionDetailView.swift:4` |
 | H04 | 지표 비교 | 웰니스 도구막대 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Wellness/MetricComparisonView.swift:5` |
 | H05 | 신체 기록 입력·수정 | 웰니스 추가·이력 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/BodyComposition/BodyCompositionFormSheet.swift:3` |
-| H06 | 신체 기록 이력 | 웰니스 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Wellness/BodyHistoryDetailView.swift:4` |
+| H06 | 신체 기록 이력 | 웰니스 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Wellness/BodyHistoryDetailView.swift:5` |
 | H07 | 자세 기록 열기 | 웰니스 최근 자세 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Wellness/WellnessView.swift:801` |
 | H08 | 부상 기록 입력·수정 | 웰니스 추가·이력 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Injury/InjuryFormSheet.swift:3` |
 | H09 | 부상 이력 | 웰니스 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Injury/InjuryHistoryView.swift:5` |
@@ -142,7 +142,9 @@ SwiftUI View와 인라인 프레젠테이션 **164개**를 화면 단위로 대�
 | H19 | 취침 계획 편집 | H18 계획 변경 | sheet | 기상 목표·알림 간격·저장 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Sleep/NightlyBedtimePlanView.swift:370` |
 | H20 | 인바디 결과 가져오기 | H01 신체 변화 · 추가 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/BodyComposition/InBodyImportSheet.swift:9` |
 | H21 | 인바디 측정 결과 | H01 최근 인바디 · H06 신체 기록 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/BodyComposition/InBodyReportDetailView.swift:5` |
-| H22 | 인바디 추이 | H21 추이 보기 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/BodyComposition/InBodyReportDetailView.swift:263` |
+| H22 | 인바디 추이 | H21 추이 보기 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/BodyComposition/InBodyReportDetailView.swift:1074` |
+| H23 | 신체 지표별 추이 | H06 지표별 변화 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Wellness/BodyHistoryDetailView.swift:851` |
+| H24 | 개별 신체 측정 상세 | H06·H23 측정 기록 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Wellness/BodyHistoryDetailView.swift:468` |
 
 ## 자세 · 촬영 (13)
 

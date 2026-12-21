@@ -62,7 +62,7 @@ struct ExerciseDetailSheet: View {
     }
 
     private var headerIcon: some View {
-        exercise.equipment.svgIcon(size: 40)
+        WorkoutSymbolView(symbol: exercise.workoutSymbol, size: 40)
             .foregroundStyle(exercise.resolvedActivityType.color)
             .frame(width: 64, height: 64)
             .background(DS.Color.activity.opacity(0.12), in: RoundedRectangle(cornerRadius: DS.Radius.md))
@@ -102,7 +102,7 @@ struct ExerciseDetailSheet: View {
         Label {
             Text(exercise.equipment.displayName)
         } icon: {
-            exercise.equipment.svgIcon(size: 12)
+            exercise.equipment.svgIcon(size: 12, exerciseID: exercise.id)
         }
         .font(.caption)
         .foregroundStyle(DS.Color.textSecondary)
@@ -206,7 +206,7 @@ struct ExerciseDetailSheet: View {
             Text("Equipment")
                 .font(.headline)
             HStack(spacing: DS.Spacing.md) {
-                exercise.equipment.svgIcon(size: 80)
+                exercise.equipment.svgIcon(size: 80, exerciseID: exercise.id)
                     .foregroundStyle(DS.Color.activity)
                     .padding(DS.Spacing.sm)
                     .background(DS.Color.activity.opacity(0.06), in: RoundedRectangle(cornerRadius: DS.Radius.md))

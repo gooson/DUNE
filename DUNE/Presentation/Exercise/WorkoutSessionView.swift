@@ -390,7 +390,9 @@ struct WorkoutSessionView: View {
 
     private var sessionOverview: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.lg) {
-            Label(exercise.localizedName, systemImage: exercise.resolvedActivityType.iconName)
+            Label { Text(exercise.localizedName) } icon: {
+                WorkoutSymbolView(symbol: exercise.workoutSymbol, size: 24)
+            }
                 .font(.title2.bold())
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)

@@ -182,6 +182,14 @@ struct DUNEApp: App {
 
     private static let shouldResetUITestState = uiTestLaunchConfiguration.shouldResetState
 
+    private static var shouldUseInBodyHistoryFixture: Bool {
+#if DEBUG
+        isRunningXCTest && isRunningUITests && ProcessInfo.processInfo.arguments.contains("--uitest-inbody-history-fixture")
+#else
+        false
+#endif
+    }
+
     private static func makeModelContainer(configuration: ModelConfiguration) throws -> ModelContainer {
         // SwiftData automatic lightweight migration handles all schema upgrades.
         // No explicit SchemaMigrationPlan is used — see AppSchemaVersions.swift.
@@ -211,8 +219,16 @@ struct DUNEApp: App {
 
     private static func openRuntime(notificationService: any NotificationService) -> PersistentStoreOpening<AppRuntime> {
         PersistentStoreOpening {
-            let config = ModelConfiguration(isStoredInMemoryOnly: Self.shouldResetUITestState, cloudKitDatabase: .none)
+            // The history fixture can also be rendered on a physical device without resetting
+            // the installed app's preferences or opening its persistent health record store.
+            let config = ModelConfiguration(isStoredInMemoryOnly: Self.shouldResetUITestState || Self.shouldUseInBodyHistoryFixture,
+                                            cloudKitDatabase: .none)
             let container = try makeModelContainer(configuration: config)
+#if DEBUG
+            if Self.shouldUseInBodyHistoryFixture {
+                try TestDataSeeder.seedInBodyHistory(into: container.mainContext)
+            }
+#endif
             return makeAppRuntime(notificationService: notificationService, modelContainer: container)
         }
     }

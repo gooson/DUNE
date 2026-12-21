@@ -101,7 +101,7 @@ struct CardioStartSheet: View {
 
     private var activityHeader: some View {
         VStack(spacing: DS.Spacing.sm) {
-            Image(systemName: activityType.iconName)
+            WorkoutSymbolView(symbol: activityType.workoutSymbol, size: 40)
                 .font(.system(size: 48))
                 .foregroundStyle(DS.Color.activity)
 

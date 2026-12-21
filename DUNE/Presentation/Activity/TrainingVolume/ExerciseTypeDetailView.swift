@@ -228,16 +228,11 @@ struct ExerciseTypeDetailView: View {
     }
 
     private var iconBadge: some View {
-        Group {
-            if let equipment = resolvedEquipment {
-                equipment.svgIcon(size: 30)
-            } else {
-                Image(systemName: resolveIcon())
-                    .font(.system(size: 30))
-            }
-        }
-        // The original asset or activity symbol retains its exact shape.
-        // Palette ink keeps small glyph strokes legible on every opaque hero.
+        WorkoutSymbolView(symbol: WorkoutSymbolCatalog.exercise(
+            id: typeKey,
+            equipment: equipmentRawValue,
+            activity: WorkoutActivityType(rawValue: typeKey)
+        ), size: 30)
         .foregroundStyle(heroPalette.ink)
         .frame(width: 60, height: 60)
         .background(heroPalette.border, in: RoundedRectangle(cornerRadius: DS.Radius.md))
@@ -558,10 +553,6 @@ struct ExerciseTypeDetailView: View {
         return "\(volume.formattedWithSeparator()) kg"
     }
 
-    private var resolvedEquipment: Equipment? {
-        equipmentRawValue.flatMap { Equipment(rawValue: $0) }
-    }
-
     private func resolveColor() -> Color {
         if let actType = WorkoutActivityType(rawValue: typeKey) {
             return actType.color
@@ -571,12 +562,5 @@ struct ExerciseTypeDetailView: View {
             return category.color
         }
         return DS.Color.activityOther
-    }
-
-    private func resolveIcon() -> String {
-        if let actType = WorkoutActivityType(rawValue: typeKey) {
-            return actType.iconName
-        }
-        return "dumbbell.fill"
     }
 }
