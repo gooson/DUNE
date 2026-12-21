@@ -40,6 +40,8 @@ final class HeroShareUITests: SeededUITestBaseCase {
                    "hero-share-appearance", "hero-share-send", "hero-share-close"] {
             XCTAssertTrue(element(id).waitForExistence(timeout: 5), "Preview is missing \(id)")
         }
+        XCTAssertEqual(app.switches["hero-share-date"].firstMatch.value as? String, "1")
+        XCTAssertEqual(app.switches["hero-share-qr"].firstMatch.value as? String, "1")
         capture("hero-share-\(metric)-preview")
     }
 
@@ -62,6 +64,14 @@ final class HeroShareUITests: SeededUITestBaseCase {
         let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value CONTAINS %@", fragment),
                                                object: element("hero-share-image"))
         XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 10), .completed)
+    }
+
+    private func waitForImageValueToHide(_ fragment: String) {
+        let hidden = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value != nil AND NOT (value CONTAINS %@)", fragment),
+            object: element("hero-share-image")
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [hidden], timeout: 10), .completed)
     }
 
     private func assertPoster(_ metric: String, root: String, direction: ScrollDirection = .up) {
@@ -96,13 +106,13 @@ final class HeroShareUITests: SeededUITestBaseCase {
         openPreview("timeline", root: "today-timeline")
         let option = app.switches[id].firstMatch
         XCTAssertTrue(option.waitForExistence(timeout: 5), "Timeline must offer \(id)")
-        XCTAssertEqual(option.value as? String, "0", "Private details must start hidden")
-        XCTAssertFalse((element("hero-share-image").value as? String ?? "").contains(summary))
+        XCTAssertEqual(option.value as? String, "1", "Available details start enabled")
+        waitForImageValue(summary)
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(id, maxSwipes: 6))
         option.auditTap()
-        XCTAssertEqual(option.value as? String, "1")
-        waitForImageValue(summary)
-        capture("hero-share-timeline-\(id)-on")
+        XCTAssertEqual(option.value as? String, "0")
+        waitForImageValueToHide(summary)
+        capture("hero-share-timeline-\(id)-off")
         closePreview()
     }
 
@@ -119,13 +129,13 @@ final class HeroShareUITests: SeededUITestBaseCase {
         openPreview("energy", root: "today-energy")
         let qr = app.switches["hero-share-qr"].firstMatch
         XCTAssertTrue(qr.waitForExistence(timeout: 5))
-        XCTAssertEqual(qr.value as? String, "0")
-        XCTAssertFalse((element("hero-share-image").value as? String ?? "").contains("Show app QR code"))
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("hero-share-qr", maxSwipes: 6))
-        qr.auditTap()
         XCTAssertEqual(qr.value as? String, "1")
         waitForImageValue("Show app QR code")
-        capture("hero-share-energy-qr-on")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("hero-share-qr", maxSwipes: 6))
+        qr.auditTap()
+        XCTAssertEqual(qr.value as? String, "0")
+        waitForImageValueToHide("Show app QR code")
+        capture("hero-share-energy-qr-off")
         closePreview()
     }
 
@@ -134,14 +144,14 @@ final class HeroShareUITests: SeededUITestBaseCase {
         openPreview("energy", root: "today-energy")
         let date = app.switches["hero-share-date"].firstMatch
         XCTAssertTrue(date.waitForExistence(timeout: 5))
-        XCTAssertEqual(date.value as? String, "0")
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("hero-share-date", maxSwipes: 6))
-        date.auditTap()
         XCTAssertEqual(date.value as? String, "1")
         let dated = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value MATCHES %@", ".*20[0-9]{2}.*"),
                                                object: element("hero-share-image"))
         XCTAssertEqual(XCTWaiter.wait(for: [dated], timeout: 10), .completed)
         capture("hero-share-energy-date-on")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("hero-share-date", maxSwipes: 6))
+        date.auditTap()
+        XCTAssertEqual(date.value as? String, "0")
         closePreview()
     }
 
@@ -159,9 +169,6 @@ final class HeroShareUITests: SeededUITestBaseCase {
                              ("hero-share-sources", "Show sources")] {
             let option = app.switches[id].firstMatch
             XCTAssertTrue(option.waitForExistence(timeout: 5), id)
-            XCTAssertEqual(option.value as? String, "0")
-            XCTAssertTrue(app.scrollToHittableElementIfNeeded(id, maxSwipes: 6))
-            option.auditTap()
             XCTAssertEqual(option.value as? String, "1")
             waitForImageValue(marker)
         }
@@ -213,13 +220,13 @@ final class HeroShareUITests: SeededUITestBaseCase {
         XCTAssertTrue(times.waitForExistence(timeout: 5), "Timed fixture must offer explicit time consent")
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("hero-share-times", maxSwipes: 6))
         let defaultValue = times.value as? String
-        XCTAssertEqual(defaultValue, "0", "Event times must start hidden")
-        XCTAssertFalse((element("hero-share-image").value as? String ?? "").contains("Show event times"))
-        capture("hero-share-timeline-times-off")
-        times.auditTap()
-        XCTAssertNotEqual(times.value as? String, defaultValue)
+        XCTAssertEqual(defaultValue, "1", "Event times start enabled")
         waitForImageValue("Show event times")
         capture("hero-share-timeline-times-on")
+        times.auditTap()
+        XCTAssertEqual(times.value as? String, "0")
+        waitForImageValueToHide("Show event times")
+        capture("hero-share-timeline-times-off")
         closePreview()
     }
 
@@ -282,7 +289,8 @@ final class HeroShareUITests: SeededUITestBaseCase {
         pr.auditTap()
         XCTAssertTrue(element("share-image-sheet").waitForExistence(timeout: 10))
         XCTAssertTrue(element("share-image-preview").waitForExistence(timeout: 10))
-        XCTAssertEqual(app.switches["share-image-date"].firstMatch.value as? String, "0")
+        XCTAssertEqual(app.switches["share-image-date"].firstMatch.value as? String, "1")
+        XCTAssertEqual(app.switches["share-image-qr"].firstMatch.value as? String, "1")
         capture("share-personal-record-preview")
         closeSpecializedPreview()
 
@@ -315,7 +323,8 @@ final class HeroShareUITests: SeededUITestBaseCase {
         workoutShare.auditTap()
         XCTAssertTrue(element("share-image-sheet").waitForExistence(timeout: 10))
         XCTAssertTrue(element("share-image-preview").waitForExistence(timeout: 10))
-        XCTAssertEqual(app.switches["share-image-date"].firstMatch.value as? String, "0")
+        XCTAssertEqual(app.switches["share-image-date"].firstMatch.value as? String, "1")
+        XCTAssertEqual(app.switches["share-image-qr"].firstMatch.value as? String, "1")
         capture("share-workout-history-preview")
         closeSpecializedPreview()
     }
@@ -349,12 +358,14 @@ final class HeroShareUITests: SeededUITestBaseCase {
         capture("share-cardio-atlas-preview")
         let qr = app.switches["cardio-atlas-share-qr"].firstMatch
         XCTAssertTrue(qr.waitForExistence(timeout: 5))
-        XCTAssertEqual(qr.value as? String, "0")
+        XCTAssertEqual(qr.value as? String, "1")
+        XCTAssertEqual(app.switches["cardio-atlas-share-date"].firstMatch.value as? String, "1")
+        XCTAssertEqual(app.switches["cardio-atlas-share-location"].firstMatch.value as? String, "1")
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("cardio-atlas-share-qr", maxSwipes: 6))
         qr.auditTap()
-        XCTAssertEqual(qr.value as? String, "1")
+        XCTAssertEqual(qr.value as? String, "0")
         XCTAssertTrue(element("cardio-atlas-share-preview").waitForExistence(timeout: 15))
-        capture("share-cardio-atlas-qr-on")
+        capture("share-cardio-atlas-qr-off")
     }
 
     func testPastEnergySharesSelectedDate() throws {
@@ -378,8 +389,7 @@ final class HeroShareUITests: SeededUITestBaseCase {
 
         openPreview("energy", root: "today-history")
         let date = app.switches["hero-share-date"].firstMatch
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("hero-share-date", maxSwipes: 6))
-        date.auditTap()
+        XCTAssertEqual(date.value as? String, "1")
         let label = yesterday.formatted(.dateTime.year().month(.abbreviated).day().locale(Locale(identifier: "en_US")))
         waitForImageValue(label)
         capture("hero-share-energy-past-date")

@@ -527,6 +527,114 @@
       "sha256": "6a0c90b977d1a664f3eaf0cedaf9a00c4c5d980b2c5efcf22ba688032a56586f",
       "language": "en-US",
       "fixture": "synthetic"
+    },
+    {
+      "screen": "S09",
+      "label": "오늘 인사이트 · 기본 ON",
+      "file": "default-on/insight.png",
+      "source_revision": "2e8e82f029f852517022048f7381ee1e12b3b0af",
+      "test": "HeroShareUITests/testTodayInsightPoster()",
+      "capture": "screen-0-1206x2622-hero-share-insight-preview_0_6F2BFD69-8163-42C9-87A7-67A991BC4AE2.png",
+      "device": "iPhone 17-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "38240F1E-A46F-471C-8EB5-F39F7C05C719",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "6ebf249165d7ce47af3a0e5c955d4ac3cdc105c7c4aef7280a48bf3b1cc55e0b",
+      "language": "en-US",
+      "fixture": "synthetic",
+      "state": "default-on"
+    },
+    {
+      "screen": "S09",
+      "label": "하루 타임라인 · 기본 ON",
+      "file": "default-on/timeline.png",
+      "source_revision": "2e8e82f029f852517022048f7381ee1e12b3b0af",
+      "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews()",
+      "capture": "screen-0-1206x2622-hero-share-timeline-times-on_0_4E4C5AC4-647C-41D4-B11F-830C36D28239.png",
+      "device": "iPhone 17-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "38240F1E-A46F-471C-8EB5-F39F7C05C719",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "c21e949e5c2f8f36812a2e0cd79767918e96dbb456c94a99e705a46472c2c7c4",
+      "language": "en-US",
+      "fixture": "synthetic",
+      "state": "default-on"
+    },
+    {
+      "screen": "L26",
+      "label": "배지 컬렉션 · 기본 ON",
+      "file": "default-on/badges.png",
+      "source_revision": "2e8e82f029f852517022048f7381ee1e12b3b0af",
+      "test": "UnifiedBadgeCollectionUITests/testCollectionShareQRCodeChoice()",
+      "capture": "badge-collection-qr-on_0_DAF0209C-CE1B-4AC8-A3F4-A88D31387838.png",
+      "device": "iPhone 17-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "38240F1E-A46F-471C-8EB5-F39F7C05C719",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "add20cfcf8ed28e526ad878d74f37c1c02ab0db2867269f6162ac194d51ef012",
+      "language": "en-US",
+      "fixture": "synthetic",
+      "state": "default-on"
+    },
+    {
+      "screen": "W28",
+      "label": "유산소 아틀라스 · 기본 ON",
+      "file": "default-on/atlas.png",
+      "source_revision": "2e8e82f029f852517022048f7381ee1e12b3b0af",
+      "test": "HeroShareUITests/testCardioAtlasSharePreview()",
+      "capture": "screen-0-1206x2622-share-cardio-atlas-preview_0_5D2F1E55-2DF3-440A-BD10-C42CA552CE8F.png",
+      "device": "iPhone 17-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "38240F1E-A46F-471C-8EB5-F39F7C05C719",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "c0bcf5e442a467e2bd2ee0fb621faa7b94cacc834485a66969efdebeed427456",
+      "language": "en-US",
+      "fixture": "synthetic",
+      "state": "default-on"
+    },
+    {
+      "screen": "W28P",
+      "label": "유산소 에디션 · 기본 편집 옵션",
+      "file": "default-on/edition-options.png",
+      "source_revision": "2e8e82f029f852517022048f7381ee1e12b3b0af",
+      "test": "CardioEditionUITests/testImportedWorkoutEditionGallery()",
+      "capture": "screen-0-1206x2622-W28S_0_5C8F9EAA-6EDC-4034-B965-8B68776A5AC8.png",
+      "device": "iPhone 17-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "38240F1E-A46F-471C-8EB5-F39F7C05C719",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "3421e94ebc4508176c36484998e9af5b7d6017f40e4098c0fb0f50823d9e460a",
+      "language": "ko-KR",
+      "fixture": "synthetic",
+      "state": "default-on"
+    },
+    {
+      "screen": "W28P",
+      "label": "유산소 에디션 · 기본 ON 미리보기",
+      "file": "default-on/edition-preview.png",
+      "source_revision": "2e8e82f029f852517022048f7381ee1e12b3b0af",
+      "test": "CardioEditionUITests/testImportedWorkoutEditionGallery()",
+      "capture": "screen-0-1206x2622-W28P_0_2E739A14-48F2-4FC2-BF76-44F415975DB1.png",
+      "device": "iPhone 17-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "38240F1E-A46F-471C-8EB5-F39F7C05C719",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "157d2e06331396a9a2a3240152342ae391fb23b0c76397224cc8477cce808898",
+      "language": "ko-KR",
+      "fixture": "synthetic",
+      "state": "default-on"
     }
   ],
   "verification": {
@@ -553,6 +661,12 @@
     "duo": {
       "folded": "energy and badge",
       "unfolded": "energy and badge"
+    },
+    "default_options_on": {
+      "head": "2e8e82f029f852517022048f7381ee1e12b3b0af",
+      "selected_ui_passed": 5,
+      "device": "iPhone 17-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "scope": "initial visible option states and opt-out"
     }
   }
 }

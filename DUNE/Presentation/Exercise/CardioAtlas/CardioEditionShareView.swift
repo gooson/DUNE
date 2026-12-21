@@ -7,7 +7,7 @@ struct CardioEditionShareView: View {
 
     @Environment(\.appTheme) private var appTheme
     @Environment(\.dynamicTypeSize) private var typeSize
-    @State private var options = CardioEditionOptions()
+    @State private var options = CardioEditionOptions(heart: true, location: true)
     @State private var trimmed = WorkoutLocationPayload()
     @State private var preview: CardioEditionPreview.Input?
 
