@@ -607,6 +607,24 @@ struct CompetitionModelTests {
         #expect(scheduler.cancellations > 0)
     }
 
+    @Test("An in-flight receipt preserves the latest reminder choice", arguments: [false, true])
+    func reminderToggleDuringSubmission(enabledAfterSubmission: Bool) async {
+        let client = Client()
+        let scheduler = ReminderScheduler()
+        let model = client.model(reminderScheduler: scheduler)
+        await model.connect()
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores)
+        await model.setRemindersEnabled(!enabledAfterSubmission)
+        client.points = 60
+        client.afterSubmission = {
+            await model.setRemindersEnabled(enabledAfterSubmission)
+        }
+        await model.refresh()
+        #expect(client.store.state?.remindersEnabled == enabledAfterSubmission)
+        #expect(model.remindersEnabled == enabledAfterSubmission)
+        #expect(client.store.state?.receipts[CompetitionEvent.weeklyActivity.leaderboardID]?.score == 60)
+    }
+
     @Test("Five K only participation can opt in and withdrawal cancels reminders")
     func fiveKReminders() async {
         let client = Client()

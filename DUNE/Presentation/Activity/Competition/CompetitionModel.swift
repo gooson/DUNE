@@ -466,7 +466,7 @@ final class CompetitionModel {
         _ score: Int, event: CompetitionEvent, board: any CompetitionBoard, token: UUID, challenge: Bool = false
     ) async throws -> SubmissionResult {
         try validate(token, board.week)
-        guard publicationAvailable, var state = store.state, state.account == account, state.events.contains(event),
+        guard publicationAvailable, let state = store.state, state.account == account, state.events.contains(event),
               enabledEvents.contains(event), canSubmit, score > 0,
               !challenge || (event == .weeklyActivity && challengeEnabled && state.challengeEnabled),
               score <= (event == .weeklyActivity ? 700 : 7 * 86_400) else { return .unchanged }
@@ -481,9 +481,15 @@ final class CompetitionModel {
         guard prior != receipt else { return .unchanged }
         try await board.submit(score)
         try validate(token, board.week)
-        state.receipts[leaderboardID] = receipt
+        // A reminder toggle can save a newer participation record while Game Center is suspended.
+        // Merge only this receipt into the latest account-bound consent.
+        guard var latest = store.state, latest.account == account,
+              latest.events.contains(event), enabledEvents.contains(event),
+              latest.receipts[leaderboardID] == prior,
+              !challenge || (challengeEnabled && latest.challengeEnabled) else { return .conflict }
+        latest.receipts[leaderboardID] = receipt
         do {
-            try store.save(state)
+            try store.save(latest)
             return .submitted
         } catch {
             disconnect()
