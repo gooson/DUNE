@@ -1,0 +1,30 @@
+{
+  "device": "iPhone 18 Pro Max",
+  "os": "iOS 27.3",
+  "theme": "Red Breath",
+  "appearance": "dark",
+  "locale": "ko_KR",
+  "syntheticData": true,
+  "result": "1 passed, 0 failed",
+  "source": "Test-DUNEUITests-2026.12.22_01-47-37-+0900.xcresult",
+  "captures": [
+    {
+      "path": "images/badge-filter-initial.png",
+      "title": "Collection and search",
+      "test": "BadgeUniverseUITests/testBadgeSearchAndFilterRedesign()",
+      "sha256": "85cd79a6cbddc74b1f6d58168d931c894cb730376d1c51562d836440c0b4003d"
+    },
+    {
+      "path": "images/badge-filter-filter-sheet.png",
+      "title": "Draft filter sheet",
+      "test": "BadgeUniverseUITests/testBadgeSearchAndFilterRedesign()",
+      "sha256": "e41074a1239c4b03145f93813d16f322f01ee60561b40c61fabc8007ba4fd472"
+    },
+    {
+      "path": "images/badge-filter-applied.png",
+      "title": "Applied filter results",
+      "test": "BadgeUniverseUITests/testBadgeSearchAndFilterRedesign()",
+      "sha256": "dd71daa2ff63fd5f0fa98e0d2a4708ba8d9ab86ab0822f62df0dc885f3ecb086"
+    }
+  ]
+}
