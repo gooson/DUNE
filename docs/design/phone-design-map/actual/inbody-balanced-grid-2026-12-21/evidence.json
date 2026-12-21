@@ -1,0 +1,197 @@
+{
+  "final_app_source_revision": "3963ed156f8a94fbc074eb85685a1483ec13c345",
+  "simulator": {
+    "label": "iPhone 18 Pro Max",
+    "os": "iOS 27.3",
+    "device_id": "FEC66EDF-CDE6-47FA-BE6F-C5D820ED79A2",
+    "locale": "en_US",
+    "captures": {
+      "inbody-balanced-body-grid": {
+        "screen": "H01",
+        "file": "inbody-balanced-body-grid.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "1cc1757e85c7c49397bd3a3b028a63ae306aa331f0e095e27d5d9be2b3d294c4",
+        "test": "InBodyImportUITests/testBalancedBodyGridOpensMetricAndKeepsInputActionsReachable()",
+        "attachment": "inbody-balanced-body-grid_0_DDBCE901-9E3A-4F7A-97D7-59A543953ECC.png",
+        "result_bundle": "inbody-balanced-grid-layout-final.xcresult",
+        "app_source_revision": "3963ed156f8a94fbc074eb85685a1483ec13c345",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-balanced-input-actions": {
+        "screen": "H01",
+        "file": "inbody-balanced-input-actions.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "0945199db1bd3bffcf767696adb8d31c13055efd2d1171ad2e9effe9db2bddf5",
+        "test": "InBodyImportUITests/testBalancedBodyGridOpensMetricAndKeepsInputActionsReachable()",
+        "attachment": "inbody-balanced-input-actions_0_77F3CED5-3915-4E10-ACDD-D77799AC6070.png",
+        "result_bundle": "inbody-balanced-grid-layout-final.xcresult",
+        "app_source_revision": "3963ed156f8a94fbc074eb85685a1483ec13c345",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-initial-report-without-assessment": {
+        "screen": "H01",
+        "file": "inbody-initial-report-without-assessment.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "9c32f7d8b98b89174f08251ea6420d55081c46bd446bfa7e623c534997a3750f",
+        "test": "InBodyImportUITests/testSameReportReimportFillsMissingAssessment()",
+        "attachment": "inbody-initial-report-without-assessment_0_6D3BB448-F564-4C56-B06F-85A620D97922.png",
+        "result_bundle": "inbody-balanced-grid-saved-final.xcresult",
+        "app_source_revision": "3963ed156f8a94fbc074eb85685a1483ec13c345",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-balanced-manual-entry": {
+        "screen": "H05",
+        "file": "inbody-balanced-manual-entry.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "7c38ed9fa1113118b1aede80f6d09762695e7bf7827b55e7f7ae2061432aa513",
+        "test": "InBodyImportUITests/testBalancedBodyGridOpensMetricAndKeepsInputActionsReachable()",
+        "attachment": "inbody-balanced-manual-entry_0_E8C0780F-80B6-4503-847D-7F480A54D378.png",
+        "result_bundle": "inbody-balanced-grid-layout-final.xcresult",
+        "app_source_revision": "3963ed156f8a94fbc074eb85685a1483ec13c345",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-balanced-import-entry": {
+        "screen": "H20",
+        "file": "inbody-balanced-import-entry.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "b1f6ad98338a1728ee4d4b373edbe5282a102f902bf61d08d4272524dd311abb",
+        "test": "InBodyImportUITests/testBalancedBodyGridOpensMetricAndKeepsInputActionsReachable()",
+        "attachment": "inbody-balanced-import-entry_0_D97CDD86-4997-4C2A-A98F-531BA0C150A8.png",
+        "result_bundle": "inbody-balanced-grid-layout-final.xcresult",
+        "app_source_revision": "3963ed156f8a94fbc074eb85685a1483ec13c345",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-reimport-supplement-disclosure": {
+        "screen": "H20",
+        "file": "inbody-reimport-supplement-disclosure.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "15741799e66b63dcf18129feb11dc3b6485688b6d8a2fc923fe6213fa679e07c",
+        "test": "InBodyImportUITests/testSameReportReimportFillsMissingAssessment()",
+        "attachment": "inbody-reimport-supplement-disclosure_0_9EFD5AEF-D56C-4DF6-A42E-5D3726F6C9BB.png",
+        "result_bundle": "inbody-balanced-grid-saved-final.xcresult",
+        "app_source_revision": "3963ed156f8a94fbc074eb85685a1483ec13c345",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-reimport-saved-muscle-assessment": {
+        "screen": "H21",
+        "file": "inbody-reimport-saved-muscle-assessment.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "6d3b01481fd60615875b315267fea03cb40fae255a47ed8c072ef976b4a3a9f6",
+        "test": "InBodyImportUITests/testSameReportReimportFillsMissingAssessment()",
+        "attachment": "inbody-reimport-saved-muscle-assessment_0_5A29E8B6-E44A-4264-833B-7FD178ADC974.png",
+        "result_bundle": "inbody-balanced-grid-saved-final.xcresult",
+        "app_source_revision": "3963ed156f8a94fbc074eb85685a1483ec13c345",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-reimport-saved-fat-assessment": {
+        "screen": "H21",
+        "file": "inbody-reimport-saved-fat-assessment.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "da87174a7222ce5191dacfde4216efaa887b29c02310f5d71a9e90688ef8ebee",
+        "test": "InBodyImportUITests/testSameReportReimportFillsMissingAssessment()",
+        "attachment": "inbody-reimport-saved-fat-assessment_0_45CD3324-5624-42B9-9A28-A6D438A3A9A2.png",
+        "result_bundle": "inbody-balanced-grid-saved-final.xcresult",
+        "app_source_revision": "3963ed156f8a94fbc074eb85685a1483ec13c345",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-unified-body-history": {
+        "screen": "H06",
+        "file": "inbody-unified-body-history.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "f427cc7dee8cb928cc59912c8af4edef6369c5cc85d19a62c0fae04f2422005a",
+        "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+        "attachment": "inbody-unified-body-history_0_C924D2A6-F67E-4572-9473-A5C059A38C84.png",
+        "result_bundle": "inbody-balanced-grid-ui-final.xcresult",
+        "app_source_revision": "e84d5d774bdf6bd7cae629a373e14605b3c35693",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-balanced-weight-navigation": {
+        "screen": "체중 지표 상세",
+        "file": "inbody-balanced-weight-navigation.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "17fcc75c30f73c99a184aa62396c493f04ddcfd53be9867fa30824447def871f",
+        "test": "InBodyImportUITests/testBalancedBodyGridOpensMetricAndKeepsInputActionsReachable()",
+        "attachment": "inbody-balanced-weight-navigation_0_EE16131B-7A50-4E00-AC9C-FDC9DEE9D155.png",
+        "result_bundle": "inbody-balanced-grid-layout-final.xcresult",
+        "app_source_revision": "3963ed156f8a94fbc074eb85685a1483ec13c345",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-saved-wellness": {
+        "screen": "H01",
+        "file": "inbody-saved-wellness.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "caa9524b26f4902f389c4f6c6451e96499326f1dcd8317d4f7eceb888869d30c",
+        "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+        "attachment": "inbody-saved-wellness_0_8DFA66A8-97DD-4CFC-BBB2-78A0EA51866E.png",
+        "result_bundle": "inbody-balanced-grid-ui-final.xcresult",
+        "app_source_revision": "e84d5d774bdf6bd7cae629a373e14605b3c35693",
+        "capture_kind": "Native XCTest PNG"
+      }
+    }
+  },
+  "verification": {
+    "unit": {
+      "result": "passed",
+      "tests": 6,
+      "parameter_cases": "4 sync states and 7 unsafe variants",
+      "source_revision": "e84d5d774bdf6bd7cae629a373e14605b3c35693",
+      "bundle": "inbody-balanced-grid-unit-final.xcresult"
+    },
+    "ui_initial": {
+      "result": "passed",
+      "tests": 4,
+      "source_revision": "e84d5d774bdf6bd7cae629a373e14605b3c35693",
+      "bundle": "inbody-balanced-grid-ui-final.xcresult"
+    },
+    "ui_layout_final": {
+      "result": "passed",
+      "tests": 1,
+      "source_revision": "3963ed156f8a94fbc074eb85685a1483ec13c345",
+      "bundle": "inbody-balanced-grid-layout-final.xcresult"
+    },
+    "ui_saved_final": {
+      "result": "passed",
+      "tests": 1,
+      "source_revision": "3963ed156f8a94fbc074eb85685a1483ec13c345",
+      "bundle": "inbody-balanced-grid-saved-final.xcresult"
+    }
+  },
+  "capture_scope": {
+    "current": "H01, H05, H20, H21 and weight detail on iPhone simulator",
+    "prior_run": "H06 and top of H01 receipt before final input row change; receipt and history code unchanged",
+    "not_recaptured": "iPad and Duo folded/unfolded H01/H20/H21, Korean/dark theme; no physical-device execution in this change"
+  }
+}

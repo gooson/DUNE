@@ -163,7 +163,8 @@ struct WellnessView: View {
                                     onAdd: openBodyRecord,
                                     onImport: { isShowingInBodyImport = true },
                                     latestInBody: inBodyReports.first { $0.measurement?.isHistorical == false },
-                                    importResult: inBodyImportResult
+                                    importResult: inBodyImportResult,
+                                    onDismissImportResult: { inBodyImportResult = nil }
                                 )
                             }
                         } else {
@@ -173,7 +174,8 @@ struct WellnessView: View {
                                 onAdd: openBodyRecord,
                                 onImport: { isShowingInBodyImport = true },
                                 latestInBody: inBodyReports.first { $0.measurement?.isHistorical == false },
-                                importResult: inBodyImportResult
+                                importResult: inBodyImportResult,
+                                onDismissImportResult: { inBodyImportResult = nil }
                             )
                         }
 
