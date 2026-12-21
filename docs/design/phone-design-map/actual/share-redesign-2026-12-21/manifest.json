@@ -1,0 +1,558 @@
+{
+  "fixture": "synthetic",
+  "captures": [
+    {
+      "screen": "S09",
+      "label": "오늘 인사이트",
+      "file": "iphone/insight.png",
+      "source_revision": "3a374823634972f519b129dadd65f57d53a6f123",
+      "test": "HeroShareUITests/testTodayInsightPoster()",
+      "capture": "screen-0-1206x2622-hero-share-insight-preview_0_C2D56E05-16FF-4EAD-A8B1-3150130393B9.png",
+      "device": "iPhone 18 Pro-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "65D7DB7B-D640-4A2F-BF38-2CFDB0F2981F",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "cfd19e956e2bc1c5f2af9c755bada324812676238ffcb5a2cf8d99d44ac61178",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "S09",
+      "label": "하루 타임라인",
+      "file": "iphone/timeline.png",
+      "source_revision": "3a374823634972f519b129dadd65f57d53a6f123",
+      "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews()",
+      "capture": "screen-0-1206x2622-hero-share-timeline-times-on_0_4200DAB6-F990-4EB1-ACCA-1B954D1921A0.png",
+      "device": "iPhone 18 Pro-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "65D7DB7B-D640-4A2F-BF38-2CFDB0F2981F",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "24af2621178fd863cedb50533cdacea649c2bdcdd1f7db58917541091891ff23",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "S09",
+      "label": "에너지 잔량",
+      "file": "iphone/energy.png",
+      "source_revision": "085d85dfea3d7d5d5328191f46e7fb84a27e09c8",
+      "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+      "capture": "screen-0-1206x2622-hero-share-energy-preview_0_0E592899-4300-4E9E-8853-C79D64182DA9.png",
+      "device": "iPhone 18 Pro-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "65D7DB7B-D640-4A2F-BF38-2CFDB0F2981F",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "1b1698e413b247d84b938a4c5c67c552cb6eb539569d96a7da88d5d0dc57e860",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "S09",
+      "label": "컨디션",
+      "file": "iphone/condition.png",
+      "source_revision": "085d85dfea3d7d5d5328191f46e7fb84a27e09c8",
+      "test": "HeroShareUITests/testTodayConditionPoster()",
+      "capture": "screen-0-1206x2622-hero-share-condition-preview_0_2E285743-0FEB-4B43-9E5D-9000634ECE28.png",
+      "device": "iPhone 18 Pro-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "65D7DB7B-D640-4A2F-BF38-2CFDB0F2981F",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "c4f652c6050070f2d781b113d691a8dc0c0bd73ffbb3a25e46322223d6660d23",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "S09",
+      "label": "회복과 수면",
+      "file": "iphone/recovery.png",
+      "source_revision": "085d85dfea3d7d5d5328191f46e7fb84a27e09c8",
+      "test": "HeroShareUITests/testTodayRecoveryPoster()",
+      "capture": "screen-0-1206x2622-hero-share-recovery-preview_0_24867E7D-70AA-4918-AA86-1ACED96D65BF.png",
+      "device": "iPhone 18 Pro-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "65D7DB7B-D640-4A2F-BF38-2CFDB0F2981F",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "dde2c8f7f6aaab90fead2633c9b67d7ad88bf168b0875d6454c763a5658c3565",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "S09",
+      "label": "운동 준비도",
+      "file": "iphone/readiness.png",
+      "source_revision": "3a374823634972f519b129dadd65f57d53a6f123",
+      "test": "HeroShareUITests/testActivityReadinessPoster()",
+      "capture": "screen-0-1206x2622-hero-share-readiness-preview_0_0A9FF11A-DA5D-45C9-A169-56A48E3C94E0.png",
+      "device": "iPhone 18 Pro-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "65D7DB7B-D640-4A2F-BF38-2CFDB0F2981F",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "3fd305952ff082838e4413bdcb2375231d2e9327d2ead35c241014c24c8f7123",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "S09",
+      "label": "오늘 운동량",
+      "file": "iphone/workout-load.png",
+      "source_revision": "085d85dfea3d7d5d5328191f46e7fb84a27e09c8",
+      "test": "HeroShareUITests/testWorkoutLoadSharePreviewAndIndependentDetail()",
+      "capture": "screen-0-1206x2622-hero-share-workoutLoad-preview_0_B8E77723-FEC2-42A8-B6BD-960DBA26B9B2.png",
+      "device": "iPhone 18 Pro-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "65D7DB7B-D640-4A2F-BF38-2CFDB0F2981F",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "15d5b1f95dc4c54b669ab5b4e618cbdd3a5b2bc842ffe7ce7b88566f3d15e984",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "S09",
+      "label": "웰니스",
+      "file": "iphone/wellness.png",
+      "source_revision": "3a374823634972f519b129dadd65f57d53a6f123",
+      "test": "HeroShareUITests/testWellnessPoster()",
+      "capture": "screen-0-1206x2622-hero-share-wellness-preview_0_7EF16D07-D0AE-4C50-BCBB-CC385A62069D.png",
+      "device": "iPhone 18 Pro-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "65D7DB7B-D640-4A2F-BF38-2CFDB0F2981F",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "e0b18f975e4393664bfb135e89d78e79f15fee6658c5410cb3b2018f13a45da5",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "S09",
+      "label": "오늘 밤 수면",
+      "file": "iphone/tonight-sleep.png",
+      "source_revision": "085d85dfea3d7d5d5328191f46e7fb84a27e09c8",
+      "test": "HeroShareUITests/testTonightSleepPoster()",
+      "capture": "screen-0-1206x2622-hero-share-tonightSleep-preview_0_B0362F10-E670-432A-8C9E-C61ABC5AB87F.png",
+      "device": "iPhone 18 Pro-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "65D7DB7B-D640-4A2F-BF38-2CFDB0F2981F",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "2555d87ded83e7cef6679fac84d3223e456e7fedb3d4f75530aa25051f9e8d03",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "S09",
+      "label": "신체 나이",
+      "file": "iphone/body-age.png",
+      "source_revision": "270c3b04735332cc745762a5f48f51214794617c",
+      "test": "HeroShareUITests/testBodyAgePoster()",
+      "capture": "screen-0-1206x2622-hero-share-bodyAge-preview_0_256E70E4-C0EC-47C9-B0F7-D6976F214CFE.png",
+      "device": "iPhone 18 Pro-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "65D7DB7B-D640-4A2F-BF38-2CFDB0F2981F",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "c279cb16eec49fc3dc7b972b245f8f5a1252bfd93bce416adbbdbba4ed0024e2",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "S09",
+      "label": "오늘 습관",
+      "file": "iphone/habits.png",
+      "source_revision": "085d85dfea3d7d5d5328191f46e7fb84a27e09c8",
+      "test": "HeroShareUITests/testLifeHabitsPoster()",
+      "capture": "screen-0-1206x2622-hero-share-habits-preview_0_BEB2003B-63B5-4825-A18C-3D532C9FF255.png",
+      "device": "iPhone 18 Pro-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "65D7DB7B-D640-4A2F-BF38-2CFDB0F2981F",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "8db788f7c1513ebe563c3c1af16da8e674e9e29904e4eb228fefd05e0a4f0c83",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "L26",
+      "label": "배지 컬렉션",
+      "file": "iphone/badges.png",
+      "source_revision": "270c3b04735332cc745762a5f48f51214794617c",
+      "test": "UnifiedBadgeCollectionUITests/testCollectionShareFormatAndDatePreview()",
+      "capture": "badge-collection-share-feed-preview_0_646E2226-5E02-4784-8ED4-8D37A638F0D8.png",
+      "device": "iPhone 18 Pro-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "65D7DB7B-D640-4A2F-BF38-2CFDB0F2981F",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "53856bb67cd1e9693157434a05d504cc1a7a98c7552e29fd89622571b84a6dba",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "W11",
+      "label": "운동 기록",
+      "file": "iphone/workout.png",
+      "source_revision": "270c3b04735332cc745762a5f48f51214794617c",
+      "test": "HeroShareUITests/testWorkoutImageSharePreview()",
+      "capture": "screen-0-1206x2622-share-workout-history-preview_0_58F1188C-073F-49B0-ACCE-9B4A52F41F26.png",
+      "device": "iPhone 18 Pro-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "65D7DB7B-D640-4A2F-BF38-2CFDB0F2981F",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "6f34b3cdc44653a35f1529015de06e8b3620f21578a6f2f79db3f6b429fc8f15",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "A10",
+      "label": "개인 기록",
+      "file": "iphone/personal-record.png",
+      "source_revision": "270c3b04735332cc745762a5f48f51214794617c",
+      "test": "HeroShareUITests/testPersonalRecordImageSharePreview()",
+      "capture": "screen-0-1206x2622-share-personal-record-preview_0_1C0718EE-3CA7-4665-936B-EAA6E6F783E3.png",
+      "device": "iPhone 18 Pro-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "65D7DB7B-D640-4A2F-BF38-2CFDB0F2981F",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "3b16cfb8d6abbda59981a7c85c05c16b1b730a14eca60b6f712961fa95b060b5",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "W28",
+      "label": "유산소 아틀라스",
+      "file": "iphone/cardio-atlas.png",
+      "source_revision": "270c3b04735332cc745762a5f48f51214794617c",
+      "test": "HeroShareUITests/testCardioAtlasSharePreview()",
+      "capture": "screen-0-1206x2622-share-cardio-atlas-preview_0_9F139E70-C904-4BDF-ACBC-6FDEC75BA680.png",
+      "device": "iPhone 18 Pro-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "65D7DB7B-D640-4A2F-BF38-2CFDB0F2981F",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "bcb345ff22534d9e3ce54ffb652f914f26c0ba4cafa446842d9732edbba38fdd",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "S09",
+      "label": "인사이트 · 공개 옵션",
+      "file": "iphone/insight-details.png",
+      "source_revision": "3a374823634972f519b129dadd65f57d53a6f123",
+      "test": "HeroShareUITests/testTodayInsightPoster()",
+      "capture": "screen-0-1206x2622-hero-share-insight-details-on_0_78B92269-EB13-4CC4-87E5-7964C0C39411.png",
+      "device": "iPhone 18 Pro-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "65D7DB7B-D640-4A2F-BF38-2CFDB0F2981F",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "c495f7515b93f47b7b55917dc4e32d2cebfaddaa679c0f67daf05b737e8c852c",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "S09",
+      "label": "에너지 · 스토리 / 테마",
+      "file": "iphone/energy-story.png",
+      "source_revision": "085d85dfea3d7d5d5328191f46e7fb84a27e09c8",
+      "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+      "capture": "screen-0-1206x2622-hero-share-energy-story-ocean-dark_0_2C0DD0F5-DB97-4947-ABB5-5B929D390F97.png",
+      "device": "iPhone 18 Pro-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "65D7DB7B-D640-4A2F-BF38-2CFDB0F2981F",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "7c620748f54e1996ad3951c709704d0fe97a6f41416327bb9f82ba07f78407e1",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "S09",
+      "label": "에너지 · QR",
+      "file": "iphone/energy-qr.png",
+      "source_revision": "085d85dfea3d7d5d5328191f46e7fb84a27e09c8",
+      "test": "HeroShareUITests/testEnergyQRCodeDisclosure()",
+      "capture": "screen-0-1206x2622-hero-share-energy-qr-on_0_B38CA581-CC3A-4066-ACEF-5AA99A21C51B.png",
+      "device": "iPhone 18 Pro-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "65D7DB7B-D640-4A2F-BF38-2CFDB0F2981F",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "c4a2207485c0bfa280b47e393ad6142b36d3fad64f220f7973988ecfe6f0a4ca",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "S09",
+      "label": "타임라인 · 시각 비공개",
+      "file": "iphone/timeline-private.png",
+      "source_revision": "3a374823634972f519b129dadd65f57d53a6f123",
+      "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews()",
+      "capture": "screen-0-1206x2622-hero-share-timeline-times-off_0_E2563358-6B2B-46DF-A50C-C21CB0341775.png",
+      "device": "iPhone 18 Pro-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "65D7DB7B-D640-4A2F-BF38-2CFDB0F2981F",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "7d61e9646bef8affc95143f36d40dfa1dcba1ddf8218b5a73548cf52475e88fc",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "L26",
+      "label": "배지 · 스토리",
+      "file": "iphone/badge-story.png",
+      "source_revision": "270c3b04735332cc745762a5f48f51214794617c",
+      "test": "UnifiedBadgeCollectionUITests/testCollectionShareFormatAndDatePreview()",
+      "capture": "badge-collection-share-story-preview_0_72172C3F-CCC9-4AAD-8FB5-4C06BD59FFA8.png",
+      "device": "iPhone 18 Pro-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "65D7DB7B-D640-4A2F-BF38-2CFDB0F2981F",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "3a6e2f8905d193c8401cbe000f9f846b8b8ec80834f75774f421aa34bfb5f278",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "L26",
+      "label": "운동 배지 상세",
+      "file": "iphone/badge-workout.png",
+      "source_revision": "270c3b04735332cc745762a5f48f51214794617c",
+      "test": "UnifiedBadgeCollectionUITests/testEarnedWorkoutBadgeDetailSharePreview()",
+      "capture": "badge-workout-earned-share-preview_0_670962DB-4738-4070-9941-5F80B2D98B01.png",
+      "device": "iPhone 18 Pro-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "65D7DB7B-D640-4A2F-BF38-2CFDB0F2981F",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "f4cde62867a692a3717f621ef41f71e9ade118d0f5ce5e93b588f33ddde48b4d",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "L26",
+      "label": "시즌 배지 상세",
+      "file": "iphone/badge-seasonal.png",
+      "source_revision": "270c3b04735332cc745762a5f48f51214794617c",
+      "test": "UnifiedBadgeCollectionUITests/testEarnedSeasonalBadgeDetailSharePreview()",
+      "capture": "badge-seasonal-earned-share-preview_0_089615F1-148F-4DAF-BFCB-C65FC5F44ACD.png",
+      "device": "iPhone 18 Pro-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "65D7DB7B-D640-4A2F-BF38-2CFDB0F2981F",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "2a5255f621bd10b3605d3977042b11cdc49b6896ed9e67752386cb2a5c69abc4",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "W27P",
+      "label": "유산소 · 앱 기록",
+      "file": "iphone/cardio-edition-recorded.png",
+      "source_revision": "085d85dfea3d7d5d5328191f46e7fb84a27e09c8",
+      "test": "CardioEditionUITests/testRecordedWorkoutEditionGallery()",
+      "capture": "screen-0-1206x2622-W27P-record-heart-private_0_ECEC5E11-1363-4388-990F-510B39C2933B.png",
+      "device": "iPhone 18 Pro-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "65D7DB7B-D640-4A2F-BF38-2CFDB0F2981F",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "60e8b6aea17a7b82ebd86b03db9a84bda5ee3420868de58bfcd0f9caa4b0cad2",
+      "language": "ko-KR",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "W28P",
+      "label": "유산소 · 가져온 기록",
+      "file": "iphone/cardio-edition-imported.png",
+      "source_revision": "085d85dfea3d7d5d5328191f46e7fb84a27e09c8",
+      "test": "CardioEditionUITests/testImportedWorkoutEditionGallery()",
+      "capture": "screen-0-1206x2622-W28P-record-heart-private_0_C1E11C62-EBE2-4C30-8B58-3FD1E84F3D50.png",
+      "device": "iPhone 18 Pro-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "65D7DB7B-D640-4A2F-BF38-2CFDB0F2981F",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "2548c4f10a58b321e7d3f0fe1293dfb3488a4515bc6fa31f221ca712d102e5e6",
+      "language": "ko-KR",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "S09",
+      "label": "iPad · 에너지 스토리",
+      "file": "ipad/energy-story.png",
+      "source_revision": "3a374823634972f519b129dadd65f57d53a6f123",
+      "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+      "capture": "screen-0-2064x2752-hero-share-energy-story-ocean-dark_0_ECBD2445-791F-4552-B907-F8094CDB3C17.png",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "8EF79CDA-4CA5-4F3C-9BED-335656C7FCC9",
+      "size": [
+        2064,
+        2752
+      ],
+      "sha256": "13e5ffc609d3212464903e6bcbc3fffe0e1c8d19b5d45de6ef10ba6171680d2c",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "W28",
+      "label": "iPad · 유산소 아틀라스 QR",
+      "file": "ipad/atlas-qr.png",
+      "source_revision": "3a374823634972f519b129dadd65f57d53a6f123",
+      "test": "HeroShareUITests/testCardioAtlasSharePreview()",
+      "capture": "screen-0-2064x2752-share-cardio-atlas-qr-on_0_AD382458-582B-427E-90BA-A89A099B8462.png",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "8EF79CDA-4CA5-4F3C-9BED-335656C7FCC9",
+      "size": [
+        2064,
+        2752
+      ],
+      "sha256": "0e13dba97f2459943b9dab777193a2e6c7e888ee2181251ae664f934cb567a54",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "L26",
+      "label": "iPad · 배지 QR",
+      "file": "ipad/badges-qr.png",
+      "source_revision": "270c3b04735332cc745762a5f48f51214794617c",
+      "test": "UnifiedBadgeCollectionUITests/testCollectionShareQRCodeChoice()",
+      "capture": "badge-collection-qr-on_0_8F983512-B075-4E9E-8F0C-21F28B70D79C.png",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "8EF79CDA-4CA5-4F3C-9BED-335656C7FCC9",
+      "size": [
+        2064,
+        2752
+      ],
+      "sha256": "e68f2b601f8458902bb4d0afb31a4eb6140afae52c19af03cfc6f592d7cda75e",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "S09",
+      "label": "Duo folded · 에너지",
+      "file": "duo-folded/energy.png",
+      "source_revision": "3a374823634972f519b129dadd65f57d53a6f123",
+      "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews",
+      "capture": "host active display checkpoint 004",
+      "device": "iPhone Duo",
+      "device_id": "C54DCFF1-DECC-4F1D-B667-7B2E62E8DE3C",
+      "size": [
+        1398,
+        2034
+      ],
+      "sha256": "15886f091b6d89a9ab77f0bc2d95fdc71ab87c5bba611f1a0f2eb00c3a0cc8f0",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "S09",
+      "label": "Duo unfolded · 에너지",
+      "file": "duo-unfolded/energy.png",
+      "source_revision": "c51685d256c4c0afc7f56bc1e04738b351fa2f90",
+      "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews",
+      "capture": "host active display checkpoint 004",
+      "device": "iPhone Duo",
+      "device_id": "C54DCFF1-DECC-4F1D-B667-7B2E62E8DE3C",
+      "size": [
+        2853,
+        2007
+      ],
+      "sha256": "a516d8ecf676e42cdc0790a9113052f8b0e09d7c8f457b385d0f4516a01a0751",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "L26",
+      "label": "Duo 접힘 · 배지 QR",
+      "file": "duo-folded/badges-qr.png",
+      "source_revision": "c51685d256c4c0afc7f56bc1e04738b351fa2f90",
+      "test": "UnifiedBadgeCollectionUITests/testCollectionShareQRCodeChoice()",
+      "capture": "badge-collection-qr-on_0_8434561A-066D-4C5C-8D4D-59D6648F262E.png",
+      "device": "iPhone Duo-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "C54DCFF1-DECC-4F1D-B667-7B2E62E8DE3C",
+      "size": [
+        1398,
+        2034
+      ],
+      "sha256": "fd49750652491af1d115e54f6c464e59bd2fef30cf96a5a710b9704b955ce750",
+      "language": "en-US",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "L26",
+      "label": "Duo 펼침 · 배지 QR",
+      "file": "duo-unfolded/badges-qr.png",
+      "source_revision": "270c3b04735332cc745762a5f48f51214794617c",
+      "test": "UnifiedBadgeCollectionUITests/testCollectionShareQRCodeChoice()",
+      "capture": "badge-collection-qr-on_0_1B500AB3-2398-4783-9841-86A4FE58DB97.png",
+      "device": "iPhone Duo-wt-DUNE-ios-14567868-88c9-4073-8b55-b74cf6c933a3-9c94053b0f47",
+      "device_id": "C54DCFF1-DECC-4F1D-B667-7B2E62E8DE3C",
+      "size": [
+        2006,
+        2852
+      ],
+      "sha256": "6a0c90b977d1a664f3eaf0cedaf9a00c4c5d980b2c5efcf22ba688032a56586f",
+      "language": "en-US",
+      "fixture": "synthetic"
+    }
+  ],
+  "verification": {
+    "initial": {
+      "head": "085d85dfea3d7d5d5328191f46e7fb84a27e09c8",
+      "passed": 26
+    },
+    "final_affected": {
+      "head": "3a374823634972f519b129dadd65f57d53a6f123",
+      "passed": 7
+    },
+    "latest": {
+      "head": "270c3b04735332cc745762a5f48f51214794617c",
+      "iphone_passed": 8,
+      "ipad_passed": 1,
+      "scope": "specialized production entry points and updated privacy control",
+      "unit_passed": 75,
+      "unit_suites": 8
+    },
+    "ipad": {
+      "passed": 3,
+      "final_qr_passed": 1
+    },
+    "duo": {
+      "folded": "energy and badge",
+      "unfolded": "energy and badge"
+    }
+  }
+}

@@ -37,9 +37,10 @@ enum WorkoutShareService {
     /// Social poster rerenders the immutable record with an explicit date choice.
     static func renderPoster(data: WorkoutShareData, weightUnit: WeightUnit,
                              format: HeroShareFormat, theme: AppTheme,
-                             scheme: ColorScheme, showsDate: Bool) -> UIImage? {
+                             scheme: ColorScheme, showsDate: Bool, showsQR: Bool = false) -> UIImage? {
         let card = WorkoutShareCard(data: data, weightUnit: weightUnit, showsDate: showsDate,
-                                    socialStyle: .init(theme: theme, scheme: scheme))
+                                    socialStyle: .init(theme: theme, scheme: scheme),
+                                    minimumHeight: format == .feed ? 410 : 550)
             .frame(width: renderWidth)
             .fixedSize(horizontal: false, vertical: true)
         let measured = UIHostingController(rootView: card).sizeThatFits(
@@ -49,7 +50,7 @@ enum WorkoutShareService {
         renderer.proposedSize = .init(width: renderWidth, height: measured.height)
         renderer.scale = 3
         guard let image = renderer.uiImage else { return nil }
-        return SpecializedSharePoster.render(card: image, format: format, theme: theme, scheme: scheme)
+        return SpecializedSharePoster.render(card: image, format: format, theme: theme, scheme: scheme, showsQR: showsQR, fullBleed: true)
     }
 
     /// Build WorkoutShareData from an ExerciseRecord and its completed sets.

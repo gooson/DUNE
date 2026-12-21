@@ -13,16 +13,16 @@ enum SpecializedShareSource {
 
     @MainActor
     func render(format: HeroShareFormat, theme: AppTheme, scheme: ColorScheme,
-                showsDate: Bool) -> UIImage? {
+                showsDate: Bool, showsQR: Bool = false) -> UIImage? {
         switch self {
         case let .workout(data, unit):
             WorkoutShareService.renderPoster(data: data, weightUnit: unit, format: format,
-                                             theme: theme, scheme: scheme, showsDate: showsDate)
+                                             theme: theme, scheme: scheme, showsDate: showsDate, showsQR: showsQR)
         case let .badges(collection):
-            collection.render(format: format, theme: theme, scheme: scheme, showsDate: showsDate)
+            collection.render(format: format, theme: theme, scheme: scheme, showsDate: showsDate, showsQR: showsQR)
         case let .personalRecord(data, color):
             PRShareService.renderPoster(data: data, accentColor: color, format: format,
-                                        theme: theme, scheme: scheme, showsDate: showsDate)
+                                        theme: theme, scheme: scheme, showsDate: showsDate, showsQR: showsQR)
         }
     }
 }
@@ -38,6 +38,7 @@ struct ShareImageSheet: View {
     @State private var theme: AppTheme = .desertWarm
     @State private var appearance: ColorScheme = .light
     @State private var showsDate = false
+    @State private var showsQR = false
     private struct Result {
         let request: String
         let image: UIImage?
@@ -51,7 +52,7 @@ struct ShareImageSheet: View {
     }
 
     private var selectionKey: String {
-        "\(format.rawValue)|\(theme)|\(appearance)|\(showsDate)|\(retry)"
+        "\(format.rawValue)|\(theme)|\(appearance)|\(showsDate)|\(showsQR)|\(retry)"
     }
 
     var body: some View {
@@ -96,6 +97,8 @@ struct ShareImageSheet: View {
                         Toggle("Show date", isOn: $showsDate)
                             .accessibilityIdentifier("share-image-date")
                     }
+                    Toggle("Show app QR code", isOn: $showsQR)
+                        .accessibilityIdentifier("share-image-qr")
                     if let result, result.request == request, let rendered = result.image {
                         ShareLink(item: EditionPNG(image: rendered),
                                   preview: SharePreview(title, image: Image(uiImage: rendered))) {
@@ -112,21 +115,15 @@ struct ShareImageSheet: View {
                 .frame(maxWidth: .infinity)
             }
             .accessibilityIdentifier("share-image-sheet")
-            .navigationTitle(Text(verbatim: title))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Close") { dismiss() }
-                        .accessibilityIdentifier("share-image-close")
-                }
-            }
+            .toolbar(.hidden, for: .navigationBar)
+            .safeAreaInset(edge: .top, spacing: 0) { sheetHeader }
             .background { SheetWaveBackground() }
             .task(id: request) {
                 result = nil
                 await Task.yield()
                 guard !Task.isCancelled, selectionKey == request else { return }
                 let image = source.render(format: format, theme: theme,
-                                          scheme: appearance, showsDate: showsDate)
+                                          scheme: appearance, showsDate: showsDate, showsQR: showsQR)
                 guard !Task.isCancelled, selectionKey == request else { return }
                 result = Result(request: request, image: image)
             }
@@ -135,5 +132,26 @@ struct ShareImageSheet: View {
                 appearance = colorScheme
             }
         }
+    }
+
+    /// Remains reachable while the image options scroll, including the compact Duo sheet.
+    private var sheetHeader: some View {
+        HStack(spacing: DS.Spacing.md) {
+            Button("Close") { dismiss() }
+                .buttonStyle(.bordered)
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("share-image-close")
+            Text(verbatim: title)
+                .font(.headline)
+                .lineLimit(2)
+                .frame(maxWidth: .infinity)
+                .accessibilityAddTraits(.isHeader)
+            // Balance the close action while keeping the title centered.
+            Text("Close").font(.body).padding(.horizontal, DS.Spacing.md)
+                .hidden().accessibilityHidden(true)
+        }
+        .padding(.horizontal, DS.Spacing.lg)
+        .padding(.vertical, DS.Spacing.xs)
+        .background(.regularMaterial)
     }
 }

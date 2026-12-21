@@ -44,6 +44,16 @@ struct HeroShareSnapshot: Equatable, Sendable {
         let time: Date?
         var isPlanned = false
         var status: String? = nil
+        /// Frozen display metadata. The poster must require separate opt-ins before rendering these.
+        var privateName: String? = nil
+        var source: String? = nil
+        var durationSeconds: Double? = nil
+        var end: Date? = nil
+    }
+
+    struct ComponentScore: Equatable, Sendable {
+        let component: Component
+        let score: Int
     }
 
     struct Point: Equatable, Sendable {
@@ -101,10 +111,38 @@ struct HeroShareSnapshot: Equatable, Sendable {
     var status: String? = nil
     var footerNote: String? = nil
     var isPartial = false
+    var insightFacts: [Fact] = []
+    /// Actual workouts in the activity insight, in source display order. No record objects leave this boundary.
+    var insightWorkouts: [TimelineEvent] = []
+    var insightWorkoutCount: Int? = nil
+    var insightLandscapeAsset: String? = nil
+    var privateName: String? = nil
+    var source: String? = nil
+    var componentScores: [ComponentScore] = []
+    var recoveryDebtMinutes: Double? = nil
+    var bodyAgeCoverageCount: Int? = nil
+    /// A real, frozen time anchor for timeline clocks; nil when no recorded time exists.
+    var referenceTime: Date? = nil
 
     var hasEventTimes: Bool {
+        if metric == .insight, referenceTime != nil { return true }
+        if insightWorkouts.contains(where: { $0.time != nil || $0.end != nil }) { return true }
         guard case .timeline(let events) = evidence else { return false }
         return events.contains { $0.time != nil }
+    }
+
+    var hasPrivateNames: Bool {
+        if privateName != nil { return true }
+        if insightWorkouts.contains(where: { $0.privateName != nil }) { return true }
+        guard case .timeline(let events) = evidence else { return false }
+        return events.contains { $0.privateName != nil }
+    }
+
+    var hasSources: Bool {
+        if source != nil { return true }
+        if insightWorkouts.contains(where: { $0.source != nil }) { return true }
+        guard case .timeline(let events) = evidence else { return false }
+        return events.contains { $0.source != nil }
     }
 
     static func energy(_ estimate: TodayEnergyEstimate, day: Date, isExample: Bool = false) -> Self? {
@@ -149,9 +187,24 @@ struct HeroShareSnapshot: Equatable, Sendable {
         if sleepAvailable { components.append(.sleep) }
         if recoveryAvailable { components.append(.muscleFatigue) }
         if readiness.components.trendBonus != 0 { components.append(.trend) }
-        return Self(metric: .readiness, value: readiness.score, total: 100, date: readiness.evaluationDate,
+        var snapshot = Self(metric: .readiness, value: readiness.score, total: 100, date: readiness.evaluationDate,
                     evidence: components.isEmpty ? .none : .components(components),
                     isCalibrating: readiness.isCalibrating)
+        if !readiness.isCalibrating {
+            snapshot.componentScores = components.compactMap { component in
+                let score: Int
+                switch component {
+                case .hrv: score = readiness.components.hrvScore
+                case .restingHeartRate: score = readiness.components.rhrScore
+                case .sleep: score = readiness.components.sleepScore
+                case .muscleFatigue: score = readiness.components.fatigueScore
+                case .trend: score = readiness.components.trendBonus
+                default: return nil
+                }
+                return ComponentScore(component: component, score: score)
+            }
+        }
+        return snapshot
     }
 
     static func wellness(_ score: WellnessScore) -> Self {
@@ -161,8 +214,15 @@ struct HeroShareSnapshot: Equatable, Sendable {
             score.bodyScore.map { _ in .body },
             score.postureScore.map { _ in .posture },
         ].compactMap { $0 }
-        return Self(metric: .wellness, value: score.score, total: 100, date: score.evaluationDate,
+        var snapshot = Self(metric: .wellness, value: score.score, total: 100, date: score.evaluationDate,
                     evidence: components.isEmpty ? .none : .components(components))
+        snapshot.componentScores = [
+            score.sleepScore.map { ComponentScore(component: .sleep, score: $0) },
+            score.conditionScore.map { ComponentScore(component: .condition, score: $0) },
+            score.bodyScore.map { ComponentScore(component: .body, score: $0) },
+            score.postureScore.map { ComponentScore(component: .posture, score: $0) },
+        ].compactMap { $0 }
+        return snapshot
     }
 
     static func habits(completed: Int, total: Int, day: Date) -> Self? {

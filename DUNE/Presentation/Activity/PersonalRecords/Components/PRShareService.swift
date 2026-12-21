@@ -38,9 +38,10 @@ enum PRShareService {
     /// Social poster rerenders the immutable record with an explicit date choice.
     static func renderPoster(data: PRShareData, accentColor: Color,
                              format: HeroShareFormat, theme: AppTheme,
-                             scheme: ColorScheme, showsDate: Bool) -> UIImage? {
+                             scheme: ColorScheme, showsDate: Bool, showsQR: Bool = false) -> UIImage? {
         let card = PRShareCard(data: data, accentColor: accentColor, showsDate: showsDate,
-                               socialStyle: .init(theme: theme, scheme: scheme))
+                               socialStyle: .init(theme: theme, scheme: scheme),
+                               minimumHeight: format == .feed ? 410 : 550)
             .frame(width: renderWidth)
             .fixedSize(horizontal: false, vertical: true)
         let measured = UIHostingController(rootView: card).sizeThatFits(
@@ -50,12 +51,12 @@ enum PRShareService {
         renderer.proposedSize = .init(width: renderWidth, height: measured.height)
         renderer.scale = 3
         guard let image = renderer.uiImage else { return nil }
-        return SpecializedSharePoster.render(card: image, format: format, theme: theme, scheme: scheme)
+        return SpecializedSharePoster.render(card: image, format: format, theme: theme, scheme: scheme, showsQR: showsQR, fullBleed: true)
     }
 
     /// Build PRShareData from an ActivityPersonalRecord.
     static func buildShareData(from record: ActivityPersonalRecord) -> PRShareData {
-        PRShareData(
+        var data = PRShareData(
             exerciseName: record.localizedTitle,
             kindDisplayName: record.kind.displayName,
             kindIconName: record.kind.iconName,
@@ -64,6 +65,14 @@ enum PRShareService {
             formattedDelta: record.formattedDelta,
             date: record.date
         )
+        if let previous = record.previousValue, previous.isFinite, previous > 0,
+           record.value.isFinite, record.value > 0 {
+            let maximum = max(previous, record.value)
+            data.previous = record.kind.formattedValue(previous)
+            data.previousFraction = previous / maximum
+            data.currentFraction = record.value / maximum
+        }
+        return data
     }
 
     private static func renderableCard(data: PRShareData, accentColor: Color) -> some View {
