@@ -32,6 +32,8 @@ Today의 이번 주 운동 리그 카드를 눌러 Game Center에 연결하고 �
 
 실제 두 계정 간 점수 제출·친구 대결, 타사 HealthKit 기록 및 공개 철회·개인정보 정책 검증은 아직 남아 있다. 기존 개발 검증은 아래 기록 참조.
 
+1.3.0 (2) 업로드 후에도 앱 심사 항목 추가 시 `STATE_ERROR.BUILD_INDICATES_GAME_CENTER_DISABLED`가 발생했다. 실제 배포 IPA의 iPhone 앱 서명과 배포 프로파일에는 Game Center entitlement가 포함돼 있었다. Watch 동반 App ID에는 capability가 등록되지 않았고 Watch entitlement도 누락돼 있었다. Watch App ID의 capability를 활성화하고 재조회했으며, Watch 타깃의 entitlement와 GameKit 연결을 추가하고 빌드 번호를 3으로 올렸다. 새 빌드의 배포 서명과 App Store Connect 심사 항목 추가 결과를 확인한다.
+
 ## 개인정보 처리방침 변경안
 
 운동 리그 참여는 선택 사항입니다. Game Center에 연결하고 공개할 종목을 선택한 경우 해당 종목의 계산한 점수 또는 달리기 경과 시간을 Game Center에 제출합니다. Game Center의 닉네임과 점수는 전체 Game Center 사용자에게 표시될 수 있습니다. 친구 순위 보기는 조회 범위만 바꿉니다. 친구 대결의 선택적 참여를 켜면 별도 Game Center 순위표에 주간 활동 점수를 제출합니다. 대결은 해당 회차의 최고 점수를 유지하므로 이후 기록이 정정되더라도 이미 반영된 최고 점수는 낮아지지 않을 수 있습니다.
