@@ -84,3 +84,9 @@ Overall medium. 공개 API와 SDK 컴파일 확인까지 완료했고, TestFligh
 - 변경 기능의 단위 테스트 14건과 iPhone UI 5건, iPad 1건, Duo 접힘·펼침 각 1건 통과. 네 기기 상태의 실제 캡처 16장을 보존했다.
 - 기기별 한국어 캡처와 남은 시험 조건은 [실제 화면](../design/phone-design-map/actual/testflight-siri-diagnostics-2026-12-19/index.html)에 기록한다.
 - 일반 사용자 기능 공지 제외. 물리 TestFlight 설치, Watch의 실제 통신 및 AirPods의 Siri 낭독 관찰은 진단 메뉴로 진행한다.
+
+## 개발 빌드 후속 변경
+
+사용자 요청에 따라 일반 Xcode Debug 빌드에서도 진단 진입 및 실제 알림 서비스를 허용한다. Release의 검증된 TestFlight 조건과 명시적인 Debug simulator fixture 인자는 독립적으로 유지한다. 일반 개발 실행에는 DEBUG 표시를 사용한다.
+
+후속 검증은 전체 기기 대상 Debug 빌드, Debug/Release 공유 코드의 iOS·watchOS SDK 컴파일, 단위 테스트 15건 및 iPhone 일반 Debug·TestFlight fixture UI 2건을 통과했다. 일반 Debug 실제 화면 2장을 디자인맵에 추가했다.

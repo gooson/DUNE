@@ -21,7 +21,7 @@ related_solutions:
 
 ## Solution
 
-- `SettingsView`의 진단 진입과 공유 알림 서비스의 실행을 검증된 StoreKit sandbox 앱 거래로 제한한다. 앱스토어 production, 확인 불가, 일반 Debug 실행에서는 진입을 닫고, 개발 시뮬레이터의 명시적 테스트 인자만 허용한다. 실제 TestFlight 설치에서 거래 확인이 되는지 실물 검증이 필요하다.
+- `SettingsView`의 진단 진입과 공유 알림 서비스의 실행을 Debug 빌드 또는 검증된 StoreKit sandbox 앱 거래에 허용한다. Release의 앱스토어 production·확인 불가 상태에서 진입을 닫는다. 일반 Debug 실행은 실제 알림 서비스를 사용하며, 개발 시뮬레이터의 명시적 UI 테스트 인자만 합성 fixture를 사용한다. 실제 TestFlight 설치에서 거래 확인이 되는지 실물 검증이 필요하다.
 - `SiriDiagnosticNotificationService`가 `UNUserNotificationCenter`와 연결된 Watch의 즉시 메시지를 사용한다. 일반/긴급, 알림음, 지연, 전경 표시를 선택하고 대상 기기 설정을 조회한다. 일반 앱 알림 처리와 충돌하지 않도록 전용 UUID namespace를 사용한다.
 - Watch 요청 전 ID·대상·옵션과 알 수 없는 요청 상태를 로컬에 보존한다. 응답 후 예약 성공 여부와 설정만 갱신하고 사용자가 입력한 관찰을 보존한다. 예약 시각이 지나면 재시험 가능하게 하고 미확정 결과는 취소/정리 경로로 남긴다.
 - 정리 요청에서 먼저 보류 대상을 지운 뒤, 보류 ID와 배달 ID의 합집합에서 진단 namespace만 지운다. 일반 건강 알림과 앱 알림함을 건드리지 않는다.
