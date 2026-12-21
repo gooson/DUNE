@@ -587,6 +587,74 @@ struct CompetitionModelTests {
         #expect(CompetitionParticipationStore(directory: folder, defaults: defaults).state == nil)
     }
 
+    @Test("Reminder permission is requested only after explicit participating opt-in")
+    func reminderOptIn() async {
+        let client = Client()
+        let scheduler = ReminderScheduler()
+        let model = client.model(reminderScheduler: scheduler)
+        await model.connect()
+        #expect(scheduler.requests == 0)
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores)
+        #expect(scheduler.requests == 0)
+        await model.setRemindersEnabled(true)
+        #expect(model.remindersEnabled)
+        #expect(client.store.state?.remindersEnabled == true)
+        #expect(scheduler.requests == 1)
+        #expect(scheduler.schedules == 1)
+        await model.setRemindersEnabled(false)
+        #expect(!model.remindersEnabled)
+        #expect(client.store.state?.remindersEnabled == false)
+        #expect(scheduler.cancellations > 0)
+    }
+
+    @Test("Five K only participation can opt in and withdrawal cancels reminders")
+    func fiveKReminders() async {
+        let client = Client()
+        let scheduler = ReminderScheduler()
+        let model = client.model(reminderScheduler: scheduler)
+        await model.connect()
+        await model.updateConsent(events: [.fiveK], preview: model.localScores)
+        await model.setRemindersEnabled(true)
+        #expect(model.remindersEnabled)
+        #expect(scheduler.schedules == 1)
+        await model.updateConsent(events: [])
+        #expect(!model.remindersEnabled)
+        #expect(scheduler.cancellations > 0)
+    }
+
+    @Test("Denied permission is visible and an account change revokes reminders")
+    func reminderDenialAndAccountChange() async {
+        let client = Client()
+        let scheduler = ReminderScheduler()
+        scheduler.permission = .denied
+        let model = client.model(reminderScheduler: scheduler)
+        await model.connect()
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores)
+        await model.setRemindersEnabled(true)
+        #expect(model.reminderPermissionDenied)
+        #expect(scheduler.schedules == 0)
+        client.account = "other"
+        client.onPlayerChange?()
+        #expect(model.connection == .disconnected)
+        #expect(!model.remindersEnabled)
+        #expect(client.store.state == nil)
+    }
+
+    @MainActor
+    private final class ReminderScheduler: CompetitionReminderScheduling {
+        var permission: CompetitionReminderAuthorization = .authorized
+        var requests = 0
+        var schedules = 0
+        var cancellations = 0
+        func authorization() async -> CompetitionReminderAuthorization { permission }
+        func requestAuthorization() async -> CompetitionReminderAuthorization {
+            requests += 1
+            return permission
+        }
+        func schedule() async { schedules += 1 }
+        func cancel() { cancellations += 1 }
+    }
+
     @MainActor
     private final class Client: CompetitionClient, CompetitionEvidenceFetching {
         var account = "first"
@@ -618,10 +686,12 @@ struct CompetitionModelTests {
         let store = CompetitionParticipationStore()
 
         func model(phone: Bool = true, publishing: Bool = true,
-                   authorizePublication: (@MainActor () async -> Bool)? = nil) -> CompetitionModel {
+                   authorizePublication: (@MainActor () async -> Bool)? = nil,
+                   reminderScheduler: (any CompetitionReminderScheduling)? = nil) -> CompetitionModel {
             CompetitionModel(
                 client: self, evidence: self, store: store, canSubmit: phone,
-                publicationAvailable: publishing, authorizePublication: authorizePublication, now: { self.date }
+                publicationAvailable: publishing, authorizePublication: authorizePublication,
+                reminderScheduler: reminderScheduler, now: { self.date }
             )
         }
 

@@ -30,6 +30,7 @@ struct WidgetPreparePlanRoute: Hashable {
 enum NotificationPresentationPlan: Equatable {
     case push(NotificationPresentationDestination)
     case openWorkoutInActivity(workoutID: String)
+    case openCompetitionInActivity
     case openNotificationHub
     case openSleepDetailInWellness(requestID: Int)
     case openDailyDigestInToday(requestID: Int)
@@ -47,6 +48,8 @@ enum NotificationPresentationPlanner {
                 return .openNotificationHub
             }
             return .push(.personalRecords(requestID: requestID))
+        case .competition:
+            return .openCompetitionInActivity
         case .notificationHub:
             return .openNotificationHub
         case .sleepDetail:
@@ -67,7 +70,7 @@ enum NotificationPresentationPlanner {
         switch plan {
         case .push(let destination):
             [destination]
-        case .openWorkoutInActivity, .openNotificationHub, .openSleepDetailInWellness,
+        case .openWorkoutInActivity, .openCompetitionInActivity, .openNotificationHub, .openSleepDetailInWellness,
              .openDailyDigestInToday, .openLifeChecklist:
             []
         }
@@ -98,6 +101,12 @@ struct NotificationPresentationPaths {
         case .life:
             life = path
         }
+    }
+
+    mutating func openCompetitionInActivity() {
+        clearAll()
+        train = NavigationPath()
+        train.append(ActivityDetailDestination.competition)
     }
 
     mutating func clearAll(except excluded: AppSection? = nil) {
@@ -145,6 +154,9 @@ struct NotificationPresentationState {
             selectedSection = .train
             notificationOpenWorkoutID = workoutID
             notificationRouteSignal += 1
+        case .openCompetitionInActivity:
+            paths.openCompetitionInActivity()
+            selectedSection = .train
         case .openNotificationHub:
             paths.setPath([
                 .notificationHub(itemID: request.itemID, requestID: notificationPresentationRequestID)
@@ -964,6 +976,10 @@ struct ContentView: View {
 
     @MainActor
     private func handleNotificationNavigationRequest(_ request: NotificationNavigationRequest) {
+        if request.route.destination == .competition {
+            settingsSection = nil
+            isShowingDashboardHealthDataQA = false
+        }
         var state = currentNotificationPresentationState
         state.apply(request)
         applyNotificationPresentationState(state)

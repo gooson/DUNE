@@ -1,0 +1,225 @@
+@preconcurrency import XCTest
+import UIKit
+
+@MainActor
+final class CompetitionEngagementUITests: SeededUITestBaseCase {
+    override var initialTabSelectionArgument: String? { "today" }
+
+    override var additionalLaunchArguments: [String] {
+        var arguments = [
+            "--competition-fixture", "--ui-disable-animations", "-morningBriefingDisabled", "YES",
+            "-AppleLanguages", "(en)", "-AppleLocale", "en_US"
+        ]
+        if name.contains("Connected") || name.contains("Standing") || name.contains("WorkoutCompletion") || name.contains("LeagueSettings") || name.contains("Denied") {
+            arguments.append("--competition-connected")
+        }
+        if name.contains("Denied") { arguments.append("--competition-reminder-denied") }
+        if name.contains("Reminder") {
+            arguments += ["--competition-reminders-persist", "--competition-reminders-reset"]
+        }
+        return arguments
+    }
+
+    private func target(_ id: String) -> XCUIElement {
+        app.descendants(matching: .any)[id].firstMatch
+    }
+
+    private func reveal(_ id: String, scrollID: String = "dashboard-root-scroll") -> XCUIElement {
+        let element = target(id)
+        XCTAssertTrue(element.waitForExistence(timeout: 12), "Missing \(id)")
+        if !element.isHittable {
+            XCTAssertTrue(app.revealFullyVisible(id, in: app.scrollViews[scrollID].firstMatch, maxMoves: 14))
+        }
+        return element
+    }
+
+    private func capture(_ name: String) {
+        addScreenshotAttachment(named: name)
+    }
+
+    private func openSettingsGameCenter() {
+        let settings = target(AXID.dashboardToolbarSettings)
+        XCTAssertTrue(settings.waitForExistence(timeout: 8))
+        settings.tap()
+        openSettingsCategory("settings-hub-game-center")
+        XCTAssertTrue(target("settings-game-center-connection").waitForExistence(timeout: 8))
+    }
+
+    private func assertConnection(_ expected: String) {
+        let status = target("settings-game-center-connection")
+        let predicate = NSPredicate { _, _ in
+            status.label.contains(expected) || (status.value as? String) == expected
+                || self.app.staticTexts[expected].exists
+        }
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: predicate, object: nil)], timeout: 8), .completed)
+    }
+
+    func testTodayInvitationDismissPersistsForSameWeek() {
+        let invitation = reveal("today-competition-invitation")
+        capture("competition-engagement-today-invitation")
+        reveal("today-competition-dismiss").tap()
+        XCTAssertTrue(invitation.waitForNonExistence(timeout: 5))
+
+        var relaunch = launchConfiguration
+        relaunch.resetState = false
+        launchApp(with: relaunch)
+        XCTAssertTrue(target(AXID.dashboardHeroCondition).waitForExistence(timeout: 12))
+        XCTAssertFalse(target("today-competition-invitation").exists)
+    }
+
+    func testTodayInvitationOpensExistingLeague() {
+        reveal("today-competition-invitation")
+        reveal("today-competition-join").tap()
+        XCTAssertTrue(target("competition-connect").waitForExistence(timeout: 12))
+        capture("competition-engagement-today-to-league")
+        var relaunch = launchConfiguration
+        relaunch.resetState = false
+        launchApp(with: relaunch)
+        reveal("today-competition-invitation")
+    }
+
+    func testTodayStandingOpensExistingLeague() throws {
+        try XCTSkipIf(UIDevice.current.userInterfaceIdiom == .pad, "iPad league is read-only and has no saved participation fixture")
+        let standing = reveal("today-competition-standing")
+        XCTAssertTrue(target("competition-engagement-rank").waitForExistence(timeout: 8))
+        capture("competition-engagement-today-standing")
+        standing.tap()
+        XCTAssertTrue(target("competition-event-weekly").waitForExistence(timeout: 12))
+    }
+
+    func testSettingsDisconnectedOpensLeague() {
+        openSettingsGameCenter()
+        XCTAssertTrue(target("competition-weekly-reminders-toggle").waitForExistence(timeout: 8))
+        assertConnection("Disconnected")
+        XCTAssertFalse(target("competition-weekly-reminders-toggle").isEnabled)
+        capture("competition-engagement-settings-disconnected")
+        target("settings-game-center-open-league").tap()
+        XCTAssertTrue(target("competition-connect").waitForExistence(timeout: 12))
+    }
+
+    func testSettingsConnectedReminderTogglePersists() throws {
+        try XCTSkipIf(UIDevice.current.userInterfaceIdiom == .pad, "iPad league is read-only and has no saved participation fixture")
+        openSettingsGameCenter()
+        let toggle = target("competition-weekly-reminders-toggle")
+        XCTAssertTrue(toggle.waitForExistence(timeout: 8))
+        XCTAssertTrue(toggle.isEnabled)
+        assertConnection("Connected")
+        XCTAssertEqual(toggle.value as? String, "0")
+        toggle.tap()
+        XCTAssertTrue(toggle.wait(for: \.value, toEqual: "1", timeout: 8))
+        capture("competition-engagement-settings-reminders-on")
+
+        var relaunch = launchConfiguration
+        relaunch.resetState = false
+        relaunch.additionalArguments.removeAll { $0 == "--competition-reminders-reset" }
+        launchApp(with: relaunch)
+        openSettingsGameCenter()
+        let persisted = target("competition-weekly-reminders-toggle")
+        XCTAssertTrue(persisted.waitForExistence(timeout: 8))
+        XCTAssertEqual(persisted.value as? String, "1")
+        persisted.tap()
+        XCTAssertTrue(persisted.wait(for: \.value, toEqual: "0", timeout: 8))
+        capture("competition-engagement-settings-reminders-off")
+    }
+
+    func testSettingsSearchOpensGameCenter() {
+        let settings = target(AXID.dashboardToolbarSettings)
+        XCTAssertTrue(settings.waitForExistence(timeout: 8))
+        settings.tap()
+        target("settings-hub-search").tap()
+        let field = app.textFields["settings-search-field"].firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("Game Center")
+        let result = target("settings-search-result-game-center")
+        XCTAssertTrue(result.waitForExistence(timeout: 5))
+        result.tap()
+        XCTAssertTrue(target("settings-game-center-connection").waitForExistence(timeout: 8))
+        capture("competition-engagement-settings-search")
+    }
+
+    func testLeagueSettingsReminderMatchesGameCenterSettings() throws {
+        try XCTSkipIf(UIDevice.current.userInterfaceIdiom == .pad, "iPad league is read-only")
+        reveal("today-competition-standing").tap()
+        XCTAssertTrue(target("competition-event-weekly").waitForExistence(timeout: 12))
+        let leagueSettings = target("competition-settings")
+        XCTAssertTrue(leagueSettings.waitForExistence(timeout: 8))
+        leagueSettings.tap()
+        let leagueToggle = target("competition-weekly-reminders-toggle")
+        XCTAssertTrue(leagueToggle.waitForExistence(timeout: 8))
+        if !leagueToggle.isHittable {
+            XCTAssertTrue(app.scrollToHittableElementIfNeeded("competition-weekly-reminders-toggle", maxSwipes: 8))
+        }
+        XCTAssertEqual(leagueToggle.value as? String, "0")
+        leagueToggle.tap()
+        XCTAssertTrue(leagueToggle.wait(for: \.value, toEqual: "1", timeout: 8))
+        capture("competition-engagement-league-settings-reminders-on")
+        var relaunch = launchConfiguration
+        relaunch.resetState = false
+        relaunch.additionalArguments.removeAll { $0 == "--competition-reminders-reset" }
+        launchApp(with: relaunch)
+        openSettingsGameCenter()
+        XCTAssertEqual(target("competition-weekly-reminders-toggle").value as? String, "1")
+    }
+
+    func testDeniedReminderShowsNativeSettingsAction() throws {
+        try XCTSkipIf(UIDevice.current.userInterfaceIdiom == .pad, "iPad league is read-only")
+        openSettingsGameCenter()
+        let toggle = target("competition-weekly-reminders-toggle")
+        XCTAssertTrue(toggle.waitForExistence(timeout: 8) && toggle.isEnabled)
+        toggle.tap()
+        let openSystemSettings = target("competition-weekly-reminders-open-settings")
+        XCTAssertTrue(openSystemSettings.waitForExistence(timeout: 8))
+        capture("competition-engagement-reminder-denied")
+        openSystemSettings.tap()
+        let systemSettings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+        XCTAssertTrue(systemSettings.wait(for: .runningForeground, timeout: 10))
+    }
+
+    func testWorkoutCompletionShowsCurrentLeagueStanding() throws {
+        try XCTSkipIf(UIDevice.current.userInterfaceIdiom == .pad, "iPad league is read-only and has no saved participation fixture")
+        navigateToActivity()
+        target(AXID.activityToolbarAdd).tap()
+        XCTAssertTrue(target(AXID.pickerRootList).waitForExistence(timeout: 8))
+        XCTAssertTrue(app.fillTextInput(AXID.pickerSearchField, with: "Bench Press"))
+        let searchDone = app.buttons["picker-search-done"].firstMatch
+        if searchDone.isHittable { searchDone.tap() }
+        let detailID = AXID.pickerExerciseDetailButton("barbell-bench-press")
+        XCTAssertTrue(app.scrollToHittablePickerElementIfNeeded(detailID, maxSwipes: 8))
+        target(detailID).tap()
+        XCTAssertTrue(target(AXID.exerciseDetailScreen).waitForExistence(timeout: 8))
+        target(AXID.exerciseDetailStart).tap()
+        XCTAssertTrue(target(AXID.exerciseStartScreen).waitForExistence(timeout: 8))
+        target(AXID.exerciseStartButton).tap()
+        XCTAssertTrue(target(AXID.workoutSessionScreen).waitForExistence(timeout: 10))
+        for id in ["+2.5", "+1"] {
+            XCTAssertTrue(app.scrollToHittableElementIfNeeded(id, maxSwipes: 10))
+            app.buttons[id].firstMatch.tap()
+        }
+        let complete = app.buttons[AXID.workoutSessionCompleteSet].firstMatch
+        XCTAssertTrue(complete.waitForExistence(timeout: 5) && complete.isEnabled)
+        if !complete.isHittable {
+            XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.workoutSessionCompleteSet, maxSwipes: 8))
+        }
+        complete.tap()
+        let lastSet = app.scrollViews["workout-session-last-set-sheet"].firstMatch
+        if lastSet.waitForExistence(timeout: 5) {
+            let finish = app.buttons["workout-session-finish"].firstMatch
+            XCTAssertTrue(finish.waitForExistence(timeout: 5) && finish.isHittable)
+            finish.tap()
+        } else {
+            let done = app.buttons[AXID.workoutSessionDone].firstMatch
+            let controls = app.scrollViews["workout-session-controls"].firstMatch
+            for _ in 0..<8 where !(done.exists && done.isHittable) {
+                controls.swipeDown(velocity: .slow)
+            }
+            XCTAssertTrue(done.waitForExistence(timeout: 8) && done.isEnabled && done.isHittable)
+            done.tap()
+        }
+        XCTAssertTrue(target("workout-completion-sheet").waitForExistence(timeout: 10))
+        let summary = reveal("workout-completion-competition", scrollID: "workout-completion-scroll")
+        XCTAssertTrue(summary.exists)
+        XCTAssertTrue(target("competition-engagement-rank").waitForExistence(timeout: 8))
+        capture("competition-engagement-workout-completion")
+    }
+}

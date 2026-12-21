@@ -23,7 +23,7 @@ extension CompetitionModel {
             evidence: CompetitionEvidenceService(),
             store: CompetitionParticipationStore(directory: .applicationSupportDirectory.appending(path: storeDirectory)),
             canSubmit: phone, publicationAvailable: GameCenterCompetitionService.productionPublishingEnabled,
-            authorizePublication: authorization
+            authorizePublication: authorization, reminderScheduler: CompetitionReminderScheduler.shared
         )
     }()
 }
@@ -32,17 +32,23 @@ extension CompetitionModel {
 extension CompetitionModel {
     fileprivate static func fixture(phone: Bool, arguments: [String]) -> CompetitionModel {
         let client = CompetitionFixture(arguments: arguments)
-        let store = CompetitionParticipationStore()
+        let persistentReminders = arguments.contains("--competition-reminders-persist")
+        let fixtureDefaults = persistentReminders ? UserDefaults(suiteName: "dune.competition.fixture.reminders") : nil
+        let directory = fixtureDefaults != nil
+            ? URL.applicationSupportDirectory.appending(path: "CompetitionFixtureReminders") : nil
+        let store = CompetitionParticipationStore(directory: directory, defaults: fixtureDefaults ?? .standard)
+        if arguments.contains("--competition-reminders-reset") { try? store.save(nil) }
         let connected = arguments.contains("--competition-connected")
         let available = !arguments.contains("--competition-publication-disabled")
-        if connected, phone, available, let account = client.player?.account {
+        if connected, phone, available, store.state == nil, let account = client.player?.account {
             try? store.save(CompetitionParticipation(
                 account: account, events: Set(CompetitionEvent.allCases),
                 challengeEnabled: !arguments.contains("--competition-no-challenge")
             ))
         }
         let model = CompetitionModel(
-            client: client, evidence: client, store: store, canSubmit: phone, publicationAvailable: available
+            client: client, evidence: client, store: store, canSubmit: phone, publicationAvailable: available,
+            reminderScheduler: CompetitionReminderFixture(denied: arguments.contains("--competition-reminder-denied"))
         )
         if connected {
             Task {
@@ -51,6 +57,16 @@ extension CompetitionModel {
         }
         return model
     }
+}
+
+@MainActor
+private final class CompetitionReminderFixture: CompetitionReminderScheduling {
+    let denied: Bool
+    init(denied: Bool) { self.denied = denied }
+    func authorization() async -> CompetitionReminderAuthorization { denied ? .denied : .authorized }
+    func requestAuthorization() async -> CompetitionReminderAuthorization { await authorization() }
+    func schedule() async {}
+    func cancel() {}
 }
 
 /// This client has no GameKit or HealthKit dependencies. Only installed for the explicit UI fixture.

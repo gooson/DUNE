@@ -148,6 +148,11 @@ final class NotificationInboxManager: @unchecked Sendable {
             return
         }
 
+        if let route = responseRoute(userInfo: userInfo), route.destination == .competition {
+            emitNavigationRequest(.init(itemID: UUID().uuidString, route: route))
+            return
+        }
+
         if let fallbackTitle,
            let fallbackBody,
            let insightTypeRaw,
@@ -200,6 +205,8 @@ final class NotificationInboxManager: @unchecked Sendable {
                 userInfo[UserInfoKeys.workoutID] = workoutID
             }
         case .activityPersonalRecords:
+            userInfo[UserInfoKeys.routeKind] = route.destination.rawValue
+        case .competition:
             userInfo[UserInfoKeys.routeKind] = route.destination.rawValue
         case .notificationHub:
             break // Hub route is resolved at navigation time; no payload needed in userInfo
@@ -278,6 +285,8 @@ final class NotificationInboxManager: @unchecked Sendable {
             return .workoutDetail(workoutID: workoutID)
         case .activityPersonalRecords:
             return .activityPersonalRecords
+        case .competition:
+            return .competition
         case .notificationHub:
             return .notificationHub
         case .sleepDetail:

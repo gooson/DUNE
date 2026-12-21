@@ -19,8 +19,10 @@ final class CompetitionModel {
     private let evidence: any CompetitionEvidenceFetching
     private let store: any CompetitionParticipationStoring
     private let authorizePublication: (@MainActor () async -> Bool)?
+    private let reminderScheduler: (any CompetitionReminderScheduling)?
     private let now: () -> Date
     private var account: String?
+    private var reminderRevision = UUID()
     private(set) var generation = UUID()
     private var rankings: [Key: CompetitionRanking] = [:]
     @ObservationIgnored private var refreshTask: Task<Void, Never>?
@@ -31,6 +33,8 @@ final class CompetitionModel {
 
     let canSubmit: Bool
     private(set) var publicationAvailable: Bool
+    private(set) var remindersEnabled: Bool
+    private(set) var reminderPermissionDenied = false
     private(set) var hasSavedConsent: Bool
     private(set) var connection = CompetitionConnection.disconnected
     private(set) var nickname: String?
@@ -48,6 +52,7 @@ final class CompetitionModel {
         canSubmit: Bool,
         publicationAvailable: Bool,
         authorizePublication: (@MainActor () async -> Bool)? = nil,
+        reminderScheduler: (any CompetitionReminderScheduling)? = nil,
         now: @escaping () -> Date = Date.init
     ) {
         self.client = client
@@ -56,6 +61,8 @@ final class CompetitionModel {
         self.canSubmit = canSubmit
         self.publicationAvailable = canSubmit && publicationAvailable
         self.authorizePublication = authorizePublication
+        self.reminderScheduler = reminderScheduler
+        self.remindersEnabled = store.state?.remindersEnabled == true
         self.hasSavedConsent = store.state?.events.isEmpty == false
         self.now = now
         client.onPlayerChange = { [weak self] in self?.checkIdentity() }
@@ -113,6 +120,7 @@ final class CompetitionModel {
             enabledEvents = publicationAvailable && !interactive ? store.state?.events ?? [] : []
             challengeEnabled = enabledEvents.contains(.weeklyActivity) && store.state?.challengeEnabled == true
             connection = .connected
+            await refreshReminders()
             await refresh(allEvents: interactive)
         } catch {
             guard token == generation else { return }
@@ -122,6 +130,7 @@ final class CompetitionModel {
     }
 
     func disconnect() {
+        cancelReminders()
         invalidate()
         client.disconnect()
         account = nil
@@ -130,10 +139,63 @@ final class CompetitionModel {
         enabledEvents = []
         challengeEnabled = false
         hasSavedConsent = false
+        remindersEnabled = false
+        reminderPermissionDenied = false
         rankings.removeAll()
         onSummaryChange?(nil, nil)
         connection = .disconnected
         do { try store.save(nil) } catch { status = .unavailable }
+    }
+
+
+    /// Only this explicit action may present the system authorization prompt.
+    func setRemindersEnabled(_ enabled: Bool) async {
+        checkIdentity()
+        guard connection == .connected, let account,
+              !enabledEvents.isEmpty, var state = store.state,
+              state.account == account else {
+            if !enabled { cancelReminders() }
+            return
+        }
+        reminderRevision = UUID()
+        if !enabled { reminderScheduler?.cancel() }
+        state.remindersEnabled = enabled
+        do {
+            try store.save(state)
+        } catch {
+            // A failed write invalidates the stored participation revision.
+            disconnect()
+            status = .unavailable
+            return
+        }
+        remindersEnabled = enabled
+        if enabled { await refreshReminders(requestAuthorization: true) }
+        else { reminderPermissionDenied = false }
+    }
+
+    func refreshReminders(requestAuthorization: Bool = false) async {
+        checkIdentity()
+        guard let reminderScheduler else { return }
+        let revision = reminderRevision
+        guard connection == .connected, let account, remindersEnabled,
+              !enabledEvents.isEmpty, store.state?.account == account,
+              store.state?.remindersEnabled == true else {
+            reminderScheduler.cancel()
+            return
+        }
+        let permission = requestAuthorization
+            ? await reminderScheduler.requestAuthorization() : await reminderScheduler.authorization()
+        guard revision == reminderRevision, self.account == account,
+              connection == .connected, remindersEnabled,
+              !enabledEvents.isEmpty else { return }
+        reminderPermissionDenied = permission == .denied
+        if permission == .authorized { await reminderScheduler.schedule() }
+        else { reminderScheduler.cancel() }
+    }
+
+    private func cancelReminders() {
+        reminderRevision = UUID()
+        reminderScheduler?.cancel()
     }
 
     private func checkIdentity() {
@@ -213,6 +275,7 @@ final class CompetitionModel {
         var state = store.state ?? CompetitionParticipation(account: account, events: [])
         state.events = events
         state.challengeEnabled = challenge && events.contains(.weeklyActivity)
+        state.remindersEnabled = !events.isEmpty && remindersEnabled
         // Keep proof of this phone’s previous best only while weekly sharing remains enabled.
         // A receipt never grants permission to read, publish or open a challenge.
         state.receipts = state.receipts.filter { key, _ in
@@ -222,6 +285,12 @@ final class CompetitionModel {
         do {
             try store.save(events.isEmpty ? nil : state)
             enabledEvents = events
+            if events.isEmpty {
+                cancelReminders()
+                remindersEnabled = false
+            } else {
+                Task { await refreshReminders() }
+            }
             challengeEnabled = state.challengeEnabled
             hasSavedConsent = !events.isEmpty
         } catch {

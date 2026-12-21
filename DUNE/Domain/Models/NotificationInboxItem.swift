@@ -5,6 +5,7 @@ struct NotificationRoute: Codable, Sendable, Hashable {
     enum Destination: String, Codable, Sendable {
         case workoutDetail
         case activityPersonalRecords
+        case competition
         case notificationHub
         case sleepDetail
         case postureAssessment
@@ -52,6 +53,7 @@ struct NotificationRoute: Codable, Sendable, Hashable {
         destination: .activityPersonalRecords,
         workoutID: nil
     )
+    static let competition = NotificationRoute(destination: .competition, workoutID: nil)
 
     static let notificationHub = NotificationRoute(destination: .notificationHub, workoutID: nil)
     static let sleepDetail = NotificationRoute(destination: .sleepDetail, workoutID: nil)
