@@ -956,7 +956,7 @@ enum AppOwnedBackup {
                     func earned(in events: [WorkoutRewardEvent]) -> Set<PersonalRecordType> {
                         var types = Set<PersonalRecordType>()
                         for event in events where event.workoutID == workoutID && event.activityTypeRawValue == file.activity {
-                            types.formUnion(PersonalRecordStore.creditedTypes(in: event))
+                            types.formUnion(event.creditedRecordTypes)
                         }
                         return types
                     }

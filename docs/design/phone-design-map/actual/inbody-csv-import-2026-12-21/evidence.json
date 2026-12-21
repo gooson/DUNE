@@ -1,0 +1,168 @@
+{
+  "app_source_revision": "c8af82bf10c29ab9009d56db1fe420a4fcac78d4",
+  "simulator": {
+    "label": "iPhone 18 Pro Max",
+    "device_id": "FEC66EDF-CDE6-47FA-BE6F-C5D820ED79A2",
+    "os": "27.3",
+    "locale": "ko_KR",
+    "theme": "redBreath",
+    "appearance": "dark",
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "runtime_warnings": [
+      "XCResult reports one Invalid frame dimension warning; the simulator system log contains three occurrences during manual keyboard entry. Source not identified; input/save/cancel passed."
+    ],
+    "captures": {
+      "inbody-korean-input-choices": {
+        "screen": "H20",
+        "file": "inbody-korean-input-choices.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "3393722cd0ca71dd2347d47ab3d061deed63ac0220e3bb82c5fc7e16910a9112",
+        "test": "InBodyImportUITests/testKoreanNavigationAndManualButtons()",
+        "attachment": "inbody-korean-input-choices_0_3F3CFF33-D049-4D67-806D-F9CB0E6B158A.png",
+        "result_bundle": "inbody-csv-ui.xcresult",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-korean-review-back": {
+        "screen": "H20",
+        "file": "inbody-korean-review-back.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "dbddebc618ce657248a4ba1ac28cad9ba6df90414a38b1fc6413a9c21cee8fd0",
+        "test": "InBodyImportUITests/testKoreanNavigationAndManualButtons()",
+        "attachment": "inbody-korean-review-back_0_6EA16342-2063-4B94-9FA3-30C547C85112.png",
+        "result_bundle": "inbody-csv-ui.xcresult",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "body-korean-manual-empty": {
+        "screen": "H05",
+        "file": "body-korean-manual-empty.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "14fda95734d86264008ad2c9de2b134cc34b2a06b368c9b797a81e7d2cad2dd2",
+        "test": "InBodyImportUITests/testKoreanNavigationAndManualButtons()",
+        "attachment": "body-korean-manual-empty_0_8EF06B08-B950-46D4-957D-8B21CDE2F08E.png",
+        "result_bundle": "inbody-csv-ui.xcresult",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "body-korean-manual-save-enabled": {
+        "screen": "H05",
+        "file": "body-korean-manual-save-enabled.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "fb591608bc9c4cd3e3621cb1e9d6bcc8d3c61ac6e38956212f8e02a4796bd005",
+        "test": "InBodyImportUITests/testKoreanNavigationAndManualButtons()",
+        "attachment": "body-korean-manual-save-enabled_0_E0EFB6BD-F4FD-414A-BDC0-1180CF6666F1.png",
+        "result_bundle": "inbody-csv-ui.xcresult",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-native-csv-picker-A": {
+        "screen": "H20",
+        "file": "inbody-native-csv-picker-A.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "0aed7fcff08ab9990da2bc0eb84b597953249b6ca5b43d1fc45590027e504bc9",
+        "test": "InBodyImportUITests/testKoreanCSVImportAndOverwrite()",
+        "attachment": "inbody-native-csv-picker-A_0_C164E1D9-A64F-4AEF-8939-19002CF6198A.png",
+        "result_bundle": "inbody-csv-ui.xcresult",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-csv-review-multiple": {
+        "screen": "H20",
+        "file": "inbody-csv-review-multiple.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "60bfe7859636b99b6d6a7368302d905915ac66c7298ed28a603d519f67339bb5",
+        "test": "InBodyImportUITests/testKoreanCSVImportAndOverwrite()",
+        "attachment": "inbody-csv-review-multiple_0_3D4349C5-1EA4-4226-8AA3-359B3A8CAA0A.png",
+        "result_bundle": "inbody-csv-ui.xcresult",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-native-csv-picker-B": {
+        "screen": "H20",
+        "file": "inbody-native-csv-picker-B.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "ae54196b5d5433a4ba6fb59ac30633b161eca26af92e3e3a31156e93f8a3e26b",
+        "test": "InBodyImportUITests/testKoreanCSVImportAndOverwrite()",
+        "attachment": "inbody-native-csv-picker-B_0_AEC5F2FF-FA38-486B-A181-2D1B3D041620.png",
+        "result_bundle": "inbody-csv-ui.xcresult",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-csv-review-overwrite": {
+        "screen": "H20",
+        "file": "inbody-csv-review-overwrite.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "8fc193c386a844e6ee4150487623971f201bee2fe75a2f488d5320290156be6d",
+        "test": "InBodyImportUITests/testKoreanCSVImportAndOverwrite()",
+        "attachment": "inbody-csv-review-overwrite_0_C66DEB4B-E539-40FB-9E66-3606CF5FB160.png",
+        "result_bundle": "inbody-csv-ui.xcresult",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-csv-overwrite-destination": {
+        "screen": "H20",
+        "file": "inbody-csv-overwrite-destination.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "b5e49d248d229ca00fd73505405ddfa41aedd5fe8986fbfd0f64520fcdfe11ba",
+        "test": "InBodyImportUITests/testKoreanCSVImportAndOverwrite()",
+        "attachment": "inbody-csv-overwrite-destination_0_C47C53DC-9862-4D90-8B45-F04194DB1724.png",
+        "result_bundle": "inbody-csv-ui.xcresult",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-csv-unified-history": {
+        "screen": "H06",
+        "file": "inbody-csv-unified-history.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "2bfe2ca8510ce065c46bddfeb93b894e9a20ae32791c2c2aae8b14fdb44a1c77",
+        "test": "InBodyImportUITests/testKoreanCSVImportAndOverwrite()",
+        "attachment": "inbody-csv-unified-history_0_7E749ECF-270E-4A2A-BC0C-FF5AE95C7E78.png",
+        "result_bundle": "inbody-csv-ui.xcresult",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-csv-updated-detail": {
+        "screen": "H21",
+        "file": "inbody-csv-updated-detail.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "30180ff3dd25b67beb996926a5b064ea08821fa66fb26b7ca1407dcb992c7d27",
+        "test": "InBodyImportUITests/testKoreanCSVImportAndOverwrite()",
+        "attachment": "inbody-csv-updated-detail_0_6B2965A6-08A8-493D-B23E-3FDF1539EEC1.png",
+        "result_bundle": "inbody-csv-ui.xcresult",
+        "capture_kind": "Native XCTest PNG"
+      }
+    }
+  },
+  "verification": {
+    "unit": "26 tests in 2 suites passed in the prior built source; final parser device-name normalization additionally passed direct host recognition of all 119 supplied rows and both synthetic fixtures",
+    "real_file": "119 unique measurement timestamps; 119 valid measurements; 2 regional-detail records; original CSV kept outside repository",
+    "selection": "Two actual native Files selections and selected row toggle; corrected existing date, saved new date, opened unified history with 3 rows and verified corrected detail",
+    "scope": "iPhone simulator Korean dark, physical device and iPad/Duo captures were not run for this change"
+  }
+}

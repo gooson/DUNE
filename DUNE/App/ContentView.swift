@@ -191,6 +191,7 @@ struct ContentView: View {
     @State private var foregroundTask: Task<Void, Never>?
     @State private var notificationOpenWorkoutID: String?
     @State private var isShowingLaunchPostureCapture = PostureCaptureService.shouldAutoOpenCaptureOnLaunch
+    @State private var isShowingWatchFormCoach = false
     @State private var todayNavPath = NavigationPath()
     @State private var isShowingDashboardHealthDataQA = false
     @State private var healthQueryNavigation = HealthQueryNavigation.shared
@@ -602,6 +603,29 @@ struct ContentView: View {
         .environment(\.workoutCalendarRefreshSignal, refreshSignal)
         .tint(selectedTheme.accentColor)
         .tabViewStyle(.sidebarAdaptable)
+        #if !os(visionOS)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if WatchSessionManager.shared.pendingFormCoachRequestAt != nil {
+                HStack(spacing: 12) {
+                    Label("Form coach requested", systemImage: "figure.strengthtraining.traditional")
+                    Spacer()
+                    Button("Open Form Coach") {
+                        guard !isShowingLaunchPostureCapture, healthQueryNavigation.route == nil else { return }
+                        _ = WatchSessionManager.shared.consumeFormCoachRequest()
+                        isShowingWatchFormCoach = true
+                    }
+                    .accessibilityIdentifier("watch-form-coach-open")
+                    Button("Later") { _ = WatchSessionManager.shared.consumeFormCoachRequest() }
+                }
+                .padding(12)
+                .background(.regularMaterial)
+                .accessibilityIdentifier("watch-form-coach-request-banner")
+            }
+        }
+        .fullScreenCover(isPresented: $isShowingWatchFormCoach) {
+            RealtimePostureView()
+        }
+        #endif
         .onChange(of: healthQueryNavigation.route?.id) { _, newID in
             if newID != nil { isShowingDashboardHealthDataQA = false }
         }
@@ -832,7 +856,8 @@ struct ContentView: View {
     private func seasonalMissionDestination(_ route: SeasonalMissionRoute) -> some View {
         switch route {
         case .collection(let scope):
-            SeasonalMissionHubView(model: seasonalMissionModel, initialScope: scope)
+            SeasonalMissionHubView(model: seasonalMissionModel, initialScope: scope,
+                                  canLoadHealthKitData: canLoadHealthKitData)
         case .mission(let occurrence):
             SeasonalMissionDetailView(model: seasonalMissionModel, occurrence: occurrence, returnsToCollection: false)
         }

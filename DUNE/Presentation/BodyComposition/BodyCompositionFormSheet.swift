@@ -10,6 +10,10 @@ struct BodyCompositionFormSheet: View {
     @State private var saveCount = 0
     @FocusState private var focusedField: InputField?
 
+    private var canSave: Bool {
+        !viewModel.isSaving && !(viewModel.newWeight.isEmpty && viewModel.newBodyFat.isEmpty && viewModel.newMuscleMass.isEmpty)
+    }
+
     private enum InputField: Hashable {
         case weight, bodyFat, muscleMass, memo
 
@@ -93,12 +97,7 @@ struct BodyCompositionFormSheet: View {
                             .accessibilityIdentifier("body-form-keyboard-done")
                     }
                 }
-            }
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                HStack {
-                    Button("Cancel") { dismiss() }
-                        .accessibilityIdentifier("body-form-cancel")
-                    Spacer()
+                VStack(spacing: DS.Spacing.sm) {
                     Button {
                         focusedField = nil
                         Task {
@@ -108,17 +107,27 @@ struct BodyCompositionFormSheet: View {
                         }
                     } label: {
                         Text("Save")
-                            .foregroundStyle(theme.prominentButtonForegroundColor(for: colorScheme))
+                            .font(.headline)
+                            .foregroundStyle(canSave ? theme.prominentButtonForegroundColor(for: colorScheme) : Color.secondary)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, DS.Spacing.sm)
                     }
                     .buttonStyle(.borderedProminent)
-                    .disabled(viewModel.isSaving || (viewModel.newWeight.isEmpty && viewModel.newBodyFat.isEmpty && viewModel.newMuscleMass.isEmpty))
+                    .disabled(!canSave)
                     .accessibilityIdentifier("body-form-save")
                 }
-                .padding(DS.Spacing.md)
-                .background(.bar)
+                .padding(DS.Spacing.lg)
+                .background { DS.Color.cardBackground.ignoresSafeArea(edges: .bottom) }
             }
             .englishNavigationTitle(isEdit ? "Edit Record" : "Add Record")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Cancel") { dismiss() }
+                        .disabled(viewModel.isSaving)
+                        .accessibilityIdentifier("body-form-cancel")
+                }
+            }
         }
         .sensoryFeedback(.success, trigger: saveCount)
         .background { SheetWaveBackground() }

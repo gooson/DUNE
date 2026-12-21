@@ -2,6 +2,7 @@ import Foundation
 
 /// Calculates workout streak and monthly consistency from workout dates.
 enum WorkoutStreakService: Sendable {
+    static let minimumWorkoutMinutes = 20.0
 
     struct WorkoutDay: Sendable {
         let date: Date
@@ -16,7 +17,7 @@ enum WorkoutStreakService: Sendable {
     /// - Returns: WorkoutStreak with all metrics.
     static func calculate(
         from workouts: [WorkoutDay],
-        minimumMinutes: Double = 20,
+        minimumMinutes: Double = minimumWorkoutMinutes,
         referenceDate: Date = Date(),
         monthlyGoal: Int = 16
     ) -> WorkoutStreak {
@@ -71,7 +72,7 @@ enum WorkoutStreakService: Sendable {
     /// - Returns: Array of StreakPeriod sorted by startDate descending (most recent first).
     static func extractStreakHistory(
         from workouts: [WorkoutDay],
-        minimumMinutes: Double = 20
+        minimumMinutes: Double = minimumWorkoutMinutes
     ) -> [StreakPeriod] {
         guard !workouts.isEmpty else { return [] }
 

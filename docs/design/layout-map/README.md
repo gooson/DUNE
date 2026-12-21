@@ -7,6 +7,10 @@ status: in-progress
 
 # DUNE 레이아웃 맵
 
+2026-12-21 [운동 폼 코치 고도화 시안](exercise-form-coach-proposal.html)은 P02 실시간 자세 분석, P03 운동 선택, W27 근력 운동 상세를 촬영과 영상 입력, 반복별 점수·각도·템포, 재생 및 세트 비교 흐름으로 확장하는 Astra의 구현 전 디자인 제안이다. 예시 운동과 모의 측정값으로 구성했다. 비표시 WebKit에서 390px·1280px 폭, DUNE·OCEAN 라이트·다크, 화면 26개로 208개 배치를 검증했고 반복 선택·재생·스크럽, 가림·미보정·오류·재시도와 저장 후 열기 흐름을 확인했다. 사용자 승인 후 구현했다. [실제 화면과 기기별 검증 상태](../phone-design-map/actual/exercise-form-coach-2026-12-21/index.html)를 확인한다.
+
+2026-12-21 [H05·H20·H21 다중 날짜 CSV 가져오기와 기록 입력 버튼](inbody-csv-import.md)의 배치와 상태를 정의했다. [한국어 다크 실제 화면](../phone-design-map/actual/inbody-csv-import-2026-12-21/index.html)에서 확인했다.
+
 2026-12-21 [H01 신체 변화 균형 그리드 시안](wellness-body-balanced-grid-proposal.html)은 사용자 승인 1안을 적용 기준으로 한다. 측정값과 날짜를 각 행에 정렬하고 최근 인바디 결과를 독립 탐색 행에 배치한다. 신체 기록 추가·인바디 가져오기 버튼은 같은 행에 놓이며 큰 글씨에서 세로로 전환한다. [수정 후 실제 iPhone 화면](../phone-design-map/actual/inbody-balanced-grid-2026-12-21/index.html)에서 같은 행의 터치 영역과 입력 경로를 확인했다.
 
 2026-12-21 H20 입력 선택은 각 행이 바로 실행되고 하단 버튼은 측정값 검토부터 표시된다. Form과 작업 버튼을 형제 뷰로 배치하고 기존 대표 버튼과 같은 50pt 높이, Headline 굵기를 사용한다. [수정 후 실제 화면](../phone-design-map/actual/inbody-input-actions-2026-12-21/index.html).

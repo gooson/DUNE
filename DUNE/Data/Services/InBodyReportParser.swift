@@ -536,3 +536,160 @@ struct InBodyReportParser: Sendable {
         }
     }
 }
+
+/// Parses the InBody app's CSV export by header, including quoted fields and
+/// the compact local measurement timestamp used by the Korean export.
+struct InBodyCSVParser: Sendable {
+    enum ParseError: Error { case unreadable, invalidHeader, invalidRow, tooManyRecords }
+
+    private enum Column {
+        case date, device, metric(InBodyMetric), extra(InBodyCSVMetric)
+        case muscle(InBodyRegion), fat(InBodyRegion), waterRatio(InBodyRegion)
+    }
+
+    func parse(_ data: Data, timeZone: TimeZone = .current, now: Date = Date()) throws -> [InBodyMeasurement] {
+        guard let text = String(data: data, encoding: .utf8) ?? String(data: data, encoding: .utf16) else {
+            throw ParseError.unreadable
+        }
+        let rows = try csvRows(text.trimmingCharacters(in: CharacterSet(charactersIn: "\u{FEFF}")))
+        guard let header = rows.first, header.count > 1 else { throw ParseError.invalidHeader }
+        let columns = header.map(column)
+        guard columns.contains(where: { if case .date? = $0 { true } else { false } }),
+              columns.contains(where: { if case .metric? = $0 { true } else { false } }) else { throw ParseError.invalidHeader }
+        guard rows.count <= 10_001 else { throw ParseError.tooManyRecords }
+        let formatters = ["yyyyMMddHHmmss", "yyyyMMddHHmm", "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm", "yyyy-MM-dd'T'HH:mm:ss", "yyyy-MM-dd"].map { pattern in
+            let formatter = DateFormatter()
+            formatter.locale = Locale(identifier: "en_US_POSIX")
+            formatter.calendar = Calendar(identifier: .gregorian)
+            formatter.timeZone = timeZone
+            formatter.dateFormat = pattern
+            formatter.isLenient = false
+            return formatter
+        }
+        var records: [Double: InBodyMeasurement] = [:]
+        for row in rows.dropFirst() {
+            guard row.count == header.count else { throw ParseError.invalidRow }
+            var record = InBodyMeasurement()
+            for (index, value) in row.enumerated() {
+                guard let column = columns[index] else { continue }
+                let field = value.trimmingCharacters(in: .whitespacesAndNewlines)
+                guard !field.isEmpty, field != "-", field != "—" else { continue }
+                switch column {
+                case .date:
+                    record.date = formatters.lazy.compactMap { formatter in
+                        formatter.date(from: field).flatMap { formatter.string(from: $0) == field ? $0 : nil }
+                    }.first
+                case .device:
+                    let suffix = field.lowercased().hasPrefix("inbody") ? String(field.dropFirst(6)).trimmingCharacters(in: .whitespaces) : field
+                    let model = "InBody" + suffix.uppercased()
+                    if model.wholeMatch(of: /InBody ?[A-Za-z]?[0-9]{1,3}[A-Za-z]{0,2}/) != nil { record.deviceModel = model }
+                default:
+                    guard let number = Double(field), number.isFinite else { throw ParseError.invalidRow }
+                    switch column {
+                    case .metric(let metric): record[metric] = number
+                    case .extra(let metric): record.csvValues = (record.csvValues ?? [:]).merging([metric: number]) { _, new in new }
+                    case .muscle(let region): record.regionalMuscleMass = (record.regionalMuscleMass ?? [:]).merging([region: number]) { _, new in new }
+                    case .fat(let region): record.regionalFatMass = (record.regionalFatMass ?? [:]).merging([region: number]) { _, new in new }
+                    case .waterRatio(let region): record.regionalWaterRatio = (record.regionalWaterRatio ?? [:]).merging([region: number]) { _, new in new }
+                    case .date, .device: break
+                    }
+                }
+            }
+            if let weight = record[.weight], let fat = record[.bodyFatMass], weight > fat {
+                // Fat-free mass is available from these two measurements. The
+                // export's muscle mass column has a different meaning.
+                if record[.leanBodyMass] == nil { record[.leanBodyMass] = ((weight - fat) * 1000).rounded() / 1000 }
+            }
+            guard let date = record.date, record.isValid(at: now) else { throw ParseError.invalidRow }
+            records[floor(date.timeIntervalSince1970 / 60)] = record
+        }
+        guard !records.isEmpty else { throw ParseError.invalidRow }
+        return records.values.sorted { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) }
+    }
+
+    private func column(_ raw: String) -> Column? {
+        let key = raw.components(separatedBy: "(")[0].lowercased()
+            .filter { $0.isLetter || $0.isNumber }
+        switch key {
+        case "날짜", "검사일시", "측정일시", "date", "datetime", "testdatetime", "測定日時": return .date
+        case "측정장비", "device", "devicemodel", "測定機器": return .device
+        case "체중", "weight", "体重": return .metric(.weight)
+        case "골격근량", "skeletalmusclemass", "骨格筋量", "smm": return .metric(.skeletalMuscleMass)
+        case "제지방량", "leanbodymass", "fatfreemass", "除脂肪量": return .metric(.leanBodyMass)
+        case "체지방량", "bodyfatmass", "体脂肪量": return .metric(.bodyFatMass)
+        case "bmi": return .metric(.bodyMassIndex)
+        case "체지방률", "percentbodyfat", "bodyfatpercentage", "体脂肪率", "pbf": return .metric(.bodyFatPercentage)
+        case "기초대사량", "basalmetabolicrate", "bmr", "基礎代謝量": return .metric(.basalMetabolicRate)
+        case "인바디점수", "inbodyscore", "インボディ点数": return .metric(.score)
+        case "복부지방률", "waisthipratio", "whr": return .metric(.waistHipRatio)
+        case "내장지방레벨", "visceralfatlevel", "内臓脂肪レベル": return .metric(.visceralFatLevel)
+        case "체수분", "totalbodywater", "体水分量", "tbw": return .metric(.totalBodyWater)
+        case "단백질", "protein", "タンパク質": return .metric(.protein)
+        case "무기질", "minerals", "ミネラル": return .metric(.minerals)
+        case "키", "신장", "height", "身長": return .metric(.height)
+        case "근육량", "musclemass", "筋肉量": return .extra(.muscleMass)
+        case "인바디나이", "inbodyage", "bodyage": return .extra(.bodyAge)
+        case "허리둘레", "waistcircumference": return .extra(.waistCircumference)
+        case "내장지방단면적", "visceralfatarea": return .extra(.visceralFatArea)
+        case "세포내수분", "intracellularwater", "icw": return .extra(.intracellularWater)
+        case "세포외수분", "extracellularwater", "ecw": return .extra(.extracellularWater)
+        case "세포외수분비", "extracellularwaterratio", "ecwtbw": return .extra(.extracellularWaterRatio)
+        case "상체하체", "upperlowerbalance": return .extra(.upperLowerBalance)
+        case "상체좌우", "upperleftrightbalance": return .extra(.upperLeftRightBalance)
+        case "하체좌우", "lowerleftrightbalance": return .extra(.lowerLeftRightBalance)
+        case "다리근육레벨", "legmusclelevel": return .extra(.legMuscleLevel)
+        case "다리근육량", "legmusclemass": return .extra(.legMuscleMass)
+        case "골무기질량", "bonemineralmass": return .extra(.boneMineralMass)
+        case "체세포량", "bodycellmass": return .extra(.bodyCellMass)
+        case "smi", "skeletalmuscleindex": return .extra(.skeletalMuscleIndex)
+        case "전신위상각", "wholebodyphaseangle", "phaseangle": return .extra(.wholeBodyPhaseAngle)
+        default: break
+        }
+        let regions: [(InBodyRegion, [String])] = [(.rightArm, ["오른팔", "rightarm", "右腕"]),
+            (.leftArm, ["왼팔", "leftarm", "左腕"]), (.trunk, ["몸통", "trunk", "体幹"]),
+            (.rightLeg, ["오른다리", "rightleg", "右脚"]), (.leftLeg, ["왼다리", "leftleg", "左脚"])]
+        for (region, aliases) in regions {
+            for alias in aliases where key.hasPrefix(alias) {
+                switch String(key.dropFirst(alias.count)) {
+                case "근육량", "musclemass", "leanmass", "筋肉量": return .muscle(region)
+                case "체지방", "체지방량", "bodyfat", "fatmass", "体脂肪量": return .fat(region)
+                case "세포외수분비", "extracellularwaterratio", "ecwtbw": return .waterRatio(region)
+                default: break
+                }
+            }
+        }
+        return nil
+    }
+
+    private func csvRows(_ text: String) throws -> [[String]] {
+        var rows: [[String]] = [], row: [String] = [], field = ""
+        var quoted = false, closedQuote = false
+        var index = text.startIndex
+        while index < text.endIndex {
+            let character = text[index]
+            text.formIndex(after: &index)
+            if quoted {
+                if character == "\"" {
+                    if index < text.endIndex, text[index] == "\"" {
+                        field.append("\""); text.formIndex(after: &index)
+                    } else { quoted = false; closedQuote = true }
+                } else { field.append(character) }
+            } else if character == "," {
+                row.append(field); field = ""; closedQuote = false
+            } else if character.isNewline {
+                row.append(field)
+                if row.contains(where: { !$0.isEmpty }) { rows.append(row) }
+                row = []; field = ""; closedQuote = false
+            } else if character == "\"", field.isEmpty, !closedQuote {
+                quoted = true
+            } else {
+                guard !closedQuote else { throw ParseError.invalidRow }
+                field.append(character)
+            }
+        }
+        guard !quoted else { throw ParseError.invalidRow }
+        row.append(field)
+        if row.contains(where: { !$0.isEmpty }) { rows.append(row) }
+        return rows
+    }
+}

@@ -1,0 +1,543 @@
+<!doctype html>
+<!--
+---
+tags: [design, posture, workout, prototype]
+date: 2026-12-21
+category: plan
+status: draft
+---
+-->
+<html lang="ko" data-theme="dune" data-mode="dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>폼 코치 · DUNE</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#111213;--ink:#fcf8f2;--muted:#c0b8ae;--paper:#191712;--card:#26231ff2;--accent:#f1bf85;--contrast:#2f1d0c;--sky:#483525;--hill:#be8050;--sun:#ffd9a1;--foam:#f6bf7f;--good:#8ee1c3;--caution:#ffae93}
+:root[data-mode=light]{color-scheme:light;--bg:#eeeae4;--ink:#2a221d;--muted:#695c53;--paper:#faf7f2;--card:#fffefbf2;--accent:#8f4e1e;--contrast:white;--sky:#f1debd;--hill:#ba7b47;--sun:#ffefc7;--foam:#fff3d9;--good:#08654f;--caution:#993f26}
+:root[data-theme=ocean]{--bg:#0a151c;--ink:#f0faff;--muted:#a9c4cd;--paper:#0b1b27;--card:#142d3aee;--accent:#84e2ec;--contrast:#08272a;--sky:#114254;--hill:#179abc;--sun:#96e6ea;--foam:#9ce6e9}
+:root[data-theme=ocean][data-mode=light]{--bg:#e6eeee;--ink:#102a37;--muted:#425e6d;--paper:#edf7f9;--card:#fafdffed;--accent:#06616e;--contrast:white;--sky:#bce8ef;--hill:#0a718b;--sun:#f3fff7;--foam:#efffff}
+body{margin:0;background:radial-gradient(ellipse at 45% -24%,color-mix(in srgb,var(--sky) 56%,transparent),transparent 56%),var(--bg);color:var(--ink);font:15px/1.38 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;letter-spacing:-.02em;word-break:keep-all;--line:color-mix(in srgb,var(--ink) 12%,transparent);--wash:color-mix(in srgb,var(--accent) 11%,transparent);--soft:color-mix(in srgb,var(--ink) 6%,transparent);--pad:16px;--curve:14px}
+button,select,input{font:inherit;color:inherit;letter-spacing:inherit;accent-color:var(--accent);cursor:pointer}
+button,select{appearance:none;border:none;background:none;padding:0;font-weight:600;display:inline-flex;justify-content:center;align-items:center;gap:7px}
+button:hover,select:hover{filter:brightness(1.16);box-shadow:inset 0 0 0 1.5px var(--accent)}
+button:active{opacity:.72}
+button:disabled{pointer-events:none;opacity:.4}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--good);outline-offset:-3px}
+button,.btn{border-radius:12px;min-height:44px}
+svg{display:block;flex-shrink:0}
+.icon{width:20px;height:20px}
+a{color:var(--accent)}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(25px,3vw,34px);letter-spacing:-.055em}
+h2{font-size:23px;line-height:1.24;letter-spacing:-.04em}
+h3{font-size:17px;margin:6px 0 -1px}
+p{line-height:1.5}
+small,.sub{font-size:13px;color:var(--muted);font-weight:500}
+small{display:block}
+b,strong,.digits{font-variant-numeric:tabular-nums;font-family:ui-rounded,-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+b{font-weight:690}
+.accent{color:var(--accent)}
+.good{color:var(--good)}
+.caution{color:var(--caution)}
+.row,.between,.cluster,.nav,.score,.tabs,.toolbar{display:flex;align-items:center;gap:8px}
+.between,.toolbar{justify-content:space-between}
+.cluster,.toolbar{flex-wrap:wrap}
+.stack{display:flex;flex-direction:column;gap:12px}
+.stack>*{flex-shrink:0}
+.tight{gap:5px}
+.grow{flex:1;min-width:0}
+.center{text-align:center;align-items:center;justify-content:center}
+.shell{max-width:1280px;margin:auto;padding:18px 26px 28px}
+.brand{display:flex;gap:15px;align-items:center}
+.logotype{font-size:13px;letter-spacing:.22em;font-weight:720;color:var(--accent)}
+.brand>div{border-left:1px solid var(--line);padding-left:15px}
+.tabs{gap:2px;padding:3px;background:var(--soft);border-radius:13px}
+.tabs button,.tool,select{padding:0 12px;min-height:38px;font-size:13px;color:var(--muted);border-radius:10px}
+.tabs button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 6px #0001;color:var(--ink)}
+.tool,select{border:1px solid var(--line);color:var(--ink)}
+select{background:var(--card);appearance:auto;max-width:100%;padding-right:6px}
+.tools{margin:15px 0 19px;padding-top:14px;border-top:1px solid var(--line)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,32px)}
+figure{width:100%;max-width:400px;margin:auto;min-width:0}
+figcaption{margin:0 6px 10px;font-size:14px;font-weight:650}
+figcaption .accent{font-size:12px;margin-right:8px;letter-spacing:.06em}
+figcaption button{min-height:30px}
+.device,.ref{position:relative;border-radius:42px;overflow:hidden;box-shadow:0 0 0 2px #000d,0 0 0 3px #8888,0 16px 36px #0002;isolation:isolate}
+.device{display:flex;flex-direction:column;background:linear-gradient(var(--sky),var(--paper) 240px);height:clamp(745px,66vw,840px);container-type:inline-size}
+.device::after{content:"";position:absolute;bottom:7px;left:34%;right:34%;height:4px;border-radius:10px;background:currentColor;opacity:.75;pointer-events:none}
+.scenery{position:absolute;width:100%;height:182px;inset:0 0 auto;z-index:-1}
+[data-theme=dune] .ocean,[data-theme=ocean] .dune{display:none}
+.status{padding:12px 28px 3px;font-size:14px;font-weight:700}
+.nav{min-height:58px;justify-content:space-between;text-align:center;font-size:16px;padding:6px var(--pad);flex-shrink:0}
+.nav>b{flex:1}
+.nav>span{min-width:44px;display:flex}
+.nav>span:last-child{justify-content:flex-end}
+.round,.pill{background:color-mix(in srgb,var(--card) 76%,transparent);border:1px solid var(--line);border-radius:50px;backdrop-filter:blur(12px);min-width:44px;font-size:14px}
+.pill{padding:0 14px}
+.scroll{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;flex:1;min-height:0;padding:4px var(--pad) 25px}
+.hero,.card{border-radius:var(--curve);background:var(--card);padding:var(--pad);box-shadow:0 2px 10px #00000009,inset 0 0 0 1px var(--line)}
+.hero{border-radius:21px;background:linear-gradient(130deg,var(--wash),transparent),var(--card);border:1px solid color-mix(in srgb,var(--accent) 24%,transparent)}
+.list{padding:0 var(--pad);display:block}
+.list>*{display:flex;width:100%;justify-content:space-between;align-items:center;gap:9px;text-align:left;padding:12px 0;border-radius:0;min-height:48px}
+.list>*+*{border-top:1px solid var(--line)}
+.list b,.list span{min-width:0}
+.list small{margin-top:3px}
+.cta,.secondary{background:var(--accent);color:var(--contrast);min-height:50px;width:100%;border-radius:16px;font-size:16px}
+.secondary{background:var(--wash);color:var(--accent)}
+.dock{padding:9px var(--pad) 23px;background:var(--paper);border-top:1px solid var(--line)}
+.dock .secondary{flex:0 0 32%;font-size:14px}
+.ring{position:relative;display:grid;place-items:center;width:94px;height:94px;font-size:40px;font-weight:730;letter-spacing:-.05em;flex-shrink:0}
+.ring svg{position:absolute;inset:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;border-top:1px solid var(--line);padding-top:14px}
+.stats b{font-size:19px;letter-spacing:-.035em}
+.stats>div+div{border-left:1px solid var(--line)}
+.stats small{font-size:12px}
+.rep{flex:1;padding:10px 3px;gap:4px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;overflow:hidden}
+.rep.active{border-color:var(--accent);background:var(--wash)}
+.rep b{font-size:22px}
+.rep svg{width:92%;height:30px}
+.check{display:flex;gap:10px;font-size:14px}
+.check .icon{margin-top:1px}
+.flag{display:inline-flex;font-size:12px;line-height:1.3;font-weight:670;color:var(--accent);padding:5px 9px;border-radius:8px;background:var(--wash)}
+.black{background:#090b0c;color:white;--muted:#dbcfc1;--accent:#ffcf92;--contrast:#26180e;--card:#202020;--line:#ffffff29;--wash:#ffffff16}
+[data-theme=ocean] .black{--accent:#8be6f3}
+.video{position:relative;overflow:hidden;background:#131b20;color:white;isolation:isolate;border-radius:16px;aspect-ratio:1.18;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;--muted:#ddd}
+.video>svg,.gym{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.video .round,.black .round,.black .pill,.badge{background:#101214ad;border:1px solid #ffffff2a;color:white;backdrop-filter:blur(14px)}
+.badge{border-radius:50px;padding:6px 10px;font-size:12px;font-weight:620;display:inline-flex;align-items:center;gap:6px}
+.black .video{border-radius:0;flex:1;aspect-ratio:auto;min-height:0}
+.hud{padding:12px;align-items:flex-start;background:linear-gradient(#0008,transparent)}
+.live{color:#ffdfd9}
+.dot{display:inline-block;width:9px;height:9px;border-radius:100%;background:#ff6255;box-shadow:0 0 0 3px #ff625528}
+.record{border-radius:100%;width:72px;height:72px;display:grid;place-items:center;border:3px solid white}
+.record span{width:59px;height:59px;background:#ff4b3e;border-radius:100%}
+.record.stop span{width:28px;height:28px;border-radius:7px}
+.recordbar{display:grid;grid-template-columns:1fr 72px 1fr;align-items:center;justify-items:center;padding:14px 8px 24px}
+.recordbar button:not(.record){display:flex;flex-direction:column;font-size:13px;gap:4px;min-width:68px}
+.capture{position:relative;display:flex;flex-direction:column;min-height:0;flex:1}
+.capture .video{overflow:hidden}
+.overlay{position:absolute;inset:0;z-index:5;display:flex;align-items:end;background:#0006;backdrop-filter:blur(8px)}
+.sheet{width:100%;max-height:92%;overflow:auto;padding:12px var(--pad) 32px;border-radius:26px 26px 0 0;background:var(--paper);color:var(--ink)}
+.overlay .nav{padding:0}
+.now{display:flex;gap:10px;font-size:13px;padding:12px 18px;background:linear-gradient(transparent,#07090a);align-items:flex-end}
+.now b{font-size:30px}
+.player{padding:10px 12px;background:linear-gradient(transparent,#000e);font-size:12px}
+.player button{color:white;min-width:44px}
+.player input{width:100%;height:23px;margin:0}
+.spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.sheet .list{--pad:12px}
+.focus,.compare{display:flex;align-items:flex-start;justify-content:center;gap:36px}
+aside{max-width:235px;display:flex;flex-direction:column;gap:3px}
+aside button{justify-content:flex-start;min-height:36px;padding:0 10px;text-align:left;font-size:14px;color:var(--muted)}
+aside h3{margin:16px 0 5px 10px;font-size:12px;color:var(--accent)}
+aside button[aria-pressed=true]{background:var(--wash);color:var(--ink)}
+.focus figure,.compare figure{margin:0}
+.wide figure{max-width:900px}
+.wide .device{border-radius:28px;--pad:20px;--curve:18px}
+.ref{display:block;width:100%;height:auto;max-height:840px;object-fit:contain;background:black}
+.note{margin:23px 0 0;font-size:13px;color:var(--muted)}
+.watch{position:relative;width:210px;height:248px;border:7px solid #292b2b;box-shadow:0 0 0 3px #78726a,0 8px 20px #0003;border-radius:51px;background:black;display:flex;flex-direction:column;justify-content:space-between;color:white;margin:20px auto;padding:15px;text-align:left}
+.watch::before{content:"";position:absolute;right:-14px;top:56px;background:#777168;width:6px;height:36px;border-radius:4px}
+.watch button{width:100%;border-radius:50px;background:#263019;color:#ccfd70}
+progress{appearance:none;width:100%;height:8px}
+progress::-webkit-progress-bar{border-radius:8px;background:var(--soft)}
+progress::-webkit-progress-value{background:var(--accent);border-radius:8px}
+@container (width < 360px){.nav{padding:4px 10px}.nav b{font-size:14px}.sheet,.scroll,.dock{--pad:12px}.stats b{font-size:17px}.tabs button{padding:0 9px}.ring{width:80px;height:80px;font-size:34px}.check{font-size:13px}.hud{padding:10px}.now{padding:10px}.list{font-size:14px}.nav .pill{padding:0 10px}}
+@container (width >= 640px){.columns{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.columns .video{aspect-ratio:.8}.sheet{max-width:520px;margin:auto;border-radius:28px}.dock{justify-content:center}.dock button{max-width:340px}.content{width:min(560px,100%);margin-inline:auto}.capture{flex-direction:row}.recordbar{grid-template-columns:1fr;grid-template-rows:1fr 84px 1fr;padding:12px}.scenery{height:220px}.nav{font-size:18px}.columns>section:first-child{position:sticky;top:0}.device::after{left:42%;right:42%}}
+@media(max-width:1120px){.shell{padding:16px}.board{gap:14px}.device{border-radius:32px}.focus,.compare{gap:20px}}
+@media(max-width:990px){.board{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:24px;padding:6px 4px 18px}.board figure{flex:0 0 min(89vw,390px);scroll-snap-align:center}.wide aside{display:none}.device{height:810px}}
+@media(max-width:740px){aside{display:none}.compare{flex-wrap:wrap}.shell{padding:12px}.tools{gap:9px;margin:10px 0}.tools .cluster,.toolbar>.cluster{gap:5px}.tabs button,.tool,select{padding:0 9px;font-size:12px}.device{height:max(722px,90svh)}.note{margin:14px 3px}.logotype{font-size:11px}.brand{gap:10px}.brand>div{padding-left:10px}.device::after{bottom:6px}}
+[data-theme=ocean] .scenery{opacity:.68}
+.device>.scroll{mask-image:linear-gradient(black calc(100% - 17px),transparent)}
+.title{text-shadow:0 0 7px var(--paper)}
+@media(min-width:991px){.device{height:clamp(745px,65vw,820px)}}
+</style>
+<div class="shell">
+  <header class="toolbar">
+    <div class="brand"><b class="logotype">DUNE</b><div><h1>폼 코치</h1><small>디자인 시안 · 합성 동작과 예시 기록</small></div></div>
+    <div id="settings" class="cluster"></div>
+  </header>
+  <div id="tools" class="toolbar tools"></div>
+  <main id="main"></main>
+  <footer class="note">Astra · 동작과 수치는 설명용 예시예요. 카메라·앨범·Watch에 접근하지 않으며 새로고침하면 초기화돼요. <a href="posture-realtime-p02.html">P02</a> · <a href="posture-exercise-picker-p03.html">P03</a> · <a href="exercise-session-detail-w27.html">W27</a></footer>
+</div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), root=document.documentElement, query=new URLSearchParams(location.search);
+root.dataset.theme=query.get('theme')==='ocean'?'ocean':'dune';
+root.dataset.mode=query.get('mode')==='light'?'light':'dark';
+
+const paths={moon:'M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z',
+ undo:'M4 4v6h6M4 10a9 9 0 1 1 1 8',back:'m15 5-7 7 7 7',next:'m9 5 7 7-7 7',close:'M5 5l14 14M5 19 19 5',plus:'M4 12h16M12 4v16',
+ camera:'M3 7h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12H2V8a1 1 0 0 1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+ photo:'M4 3h16q1 0 1 1v16q0 1-1 1H4q-1 0-1-1V4q0-1 1-1M3 17l6-6 5 5 3-3 4 4M16 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0',
+ pdf:'M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6m-6 4h4',
+ pen:'M3 21l5-1L21 7l-4-4L4 16ZM14 6l4 4M13 21h8',
+ scan:'M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5M2 12h20M8 8h8M8 16h8',
+ body:'M14 4a2 2 0 1 1-4 0 2 2 0 1 1 4 0M6 15l2-7h8l2 7m-8-3v10m4-10v10',
+ record:'M8 4H4v18h16V4h-4M9 2h6v4H9ZM8 11h8m-8 5h5',
+ chart:'M3 3v18h18M6 15l5-6 4 3 6-8',leaf:'M21 3Q15 6 10 5C0 4 0 18 11 19Q22 19 21 3ZM3 22l12-12',
+ fire:'M12 2c2 8-15 12-4 19a8 8 0 0 0 12-7l-2-6-2 4Q16 5 12 2Z',
+ life:'M3 6l2 2 4-5m-6 14 2 2 4-5M13 6h8m-8 11h8',
+ heart:'M12 21C-9 7 7-2 12 7c5-9 21 0 0 14Z',
+ ok:'M4 12l5 5L20 6',warn:'M12 3 2 21h20ZM12 10v4m0 3v.2',clock:'M12 6v6l4 2m6-2a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
+ weight:'M5 3h14l3 18H2ZM8 8q4-3 8 0l-2 4h-4ZM12 11l1-3',pct:'M5 19 19 5M9 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0m10 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0'
+};
+function icon(name){return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>'}
+function art(){
+ return `<svg class="scenery" viewBox="0 0 390 175" preserveAspectRatio="none" aria-hidden="true">
+ <g class="dune"><circle cx="299" cy="53" r="28" fill="var(--sun)" opacity=".8"/>
+ <path fill="var(--hill)" opacity=".16" d="M0 66Q64 85 186 75T390 55V112Q144 108 0 89Z"/>
+ <path fill="var(--hill)" opacity=".27" d="M0 100C90 95 162 87 257 65Q328 49 390 93V127C251 84 225 127 0 100"/>
+ <path fill="var(--hill)" opacity=".36" d="M390 72Q308 71 259 103Q212 119 185 119C274 121 320 87 390 132"/>
+ <path fill="var(--hill)" opacity=".19" d="M0 78C120 75 172 135 390 125V146C220 144 81 91 0 118"/>
+ <path fill="none" stroke="var(--foam)" opacity=".76" d="M0 78Q60 80 148 104T390 125M116 90Q185 82 263 63"/></g>
+ <g class="ocean"><circle cx="256" cy="58" r="27" fill="var(--sun)" opacity=".55"/>
+ <path fill="var(--hill)" opacity=".15" d="M0 75C166 133 257 18 390 83V143Q165 74 0 124"/>
+ <path fill="var(--hill)" opacity=".7" d="M0 115C154 177 261 19 344 69C296 54 290 119 390 78V127C281 93 148 193 0 115"/>
+ <path fill="var(--hill)" opacity=".34" d="M0 83C166 46 239 163 390 67V132C252 185 184 69 0 107"/>
+ <path fill="none" stroke="var(--foam)" opacity=".85" d="M0 115C154 177 261 19 344 69M107 135C230 121 265 44 326 67M165 131Q228 115 282 79M312 92Q340 112 390 84"/>
+ </g></svg>`
+}
+const statusBar=`<div class="status between" aria-hidden="true">9:41<svg width="65" height="14" viewBox="0 0 65 14" fill="currentColor"><path d="M0 12V9h3v3zm5 0V7h3v5zm5 0V4h3v8zm5 0V1h3v11zM21 5q8-8 16 0l-2 2q-6-6-12 0zm3 3q5-5 10 0l-2 2q-3-3-6 0zm3 3q2-2 4 0l-2 2z"/><rect x="41" y="2" width="21" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="43" y="4" width="17" height="6" rx="1"/><path d="M64 5v4h1V5z"/></svg></div>`;
+
+Object.assign(paths,{
+ sun:'M5 12a7 7 0 1 0 14 0 7 7 0 1 0-14 0M12 1v1m0 20v1M1 12h1m20 0h1M4 4l1 1m14 14 1 1M4 20l1-1M19 5l1-1',
+ play:'M6 3v18l14-9z',pause:'M8 4v16m8-16v16',right:'M6 5v14l10-7zM19 5v14',left:'M18 5v14L8 12zM5 5v14',
+ voice:'M3 9h4l6-5v16l-6-5H3ZM16 9q3 3 0 6m3-9q6 6 0 12',mute:'M3 9h4l6-5v16l-6-5H3ZM16 10l5 5m-5 0 5-5',
+ flip:'M3 7h4l2-3h6l2 3h5v13H2V7ZM8 14a4 4 0 0 1 8 0m-3-1 3 1 1-3M8 16q4 4 8 0',
+ path:'M3 17a3 3 0 1 0 6 0 3 3 0 1 0-6 0M15 6a3 3 0 1 0 6 0 3 3 0 1 0-6 0M6 14C5 3 20 21 18 9',
+ bar:'M2 9v6M5 6v12M8 8v8m0-4h8m0-4v8m3-10v12m3-9v6M2 12h3m14 0h3',
+ watch:'M8 5l1-4h6l1 4m-8 14 1 4h6l1-4M8 5h8q3 0 3 3v8q0 3-3 3H8q-3 0-3-3V8q0-3 3-3M12 8v4l3 1',
+ info:'M12 10v7m0-11v.2m10 5.8a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
+ expand:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5'
+});
+const button=(action,label,cls='',aria='',extra='')=>`<button type="button" class="${cls}" data-action="${action}" ${aria?'aria-label="'+aria+'" title="'+aria+'"':''} ${extra}>${label}</button>`;
+const round=(action,name,label)=>button(action,icon(name),'round',label);
+const tabs=(action,items,selected)=>`<div class="tabs">${Object.entries(items).map(([k,v])=>button(action+':'+k,v,'','','aria-pressed="'+(selected===k)+'"')).join('')}</div>`;
+const line=(act,i,title,desc='',value='')=>button(act,`${i?icon(i):''}<span class="grow">${title}${desc?'<small>'+desc+'</small>':''}</span>${value}${icon('next')}`);
+const fact=(t,v,c='')=>`<div><span>${t}</span><b class="${c}">${v}</b></div>`;
+const check=(t,i='ok')=>`<div class="check"><span class="${i==='ok'?'good':'accent'}">${icon(i)}</span><p>${t}</p></div>`;
+const metrics=items=>`<div class="stats">${items.map(([t,v])=>`<div><b>${v}</b><small>${t}</small></div>`).join('')}</div>`;
+const ring=(n)=>`<div class="ring digits"><svg viewBox="0 0 100 100" fill="none" stroke-width="8"><circle cx="50" cy="50" r="44" stroke="var(--wash)"/><circle cx="50" cy="50" r="44" stroke="var(--accent)" stroke-linecap="round" pathLength="100" stroke-dasharray="${Number(n)||0} 100" transform="rotate(-90 50 50)"/></svg>${n}</div>`;
+const scores=[88,86,86],knees=[130,131,128],elbows=[166,167,166],lowers=[1,.8,.8],peaks=[1.12,.88,.89],averages=[.81,.70,.68];
+const cues=['무릎을 굽힐 때 상체가 5° 앞으로 기울었어요. 다음에는 몸통을 조금 더 세워 보세요.','내리는 시간이 1회보다 0.2초 짧았어요. 바벨을 어깨로 천천히 내려 보세요.','팔꿈치가 가장 펴졌을 때 166°였어요. 위에서 잠시 멈추고 팔 위치를 확인해 보세요.'];
+const groups={
+ '촬영과 가져오기':{entry:'Wellness에서 시작',camera:'촬영 준비',picker:'운동 선택',record:'세트 녹화',album:'앨범에서 가져오기',watch:'Watch에서 시작',pair:'iPhone 연결'},
+ '분석과 복기':{analysis:'영상 분석',variant:'운동 확인',summary:'세트 요약',replay:'반복 재생',path:'바벨 경로와 속도',compare:'이전 세트 비교',save:'기록 연결',saved:'저장된 세트'},
+ '예외 상황':{denied:'카메라 사용 불가',occluded:'촬영 중 가림',partial:'일부 관절 누락',uncertain:'운동 구분 어려움',uncalibrated:'거리 보정 없음',short:'짧은 녹화',empty:'완료된 반복 없음',error:'분석 오류',failed:'저장 오류',cancel:'촬영 취소',offline:'Watch 연결 끊김'}
+};
+const scenes=Object.assign({},...Object.values(groups));
+let scene=Object.hasOwn(scenes,query.get('scene'))?query.get('scene'):'summary';
+let layout=['board','phone','wide','before'].includes(query.get('view'))?query.get('view'):query.has('scene')||innerWidth<760?'phone':'board';
+let rep=1,pos=1.32,rate=1,overlay=true,trace=true,voice=true,front=false,calibrated=true,partial=false,unsure=false,variant='푸시 프레스',selected='프레스 자동 감지',origin='camera',editing=false,keepVideo=true,saved=false,linked=2,menu=true,watch=false,playing=false,animation,timer,elapsed=0,clip=0;
+const duration=3;
+const sec=t=>t.toFixed(2)+'초';
+const isMissing=r=>partial&&r===1;
+const score=r=>isMissing(r)||unsure||variant!=='푸시 프레스'?'—':scores[r];
+const mean=()=>unsure||variant!=='푸시 프레스'?'—':87;
+const phase=(t,r=rep)=>t<.15?'준비':t<.56?'무릎 굽히기':t<=.61?'무릎 최저점':t<1.24?'밀어 올리기':t<1.55?'위에서 멈춤':t<1.55+lowers[r]?'내리기':'준비';
+const clamp=v=>Math.max(0,Math.min(1,v));
+const smooth=v=>{v=clamp(v);return v*v*(3-2*v)};
+const point=(a,deg,d)=>[a[0]+d*Math.sin(deg*Math.PI/180),a[1]-d*Math.cos(deg*Math.PI/180)];
+const angle=(a,b)=>180*Math.atan2(b[0]-a[0],a[1]-b[1])/Math.PI;
+// Synthetic side-view rig. Angles drive both the joints and the drawn limb positions.
+function pose(t,r){
+ const dip=smooth((t-.15)/.43)*(1-smooth((t-.58)/.39));
+ const lift=smooth((t-.71)/.53)*(1-smooth((t-1.55)/lowers[r]));
+ const knee=176-(176-knees[r])*dip,elbow=50+(elbows[r]-50)*lift;
+ const a=[215,512],k=point(a,(180-knee)*.43,100),h=point(k,-(180-knee)*.57,102);
+ const s=point(h,1+[5,2,4][r]*dip-3*Math.sin(lift*Math.PI),121);
+ const upper=119-111*lift,e=point(s,upper,69),w=point(e,upper-(180-elbow),70);
+ return {a,k,h,s,e,w,knee:Math.round(knee),elbow:Math.round(elbow)};
+}
+function athlete(t,r,missing=false,detail=true,cam=false){
+ const {a,k,h,s,e,w,knee,elbow}=pose(t,r);
+ const bone=(a,b,body)=>`<g transform="translate(${a}) rotate(${angle(a,b)})">${body}</g>`;
+ const leg=bone(a,k,`<path d="M-9 0Q-9-23-16-54Q-19-71-10-86L-12-101H14L11-55 8 0" fill="url(#skin)"/><path fill="#f5efe2" d="M-10-8l-2-32h23L9-8"/><path stroke="#342c2b" stroke-width="3" d="M-12-35h22m-22 6h22"/>`)+
+ bone(k,h,`<path fill="url(#skin)" d="M-14 3Q-14 12 1 12Q14 12 15-4Q26-42 21-70L-25-76Q-22-33-14 3"/><path fill="url(#pants)" d="M-13-122Q-39-121-32-73L-26-33 25-37Q33-96 17-113Z"/><path fill="none" stroke="#929194" d="M-26-112L-16-39 25-42"/><path fill="#d7d9d7" d="M8-49l7-8h4l-6 8z"/>`)+
+ `<g transform="translate(${a})"><path fill="url(#shoe)" d="M-13-8Q-5-5 8-10L29 4Q53 7 49 19L-19 19Q-18-5-13-8Z"/><path d="M-18 13L9 15 49 12V20L-18 21Z" fill="#f9f2e0"/><path fill="none" stroke="#353535" stroke-width="4" d="M8-5L-3 7M14-2 5 9M20 2l-8 8"/></g>`;
+ const torso=bone(h,s,`<path fill="url(#skin)" d="M-21-118L-7-145 14-151 20-118"/>
+ <path fill="url(#shirt)" d="M-30-3Q-25-18-28-39Q-37-73-35-103Q-34-133-9-140Q18-141 29-114Q43-102 31-78L25-44 32-5Q12 5-30-3"/>
+ <path fill="#091625" opacity=".42" d="M-31-97Q-23-57 22-64L-20-54 14-43-26-49M29-26L3-18 30-19"/>
+ <path d="M-28-34Q-11-27 30-34L31-13Q-2-7-30-13Z" fill="#161717" stroke="#5b5447" stroke-width="2"/><path d="M17-29h14v12H16Z" fill="none" stroke="#ccae75" stroke-width="3"/>
+ <g transform="translate(5 -167)"><path d="M-21-5Q-19-31 4-27Q23-27 22-6L25-3 24 1 30 10 25 12Q25 29 17 28L-11 21-19 9" fill="url(#face)"/>
+ <path fill="#231e1a" d="M-20 10Q-34-9-21-24L-26-26Q-5-40 4-33Q19-34 24-24L28-27Q27-16 18-15L8-17 3 4-8-1-10 9Z"/>
+ <path d="M-4 0Q1 15 15 13L24 13Q26 20 22 27Q11 33-4 20Z" fill="#35261f"/><path d="M13 0l9 1m-7 3h5" stroke="#34231d" stroke-width="2"/><ellipse cx="-7" cy="4" rx="5" ry="7" fill="#af7356"/></g>`);
+ const arm=bone(s,e,`<path fill="url(#skin)" d="M-11 3Q-20-12-17-39L-10-72Q-5-83 9-72Q12-40 18-30L13-2"/><path fill="url(#shirt)" d="M-21 1Q-20-22-20-31L19-32Q26 6 13 13Q-9 27-21 1Z"/>`)+
+ bone(e,w,`<path fill="url(#skin)" d="M-11 2Q-16-10-11-28L-8-69Q0-87 9-71L10-45Q21-13 10 4Q-1 15-11 2Z"/><path fill="#232222" d="M-10-50h20v-14h-20Z"/>`);
+ const joints=[a,k,h,s,...(missing?[]:[e,w])],target=t>.8&&t<2?e:k,degree=target===e?elbow:knee;
+ const plate=`<g transform="translate(${w})"><circle r="42" cx="-7" fill="#0e1112"/><circle r="42" fill="url(#plate)" stroke="#9ea39d" stroke-width="2"/><circle r="34" fill="none" stroke="#797c74"/><circle r="24" fill="#151919"/><circle r="13" fill="url(#shoe)"/><circle r="7" fill="#242729"/><text x="0" y="-26" fill="#d8d3bf" font-size="8" text-anchor="middle" font-weight="bold" letter-spacing="2" transform="${cam&&front?'scale(-1 1)':''}">DUNE</text><text x="0" y="31" fill="white" font-size="8" text-anchor="middle"></text></g>`;
+ return `<ellipse cx="222" cy="533" rx="108" ry="10" fill="#06070795"/><g transform="translate(-24 -8)" opacity=".85">${leg}</g>${leg}${torso}${arm}${plate}
+ ${missing?'<path fill="#0d1012" d="M243-50h36v640h-36z"/><path stroke="#575554" stroke-width="4" stroke-dasharray="8 12" d="M254 0v580"/>':''}
+ ${detail&&trace&&!missing?`<polyline points="${Array.from({length:36},(_,i)=>pose(i*.04,r).w).join(' ')}" fill="none" stroke="#ffc063" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 8"/>`:''}
+ ${detail&&overlay?`<polyline points="${joints.join(' ')}" fill="none" stroke="#13242488" stroke-width="8"/><polyline points="${joints.join(' ')}" fill="none" stroke="#5df7dd" stroke-width="4"/>
+ ${joints.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" stroke="#009c8d" stroke-width="2" fill="white"/>`).join('')}
+ ${(missing&&target===e)||(unsure&&target===k)?'':`<g transform="translate(${target})"><circle r="13" stroke="#ffc77a" fill="none" stroke-width="3"/><path d="M11 0h22l17 -14h15" stroke="#ffdb98" fill="none" stroke-width="2"/><rect x="56" y="-35" width="82" height="42" rx="13" fill="#101416eb"/><text transform="${cam&&front?'translate(194 0) scale(-1 1)':''}" x="97" y="-5" font-size="${cam?24:28}" fill="#ffdb98" font-weight="bold" text-anchor="middle">${degree}°</text></g>`}`:''}`;
+}
+
+
+const gradients={
+ skin:['#5e3324','#a05e40','#edb48a','#a55d41'],face:['#683c28','#b9754e','#ffcf99'],
+ shirt:['#132631','#264655','#496880','#293e49','#1c3034'],pants:['#131415','#373940','#1b1c1e','#656263'],shoe:['#86898a','#f9f9f4','#c0bcb3','#f2f3ef'],
+ plate:['#0d1112','#3b4141','#14191b','#323735'],wall:['#151c1f','#4f585a','#666e6c','#1e2828'],floor:['#101719','#575755','#16191b']
+};
+const defs=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+${Object.entries(gradients).map(([id,colors])=>`<linearGradient id="${id}">${colors.map((c,i)=>`<stop offset="${i/(colors.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`).join('')}
+<radialGradient id="glow"><stop stop-color="#fff9ce" stop-opacity=".98"/><stop offset="1" stop-color="#e9d5a8" stop-opacity="0"/></radialGradient>
+<pattern id="bricks" width="74" height="44" patternUnits="userSpaceOnUse"><path fill="none" stroke="#efffff" stroke-opacity=".12" d="M0 0h74M0 22h74M20 0v22m37 0v22"/></pattern>
+<g id="gym"><rect x="-350" y="-350" width="1150" height="820" fill="url(#wall)"/><rect x="-350" y="-350" width="1150" height="810" fill="url(#bricks)"/>
+<path fill="#0b171b" d="M-310 330H765v143H-310z"/>
+<path d="M-310 340H765M-200 348H600" stroke="#eaa45b" stroke-width="3"/>
+<path fill="url(#floor)" d="M-310 461H765v500H-310z"/>
+<g stroke="#0c1111" stroke-width="2" opacity=".6"><path d="M-300 486H760M-300 540H760M-300 625H760M-300 755h1050"/>${Array.from({length:14},(_,i)=>`<path d="M${i*86-335} 462l${(i-6)*105} 360"/>`).join('')}</g>
+<g fill="#172225" stroke="#849797" stroke-width="2">${[-90,40,384,508].map(x=>`<g transform="translate(${x} 0)"><path d="M-20-100h24v580h-24zM-24 280h59v13h-59zM-54 478h95v12h-95z"/><path d="M-9 0v460" stroke="black" stroke-width="7" stroke-dasharray="6 12"/></g>`).join('')}</g>
+<g fill="#111719" stroke="#656b6d" stroke-width="3">${[-55,62,398,520].map(x=>`<g transform="translate(${x} 0)">${[298,404].map((y,i)=>`<circle cy="${y}" r="${i?57:45}" fill="url(#plate)"/><circle cy="${y}" r="${i?47:36}"/><circle cy="${y}" r="13" fill="#abadab"/>`).join('')}</g>`).join('')}</g>
+<path d="M-30-100h90v330h-90zM332-100h29v330h-29z" fill="#000" opacity=".22"/>
+<path d="M89-100v420M354-100v350" stroke="#e8cf96" stroke-width="5"/>
+<path d="M89 15v247m265-256v196" stroke="#fffdec" stroke-width="3"/>
+<circle cx="94" cy="66" r="191" fill="url(#glow)" opacity=".67"/><circle cx="350" cy="78" r="120" fill="url(#glow)" opacity=".55"/>
+<path d="M-300 50H750M-300 70H750" stroke="#0b171a" stroke-width="12"/><path d="M-300 56H750" stroke="#cdc6ac" stroke-width="2"/>
+<g fill="none" stroke="#141818" stroke-width="5"><path d="M112-30v170m-29 0h58M305-40v210m-24 0h50"/></g>
+<rect x="-340" y="-300" width="1080" height="1200" fill="#0a151844"/></g></defs></svg>`;
+document.body.insertAdjacentHTML('afterbegin',defs);
+function gym(t,r,kind='mini',missing=false,detail=true){
+ const cam=kind==='cam';
+ return `<svg class="gym" role="img" aria-label="측면에서 본 프레스 동작 합성 예시" viewBox="${cam?'0 -66 440 712':'0 -25 440 644'}" preserveAspectRatio="xMidYMid meet" style="overflow:visible">
+ <use href="#gym"/><g class="rig" transform="${cam&&front?'translate(440 0) scale(-1 1)':''}">${athlete(t,r,missing,detail,cam)}</g></svg>`;
+}
+function video(t,r,content='',missing=false,detail=true){return `<div class="video">${gym(t,r,'mini',missing,detail)}${content}</div>`}
+function frame(title,content,back='summary',dock='',right='',close=false){
+ return art()+statusBar+`<div class="nav"><span>${back?round(back,close?'close':'back',close?'닫기':'뒤로'):''}</span><b>${title}</b><span>${right}</span></div><div class="scroll stack" tabindex="0" aria-label="${title}">${content}</div>${dock?'<div class="dock row">'+dock+'</div>':''}`;
+}
+const content=body=>`<section class="stack content">${body}</section>`;
+const columns=(a,b)=>`<div class="columns stack"><section class="stack">${a}</section><section class="stack">${b}</section></div>`;
+const cta=(a,t,i)=>button(a,(i?icon(i):'')+t,'cta');
+const secondary=(a,t,i)=>button(a,(i?icon(i):'')+t,'secondary');
+function entry(){
+ return art()+statusBar+`<div class="nav"><span></span>${round('menu','plus','기록 추가')}</div><div class="scroll stack"><h2 style="font-size:32px;margin-bottom:24px">Wellness</h2><section class="hero stack"><b>W E L L N E S S</b><div class="row">${ring(87)}<b>최상</b></div><small>수면과 신체 기록을 함께 봐요.</small>${[['sleep','수면',99],['heart','심박수',84],['body','신체',75]].map(([i,t,n])=>`<div class="row">${icon(i==='sleep'?'moon':i)}<b style="min-width:62px">${t}</b><progress value="${n}" max="100"></progress>${n}</div>`).join('')}</section><h3>자세 평가</h3><div class="card list">${line('camera','camera','실시간 분석','폼 코치로 한 세트 녹화')}</div></div>
+ <div class="between card" style="margin:8px 15px 24px;border-radius:40px;padding:12px 22px">${['Today','Activity','Wellness','Life'].map((n,i)=>`<small class="center stack tight ${i===2?'accent':''}">${icon(['record','fire','leaf','life'][i])}${n}</small>`).join('')}</div>
+ ${menu?`<div class="card list" style="position:absolute;top:98px;right:15px;width:236px;box-shadow:0 16px 46px #0004">${['신체 기록','인바디 결과 가져오기','부상','자세 평가'].map((n,i)=>`<div><span>${n}</span>${icon(['body','scan','heart','body'][i])}</div>`).join('')}${line('camera','camera','실시간 분석','폼 코치','')}</div>`:''}`;
+}
+function camera(sc){
+ const recording=['record','occluded','cancel'].includes(sc),hidden=sc==='occluded',off=sc==='denied';
+ const t=recording?elapsed%duration:0,r=Math.min(2,Math.floor(elapsed/duration));
+ const toolbar=`<div class="nav">${round(recording?'cancel':'entry','close','닫기')}<b>실시간 분석</b>${round('voice',voice?'voice':'mute',voice?'음성 안내 끄기':'음성 안내 켜기')}${!off&&!recording?round('flip','flip','카메라 전환'):''}</div>`;
+ return statusBar+toolbar+`<div class="capture">
+ <div class="video">${off?'':gym(t,r,'cam',hidden)}<div class="between hud"><span class="badge ${recording?'live':''}">${recording?'<i class="dot"></i><span id="timer">00:0'+Math.floor(elapsed)+'</span>':front?'전면':'후면'}</span>${recording?'<span class="badge">'+selected+'</span>':button('picker',selected+icon('next'),'pill')}</div>
+ ${off?`<section class="card stack center" style="margin:auto 18px">${icon('camera')}<h3>카메라를 사용할 수 없어요</h3>${cta('camera','다시 시도')}</section>`:''}
+ <div class="now">${hidden?`<span class="badge">팔이 가려졌어요. 바벨과 손목이 보이게 해 주세요.</span>`:recording?`<div class="grow"><small>현재 반복</small><b id="count">${r+1}회</b></div><div class="center stack tight"><span class="badge" id="nowPhase">${phase(t,r)}</span><small>${watch?'Watch 연결됨':voice?'음성 안내 켬':'음성 안내 끔'}</small></div><div class="grow" style="text-align:right"><small>직전 점수</small><b id="last">${r?scores[r-1]:'—'}</b></div>`:off?'':`<div class="stack center grow tight"><span class="badge">${watch?'Watch 연결됨 · ':''}측면에서 전신과 바벨을 맞춰 주세요</span><small>${voice?'음성 안내 켬':'음성 안내 끔'}</small></div>`}</div></div>
+ <div class="recordbar">${recording?button('cancel',icon('close')+'취소'):button('album',icon('photo')+'앨범')}${button(recording?'finish':'start','<span></span>','record'+(recording?' stop':''),recording?'녹화 종료':'녹화 시작',off?'disabled':'')}${recording?button(hidden?'resume':'occluded',icon('scan')+(hidden?'가림 해제':'가림 예시')):button('watch',icon('watch')+'Watch')}</div>
+ </div>`;
+}
+function sheet(sc){
+ const opts=['프레스 자동 감지','오버헤드 프레스','푸시 프레스'];
+ const body=sc==='picker'?`<h3>폼 코치</h3><div class="card list">${opts.map((o,i)=>button('exercise:'+i,icon('bar')+'<span class="grow">'+o+'</span>'+(o===selected?icon('ok'):''))).join('')}</div><h3>실시간 자세</h3><div class="card list">${['일반 자세','바벨 스쿼트','컨벤셔널 데드리프트','풀업','맨몸 스쿼트','런지'].map(n=>fact(n,'')).join('')}</div><small>이 시안에서는 프레스 동작만 선택할 수 있어요.</small>`:
+ `<h2>녹화를 취소할까요?</h2><p>이번에 촬영한 영상과 분석 중인 반복이 사라져요.</p>${cta('resume','계속 녹화')}${secondary('discard','녹화 삭제')}`;
+ return `<div class="black stack" inert style="height:100%;gap:0">${camera(sc)}</div><div class="overlay"><section class="sheet stack"><div class="between"><h2>${sc==='picker'?'운동 선택':''}</h2>${round(sc==='picker'?'camera':'resume','close','닫기')}</div>${body}</section></div>`;
+}
+function album(){
+ return frame('비디오 선택',content(video(clip?.58:1.25,1,'',!!clip,false)+`<h3>최근 항목</h3><div class="spread">${[0,1].map(i=>button('clip:'+i,video(i?.58:1.25,1,'',!!i,false)+`<span>${i?'어제':'오늘'} · 0:09 ${clip===i?'✓':''}</span>`,'stack '+(clip===i?'accent':''))).join('')}</div><small>선택한 비디오 한 편만 분석해요. 거리 기준이 없으면 속도는 표시하지 않아요.</small>`),'camera',cta('import','선택한 비디오 분석'),'',true)
+}
+
+
+function variantView(){
+ const choices=['푸시 프레스','오버헤드 프레스','직접 분류하지 않음'];
+ return frame('운동 확인',content(video(.58,2)+`<div class="hero stack"><small>${unsure?'구분 보류':'자동 감지'}</small><h2>${unsure?'프레스 종류를 골라 주세요':'푸시 프레스로 보여요'}</h2><p>${unsure?'촬영 각도 때문에 다리 반동을 구분하기 어려워요.':'세 번 모두 바벨이 올라가기 전에 무릎이 128–131°까지 굽혀졌어요.'}</p></div>
+ <div class="card list">${choices.map((v,i)=>button('variant:'+i,icon('bar')+'<span class="grow">'+v+'</span>'+(variant===v?icon('ok'):''))).join('')}</div>
+ <small>${variant==='푸시 프레스'?'다리 반동을 포함해 분석해요.':'종류를 바꾸거나 보류하면 공통 각도와 시간만 남겨요.'}</small>`),editing?'summary':origin,cta('confirm','세트 요약 보기'))
+}
+function wave(r){
+ const height=calibrated?35*peaks[r]/1.25:29;
+ return `<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 36H100" stroke="var(--line)" stroke-width="2"/><path d="M0 36C15 36 20 38 30 33S41 ${36-height} 50 ${36-height}S58 29 70 33S85 36 100 36" stroke="var(--accent)" stroke-width="3" fill="var(--wash)"/></svg>`;
+}
+function reps(compact=false){
+ return `<div class="row">${scores.map((_,i)=>button('rep:'+i,`<small>${i+1}회</small>${compact?'':wave(i)}<b>${score(i)}<span class="sub">${score(i)==='—'?'':'점'}</span></b>${compact?'':'<small>'+(isMissing(i)?'가림':lowers[i].toFixed(1)+'초')+'</small>'}`,'rep '+(compact&&i===rep?'active':''),'반복 '+(i+1)+' 재생')).join('')}</div>`;
+}
+function summary(){
+ const push=variant==='푸시 프레스';
+ const first=`<div class="between"><div class="stack tight"><small>오늘 · ${linked}세트 · 40 kg</small><h2 class="title">바벨 ${variant.startsWith('직접')?'프레스':variant}</h2></div>${!saved?round('edit','pen','운동 변경'):''}</div>
+ <div class="hero stack">
+ <div class="row" style="gap:16px">${ring(mean())}<div class="stack tight"><small>${push&&!unsure?(partial?'2회 기준 평균':'3회 평균 점수'):'분류별 점수 없음'}</small><h3 style="margin:0">${push&&!unsure?'무릎 굽힘이 일정해요':'반복 3회 감지'}</h3><span class="sub">${unsure?'무릎 각도는 알 수 없어요.':push?'세 번 모두 128–131°':'각도와 시간만 표시해요.'}</span></div></div>
+ ${metrics([['완료한 반복','3회'],['평균 상승',calibrated?'0.73 m/s':'—'],['내리기','0.8–1초']])}</div>
+ ${partial?check('2회는 팔이 가려져 점수에서 뺐어요.','warn'):''}
+ <div class="between"><h3>${saved&&!keepVideo?'반복별 분석':'반복별 재생'}</h3><small>${calibrated?'상승 속도 · 내리기':'바벨 위치 · 내리기'}</small></div>${reps()}`;
+ const last=`<section class="card stack"><b class="row accent">${icon('body')}다음 세트에서</b><p>2·3회는 바벨을 0.8초 만에 내렸어요. 첫 회처럼 1초에 걸쳐 내려 보세요.</p>${check('팔꿈치가 가장 펴진 각도는 '+(partial?'두 번 모두 166°예요.':'166–167°로 비슷해요.'))}</section>
+ <div class="card list">${line('path','path','바벨 경로와 속도',calibrated?'1회 대비 3회 최고 속도 21% 감소':'거리 보정 없음 · 경로만 표시')}${linked>1&&push&&!unsure?line('compare','chart','이전 세트 비교','같은 운동 · 40 kg'):''}</div><small>측면 영상에서 추정한 값이에요. ${calibrated?'속도는 원판 지름으로 보정한 예시예요. ':''} 점수는 동작 비교를 위한 예시예요.</small>`;
+ return frame('세트 요약',columns(first,last),saved?'saved':'variant',saved?cta('saved','운동 기록 보기'):cta('save','운동 기록에 연결','record'))
+}
+function player(){
+ const missing=isMissing(rep);
+ return video(pos,rep,`<div class="hud between"><span class="badge" id="phase">${phase(pos)}</span><div class="row">${round('overlay','body',overlay?'관절선 숨기기':'관절선 보기')}${!missing?round('trace','path',trace?'경로 숨기기':'경로 보기'):''}</div></div>
+ <div class="player"><div class="between"><span class="badge">합성 재생</span><b id="time" class="badge">${sec(pos)} / 3초</b></div><input type="range" id="scrub" min="0" max="3" step="0.01" value="${pos}" aria-label="반복 재생 위치"></div>`,missing)+
+ `<div class="between">${button('rate',rate+'×','pill','재생 속도 전환')}${button('prev',icon('left'),'round','한 프레임 뒤로')}${button('play',icon('play'),'round','재생')}${button('next',icon('right'),'round','한 프레임 앞으로')}<small>30 fps</small></div>`;
+}
+function replay(){
+ const miss=isMissing(rep),noClip=saved&&!keepVideo;
+ const first=(noClip?'<p class="hero">이 세트는 분석 결과만 저장했어요.</p>':player())+reps(true);
+ const last=`<div class="card stack"><b class="row accent">${icon(miss?'warn':'body')}${rep+1}회 · ${miss?'측정 누락':'다음 반복에서'}</b><p>${miss?'팔이 가려져 팔꿈치 각도와 점수를 매길 수 없어요.':cues[rep]}</p></div>
+ <h3>구간별 확인</h3><div class="card list">${[[.58,'무릎 굽히기',unsure?'—':knees[rep]+'°'],[1.32,'팔꿈치 펴기',miss?'—':elbows[rep]+'°'],[2.01,'바벨 내리기',lowers[rep].toFixed(1)+'초']].map(([t,n,v])=>noClip?fact(n,v):line('jump:'+t,'play',n,'',v)).join('')}
+ ${fact('팔꿈치 가동 범위',miss?'—':'50–'+elbows[rep]+'°')}${fact('올리기 · 멈춤 · 내리기','0.7 · 0.3 · '+lowers[rep].toFixed(1)+'초')}${fact('무릎 굽힐 때 상체 기울기',[5,2,4][rep]+'°')}${line('path','path','바벨 경로',calibrated?'평균 상승 '+averages[rep].toFixed(2)+' m/s':'속도 측정 불가')}</div>`;
+ return frame('반복 재생',columns(first,last),'summary','',`<b class="accent">${rep+1} / 3</b>`)
+}
+function pathView(){
+ const stat=calibrated?`<section class="hero stack"><h2>최고 속도 21% 감소</h2><small>1회에서 3회까지 · 원판 지름 45 cm로 보정한 예시</small>${peaks.map((n,i)=>`<div class="row"><small>${i+1}회</small><div class="grow" style="background:var(--wash);border-radius:8px"><div style="height:13px;width:${n/1.2*100}%;background:var(--accent);border-radius:7px"></div></div><b>${n.toFixed(2)} m/s</b></div>`).join('')}<small>최고 상승 속도 · 0–1.2 m/s</small></section>`:`<div class="hero stack"><h3>경로만 볼 수 있어요</h3><p>영상에 길이 기준이 없어 거리와 속도는 계산하지 않았어요.</p></div>`;
+ const track=`<div class="video" style="aspect-ratio:1"><svg viewBox="0 0 330 330" role="img" aria-label="세 번의 바벨 이동 경로"><use href="#gym" opacity=".18"/><path stroke="#fff4" stroke-dasharray="4 5" d="M15 60H315M15 268H315M60 55V280M165 55V280M270 55V280"/>${peaks.map((n,i)=>`<g transform="translate(${60+i*105},0)"><path fill="none" d="M0 269Q${[41,38,39][i]} 204 4 132T${i*6-8} 60" stroke="${['#ffc084','#67e1d0','#e8edf9'][i]}" stroke-width="5" stroke-linecap="round"/><circle r="6" cy="269" fill="#fff"/><text fill="white" font-size="15" text-anchor="middle" y="305">${i+1}회</text></g>`).join('')}<text x="16" y="30" fill="white" font-size="14">최고점</text></svg></div><small>어깨에서 최고점까지 · 화면상 상대 경로 예시</small>`;
+ return frame('바벨 경로와 속도',columns(track,stat+`<div class="card list">${fact('세트 평균 상승 속도',calibrated?'0.73 m/s':'—')}${line('replay','play','반복별 동작 확인')}</div>`),'summary')
+}
+function comparison(){
+ const grid=[['평균 점수','89점',mean()+'점'],['내리기','1.2초','0.9초'],['평균 상승',calibrated?'0.78 m/s':'—',calibrated?'0.73 m/s':'—'],['최고점의 팔꿈치','168°','166–167°']];
+ return frame('이전 세트 비교',content(`<h2>바벨 푸시 프레스</h2><small>오늘 · 각 40 kg × 3회</small><div class="spread">${[linked-1,linked].map((n,i)=>`<div class="stack center"><b>${n}세트</b>${video(i?2.24:1.95,0)}</div>`).join('')}</div><div class="card list">${grid.map(([k,a,b])=>`<div><span class="grow">${k}</span><b>${a}</b>→<b class="accent">${b}</b></div>`).join('')}</div><div class="hero">내리기가 평균 0.3초 짧아졌어요. 다음에는 첫 세트의 리듬을 떠올려 보세요.</div>`),'summary',cta('rep:1','2회 다시 보기','play'))
+}
+
+
+function saveView(sc){
+ const linkedView=sc==='saved',failure=sc==='failed';
+ const title=variant.startsWith('직접')?'바벨 프레스':'바벨 '+variant;
+ const rows=[1,2].map(n=>{
+  const txt=`<b class="grow">${n}세트</b><span>40 kg</span><b>3회</b>`;
+  return linkedView?(n===linked?button('summary',txt+`<span class="flag">폼 코치</span>`+icon('next')):'<div>'+txt+'</div>'):button('link:'+n,txt+(linked===n?icon('ok'):''))
+ }).join('');
+ return frame(linkedView?'운동 기록':'세트 연결',content(`<div class="hero stack"><small>오늘 · 오후 6:14</small><h2>${title}</h2><span>2세트 · 총 6회</span></div><h3>${linkedView?'세트':'분석을 추가할 세트'}</h3><div class="card list">${rows}</div>`+
+ (linkedView?`<div class="card stack"><b class="row good">${icon('ok')}${linked}세트에 저장했어요</b><p>${keepVideo?'영상과 분석을 함께 볼 수 있어요.':'분석 결과만 남겼어요.'}</p>${secondary('summary','세트 요약 보기')}</div>`:
+ `<div class="card list">${button('video','<span class="grow">영상도 보관</span>'+(keepVideo?icon('ok'):'끔'))}</div><small>${keepVideo?'이 기기에 영상과 분석 결과를 함께 보관해요.':'분석 결과만 저장해요. 저장 후에는 이 기록에서 영상을 재생할 수 없어요.'}</small>${failure?'<div class="hero stack"><b class="caution">운동 기록을 저장하지 못했어요</b><small>선택한 세트와 분석 내용은 그대로예요.</small></div>':''}`)),linkedView?'entry':'summary',linkedView?cta('entry','완료'):cta('persist',failure?'다시 시도':'선택한 세트에 저장'),'',linkedView)
+}
+function watchView(sc){
+ const waiting=sc==='pair',off=sc==='offline';
+ return frame('Watch에서 시작',content(`<div class="watch"><div class="between"><span style="color:#c6fa65">운동</span><b>6:14</b></div>
+ <b>바벨 푸시 프레스</b><span>2세트 · 40 kg</span><span style="color:#c6fa65;font-size:13px">${waiting?'iPhone 응답 대기':off?'연결 끊김':'세트 준비'}</span>
+ ${button(waiting?'watch':'pair',waiting?'요청 취소':off?'다시 연결':'폼 코치 시작')}</div>
+ <section class="hero stack"><small>iPhone</small><h2>${waiting?'카메라를 열까요?':off?'Watch 응답이 없어요':'Watch에서 폼 코치를 시작하세요'}</h2><p>${waiting?'측면에 iPhone을 놓고 한 세트를 촬영해요.':off?'iPhone만으로도 촬영할 수 있어요.':'촬영과 반복별 분석은 iPhone에서 진행해요.'}</p></section>`),'camera',waiting?cta('connect','카메라 열기','camera'):secondary('camera','iPhone에서만 촬영'))
+}
+function info(sc){
+ const working=sc==='analysis',none=sc==='empty';
+ return frame(working?'분석 중':'영상 확인',content(video(.58,0)+`<section class="hero stack"><h2>${working?'반복을 나누고 있어요':none?'완료된 반복이 없어요':'영상을 분석하지 못했어요'}</h2>${working?'<progress id="progress" value="0" max="100"></progress><small id="pct">관절 위치 확인 중</small>':none?'<p>바벨을 올리고 내리는 동작 전체가 들어오게 촬영해 주세요.</p>':'<p>같은 영상으로 다시 시도하거나 다른 영상을 선택하세요.</p>'}</section>`),origin,working?secondary(origin,'분석 취소'):secondary('album','다른 영상')+cta(none?'camera':'analysis',none?'다시 촬영':'다시 시도'),'',true)
+}
+function screen(sc){
+ switch(sc){
+ case 'entry':return entry();
+ case 'picker':case 'cancel':return sheet(sc);
+ case 'camera':case 'record':case 'occluded':case 'denied':return camera(sc);
+ case 'album':return album();
+ case 'short':return frame('녹화 확인',content(video(.58,0)+'<section class="hero stack"><h2>'+Math.floor(elapsed/3)+'회 녹화됨</h2><p>이 시안은 한 세트 3회로 구성돼요. 남은 반복을 마치면 세트 요약을 볼 수 있어요.</p></section>'),'camera',secondary('discard','다시 촬영')+cta('resume','이어서 녹화'));
+ case 'analysis':case 'empty':case 'error':return info(sc);
+ case 'variant':case 'uncertain':return variantView();
+ case 'replay':return replay();
+ case 'path':return pathView();
+ case 'compare':return comparison();
+ case 'save':case 'failed':case 'saved':return saveView(sc);
+ case 'watch':case 'pair':case 'offline':return watchView(sc);
+ default:return summary();
+ }
+}
+const refs={H01:'Wellness',P02:'실시간 분석 · 카메라 없음',P03:'운동 선택',W27:'운동 기록'};
+const pairs={H01:'entry',P02:'camera',P03:'picker',W27:'saved'};
+function figure(sc,n=''){
+ return `<figure data-scene="${sc}"><figcaption class="between"><span><span class="accent">${n||'시안'}</span>${scenes[sc]}</span>${layout==='board'?button('focus:'+sc,icon('expand'),'','크게 보기'):''}</figcaption><div class="device ${['camera','record','denied','occluded'].includes(sc)?'black':''}">${screen(sc)}</div></figure>`;
+}
+function setup(sc){
+ rep=1;pos=.58;elapsed=4.32;origin='camera';editing=false;watch=false;menu=true;clip=0;
+ selected='프레스 자동 감지';calibrated=sc!=='uncalibrated';partial=sc==='partial'||sc==='occluded';unsure=sc==='uncertain';variant=unsure?'직접 분류하지 않음':'푸시 프레스';
+ keepVideo=true;saved=sc==='saved';linked=2;overlay=trace=true;
+}
+function tools(){
+ $('#settings').innerHTML=tabs('theme',{dune:'DUNE',ocean:'OCEAN'},root.dataset.theme)+tabs('mode',{light:icon('sun')+' 밝게',dark:icon('moon')+' 어둡게'},root.dataset.mode)+round('reset','undo','초기화');
+ $('#tools').innerHTML=tabs('view',{board:'모아보기',phone:'iPhone',wide:'넓은 화면',before:'기존과 비교'},layout)+
+ `<div class="cluster">${button('scene:entry','처음부터','tool')}${button('scene:watch',icon('watch')+' Watch','tool')}<select id="scene" aria-label="화면 선택"><option value="">화면 선택</option>${Object.entries(groups).map(([name,list])=>`<optgroup label="${name}">${Object.entries(list).map(([id,label])=>`<option value="${id}" ${layout!=='board'&&scene===id?'selected':''}>${label}</option>`).join('')}</optgroup>`).join('')}</select></div>`;
+}
+function render(){
+ stop();clearInterval(timer);tools();
+ const main=$('#main');
+ main.className=layout==='board'?'board':layout==='before'?'compare':'focus '+layout;
+ const id=Object.keys(pairs).find(k=>pairs[k]===scene)||(['save','summary','replay','failed'].includes(scene)?'W27':'P02');
+ const side=`<aside>${Object.entries(groups).map(([g,list])=>`<h3>${g}</h3>${Object.entries(list).map(([k,v])=>button('scene:'+k,v,'','','aria-pressed="'+(scene===k)+'"')).join('')}`).join('')}</aside>`;
+ main.innerHTML=layout==='board'?figure('record','01')+figure('summary','02')+figure('replay','03'):layout==='before'?`<figure><figcaption><span class="accent">기존 앱 캡처</span>${id} · ${refs[id]}</figcaption><img class="ref" src="../phone-design-map/actual/regular/images/${id}.png" alt="기존 앱의 ${refs[id]}"></figure>`+figure(scene)+`<aside style="display:flex"><h3>비교할 화면</h3>${Object.entries(refs).map(([key,label])=>button('before:'+key,key+' · '+label,'','','aria-pressed="'+(key===id)+'"')).join('')}<small>기존 P02는 카메라를 쓸 수 없는 상태의 캡처예요. 시안의 촬영 장면은 합성 예시예요.</small></aside>`:side+figure(scene);
+ if(layout==='board')return;
+ if(scene==='analysis'){
+  const began=performance.now();
+  timer=setInterval(()=>{const pct=Math.min(100,Math.ceil((performance.now()-began)/25));$('#progress').value=pct;$('#pct').textContent=(pct<44?'관절 위치 확인':pct<80?'반복 구간 구분':'운동 종류 확인')+' · '+pct+'%';if(pct>=100)go('variant')},100);
+ }
+ if(scene==='record'||scene==='occluded'){
+  let started=performance.now()-elapsed*1000;
+  timer=setInterval(()=>{
+   elapsed=(performance.now()-started)/1000;
+   if(elapsed>=9){finish();return}
+   const t=elapsed%3,r=Math.floor(elapsed/3);
+   $('.rig').innerHTML=athlete(t,r,scene==='occluded',true,true);
+   $('#timer').textContent='00:0'+Math.floor(elapsed);
+   if($('#count')){$('#count').textContent=(r+1)+'회';$('#nowPhase').textContent=phase(t,r);$('#last').textContent=r?scores[r-1]:'—'}
+  },40)
+ }
+}
+function go(sc){scene=sc;render()}
+function stop(){playing=false;clearInterval(animation)}
+function update(){
+ const rig=$('[data-scene="replay"] .rig');
+ if(!rig)return;
+ rig.innerHTML=athlete(pos,rep,isMissing(rep));$('#time').textContent=sec(pos)+' / 3초';$('#scrub').value=pos;$('#phase').textContent=phase(pos);
+ const b=$('[data-action="play"]');b.innerHTML=icon(playing?'pause':'play');b.title=playing?'일시정지':'재생';b.setAttribute('aria-label',b.title)
+}
+function play(){
+ if(playing){stop();update();return}
+ if(pos>=duration)pos=0;
+ playing=true;let last=performance.now();
+ function tick(){const now=performance.now();pos=Math.min(duration,pos+(now-last)*rate/1000);last=now;if(pos>=duration)stop();update()}
+ animation=setInterval(tick,1000/30);update();
+}
+function finish(){
+ origin='camera';saved=false;editing=false;unsure=false;calibrated=true;
+ if(elapsed<3){go('empty');return}
+ if(elapsed<9){go('short');return}
+ variant=selected==='프레스 자동 감지'?'푸시 프레스':selected;
+ go('analysis')
+}
+function jumpTo(sc){
+ if(!Object.hasOwn(scenes,sc))return;
+ if(layout==='board'||layout==='before')layout='phone';
+ setup(sc);go(sc)
+}
+document.addEventListener('change',e=>{if(e.target.id==='scene')jumpTo(e.target.value)});
+document.addEventListener('input',e=>{if(e.target.id==='scrub'){stop();pos=+e.target.value;update()}});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-action]');if(!b)return;
+ const [a,k]=b.dataset.action.split(':'),src=b.closest('figure')?.dataset.scene;
+ if(src&&layout==='board'&&!['play','rate','prev','next','overlay','trace','jump'].includes(a)){layout='phone';scene=src}
+ switch(a){
+ case 'reset':setup('summary');voice=true;front=false;rate=1;layout='board';go('summary');return;
+ case 'mode':case 'theme':root.dataset[a]=k;render();return;
+ case 'view':layout=k;if(k==='board'){setup('summary');scene='summary'}if(k==='before'&&!Object.values(pairs).includes(scene)){scene='camera';setup(scene)}render();return;
+ case 'before':setup(pairs[k]);go(pairs[k]);return;
+ case 'scene':jumpTo(k);return;
+ case 'focus':layout='phone';go(k);return;
+ case 'menu':menu=!menu;break;
+ case 'exercise':selected=['프레스 자동 감지','오버헤드 프레스','푸시 프레스'][k];go('camera');return;
+ case 'start':elapsed=0;partial=false;go('record');return;
+ case 'resume':go('record');return;
+ case 'occluded':partial=true;go('occluded');return;
+ case 'discard':partial=false;elapsed=0;go('camera');return;
+ case 'finish':finish();return;
+ case 'voice':voice=!voice;break;
+ case 'flip':front=!front;break;
+ case 'clip':clip=+k;break;
+ case 'import':origin='album';editing=false;calibrated=false;saved=false;partial=!!clip;unsure=false;variant='푸시 프레스';go('analysis');return;
+ case 'connect':watch=true;go('camera');return;
+ case 'edit':editing=true;go('variant');return;
+ case 'variant':variant=['푸시 프레스','오버헤드 프레스','직접 분류하지 않음'][k];break;
+ case 'confirm':editing=false;go('summary');return;
+ case 'rep':rep=+k;pos=[.58,2.01,1.32][rep];if(isMissing(rep))pos=1.32;go('replay');return;
+ case 'jump':stop();pos=+k;update();b.closest('.scroll').scrollTop=0;return;
+ case 'play':play();return;
+ case 'rate':rate=rate===1?.5:rate===.5?.25:1;b.textContent=rate+'×';return;
+ case 'prev':case 'next':stop();pos=Math.min(3,Math.max(0,pos+(a==='prev'?-1:1)/30));update();return;
+ case 'overlay':case 'trace':if(a==='overlay')overlay=!overlay;else trace=!trace;update();b.title=(a==='overlay'?'관절선':'경로')+((a==='overlay'?overlay:trace)?' 숨기기':' 보기');b.setAttribute('aria-label',b.title);return;
+ case 'link':linked=+k;break;
+ case 'video':keepVideo=!keepVideo;break;
+ case 'persist':saved=true;go('saved');return;
+ default:go(a);return;
+ }
+ render()
+});
+setup(scene);render();
+</script>
+</html>
