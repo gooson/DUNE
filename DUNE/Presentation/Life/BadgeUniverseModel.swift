@@ -63,7 +63,7 @@ final class BadgeUniverseModel {
     }
 
     private static func requiresUnrecordedSource(_ series: String) -> Bool {
-        series.hasSuffix(".notes") || series.contains(".rounds") || series == "all.recovery" ||
+        series.contains(".rounds") || series == "all.recovery" ||
             series == "life.habit-total" || series == "life.habit-days" || series.hasPrefix("life.habit.") ||
             series == "life.habit-variety" || series == "sleep.stages-data" || series == "sleep.efficiency" ||
             series == "sleep.efficiency-days" || series == "sleep.regularity" || series == "sleep.regularity-days"
@@ -108,22 +108,14 @@ final class BadgeUniverseModel {
             legacyBadges = Dictionary(PersonalRecordStore.shared.collectionBadges().map { ($0.id, $0) },
                                       uniquingKeysWith: { first, _ in first })
             // Both adapters read only. Main actor access to SwiftData models stays inside their loaders.
-            async let workout = BadgeUniverseWorkoutEvidence.load(context: context, canLoadHealthKitData: canLoad,
+            let workout = await BadgeUniverseWorkoutEvidence.load(context: context, canLoadHealthKitData: canLoad,
                                                                     now: now, calendar: calendar)
-            async let health = BadgeUniverseHealthEvidence.load(context: context, canLoadHealthKitData: canLoad,
+            let health = await BadgeUniverseHealthEvidence.load(context: context, canLoadHealthKitData: canLoad,
                                                                   now: now, calendar: calendar)
-            let legacy = legacyEvidence()
-            let evidence = await workout + health + legacy
+            let evidence = workout + health + legacyEvidence()
             let result = try await store.update(definitions: definitions, evidence: evidence, now: now, calendar: calendar)
             awards = result.awards
             best = result.best
-            let collectionEvidence = Self.collectionEvidence(definitions: definitions, awards: awards)
-            if !collectionEvidence.isEmpty {
-                let result = try await store.update(definitions: definitions, evidence: collectionEvidence,
-                                                    now: now, calendar: calendar)
-                awards = result.awards
-                best = result.best
-            }
         } catch {
             refreshFailed = true
             AppLogger.data.error("Could not update badge collection")
@@ -151,17 +143,4 @@ final class BadgeUniverseModel {
         }
     }
 
-    private static func collectionEvidence(definitions: [BadgeUniverseDefinition], awards: [String: BadgeUniverseAward]) -> [BadgeUniverseEvidence] {
-        let collectionByID = Dictionary(definitions.map { ($0.id, $0.collection) }, uniquingKeysWith: { first, _ in first })
-        let ordered = awards.values.sorted { a, b in
-            a.earnedAt == b.earnedAt ? a.id < b.id : a.earnedAt < b.earnedAt
-        }
-        var earned = Set<String>()
-        return ordered.compactMap { award in
-            guard let collection = collectionByID[award.badgeID], !award.badgeID.hasPrefix("mix.collection-families."),
-                  earned.insert(collection).inserted else { return nil }
-            return BadgeUniverseEvidence(series: "mix.collection-families", date: award.earnedAt,
-                                         value: Double(earned.count), sourceID: award.id)
-        }
-    }
 }

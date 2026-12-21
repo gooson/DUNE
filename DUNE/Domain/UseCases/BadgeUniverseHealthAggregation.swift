@@ -11,7 +11,7 @@ enum BadgeUniverseHealthAggregation {
 
     /// The first observed hour of a closed local date is the fixed daily observation.
     /// Missing components remain missing, even when a later hour has a higher score.
-    static func scores(_ observations: [ScoreObservation], now: Date, calendar: Calendar) -> [BadgeUniverseEvidence] {
+    static func scores(_ observations: [ScoreObservation], sleepFallback: [ScoreObservation] = [], now: Date, calendar: Calendar) -> [BadgeUniverseEvidence] {
         let today = calendar.startOfDay(for: now)
         let ordered = observations.filter { $0.date < today && $0.updatedAt <= now }.sorted {
             if $0.date != $1.date { return $0.date < $1.date }
@@ -19,13 +19,29 @@ enum BadgeUniverseHealthAggregation {
             return $0.sourceID < $1.sourceID
         }
         var seen = Set<Date>()
-        let daily = ordered.filter { seen.insert(calendar.startOfDay(for: $0.date)).inserted }
+        var daily = ordered.filter { seen.insert(calendar.startOfDay(for: $0.date)).inserted }
+        for fallback in sleepFallback where fallback.date < today && fallback.updatedAt <= now {
+            let day = calendar.startOfDay(for: fallback.date)
+            if let index = daily.firstIndex(where: { calendar.isDate($0.date, inSameDayAs: day) }) {
+                let existing = daily[index]
+                if existing.scores["sleep"] == nil, let score = fallback.scores["sleep"] {
+                    var values = existing.scores
+                    values["sleep"] = score
+                    daily[index] = .init(date: max(existing.date, fallback.date), updatedAt: existing.updatedAt,
+                                        scores: values, sourceID: existing.sourceID + ":" + fallback.sourceID)
+                }
+            } else if seen.insert(day).inserted { daily.append(fallback) }
+        }
+        daily.sort { $0.date < $1.date }
         var result: [BadgeUniverseEvidence] = []
         var validDates: [String: Set<Date>] = [:]
         for family in ["sleep", "condition", "readiness", "wellness"] {
             let points = daily.compactMap { observation -> BadgeUniverseEvidence? in
                 guard let value = observation.scores[family], value.isFinite, (0...100).contains(value) else { return nil }
-                return .init(series: "\(family).score", date: observation.date, value: value, sourceID: observation.sourceID)
+                // A synced historical row can be updated later; retain its original local record date.
+                let measuredAt = calendar.isDate(observation.updatedAt, inSameDayAs: observation.date)
+                    ? max(observation.date, observation.updatedAt) : observation.date
+                return .init(series: "\(family).score", date: measuredAt, value: value, sourceID: observation.sourceID)
             }
             result += points
             result += countDays(points, series: "\(family).valid-days", calendar: calendar)
@@ -63,6 +79,66 @@ enum BadgeUniverseHealthAggregation {
         }.map { BadgeUniverseEvidence(series: "", date: $0.date, value: 1, sourceID: $0.sourceID) }
         result += countDays(allFour, series: "mix.four-pillars", calendar: calendar)
         return result
+    }
+
+    struct SleepObservation: Sendable {
+        let day: Date
+        let stages: [SleepStage]
+        let isComplete: Bool
+    }
+
+    static func sleep(_ observations: [SleepObservation], now: Date, calendar: Calendar)
+        -> (evidence: [BadgeUniverseEvidence], scores: [ScoreObservation]) {
+        var evidence: [BadgeUniverseEvidence] = []
+        var scores: [ScoreObservation] = []
+        var stageDays: [BadgeUniverseEvidence] = []
+        var efficientDays: [BadgeUniverseEvidence] = []
+        var regularDays: [BadgeUniverseEvidence] = []
+        var nights: [(day: Date, stages: [SleepStage])] = []
+        var seen = Set<Date>()
+        for observation in observations.sorted(by: { $0.day < $1.day }) {
+            let day = calendar.startOfDay(for: observation.day)
+            guard observation.isComplete, day < calendar.startOfDay(for: now),
+                  let night = NightSleepTimeline.primary(stages: observation.stages),
+                  night.end <= now, night.sleepDuration > 0, night.end.timeIntervalSince(night.start) <= 86_400,
+                  seen.insert(day).inserted else { continue }
+            let stages = night.segments.compactMap { segment -> SleepStage? in
+                guard let stage = segment.stage else { return nil }
+                return SleepStage(stage: stage, duration: segment.duration, startDate: segment.start,
+                                  endDate: segment.end, sourceName: segment.sourceName)
+            }
+            let source = "sleep-primary:\(day.timeIntervalSince1970)"
+            let point = BadgeUniverseEvidence(series: "", date: night.end, value: 1, sourceID: source)
+            let kinds = Set(stages.map(\.stage))
+            let hasStages = kinds.contains(.core) && kinds.contains(.deep) && kinds.contains(.rem)
+            if hasStages { stageDays.append(point) }
+            // Missing intervals are not measured wakefulness; do not turn them into
+            // an inflated efficiency or synthesize a score from incomplete staging.
+            guard night.gapDuration == 0 else { continue }
+            nights.append((day, stages))
+            let output = CalculateSleepScoreUseCase().execute(input: .init(stages: stages))
+            if output.efficiency.isFinite, (0...100).contains(output.efficiency) {
+                evidence.append(.init(series: "sleep.efficiency", date: night.end,
+                                      value: output.efficiency, sourceID: source))
+                if output.efficiency >= 90 { efficientDays.append(point) }
+            }
+            if hasStages && !kinds.contains(.unspecified) {
+                scores.append(.init(date: night.end, updatedAt: night.end,
+                                    scores: ["sleep": Double(output.score)], sourceID: source))
+            }
+            guard let start = calendar.date(byAdding: .day, value: -27, to: day) else { continue }
+            let window = nights.filter { $0.day >= start }.map(\.stages)
+            if let regularity = CalculateSleepRegularityUseCase().execute(input: .init(sleepStagesByDay: window, calendar: calendar)),
+               regularity.confidence == .high {
+                evidence.append(.init(series: "sleep.regularity", date: night.end,
+                                      value: Double(regularity.score), sourceID: source))
+                if regularity.score >= 80 { regularDays.append(point) }
+            }
+        }
+        evidence += countDays(stageDays, series: "sleep.stages-data", calendar: calendar)
+        evidence += countDays(efficientDays, series: "sleep.efficiency-days", calendar: calendar)
+        evidence += countDays(regularDays, series: "sleep.regularity-days", calendar: calendar)
+        return (evidence, scores)
     }
 
     static func countDays(_ points: [BadgeUniverseEvidence], series: String, calendar: Calendar,
@@ -168,7 +244,7 @@ enum BadgeUniverseHealthAggregation {
                 let stamp = stop.addingTimeInterval(-0.001)
                 let source = "mindful:\(interval.start.timeIntervalSince1970)"
                 days.append(.init(series: "", date: stamp, value: 1, sourceID: source))
-                result.append(.init(series: "life.mindful-total", date: stop, value: total, sourceID: source))
+                result.append(.init(series: "life.mindful-total", date: stamp, value: total, sourceID: source))
                 cursor = stop
             }
         }

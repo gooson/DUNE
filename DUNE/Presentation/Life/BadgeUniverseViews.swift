@@ -19,10 +19,13 @@ struct BadgeUniverseCollectionView: View {
     private var series: [(String, [BadgeUniverseDefinition])] {
         let filtered = model.definitions.filter { definition in
             (area.isEmpty || definition.collection == area)
-                && (selectedYear == nil || definition.isAnnual)
+                && (selectedYear == nil ? (!definition.isAnnual || !query.isEmpty) : definition.isAnnual)
                 && (query.isEmpty || definition.titleForDisplay.localizedStandardContains(query)
                     || definition.series.localizedStandardContains(query)
-                    || definition.collection.localizedStandardContains(query))
+                    || definition.collection.localizedStandardContains(query)
+                    || definition.collectionForDisplay.localizedStandardContains(query)
+                    || definition.seriesForDisplay.localizedStandardContains(query)
+                    || definition.criterionForDisplay.localizedStandardContains(query))
                 && (status == .all || status.matches(definition, model: model, year: selectedYear))
         }
         let keys = Set(filtered.map(\.series))
@@ -81,7 +84,10 @@ struct BadgeUniverseCollectionView: View {
                 .font(.subheadline).foregroundStyle(.secondary)
             if model.isRefreshing { ProgressView("Updating badges").accessibilityIdentifier("badge-universe-refreshing") }
             if model.refreshFailed { Text("Could not update badges. Pull to refresh.").font(.caption).foregroundStyle(.secondary) }
-            let recent = model.awards.values.sorted { $0.earnedAt > $1.earnedAt }.prefix(3)
+            let recent = model.awards.values.sorted { a, b in
+                if a.earnedAt != b.earnedAt { return a.earnedAt > b.earnedAt }
+                return a.badgeID < b.badgeID
+            }.prefix(3)
             if !recent.isEmpty {
                 Text("Recently Earned").font(.headline)
                 ForEach(Array(recent), id: \.id) { award in
@@ -103,7 +109,10 @@ struct BadgeUniverseCollectionView: View {
                         }
                         .buttonStyle(.plain)
                         .padding(DS.Spacing.sm)
-                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
+                        .background {
+                            RoundedRectangle(cornerRadius: 18).fill(LinearGradient(colors: [theme.accentColor.opacity(0.18), Color.primary.opacity(0.035)], startPoint: .topLeading, endPoint: .bottomTrailing))
+                        }
+                        .overlay(RoundedRectangle(cornerRadius: 18).stroke(theme.accentColor.opacity(0.35), lineWidth: 1))
                         .accessibilityIdentifier("badge-universe-recent-\(definition.id)")
                     }
                 }
@@ -140,7 +149,15 @@ struct BadgeUniverseCollectionView: View {
         VStack(spacing: DS.Spacing.sm) {
             TextField("Search badges", text: $query).textFieldStyle(.roundedBorder)
                 .accessibilityIdentifier("badge-universe-search")
-            HStack {
+            ViewThatFits(in: .horizontal) {
+                HStack { filterPickers }
+                VStack(alignment: .leading, spacing: 8) { filterPickers }
+            }
+            .font(.subheadline)
+        }
+    }
+
+    @ViewBuilder private var filterPickers: some View {
                 Picker("Area", selection: $area) {
                     Text("All Areas").tag("")
                     ForEach(areas, id: \.self) { raw in
@@ -157,9 +174,6 @@ struct BadgeUniverseCollectionView: View {
                     ForEach(years, id: \.self) { Text(String($0)).tag(Optional($0)) }
                 }
                 .accessibilityIdentifier("badge-universe-year")
-            }
-            .font(.subheadline)
-        }
     }
 }
 
@@ -175,6 +189,7 @@ private enum BadgeUniverseStatus: String, CaseIterable, Identifiable {
         case .pending: "Awaiting Evidence"
         }
     }
+    @MainActor
     func matches(_ definition: BadgeUniverseDefinition, model: BadgeUniverseModel, year: Int?) -> Bool {
         let earned = model.isEarned(definition, year: year)
         let best = model.best(for: definition, year: year)
@@ -270,19 +285,51 @@ struct BadgeUniverseDetailView: View {
     let model: BadgeUniverseModel
     let definition: BadgeUniverseDefinition
     let year: Int?
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.appTheme) private var theme
     @State private var includeValues = false
     @State private var sharing: BadgeCollectionShare?
     private var award: BadgeUniverseAward? { model.award(for: definition, year: year) }
     private var best: BadgeUniverseEvidence? { model.best(for: definition, year: year) }
+    private var nextStage: BadgeUniverseDefinition? {
+        let stages = (model.definitionsBySeries[definition.series] ?? []).sorted { definition.lowerIsBetter ? $0.threshold > $1.threshold : $0.threshold < $1.threshold }
+        return stages.first { !model.isEarned($0, year: year) }
+    }
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: DS.Spacing.lg) {
-                VStack(spacing: DS.Spacing.sm) {
-                    BadgeUniverseArtwork(model: model, definition: definition, year: year, unlocked: model.isEarned(definition, year: year)).frame(width: 250, height: 250)
-                    Text(definition.titleForDisplay).font(.title2.bold())
-                    Text(definition.collectionForDisplay).font(.subheadline).foregroundStyle(.secondary)
-                }
-                .frame(maxWidth: .infinity)
+            let layout = sizeClass == .regular && !typeSize.isAccessibilitySize ? AnyLayout(HStackLayout(alignment: .top, spacing: DS.Spacing.xl)) : AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.lg))
+            layout {
+                hero
+                    .frame(maxWidth: sizeClass == .regular && !typeSize.isAccessibilitySize ? 330 : .infinity)
+                records
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .padding(DS.Spacing.lg).frame(maxWidth: 960).frame(maxWidth: .infinity)
+        }
+        .background { DetailWaveBackground() }
+        .navigationTitle(definition.titleForDisplay)
+        .accessibilityIdentifier("badge-universe-detail-\(definition.id)")
+        .sheet(item: $sharing) { snapshot in ShareImageSheet(source: .badges(snapshot), title: snapshot.title) }
+    }
+
+    private var hero: some View {
+        VStack(spacing: DS.Spacing.sm) {
+            BadgeUniverseArtwork(model: model, definition: definition, year: year, unlocked: model.isEarned(definition, year: year))
+                .frame(width: 240, height: 240)
+                .padding(.vertical, DS.Spacing.md)
+            Text(definition.titleForDisplay).font(.title2.bold()).multilineTextAlignment(.center)
+            Text(definition.collectionForDisplay).font(.subheadline).foregroundStyle(.secondary)
+            if let award { Text(award.earnedAt, format: .dateTime.year().month(.abbreviated).day()).font(.caption.weight(.semibold)).foregroundStyle(theme.accentColor) }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(DS.Spacing.lg)
+        .background(RoundedRectangle(cornerRadius: 22).fill(LinearGradient(colors: [theme.accentColor.opacity(0.14), Color.primary.opacity(0.03)], startPoint: .topTrailing, endPoint: .bottomLeading)))
+        .overlay(RoundedRectangle(cornerRadius: 22).stroke(theme.accentColor.opacity(0.35), lineWidth: 1))
+    }
+
+    private var records: some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.lg) {
                 GroupBox("Achievement Record") {
                     VStack(alignment: .leading, spacing: DS.Spacing.md) {
                         if let award {
@@ -309,15 +356,24 @@ struct BadgeUniverseDetailView: View {
                         }
                     }
                 }
-                if award == nil, let best {
+                if let best, let next = nextStage {
                     GroupBox("Next Stage") {
-                        VStack(alignment: .leading) {
-                            ProgressView(value: definition.lowerIsBetter ? min(1, definition.threshold / max(best.value, 0.001)) : min(1, best.value / max(definition.threshold, 0.001)))
-                            Text("\(best.value.formatted()) / \(definition.threshold.formatted()) \(definition.unitForDisplay)")
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(next.titleForDisplay).font(.subheadline.weight(.semibold))
+                            ProgressView(value: next.lowerIsBetter ? min(1, next.threshold / max(best.value, 0.001)) : min(1, best.value / max(next.threshold, 0.001)))
+                            Text("\(best.value.formatted()) / \(next.threshold.formatted()) \(next.unitForDisplay)")
                         }
                     }
                 }
-                GroupBox("How to Earn") { Text(definition.criterionForDisplay).frame(maxWidth: .infinity, alignment: .leading) }
+                GroupBox("How to Earn") {
+                    VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                        Text(definition.criterionForDisplay).frame(maxWidth: .infinity, alignment: .leading)
+                        Text(definition.evidenceForDisplay).font(.caption).foregroundStyle(.secondary)
+                        if definition.series.hasSuffix(".score") {
+                            Text("Daily score badges use the first recorded score after the day closes.").font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                }
                 if award != nil {
                     Toggle("Include values when sharing", isOn: $includeValues)
                         .accessibilityIdentifier("badge-universe-share-values")
@@ -327,13 +383,7 @@ struct BadgeUniverseDetailView: View {
                     .buttonStyle(.borderedProminent)
                     .accessibilityIdentifier("badge-universe-share")
                 }
-            }
-            .padding(DS.Spacing.lg).frame(maxWidth: 720).frame(maxWidth: .infinity)
         }
-        .background { DetailWaveBackground() }
-        .navigationTitle(definition.titleForDisplay)
-        .accessibilityIdentifier("badge-universe-detail-\(definition.id)")
-        .sheet(item: $sharing) { snapshot in ShareImageSheet(source: .badges(snapshot), title: snapshot.title) }
     }
 }
 

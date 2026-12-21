@@ -92,7 +92,11 @@ struct BadgeCollectionShare: Identifiable {
                 return (.workout(artworkBadge), metric)
             case .seasonal: return (item, nil)
             case .universe(let definition, let award, let best, let includesValues):
-                return (item, BadgeShareMetric(definition: definition, award: award, best: best, includesValues: includesValues))
+                guard award.badgeID == definition.id, definition.qualifies(award.value) else { return nil }
+                let metric = BadgeShareMetric(definition: definition, award: award, best: best, includesValues: includesValues)
+                let displayAward = BadgeUniverseAward(id: award.id, badgeID: award.badgeID, year: award.year, earnedAt: award.earnedAt,
+                    value: award.value, sourceID: "", ruleVersion: award.ruleVersion, artworkVersion: award.artworkVersion)
+                return (.universe(definition, displayAward, nil, false), metric)
             }
         }
         let sorted = earned.enumerated().sorted { lhs, rhs in

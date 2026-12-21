@@ -1,4 +1,5 @@
 import Foundation
+import HealthKit
 import Testing
 @testable import DUNE
 
@@ -108,4 +109,96 @@ struct BadgeUniverseHealthEvidenceTests {
         let result = scores([complete, observation(2, value: 90)])
         #expect(result.filter { $0.series == "mix.four-pillars" }.map(\.value) == [1])
     }
+    private func stagedNight(_ day: Int) -> [SleepStage] {
+        let start = date(day, hour: 0)
+        let parts: [(SleepStage.Stage, Double, Double)] = [(.core, 0, 4), (.deep, 4, 5), (.awake, 5, 5.5), (.rem, 5.5, 7.5)]
+        return parts.map { stage, from, to in
+            SleepStage(stage: stage, duration: (to - from) * 3600,
+                       startDate: start.addingTimeInterval(from * 3600), endDate: start.addingTimeInterval(to * 3600))
+        }
+    }
+
+    @Test("Historical sleep uses only the primary episode and preserves measured awakening")
+    func primarySleep() {
+        let night = stagedNight(1)
+        let nap = SleepStage(stage: .core, duration: 1800, startDate: date(1, hour: 14),
+                             endDate: date(1, hour: 14).addingTimeInterval(1800))
+        let result = BadgeUniverseHealthAggregation.sleep([.init(day: date(1), stages: night + [nap], isComplete: true)],
+                                                          now: date(3), calendar: calendar)
+        #expect(result.scores.count == 1)
+        #expect(result.evidence.contains { $0.series == "sleep.stages-data" })
+        let efficiency = result.evidence.first { $0.series == "sleep.efficiency" }?.value
+        #expect(efficiency.map { abs($0 - 100 * 7 / 7.5) < 0.001 } == true)
+    }
+
+    @Test("Missing sleep stages, measurement gaps and access truncation never produce a raw score")
+    func incompleteSleep() {
+        let full = stagedNight(1)
+        let unspecified = full.map { SleepStage(stage: .unspecified, duration: $0.duration, startDate: $0.startDate, endDate: $0.endDate) }
+        for (stages, complete) in [(unspecified, true), (Array(full.prefix(1)), true),
+                                  (full.filter { $0.stage != .awake }, true), (full, false)] {
+            let result = BadgeUniverseHealthAggregation.sleep([.init(day: date(1), stages: stages, isComplete: complete)],
+                                                              now: date(3), calendar: calendar)
+            #expect(result.scores.isEmpty)
+        }
+        let gapped = BadgeUniverseHealthAggregation.sleep([
+            .init(day: date(1), stages: full.filter { $0.stage != .awake }, isComplete: true)
+        ], now: date(3), calendar: calendar)
+        #expect(!gapped.evidence.contains { $0.series == "sleep.efficiency" })
+    }
+
+    @Test("A recorded sleep score takes precedence over recomputed raw-stage fallback")
+    func recordedSleepWins() {
+        let fallback = observation(1, value: 99, family: "sleep")
+        let recorded = observation(1, value: 42, family: "sleep")
+        let result = BadgeUniverseHealthAggregation.scores([recorded], sleepFallback: [fallback], now: date(3), calendar: calendar)
+        #expect(result.first { $0.series == "sleep.score" }?.value == 42)
+        let missing = BadgeUniverseHealthAggregation.scores([observation(1, value: 80)], sleepFallback: [fallback], now: date(3), calendar: calendar)
+        #expect(missing.first { $0.series == "sleep.score" }?.value == 99)
+        #expect(missing.first { $0.series == "condition.score" }?.value == 80)
+    }
+
+    @Test("Regularity requires fourteen complete primary nights within twenty-eight days")
+    func regularityConfidence() {
+        let observations = (1...14).map {
+            BadgeUniverseHealthAggregation.SleepObservation(day: date($0), stages: stagedNight($0), isComplete: true)
+        }
+        let insufficient = BadgeUniverseHealthAggregation.sleep(Array(observations.prefix(13)), now: date(20), calendar: calendar)
+        #expect(!insufficient.evidence.contains { $0.series == "sleep.regularity" })
+        let enough = BadgeUniverseHealthAggregation.sleep(observations, now: date(20), calendar: calendar)
+        #expect(enough.evidence.filter { $0.series == "sleep.regularity" }.map(\.value) == [100])
+        #expect(enough.evidence.first { $0.series == "sleep.regularity-days" }?.value == 1)
+    }
+
+    @Test("Shared sleep replay retains awake stages and flags a clipped read boundary")
+    func sleepReplayBoundary() throws {
+        let samples = stagedNight(1).map { stage in
+            let value: HKCategoryValueSleepAnalysis
+            switch stage.stage {
+            case .core: value = .asleepCore
+            case .deep: value = .asleepDeep
+            case .rem: value = .asleepREM
+            case .awake: value = .awake
+            case .unspecified: value = .asleepUnspecified
+            }
+            return HKCategorySample(type: HKCategoryType(.sleepAnalysis), value: value.rawValue,
+                                    start: stage.startDate, end: stage.endDate)
+        }
+        let service = SleepQueryService(manager: .shared)
+        let start = date(1, hour: 0)
+        let end = date(2, hour: 0)
+        let full = try service.sourceStageDays(from: samples, start: start, end: end, calendar: calendar)
+        let legacy = try service.vitalSourceDays(from: samples, start: start, end: end, calendar: calendar)
+        #expect(full.map(\.source) == legacy)
+        #expect(full.first?.isComplete == true)
+        #expect(full.first?.stages.contains { $0.stage == .awake } == true)
+        let clipped = try service.sourceStageDays(from: samples, start: start, end: end,
+                                                  calendar: calendar, limitedStart: date(1, hour: 2))
+        #expect(clipped.first?.isComplete == false)
+        let derived = BadgeUniverseHealthAggregation.sleep(clipped.map {
+            .init(day: $0.source.day, stages: $0.stages, isComplete: $0.isComplete)
+        }, now: date(3), calendar: calendar)
+        #expect(derived.scores.isEmpty)
+    }
+
 }

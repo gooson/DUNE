@@ -77,8 +77,10 @@ enum BadgeUniverseWorkoutEvidence {
             for day in days.sorted(by: { $0.date < $1.date }) where day.sum.isFinite && day.sum > 0 && day.date <= now {
                 total += day.sum
                 let source = "steps-\(day.date.timeIntervalSince1970)"
-                result.append(.init(series: "all.daily-steps", date: day.date, value: day.sum, sourceID: source))
-                result.append(.init(series: "all.total-steps", date: day.date, value: total, sourceID: source))
+                guard let interval = calendar.dateInterval(of: .day, for: day.date) else { continue }
+                let observedAt = min(now, interval.end.addingTimeInterval(-0.001))
+                result.append(.init(series: "all.daily-steps", date: observedAt, value: day.sum, sourceID: source))
+                result.append(.init(series: "all.total-steps", date: observedAt, value: total, sourceID: source))
             }
             return result
         } catch {

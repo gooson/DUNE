@@ -15,7 +15,7 @@ enum BadgeUniverseEvaluator {
 
     static func evaluate(definitions: [BadgeUniverseDefinition], evidence: [BadgeUniverseEvidence],
                          previous: Result = .init(), now: Date, calendar: Calendar) -> Result {
-        var result = previous
+        var result = Result(awards: previous.awards, best: [:])
         let grouped = Dictionary(grouping: definitions.filter { !$0.isLegacyDefinition }, by: \.series)
         // Source adapters produce deterministic cumulative values. A later sync may introduce older evidence.
         let observations = evidence.filter {
@@ -26,13 +26,7 @@ enum BadgeUniverseEvaluator {
             if a.series != b.series { return a.series < b.series }
             return a.sourceID < b.sourceID
         }
-        // Recompute the visible best for each refreshed series; durable awards keep their
-        // original evidence even when a workout is later removed.
-        for entry in observations {
-            guard let first = grouped[entry.series]?.first else { continue }
-            let year = first.isAnnual ? calendar.component(.year, from: entry.date) : nil
-            result.best.removeValue(forKey: seriesKey(first, year: year))
-        }
+        // Current best is reconstructed from this refresh, while the durable award ledger stays additive.
         for entry in observations {
             guard let tiers = grouped[entry.series], let first = tiers.first else { continue }
             let year = first.isAnnual ? calendar.component(.year, from: entry.date) : nil
@@ -51,6 +45,22 @@ enum BadgeUniverseEvaluator {
                 if let existing = result.awards[id], existing.earnedAt <= entry.date { continue }
                 result.awards[id] = BadgeUniverseAward(id: id, badgeID: tier.id, year: year,
                     earnedAt: entry.date, value: entry.value, sourceID: entry.sourceID)
+            }
+        }
+        if let tiers = grouped["mix.collection-families"] {
+            let collectionByID = Dictionary(definitions.map { ($0.id, $0.collection) }, uniquingKeysWith: { first, _ in first })
+            let ordered = result.awards.values.sorted { a, b in a.earnedAt == b.earnedAt ? a.id < b.id : a.earnedAt < b.earnedAt }
+            var collections = Set<String>()
+            for award in ordered where !award.badgeID.hasPrefix("mix.collection-families.") {
+                guard let collection = collectionByID[award.badgeID], collections.insert(collection).inserted else { continue }
+                let value = Double(collections.count)
+                let evidence = BadgeUniverseEvidence(series: "mix.collection-families", date: award.earnedAt, value: value, sourceID: award.id)
+                result.best[evidence.series] = evidence
+                for tier in tiers where tier.qualifies(value) {
+                    if let existing = result.awards[tier.id], existing.earnedAt <= evidence.date { continue }
+                    result.awards[tier.id] = BadgeUniverseAward(id: tier.id, badgeID: tier.id, year: nil,
+                        earnedAt: evidence.date, value: value, sourceID: evidence.sourceID)
+                }
             }
         }
         return result

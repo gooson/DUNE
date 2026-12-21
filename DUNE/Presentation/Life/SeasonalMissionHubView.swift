@@ -173,10 +173,11 @@ struct SeasonalMissionHubView: View {
                 return .universe(definition, award, nil, false)
             }
             let represented = Set(universe.awards.values.compactMap { byID[$0.badgeID]?.legacyKey }.filter { !$0.isEmpty })
-            items = workout.filter { item in
+            let original = workout.filter { item in
                 if case .workout(let badge) = item { return !represented.contains(badge.id) }
                 return true
-            } + seasonal + modern
+            } + seasonal
+            items = collectionScope == .universe ? modern : original + modern
             title = String(localized: "Badge Collection")
         case .workout:
             items = workout

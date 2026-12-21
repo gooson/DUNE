@@ -395,11 +395,22 @@ struct SleepQueryService: SleepQuerying, Sendable {
         }
     }
 
+    struct SourceStageDay: Sendable {
+        let source: VitalSourceDay
+        let stages: [SleepStage]
+        /// False when the access/query boundary can truncate this noon-anchored night.
+        let isComplete: Bool
+    }
+
     func fetchVitalSourceDays(
-        start: Date,
-        end: Date,
-        calendar: Calendar = .current
+        start: Date, end: Date, calendar: Calendar = .current
     ) async throws -> [VitalSourceDay] {
+        try await fetchSourceStageDays(start: start, end: end, calendar: calendar).map(\.source)
+    }
+
+    func fetchSourceStageDays(
+        start: Date, end: Date, calendar: Calendar = .current
+    ) async throws -> [SourceStageDay] {
         guard manager.isAvailable, start < end else { return [] }
         try await manager.ensureNotDenied(for: HKCategoryType(.sleepAnalysis))
         // Include the preceding wake day so a continuation after noon is not
@@ -423,24 +434,30 @@ struct SleepQueryService: SleepQuerying, Sendable {
             sortDescriptors: [SortDescriptor(\.startDate, order: .forward)]
         )
         let samples = try await manager.execute(descriptor)
-        return try vitalSourceDays(
+        return try sourceStageDays(
             from: samples, start: start, end: end, calendar: calendar, limitedStart: limitedStart
         )
     }
 
-    /// Processes source evidence without changing existing sleep-history consumers.
+    /// Existing source consumers keep the identical adoption/overlap result.
     func vitalSourceDays(
-        from samples: [HKCategorySample],
-        start: Date,
-        end: Date,
-        calendar: Calendar,
-        limitedStart: Date? = nil
+        from samples: [HKCategorySample], start: Date, end: Date,
+        calendar: Calendar, limitedStart: Date? = nil
     ) throws -> [VitalSourceDay] {
+        try sourceStageDays(from: samples, start: start, end: end,
+                            calendar: calendar, limitedStart: limitedStart).map(\.source)
+    }
+
+    /// Shared replay exposes retained awake stages as well as source evidence.
+    func sourceStageDays(
+        from samples: [HKCategorySample], start: Date, end: Date,
+        calendar: Calendar, limitedStart: Date? = nil
+    ) throws -> [SourceStageDay] {
         let contextStart = calendar.date(byAdding: .day, value: -1, to: start) ?? start
         let days = Self.sleepHistoryDays(start: contextStart, end: end, calendar: calendar)
         let orderedSamples = samples.sorted { $0.startDate < $1.startDate }
         var consumedThrough: Date?
-        var readings: [VitalSourceDay] = []
+        var readings: [SourceStageDay] = []
         for date in days {
             try Task.checkCancellation()
             guard let window = Self.sleepQueryWindow(for: date, calendar: calendar) else { continue }
@@ -495,13 +512,15 @@ struct SleepQueryService: SleepQuerying, Sendable {
             }
             let totalMinutes = stages.reduce(0.0) { $0 + $1.duration / 60 }
             guard totalMinutes.isFinite, totalMinutes > 0, totalMinutes <= 1_440 else { continue }
-            readings.append(VitalSourceDay(
+            readings.append(SourceStageDay(source: VitalSourceDay(
                 day: date,
                 value: totalMinutes,
                 measuredAt: stages.map(\.endDate).max() ?? date,
                 adopted: adopted.sorted { $0.start < $1.start },
                 overlaps: overlaps.sorted { $0.start < $1.start }
-            ))
+            ), stages: retainedStages.map(\.stage),
+                isComplete: (limitedStart.map { $0 <= window.start } ?? true)
+                    && end >= window.extendedEnd))
         }
         return readings
     }

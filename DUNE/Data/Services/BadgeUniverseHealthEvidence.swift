@@ -14,7 +14,8 @@ enum BadgeUniverseHealthEvidence {
                          "wellness": snapshot.wellnessScore, "sleep": snapshot.sleepScore].compactMapValues { $0 },
                 sourceID: "snapshot:\(snapshot.date.timeIntervalSince1970):\(snapshot.createdAt.timeIntervalSince1970)")
         }
-        var result = Aggregation.scores(observations, now: now, calendar: calendar)
+        var result: [BadgeUniverseEvidence] = []
+        var sleepFallback: [Aggregation.ScoreObservation] = []
 #if os(iOS)
         if let ledger = IntakePhoneStore.shared.badgeEvidenceLedger {
             result += Aggregation.intake(ledger, now: now, calendar: calendar)
@@ -47,7 +48,16 @@ enum BadgeUniverseHealthEvidence {
             async let quantities = quantityHistory(now: now, calendar: calendar)
             async let sleep = sleepHistory(now: now, calendar: calendar)
             async let mindful = mindfulHistory(now: now)
-            let (measurements, sleepPoints, intervals) = await (quantities, sleep, mindful)
+            let (measurements, sleepDays, intervals) = await (quantities, sleep, mindful)
+            let sleepPoints = sleepDays.map { day in
+                BadgeUniverseEvidence(series: "", date: day.source.measuredAt, value: 1,
+                                      sourceID: "sleep:\(day.source.day.timeIntervalSince1970)")
+            }
+            let sleepResult = Aggregation.sleep(sleepDays.map {
+                .init(day: $0.source.day, stages: $0.stages, isComplete: $0.isComplete)
+            }, now: now, calendar: calendar)
+            result += sleepResult.evidence
+            sleepFallback = sleepResult.scores
             for (series, points) in measurements {
                 if series.hasPrefix("body.") { bodyPoints[series, default: []] += points }
                 else if series.hasPrefix("wellness.coverage.") {
@@ -67,6 +77,7 @@ enum BadgeUniverseHealthEvidence {
         for (series, points) in bodyPoints {
             result += Aggregation.countDays(points, series: series, calendar: calendar, weekly: true)
         }
+        result += Aggregation.scores(observations, sleepFallback: sleepFallback, now: now, calendar: calendar)
         return result.sorted { $0.date == $1.date ? $0.series < $1.series : $0.date < $1.date }
     }
 
@@ -141,20 +152,19 @@ enum BadgeUniverseHealthEvidence {
         return output
     }
 
-    private static func sleepHistory(now: Date, calendar: Calendar) async -> [BadgeUniverseEvidence] {
+    private static func sleepHistory(now: Date, calendar: Calendar) async -> [SleepQueryService.SourceStageDay] {
         guard let earliest = try? await MetricHistoryQueryService().earliestDate(for: .sleep) else { return [] }
         let boundary = await HealthKitManager.shared.limitedReadStartDate(for: HKCategoryType(.sleepAnalysis))
         var start = max(calendar.startOfDay(for: earliest), boundary ?? .distantPast)
-        var points: [BadgeUniverseEvidence] = []
+        var points: [SleepQueryService.SourceStageDay] = []
         let service = SleepQueryService(manager: .shared)
         // Existing source-aware deduplication, restricted-access trimming and wake-day policy.
         while start < now && !Task.isCancelled {
             let end = min(calendar.date(byAdding: .day, value: 366, to: start) ?? now, now)
             guard end > start else { break }
-            if let days = try? await service.fetchVitalSourceDays(start: start, end: end, calendar: calendar) {
-                points += days.filter { $0.value.isFinite && $0.value > 0 && $0.measuredAt <= now && !$0.adopted.isEmpty }.map {
-                    .init(series: "", date: $0.measuredAt, value: 1, sourceID: "sleep:\($0.day.timeIntervalSince1970)")
-                }
+            if let days = try? await service.fetchSourceStageDays(start: start, end: end, calendar: calendar) {
+                points += days.filter { $0.source.value.isFinite && $0.source.value > 0
+                    && $0.source.measuredAt <= now && !$0.source.adopted.isEmpty }
             }
             start = end
         }
