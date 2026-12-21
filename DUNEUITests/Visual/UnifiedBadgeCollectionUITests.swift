@@ -58,7 +58,6 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
     func testLifeCollectionDefaultWorkoutFiltersAndDetail() {
         navigateToLife()
         openCollection(from: "life-seasonal-missions")
-        XCTAssertTrue(item("badge-collection-undated").waitForExistence(timeout: 8))
         addScreenshotAttachment(named: "badge-collection-life-all")
 
         tap("badge-collection-scope-workout")
@@ -73,7 +72,9 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         tapBack()
         tap("badge-collection-workout-item-badge-first-pr")
         XCTAssertTrue(item("badge-collection-workout-detail").waitForExistence(timeout: 8))
-        addScreenshotAttachment(named: "badge-collection-workout-undated-detail")
+        XCTAssertTrue(app.staticTexts["Workout History Date"].waitForExistence(timeout: 15))
+        XCTAssertFalse(app.staticTexts["Date Unknown"].exists)
+        addScreenshotAttachment(named: "badge-collection-workout-restored-detail")
         tapBack()
         tap("badge-collection-workout-filter-locked", direction: .down)
         XCTAssertTrue(item("badge-collection-workout-filter-locked").isSelected)

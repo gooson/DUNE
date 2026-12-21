@@ -18,7 +18,7 @@ final class PersonalRecordStore: @unchecked Sendable {
 
     private enum RewardPoints {
         static let milestonePerTier = 40
-        static let personalRecordPerType = 60
+        static let personalRecordPerType = WorkoutRewardEvent.personalRecordPointsPerType
         static let pointsPerLevel = 200
     }
 
@@ -56,17 +56,6 @@ final class PersonalRecordStore: @unchecked Sendable {
             milestone = String(parts[1])
             credited = Set(types)
         }
-    }
-
-    /// Historical PR receipt IDs contain the exact workout ID and types paid by that individual event.
-    static func creditedTypes(in event: WorkoutRewardEvent) -> Set<PersonalRecordType> {
-        let prefix = "pr-" + event.workoutID + "-"
-        guard event.kind == .personalRecord, event.id.hasPrefix(prefix) else { return [] }
-        let names = event.id.dropFirst(prefix.count).split(separator: "-", omittingEmptySubsequences: false)
-        let types = Set(names.compactMap { PersonalRecordType(rawValue: String($0)) })
-        guard !types.isEmpty, types.count == names.count,
-              event.pointsAwarded == RewardPoints.personalRecordPerType * types.count else { return [] }
-        return types
     }
 
     init(defaults: UserDefaults = .standard) {
@@ -221,9 +210,58 @@ final class PersonalRecordStore: @unchecked Sendable {
                 }
                 return WorkoutCollectionBadge(id: key, award: award, definition: definition,
                     earnedAt: receipt?.earnedAt, isUnlocked: unlocked.contains(key),
-                    workoutID: receipt?.workoutID)
+                    workoutID: receipt?.workoutID, isReconstructed: receipt?.reconstructed == true)
             }
         }
+    }
+
+    /// A reconstructed date can be improved if older workout data arrives on a later sync.
+    func needsBadgeDateRecovery() -> Bool {
+        collectionBadges().contains {
+            $0.isUnlocked && ($0.award != nil || $0.definition != nil) && ($0.earnedAt == nil || $0.isReconstructed)
+        }
+    }
+
+    /// Replay historical conditions outside the mutation lock, then merge metadata into the current state.
+    /// The award ledger, unlocked keys, PR winners and points are untouched.
+    @discardableResult
+    func restoreBadgeDates(
+        sessions: [WorkoutBadgeHistoryRecovery.Session], now: Date = .now, calendar: Calendar = .current
+    ) -> Int {
+        let snapshot = Self.withMutationLock {
+            let state = loadRewardState()
+            let records = Dictionary(uniqueKeysWithValues: WorkoutActivityType.allCases.map { ($0, readRecords(for: $0)) })
+            let processed = state.processedWorkoutSignatures.compactMapValues { raw -> Set<String>? in
+                guard let signature = RewardSignature(raw) else { return nil }
+                var keys = Set(signature.credited.map { "pr-\(signature.activity)-\($0.rawValue)" })
+                if WorkoutActivityType.milestoneThreshold(forKey: signature.milestone) != nil {
+                    keys.insert("milestone-\(signature.activity)-\(signature.milestone)")
+                }
+                return keys.isEmpty ? nil : keys
+            }
+            return (Set(state.unlockedBadges), state.history, records, processed)
+        }
+        let recovered = WorkoutBadgeHistoryRecovery.recover(
+            unlocked: snapshot.0, sessions: sessions, history: snapshot.1,
+            records: snapshot.2, processedBadgeKeys: snapshot.3, now: now, calendar: calendar)
+        let count = Self.withMutationLock {
+            var state = loadRewardState()
+            let original = state.badgeReceipts ?? [:]
+            Self.promoteLegacyReceipts(in: &state)
+            var receipts = state.badgeReceipts ?? [:]
+            for key in Set(state.unlockedBadges) {
+                guard let candidate = recovered[key] else { continue }
+                receipts[key] = receipts[key]?.supplementing(candidate) ?? candidate
+            }
+            let changed = receipts.filter { original[$0.key] != $0.value }.count
+            if changed > 0 {
+                state.badgeReceipts = receipts
+                saveRewardState(state)
+            }
+            return changed
+        }
+        if count > 0 { NotificationCenter.default.post(name: .workoutBadgeCollectionDidChange, object: nil) }
+        return count
     }
 
     /// Returns latest reward history events.
@@ -268,7 +306,7 @@ final class PersonalRecordStore: @unchecked Sendable {
         var credited = previous?.credited ?? []
         if previous?.milestone == (milestone?.key ?? "none"), requested.isSubset(of: credited) { return unchanged() }
         for event in state.history where event.workoutID == workout.id && event.activityTypeRawValue == workout.activityType.rawValue {
-            credited.formUnion(Self.creditedTypes(in: event))
+            credited.formUnion(event.creditedRecordTypes)
         }
         let newlyCredited = requested.subtracting(credited)
         let signature = rewardSignature(activityType: workout.activityType, milestone: milestone,
@@ -546,7 +584,7 @@ final class PersonalRecordStore: @unchecked Sendable {
 
     private static func promoteLegacyReceipts(in decoded: inout RewardState) {
         // Promote exact legacy evidence before any subsequent history trimming.
-        for key in decoded.unlockedBadges where decoded.badgeReceipts?[key] == nil {
+        for key in decoded.unlockedBadges where decoded.badgeReceipts?[key] == nil || decoded.badgeReceipts?[key]?.reconstructed == true {
             if let receipt = Self.legacyReceipt(for: key, history: decoded.history) {
                 if decoded.badgeReceipts == nil { decoded.badgeReceipts = [:] }
                 decoded.badgeReceipts?[key] = receipt

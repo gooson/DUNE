@@ -1,0 +1,55 @@
+{
+  "source_revision": "6f71a14dff34147a16e244452f7af5c89a5c22bc",
+  "device": "iPhone 17",
+  "platform": "iOS Simulator 27.3 (24C64)",
+  "test": "UnifiedBadgeCollectionUITests/testLifeCollectionDefaultWorkoutFiltersAndDetail()",
+  "xcresult": "Test-DUNEUITests-2026.12.21_19-53-18-+0900.xcresult",
+  "passed": 1,
+  "failed": 0,
+  "fixture": "Synthetic exercise and reward history; English and light theme.",
+  "not_captured": [
+    "iPad",
+    "Duo folded",
+    "Duo unfolded",
+    "physical device",
+    "reconstructed date share poster"
+  ],
+  "captures": [
+    {
+      "screen_id": "L25",
+      "label": "최초 PR 배지 · 운동 기록 기준 획득일",
+      "file": "images/badge-collection-workout-restored-detail.png",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "713283203a8d73663a84f1e3c336d805ccc155cbed1b7feee8f5dabe17e3e890",
+      "attachment": "badge-collection-workout-restored-detail_0_6A6DEB22-C543-4B9C-9789-DF1A474D6B78.png"
+    },
+    {
+      "screen_id": "L25",
+      "label": "5K 배지 · 원래 획득일 유지",
+      "file": "images/badge-collection-workout-dated-detail.png",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "abc9ebe97c35e6efb6512752e0ffd46636fc9d82cc3af3bfab4f7952ae6138b9",
+      "attachment": "badge-collection-workout-dated-detail_0_38EE644A-261F-4F3E-AE92-993C478D0F86.png"
+    },
+    {
+      "screen_id": "L23",
+      "label": "통합 컬렉션 · 획득일 순 정렬",
+      "file": "images/badge-collection-life-all.png",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "45cfc9145a7cb7b8a00e48adb226164b5298fec5ef8d10f728e941bc2045e2f0",
+      "attachment": "badge-collection-life-all_0_D9B946A7-CD35-4AE6-A2B1-413F9FA9D3D1.png"
+    },
+    {
+      "screen_id": "L24",
+      "label": "운동 컬렉션 · 획득 배지",
+      "file": "images/badge-collection-workout-earned.png",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "dcf367a4d4e128792bd9ab0b3925d8fdb70a244bd5a37dbf4d24d4e3e42445a5",
+      "attachment": "badge-collection-workout-earned_0_2FFB6430-E7B3-4860-8E0F-AEA5B040CD4D.png"
+    }
+  ]
+}
