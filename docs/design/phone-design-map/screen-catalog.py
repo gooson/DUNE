@@ -145,7 +145,7 @@ GROUPS = {
         "SeasonalMissionDetailView|기념일 미션 상세|배지 컬렉션|push|배지/기간/조건/진행 또는 획득 기록",
         "SeasonalMissionAwardView|기념일 배지 공개|획득한 미션 상세|sheet|배지/에디션/날짜/기록/완료",
         "WorkoutBadgeCollectionView|운동 배지 컬렉션|통합 배지 컬렉션 운동 탭|state|종목별 메달/누적 목표/획득·잠김 필터",
-        "WorkoutCollectionBadgeDetailView|운동 배지 상세|운동 배지|push|원본 메달/출처/획득일/조건/공유",
+        "WorkoutCollectionBadgeDetailView|운동 배지 상세|운동 배지|push|원본 메달/출처/획득일·운동 기록 기준 획득일/조건/공유",
         "ShareImageSheet|배지 이미지 공유|컬렉션 또는 획득 배지 상세|sheet|피드·스토리/테마/밝기/날짜/공유",
     ],
     "설정 · 기타": [
@@ -178,7 +178,7 @@ NAMED_INLINE = [
     ("L19", "라이프 · 습관", "국가별 컬렉션 탐색", "Life/SeasonalMissionHubView.swift",
      "SeasonalMissionHubView", "countryCollection", "세계 컬렉션 · 국가 탭", "state", "검색/대륙/관심 국가/진입"),
     ("L23", "라이프 · 습관", "통합 배지 컬렉션", "Life/SeasonalMissionHubView.swift",
-     "SeasonalMissionHubView", "allCollection", "Today·Activity·Life 배지 카드", "state", "획득순 격자/획득일 미확인/종류별 컬렉션·공유"),
+     "SeasonalMissionHubView", "allCollection", "Today·Activity·Life 배지 카드", "state", "획득순 격자/운동 기록의 획득일 자동 복원/종류별 컬렉션·공유"),
     ("A21", "활동 · 분석", "보상 진행 설명", "Activity/PersonalRecords/Components/RewardProgressSection.swift",
      "RewardProgressSection", "rewardInfoSheet", "개인 기록 · 보상 진행", "sheet", "레벨/배지/개인 기록/목표"),
     ("H22", "웰니스 · 수면 · 신체", "인바디 추이", "BodyComposition/InBodyReportDetailView.swift",
