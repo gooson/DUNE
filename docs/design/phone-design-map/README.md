@@ -128,6 +128,10 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-22 [운동 배지 기록 갱신 안정화 실제 화면](actual/workout-badge-grid-stability-2026-12-22/index.html)에 L24 기록 복원 전·후 및 리그 재진입, 잠긴 목표와 L23 통합 진입 캡처 16장을 등록했다. iPhone 18 Pro Max 3개, iPad Pro 13형(M5) 2개, Duo 접힘·펼침 각각 1개 선택 UI가 통과했다. 메달 좌표를 복원 전후 1pt 이내로 확인하고, 이미 복원한 15km 기록이 재진입에도 표시되는지 검증했다. Duo는 외부 LCD와 내부 LCD-1을 전후 조회했다. [기기별 검사와 캡처 출처](actual/workout-badge-grid-stability-2026-12-22/capture-index.json). 물리 기기 기록은 미검증이다.
+같은 날 계단 최고 기록 위의 불필요한 여백을 수정했다. Pro Max의 15.0 km와 42:18 수치 상단 차이가 67px에서 0px로 줄었고 iPad와 Duo 두 자세에서도 OCR 정렬 및 복원 전후 타일 위치 검사가 통과했다. L24 네 기기의 최신 캡처 12장을 교체하고 이전 필터·통합 진입 캡처 4장은 출처를 유지했다. 물리 기기는 미검증이다.
+
+
 2026-12-22 [운동 리그 참여와 주간 알림 실제 화면](actual/competition-engagement-2026-12-22/index.html)에 Today 참여 및 순위 카드, S01 Game Center 설정·알림 상태, A25 공유 설정, W10 운동 완료 요약의 원본 24장을 등록했다. iPhone 9개, iPad 2개, Duo 접힘·펼침 각 5개 사용자 경로를 통과했다. [캡처 출처 및 기기별 확인 상태](actual/competition-engagement-2026-12-22/manifest.json)에 합성 기록의 테스트와 원본을 기록한다.
 
 2026-12-21 [운동 리그 실제 화면](actual/game-center-competition-2026-12-21/index.html)에 A01, A25–A30의 실제 진입·점수 근거·동의 및 공개 설정·순위와 회차 상태를 등록했다. iPhone 12개 개별 경로 및 최신 7개 재검증, iPad 2개, Duo 접힘·펼침 각각 2개를 확인했다. 친구 대결 동의 전후와 재참여를 iPhone 및 Duo에서 검증했다. Watch H01·H02는 크라운·일반 및 빠른 스와이프로 전체 카드와 운동 시작 복귀를 확인했다. 스와이프 복귀 후 직접 시작으로 운동 세션이 열렸다. 이전 실패 증거도 보존했다. 실제 Game Center 계정 및 타사 HealthKit 실기기 검증은 남아 있다. [캡처 출처](actual/game-center-competition-2026-12-21/manifest.json) · [Duo 활성 패널](actual/game-center-competition-2026-12-21/duo-panels.json)

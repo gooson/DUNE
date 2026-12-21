@@ -1,0 +1,332 @@
+{
+  "source_revision": "4fe23ce3b426ef77dcddc9be9b6949a05fafa6fe",
+  "source_worktree_dirty": true,
+  "platform": "iOS Simulator 27.3",
+  "fixture": "합성 운동 및 PR 기록. 복원 시점은 DEBUG 실행 인자로 15초 지연. 영어, 붉은 호흡 다크와 DUNE 라이트.",
+  "runs": [
+    {
+      "device": "iPhone 18 Pro Max",
+      "device_id": "60A8BE79-ABB1-4EF4-B2DC-76921E375A36",
+      "xcresult": "Test-DUNEUITests-2026.12.22_03-19-00-+0900.xcresult",
+      "passed": 1,
+      "failed": 0,
+      "requested_selectors": [
+        "DUNEUITests/UnifiedBadgeCollectionUITests/testWorkoutBadgeGridStaysStableDuringRestore"
+      ],
+      "captures": [
+        {
+          "screen_id": "L24",
+          "label": "기록 복원 전",
+          "file": "images/iphone-L24-workout-badge-grid-before-restore.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "576225255626720ab5824cc659e10526bbb12116019b1f2ac48e6dcd8436db7f",
+          "test": "UnifiedBadgeCollectionUITests/testWorkoutBadgeGridStaysStableDuringRestore()",
+          "attachment": "L24-workout-badge-grid-before-restore_0_C6FC730E-8193-4CB3-8BFD-23727B22C530.png",
+          "captured_at": "2026-12-21T18:20:25.478000+00:00"
+        },
+        {
+          "screen_id": "L24",
+          "label": "기록 복원 후",
+          "file": "images/iphone-L24-workout-badge-grid-after-restore.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "e8ab37ab16e8db721be92bf2617f3e3a417395b3320a0dd03b34cc01f2029e57",
+          "test": "UnifiedBadgeCollectionUITests/testWorkoutBadgeGridStaysStableDuringRestore()",
+          "attachment": "L24-workout-badge-grid-after-restore_0_6CE909FD-8D6D-4DC0-9BF1-D0A49456E04B.png",
+          "captured_at": "2026-12-21T18:20:39.922000+00:00"
+        },
+        {
+          "screen_id": "L24",
+          "label": "뒤로 갔다가 재진입",
+          "file": "images/iphone-L24-workout-badge-grid-reentry.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "e8ab37ab16e8db721be92bf2617f3e3a417395b3320a0dd03b34cc01f2029e57",
+          "test": "UnifiedBadgeCollectionUITests/testWorkoutBadgeGridStaysStableDuringRestore()",
+          "attachment": "L24-workout-badge-grid-reentry_0_E6A3DF5B-D4F0-4D25-AF37-765383243DCE.png",
+          "captured_at": "2026-12-21T18:20:47.352000+00:00"
+        }
+      ],
+      "previous_validation": {
+        "xcresult": "Test-DUNEUITests-2026.12.22_02-53-48-+0900.xcresult",
+        "passed": 3,
+        "failed": 0,
+        "requested_selectors": [
+          "DUNEUITests/UnifiedBadgeCollectionUITests/testWorkoutBadgeGridStaysStableDuringRestore",
+          "DUNEUITests/UnifiedBadgeCollectionUITests/testLifeCollectionDefaultWorkoutFiltersAndDetail",
+          "DUNEUITests/UnifiedBadgeCollectionUITests/testCurrentWorkoutBadgeRecordsFromHistory"
+        ],
+        "supplementary_captures": [
+          {
+            "screen_id": "L24",
+            "label": "잠긴 누적 목표",
+            "file": "images/iphone-badge-collection-workout-locked.png",
+            "width": 1320,
+            "height": 2868,
+            "sha256": "9255ee75d768297d57639e52914f4d14690d94554e995b35977106ad35682999",
+            "test": "UnifiedBadgeCollectionUITests/testLifeCollectionDefaultWorkoutFiltersAndDetail()",
+            "attachment": "badge-collection-workout-locked_0_69FC701C-805F-49DC-ACE0-F9C7F64FC04F.png",
+            "captured_at": "2026-12-21T17:56:27.505000+00:00"
+          },
+          {
+            "screen_id": "L23",
+            "label": "통합 컬렉션 첫 화면",
+            "file": "images/iphone-badge-collection-life-all.png",
+            "width": 1320,
+            "height": 2868,
+            "sha256": "40331baf7f72264d10ac4b8f69246945cc42a0ea89d7504971cb6b22bfa3d6fa",
+            "test": "UnifiedBadgeCollectionUITests/testLifeCollectionDefaultWorkoutFiltersAndDetail()",
+            "attachment": "badge-collection-life-all_0_13C69C6B-F701-4D77-B706-20FDEF1997DC.png",
+            "captured_at": "2026-12-21T17:56:03.322000+00:00"
+          }
+        ]
+      },
+      "spacing_status": "passed"
+    },
+    {
+      "device": "iPad Pro 13-inch (M5)",
+      "device_id": "02289D58-212F-443C-99EC-EBCA04527C06",
+      "xcresult": "Test-DUNEUITests-2026.12.22_03-22-06-+0900.xcresult",
+      "passed": 1,
+      "failed": 0,
+      "requested_selectors": [
+        "DUNEUITests/UnifiedBadgeCollectionUITests/testWorkoutBadgeGridStaysStableDuringRestore"
+      ],
+      "captures": [
+        {
+          "screen_id": "L24",
+          "label": "기록 복원 전",
+          "file": "images/ipad-L24-workout-badge-grid-before-restore.png",
+          "width": 2064,
+          "height": 2752,
+          "sha256": "a9dc244bcda81c0e277790eaa0a650b5c37415f20861a80d714397bb2dc521e9",
+          "test": "UnifiedBadgeCollectionUITests/testWorkoutBadgeGridStaysStableDuringRestore()",
+          "attachment": "L24-workout-badge-grid-before-restore_0_C02DB7E2-7929-4555-9D8F-BF7357105E1B.png",
+          "captured_at": "2026-12-21T18:23:23.898000+00:00"
+        },
+        {
+          "screen_id": "L24",
+          "label": "기록 복원 후",
+          "file": "images/ipad-L24-workout-badge-grid-after-restore.png",
+          "width": 2064,
+          "height": 2752,
+          "sha256": "62d8367a26c8f16fcca3f01ab5b5b505704080aba7a791349b21808824ffc6bb",
+          "test": "UnifiedBadgeCollectionUITests/testWorkoutBadgeGridStaysStableDuringRestore()",
+          "attachment": "L24-workout-badge-grid-after-restore_0_246B7595-26A1-4FEC-B647-2F7EB6D36EFE.png",
+          "captured_at": "2026-12-21T18:23:36.634000+00:00"
+        },
+        {
+          "screen_id": "L24",
+          "label": "뒤로 갔다가 재진입",
+          "file": "images/ipad-L24-workout-badge-grid-reentry.png",
+          "width": 2064,
+          "height": 2752,
+          "sha256": "62d8367a26c8f16fcca3f01ab5b5b505704080aba7a791349b21808824ffc6bb",
+          "test": "UnifiedBadgeCollectionUITests/testWorkoutBadgeGridStaysStableDuringRestore()",
+          "attachment": "L24-workout-badge-grid-reentry_0_F4EADEBE-B246-4F00-A26E-CCFA874DE0FF.png",
+          "captured_at": "2026-12-21T18:23:43.989000+00:00"
+        }
+      ],
+      "previous_validation": {
+        "xcresult": "Test-DUNEUITests-2026.12.22_02-58-35-+0900.xcresult",
+        "passed": 2,
+        "failed": 0,
+        "requested_selectors": [
+          "DUNEUITests/UnifiedBadgeCollectionUITests/testWorkoutBadgeGridStaysStableDuringRestore",
+          "DUNEUITests/UnifiedBadgeCollectionUITests/testLifeCollectionDefaultWorkoutFiltersAndDetail"
+        ],
+        "supplementary_captures": [
+          {
+            "screen_id": "L24",
+            "label": "잠긴 누적 목표",
+            "file": "images/ipad-badge-collection-workout-locked.png",
+            "width": 2064,
+            "height": 2752,
+            "sha256": "1c19115c0a107067caa9d90dd4815e32e3172ccc11105be757682849bae50dab",
+            "test": "UnifiedBadgeCollectionUITests/testLifeCollectionDefaultWorkoutFiltersAndDetail()",
+            "attachment": "badge-collection-workout-locked_0_380448F9-CF0F-4161-96DA-1242DFECA069.png",
+            "captured_at": "2026-12-21T18:00:03.252000+00:00"
+          },
+          {
+            "screen_id": "L23",
+            "label": "통합 컬렉션 첫 화면",
+            "file": "images/ipad-badge-collection-life-all.png",
+            "width": 2064,
+            "height": 2752,
+            "sha256": "dc85af1b0af1b5871c4038169c41ebffe8dcd3a570e7a340fdb971ee9768133b",
+            "test": "UnifiedBadgeCollectionUITests/testLifeCollectionDefaultWorkoutFiltersAndDetail()",
+            "attachment": "badge-collection-life-all_0_2AE2F25A-FA01-47C9-9BBF-5C2CA9B8EDB6.png",
+            "captured_at": "2026-12-21T17:59:44.914000+00:00"
+          }
+        ]
+      },
+      "spacing_status": "passed"
+    },
+    {
+      "device": "iPhone Duo · 접힘",
+      "device_id": "F5C8B02D-2F24-4D7A-9D40-93D7414B165E",
+      "xcresult": "Test-DUNEUITests-2026.12.22_03-23-57-+0900.xcresult",
+      "passed": 1,
+      "failed": 0,
+      "requested_selectors": [
+        "DUNEUITests/UnifiedBadgeCollectionUITests/testWorkoutBadgeGridStaysStableDuringRestore"
+      ],
+      "captures": [
+        {
+          "screen_id": "L24",
+          "label": "기록 복원 전",
+          "file": "images/duo-folded-L24-workout-badge-grid-before-restore.png",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "bdad4d20fd9b5beb03a1ad73358b19525eebfed02f12f7e74904fb07fddd20ef",
+          "test": "UnifiedBadgeCollectionUITests/testWorkoutBadgeGridStaysStableDuringRestore()",
+          "attachment": "L24-workout-badge-grid-before-restore_0_0386D711-A916-425B-9112-589FE26490C1.png",
+          "captured_at": "2026-12-21T18:25:19.492000+00:00"
+        },
+        {
+          "screen_id": "L24",
+          "label": "기록 복원 후",
+          "file": "images/duo-folded-L24-workout-badge-grid-after-restore.png",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "078b51f790765bd0b40e836115d9b2471fbb0e8e6686622172c685fe971edc10",
+          "test": "UnifiedBadgeCollectionUITests/testWorkoutBadgeGridStaysStableDuringRestore()",
+          "attachment": "L24-workout-badge-grid-after-restore_0_E2ACD00A-6B53-4F8E-83AF-F4F10E731316.png",
+          "captured_at": "2026-12-21T18:25:33.799000+00:00"
+        },
+        {
+          "screen_id": "L24",
+          "label": "뒤로 갔다가 재진입",
+          "file": "images/duo-folded-L24-workout-badge-grid-reentry.png",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "078b51f790765bd0b40e836115d9b2471fbb0e8e6686622172c685fe971edc10",
+          "test": "UnifiedBadgeCollectionUITests/testWorkoutBadgeGridStaysStableDuringRestore()",
+          "attachment": "L24-workout-badge-grid-reentry_0_55313763-565D-4ED0-A522-2382DA88963D.png",
+          "captured_at": "2026-12-21T18:25:40.828000+00:00"
+        }
+      ],
+      "active_displays": {
+        "before": {
+          "displayId": 1,
+          "name": "LCD",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "currentOrientation": "rot0",
+          "backlightState": "activeOn"
+        },
+        "after": {
+          "displayId": 1,
+          "name": "LCD",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "currentOrientation": "rot0",
+          "backlightState": "activeOn"
+        }
+      },
+      "previous_validation": {
+        "xcresult": "Test-DUNEUITests-2026.12.22_03-01-59-+0900.xcresult",
+        "passed": 1,
+        "failed": 0,
+        "requested_selectors": [
+          "DUNEUITests/UnifiedBadgeCollectionUITests/testWorkoutBadgeGridStaysStableDuringRestore"
+        ],
+        "supplementary_captures": []
+      },
+      "spacing_status": "passed"
+    },
+    {
+      "device": "iPhone Duo · 펼침",
+      "device_id": "F5C8B02D-2F24-4D7A-9D40-93D7414B165E",
+      "xcresult": "Test-DUNEUITests-2026.12.22_03-30-09-+0900.xcresult",
+      "passed": 1,
+      "failed": 0,
+      "requested_selectors": [
+        "DUNEUITests/UnifiedBadgeCollectionUITests/testWorkoutBadgeGridStaysStableDuringRestore"
+      ],
+      "captures": [
+        {
+          "screen_id": "L24",
+          "label": "기록 복원 전",
+          "file": "images/duo-unfolded-L24-workout-badge-grid-before-restore.png",
+          "width": 2006,
+          "height": 2852,
+          "sha256": "0632b6e7a6a1bc3f6a4ea4f092941af3830a84811b53d49b258932aef4c625d5",
+          "test": "UnifiedBadgeCollectionUITests/testWorkoutBadgeGridStaysStableDuringRestore()",
+          "attachment": "L24-workout-badge-grid-before-restore_0_7A32AF5E-3D63-4CC9-862C-F87ABED7516A.png",
+          "captured_at": "2026-12-21T18:30:51.606000+00:00"
+        },
+        {
+          "screen_id": "L24",
+          "label": "기록 복원 후",
+          "file": "images/duo-unfolded-L24-workout-badge-grid-after-restore.png",
+          "width": 2006,
+          "height": 2852,
+          "sha256": "b3d8457239914d1b9e15de7b217590e4abac85ce8c311eb2de8932b0e7bcb14d",
+          "test": "UnifiedBadgeCollectionUITests/testWorkoutBadgeGridStaysStableDuringRestore()",
+          "attachment": "L24-workout-badge-grid-after-restore_0_7334CC35-4183-408E-99B1-CECCAEFEAC05.png",
+          "captured_at": "2026-12-21T18:31:05.150000+00:00"
+        },
+        {
+          "screen_id": "L24",
+          "label": "뒤로 갔다가 재진입",
+          "file": "images/duo-unfolded-L24-workout-badge-grid-reentry.png",
+          "width": 2006,
+          "height": 2852,
+          "sha256": "b3d8457239914d1b9e15de7b217590e4abac85ce8c311eb2de8932b0e7bcb14d",
+          "test": "UnifiedBadgeCollectionUITests/testWorkoutBadgeGridStaysStableDuringRestore()",
+          "attachment": "L24-workout-badge-grid-reentry_0_9EDC5189-5BE9-4EAA-83B0-5924DD2C4A18.png",
+          "captured_at": "2026-12-21T18:31:12.346000+00:00"
+        }
+      ],
+      "active_displays": {
+        "before": {
+          "displayId": 3,
+          "name": "LCD-1",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "currentOrientation": "rot90",
+          "backlightState": "activeOn"
+        },
+        "after": {
+          "displayId": 3,
+          "name": "LCD-1",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "currentOrientation": "rot90",
+          "backlightState": "activeOn"
+        }
+      },
+      "previous_validation": {
+        "xcresult": "Test-DUNEUITests-2026.12.22_03-03-52-+0900.xcresult",
+        "passed": 1,
+        "failed": 0,
+        "requested_selectors": [
+          "DUNEUITests/UnifiedBadgeCollectionUITests/testWorkoutBadgeGridStaysStableDuringRestore"
+        ],
+        "supplementary_captures": []
+      },
+      "spacing_status": "passed"
+    }
+  ],
+  "not_captured": [
+    "물리 기기"
+  ],
+  "capture_count": 12,
+  "layout_revision": "record-spacing-correction",
+  "layout_note": "최고 기록의 출처용 공간을 기록값 앞에서 날짜 아래로 이동했다. 실제 출처는 최근 계단 기록에만 표시한다. 초기 iPhone 캡처에서 15.0 km와 42:18의 상단 좌표 차이는 67px였으며 수정 후 두 값은 모두 y=2029px였다.",
+  "current_passed": 4,
+  "validation_notes": [
+    "Pro Max, iPad 및 Duo 접힘은 타일별 캡처에서 기록값의 문자 좌표를 검사하고 통과했다. 앱 구현은 네 기기에서 동일하다.",
+    "Duo 펼침 첫 시도에서는 회전 상태의 타일별 캡처 좌표 검사가 실패했다. 실패한 원본 전체 이미지에서 실제 표시 방향의 15.0 km와 42:18 상단 좌표는 1874px, 1877px로 확인됐다. 전체 앱의 표시 방향과 타일 프레임을 기준으로 OCR 검사를 수정하고 펼침 케이스만 재실행해 통과했다. 중간 패널 초기화 실패는 앱 테스트에 진입하기 전에 종료됐다."
+  ]
+}
