@@ -150,6 +150,46 @@ struct WorkoutBadgeAward: Codable, Sendable, Hashable {
     }
 }
 
+/// Durable first-unlock evidence. A missing award means the original measured value is unknown.
+struct WorkoutBadgeReceipt: Codable, Sendable, Hashable {
+    let award: WorkoutBadgeAward?
+    let earnedAt: Date
+    let workoutID: String?
+
+    /// Missing metadata can be filled only when both receipts identify the same first unlock.
+    func supplementing(_ other: Self) -> Self? {
+        guard earnedAt == other.earnedAt,
+              workoutID == nil || other.workoutID == nil || workoutID == other.workoutID,
+              award == nil || other.award == nil || award == other.award else { return nil }
+        return Self(award: award ?? other.award, earnedAt: earnedAt, workoutID: workoutID ?? other.workoutID)
+    }
+
+    func isValid(for key: String) -> Bool {
+        guard earnedAt.timeIntervalSinceReferenceDate.isFinite,
+              workoutID.map({ !$0.isEmpty }) ?? true else { return false }
+        guard let award else { return true }
+        guard award.hasValidDisplayValue, workoutID != nil else { return false }
+        switch award.kind {
+        case .personalRecord(let type, _):
+            return key == "pr-\(award.activityType.rawValue)-\(type.rawValue)"
+        case .milestone(let milestone):
+            guard let condition = WorkoutActivityType.milestoneThreshold(forKey: milestone.key) else { return false }
+            return key == "milestone-\(award.activityType.rawValue)-\(milestone.key)"
+                && condition.threshold == milestone.threshold
+        }
+    }
+}
+
+/// Collection identity is the persisted unlock key, including unrecognized legacy keys.
+struct WorkoutCollectionBadge: Identifiable, Sendable, Hashable {
+    let id: String
+    let award: WorkoutBadgeAward?
+    let definition: WorkoutBadgeDefinition?
+    let earnedAt: Date?
+    let isUnlocked: Bool
+    let workoutID: String?
+}
+
 /// Result of evaluating a workout against reward rules.
 struct WorkoutRewardOutcome: Sendable {
     let events: [WorkoutRewardEvent]
