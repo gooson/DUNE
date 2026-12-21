@@ -625,7 +625,21 @@
       }
     },
     "%@ badges earned" : {
-
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@個のバッジを獲得"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@개 배지 획득"
+          }
+        }
+      }
     },
     "%@ beats per minute" : {
       "extractionState" : "manual",
@@ -4412,7 +4426,21 @@
       }
     },
     "+%@ more earned badges" : {
-
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ほか%@個の獲得バッジ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "획득 배지 %@개 더 있음"
+          }
+        }
+      }
     },
     "+%@ more sets" : {
       "extractionState" : "manual",
@@ -47860,7 +47888,27 @@
       }
     },
     "Missing grades added (%@)" : {
-
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing grades added (%@)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InBody記録%@件の判定を補完しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인바디 기록 %@건 판정 보완 완료"
+          }
+        }
+      }
     },
     "Missing grades added (%lld)" : {
       "extractionState" : "manual",
@@ -69091,7 +69139,27 @@
       }
     },
     "Saved InBody records (%@)" : {
-
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved InBody records (%@)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InBody記録を%@件保存しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인바디 기록 %@건 저장 완료"
+          }
+        }
+      }
     },
     "Saved InBody records (%lld)" : {
       "extractionState" : "manual",
