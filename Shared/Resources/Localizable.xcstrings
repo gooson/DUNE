@@ -13688,6 +13688,29 @@
         }
       }
     },
+    "Body Cell Mass" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Body Cell Mass"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "体細胞量"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "체세포량"
+          }
+        }
+      }
+    },
     "Body Changes" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14299,6 +14322,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "맨몸 운동"
+          }
+        }
+      }
+    },
+    "Bone Mineral Mass" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bone Mineral Mass"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "骨ミネラル量"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "골무기질량"
           }
         }
       }
@@ -21183,6 +21229,52 @@
         }
       }
     },
+    "Conflicting Record" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conflicting Record"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録の重複"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 충돌"
+          }
+        }
+      }
+    },
+    "Conflicting Records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conflicting Records"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重複する記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "충돌한 기록"
+          }
+        }
+      }
+    },
     "Connect a compatible Bluetooth stair climber to see floors reported by the machine during your workout." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -22423,6 +22515,29 @@
         }
       }
     },
+    "Could not open the CSV. Choose another file." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not open the CSV. Choose another file."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSVを開けませんでした。別のファイルを選んでください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV 파일을 열 수 없어요. 다른 파일을 선택해 주세요."
+          }
+        }
+      }
+    },
     "Could not open the PDF. Choose another file." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -22442,6 +22557,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "PDF를 열 수 없어요. 다른 파일을 선택해 주세요."
+          }
+        }
+      }
+    },
+    "Could not read the InBody CSV. Check the file format and measurements." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not read the InBody CSV. Check the file format and measurements."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InBody CSVを読み込めませんでした。形式と測定値を確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인바디 CSV를 읽을 수 없어요. 파일 형식과 측정값을 확인해 주세요."
           }
         }
       }
@@ -23477,6 +23615,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "크로스컨트리 스키"
+          }
+        }
+      }
+    },
+    "CSV Measurements" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV Measurements"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV測定記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV 측정 기록"
+          }
+        }
+      }
+    },
+    "CSV values replace matching records. Fields missing from the file are kept." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV values replace matching records. Fields missing from the file are kept."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一致する測定記録をCSVの値で更新します。CSVにない項目は既存の値を保持します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "같은 검사 기록은 CSV 값으로 갱신해요. CSV에 없는 항목은 기존 값을 유지해요."
           }
         }
       }
@@ -25689,6 +25873,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "원하는 운동을 자연어로 설명하면 바로 사용할 수 있는 템플릿이 즉시 생성됩니다."
+          }
+        }
+      }
+    },
+    "Deselect All" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deselect All"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべて選択解除"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전체 선택 해제"
           }
         }
       }
@@ -31173,6 +31380,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "외부 요인"
+          }
+        }
+      }
+    },
+    "Extracellular Water" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extracellular Water"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "細胞外水分量"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "세포외수분"
+          }
+        }
+      }
+    },
+    "Extracellular Water Ratio" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extracellular Water Ratio"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "細胞外水分比"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "세포외수분비"
           }
         }
       }
@@ -39338,6 +39591,29 @@
         }
       }
     },
+    "Import CSV" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import CSV"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSVを読み込む"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV 가져오기"
+          }
+        }
+      }
+    },
     "Import InBody Results" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -40143,6 +40419,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "웰니스에서 신체 나이 카드를 열어요. 지원하는 Mac에서는 iPad 앱을 열어 Mac에서 조회 가능한 기록을 확인하세요."
+          }
+        }
+      }
+    },
+    "InBody Age" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InBody Age"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InBody年齢"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인바디 나이"
+          }
+        }
+      }
+    },
+    "InBody records updated (%lld)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InBody records updated (%lld)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InBodyの記録%lld件を更新"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인바디 기록 %lld건 갱신"
           }
         }
       }
@@ -41284,6 +41606,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "인터벌 완료"
+          }
+        }
+      }
+    },
+    "Intracellular Water" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intracellular Water"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "細胞内水分量"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "세포내수분"
           }
         }
       }
@@ -44006,6 +44351,52 @@
         }
       }
     },
+    "Leg Muscle Level" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leg Muscle Level"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "脚筋肉レベル"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다리근육 레벨"
+          }
+        }
+      }
+    },
+    "Leg Muscle Mass" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leg Muscle Mass"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "脚筋肉量"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다리근육량"
+          }
+        }
+      }
+    },
     "Leg Press Machine" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -46106,6 +46497,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "주 3회 하체 운동"
+          }
+        }
+      }
+    },
+    "Lower Body Balance Code" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower Body Balance Code"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下半身左右バランスコード"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하체 좌우 균형 코드"
           }
         }
       }
@@ -49292,6 +49706,29 @@
         }
       }
     },
+    "Muscle Mass" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muscle Mass"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "筋肉量"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "근육량"
+          }
+        }
+      }
+    },
     "Muscle Mass (kg)" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -51254,6 +51691,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "검색 결과가 없어요"
+          }
+        }
+      }
+    },
+    "No CSV records were saved. Check the selected dates." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No CSV records were saved. Check the selected dates."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSVの記録を保存できませんでした。選択した測定日時を確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장할 CSV 기록이 없어요. 선택한 측정 일시를 확인해 주세요."
           }
         }
       }
@@ -56970,6 +57430,29 @@
         }
       }
     },
+    "Original files and member details are not stored." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Original files and member details are not stored."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "元のファイルと会員情報は保存しません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원본 파일과 회원 정보는 저장하지 않아요."
+          }
+        }
+      }
+    },
     "Original photo saved." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -57699,6 +58182,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "과부하"
+          }
+        }
+      }
+    },
+    "Overwrite Existing Record" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overwrite Existing Record"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "既存の記録を上書き"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기존 기록 덮어쓰기"
           }
         }
       }
@@ -64115,6 +64621,29 @@
         }
       }
     },
+    "Records to Overwrite" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Records to Overwrite"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上書きする記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "덮어쓸 기록"
+          }
+        }
+      }
+    },
     "Records to Save" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -65031,6 +65560,29 @@
         }
       }
     },
+    "Regional Extracellular Water Ratio" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regional Extracellular Water Ratio"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部位別細胞外水分比"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "부위별 세포외수분비"
+          }
+        }
+      }
+    },
     "Regional Grades" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -65670,6 +66222,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "검사 당시 정보"
+          }
+        }
+      }
+    },
+    "Reports stay on this device. Original files and member details are not saved." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reports stay on this device. Original files and member details are not saved."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結果はこのデバイスで処理します。元のファイルと会員情報は保存しません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "결과지는 이 기기에서 처리해요. 원본 파일과 회원 정보는 저장하지 않아요."
           }
         }
       }
@@ -68745,6 +69320,29 @@
         }
       }
     },
+    "Save Records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save Records"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録を保存"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 저장"
+          }
+        }
+      }
+    },
     "Save Records and Add Grades" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -71244,6 +71842,29 @@
         }
       }
     },
+    "Select All" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select All"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべて選択"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전체 선택"
+          }
+        }
+      }
+    },
     "Select an interval to check its duration and source." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -71478,6 +72099,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "선택한 장소는 카드에 계속 표시돼요."
+          }
+        }
+      }
+    },
+    "Selected Records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selected Records"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択した記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 기록"
           }
         }
       }
@@ -73859,6 +74503,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "스케이팅"
+          }
+        }
+      }
+    },
+    "Skeletal Muscle Index" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skeletal Muscle Index"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "骨格筋指数"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "골격근 지수"
           }
         }
       }
@@ -87551,6 +88218,29 @@
         }
       }
     },
+    "Upper Body Balance Code" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upper Body Balance Code"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上半身左右バランスコード"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상체 좌우 균형 코드"
+          }
+        }
+      }
+    },
     "Upper body pulling exercise using bodyweight, targeting lats and biceps." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -87581,6 +88271,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "상체 근력 운동"
+          }
+        }
+      }
+    },
+    "Upper-Lower Balance Code" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upper-Lower Balance Code"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上半身・下半身バランスコード"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상체·하체 균형 코드"
           }
         }
       }
@@ -89210,6 +89923,29 @@
         }
       }
     },
+    "Visceral Fat Area" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visceral Fat Area"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "内臓脂肪面積"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내장지방 단면적"
+          }
+        }
+      }
+    },
     "Visceral Fat Level" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -89717,6 +90453,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "주"
+          }
+        }
+      }
+    },
+    "Waist Circumference" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waist Circumference"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウエスト周囲径"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "허리둘레"
           }
         }
       }
@@ -92626,6 +93385,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iPhone으로 전송을 기다리는 동안 기록은 Watch에 저장돼요."
+          }
+        }
+      }
+    },
+    "Whole Body Phase Angle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whole Body Phase Angle"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全身位相角"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전신 위상각"
           }
         }
       }

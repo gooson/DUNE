@@ -53,7 +53,39 @@ enum InBodyGrade: String, CaseIterable, Codable, Sendable {
 }
 
 enum InBodyImportSource: String, Codable, CaseIterable, Sendable {
-    case camera, photo, pdf, manual
+    case camera, photo, pdf, csv, manual
+}
+
+/// Values available in CSV exports that have no equivalent on the printed result model.
+enum InBodyCSVMetric: String, Codable, CaseIterable, Sendable {
+    case muscleMass, bodyAge, waistCircumference, visceralFatArea
+    case intracellularWater, extracellularWater, extracellularWaterRatio
+    case upperLowerBalance, upperLeftRightBalance, lowerLeftRightBalance
+    case legMuscleLevel, legMuscleMass, boneMineralMass, bodyCellMass
+    case skeletalMuscleIndex, wholeBodyPhaseAngle
+
+    var unit: String {
+        switch self {
+        case .muscleMass, .legMuscleMass, .boneMineralMass, .bodyCellMass: "kg"
+        case .waistCircumference: "cm"
+        case .visceralFatArea: "cm²"
+        case .intracellularWater, .extracellularWater: "L"
+        case .skeletalMuscleIndex: "kg/m²"
+        case .wholeBodyPhaseAngle: "°"
+        default: ""
+        }
+    }
+
+    func accepts(_ value: Double) -> Bool {
+        guard value.isFinite else { return false }
+        switch self {
+        case .bodyAge: return (1...150).contains(value)
+        case .extracellularWaterRatio: return (0...1).contains(value)
+        case .wholeBodyPhaseAngle: return (-180...180).contains(value)
+        case .upperLowerBalance, .upperLeftRightBalance, .lowerLeftRightBalance: return (0...10).contains(value)
+        default: return (0...1000).contains(value)
+        }
+    }
 }
 
 struct InBodyReferenceRange: Codable, Sendable, Equatable {
@@ -78,6 +110,10 @@ struct InBodyMeasurement: Codable, Sendable, Equatable {
     var deviceModel: String?
     var impedance: [String: Double] = [:]
     var exerciseCalories: [String: Double] = [:]
+    var csvValues: [InBodyCSVMetric: Double]?
+    var regionalMuscleMass: [InBodyRegion: Double]?
+    var regionalFatMass: [InBodyRegion: Double]?
+    var regionalWaterRatio: [InBodyRegion: Double]?
     var isHistorical = false
     var uncertainMetrics: Set<InBodyMetric> = []
 
@@ -110,6 +146,10 @@ struct InBodyMeasurement: Codable, Sendable, Equatable {
               sex == nil || sex == "male" || sex == "female",
               impedance.allSatisfy({ Self.impedanceKeys.contains($0.key) && (1...2000).contains($0.value) }),
               exerciseCalories.allSatisfy({ Self.exercises.contains($0.key) && (1...2000).contains($0.value) })
+              && (csvValues?.allSatisfy { $0.key.accepts($0.value) } ?? true)
+              && (regionalMuscleMass?.values.allSatisfy { (0...500).contains($0) } ?? true)
+              && (regionalFatMass?.values.allSatisfy { (0...500).contains($0) } ?? true)
+              && (regionalWaterRatio?.values.allSatisfy { (0...1).contains($0) } ?? true)
         else { return false }
 
         if let deviceModel, deviceModel.wholeMatch(of: /InBody ?[A-Za-z]?[0-9]{1,3}[A-Za-z]{0,2}/) == nil {
@@ -127,6 +167,7 @@ struct InBodyMeasurement: Codable, Sendable, Equatable {
             return Set(values.keys) == Self.historyMetrics && ranges.isEmpty && muscleGrades.isEmpty
                 && fatGrades.isEmpty && bmiGrade == nil && bodyFatGrade == nil && sex == nil
                 && deviceModel == nil && impedance.isEmpty && exerciseCalories.isEmpty
+                && csvValues == nil && regionalMuscleMass == nil && regionalFatMass == nil && regionalWaterRatio == nil
         }
         return true
     }

@@ -97,18 +97,26 @@ struct InBodyReportDetailView: View {
                 }.pickerStyle(.segmented)
                 .accessibilityIdentifier(regionKind == .muscle ? "inbody-region-muscle" : "inbody-region-fat")
                 let grades = regionKind == .muscle ? report.muscleGrades : report.fatGrades
-                if grades.isEmpty {
+                let masses = (regionKind == .muscle ? report.regionalMuscleMass : report.regionalFatMass) ?? [:]
+                if grades.isEmpty && masses.isEmpty {
                     Text("No regional grades were recorded.").foregroundStyle(.secondary)
                 } else {
-                    HStack(alignment: .top, spacing: DS.Spacing.sm) {
-                        anatomy(front: true, grades: grades)
-                        anatomy(front: false, grades: grades)
+                    if !grades.isEmpty {
+                        HStack(alignment: .top, spacing: DS.Spacing.sm) {
+                            anatomy(front: true, grades: grades)
+                            anatomy(front: false, grades: grades)
+                        }
+                        .frame(maxWidth: 520)
+                        .frame(maxWidth: .infinity)
                     }
-                    .frame(maxWidth: 520)
-                    .frame(maxWidth: .infinity)
                     ForEach(InBodyRegion.allCases, id: \.self) { region in
-                        HStack { Text(region.label); Spacer(); Text(grades[region]?.label ?? String(localized: "Not Recorded"))
-                            .foregroundStyle(gradeColor(grades[region])) }
+                        HStack {
+                            Text(region.label)
+                            Spacer()
+                            if let mass = masses[region] { Text("\(mass.formatted()) kg").monospacedDigit() }
+                            if let grade = grades[region] { Text(grade.label).foregroundStyle(gradeColor(grade)) }
+                            else if masses[region] == nil { Text("Not Recorded").foregroundStyle(.secondary) }
+                        }
                     }
                     Text("Left and right match the person measured.")
                         .font(.caption).foregroundStyle(.secondary)
@@ -214,6 +222,19 @@ struct InBodyReportDetailView: View {
                 if let grade = report.bodyFatGrade { row(String(localized: "Body Fat Grade"), grade.label) }
                 if let age = report.values[.age] { row(String(localized: "Age on report"), age.formatted()) }
                 if let sex = report.sex { row(String(localized: "Sex on report"), sex == "male" ? String(localized: "Male") : String(localized: "Female")) }
+                if let values = report.csvValues, !values.isEmpty {
+                    ForEach(InBodyCSVMetric.allCases.filter { values[$0] != nil }, id: \.self) { metric in
+                        if let value = values[metric] {
+                            row(metric.label, [value.formatted(), metric.unit].filter { !$0.isEmpty }.joined(separator: " "))
+                        }
+                    }
+                }
+                if let ratios = report.regionalWaterRatio, !ratios.isEmpty {
+                    Text("Regional Extracellular Water Ratio").font(.headline)
+                    ForEach(InBodyRegion.allCases.filter { ratios[$0] != nil }, id: \.self) { region in
+                        if let value = ratios[region] { row(region.label, value.formatted()) }
+                    }
+                }
                 if !report.impedance.isEmpty {
                     Text("Impedance · Ω").font(.headline)
                     ForEach(InBodyRegion.allCases, id: \.self) { region in
@@ -247,7 +268,7 @@ struct InBodyReportDetailView: View {
                         .disabled(retrying)
                     if let retryError { Text(retryError).foregroundStyle(DS.Color.caution) }
                 }
-                Text("The original photo or PDF and member details are not stored.")
+                Text("Original files and member details are not stored.")
                     .font(.caption).foregroundStyle(.secondary)
             }
         }
@@ -350,7 +371,30 @@ extension InBodyImportSource {
         case .camera: String(localized: "Camera Scan")
         case .photo: String(localized: "Photo")
         case .pdf: String(localized: "PDF")
+        case .csv: "CSV"
         case .manual: String(localized: "Manual Entry")
+        }
+    }
+}
+extension InBodyCSVMetric {
+    var label: String {
+        switch self {
+        case .muscleMass: String(localized: "Muscle Mass")
+        case .bodyAge: String(localized: "InBody Age")
+        case .waistCircumference: String(localized: "Waist Circumference")
+        case .visceralFatArea: String(localized: "Visceral Fat Area")
+        case .intracellularWater: String(localized: "Intracellular Water")
+        case .extracellularWater: String(localized: "Extracellular Water")
+        case .extracellularWaterRatio: String(localized: "Extracellular Water Ratio")
+        case .upperLowerBalance: String(localized: "Upper-Lower Balance Code")
+        case .upperLeftRightBalance: String(localized: "Upper Body Balance Code")
+        case .lowerLeftRightBalance: String(localized: "Lower Body Balance Code")
+        case .legMuscleLevel: String(localized: "Leg Muscle Level")
+        case .legMuscleMass: String(localized: "Leg Muscle Mass")
+        case .boneMineralMass: String(localized: "Bone Mineral Mass")
+        case .bodyCellMass: String(localized: "Body Cell Mass")
+        case .skeletalMuscleIndex: String(localized: "Skeletal Muscle Index")
+        case .wholeBodyPhaseAngle: String(localized: "Whole Body Phase Angle")
         }
     }
 }
