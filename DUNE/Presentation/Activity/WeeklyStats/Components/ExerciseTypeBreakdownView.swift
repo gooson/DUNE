@@ -46,8 +46,7 @@ struct ExerciseTypeBreakdownView: View {
 
     private func compactTypeRow(_ type: ExerciseTypeVolume) -> some View {
         HStack(spacing: DS.Spacing.sm) {
-            Image(systemName: type.iconName)
-                .font(.caption)
+            WorkoutSymbolView(symbol: type.workoutSymbol, size: iconWidth)
                 .foregroundStyle(type.color)
                 .frame(width: iconWidth, alignment: .center)
 
@@ -92,8 +91,7 @@ struct ExerciseTypeBreakdownView: View {
     private func accessibleTypeRow(_ type: ExerciseTypeVolume) -> some View {
         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
             HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.sm) {
-                Image(systemName: type.iconName)
-                    .font(.caption)
+                WorkoutSymbolView(symbol: type.workoutSymbol, size: iconWidth)
                     .foregroundStyle(type.color)
                     .frame(width: iconWidth)
                     .accessibilityHidden(true)

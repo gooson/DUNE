@@ -367,7 +367,7 @@ struct A03RecordedVolumeCard: View {
                     : AnyLayout(HStackLayout(spacing: DS.Spacing.sm))
                 HStack(spacing: DS.Spacing.sm) {
                     recordIcon(
-                        (record.activityType ?? .other).iconName,
+                        (record.activityType ?? .other).workoutSymbol,
                         tint: record.activityType == .walking ? DS.Color.positive : theme.accentColor
                     )
                     layout {
@@ -409,9 +409,8 @@ struct A03RecordedVolumeCard: View {
         }
     }
 
-    private func recordIcon(_ symbol: String, tint: Color) -> some View {
-        Image(systemName: symbol)
-            .font(.title3)
+    private func recordIcon(_ symbol: WorkoutSymbol, tint: Color) -> some View {
+        WorkoutSymbolView(symbol: symbol, size: 24)
             .foregroundStyle(tint)
             .frame(width: 36, height: 36)
             .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: DS.Radius.md))

@@ -14,12 +14,12 @@ extension ExerciseTypeVolume {
         return DS.Color.activityOther
     }
 
-    /// Resolves the SF Symbol icon name.
-    var iconName: String {
-        if let activityType = WorkoutActivityType(rawValue: typeKey) {
-            return activityType.iconName
-        }
-        return "dumbbell.fill"
+    var workoutSymbol: WorkoutSymbol {
+        WorkoutSymbolCatalog.exercise(
+            id: typeKey,
+            equipment: equipmentRawValue,
+            activity: WorkoutActivityType(rawValue: typeKey)
+        )
     }
 
     /// Resolves the Equipment from the raw value, if available.

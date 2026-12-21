@@ -77,7 +77,7 @@ struct PreferredExercisesListView: View {
     private func preferredToggleRow(for exercise: ExerciseDefinition) -> some View {
         Toggle(isOn: preferredBinding(for: exercise)) {
             HStack(spacing: DS.Spacing.md) {
-                exercise.equipment.svgIcon(size: 22)
+                WorkoutSymbolView(symbol: exercise.workoutSymbol, size: 22)
                     .foregroundStyle(DS.Color.activity)
                     .frame(width: 44, height: 44)
                     .background(DS.Color.activity.opacity(0.12), in: RoundedRectangle(cornerRadius: DS.Radius.md))

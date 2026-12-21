@@ -238,8 +238,7 @@ struct CompoundWorkoutView: View {
                 ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.sm))
                 : AnyLayout(HStackLayout(spacing: DS.Spacing.sm))
             headerLayout {
-                Image(systemName: exercise.resolvedActivityType.iconName)
-                    .font(.title2)
+                WorkoutSymbolView(symbol: exercise.workoutSymbol, size: 28)
                     .foregroundStyle(exercise.resolvedActivityType.color)
                 VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
                     Text(exercise.localizedName)

@@ -84,7 +84,7 @@ struct ExerciseStartView: View {
             : AnyLayout(HStackLayout(spacing: DS.Spacing.md))
 
         return layout {
-            exercise.equipment.svgIcon(size: 36)
+            WorkoutSymbolView(symbol: exercise.workoutSymbol, size: 36)
                 .foregroundStyle(exercise.resolvedActivityType.color)
                 .frame(width: 60, height: 60)
                 .background(DS.Color.activity.opacity(0.12), in: RoundedRectangle(cornerRadius: DS.Radius.md))
@@ -156,7 +156,7 @@ struct ExerciseStartView: View {
             Label {
                 Text(exercise.equipment.displayName)
             } icon: {
-                exercise.equipment.svgIcon(size: 14)
+                exercise.equipment.svgIcon(size: 14, exerciseID: exercise.id)
             }
 
             if profile.showsStrengthDefaultsEditor {
@@ -165,7 +165,9 @@ struct ExerciseStartView: View {
                     systemImage: "list.number"
                 )
             } else {
-                Label(profile.primarySummaryLabel, systemImage: exercise.resolvedActivityType.iconName)
+                Label { Text(profile.primarySummaryLabel) } icon: {
+                    WorkoutSymbolView(symbol: exercise.workoutSymbol, size: 16)
+                }
                 if let secondary = profile.secondarySummaryLabel {
                     Label(secondary, systemImage: "ruler")
                 }

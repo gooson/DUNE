@@ -165,7 +165,7 @@ struct CardioSessionView: View {
 
     private var headerBar: some View {
         HStack {
-            Image(systemName: viewModel.activityType.iconName)
+            WorkoutSymbolView(symbol: viewModel.activityType.workoutSymbol, size: 32)
                 .font(.subheadline)
                 .foregroundStyle(DS.Color.activity)
 

@@ -247,7 +247,7 @@ struct MetricsView: View {
     private func exerciseHeader(compact: Bool) -> some View {
         HStack(spacing: DS.Spacing.sm) {
             if let entry = workoutManager.currentEntry {
-                EquipmentIconView(equipment: entry.equipment, size: 28)
+                EquipmentIconView(equipment: entry.equipment, size: 28, exerciseID: entry.exerciseDefinitionID)
                     .frame(width: 28, height: 28)
                     .accessibilityHidden(true)
 
@@ -482,7 +482,11 @@ struct MetricsView: View {
 
             if let next = proposedExerciseName {
                 HStack(spacing: DS.Spacing.sm) {
-                    EquipmentIconView(equipment: workoutManager.currentEntry?.equipment, size: 32)
+                    EquipmentIconView(
+                        equipment: workoutManager.currentEntry?.equipment,
+                        size: 32,
+                        exerciseID: workoutManager.currentEntry?.exerciseDefinitionID
+                    )
                         .frame(width: 32, height: 32)
                         .accessibilityHidden(true)
 

@@ -140,16 +140,12 @@ struct ExerciseSessionDetailView: View {
                 ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.md))
                 : AnyLayout(HStackLayout(spacing: DS.Spacing.md))
             headerLayout {
-                Group {
-                    if let equipment {
-                        equipment.svgIcon(size: 28)
-                    } else {
-                        Image(systemName: activityType.iconName)
-                            .font(.system(size: 28))
-                            .frame(width: 28, height: 28)
-                    }
-                }
-                .foregroundStyle(activityType.color)
+                WorkoutSymbolView(symbol: WorkoutSymbolCatalog.exercise(
+                    id: record.exerciseDefinitionID,
+                    equipment: equipment?.rawValue,
+                    activity: resolvedActivityType
+                ), size: 28)
+                .foregroundStyle(resolvedActivityType.color)
 
                 VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
                     Text(resolvedTitle)
