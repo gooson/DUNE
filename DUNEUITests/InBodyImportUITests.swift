@@ -213,42 +213,66 @@ final class InBodyImportUITests: UITestBaseCase {
 }
 
 #if !targetEnvironment(simulator)
-/// Runs only when explicitly selected for a development phone. Launch normally
-/// with the installed store and settings; cancel every path without saving.
+/// Launch normally with the installed store and settings; cancel every path
+/// without saving. Independent cases allow a single source to be retested.
 @MainActor
 final class InBodyDeviceReadOnlyUITests: XCTestCase {
-    func testSourceControlsRemainResponsive() throws {
+    private var app: XCUIApplication!
+
+    private func openSourceChoices() {
         continueAfterFailure = false
-        let app = XCUIApplication()
+        app = XCUIApplication()
         app.launchArguments = []
         app.launch()
         XCTAssertTrue(app.hasPrimaryNavigation(timeout: 30))
         app.navigateToTab("Wellness")
-
-        func element(_ id: String) -> XCUIElement {
-            app.descendants(matching: .any)[id].firstMatch
-        }
-        func tap(_ id: String) {
-            let control = element(id)
-            XCTAssertTrue(control.waitForExistence(timeout: 15))
-            let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in control.isHittable }, object: nil)
-            XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 20), .completed,
-                           "The visible control should accept a tap: \(id)")
-            control.tap()
-        }
-        func closePicker() {
-            let buttons = app.buttons.matching(NSPredicate(format: "label IN %@",
-                ["Close", "Cancel", "닫기", "취소", "完了", "キャンセル", "閉じる"]))
-                .allElementsBoundByIndex.filter { $0.isHittable && $0.identifier != "inbody-import-back" }
-            let top = buttons.min { $0.frame.minY < $1.frame.minY }
-            XCTAssertNotNil(top, "The presented picker should expose a close or cancel control")
-            top?.tap()
-            XCTAssertTrue(element("inbody-import-manual").waitForExistence(timeout: 15))
-        }
-
         tap("wellness-toolbar-add")
         tap("wellness-menu-inbody-import")
         XCTAssertTrue(element("inbody-import-screen").waitForExistence(timeout: 15))
+    }
+
+    private func element(_ id: String) -> XCUIElement {
+        app.descendants(matching: .any)[id].firstMatch
+    }
+
+    private func tap(_ id: String) {
+        let control = element(id)
+        XCTAssertTrue(control.waitForExistence(timeout: 15))
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in control.isHittable }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 20), .completed,
+                       "The visible control should accept a tap: \(id)")
+        control.tap()
+    }
+
+    private func closePicker() {
+        // The iPad Photos picker exposes Cancel separately from the
+        // privacy-notice Close button.
+        for identifier in ["Cancel", "Close"] {
+            let native = app.buttons.matching(identifier: identifier).firstMatch
+            if native.isHittable {
+                native.tap()
+                return
+            }
+        }
+        let buttons = app.buttons.matching(NSPredicate(format: "label IN %@",
+            ["Close", "Cancel", "닫기", "취소", "完了", "キャンセル", "閉じる"]))
+            .allElementsBoundByIndex.filter { $0.isHittable && $0.identifier != "inbody-import-back" }
+        let top = buttons.min { $0.frame.minY < $1.frame.minY }
+        XCTAssertNotNil(top, "The presented picker should expose a close or cancel control")
+        top?.tap()
+    }
+
+    private func verifyManualIsReachableAndDismiss() {
+        tap("inbody-import-manual")
+        XCTAssertTrue(element("inbody-review-screen").waitForExistence(timeout: 10))
+        tap("inbody-import-back")
+        tap("inbody-import-back")
+        XCTAssertTrue(element("inbody-import-screen").waitForNonExistence(timeout: 10))
+        XCTAssertEqual(app.state, .runningForeground)
+    }
+
+    func testManualValidationAndBack() {
+        openSourceChoices()
         for _ in 0..<3 {
             tap("inbody-import-manual")
             XCTAssertTrue(element("inbody-review-screen").waitForExistence(timeout: 10))
@@ -257,20 +281,40 @@ final class InBodyDeviceReadOnlyUITests: XCTestCase {
             XCTAssertTrue(element("inbody-import-feedback").waitForExistence(timeout: 5))
             tap("inbody-import-back")
         }
+        tap("inbody-import-back")
+        XCTAssertTrue(element("inbody-import-screen").waitForNonExistence(timeout: 10))
+    }
+
+    func testPhotoPickerReturnsToSource() {
+        openSourceChoices()
         tap("inbody-import-photo")
         let photos = app.descendants(matching: .any).matching(NSPredicate(format: "label IN %@",
             ["Photos", "Photo Library", "사진", "사진 보관함", "写真"])).firstMatch
         XCTAssertTrue(photos.waitForExistence(timeout: 15))
         closePicker()
         XCTAssertTrue(photos.waitForNonExistence(timeout: 10))
+        verifyManualIsReachableAndDismiss()
+    }
 
+    func testPDFPickerReturnsToSource() {
+        openSourceChoices()
         tap("inbody-import-pdf")
         let files = app.descendants(matching: .any).matching(NSPredicate(format: "label IN %@",
             ["Browse", "Recents", "둘러보기", "최근 항목", "파일", "ブラウズ", "最近使った項目"])).firstMatch
         XCTAssertTrue(files.waitForExistence(timeout: 15))
-        closePicker()
+        if app.frame.width >= 1000 && app.frame.width > app.frame.height {
+            // The observed landscape iPad Files sheet renders its X button
+            // at the upper-left of the modal but omits it from the app's AX tree.
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.22, dy: 0.244)).tap()
+        } else {
+            closePicker()
+        }
         XCTAssertTrue(files.waitForNonExistence(timeout: 10))
+        verifyManualIsReachableAndDismiss()
+    }
 
+    func testCameraReturnsToSource() {
+        openSourceChoices()
         tap("inbody-import-camera")
         // The native iOS 27 scanner labels its mode control "Shutter"
         // ("셔터" in Korean) and displays an instruction to position the document.
@@ -280,13 +324,7 @@ final class InBodyDeviceReadOnlyUITests: XCTestCase {
         )).firstMatch
         XCTAssertTrue(scanner.waitForExistence(timeout: 15), "The real document scanner should present its capture controls")
         closePicker()
-
-        tap("inbody-import-manual")
-        XCTAssertTrue(element("inbody-review-screen").waitForExistence(timeout: 10))
-        tap("inbody-import-back")
-        tap("inbody-import-back")
-        XCTAssertTrue(element("inbody-import-screen").waitForNonExistence(timeout: 10))
-        XCTAssertEqual(app.state, .runningForeground)
+        verifyManualIsReachableAndDismiss()
     }
 }
 #endif
