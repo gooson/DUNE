@@ -47,6 +47,29 @@ struct CompetitionModelTests {
         #expect(client.sent == [80])
     }
 
+    @Test("An iPad rank link never resolves against the same row ID after an account switch")
+    func rankRouteAccountSwitch() async throws {
+        let client = Client()
+        let model = client.model(phone: false)
+        await model.connect()
+        let first = try #require(model.ranking(event: .weeklyActivity, scope: .world, previous: false))
+        let entry = try #require(first.localEntry)
+        let route = CompetitionRankRoute(
+            generation: model.generation, entryID: entry.id, event: .weeklyActivity,
+            scope: .world, previous: false, week: first.week
+        )
+        #expect(route.resolve(in: model) == entry)
+        client.account = "other"
+        client.onPlayerChange?()
+        #expect(route.resolve(in: model) == nil)
+        client.published[.weeklyActivity] = 240
+        await model.connect()
+        let second = try #require(model.ranking(event: .weeklyActivity, scope: .world, previous: false))
+        #expect(second.localEntry?.id == entry.id)
+        #expect(second.localEntry?.score == 240)
+        #expect(route.resolve(in: model) == nil)
+    }
+
     @Test("A changed account during board lookup clears all state before submission")
     func identityChanged() async {
         let client = Client()
@@ -248,6 +271,30 @@ struct CompetitionModelTests {
         #expect(client.sent.isEmpty)
     }
 
+    @Test("A successful correction refreshes both scopes and Watch after a concurrent read of the old score")
+    func rankingDuringSubmission() async {
+        let client = Client()
+        let model = client.model()
+        var watchScore: Int?
+        model.onSummaryChange = { entry, _ in watchScore = entry?.score }
+        await model.connect()
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores)
+        client.points = 60
+        client.beforeSubmission = {
+            for scope in [CompetitionScope.world, .friends] {
+                let old = await model.loadRanking(event: .weeklyActivity, scope: scope, previous: false)
+                #expect(old?.localEntry?.score == 80)
+            }
+        }
+        await model.refresh()
+        #expect(client.sent == [80, 60])
+        for scope in [CompetitionScope.world, .friends] {
+            let current = model.ranking(event: .weeklyActivity, scope: scope, previous: false)
+            #expect(current?.localEntry?.score == 60)
+        }
+        #expect(watchScore == 60)
+    }
+
     @Test("An old response cannot replace a newer result and previous cache expires on Monday")
     func rankingOrder() async {
         let client = Client()
@@ -306,6 +353,7 @@ struct CompetitionModelTests {
         var published: [CompetitionEvent: Int] = [:]
         var requested: [Set<CompetitionEvent>] = []
         var beforeRanking: (() async -> Void)?
+        var beforeSubmission: (() async -> Void)?
         var afterSubmission: (() async -> Void)?
         var failSubmission = false
         var sent: [Int] = []
@@ -360,6 +408,9 @@ struct CompetitionModelTests {
 
         func submit(_ score: Int) async throws {
             if client.failSubmission { throw URLError(.notConnectedToInternet) }
+            let before = client.beforeSubmission
+            client.beforeSubmission = nil
+            await before?()
             client.published[event] = score
             client.sent.append(score)
             client.events.append(event)

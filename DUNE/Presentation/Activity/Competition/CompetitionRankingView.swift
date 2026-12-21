@@ -133,11 +133,16 @@ struct CompetitionRankingView: View {
             .accessibilityIdentifier("competition-ranking-updated")
     }
 
+    private func detailRoute(_ entry: CompetitionRank, week: CompetitionWeek) -> ActivityDetailDestination {
+        .competitionRankDetail(CompetitionRankRoute(
+            generation: model.generation, entryID: entry.id, event: event,
+            scope: scope, previous: previous, week: week
+        ))
+    }
+
     private func podium(_ entry: CompetitionRank, week: CompetitionWeek, height: CGFloat) -> some View {
         let color = entry.rank == 1 ? theme.accentColor : DS.Color.activity
-        return NavigationLink(value: ActivityDetailDestination.competitionRankDetail(
-            entry: entry, event: event, scope: scope, week: week
-        )) {
+        return NavigationLink(value: detailRoute(entry, week: week)) {
             VStack(spacing: DS.Spacing.sm) {
                 if entry.rank == 1 {
                     Image(systemName: "crown.fill").foregroundStyle(color).accessibilityHidden(true)
@@ -165,9 +170,7 @@ struct CompetitionRankingView: View {
     }
 
     private func rankLink(_ entry: CompetitionRank, week: CompetitionWeek, identifier: String) -> some View {
-        NavigationLink(value: ActivityDetailDestination.competitionRankDetail(
-            entry: entry, event: event, scope: scope, week: week
-        )) {
+        NavigationLink(value: detailRoute(entry, week: week)) {
             HStack(spacing: DS.Spacing.sm) {
                 CompetitionAvatar(entry: entry, size: 34)
                 VStack(alignment: .leading, spacing: DS.Spacing.xxs) {

@@ -20,7 +20,7 @@ final class CompetitionModel {
     private let store: any CompetitionParticipationStoring
     private let now: () -> Date
     private var account: String?
-    private var generation = UUID()
+    private(set) var generation = UUID()
     private var rankings: [Key: CompetitionRanking] = [:]
     @ObservationIgnored private var refreshTask: Task<Void, Never>?
     @ObservationIgnored private var needsRefresh = false
@@ -253,11 +253,11 @@ final class CompetitionModel {
             rankings.removeAll()
         }
         var failure: CompetitionStatus?
-        let request = UUID()
+        let initialRequest = UUID()
         let events = CompetitionEvent.allCases.filter { !publicationAvailable || enabledEvents.contains($0) }
         for event in events {
             for scope in [CompetitionScope.world, .friends] {
-                requestIDs[Key(event: event, scope: scope, previous: false)] = request
+                requestIDs[Key(event: event, scope: scope, previous: false)] = initialRequest
             }
         }
         if canSubmit {
@@ -279,17 +279,28 @@ final class CompetitionModel {
             }
         }
 
-
         for event in events {
+            var request = initialRequest
             do {
                 try validate(token, week)
                 let board = try await client.board(event: event, previous: false) { try validate(token, week) }
                 try validate(token, week)
                 guard board.week == week else { throw CompetitionError.unavailable }
                 if publicationAvailable, let score = localScores?.score(for: event) {
-                    let conflict = try await hasPublishingConflict(score, event: event, board: board, token: token)
+                    let result = try await submitIfNeeded(score, event: event, board: board, token: token)
                     try validate(token, week)
-                    if conflict { failure = .publishingConflict }
+                    switch result {
+                    case .conflict:
+                        failure = .publishingConflict
+                    case .submitted:
+                        // A detail view may have read the old score while submission was in flight.
+                        request = UUID()
+                        for scope in [CompetitionScope.world, .friends] {
+                            requestIDs[Key(event: event, scope: scope, previous: false)] = request
+                        }
+                    case .unchanged:
+                        break
+                    }
                 }
                 for scope in [CompetitionScope.world, .friends] {
                     let key = Key(event: event, scope: scope, previous: false)
@@ -310,28 +321,30 @@ final class CompetitionModel {
         status = failure ?? (noEvidence ? .noEvidence : .loaded)
     }
 
+    private enum SubmissionResult { case unchanged, submitted, conflict }
+
     /// Most Recent Score has no compare-and-swap. Two devices racing the first submission
     /// still require a separate release check. Never adopt an existing remote value as our own.
-    private func hasPublishingConflict(
+    private func submitIfNeeded(
         _ score: Int, event: CompetitionEvent, board: any CompetitionBoard, token: UUID
-    ) async throws -> Bool {
+    ) async throws -> SubmissionResult {
         try validate(token, board.week)
         guard publicationAvailable, var state = store.state, state.account == account, state.events.contains(event),
               enabledEvents.contains(event), canSubmit, score > 0,
-              score <= (event == .weeklyActivity ? 700 : 7 * 86_400) else { return false }
+              score <= (event == .weeklyActivity ? 700 : 7 * 86_400) else { return .unchanged }
         let receipt = CompetitionParticipation.Receipt(start: board.week.start, score: score)
         let prior = state.receipts[event.leaderboardID]
         let expected = prior?.start == board.week.start ? prior?.score : nil
         let published = try await board.publishedScore()
         try validate(token, board.week)
-        guard published == expected else { return true }
-        guard prior != receipt else { return false }
+        guard published == expected else { return .conflict }
+        guard prior != receipt else { return .unchanged }
         try await board.submit(score)
         try validate(token, board.week)
         state.receipts[event.leaderboardID] = receipt
         do {
             try store.save(state)
-            return false
+            return .submitted
         } catch {
             disconnect()
             status = .unavailable

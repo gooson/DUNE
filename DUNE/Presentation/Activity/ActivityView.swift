@@ -1271,9 +1271,11 @@ struct ActivityView: View {
             }
         case .competitionSettings:
             CompetitionSettingsView()
-        case .competitionRankDetail(let entry, let event, let scope, let week):
-            competitionDestination(event: event) {
-                CompetitionRankDetail(entry: entry, event: event, scope: scope, week: week)
+        case .competitionRankDetail(let route):
+            if let entry = route.resolve(in: .shared) {
+                CompetitionRankDetail(entry: entry, event: route.event, scope: route.scope, week: route.week)
+            } else {
+                ContentUnavailableView("Destination Unavailable", systemImage: "person.crop.circle.badge.xmark")
             }
         case .consistency:
             ConsistencyDetailView()
