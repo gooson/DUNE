@@ -69,7 +69,7 @@ struct RealtimePostureView: View {
 
                 // Score badge (top-left) + exercise mode button (top-right area)
                 VStack {
-                    HStack {
+                    HStack(spacing: DS.Spacing.sm) {
                         if let startedAt = viewModel.recordingStartedAt {
                             TimelineView(.periodic(from: startedAt, by: 1)) { context in
                                 Label(Duration.seconds(max(0, context.date.timeIntervalSince(startedAt))).formatted(.time(pattern: .minuteSecond)), systemImage: "record.circle.fill")
@@ -85,6 +85,7 @@ struct RealtimePostureView: View {
                             )
                         }
                         Spacer()
+                        watchConnectionButton
                         exerciseModeButton
                     }
                     .padding(.horizontal, 16)
@@ -216,11 +217,7 @@ struct RealtimePostureView: View {
                     .accessibilityIdentifier("form-coach-cancel-recording")
             } else {
                 PhotosPicker(selection: $selectedVideo, matching: .videos) {
-                    VStack(spacing: 4) {
-                        Image(systemName: "photo.on.rectangle").font(.title3)
-                        Text("Album").font(.caption)
-                    }
-                    .frame(minWidth: 60, minHeight: 44)
+                    cameraAction("Album", systemImage: "photo.on.rectangle")
                 }
                 .accessibilityIdentifier("form-coach-album")
             }
@@ -239,26 +236,15 @@ struct RealtimePostureView: View {
             .accessibilityLabel(viewModel.isRecording ? Text("Stop Recording") : Text("Record Set"))
             .accessibilityIdentifier(viewModel.isRecording ? "form-coach-stop" : "form-coach-record")
             .disabled(!viewModel.isActive || viewModel.isPreparingRecording || isImporting)
-            VStack(spacing: DS.Spacing.xs) {
-                Button {
-                    viewModel.stop()
-                    showLibrary = true
-                } label: { cameraAction("Reports", systemImage: "list.bullet.rectangle") }
-                    .accessibilityIdentifier("form-coach-library")
-                Button {
-                    viewModel.stop()
-                    showWatch = true
-                } label: {
-                    Image(systemName: "apple.watch")
-                        .font(.title3)
-                        .frame(minWidth: 44, minHeight: 44)
-                }
-                .accessibilityLabel(Text("Apple Watch"))
-                .accessibilityIdentifier("form-coach-watch")
-            }
+            Button {
+                viewModel.stop()
+                showLibrary = true
+            } label: { cameraAction("Reports", systemImage: "list.bullet.rectangle") }
+            .accessibilityIdentifier("form-coach-library")
             .disabled(viewModel.isRecording || viewModel.isPreparingRecording)
         }
         .foregroundStyle(.white)
+        .frame(maxWidth: 320)
         .padding(.horizontal, DS.Spacing.lg)
         .padding(.vertical, DS.Spacing.sm)
         .frame(maxWidth: .infinity)
@@ -269,9 +255,31 @@ struct RealtimePostureView: View {
     private func cameraAction(_ title: LocalizedStringKey, systemImage: String) -> some View {
         VStack(spacing: DS.Spacing.xs) {
             Image(systemName: systemImage).font(.title3)
-            Text(title).font(.caption)
+            Text(title)
+                .font(.caption)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
         }
-        .frame(minWidth: 60, minHeight: 44)
+        .frame(maxWidth: .infinity, minHeight: 66)
+        .contentShape(Rectangle())
+    }
+
+    private var watchConnectionButton: some View {
+        Button {
+            viewModel.stop()
+            showWatch = true
+        } label: {
+            Image(systemName: "applewatch")
+                .font(.title3)
+                .foregroundStyle(.white)
+                .frame(width: 44, height: 44)
+                .background(.black.opacity(0.75), in: Circle())
+                .overlay { Circle().strokeBorder(.white.opacity(0.2), lineWidth: 1) }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text("Apple Watch"))
+        .accessibilityIdentifier("form-coach-watch")
+        .disabled(viewModel.isRecording || viewModel.isPreparingRecording || viewModel.isAnalyzing || isImporting)
     }
 
     private var analysisOverlay: some View {
@@ -311,7 +319,7 @@ struct RealtimePostureView: View {
     private var watchSheet: some View {
         NavigationStack {
             VStack(spacing: DS.Spacing.lg) {
-                Image(systemName: "apple.watch").font(.system(size: 60))
+                Image(systemName: "applewatch").font(.system(size: 60))
                     .foregroundStyle(theme.accentColor)
                 Text(WatchSessionManager.shared.isReachable ? "Apple Watch connected" : "Open DUNE on Apple Watch")
                     .font(.title3.bold())

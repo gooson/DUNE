@@ -7,13 +7,15 @@ final class ExerciseFormCoachUITests: SeededUITestBaseCase {
     private let linkedWorkoutID = "F0C00000-0000-4000-8000-000000000003"
     override var initialTabSelectionArgument: String? { "wellness" }
     override var additionalLaunchArguments: [String] {
-        ["--ui-form-coach-fixture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"] +
+        let cameraLayout = name.contains("PhoneWatchConnectionSheet")
+        return ["--ui-form-coach-fixture", "-AppleLanguages", cameraLayout ? "(ko)" : "(en)",
+                "-AppleLocale", cameraLayout ? "ko_KR" : "en_US"] +
             (name.contains("AnalysisError") ? ["--ui-form-coach-fail-analysis"] : [])
     }
 
     private func openCoach() {
         navigateToWellness()
-        XCTAssertTrue(app.waitAndTapToolbarAction("Add record"))
+        XCTAssertTrue(app.waitAndTapToolbarAction("wellness-toolbar-add"))
         let action = app.buttons.matching(NSPredicate(format: "identifier == %@ OR label == %@",
                                                       "wellness-menu-realtime-posture", "Realtime Analysis")).firstMatch
         XCTAssertTrue(action.waitForExistence(timeout: 5))
@@ -275,11 +277,31 @@ final class ExerciseFormCoachUITests: SeededUITestBaseCase {
 
     func testPhoneWatchConnectionSheet() {
         openCoach()
-        app.buttons["form-coach-watch"].tap()
+        let album = app.buttons["form-coach-album"].firstMatch
+        let record = app.buttons["form-coach-record"].firstMatch
+        let reports = app.buttons["form-coach-library"].firstMatch
+        let watch = app.buttons["form-coach-watch"].firstMatch
+        XCTAssertTrue(album.waitForExistence(timeout: 5))
+        XCTAssertTrue(record.exists && reports.exists && watch.exists)
+        XCTAssertTrue(album.label.contains("앨범"))
+        XCTAssertTrue(reports.label.contains("리포트"))
+        XCTAssertEqual(album.frame.midY, record.frame.midY, accuracy: 2)
+        XCTAssertEqual(reports.frame.midY, record.frame.midY, accuracy: 2)
+        XCTAssertEqual(record.frame.midX - album.frame.midX,
+                       reports.frame.midX - record.frame.midX, accuracy: 2)
+        XCTAssertGreaterThanOrEqual(album.frame.height, 44)
+        XCTAssertGreaterThanOrEqual(reports.frame.height, 44)
+        XCTAssertGreaterThanOrEqual(watch.frame.height, 44)
+        XCTAssertLessThan(watch.frame.maxY, record.frame.minY)
+        XCTAssertTrue(watch.isHittable)
+        capture("Form Coach aligned camera actions")
+        watch.tap()
         let continueButton = app.buttons["form-coach-watch-continue"].firstMatch
         XCTAssertTrue(continueButton.waitForExistence(timeout: 5))
         capture("Form Coach iPhone Watch connection")
         continueButton.tap()
-        XCTAssertTrue(app.buttons["form-coach-library"].waitForExistence(timeout: 5))
+        XCTAssertTrue(reports.waitForExistence(timeout: 5))
+        reports.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["form-coach-report-library"].firstMatch.waitForExistence(timeout: 5))
     }
 }
