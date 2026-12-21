@@ -104,6 +104,8 @@ Life의 링 옆에는 현재 진행 상태를 설명하는 문장을 둔다. 히
 
 ## 화면별 맵 목록
 
+2026-12-21 [Game Center 운동 경쟁 조작형 시안](game-center-competition-proposal.html)과 [경쟁 규칙·데이터 설계](../../plans/2026-12-21-game-center-competition.md)를 추가했다. Activity의 경쟁 진입, 종목별 순위, 친구 대결, 공개 동의와 갱신 상태를 연결하는 승인 검토용 Astra 제안이다. 실서비스 연동 및 실제 앱 화면 캡처는 구현 이후 검증한다.
+
 2026-12-21 [통합 배지 컬렉션 승인 시안](unified-badge-collection.md)을 추가했다. 운동 메달 및 누적 목표, 기념일 컬렉션과 진입을 연결한다.
 
 2026-12-19 [TestFlight Siri 구간 낭독 진단 시안](testflight-siri-diagnostics.html)과 [배치·검증 기준](testflight-siri-diagnostics.md)을 추가했다. S01의 테스트 빌드 진입 및 iPhone/Watch 알림 옵션·수동 관찰 상태의 조작형 시안이다. 실제 앱 캡처와 기기 낭독 검증은 구현 후 기록한다.
