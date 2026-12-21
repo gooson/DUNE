@@ -910,6 +910,21 @@ enum AppOwnedBackup {
             let processedWorkoutSignatures: [String: String]
             var badgeReceipts: [String: WorkoutBadgeReceipt]?
 
+            /// Exact retained events are first-unlock evidence even in archives predating receipts.
+            func resolvedBadgeReceipts() throws -> [String: WorkoutBadgeReceipt] {
+                var result = badgeReceipts ?? [:]
+                for key in unlockedBadges {
+                    guard let legacy = PersonalRecordStore.legacyReceipt(for: key, history: history) else { continue }
+                    if let explicit = result[key] {
+                        guard let compatible = explicit.supplementing(legacy) else { throw Failure.invalidArchive }
+                        result[key] = compatible
+                    } else {
+                        result[key] = legacy
+                    }
+                }
+                return result
+            }
+
             func recordedPoints() throws -> Int {
                 var points = 0
                 for event in history {
@@ -928,6 +943,7 @@ enum AppOwnedBackup {
                       history.allSatisfy({ !$0.id.isEmpty && !$0.workoutID.isEmpty }),
                       (badgeReceipts ?? [:]).allSatisfy({ unlockedBadges.contains($0.key) && $0.value.isValid(for: $0.key) })
                 else { throw Failure.invalidArchive }
+                _ = try resolvedBadgeReceipts()
             }
 
             private func coversSignatures(_ other: Self) -> Bool {
@@ -1040,7 +1056,7 @@ enum AppOwnedBackup {
             }
             let fileState = try JSONDecoder().decode(RewardValue.self, from: rewards)
             let localState = try JSONDecoder().decode(RewardValue.self, from: local)
-            let combined = try (fileState.badgeReceipts ?? [:]).merging(localState.badgeReceipts ?? [:]) { file, local in
+            let combined = try fileState.resolvedBadgeReceipts().merging(localState.resolvedBadgeReceipts()) { file, local in
                 guard let combined = file.supplementing(local) else { throw Failure.destinationConflict }
                 return combined
             }

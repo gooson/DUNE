@@ -548,7 +548,7 @@ final class PersonalRecordStore: @unchecked Sendable {
         return decoded
     }
 
-    private static func legacyReceipt(for key: String, history: [WorkoutRewardEvent]) -> WorkoutBadgeReceipt? {
+    static func legacyReceipt(for key: String, history: [WorkoutRewardEvent]) -> WorkoutBadgeReceipt? {
         for activity in WorkoutActivityType.allCases {
             let prPrefix = "pr-\(activity.rawValue)-"
             let milestonePrefix = "milestone-\(activity.rawValue)-"
