@@ -82,8 +82,7 @@ struct VolumeDonutChartView: View {
     private var centerLabel: some View {
         VStack(spacing: 2) {
             if let key = selectedTypeKey, let type = exerciseTypes.first(where: { $0.typeKey == key }) {
-                Image(systemName: type.iconName)
-                    .font(.title3)
+                WorkoutSymbolView(symbol: type.workoutSymbol, size: 24)
                     .foregroundStyle(type.color)
                 Text(type.displayName)
                     .font(.caption.weight(.semibold))

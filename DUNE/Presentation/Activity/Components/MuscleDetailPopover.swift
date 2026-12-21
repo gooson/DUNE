@@ -135,7 +135,7 @@ struct MuscleDetailPopover: View {
 
     private func exerciseRow(_ exercise: ExerciseDefinition) -> some View {
         HStack(spacing: DS.Spacing.sm) {
-            exercise.equipment.svgIcon(size: 16)
+            WorkoutSymbolView(symbol: exercise.workoutSymbol, size: 16)
                 .foregroundStyle(DS.Color.activity)
                 .frame(minWidth: 32, minHeight: 32)
                 .background(DS.Color.activity.opacity(0.12), in: RoundedRectangle(cornerRadius: DS.Radius.sm))

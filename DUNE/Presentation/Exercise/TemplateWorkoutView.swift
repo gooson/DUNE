@@ -268,8 +268,7 @@ struct TemplateWorkoutView: View {
         return VStack(alignment: .leading, spacing: DS.Spacing.md) {
             // Exercise header
             HStack(spacing: DS.Spacing.sm) {
-                Image(systemName: exercise.resolvedActivityType.iconName)
-                    .font(.title2)
+                WorkoutSymbolView(symbol: exercise.workoutSymbol, size: 28)
                     .foregroundStyle(exercise.resolvedActivityType.color)
                 VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
                     Text(exercise.localizedName)
