@@ -839,7 +839,7 @@
       }
     },
     "%@ earned" : {
-
+      "extractionState" : "manual"
     },
     "%@ earned · %@ stages · %@ series" : {
       "extractionState" : "manual",
@@ -1812,10 +1812,10 @@
       "extractionState" : "manual"
     },
     "%@ selected" : {
-
+      "extractionState" : "manual"
     },
     "%@ series" : {
-
+      "extractionState" : "manual"
     },
     "%@ sessions" : {
       "extractionState" : "manual",
@@ -65486,6 +65486,23 @@
         }
       }
     },
+    "Preseason" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレシーズン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "프리시즌"
+          }
+        }
+      }
+    },
     "Preset" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -70788,6 +70805,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "정기적인 자세 평가로 개선 사항을 추적하고 문제를 조기에 발견할 수 있어요."
+          }
+        }
+      }
+    },
+    "Regular rounds start every Monday at midnight (KST). Daily points reset at midnight (KST)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通常のリーグは毎週月曜日の午前0時（韓国時間）に始まります。1日のスコアも韓国時間の午前0時を基準に集計します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정규 리그는 매주 월요일 오전 0시(한국 시간)에 시작해요. 일일 점수도 한국 시간 자정을 기준으로 계산해요."
           }
         }
       }
@@ -89209,23 +89243,6 @@
         }
       }
     },
-    "The week starts Monday at 00:00 UTC. Each scoring day starts at 00:00 UTC." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "毎週月曜日の00:00（UTC）に始まります。1日のスコアもUTCの午前0時を基準に集計します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "매주 월요일 오전 0시(UTC)에 시작해요. 일일 점수도 UTC 자정을 기준으로 계산해요."
-          }
-        }
-      }
-    },
     "The workout league closes soon" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -96149,7 +96166,7 @@
       }
     },
     "View %@ series" : {
-
+      "extractionState" : "manual"
     },
     "View %lld series" : {
       "extractionState" : "manual",

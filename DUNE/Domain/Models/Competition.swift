@@ -15,19 +15,40 @@ struct CompetitionWeek: Codable, Hashable, Sendable {
     let start: Date
     let end: Date
 
+    static let timeZone = TimeZone(secondsFromGMT: 9 * 3600) ?? .gmt
+    static let regularStart = Date(timeIntervalSince1970: 1_798_383_600) // 2026-12-28 00:00 KST
+    static let duration: TimeInterval = 7 * 86_400
+
     static func containing(_ date: Date) -> CompetitionWeek {
-        // Foundation's reference date is Monday, 2001-01-01 00:00:00 UTC.
-        let duration: TimeInterval = 7 * 86_400
-        let index = floor(date.timeIntervalSinceReferenceDate / duration)
-        let start = Date(timeIntervalSinceReferenceDate: index * duration)
+        if date >= CompetitionPreseason.week.start, date < regularStart {
+            return CompetitionPreseason.week
+        }
+        let index = floor(date.timeIntervalSince(regularStart) / duration)
+        let start = regularStart.addingTimeInterval(index * duration)
         return CompetitionWeek(start: start, end: start.addingTimeInterval(duration))
+    }
+
+    // The shortened preseason begins mid-day; all subsequent scoring days start at KST midnight.
+    var scoringDays: [DateInterval] {
+        var days: [DateInterval] = []
+        var cursor = start
+        while cursor < end {
+            let index = floor(cursor.timeIntervalSince(Self.regularStart) / 86_400)
+            let nextMidnight = Self.regularStart.addingTimeInterval((index + 1) * 86_400)
+            let next = min(nextMidnight, end)
+            days.append(DateInterval(start: cursor, end: next))
+            cursor = next
+        }
+        return days
     }
 }
 
-/// A prerelease occurrence with the regular week's scoring boundary and a later server start.
-enum CompetitionTestSeason {
-    static let serverStart = Date(timeIntervalSince1970: 1_797_861_600) // 2026-12-21 14:00 UTC
-    static let week = CompetitionWeek.containing(serverStart)
+/// The same opening occurrence is used by every distribution channel.
+enum CompetitionPreseason {
+    static let week = CompetitionWeek(
+        start: Date(timeIntervalSince1970: 1_797_876_060), // 2026-12-22 03:01 KST
+        end: CompetitionWeek.regularStart
+    )
     static let challengeLeaderboardID = "dune.test.activity.weekly.challenge.score.v1"
     static let challengeDefinitionID = "dune.test.activity.weekly.challenge.v1"
 
@@ -38,14 +59,9 @@ enum CompetitionTestSeason {
         }
     }
 
-    static func usesTestBoards(at date: Date, verifiedTestInstall: Bool) -> Bool {
-        verifiedTestInstall && date >= week.start && date < week.end
-    }
-
-    static func weekForOccurrence(start: Date, duration: TimeInterval, nextStart: Date?, challenge: Bool) -> CompetitionWeek? {
-        let expectedNext = challenge ? week.end : serverStart.addingTimeInterval(7 * 86_400)
-        guard start == serverStart, duration == week.end.timeIntervalSince(serverStart),
-              nextStart == nil || nextStart == expectedNext else { return nil }
+    static func weekForOccurrence(start: Date, duration: TimeInterval, nextStart: Date?) -> CompetitionWeek? {
+        guard start == week.start, duration == week.end.timeIntervalSince(week.start),
+              nextStart == nil || nextStart == week.end else { return nil }
         return week
     }
 }

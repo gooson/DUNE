@@ -75,9 +75,9 @@ final class CompetitionReminderScheduler: CompetitionReminderScheduling {
         return reminders.map { identifier, weekday, hour, title, body in
             var components = DateComponents()
             var calendar = Calendar(identifier: .gregorian)
-            calendar.timeZone = .gmt
+            calendar.timeZone = CompetitionWeek.timeZone
             components.calendar = calendar
-            components.timeZone = .gmt
+            components.timeZone = CompetitionWeek.timeZone
             components.weekday = weekday
             components.hour = hour
             components.minute = 0

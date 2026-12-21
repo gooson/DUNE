@@ -18,7 +18,7 @@
 
 ## 1.3.0 새로운 기능 스토어 문구
 
-[새 소식 초안](whats-new.json)의 `localizations`에는 한국어(ko), 미국 영어(en-US), 일본어(ja), 스페인어(es-ES), 간체 중국어(zh-Hans), 번체 중국어(zh-Hant) 문구를 준비했다. 각 `whatsNew` 값은 해당 언어의 App Store 버전 업데이트 설명으로 사용할 수 있다. 1.2.0 공지 병합 `b9620348a` 이후 `cbc8efcc6`까지의 공지 대상을 검토했다. 스토어 초안은 저장소 내 작성본이며 App Store Connect 저장 및 재조회가 남아 있다. 기존 `metadata.json`은 위 ASO 저장 시점의 메타데이터 근거로 보존한다.
+[새 소식 초안](whats-new.json)의 `localizations`에는 한국어(ko), 미국 영어(en-US), 일본어(ja), 스페인어(es-ES), 간체 중국어(zh-Hans), 번체 중국어(zh-Hant) 문구를 준비했다. 각 `whatsNew` 값은 해당 언어의 App Store 버전 업데이트 설명으로 사용할 수 있다. 1.2.0 공지 병합 `b9620348a` 이후 `cbc8efcc6`까지의 공지 대상을 검토했다. 6개 언어의 새 소식은 App Store Connect 1.3.0 제출 준비 상태에서 저장하고 모두 재조회해 일치함을 확인했다. 기존 `metadata.json`은 위 ASO 저장 시점의 메타데이터 근거로 보존한다.
 
 | 공지 주제 | 사용 경로 및 조건 | 구현·검증 근거 |
 | --- | --- | --- |
@@ -29,11 +29,6 @@
 | 통합 신체 기록·시각적 검사 상세 | Wellness → 신체 변화 → 신체 기록에서 기록·지표 탭, 기간·출처 별 추이를 확인한다. 인바디 결과에는 제공된 기준 범위, 부위별 수치, 인체도 등을 표시한다. 같은 측정의 중복을 정리하고 별도 측정은 보존한다. | [통합 신체 기록](../../solutions/architecture/2026-12-21-inbody-source-aware-metric-history.md) |
 | 운동 세트 자세 분석 및 리플레이 | Wellness → 추가 → 실시간 분석 → 세트 녹화 또는 앨범에서 시작한다. 지원 운동, 영상 속 관절 확인 여부에 따라 분석 항목이 달라진다. 분석을 저장할 수 있으며 영상 보관은 선택 사항이다. | [운동 폼 코치](../../solutions/architecture/2026-12-21-exercise-form-coach.md) |
 | 한국어 러닝 안내 목소리 | 설정 → 운동 설정 → 안내 목소리에서 네 가지 AI 제작 한국어 음성의 선택·미리듣기를 제공한다. 실제 최종 iPhone 선택 화면과 고지가 확인됐다. | [최종 iPhone 화면](../../design/phone-design-map/actual/whats-new-1.3.0/source/iphone-guidance-voice.png), [기존 음원 검증 범위](../../solutions/architecture/2026-12-21-supertonic-running-voice.md) |
-
-## 공개 검수 대기 후보
-
-아래 기능의 한국어·영어·일본어 및 스페인어·간체·번체 중국어 후보 문구는 `whats-new.json`의 `candidates`에 있다.
-
-- Game Center 운동 리그. 게임 센터 설정과 실계정 검증, 정식 점수 게시 가능 상태 및 공개 심사가 완료된 후 공지한다. 현재 정식 배포의 `DUNEGameCenterCompetitionPublishingEnabled=false`이며 검증된 TestFlight 설치에서만 테스트 게시를 활성화하는 별도 설정을 사용한다. 실제 두 계정 간 경쟁과 점수 제출 검증이 남아 있다. [운동 리그 출시 설정 및 확인](../game-center-competition-release.md).
+| Game Center 운동 리그 | Today 또는 Activity에서 참여하고 공개할 종목을 선택한다. 주간 활동 점수, 5K 기록과 친구 대결을 제공한다. 프리시즌은 12월 22일 03:01부터 28일 00:00까지이며 정규 리그는 매주 월요일 00:00(한국 시간)에 시작한다. | [실제 UI 검증 및 출시 구성](../game-center-competition-release.md) · [참여·상세 화면](../../design/phone-design-map/actual/competition-engagement-2026-12-22/index.html) |
 
 스토어 문구의 공개 검수에는 대상 빌드에서 확인한 시작 경로와 결과, 공개 가능한 실제 앱 이미지가 필요하다. 운동 자세 분석의 실제 카메라 관절 인식 및 바벨 추적 정확도는 별도 확인 대상이며, 준비된 문구는 지원 운동과 영상에 따라 확인할 수 있는 분석 기능을 안내한다. 기존 검증 기록의 범위는 위 링크에 명시되어 있다.

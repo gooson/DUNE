@@ -55,7 +55,7 @@ enum CompetitionScoreCalculator {
             if known <= workout.activeSeconds {
                 windows = active.map { Window(interval: $0, missingTime: 0) }
             } else {
-                // With unlocated pauses, they could all fall on either side of midnight.
+                // With unlocated pauses, they could all fall on either side of a scoring boundary.
                 windows = [Window(interval: bounds, missingTime: bounds.duration - workout.activeSeconds)]
             }
             let seconds = includeRuns && abs(known - workout.activeSeconds) <= 1
@@ -77,11 +77,10 @@ enum CompetitionScoreCalculator {
             }
         }
         windows.sort { $0.interval.end < $1.interval.end }
-        let days = (0..<7).map { offset in
-            let date = week.start.addingTimeInterval(Double(offset) * 86_400)
-            let seconds = minimumActiveSeconds(in: DateInterval(start: date, duration: 86_400), windows: windows)
+        let days = week.scoringDays.map { day in
+            let seconds = minimumActiveSeconds(in: day, windows: windows)
             return CompetitionDay(
-                date: date,
+                date: day.start,
                 points: seconds > 0 ? min(100, Int(seconds / 18)) : nil,
                 activeMinutes: seconds > 0 ? Int(seconds / 60) : nil
             )

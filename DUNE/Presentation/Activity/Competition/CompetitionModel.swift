@@ -18,7 +18,6 @@ final class CompetitionModel {
     private let client: any CompetitionClient
     private let evidence: any CompetitionEvidenceFetching
     private let store: any CompetitionParticipationStoring
-    private let authorizePublication: (@MainActor () async -> Bool)?
     private let reminderScheduler: (any CompetitionReminderScheduling)?
     private let now: () -> Date
     private var account: String?
@@ -51,7 +50,6 @@ final class CompetitionModel {
         store: any CompetitionParticipationStoring,
         canSubmit: Bool,
         publicationAvailable: Bool,
-        authorizePublication: (@MainActor () async -> Bool)? = nil,
         reminderScheduler: (any CompetitionReminderScheduling)? = nil,
         now: @escaping () -> Date = Date.init
     ) {
@@ -60,7 +58,6 @@ final class CompetitionModel {
         self.store = store
         self.canSubmit = canSubmit
         self.publicationAvailable = canSubmit && publicationAvailable
-        self.authorizePublication = authorizePublication
         self.reminderScheduler = reminderScheduler
         self.remindersEnabled = store.state?.remindersEnabled == true
         self.hasSavedConsent = store.state?.events.isEmpty == false
@@ -69,28 +66,15 @@ final class CompetitionModel {
     }
 
     func connect() async {
-        let token = generation
-        await preparePublication()
-        guard token == generation, !Task.isCancelled else { return }
         await connect(interactive: true)
-    }
-
-    private func preparePublication() async {
-        guard let authorizePublication else { return }
-        let authorized = await authorizePublication()
-        publicationAvailable = canSubmit && authorized
     }
 
     /// Lifecycle notifications may resume a previously opted-in phone, never present a sign-in sheet.
     func refreshIfParticipating() async {
         checkIdentity()
-        guard hasSavedConsent else { return }
-        let token = generation
-        await preparePublication()
-        guard token == generation, hasSavedConsent, !Task.isCancelled else { return }
+        guard hasSavedConsent, !Task.isCancelled else { return }
         guard publicationAvailable else {
-            // A failed beta-installation verification can be retried without publishing.
-            if authorizePublication == nil { disconnect() }
+            disconnect()
             return
         }
         if connection == .connected {

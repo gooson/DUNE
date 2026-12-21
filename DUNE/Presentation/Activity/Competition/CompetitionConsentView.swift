@@ -261,7 +261,7 @@ struct CompetitionConsentView: View {
                 Text("Who Can See My Scores?").font(.headline)
                 Text("Your nickname and scores may be visible to all Game Center players, even when you view only friends.")
                 Text("This includes eligible workouts already completed this week. Only scores or times for the events you select are sent to Game Center.")
-                Text("The week starts Monday at 00:00 UTC. Each scoring day starts at 00:00 UTC.")
+                Text("Regular rounds start every Monday at midnight (KST). Daily points reset at midnight (KST).")
                 Text("Your workout details, location, heart rate, HRV and sleep stay private.")
                 Text("Turning off sharing on this iPhone stops new submissions from this iPhone. Previously published scores may remain visible.")
                     .foregroundStyle(.secondary)
