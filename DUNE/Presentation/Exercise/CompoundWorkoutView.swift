@@ -27,9 +27,11 @@ struct CompoundWorkoutView: View {
     }
 
     let config: CompoundWorkoutConfig
+    let onWorkoutSaved: () -> Void
 
-    init(config: CompoundWorkoutConfig) {
+    init(config: CompoundWorkoutConfig, onWorkoutSaved: @escaping () -> Void = {}) {
         self.config = config
+        self.onWorkoutSaved = onWorkoutSaved
         self._viewModel = State(initialValue: CompoundWorkoutViewModel(config: config))
     }
 
@@ -491,8 +493,6 @@ struct CompoundWorkoutView: View {
     private func saveAll() {
         let records = viewModel.createAllRecords(weightUnit: weightUnit)
         guard !records.isEmpty else { return }
-        setTimer.stop()
-
         // Build share data from the first (primary) record
         if let primary = records.first {
             let input = ExerciseRecordShareInput(
@@ -520,9 +520,6 @@ struct CompoundWorkoutView: View {
         for record in records {
             modelContext.insert(record)
         }
-        savedRecords = records
-        CompoundWorkoutViewModel.clearDraft()
-
         // Auto-compute session effort from per-set RPE
         for record in records {
             record.applySetBasedRPE()
@@ -530,6 +527,20 @@ struct CompoundWorkoutView: View {
                 record.refreshAutoIntensity(exerciseType: exercise.inputType, history: exerciseRecords)
             }
         }
+
+        do {
+            try modelContext.save()
+        } catch {
+            for record in records { modelContext.delete(record) }
+            viewModel.didFinishSaving()
+            viewModel.validationError = String(localized: "Could not save the workout. Please try again.")
+            return
+        }
+
+        setTimer.stop()
+        savedRecords = records
+        CompoundWorkoutViewModel.clearDraft()
+        onWorkoutSaved()
 
         let exerciseIDs = Set(records.compactMap(\.exerciseDefinitionID))
         let recentEfforts = exerciseRecords

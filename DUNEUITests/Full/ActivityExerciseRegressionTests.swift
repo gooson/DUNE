@@ -5356,11 +5356,24 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         try verifyManualWorkoutCompletion(showsShareSheet: true)
     }
 
-    private func verifyManualWorkoutCompletion(showsShareSheet: Bool) throws {
+    func testNativeWorkoutReviewAppearsOnlyAfterThirdCompletedWorkout() throws {
+        for attempt in 1...3 {
+            try verifyManualWorkoutCompletion(showsShareSheet: false, reviewAttempt: attempt)
+        }
+    }
+
+    private func verifyManualWorkoutCompletion(showsShareSheet: Bool, reviewAttempt: Int? = nil) throws {
         var configuration = launchConfiguration
         configuration.additionalArguments.append(contentsOf: [
             "-AppleLanguages", "(en)", "-AppleLocale", "en_US"
         ])
+        if let reviewAttempt {
+            // --ui-reset clears UserDefaults, including the review attempt count.
+            configuration.resetState = reviewAttempt == 1
+            configuration.additionalArguments.append(
+                reviewAttempt == 1 ? "--ui-test-workout-review-reset" : "--ui-test-workout-review"
+            )
+        }
         launchApp(with: configuration)
         openExerciseSingleExercisePicker()
         startQuickStartExerciseFromDetail(search: "Bench Press", exerciseID: Fixture.benchPressID)
@@ -5464,6 +5477,10 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         let completionSummary = app.staticTexts["\(Fixture.benchPressLocalizedName) · 1 set"].firstMatch
         XCTAssertTrue(completionSummary.waitForExistence(timeout: 5),
                       "Completion should display the saved exercise and set count")
+        if reviewAttempt != nil {
+            XCTAssertFalse(nativeWorkoutReviewDismissButton().exists,
+                           "The review request must wait until the completion sheet is dismissed")
+        }
 
         if showsShareSheet {
             XCTAssertTrue(app.scrollToHittableElementIfNeeded("workout-completion-share", maxSwipes: 6))
@@ -5501,6 +5518,43 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
             app.descendants(matching: .any)[AXID.exerciseViewScreen].firstMatch.waitForExistence(timeout: 10),
             "Completion sheet dismissal should return to Exercise root"
         )
+        if let reviewAttempt {
+            let promptAppears = XCTNSPredicateExpectation(
+                predicate: NSPredicate { _, _ in self.nativeWorkoutReviewDismissButton().exists }, object: app
+            )
+            if reviewAttempt < 3 {
+                XCTAssertEqual(XCTWaiter.wait(for: [promptAppears], timeout: 2), .timedOut,
+                               "Review should not appear after completed workout \(reviewAttempt)")
+            } else {
+                XCTAssertEqual(XCTWaiter.wait(for: [promptAppears], timeout: 12), .completed,
+                              "The native StoreKit review prompt should appear after workout three.\n\(app.debugDescription)")
+                let dismiss = nativeWorkoutReviewDismissButton()
+                let prompt = app.alerts.buttons["Not Now"].firstMatch.exists
+                    ? app.alerts.firstMatch
+                    : XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
+                XCTAssertTrue(prompt.exists && prompt.label.contains("DUNE"),
+                              "The native alert should name DUNE.\n\(prompt.debugDescription)")
+                XCTAssertTrue(prompt.debugDescription.localizedCaseInsensitiveContains("star"),
+                              "The native review alert should expose its star rating controls.\n\(prompt.debugDescription)")
+                let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+                screenshot.name = "Native StoreKit review after third completed workout"
+                screenshot.lifetime = .keepAlways
+                add(screenshot)
+                dismiss.tap()
+                let dismissed = XCTNSPredicateExpectation(
+                    predicate: NSPredicate(format: "exists == false"), object: dismiss
+                )
+                XCTAssertEqual(XCTWaiter.wait(for: [dismissed], timeout: 8), .completed)
+                XCTAssertTrue(app.descendants(matching: .any)[AXID.exerciseViewScreen].firstMatch.exists,
+                              "Not Now should leave the saved workout flow on Exercise")
+            }
+        }
+    }
+
+    private func nativeWorkoutReviewDismissButton() -> XCUIElement {
+        let inApp = app.alerts.buttons["Not Now"].firstMatch
+        if inApp.exists { return inApp }
+        return XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons["Not Now"].firstMatch
     }
 
     func testWeeklyPlanExerciseNoteSavesAndReopensWithPreviousSets() throws {
