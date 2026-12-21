@@ -1,7 +1,7 @@
 ---
 topic: Unified badge collection
 date: 2026-12-21
-status: approved
+status: implemented
 confidence: high
 related_solutions: [2026-12-20-seasonal-mission-calendar-and-immutable-awards]
 related_brainstorms: [2026-03-28-personal-record-overhaul]
@@ -53,3 +53,5 @@ Keep the current reward state as the authority and add optional award receipts i
 During implementation the user requested sharing. Add a native Share control in the collection and earned details, including country and year scope, using `ShareImageSheet` and a frozen badge poster. An individual poster uses the original medal prominently. Collection posters show up to six recent earned badges in Feed, nine in Story, and display the full count and remaining count. Locked items are excluded. The existing theme, light/dark and Feed/Story controls remain available; dates are off by default and an unknown individual award date never becomes a guessed value. The sheet shares an image after the user's system share action; no raw workout records or identifiers are rendered.
 
 Verify the share renderer at the two output resolutions, date opt-in and unknown, locked filtering, representative limits and empty collection. At UI level verify the collection, workout detail and seasonal detail preview routes, format/date change and close, without sending to external recipients. Preserve share previews in the actual design map.
+
+Final verification: 76 unique core tests and 30 share tests passed. iPhone 8, iPad 4, Duo folded 4 and unfolded 4 final UI cases passed. The actual design map contains 95 source-linked captures. Duo elapsed posture is documented via active LCD/LCD-1 readback; numeric hinge readback is unavailable on this SDK. Physical recipient delivery was not tested.
