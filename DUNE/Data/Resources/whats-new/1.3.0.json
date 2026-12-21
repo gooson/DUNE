@@ -7,14 +7,19 @@
       "summaryKey": "Collect milestones from workouts, sleep, health and daily habits. See when you first earned a badge, your current best and the next goal when records are available.",
       "symbolName": "medal.fill",
       "area": "life",
-      "pathKey": "Open Badge Collection from Today, Activity, Wellness or Life. Select Universe, then choose a category or search for a badge.",
+      "pathKey": "Open Badge Collection from Today, Activity, Wellness or Life. Search for a badge or tap Filter to choose an area, achievement status and period, then open a badge.",
       "platformKey": "iPhone · iPad",
       "isRecent": true,
       "media": [
         {
           "assetName": "WhatsNew/Release130/BadgeCollection",
-          "captionKey": "Browse recently earned badges and choose a category.",
-          "altKey": "Badge Collection showing recent achievements, search and category filters"
+          "captionKey": "Browse recent medals or search the collection.",
+          "altKey": "Redesigned Badge Collection with the search, filter button, recent medals and category grid"
+        },
+        {
+          "assetName": "WhatsNew/Release130/BadgeFilter",
+          "captionKey": "Tap Filter to choose the area, achievement status and period.",
+          "altKey": "Badge filter sheet with area, achievement status, period and matching-series button"
         },
         {
           "assetName": "WhatsNew/Release130/BadgeRecord",
@@ -57,9 +62,9 @@
       "isRecent": true,
       "media": [
         {
-          "assetName": "WhatsNew/Release130/SeasonalCollection",
-          "captionKey": "Browse the annual world collection or switch to country missions.",
-          "altKey": "Current Seasonal collection showing the selected year, world and country tabs, and mission filters"
+          "assetName": "WhatsNew/Release130/BadgeCollection",
+          "captionKey": "Choose Seasonal in the Badge Collection to browse world and country missions.",
+          "altKey": "Current Badge Collection with the Seasonal scope at the top"
         },
         {
           "assetName": "WhatsNew/Release130/SeasonalMission",

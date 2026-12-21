@@ -13,7 +13,7 @@ status: draft
 
 ### 한국어
 
-- 배지 컬렉션에서 운동, 수면, 마음챙김, 건강 기록으로 획득한 배지를 한곳에서 보고 다음 목표도 확인해요.
+- 배지 컬렉션에서 운동, 수면, 마음챙김, 건강 기록으로 획득한 배지를 한곳에서 보고 다음 목표도 확인해요. 필터로 영역, 획득 상태, 기간을 선택해 원하는 배지를 찾아요.
 - 종목별 메달과 누적 운동 목표의 새 디자인을 만나보세요. 기존 기록에서 달성일과 현재 최고 기록을 확인하고, 전체 배지 도감에서는 공유 이미지에 수치를 포함할지도 선택할 수 있어요.
 - 세계 기념일과 관심 있는 국가의 시즌 미션에 참여해 매년 새로운 기념 배지를 모아요. 미션 기간 중 조건을 충족하는 운동 기록이 필요해요.
 - 인바디 결과지를 촬영하거나 사진, PDF로 가져올 수 있어요. 인바디 CSV 파일에서는 여러 날짜의 검사 결과를 불러오고 저장 전 확인할 수 있어요.
@@ -23,7 +23,7 @@ status: draft
 
 ### English
 
-- Explore badges earned through workouts, sleep, mindfulness and health records in one collection, and discover the goals you can work toward next.
+- Explore badges earned through workouts, sleep, mindfulness and health records in one collection, and discover the goals you can work toward next. Search or filter by area, achievement status and period.
 - New designs for activity medals and cumulative workout goals. Revisit achievement dates and personal bests from available records, and choose whether to include values when sharing badges that support this option.
 - Explore seasonal missions for special days around the world and in countries that interest you. Earn new annual editions with qualifying workouts during each event.
 - Scan an InBody report, import a photo or PDF, or bring in multiple measurement dates from an InBody CSV file. Review the results before saving.
@@ -33,7 +33,7 @@ status: draft
 
 ### 日本語
 
-- 運動、睡眠、マインドフルネス、健康記録で獲得したバッジを一つのコレクションで振り返り、次の目標を確認できます。
+- 運動、睡眠、マインドフルネス、健康記録で獲得したバッジを一つのコレクションで振り返り、次の目標を確認できます。 検索や領域・獲得状況・期間での絞り込みができます。
 - 種目別メダルと累積運動目標のデザインを刷新。記録から達成日や自己ベストを確認でき、対応するバッジを画像で共有する際は数値の表示も選べます。
 - 世界の記念日や関心のある国の季節限定ミッションを楽しめます。開催期間中に条件を満たす運動を記録して、年ごとの記念バッジを集めましょう。
 - InBodyの結果用紙をスキャンしたり、写真やPDFを読み込んだりできます。InBodyのCSVファイルから複数日の測定結果も読み込めます。保存前に内容を確認できます。
@@ -45,13 +45,13 @@ status: draft
 
 ## 기능별 공지와 자료
 
-1.2.0 최신 공지가 병합된 `b9620348a`부터 `b32aea6f9`까지의 [변경 범위](https://github.com/gooson/DUNE/compare/b9620348a...b32aea6f9)를 검토했다. 아래 원본은 기능 통합 시 실제 앱에서 합성 기록으로 촬영한 자료다. 전체 프레임의 원래 픽셀 크기를 유지하고 HEIC 품질 90으로 변환했다. [사진별 원본·SHA-256·크기](store-1.3.0/media-provenance.json)와 각 갤러리의 기기·화면 ID·빌드·테스트 출처를 연결한다. 영상 분석 예시는 테스트 영상과 합성 관절을 사용했다. 리플레이의 예시 사진은 영상 미보존 상태에서 확인할 수 있는 실제 분석값을 제시한다.
+1.2.0 최신 공지가 병합된 `b9620348a`부터 `cbc8efcc6`까지의 [변경 범위](https://github.com/gooson/DUNE/compare/b9620348a...cbc8efcc6)를 검토했다. 아래 원본은 기능 통합 시 실제 앱에서 합성 기록으로 촬영한 자료다. 전체 프레임의 원래 픽셀 크기를 유지하고 HEIC 품질 90으로 변환했다. [사진별 원본·SHA-256·크기](store-1.3.0/media-provenance.json)와 각 갤러리의 기기·화면 ID·빌드·테스트 출처를 연결한다. 영상 분석 예시는 테스트 영상과 합성 관절을 사용했다. 리플레이의 예시 사진은 영상 미보존 상태에서 확인할 수 있는 실제 분석값을 제시한다.
 
 | 공지 ID | 변경 PR | 공개용 실제 원본과 사용 조건 |
 | --- | --- | --- |
-| `badgeUniverse` | #1206, #1209, #1213, #1224 | [배지 컬렉션 및 기록](../design/phone-design-map/actual/badge-universe-2026-12-22/index.html). 합성 iPad 기록. 선택한 영역의 실제 근거에 따라 첫 획득일, 수치, 현재 기록·다음 단계를 확인하며 근거 부족 항목은 대기로 표시한다. |
+| `badgeUniverse` | #1206, #1209, #1213, #1224, #1225 | [최신 검색 및 필터](../design/phone-design-map/actual/badge-filter-redesign-2026-12-22/index.html) · [배지 기록](../design/phone-design-map/actual/badge-universe-2026-12-22/index.html). 합성 iPhone 및 iPad 기록. 검색과 필터에서 영역·획득 상태·기간을 선택한다. 선택한 영역의 실제 근거에 따라 첫 획득일, 수치, 현재 기록·다음 단계를 확인하며 근거 부족 항목은 대기로 표시한다. |
 | `workoutMedalSharing` | #1215, #1218, #1224 | [메달 공유 및 테마](../design/phone-design-map/actual/badge-universe-2026-12-22/index.html). 획득한 배지에서 공유 가능하며 전체 도감의 수치 포함은 기본 꺼짐이다. 이미지는 수치 포함을 선택한 예시다. |
-| `seasonalMissions` | #1202, #1206, #1224 | [최신 기념일 컬렉션](../design/phone-design-map/actual/whats-new-1.3.0/source/iphone-seasonal-world.png) · [연도·세계·국가·Watch 미션 상세](../design/phone-design-map/actual/seasonal-missions-2026-12-20/index.html). 해당 기간에 인정되는 기록으로 획득한다. Watch에서 현재 운동 미션을 보려면 동기화된 미션이 필요하다. |
+| `seasonalMissions` | #1202, #1206, #1224 | [기념일 진입](../design/phone-design-map/actual/badge-filter-redesign-2026-12-22/index.html) · [연도·세계·국가·Watch 미션 상세](../design/phone-design-map/actual/seasonal-missions-2026-12-20/index.html). 해당 기간에 인정되는 기록으로 획득한다. Watch에서 현재 운동 미션을 보려면 동기화된 미션이 필요하다. |
 | `inbodyImport` | #1201, #1204, #1205, #1207, #1211 | [스캔·사진·PDF·CSV·직접 입력과 검토](../design/phone-design-map/actual/inbody-csv-import-2026-12-21/index.html). 입력 방식을 고르고 날짜·측정값·저장 위치를 확인한다. Apple Health 저장은 선택 사항이며 권한과 지원 지표에 의존한다. |
 | `bodyMetricHistory` | #1214 | [지표 추이와 시각적 결과](../design/phone-design-map/actual/inbody-visual-history-2026-12-21/index.html). 저장된 결과와 확인 가능한 지표가 필요하다. 별도 측정 시각·출처를 보존한다. |
 | `exerciseFormCoach` | #1210, #1223 | [세트 분석·반복·리플레이](../design/phone-design-map/actual/exercise-form-coach-2026-12-21/index.html) 및 [카메라 조작 배치](../design/phone-design-map/actual/posture-camera-controls-2026-12-21/index.html). 지원 운동, 관절 가용성, 영상 저장 여부에 따라 결과가 달라지며 바벨 추적 및 보정이 가능할 때 해당 수치를 계산한다. 실제 카메라 정확도는 별도 검증 대상이다. |

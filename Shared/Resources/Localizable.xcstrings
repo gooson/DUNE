@@ -13018,29 +13018,6 @@
         }
       }
     },
-    "Badge Collection showing recent achievements, search and category filters" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Badge Collection showing recent achievements, search and category filters"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最近の達成、検索、カテゴリーフィルターが表示されたバッジコレクション"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "최근 획득 배지, 검색과 분류 필터가 보이는 배지 컬렉션"
-          }
-        }
-      }
-    },
     "Badge Earned" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13054,6 +13031,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "배지를 획득했어요"
+          }
+        }
+      }
+    },
+    "Badge filter sheet with area, achievement status, period and matching-series button" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Badge filter sheet with area, achievement status, period and matching-series button"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "領域、獲得状況、期間、該当シリーズ数のボタンを表示するバッジの絞り込み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "영역, 획득 상태, 기간과 검색된 시리즈 수 버튼이 보이는 배지 필터"
           }
         }
       }
@@ -15846,25 +15846,25 @@
         }
       }
     },
-    "Browse recently earned badges and choose a category." : {
+    "Browse recent medals or search the collection." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Browse recently earned badges and choose a category."
+            "value" : "Browse recent medals or search the collection."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最近獲得したバッジを確認し、カテゴリーを選びます。"
+            "value" : "最近獲得したメダルを確認するか、バッジを検索します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "최근 획득한 배지를 보고 카테고리를 선택해요."
+            "value" : "최근 획득 메달을 보거나 배지를 검색해요."
           }
         }
       }
@@ -15888,29 +15888,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록 보기"
-          }
-        }
-      }
-    },
-    "Browse the annual world collection or switch to country missions." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Browse the annual world collection or switch to country missions."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "年別の世界コレクションを確認し、国別のミッションに切り替えます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "연도별 세계 컬렉션을 보고 국가별 미션을 선택해요."
           }
         }
       }
@@ -19477,6 +19454,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "경로 포스터를 선택한 뒤 미리보기 전에 위치 공개 설정을 확인하세요."
+          }
+        }
+      }
+    },
+    "Choose Seasonal in the Badge Collection to browse world and country missions." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Seasonal in the Badge Collection to browse world and country missions."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バッジコレクションの記念日を選び、世界・国別ミッションを確認します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "배지 컬렉션의 기념일을 선택해 세계·국가별 미션을 살펴봐요."
           }
         }
       }
@@ -26012,6 +26012,29 @@
     "Current adjustment %@" : {
       "extractionState" : "manual"
     },
+    "Current Badge Collection with the Seasonal scope at the top" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current Badge Collection with the Seasonal scope at the top"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上部に記念日の選択肢が表示される最新バッジコレクション"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상단에 기념일 선택지가 표시된 최신 배지 컬렉션"
+          }
+        }
+      }
+    },
     "Current Best" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -26180,29 +26203,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "현재 점수 %lld점"
-          }
-        }
-      }
-    },
-    "Current Seasonal collection showing the selected year, world and country tabs, and mission filters" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Current Seasonal collection showing the selected year, world and country tabs, and mission filters"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "選択年、世界・国別タブ、ミッションフィルターが表示された現在の記念日コレクション"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기념일 컬렉션에 선택한 연도, 세계·국가별 탭과 미션 필터가 표시된 화면"
           }
         }
       }
@@ -60578,25 +60578,25 @@
         }
       }
     },
-    "Open Badge Collection from Today, Activity, Wellness or Life. Select Universe, then choose a category or search for a badge." : {
+    "Open Badge Collection from Today, Activity, Wellness or Life. Search for a badge or tap Filter to choose an area, achievement status and period, then open a badge." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Badge Collection from Today, Activity, Wellness or Life. Select Universe, then choose a category or search for a badge."
+            "value" : "Open Badge Collection from Today, Activity, Wellness or Life. Search for a badge or tap Filter to choose an area, achievement status and period, then open a badge."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「今日」「アクティビティ」「ウェルネス」「ライフ」からバッジコレクションを開き、「図鑑」を選びます。カテゴリーを選ぶかバッジを検索してください。"
+            "value" : "「今日」「アクティビティ」「ウェルネス」「ライフ」からバッジコレクションを開きます。検索するか、絞り込みで領域・獲得状況・期間を選び、バッジを開きます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "오늘, 활동, 웰니스 또는 라이프에서 배지 컬렉션을 열고 도감을 선택해요. 카테고리를 고르거나 배지를 검색해 보세요."
+            "value" : "오늘, 활동, 웰니스 또는 라이프의 배지 컬렉션을 열어요. 배지를 검색하거나 필터에서 영역, 획득 상태와 기간을 선택한 뒤 배지를 열어 보세요."
           }
         }
       }
@@ -70379,6 +70379,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "붉은 호흡"
+          }
+        }
+      }
+    },
+    "Redesigned Badge Collection with the search, filter button, recent medals and category grid" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redesigned Badge Collection with the search, filter button, recent medals and category grid"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "検索と絞り込みボタン、最近のメダル、カテゴリーを表示する新しいバッジコレクション"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "검색창과 필터, 최근 획득 메달과 영역별 배지가 보이는 새 배지 컬렉션"
           }
         }
       }
@@ -87457,6 +87480,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "고정한 습관을 눌러 기록해요."
+          }
+        }
+      }
+    },
+    "Tap Filter to choose the area, achievement status and period." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Filter to choose the area, achievement status and period."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "絞り込みを開き、領域・獲得状況・期間を選びます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "필터를 눌러 영역, 획득 상태와 기간을 선택해요."
           }
         }
       }

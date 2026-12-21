@@ -18,11 +18,11 @@
 
 ## 1.3.0 새로운 기능 스토어 문구
 
-[새 소식 초안](whats-new.json)의 `localizations`에는 한국어(ko), 미국 영어(en-US), 일본어(ja), 스페인어(es-ES), 간체 중국어(zh-Hans), 번체 중국어(zh-Hant) 문구를 준비했다. 각 `whatsNew` 값은 해당 언어의 App Store 버전 업데이트 설명으로 사용할 수 있다. 1.2.0 공지 병합 `b9620348a` 이후 `b32aea6f9`까지의 공지 대상을 검토했다. 스토어 초안은 저장소 내 작성본이며 App Store Connect 저장 및 재조회가 남아 있다. 기존 `metadata.json`은 위 ASO 저장 시점의 메타데이터 근거로 보존한다.
+[새 소식 초안](whats-new.json)의 `localizations`에는 한국어(ko), 미국 영어(en-US), 일본어(ja), 스페인어(es-ES), 간체 중국어(zh-Hans), 번체 중국어(zh-Hant) 문구를 준비했다. 각 `whatsNew` 값은 해당 언어의 App Store 버전 업데이트 설명으로 사용할 수 있다. 1.2.0 공지 병합 `b9620348a` 이후 `cbc8efcc6`까지의 공지 대상을 검토했다. 스토어 초안은 저장소 내 작성본이며 App Store Connect 저장 및 재조회가 남아 있다. 기존 `metadata.json`은 위 ASO 저장 시점의 메타데이터 근거로 보존한다.
 
 | 공지 주제 | 사용 경로 및 조건 | 구현·검증 근거 |
 | --- | --- | --- |
-| 통합 배지 컬렉션 | Today·Activity·Wellness·Life의 배지 컬렉션에서 전체 배지 도감, 종목별 컬렉션과 달성 조건을 확인한다. 확인 가능한 과거 기록으로 획득일과 현재 최고 기록을 복원하며 근거가 부족한 항목은 대기 상태를 유지한다. | [통합 컬렉션](../../solutions/architecture/2026-12-21-unified-badge-collection-and-sharing.md), [배지 도감](../../solutions/architecture/2026-12-22-badge-universe-record-recovery.md) |
+| 통합 배지 컬렉션 | Today·Activity·Wellness·Life의 배지 컬렉션에서 전체 배지 도감, 종목별 컬렉션과 달성 조건을 확인한다. 검색과 필터는 영역·획득 상태·기간에 따라 시리즈를 보여준다. 확인 가능한 과거 기록으로 획득일과 현재 최고 기록을 복원하며 근거가 부족한 항목은 대기 상태를 유지한다. | [통합 컬렉션](../../solutions/architecture/2026-12-21-unified-badge-collection-and-sharing.md), [배지 도감](../../solutions/architecture/2026-12-22-badge-universe-record-recovery.md), [검색·필터 개선](../../solutions/general/2026-12-22-badge-collection-filter-sheet.md) |
 | 운동 메달과 공유 | 배지 컬렉션에서 획득 배지를 골라 공유 이미지를 만든다. 전체 배지 도감의 상세에서는 수치 포함 여부를 선택하며 피드·스토리 미리보기를 확인할 수 있다. | [메달 디자인과 기록](../../solutions/architecture/2026-12-21-astra-workout-medals.md), [공유 선택 검증](../../solutions/architecture/2026-12-22-badge-universe-record-recovery.md) |
 | 연도별 세계·국가 시즌 미션 | 배지 컬렉션의 기념일에서 연도와 세계·국가를 탐색한다. 미션이 요구하는 운동 또는 HealthKit 기록이 해당 기간에 확인되면 연도별 배지를 획득한다. Watch에는 동기화된 현재 미션과 운동 시작 경로가 표시된다. | [시즌 미션](../../solutions/architecture/2026-12-20-seasonal-mission-calendar-and-immutable-awards.md) |
 | 인바디 가져오기 | Wellness → 신체 기록 → 인바디 결과 가져오기에서 스캔, 사진, PDF, 인바디 CSV, 직접 입력을 지원한다. CSV는 여러 날짜를 검토·선택할 수 있으며 저장 대상과 기존 기록 갱신 여부를 확인한다. 카메라 스캔은 지원 기기에 한하며 지원되는 건강 앱 지표 쓰기는 별도 선택 사항이다. | [인바디 보고서 가져오기](../../solutions/architecture/2026-12-19-inbody-report-import-unified-history.md), [CSV 입력 검증](../../solutions/testing/2026-12-21-inbody-csv-import-and-localization.md) |

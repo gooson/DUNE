@@ -517,7 +517,7 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
     }
 
     func testBundledAnnouncementArtworkOpensEveryStep() throws {
-        assertLatestAnnouncement("badgeUniverse", mediaCount: 2)
+        assertLatestAnnouncement("badgeUniverse", mediaCount: 3)
     }
 
     func testWorkoutMedalSharingAnnouncement() throws {

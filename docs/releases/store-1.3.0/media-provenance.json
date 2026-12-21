@@ -1,16 +1,16 @@
 {
   "version": "1.3.0",
-  "sourceHead": "b32aea6f9",
+  "sourceHead": "cbc8efcc6",
   "media": [
     {
       "asset": "WhatsNew/Release130/BadgeCollection",
-      "source": "docs/design/phone-design-map/actual/badge-universe-2026-12-22/images/badge-universe-activity-entry.png",
-      "sha256": "0ef840e726d8ddb46e26234cb244e0bcbbb5b173b14e02191a21056f4d34568c",
+      "source": "docs/design/phone-design-map/actual/badge-filter-redesign-2026-12-22/images/badge-filter-initial.png",
+      "sha256": "85cd79a6cbddc74b1f6d58168d931c894cb730376d1c51562d836440c0b4003d",
       "pixels": [
-        2064,
-        2752
+        1320,
+        2868
       ],
-      "imageSha256": "7db7909e71ef99675f3b7a64e386ce5dfccb49c93684b5b6b9fec6e7c3982627",
+      "imageSha256": "5f716041553ae4561e82049bda354406b782b30cf6726b47f8e191eac375cdcd",
       "crop": "full frame"
     },
     {
@@ -44,17 +44,6 @@
         2752
       ],
       "imageSha256": "6dd868b630a17f8af0a53bc06723caae7970869669ab5456c8aea3dc83a9eadf",
-      "crop": "full frame"
-    },
-    {
-      "asset": "WhatsNew/Release130/SeasonalCollection",
-      "source": "docs/design/phone-design-map/actual/whats-new-1.3.0/source/iphone-seasonal-world.png",
-      "sha256": "c091cddf006c250137cb324d73db2865a25ac4d46c8b864a37236064dedd529d",
-      "pixels": [
-        1320,
-        2868
-      ],
-      "imageSha256": "62f8c623405c9c9ea6d99324d4b2ae763db416a9dd5041581af04384036e92f2",
       "crop": "full frame"
     },
     {
@@ -165,6 +154,17 @@
         2868
       ],
       "imageSha256": "3161c85082714efdc22acb0ec6abe39c28103fb286586c380f4c5929967c696a",
+      "crop": "full frame"
+    },
+    {
+      "asset": "WhatsNew/Release130/BadgeFilter",
+      "source": "docs/design/phone-design-map/actual/badge-filter-redesign-2026-12-22/images/badge-filter-filter-sheet.png",
+      "sha256": "e41074a1239c4b03145f93813d16f322f01ee60561b40c61fabc8007ba4fd472",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "imageSha256": "271a7e618b0f10b7fac890154c9f4501974032cdd78e89aa8afe4f5fe5989275",
       "crop": "full frame"
     }
   ]
