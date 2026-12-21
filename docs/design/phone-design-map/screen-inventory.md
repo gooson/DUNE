@@ -211,3 +211,4 @@ SwiftUI View와 인라인 프레젠테이션 **166개**를 화면 단위로 대�
 | S10 | 이전 버전 새 소식 | 새 소식 → 이전 버전 | push | 버전 인라인 펼치기 | 버전 인라인 펼치기 | 접힘·펼침 상태에서 버전 및 상세 탐색 | `DUNE/Presentation/WhatsNew/WhatsNewView.swift:121` |
 | S11 | 설정 카테고리 상세 | 설정 또는 건강 지표 상세 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Settings/SettingsDetailView.swift:5` |
 | S12 | TestFlight 진단 | 설정 → 진단 (TestFlight) | push | 진단 상세 · 한 열 | 설정 상세 열 | 접힘 한 열 · 펼침 상세 열 | `DUNE/Presentation/Settings/SiriDiagnosticsView.swift:266` |
+| S13 | 러닝 안내 목소리 | 설정 → 운동 설정 → 안내 목소리 | push | 선택 이름·파형·개별 재생 | 설정 상세 열의 음성 목록 | 접힘 한 열 · 펼침 상세 열 | `DUNE/Presentation/Settings/SettingsDetailView.swift` |

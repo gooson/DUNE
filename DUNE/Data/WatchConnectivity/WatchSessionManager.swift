@@ -79,13 +79,44 @@ final class WatchSessionManager: NSObject {
         session.activate()
     }
 
+    func updateRunningVoiceStyle(_ style: RunningVoiceStyle) {
+        let preference = RunningVoicePreference.select(style)
+        sendRunningVoicePreference(preference)
+    }
+
+    private func sendRunningVoicePreference(_ preference: RunningVoicePreference) {
+        guard WCSession.isSupported(), WCSession.default.activationState == .activated,
+              WCSession.default.isWatchAppInstalled, let data = preference.encoded() else { return }
+        let session = WCSession.default
+        let payload = [RunningVoicePreference.messageKey: data]
+        if session.isReachable { session.sendMessage(payload, replyHandler: nil, errorHandler: nil) }
+        do {
+            var context = session.applicationContext
+            context[RunningVoicePreference.messageKey] = data
+            try writeApplicationContext(context, using: session)
+        } catch {
+            if !session.outstandingUserInfoTransfers.contains(where: {
+                $0.userInfo[RunningVoicePreference.messageKey] as? Data == data
+            }) {
+                session.transferUserInfo(payload)
+            }
+            AppLogger.ui.error("Voice preference sync failed: \(error.localizedDescription)")
+        }
+    }
+
+    private func receiveRunningVoicePreference(_ data: Data?) {
+        guard let preference = RunningVoicePreference.decode(data) else { return }
+        if RunningVoicePreference.apply(preference) { sendRunningVoicePreference(preference) }
+    }
+
     private func playRunningVoice(_ cue: WatchRunningVoiceCue, onFinish: @escaping @MainActor () -> Void) -> Bool {
         let now = Date()
         guard !runningVoiceCancellations.contains(cue.id, at: now),
               playingRunningVoiceID == nil, cue.canPlay(at: now),
               AVAudioSession.sharedInstance().isOtherAudioPlaying else { return false }
         let started = runningVoiceSpeaker.play(
-            cue.text, language: cue.language, volume: cue.volume, requiresHeadphones: true
+            cue.text, language: cue.language, volume: cue.volume, requiresHeadphones: true,
+            recording: cue.recording
         ) { [weak self] in
             self?.playingRunningVoiceID = nil
             onFinish()
@@ -660,6 +691,7 @@ extension WatchSessionManager: WCSessionDelegate {
             // Auto-sync exercise library to Watch on successful activation
             if activationState == .activated, session.isWatchAppInstalled {
                 loadCachedWatchContext()
+                if let preference = RunningVoicePreference.read() { sendRunningVoicePreference(preference) }
                 publishIntakeSnapshot()
                 flushSeasonalMissionSnapshot()
                 flushCompetitionSnapshot()
@@ -692,6 +724,7 @@ extension WatchSessionManager: WCSessionDelegate {
         Task { @MainActor in
             isReachable = session.isReachable
             if session.isReachable {
+                if let preference = RunningVoicePreference.read() { sendRunningVoicePreference(preference) }
                 flushCompetitionSnapshot()
                 do { transferWeeklyWorkoutPlan(try WeeklyWorkoutPlanStore.shared.encodedPlan()) }
                 catch { AppLogger.data.error("Could not encode workout plan: \(error.localizedDescription)") }
@@ -707,7 +740,10 @@ extension WatchSessionManager: WCSessionDelegate {
         Task { @MainActor in
             isPaired = session.isPaired
             isWatchAppInstalled = session.isWatchAppInstalled
-            if session.isWatchAppInstalled { flushCompetitionSnapshot() }
+            if session.isWatchAppInstalled {
+                flushCompetitionSnapshot()
+                if let preference = RunningVoicePreference.read() { sendRunningVoicePreference(preference) }
+            }
         }
     }
 
@@ -778,6 +814,7 @@ extension WatchSessionManager: WCSessionDelegate {
 
 extension WatchSessionManager {
     private func handleDecodedContext(_ context: ParsedWatchIncomingContext) {
+        receiveRunningVoicePreference(context.runningVoicePreferenceData)
         receiveWeeklyWorkoutPlan(context.weeklyWorkoutPlanData)
         if let snapshot = context.watchWorkoutEndedSnapshot {
             if (latestEndedWorkout?.updatedAt ?? .distantPast) <= snapshot.updatedAt {
@@ -903,6 +940,7 @@ struct ParsedWatchIncomingMessage: Sendable {
     let requestExerciseLibrarySync: Bool
     let requestWorkoutTemplateSync: Bool
     let fitnessMachineReconnectData: Data?
+    var runningVoicePreferenceData: Data? { workoutContext.runningVoicePreferenceData }
 
     init(from message: [String: Any]) {
         workoutContext = ParsedWatchIncomingContext(from: message)
@@ -925,9 +963,11 @@ struct ParsedWatchIncomingContext: Sendable {
     let watchWorkoutEndedSnapshot: WatchWorkoutSnapshot?
     let watchWorkoutUpdatedAt: Date?
     let watchWorkoutStartedAt: Date?
+    let runningVoicePreferenceData: Data?
 
     init(from context: [String: Any]) {
         weeklyWorkoutPlanData = context["weeklyWorkoutPlan"] as? Data
+        runningVoicePreferenceData = context[RunningVoicePreference.messageKey] as? Data
         watchWorkoutActive = context["watchWorkoutActive"] as? Bool
         watchWorkoutTemplateName = context["watchWorkoutTemplateName"] as? String
         if let timestamp = context["watchWorkoutUpdatedAt"] as? Double,

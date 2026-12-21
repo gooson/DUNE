@@ -161,33 +161,41 @@
       "file": "C17.png",
       "test": "WatchWorkoutFlowSmokeTests/testRunningFeedbackSettingsPersistAcrossSheetAndRelaunch()",
       "device": "Apple Watch SE 3 (40mm)",
-      "timestamp": 1792922305.404,
-      "resultBundle": "Test-DUNEWatchUITests-2026.10.25_18-57-45-+0900.xcresult",
-      "source_revision": "9e63c2c9ff0ddfcd64f3ae02686d77f8a66a2972",
-      "source_worktree_dirty": true,
+      "device_udid": "A966AB5B-1EDE-492F-AD53-6836E60EE6B4",
+      "timestamp": 1797865753.494,
+      "resultBundle": "Test-DUNEWatchUITests-2026.12.22_00-08-47-+0900.xcresult",
+      "source_revision": "02653b9ad2cd1206fc2e5881b786c37f1c6ab656",
+      "source_worktree_dirty": false,
       "source_files_sha256": {
-        "DUNEWatch/Views/Cardio/RunningFeedbackSettingsView.swift": "ef1249bcf3b5f81a6ebab41820df092c8da218612da7195e9b110f9b26b6a53b",
-        "DUNEWatch/Resources/Localizable.xcstrings": "3353ec992a0cb96d1c9afd1624471696925698aa241a1eb7f75903d36ffbfecf",
-        "DUNEWatchUITests/Smoke/WatchWorkoutFlowSmokeTests.swift": "e43df94634cd3a4c5e2714c130e7fe514b9907e5ddbe8fdf5a1ef151931658f1"
+        "DUNEWatch/Views/Cardio/RunningFeedbackSettingsView.swift": "1220118432b7eeb0a05f6c35552bff0414b4b0adc3063180c62baba10486e209",
+        "DUNEWatch/Resources/Localizable.xcstrings": "d54f51335d15b918f937795a98b45544bc561894c6a5a2d7c0badcc1f9dd8220",
+        "DUNEWatchUITests/Smoke/WatchWorkoutFlowSmokeTests.swift": "27bfd3605f964b512db9ae2a0f84d1ac2e3ed3111835033a412d4ee4a7341dc9"
       },
       "locale": "en_US",
-      "text_size": "system default"
+      "text_size": "system default",
+      "sha256": "f2c8238df382698aea485d9b44ae3184e875c23ccb71ead98d5aa64c66f262c1",
+      "current_verification": "passed",
+      "provenance": "2026-12-22 · 40mm · en_US · 실제 설정 재실행 검증 통과"
     },
     "C18": {
       "file": "C18.png",
       "test": "WatchWorkoutFlowSmokeTests/testRunningFeedbackSettingsPersistAcrossSheetAndRelaunch()",
       "device": "Apple Watch SE 3 (40mm)",
-      "timestamp": 1792922322.895,
-      "resultBundle": "Test-DUNEWatchUITests-2026.10.25_18-57-45-+0900.xcresult",
-      "source_revision": "9e63c2c9ff0ddfcd64f3ae02686d77f8a66a2972",
-      "source_worktree_dirty": true,
+      "device_udid": "A966AB5B-1EDE-492F-AD53-6836E60EE6B4",
+      "timestamp": 1797865772.178,
+      "resultBundle": "Test-DUNEWatchUITests-2026.12.22_00-08-47-+0900.xcresult",
+      "source_revision": "02653b9ad2cd1206fc2e5881b786c37f1c6ab656",
+      "source_worktree_dirty": false,
       "source_files_sha256": {
-        "DUNEWatch/Views/Cardio/RunningFeedbackSettingsView.swift": "ef1249bcf3b5f81a6ebab41820df092c8da218612da7195e9b110f9b26b6a53b",
-        "DUNEWatch/Resources/Localizable.xcstrings": "3353ec992a0cb96d1c9afd1624471696925698aa241a1eb7f75903d36ffbfecf",
-        "DUNEWatchUITests/Smoke/WatchWorkoutFlowSmokeTests.swift": "e43df94634cd3a4c5e2714c130e7fe514b9907e5ddbe8fdf5a1ef151931658f1"
+        "DUNEWatch/Views/Cardio/RunningFeedbackSettingsView.swift": "1220118432b7eeb0a05f6c35552bff0414b4b0adc3063180c62baba10486e209",
+        "DUNEWatch/Resources/Localizable.xcstrings": "d54f51335d15b918f937795a98b45544bc561894c6a5a2d7c0badcc1f9dd8220",
+        "DUNEWatchUITests/Smoke/WatchWorkoutFlowSmokeTests.swift": "27bfd3605f964b512db9ae2a0f84d1ac2e3ed3111835033a412d4ee4a7341dc9"
       },
       "locale": "en_US",
-      "text_size": "system default"
+      "text_size": "system default",
+      "sha256": "c2910b02bbeb4900879b2d80adfb995e30b567504fd8ccc0e47b717c6503d91d",
+      "current_verification": "passed",
+      "provenance": "2026-12-22 · 40mm · en_US · 실제 설정 재실행 검증 통과"
     },
     "C19": {
       "file": "C19.png",
@@ -664,6 +672,27 @@
       "device": "Apple Watch SE 3 (40mm)",
       "timestamp": 1791865251.246,
       "resultBundle": "watch-capture-x07-crown-20261013.xcresult"
+    },
+    "C22": {
+      "file": "C22.png",
+      "test": "WatchWorkoutFlowSmokeTests/testRunningVoiceStylesPersistAndPreviewWithFeedbackOff()",
+      "device": "Apple Watch SE 3 (40mm)",
+      "device_udid": "A966AB5B-1EDE-492F-AD53-6836E60EE6B4",
+      "timestamp": 1797865847.258,
+      "resultBundle": "Test-DUNEWatchUITests-2026.12.22_00-08-47-+0900.xcresult",
+      "source_revision": "02653b9ad2cd1206fc2e5881b786c37f1c6ab656",
+      "source_worktree_dirty": false,
+      "source_files_sha256": {
+        "DUNEWatch/Views/Cardio/RunningFeedbackSettingsView.swift": "1220118432b7eeb0a05f6c35552bff0414b4b0adc3063180c62baba10486e209",
+        "DUNEWatch/Resources/Localizable.xcstrings": "d54f51335d15b918f937795a98b45544bc561894c6a5a2d7c0badcc1f9dd8220",
+        "DUNEWatchUITests/Smoke/WatchWorkoutFlowSmokeTests.swift": "27bfd3605f964b512db9ae2a0f84d1ac2e3ed3111835033a412d4ee4a7341dc9"
+      },
+      "locale": "en_US",
+      "text_size": "system default",
+      "sha256": "f19ab275b01af6538f4f42fa1981150b98e8ba94425532a2b45e8d582c65225b",
+      "current_verification": "pending",
+      "provenance": "2026-12-22 · 40mm · 이전 선택 UI의 실제 관찰 · 새 안내 목소리 목록은 미촬영",
+      "current_verification_note": "이 캡처는 이전 세그먼트 선택 UI의 음량 0% 실제 화면이다. Astra 승인 상세 목록 UI로 변경했으며 사용자가 추가 UI 검증을 생략하라고 요청하여 새 캡처는 미촬영이다."
     }
   }
 }

@@ -4,6 +4,19 @@ import Testing
 
 @Suite("Watch workout metadata")
 struct WatchConnectivityMetadataTests {
+    @Test("Voice preference survives message and context parsing")
+    func voicePreferenceTransportParsing() throws {
+        let preference = RunningVoicePreference(style: .m5, updatedAt: 1_234)
+        let data = try #require(preference.encoded())
+        let payload: [String: Any] = [RunningVoicePreference.messageKey: data]
+        let message = ParsedWatchIncomingMessage(from: payload)
+        let context = ParsedWatchIncomingContext(from: payload)
+        #expect(RunningVoicePreference.decode(message.runningVoicePreferenceData) == preference)
+        #expect(RunningVoicePreference.decode(context.runningVoicePreferenceData) == preference)
+        #expect(ParsedWatchIncomingMessage(from: [:]).runningVoicePreferenceData == nil)
+        #expect(ParsedWatchIncomingContext(from: [:]).runningVoicePreferenceData == nil)
+    }
+
     @Test("Legacy set and procedure payloads decode with unknown metadata")
     func legacyPayloadsDecode() throws {
         let legacySet = Data(#"{"setNumber":1,"weight":80,"reps":5,"isCompleted":true}"#.utf8)

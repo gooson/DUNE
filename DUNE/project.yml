@@ -179,6 +179,12 @@ targets:
         group: Shared
       - path: ../Shared/AVRunningVoiceSpeaker.swift
         group: Shared
+      - path: ../Shared/RunningVoiceRecording.swift
+        group: Shared
+      - path: ../Shared/Resources/RunningVoices
+        type: folder
+        buildPhase: resources
+        group: Shared/Resources
       - path: ../Shared/SiriNotificationDiagnostics.swift
         group: Shared
       # Shared Widget Data
@@ -248,6 +254,12 @@ targets:
     sources:
       - path: ../Shared/AVRunningVoiceSpeaker.swift
         group: Shared
+      - path: ../Shared/RunningVoiceRecording.swift
+        group: Shared
+      - path: ../Shared/Resources/RunningVoices
+        type: folder
+        buildPhase: resources
+        group: Shared/Resources
       - path: ../Shared/SiriNotificationDiagnostics.swift
         group: Shared
       - path: ../Shared/PersistentStoreRecoveryView.swift
