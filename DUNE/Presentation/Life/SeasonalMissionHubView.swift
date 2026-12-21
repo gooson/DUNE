@@ -590,11 +590,17 @@ private struct WorkoutCollectionBadgeTile: View {
             if !WorkoutBadgeDateRestore.shared.isRestoring, let value = badge.currentValueText {
                 Text(value).font(.caption.weight(.semibold)).foregroundStyle(.primary)
                     .multilineTextAlignment(.center)
+            } else if !WorkoutBadgeDateRestore.shared.isRestoring, let value = badge.recentStairValueText {
+                Text(badge.recentStairIsEstimated ? String(localized: "Estimated Floors") : String(localized: "Recent"))
+                    .font(.caption2).foregroundStyle(.secondary)
+                Text(value).font(.caption.weight(.semibold)).foregroundStyle(.primary)
+                    .multilineTextAlignment(.center)
             }
             if !badge.isUnlocked {
                 Text("Locked").font(.caption).foregroundStyle(.secondary)
             } else if let date = !WorkoutBadgeDateRestore.shared.isRestoring
-                ? (badge.currentRecord?.date ?? badge.earnedAt) : badge.earnedAt {
+                ? (badge.currentRecord?.date ?? (badge.recentStairValueText != nil ? badge.latestStairWorkout?.date : nil)
+                   ?? badge.earnedAt) : badge.earnedAt {
                 Text(date, format: .dateTime.year().month(.abbreviated).day())
                     .font(.caption).foregroundStyle(.secondary)
             } else {
@@ -799,6 +805,32 @@ extension WorkoutCollectionBadge {
             return formattedRecord(type, value: value)
         case .milestone(let milestone):
             return formattedMilestone(milestone.metric, value: milestone.achievedValue)
+        }
+    }
+
+    /// A legacy machine badge can lack its original metric even though real stair data exists.
+    /// The tile labels these values as recent context rather than a personal record in another unit.
+    fileprivate var recentStairValueText: String? {
+        guard currentRecord == nil, let metrics = latestStairWorkout?.metrics else { return nil }
+        if let floors = metrics.floors {
+            switch floors {
+            case .measured(let value):
+                return value.formatted(.number.precision(.fractionLength(0...1))) + " " + String(localized: "floors")
+            case .console(let value), .estimated(let value), .levelEstimated(let value):
+                return value.formatted() + " " + String(localized: "floors")
+            }
+        }
+        if let seconds = metrics.duration { return badgeDurationText(seconds) }
+        if let calories = metrics.calories {
+            return calories.formatted(.number.precision(.fractionLength(0))) + " kcal"
+        }
+        return nil
+    }
+
+    fileprivate var recentStairIsEstimated: Bool {
+        switch latestStairWorkout?.metrics.floors {
+        case .estimated?, .levelEstimated?: return true
+        default: return false
         }
     }
 
