@@ -536,3 +536,179 @@ final class InBodyDeviceReadOnlyUITests: XCTestCase {
     }
 }
 #endif
+
+/// Uses the dedicated InBody in-memory fixture. On a physical iPad this
+/// launches without resetting preferences or opening the user's data store.
+@MainActor
+final class InBodyVisualHistoryUITests: UITestBaseCase {
+    override var shouldResetState: Bool { false }
+    override var initialTabSelectionArgument: String? { "wellness" }
+    override var additionalLaunchArguments: [String] {
+        let fixture = ["--uitest-inbody-history-fixture", "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
+#if targetEnvironment(simulator)
+        return fixture + ["--ui-test-theme", "redBreath", "--ui-test-style", "dark"]
+#else
+        return fixture
+#endif
+    }
+
+    private func element(_ id: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(identifier: id).firstMatch
+    }
+
+    @discardableResult
+    private func tap(_ id: String) -> XCUIElement {
+        let control = element(id)
+        if !control.isHittable && (id.hasPrefix("inbody-") || id == "wellness-link-bodyhistory") {
+            _ = app.scrollToHittableElementIfNeeded(id, maxSwipes: 12)
+        }
+        XCTAssertTrue(control.waitForExistence(timeout: 12), id)
+        XCTAssertTrue(control.isHittable, id)
+        control.tap()
+        return control
+    }
+
+    private func capture(_ name: String) {
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    private func openHistory() {
+        navigateToWellness()
+        tap("wellness-link-bodyhistory")
+        XCTAssertTrue(element("body-history-detail-screen").waitForExistence(timeout: 15))
+    }
+
+    private func assertCount(_ identifier: String, equals count: Int) {
+        let control = element(identifier)
+        let predicate = NSPredicate { _, _ in
+            guard control.exists else { return false }
+            let label = control.label
+            let value = control.value as? String
+            if let value, Int(value) == count { return true }
+            guard let digits = label.range(of: #"[0-9]+"#, options: .regularExpression) else { return false }
+            return Int(label[digits]) == count
+        }
+        let expectation = XCTNSPredicateExpectation(predicate: predicate, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [expectation], timeout: 12), .completed, "\(identifier) expected \(count), actual label: \(control.label), value: \(String(describing: control.value))")
+    }
+
+    func testFullReportHistoryAndMetricTrends() {
+        openHistory()
+        tap("body-history-source-inbody")
+        assertCount("body-history-count", equals: 119)
+        XCTAssertTrue(element("body-history-inbody-row").exists)
+        capture("inbody-history-119-reports")
+        tap("body-history-source-manual")
+        assertCount("body-history-count", equals: 1)
+        XCTAssertFalse(element("body-history-inbody-row").exists)
+        capture("inbody-history-manual-source")
+        tap("body-history-source-all")
+        tap("body-history-mode-metrics")
+        XCTAssertTrue(element("body-history-metric-weight").exists)
+        XCTAssertTrue(element("body-history-metric-bodyMassIndex").exists)
+        capture("inbody-history-metric-grid")
+        tap("body-history-metric-bodyMassIndex")
+        XCTAssertTrue(element("body-history-metric-detail").waitForExistence(timeout: 10))
+        tap("body-history-metric-period-all")
+        tap("body-history-metric-source-inbody")
+        assertCount("body-history-metric-count", equals: 119)
+        XCTAssertTrue(element("body-history-metric-chart").exists)
+        XCTAssertTrue(element("body-history-point-list").exists)
+        capture("inbody-history-bmi-all-inbody")
+        tap("body-history-metric-source-healthkit")
+        assertCount("body-history-metric-count", equals: 1)
+        XCTAssertTrue(app.staticTexts["Synthetic Scale"].exists)
+        capture("inbody-history-bmi-healthkit-source")
+        tap("body-history-metric-source-all")
+        assertCount("body-history-metric-count", equals: 120)
+        capture("inbody-history-bmi-merged-no-duplicates")
+    }
+
+    func testInBodyDetailedAnalysisControls() {
+        openHistory()
+        tap("body-history-source-inbody")
+        tap("body-history-inbody-row")
+        XCTAssertTrue(element("inbody-detail-screen").waitForExistence(timeout: 15))
+        capture("inbody-visual-result-hero")
+        tap("inbody-reference-range")
+        XCTAssertTrue(element("inbody-reference-weight").exists)
+        let muscle = element("inbody-region-muscle")
+        if !muscle.isHittable { _ = app.scrollToHittableElementIfNeeded("inbody-region-muscle", maxSwipes: 14) }
+        XCTAssertTrue(muscle.exists)
+        capture("inbody-visual-muscle")
+        tap("inbody-region-leftArm")
+        XCTAssertTrue(element("inbody-region-leftArm").isSelected)
+        if !muscle.isHittable { _ = app.scrollToHittableElementIfNeeded("inbody-region-muscle", maxSwipes: 5, direction: .down) }
+        let fat = app.segmentedControls["inbody-region-muscle"].firstMatch.buttons.matching(NSPredicate(format: "label IN %@", ["체지방", "Body Fat"])).firstMatch
+        XCTAssertTrue(fat.waitForExistence(timeout: 5))
+        fat.tap()
+        XCTAssertTrue(element("inbody-region-fat").waitForExistence(timeout: 10))
+        capture("inbody-visual-fat")
+        tap("inbody-impedance-frequency-100")
+        tap("inbody-impedance-100-rightArm")
+        XCTAssertTrue((element("inbody-impedance-100-rightArm").value as? String)?.contains("246") == true)
+        XCTAssertTrue(element("inbody-impedance-card").exists)
+        capture("inbody-visual-impedance")
+        let exerciseToggleBefore = element("inbody-exercises-expand").label
+        tap("inbody-exercises-expand")
+        XCTAssertTrue(element("inbody-exercise-card").exists)
+        XCTAssertNotEqual(element("inbody-exercises-expand").label, exerciseToggleBefore)
+        capture("inbody-visual-exercises")
+        tap("inbody-regional-water-expand")
+        XCTAssertTrue(element("inbody-water-card").exists)
+        capture("inbody-visual-water")
+        XCTAssertTrue(app.scrollToElementIfNeeded("inbody-source-card", maxSwipes: 12))
+        XCTAssertTrue(app.staticTexts["InBody270"].exists)
+        capture("inbody-visual-source")
+    }
+
+    func testReportTrendRouteShowsFullHistory() {
+        openHistory()
+        tap("body-history-source-inbody")
+        tap("body-history-inbody-row")
+        tap("inbody-view-trends")
+        XCTAssertTrue(element("inbody-trend-screen").waitForExistence(timeout: 10))
+        XCTAssertTrue(element("inbody-trend-metric").exists)
+        XCTAssertTrue(element("inbody-trend-chart").exists)
+        XCTAssertTrue(element("inbody-trend-record").exists)
+        capture("inbody-report-weight-trend")
+    }
+}
+
+#if !targetEnvironment(simulator)
+/// Normal installed data, no fixture, no reset, no save or deletion.
+@MainActor
+final class InBodyPhysicalHistoryReadOnlyUITests: XCTestCase {
+    func testRealDeviceSourceNavigation() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitesting", "--uitest-initial-tab", "wellness"]
+        app.launch()
+        XCTAssertTrue(app.hasPrimaryNavigation(timeout: 30))
+        app.navigateToTab("Wellness")
+        func tap(_ identifier: String) {
+            let element = app.descendants(matching: .any)[identifier].firstMatch
+            if !element.isHittable { _ = app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 12) }
+            XCTAssertTrue(element.waitForExistence(timeout: 15), identifier)
+            XCTAssertTrue(element.isHittable, identifier)
+            element.tap()
+        }
+        tap("wellness-link-bodyhistory")
+        XCTAssertTrue(app.descendants(matching: .any)["body-history-detail-screen"].firstMatch.waitForExistence(timeout: 15))
+        tap("body-history-source-healthkit")
+        let count = app.descendants(matching: .any)["body-history-count"].firstMatch
+        XCTAssertTrue(count.waitForExistence(timeout: 15))
+        // The iPad's actual store may have any number of samples. Do not print
+        // values or alter permissions. A source filter must hide InBody reports.
+        XCTAssertFalse(app.descendants(matching: .any)["body-history-inbody-row"].firstMatch.exists)
+        tap("body-history-source-inbody")
+        XCTAssertTrue(count.exists)
+        tap("body-history-source-all")
+        tap("body-history-mode-metrics")
+        XCTAssertTrue(app.descendants(matching: .any)["body-history-mode-metrics"].firstMatch.exists)
+    }
+}
+#endif

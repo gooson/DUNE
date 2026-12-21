@@ -18,11 +18,68 @@ struct InBodyUnifiedBodyHistory: BodyCompositionQuerying, MetricHistoryQuerying 
     }
 
     static func merge(local: [BodyCompositionSample], healthKit: [BodyCompositionSample]) -> [BodyCompositionSample] {
-        let byMinute = Dictionary(grouping: local, by: { minute($0.date) })
-        let unmatched = healthKit.filter { sample in
-            !(byMinute[minute(sample.date)] ?? []).contains { abs($0.value - sample.value) < 0.001 }
-        }
+        let remote = deduplicatedRemoteSamples(healthKit)
+        let matches = remoteMatches(local: local, healthKit: remote)
+        let unmatched = remote.enumerated().compactMap { matches[$0.offset] == nil ? $0.element : nil }
         return (local + unmatched).sorted { $0.date > $1.date }
+    }
+
+    /// De-duplicate actual sample identities independently of the displayed date.
+    /// Never eliminate distinct HealthKit UUIDs on timestamp/value alone.
+    static func deduplicatedRemoteSamples(_ samples: [BodyCompositionSample]) -> [BodyCompositionSample] {
+        let ordered = samples.enumerated().sorted { lhs, rhs in
+            let leftVersion = lhs.element.syncVersion ?? 0
+            let rightVersion = rhs.element.syncVersion ?? 0
+            if leftVersion != rightVersion { return leftVersion > rightVersion }
+            if lhs.element.date != rhs.element.date { return lhs.element.date > rhs.element.date }
+            return lhs.offset < rhs.offset
+        }
+        var uuids = Set<UUID>()
+        var syncIDs = Set<String>()
+        return ordered.compactMap { item in
+            let sample = item.element
+            if let id = sample.uuid, !uuids.insert(id).inserted { return nil }
+            if let syncID = sample.syncIdentifier,
+               !syncIDs.insert("\(sample.sourceBundleIdentifier ?? "")|\(syncID)").inserted { return nil }
+            return sample
+        }
+    }
+
+    /// Each external measurement may mirror one local measurement. Explicit DUNE
+    /// sync identifiers take priority, including when the local value or date was edited.
+    /// Unlinked app-owned samples still appear if their local record is unavailable.
+    static func remoteMatches(local: [BodyCompositionSample], healthKit: [BodyCompositionSample]) -> [Int: Int] {
+        var localByIdentifier: [String: Int] = [:]
+        for (index, sample) in local.enumerated() {
+            for identifier in [sample.syncIdentifier].compactMap({ $0 }) + sample.relatedSyncIdentifiers {
+                localByIdentifier[identifier] = index
+            }
+        }
+        var matches: [Int: Int] = [:]
+        var claimed = Set<Int>()
+        let byMinute = Dictionary(grouping: local.indices, by: { minute(local[$0].date) })
+        for (index, sample) in healthKit.enumerated() {
+            if let identifier = sample.syncIdentifier, let localIndex = localByIdentifier[identifier] {
+                matches[index] = localIndex
+            }
+        }
+        var candidates: [(remoteIndex: Int, localIndex: Int, distance: TimeInterval)] = []
+        for (index, sample) in healthKit.enumerated() where matches[index] == nil && !sample.isManagedByDuneSync {
+            for localIndex in byMinute[minute(sample.date)] ?? [] where abs(local[localIndex].value - sample.value) < 0.001 {
+                let distance = abs(local[localIndex].date.timeIntervalSince(sample.date))
+                candidates.append((index, localIndex, distance))
+            }
+        }
+        candidates.sort {
+            if $0.distance != $1.distance { return $0.distance < $1.distance }
+            if $0.remoteIndex != $1.remoteIndex { return $0.remoteIndex < $1.remoteIndex }
+            return $0.localIndex < $1.localIndex
+        }
+        for candidate in candidates where matches[candidate.remoteIndex] == nil && !claimed.contains(candidate.localIndex) {
+            matches[candidate.remoteIndex] = candidate.localIndex
+            claimed.insert(candidate.localIndex)
+        }
+        return matches
     }
 
     private static func minute(_ date: Date) -> Double {

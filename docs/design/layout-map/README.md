@@ -7,6 +7,8 @@ status: in-progress
 
 # DUNE 레이아웃 맵
 
+2026-12-21 사용자 승인 [H06 신체 기록](body-records-redesign-proposal.html)과 [H21 인바디 결과](inbody-detail-redesign-proposal.html)는 측정 이벤트·출처와 지표별 추이, 결과지 전체의 시각화 계약을 보존한다. 예시는 합성 데이터로 실제 앱 캡처와 구분한다.
+
 2026-12-21 [H05·H20·H21 다중 날짜 CSV 가져오기와 기록 입력 버튼](inbody-csv-import.md)의 배치와 상태를 정의했다. [한국어 다크 실제 화면](../phone-design-map/actual/inbody-csv-import-2026-12-21/index.html)에서 확인했다.
 
 2026-12-21 [H01 신체 변화 균형 그리드 시안](wellness-body-balanced-grid-proposal.html)은 사용자 승인 1안을 적용 기준으로 한다. 측정값과 날짜를 각 행에 정렬하고 최근 인바디 결과를 독립 탐색 행에 배치한다. 신체 기록 추가·인바디 가져오기 버튼은 같은 행에 놓이며 큰 글씨에서 세로로 전환한다. [수정 후 실제 iPhone 화면](../phone-design-map/actual/inbody-balanced-grid-2026-12-21/index.html)에서 같은 행의 터치 영역과 입력 경로를 확인했다.
