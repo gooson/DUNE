@@ -99,7 +99,7 @@ GROUPS = {
         "SleepPredictionDetailView|수면 예측|웰니스 수면|push|예측/근거/추세",
         "MetricComparisonView|지표 비교|웰니스 도구막대|sheet|지표 선택/차트/단위",
         "BodyCompositionFormSheet|신체 기록 입력·수정|웰니스 추가·이력|sheet|측정값/검증/저장",
-        "BodyHistoryDetailView|신체 기록 이력|웰니스|push|기간/기록/수정",
+        "BodyHistoryDetailView|신체 기록 이력|웰니스|push|측정 기록/지표 탭/출처·기간 필터",
         "PostureRecordLookupView|자세 기록 열기|웰니스 최근 자세|push|기록 조회/로딩/상세 이동",
         "InjuryFormSheet|부상 기록 입력·수정|웰니스 추가·이력|sheet|부위/심각도/저장",
         "InjuryHistoryView|부상 이력|웰니스|push|기록/통계/상세",
@@ -114,7 +114,8 @@ GROUPS = {
         "NightlyBedtimePlanView|오늘 밤 계획|H01 최근 수면·H17|push|수면 목표/일정/준비 알림",
         "NightlyBedtimeEditor|취침 계획 편집|H18 계획 변경|sheet|기상 목표/미리 알림 간격/저장",
         "InBodyImportSheet|인바디 결과 가져오기|H01 신체 변화 · 추가|sheet|사진/PDF/측정값 검토/과거 기록 선택/저장",
-        "InBodyReportDetailView|인바디 측정 결과|H01 최근 인바디 · H06 신체 기록|push|측정값/점수/부위별 근육·체지방/출처",
+        "InBodyReportDetailView|인바디 측정 결과|H01 최근 인바디 · H06 신체 기록|push|점수/체성분/근육·체지방 지도/임피던스/열량/출처",
+        "BodyHistoryMetricDetailView|신체 지표별 추이|H06 지표별 변화|push|기간·출처 필터/차트/측정 내역",
     ],
     "자세 · 촬영": [
         "PostureCaptureView|자세 촬영|웰니스·자세 이력|cover|촬영 안내/전면·측면/결과",
@@ -187,7 +188,9 @@ NAMED_INLINE = [
     ("A21", "활동 · 분석", "보상 진행 설명", "Activity/PersonalRecords/Components/RewardProgressSection.swift",
      "RewardProgressSection", "rewardInfoSheet", "개인 기록 · 보상 진행", "sheet", "레벨/배지/개인 기록/목표"),
     ("H22", "웰니스 · 수면 · 신체", "인바디 추이", "BodyComposition/InBodyReportDetailView.swift",
-     "InBodyReportDetailView", "trendView", "H21 추이 보기", "push", "체중/골격근량/체지방률 추이"),
+     "InBodyReportDetailView", "trendView", "H21 추이 보기", "push", "측정된 인바디 지표의 전체 추이"),
+    ("H24", "웰니스 · 수면 · 신체", "개별 신체 측정 상세", "Wellness/BodyHistoryDetailView.swift",
+     "BodyHistoryDetailView", "eventDetail", "H06·H23 측정 기록", "push", "측정 시각/값/건강 앱 출처/직접 입력 수정"),
 ]
 
 # Inline presentation bodies with no standalone View type still occupy a screen.

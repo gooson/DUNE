@@ -627,6 +627,28 @@ final class InBodyVisualHistoryUITests: UITestBaseCase {
         capture("inbody-history-bmi-merged-no-duplicates")
     }
 
+    func testMeasurementEventSourceDetails() {
+        openHistory()
+        tap("body-history-source-healthkit")
+        let healthRecord = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "body-history-row-healthkit-")).firstMatch
+        XCTAssertTrue(healthRecord.waitForExistence(timeout: 10))
+        XCTAssertTrue(healthRecord.isHittable)
+        healthRecord.tap()
+        XCTAssertTrue(element("body-history-event-detail").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", "Synthetic Scale")).firstMatch.exists)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label IN %@", ["건강 앱에서 가져온 읽기 전용 기록이에요.", "This Health App record is read-only."])).firstMatch.exists)
+        capture("inbody-history-healthkit-event-detail")
+        let back = app.navigationBars["Measurement Details"].buttons.firstMatch
+        XCTAssertTrue(back.exists)
+        back.tap()
+        XCTAssertTrue(element("body-history-detail-screen").waitForExistence(timeout: 10))
+        tap("body-history-source-manual")
+        tap("body-history-row-manual-0")
+        XCTAssertTrue(element("body-history-event-detail").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "71.9")).firstMatch.exists)
+        capture("inbody-history-manual-event-detail")
+    }
+
     func testInBodyDetailedAnalysisControls() {
         openHistory()
         tap("body-history-source-inbody")
