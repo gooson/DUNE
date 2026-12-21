@@ -75,11 +75,9 @@ struct ExerciseFormVideoService: Sendable {
             var lastTimestamp = -Double.infinity
             for index in 0..<frameCount {
                 try Task.checkCancellation()
-                var actual = CMTime.zero
-                let image = try generator.copyCGImage(
-                    at: CMTime(seconds: Double(index) * step, preferredTimescale: 600),
-                    actualTime: &actual
-                )
+                let generated = try await generator.image(at: CMTime(seconds: Double(index) * step, preferredTimescale: 600))
+                let image = generated.image
+                let actual = generated.actualTime
                 guard actual.seconds.isFinite, actual.seconds > lastTimestamp else {
                     progress(Double(index + 1) / Double(frameCount))
                     continue

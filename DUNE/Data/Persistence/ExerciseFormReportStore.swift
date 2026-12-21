@@ -145,7 +145,12 @@ final class ExerciseFormReportStore {
             directory.appending(path: id.uuidString, directoryHint: .isDirectory)
         }
         private func prepareDirectory() throws {
+            #if os(iOS)
+            try fileManager.createDirectory(at: directory, withIntermediateDirectories: true,
+                                            attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
+            #else
             try fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
+            #endif
             if let entries = try? fileManager.contentsOfDirectory(at: directory, includingPropertiesForKeys: [.isDirectoryKey]) {
                 for entry in entries where entry.lastPathComponent.hasPrefix(".staging-") {
                     if (try? entry.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true {
@@ -155,9 +160,6 @@ final class ExerciseFormReportStore {
             }
             var values = URLResourceValues()
             values.isExcludedFromBackup = true
-            #if os(iOS)
-            values.fileProtection = .completeUntilFirstUserAuthentication
-            #endif
             var mutableDirectory = directory
             try mutableDirectory.setResourceValues(values)
         }
