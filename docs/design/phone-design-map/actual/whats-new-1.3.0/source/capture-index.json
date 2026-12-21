@@ -1,0 +1,44 @@
+{
+  "source_revision": "8256e74e02633c4f7621f81f977fb13c47b92292",
+  "device": "iPhone 18 Pro Max, iOS Simulator 27.3 (dedicated)",
+  "locale": "en_US",
+  "xcresult": "Test-DUNEUITests-2026.12.22_01-49-43-+0900.xcresult",
+  "result": "2 selected tests passed",
+  "fixture": "synthetic seasonal records and isolated app settings",
+  "captures": [
+    {
+      "file": "iphone-seasonal-world.png",
+      "screen": "L18",
+      "selector": "UnifiedBadgeCollectionUITests/testPersonalRecordsTrophyCaseAndSeasonalYearCountry",
+      "attachment": "badge-collection-seasonal-world-2027_0_5EDA282E-249A-41F8-86CD-498FC1ED4842.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "c091cddf006c250137cb324d73db2865a25ac4d46c8b864a37236064dedd529d"
+    },
+    {
+      "file": "iphone-seasonal-countries.png",
+      "screen": "L19",
+      "selector": "UnifiedBadgeCollectionUITests/testPersonalRecordsTrophyCaseAndSeasonalYearCountry",
+      "attachment": "badge-collection-seasonal-countries_0_6D10F2A2-F9C5-4814-8374-FCBA0C58518E.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "0fd3d503edf4a35d0facf6048605daf24f6251e2d06147e25f77fef7f60c3e9a"
+    },
+    {
+      "file": "iphone-guidance-voice.png",
+      "screen": "S13",
+      "selector": "WhatsNewVisualAuditTests/testCaptureFinalRunningVoiceChooser",
+      "attachment": "Running Voice final chooser_0_01622D7F-251B-4FC1-8303-6BCEB956CDDC.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "5d872dcc11f68d438380a184cacfff7a398ec98fc1f34fa6d47e5c9531d7a19f"
+    }
+  ],
+  "device_id": "5EAB8E8A-2191-43EB-8CA5-258977AAFEBA"
+}
