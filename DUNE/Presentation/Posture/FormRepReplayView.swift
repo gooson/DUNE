@@ -196,10 +196,12 @@ struct FormRepReplayView: View {
                     Text("Form Checkpoints").font(.headline)
                     ForEach(Array(item.checkpoints.enumerated()), id: \.offset) { _, checkpoint in
                         HStack(alignment: .top) {
-                            Image(systemName: statusIcon(checkpoint.status)).foregroundStyle(statusColor(checkpoint.status))
+                            Image(systemName: checkpoint.isScored == false && checkpoint.status != .unmeasurable ? "ruler" : statusIcon(checkpoint.status))
+                                .foregroundStyle(checkpoint.isScored == false ? .secondary : statusColor(checkpoint.status))
                             VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                                 Text(LocalizedStringKey(checkpoint.name)).font(.subheadline.bold())
-                                Text(checkpointLabel(checkpoint.status)).font(.caption).foregroundStyle(.secondary)
+                                Text(checkpoint.isScored == false && checkpoint.status != .unmeasurable ? LocalizedStringKey("Measured") : checkpointLabel(checkpoint.status))
+                                    .font(.caption).foregroundStyle(.secondary)
                             }
                             Spacer(minLength: 0)
                             Text(angleRange(checkpoint)).font(.subheadline.monospacedDigit())

@@ -86,6 +86,8 @@ struct FormVideoCheckpoint: Codable, Sendable {
     let minimumDegrees: Double?
     let maximumDegrees: Double?
     let status: PostureStatus
+    /// Absent in older reports: nil preserves scored-checkpoint behavior.
+    var isScored: Bool? = nil
 }
 
 struct FormVideoRep: Codable, Sendable, Identifiable {

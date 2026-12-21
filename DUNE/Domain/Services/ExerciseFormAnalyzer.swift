@@ -62,9 +62,9 @@ final class ExerciseFormAnalyzer: @unchecked Sendable {
 
         for checkpoint in rule.checkpoints {
             let isActivePhase = checkpoint.activePhases.contains(currentPhase)
-            guard let a = kp[checkpoint.jointA],
-                  let vertex = kp[checkpoint.jointVertex],
-                  let c = kp[checkpoint.jointC] else {
+            guard let points = Self.jointPoints(
+                [checkpoint.jointA, checkpoint.jointVertex, checkpoint.jointC], keypoints: kp
+            ) else {
                 results.append(CheckpointResult(
                     checkpointName: checkpoint.name,
                     isActivePhase: isActivePhase,
@@ -74,7 +74,7 @@ final class ExerciseFormAnalyzer: @unchecked Sendable {
                 continue
             }
 
-            let degrees = Self.angle2D(a: a, vertex: vertex, c: c, imageSize: imageSize)
+            let degrees = Self.angle2D(a: points[0], vertex: points[1], c: points[2], imageSize: imageSize)
             guard degrees.isFinite else {
                 results.append(CheckpointResult(
                     checkpointName: checkpoint.name,
@@ -252,6 +252,23 @@ final class ExerciseFormAnalyzer: @unchecked Sendable {
     }
 
     // MARK: - Geometry
+
+    /// Prefer one complete side; never assemble a joint tuple from mixed body sides.
+    static func jointPoints(_ names: [String], keypoints: [String: CGPoint]) -> [CGPoint]? {
+        let mirrored = names.map { name in
+            if name.hasPrefix("left") { return "right" + name.dropFirst(4) }
+            if name.hasPrefix("right") { return "left" + name.dropFirst(5) }
+            return name
+        }
+        for candidate in [names, mirrored] {
+            let points = candidate.compactMap { keypoints[$0] }
+            if points.count == names.count,
+               points.allSatisfy({ $0.x.isFinite && $0.y.isFinite && (0...1).contains($0.x) && (0...1).contains($0.y) }) {
+                return points
+            }
+        }
+        return nil
+    }
 
     /// 2D angle in degrees at vertex formed by points a, vertex, c.
     static func angle2D(

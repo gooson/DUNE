@@ -197,4 +197,64 @@ struct ExerciseFormVideoAnalyzerTests {
         #expect(report.meanAscentVelocity == nil)
     }
 
+    @Test("Press measurements expose observed angles separately from scoring with aspect correction")
+    func detailedPressMeasurements() throws {
+        let elbows: [Double] = [90, 110, 140, 160, 175, 150, 120, 90]
+        let knees: [Double] = [180, 160, 145, 160, 180, 180, 180, 180]
+        let input = elbows.indices.map { index in
+            let elbow = elbows[index] * .pi / 180
+            let knee = knees[index] * .pi / 180
+            let points: [String: CGPoint] = [
+                "leftShoulder": CGPoint(x: 0.5, y: 0.55), "leftElbow": CGPoint(x: 0.5, y: 0.75),
+                "leftWrist": CGPoint(x: 0.5 + 0.2 * sin(elbow), y: 0.75 - 0.2 * cos(elbow)),
+                "leftHip": CGPoint(x: index == 2 ? 0.55 : 0.5, y: 0.3), "leftKnee": CGPoint(x: 0.5, y: 0.15),
+                "leftAnkle": CGPoint(x: 0.5 + 0.1 * sin(knee), y: 0.15 + 0.1 * cos(knee))
+            ]
+            return FormVideoFrame(time: Double(index) * 0.1, imageSize: CGSize(width: 200, height: 100),
+                                  keypoints: points.mapValues { CGPoint(x: $0.x / 2, y: $0.y) })
+        }
+        let report = ExerciseFormVideoAnalyzer().analyze(frames: input, duration: 1, exerciseID: "push-press")
+        let rep = try #require(report.repetitions.first)
+        let measured = rep.checkpoints.filter { $0.isScored == false }
+        #expect(measured.count == 4)
+        #expect(measured.allSatisfy { $0.status == .normal })
+        let torso = try #require(measured.first { $0.name == "Torso Inclination at Dip" }?.minimumDegrees)
+        let elbow = try #require(measured.first { $0.name == "Elbow Lockout Angle" }?.minimumDegrees)
+        let arm = try #require(measured.first { $0.name == "Overhead Arm Alignment" }?.minimumDegrees)
+        #expect(abs(torso - 11.309932) < 0.001)
+        #expect(abs(elbow - 175) < 0.001)
+        #expect(abs(arm - 2.5) < 0.001)
+        let mirrored = input.map { frame in
+            FormVideoFrame(time: frame.time, imageSize: frame.imageSize,
+                           keypoints: Dictionary(uniqueKeysWithValues: frame.keypoints.map { ("right" + $0.key.dropFirst(4), $0.value) }))
+        }
+        let right = ExerciseFormVideoAnalyzer().analyze(frames: mirrored, duration: 1, exerciseID: "push-press")
+        #expect(right.repetitions.count == 1)
+        #expect(right.suggestedExerciseID == "push-press")
+        #expect(right.repetitions.first?.score == rep.score)
+        let withoutKnees = input.map { frame in
+            FormVideoFrame(time: frame.time, imageSize: frame.imageSize,
+                           keypoints: frame.keypoints.filter { !$0.key.contains("Knee") && !$0.key.contains("Ankle") })
+        }
+        let partial = ExerciseFormVideoAnalyzer().analyze(frames: withoutKnees, duration: 1, exerciseID: "push-press")
+        #expect(partial.repetitions.first?.score == rep.score)
+        #expect(partial.repetitions.first?.checkpoints.first { $0.name == "Knee Dip Angle" }?.status == .unmeasurable)
+    }
+
+    @Test("A joint angle never combines left and right limb observations")
+    func noMixedSideAngle() {
+        let points = ["leftHip": CGPoint(x: 0.5, y: 0.7), "rightKnee": CGPoint(x: 0.5, y: 0.5), "rightAnkle": CGPoint(x: 0.7, y: 0.5)]
+        let frame = FormVideoFrame(time: 0, imageSize: CGSize(width: 100, height: 100), keypoints: points)
+        #expect(ExerciseFormVideoAnalyzer.angle(ExerciseFormRule.barbellSquat.checkpoints[0], in: frame) == nil)
+        let live = ExerciseFormAnalyzer(rule: .barbellSquat).processFrame(keypoints: Array(points))
+        #expect(live.checkpointResults.first?.status == .unmeasurable)
+    }
+
+    @Test("Legacy checkpoint JSON defaults to scored behavior")
+    func legacyCheckpointScoring() throws {
+        let data = Data(#"{"name":"Depth","minimumDegrees":90,"maximumDegrees":90,"status":"normal"}"#.utf8)
+        let checkpoint = try JSONDecoder().decode(FormVideoCheckpoint.self, from: data)
+        #expect(checkpoint.isScored == nil)
+    }
+
 }

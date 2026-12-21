@@ -210,6 +210,10 @@ struct ExerciseFormReportView: View {
             } else {
                 Text("Review your repetitions").font(.headline)
             }
+            let scored = report.repetitions.filter { $0.score != nil }.count
+            if scored < report.repetitions.count {
+                Text("Scored repetitions: \(scored) / \(report.repetitions.count)").font(.caption).foregroundStyle(.secondary)
+            }
             Text("Video-based estimates").font(.caption).foregroundStyle(.secondary)
         }
         .fixedSize(horizontal: false, vertical: true)

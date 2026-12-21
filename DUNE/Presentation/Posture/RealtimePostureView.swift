@@ -202,7 +202,11 @@ struct RealtimePostureView: View {
                     .accessibilityIdentifier("form-coach-cancel-recording")
             } else {
                 PhotosPicker(selection: $selectedVideo, matching: .videos) {
-                    cameraAction("Album", systemImage: "photo.on.rectangle")
+                    VStack(spacing: 4) {
+                        Image(systemName: "photo.on.rectangle").font(.title3)
+                        Text("Album").font(.caption)
+                    }
+                    .frame(minWidth: 60, minHeight: 44)
                 }
                 .accessibilityIdentifier("form-coach-album")
             }

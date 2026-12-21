@@ -277,4 +277,19 @@ struct ExerciseFormAnalyzerTests {
         #expect(repeated.repCount == 2)
     }
 
+    @Test("Live right-side squat counts a complete repetition")
+    func rightSideCycle() {
+        let analyzer = ExerciseFormAnalyzer(rule: .barbellSquat)
+        var state: ExerciseFormState?
+        for index in 0...60 {
+            let t = Double(index) / 30
+            let amount = t <= 1 ? t : 2 - t
+            let points = interpolate(from: standingKeypoints(), to: squatBottomKeypoints(), t: amount)
+                .filter { $0.0.hasPrefix("left") }
+                .map { ("right" + $0.0.dropFirst(4), $0.1) }
+            state = analyzer.processFrame(keypoints: points, timestamp: t)
+        }
+        #expect(state?.repCount == 1)
+    }
+
 }

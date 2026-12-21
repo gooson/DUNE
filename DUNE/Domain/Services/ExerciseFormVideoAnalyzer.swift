@@ -11,10 +11,10 @@ struct ExerciseFormVideoAnalyzer {
                                     calibration: calibration, id: id, createdAt: createdAt)
             let overhead = candidate.repetitions.allSatisfy { rep in
                 guard let frame = candidate.frames.min(by: { abs($0.time - rep.peak) < abs($1.time - rep.peak) }),
-                      let wrist = frame.keypoints["leftWrist"], let shoulder = frame.keypoints["leftShoulder"],
+                      let arm = ExerciseFormAnalyzer.jointPoints(["leftWrist", "leftShoulder", "leftElbow", "leftHip"], keypoints: frame.keypoints),
                       let alignment = ExerciseFormRule.overheadPress.checkpoints.last,
                       let degrees = Self.angle(alignment, in: frame) else { return false }
-                return wrist.y > shoulder.y && degrees >= 145
+                return arm[0].y > arm[1].y && degrees >= 145
             }
             let selected = overhead && !candidate.repetitions.isEmpty ? candidate.suggestedExerciseID : nil
             return analyze(frames: frames, duration: duration, exerciseID: selected ?? "unknown",
@@ -87,11 +87,10 @@ struct ExerciseFormVideoAnalyzer {
     static func angle(_ checkpoint: FormCheckpoint, in frame: FormVideoFrame) -> Double? {
         guard frame.imageSize.width.isFinite, frame.imageSize.height.isFinite,
               frame.imageSize.width > 0, frame.imageSize.height > 0,
-              let a = frame.keypoints[checkpoint.jointA],
-              let vertex = frame.keypoints[checkpoint.jointVertex],
-              let c = frame.keypoints[checkpoint.jointC],
-              [a, vertex, c].allSatisfy(validPoint) else { return nil }
-        let result = ExerciseFormAnalyzer.angle2D(a: a, vertex: vertex, c: c, imageSize: frame.imageSize)
+              let points = ExerciseFormAnalyzer.jointPoints(
+                [checkpoint.jointA, checkpoint.jointVertex, checkpoint.jointC], keypoints: frame.keypoints
+              ) else { return nil }
+        let result = ExerciseFormAnalyzer.angle2D(a: points[0], vertex: points[1], c: points[2], imageSize: frame.imageSize)
         return result.isFinite ? result : nil
     }
 
@@ -115,7 +114,7 @@ struct ExerciseFormVideoAnalyzer {
         // Locate actual extrema within the threshold-confirmed cycle.
         let bottom = rule.startsAtBottom ? start : valid.min { angles[$0]! < angles[$1]! } ?? turn
         let peak = rule.startsAtBottom ? valid.max { angles[$0]! < angles[$1]! } ?? turn : end
-        let checkpoints = rule.checkpoints.map { checkpoint in
+        var checkpoints = rule.checkpoints.map { checkpoint in
             let relevant = indices.filter { index in
                 let phase: ExercisePhase
                 if rule.startsAtBottom {
@@ -135,8 +134,12 @@ struct ExerciseFormVideoAnalyzer {
                 : .unmeasurable
             return FormVideoCheckpoint(name: checkpoint.name, minimumDegrees: values.min(), maximumDegrees: values.max(), status: status)
         }
-        let measurable = checkpoints.filter { $0.status != .unmeasurable }
-        let score: Int? = coverage >= 0.7 && measurable.count == checkpoints.count && !measurable.isEmpty
+        if ["overhead-press", "push-press"].contains(rule.exerciseID) {
+            checkpoints += pressMeasurements(frames: frames, start: start, peak: peak)
+        }
+        let scored = checkpoints.filter { $0.isScored != false }
+        let measurable = scored.filter { $0.status != .unmeasurable }
+        let score: Int? = coverage >= 0.7 && measurable.count == scored.count && !measurable.isEmpty
             ? measurable.reduce(0) { $0 + scoreValue($1.status) } / measurable.count : nil
         // Checkpoint phases above follow the rule's angular convention. Report timing
         // follows physical movement: elbow flexion raises the body during a pull-up.
@@ -169,6 +172,49 @@ struct ExerciseFormVideoAnalyzer {
             checkpoints: checkpoints, meanVelocity: velocity?.mean, peakVelocity: velocity?.peak,
             rangeOfMotionDegrees: range.count >= 3 ? (range.max()! - range.min()!) : nil, coverage: coverage
         )
+    }
+
+    private static func pressMeasurements(frames: [FormVideoFrame], start: Int, peak: Int) -> [FormVideoCheckpoint] {
+        let samples = frames.filter { $0.time >= max(0, frames[start].time - 0.6) && $0.time <= frames[peak].time }
+        let knee = ExerciseFormRule.barbellSquat.checkpoints[0]
+        let knees = samples.compactMap { frame in angle(knee, in: frame).map { (frame: frame, degrees: $0) } }
+        var dip: FormVideoFrame?
+        var kneeDegrees: Double?
+        if knees.count >= 3, Double(knees.count) / Double(samples.count) >= 0.7,
+           let low = knees.min(by: { $0.degrees < $1.degrees }),
+           let before = knees.first, let after = knees.last,
+           low.frame.time < frames[peak].time, low.frame.time <= frames[start].time + 0.5,
+           before.degrees - low.degrees >= 12, after.degrees - low.degrees >= 12 {
+            dip = low.frame
+            kneeDegrees = low.degrees
+        }
+        let torso = dip.flatMap { inclination(in: $0, from: "leftHip", to: "leftShoulder") }
+        let elbow = angle(ExerciseFormRule.overheadPress.checkpoints[0], in: frames[peak])
+        let arm = inclination(in: frames[peak], from: "leftShoulder", to: "leftWrist")
+        return [
+            measured("Knee Dip Angle", kneeDegrees),
+            measured("Torso Inclination at Dip", torso),
+            measured("Elbow Lockout Angle", elbow),
+            measured("Overhead Arm Alignment", arm)
+        ]
+    }
+
+    /// Absolute deviation from image vertical, in degrees (0 = vertically upright).
+    /// Image-plane estimates do not imply a clinical or exercise-quality judgment.
+    private static func inclination(in frame: FormVideoFrame, from: String, to: String) -> Double? {
+        guard frame.imageSize.width.isFinite, frame.imageSize.height.isFinite,
+              frame.imageSize.width > 0, frame.imageSize.height > 0,
+              let points = ExerciseFormAnalyzer.jointPoints([from, to], keypoints: frame.keypoints) else { return nil }
+        let dx = (points[1].x - points[0].x) * frame.imageSize.width
+        let dy = (points[1].y - points[0].y) * frame.imageSize.height
+        let length = hypot(dx, dy)
+        guard length.isFinite, length > 0 else { return nil }
+        return acos(max(-1, min(1, dy / length))) * 180 / .pi
+    }
+
+    private static func measured(_ name: String, _ value: Double?) -> FormVideoCheckpoint {
+        FormVideoCheckpoint(name: name, minimumDegrees: value, maximumDegrees: value,
+                            status: value == nil ? .unmeasurable : .normal, isScored: false)
     }
 
     private static func scoreValue(_ status: PostureStatus) -> Int {
