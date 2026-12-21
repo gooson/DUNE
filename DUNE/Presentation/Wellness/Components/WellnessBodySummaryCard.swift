@@ -50,8 +50,11 @@ struct WellnessBodySummaryCard: View {
                                 }
                             }
                             if receipt.syncFailedCount > 0 {
-                                Text("Health App Sync Needs Retry")
-                                    .foregroundStyle(DS.Color.caution)
+                                HStack(spacing: DS.Spacing.xxs) {
+                                    Text("Health App Sync Needs Retry")
+                                    Text(receipt.syncFailedCount.formatted())
+                                }
+                                .foregroundStyle(DS.Color.caution)
                             }
                         }
                         .accessibilityElement(children: .combine)
@@ -66,9 +69,10 @@ struct WellnessBodySummaryCard: View {
                             .accessibilityIdentifier("wellness-inbody-receipt-dismiss")
                         }
                     }
-                    .font(.caption)
+                    .font(dynamicTypeSize.isAccessibilitySize ? .body : .caption)
                     .foregroundStyle(DS.Color.positive)
-                    .padding(.leading, DS.Spacing.md)
+                    .padding(.horizontal, DS.Spacing.sm)
+                    .padding(.vertical, DS.Spacing.xs)
                     .background(DS.Color.positive.opacity(0.10), in: RoundedRectangle(cornerRadius: DS.Radius.sm))
                 }
 

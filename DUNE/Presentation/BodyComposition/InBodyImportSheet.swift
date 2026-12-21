@@ -13,7 +13,6 @@ struct InBodyImportSheet: View {
     @Environment(\.appTheme) private var theme
     @Environment(\.colorScheme) private var colorScheme
     @Query private var records: [InBodyMeasurementRecord]
-    @Query private var bodyRecords: [BodyCompositionRecord]
     @State private var photo: PhotosPickerItem?
     @State private var source: InBodyImportSource = .manual
     @State private var reports: [InBodyMeasurement] = []
@@ -378,7 +377,7 @@ struct InBodyImportSheet: View {
         var reviewed = draft
         reviewed.date = date
         reviewed.values = fieldText.compactMapValues(parseNumber)
-        return InBodyImportStore.reviewStatus(for: reviewed, records: records, bodies: bodyRecords)
+        return InBodyImportStore.reviewStatus(for: reviewed, records: records, context: context)
     }
 
     private var hasNewRecords: Bool { reviewStatus == .newRecord || !selectedHistory.isEmpty }
@@ -493,7 +492,7 @@ struct InBodyImportSheet: View {
         guard draft.isValid() else {
             message = String(localized: "Check the measurement date and any unclear values."); return false
         }
-        switch InBodyImportStore.reviewStatus(for: draft, records: records, bodies: bodyRecords) {
+        switch InBodyImportStore.reviewStatus(for: draft, records: records, context: context) {
         case .newRecord, .supplement: break
         case .alreadySaved:
             message = String(localized: "These records are already saved."); return false

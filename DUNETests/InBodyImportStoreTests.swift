@@ -112,7 +112,7 @@ struct InBodyImportStoreTests {
         #expect(try context.fetch(FetchDescriptor<BodyCompositionRecord>()).count == 1)
     }
 
-    @Test("Unsafe reimports skip without changing stored payloads", arguments: 0..<6)
+    @Test("Unsafe reimports skip without changing stored payloads", arguments: 0..<7)
     func unsafeReimport(variant: Int) async throws {
         let container = try ModelContainer(for: AppSchema.currentSchema,
             configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
@@ -120,6 +120,7 @@ struct InBodyImportStoreTests {
         let date = Date(timeIntervalSince1970: 1_700_000_000)
         var old = InBodyMeasurement(date: date, values: [.weight: 75, .skeletalMuscleMass: 32, .bodyFatPercentage: 20])
         if variant == 4 { old.isHistorical = true }
+        if variant == 6 { old.values[.skeletalMuscleMass] = nil }
         let body = BodyCompositionRecord(date: date, weight: 75)
         context.insert(body)
         let detail = try InBodyMeasurementRecord(bodyRecordID: body.id, measurement: old, source: .pdf)
@@ -134,6 +135,7 @@ struct InBodyImportStoreTests {
             context.insert(try InBodyMeasurementRecord(bodyRecordID: body.id, measurement: old, source: .photo))
         case 3: detail.payload = Data("invalid".utf8)
         case 5: context.delete(body)
+        case 6: incoming.values[.skeletalMuscleMass] = 35
         default: break
         }
         try context.save()

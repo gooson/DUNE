@@ -32,12 +32,29 @@ enum InBodyImportStore {
         return supplemented(existing, with: measurement) == existing ? .alreadySaved : .supplement
     }
 
+    static func reviewStatus(for measurement: InBodyMeasurement, records: [InBodyMeasurementRecord], context: ModelContext) -> ReviewStatus {
+        guard let date = measurement.date else { return .conflict }
+        let matching = records.filter { minute($0.date) == minute(date) }
+        guard !matching.isEmpty else { return .newRecord }
+        guard matching.count == 1, let detail = matching.first else { return .conflict }
+        let linkedID = detail.bodyRecordID
+        let descriptor = FetchDescriptor<BodyCompositionRecord>(predicate: #Predicate { $0.id == linkedID })
+        guard let bodies = try? context.fetch(descriptor) else { return .conflict }
+        return reviewStatus(for: measurement, records: matching, bodies: bodies)
+    }
+
     private static func canMatch(_ existing: InBodyMeasurement, _ incoming: InBodyMeasurement) -> Bool {
         guard existing.isValid(), incoming.isValid(), !existing.isHistorical, !incoming.isHistorical,
               let existingDate = existing.date, let incomingDate = incoming.date,
               minute(existingDate) == minute(incomingDate) else { return false }
-        let identifying: [InBodyMetric] = [.weight, .bodyFatPercentage, .leanBodyMass, .skeletalMuscleMass]
-        guard identifying.filter({ existing.values[$0] != nil && incoming.values[$0] != nil }).count >= 2,
+        let identifying: Set<InBodyMetric> = [.weight, .bodyFatPercentage, .leanBodyMass, .skeletalMuscleMass]
+        let savedIdentifiers = identifying.intersection(existing.values.keys)
+        let incomingIdentifiers = identifying.intersection(incoming.values.keys)
+        let sharedCount = savedIdentifiers.intersection(incomingIdentifiers).count
+        // Sparse legacy reports are eligible only when both reports identify
+        // the same pair. Extra, unverifiable identifying values need stronger
+        // evidence (at least three matching measurements).
+        guard sharedCount >= 3 || (sharedCount == 2 && savedIdentifiers == incomingIdentifiers),
               existing.values.allSatisfy({ compatible($0.value, incoming.values[$0.key]) }),
               existing.sex == nil || incoming.sex == nil || existing.sex == incoming.sex,
               existing.deviceModel == nil || incoming.deviceModel == nil || existing.deviceModel == incoming.deviceModel
@@ -81,7 +98,8 @@ enum InBodyImportStore {
                     // Only the payload grades change. Identity, measurements, ownership and
                     // HealthKit state remain untouched, including a pending/failed sync.
                     detail.payload = try JSONEncoder().encode(supplemented(existing, with: measurement))
-                    if !updated.contains(where: { $0.id == detail.id }) { updated.append(detail) }
+                    if !inserted.contains(where: { $0.id == detail.id }),
+                       !updated.contains(where: { $0.id == detail.id }) { updated.append(detail) }
                     continue
                 }
                 let weight = measurement.values[.weight]
