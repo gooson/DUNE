@@ -31,6 +31,10 @@ Opening or refreshing the collection automatically reads the full available Heal
 
 The detail view and individual share poster label a reconstructed date as `Workout History Date` (운동 기록 기준 획득일). When the source history contains no qualifying evidence, the earned badge remains visible and its date can be retried on a later collection refresh.
 
+### Current best and first-award value
+
+The first-award receipt preserves the original achievement (for example, 4.46 km). The collection refresh independently projects current best records from the available workout history and cached wins (for example, a later 15 km run). This projection does not consume a PR reward or modify receipt history. The list displays the current value and its corresponding record date; the detail displays the first-award value separately when it differs. Cumulative goals use actual live and historical progress without summing overlapping totals. Stair-machine context includes confirmed or estimated floors, exact exercise duration, levels, calories and steps when available. When the original record metric is missing, recent stair evidence is labeled with its own date and unit. Native iPad captures are archived in the current-record gallery.
+
 The image share surface reuses the native `ShareImageSheet` and system `ShareLink`. Feed is 1080×1350 with up to six medals, Story is 1080×1920 with up to nine medals; remaining count is displayed. Individual posters display the original artwork prominently. Only earned badges appear; dates default off, and a single unknown award date is unavailable. Poster text and artwork use earned definitions, not underlying workouts or health measurements. No external recipient is selected by the implementation or tests.
 
 ## Prevention
