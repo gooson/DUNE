@@ -45,13 +45,7 @@ struct CardioWorkoutDetailQuery: Sendable {
     private func fetchDistances(
         for workout: HKWorkout, sport: CardioDetailSport, bounds: DateInterval
     ) async throws -> [CardioWorkoutDetail.DistanceSample] {
-        guard sport != .stairs else { return [] }
-        let type = HKQuantityType(sport == .cycling ? .distanceCycling : .distanceWalkingRunning)
-        let query = HKSampleQueryDescriptor(
-            predicates: [.quantitySample(type: type, predicate: HKQuery.predicateForObjects(from: workout))],
-            sortDescriptors: [SortDescriptor(\HKQuantitySample.startDate)]
-        )
-        return try await manager.execute(query).compactMap { sample in
+        try await distanceSamples(for: workout, sport: sport).compactMap { sample in
             guard sample.endDate > sample.startDate,
                   sample.startDate >= bounds.start, sample.endDate <= bounds.end else { return nil }
             return CardioWorkoutDetail.DistanceSample(
@@ -59,6 +53,17 @@ struct CardioWorkoutDetailQuery: Sendable {
                 meters: sample.quantity.doubleValue(for: .meter())
             )
         }
+    }
+
+    /// Keep sample metadata available until competition provenance checks have run.
+    func distanceSamples(for workout: HKWorkout, sport: CardioDetailSport) async throws -> [HKQuantitySample] {
+        guard sport != .stairs else { return [] }
+        let type = HKQuantityType(sport == .cycling ? .distanceCycling : .distanceWalkingRunning)
+        let query = HKSampleQueryDescriptor(
+            predicates: [.quantitySample(type: type, predicate: HKQuery.predicateForObjects(from: workout))],
+            sortDescriptors: [SortDescriptor(\HKQuantitySample.startDate)]
+        )
+        return try await manager.execute(query)
     }
 
     static func pauseIntervals(_ events: [HKWorkoutEvent], in bounds: DateInterval) -> [DateInterval] {
