@@ -69,6 +69,8 @@ enum SettingsHubSearchIndex {
             item("workout-records", LocalizedStringResource("Workout Records"), otherAlerts, .otherAlerts),
             item("daily-digest", LocalizedStringResource("Daily Digest"), otherAlerts, .otherAlerts),
             item("posture-reminder", LocalizedStringResource("Posture Reminder"), posture, .otherAlerts, aliases: [localized(otherAlerts), otherAlerts.key]),
+            item("game-center", LocalizedStringResource("Game Center"), LocalizedStringResource("Workout League"), .gameCenter, aliases: ["게임센터", "게임 센터", "ゲームセンター"]),
+            item("weekly-league-reminders", LocalizedStringResource("Weekly League Reminders"), LocalizedStringResource("Game Center"), .gameCenter),
             item("privacy-policy", LocalizedStringResource("Privacy Policy"), privacy, .privacy),
             item("icloud-sync", LocalizedStringResource("iCloud Sync"), privacy, .privacy),
             item("force-sync", LocalizedStringResource("Force Sync"), privacy, .privacy),

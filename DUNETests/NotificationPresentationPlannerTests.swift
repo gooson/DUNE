@@ -33,6 +33,11 @@ struct NotificationPresentationPlannerStandaloneTests {
         #expect(route == nil)
     }
 
+    @Test("competition opens Activity's existing destination")
+    func competitionRoute() {
+        #expect(NotificationPresentationPlanner.plan(for: .competition, requestID: 3) == .openCompetitionInActivity)
+    }
+
     @Test("notificationHub route produces openNotificationHub plan")
     func notificationHubRoute() {
         let route = NotificationRoute.notificationHub
@@ -120,6 +125,21 @@ struct NotificationPresentationPathsStandaloneTests {
 
 @Suite("NotificationPresentationState reducer")
 struct NotificationPresentationStateReducerTests {
+
+    @Test("competition selects Activity and replaces its path")
+    func competitionRouteAppliesState() {
+        var state = makeState(selectedSection: .today)
+        state.paths.today = makePath(count: 1)
+        state.paths.train = makePath(count: 1)
+        state.apply(NotificationNavigationRequest(itemID: "competition", route: .competition))
+
+        #expect(state.selectedSection == .train)
+        #expect(state.paths.today.isEmpty)
+        #expect(state.paths.train.count == 1)
+        var expected = NavigationPath()
+        expected.append(ActivityDetailDestination.competition)
+        #expect(state.paths.train == expected)
+    }
 
     @Test("notificationHub route selects Today, clears paths, and increments hub signal")
     func notificationHubRouteAppliesState() {

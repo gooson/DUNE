@@ -417,6 +417,8 @@ final class NotificationThrottleStore: @unchecked Sendable {
                 routeKey = "workout:\(route.workoutID ?? "-")"
             case .activityPersonalRecords:
                 routeKey = "activityPersonalRecords"
+            case .competition:
+                routeKey = "competition"
             case .notificationHub:
                 routeKey = "hub"
             case .sleepDetail:

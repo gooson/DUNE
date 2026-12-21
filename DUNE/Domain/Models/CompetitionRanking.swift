@@ -1,5 +1,15 @@
 import Foundation
 
+enum CompetitionReminderAuthorization { case authorized, denied, undetermined }
+
+@MainActor
+protocol CompetitionReminderScheduling {
+    func authorization() async -> CompetitionReminderAuthorization
+    func requestAuthorization() async -> CompetitionReminderAuthorization
+    func schedule() async
+    func cancel()
+}
+
 enum CompetitionScope: Hashable, Sendable {
     case world, friends
 }
@@ -71,6 +81,7 @@ struct CompetitionParticipation: Codable {
     var events: Set<CompetitionEvent>
     var receipts: [String: Receipt] = [:]
     var challengeEnabled: Bool = false
+    var remindersEnabled: Bool = false
 }
 
 extension CompetitionParticipation {
@@ -81,6 +92,7 @@ extension CompetitionParticipation {
         receipts = try values.decode([String: Receipt].self, forKey: .receipts)
         // Participation saved before the separate Best Score board is not duel consent.
         challengeEnabled = try values.decodeIfPresent(Bool.self, forKey: .challengeEnabled) ?? false
+        remindersEnabled = try values.decodeIfPresent(Bool.self, forKey: .remindersEnabled) ?? false
     }
 }
 
