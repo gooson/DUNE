@@ -47,3 +47,9 @@ Keep the current reward state as the authority and add optional award receipts i
 - Legacy grouped PR event cannot prove every credited type was unlocked together: record date only when unambiguous. Current best date is never used as first award date.
 - New repeated PR or later changes cannot replace an issued receipt. Existing backups without metadata decode successfully; receipts are validated, retained and must not vanish in restore.
 - No workout records, HealthKit denial, seasonal catalog year boundary, locked targets and large accessible text. No fabricated records in production; fixture only under DEBUG UI launch configuration.
+
+## User-approved sharing extension
+
+During implementation the user requested sharing. Add a native Share control in the collection and earned details, including country and year scope, using `ShareImageSheet` and a frozen badge poster. An individual poster uses the original medal prominently. Collection posters show up to six recent earned badges in Feed, nine in Story, and display the full count and remaining count. Locked items are excluded. The existing theme, light/dark and Feed/Story controls remain available; dates are off by default and an unknown individual award date never becomes a guessed value. The sheet shares an image after the user's system share action; no raw workout records or identifiers are rendered.
+
+Verify the share renderer at the two output resolutions, date opt-in and unknown, locked filtering, representative limits and empty collection. At UI level verify the collection, workout detail and seasonal detail preview routes, format/date change and close, without sending to external recipients. Preserve share previews in the actual design map.

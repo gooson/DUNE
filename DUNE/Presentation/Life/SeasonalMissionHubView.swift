@@ -13,6 +13,7 @@ struct SeasonalMissionHubView: View {
     @State private var selectedYear: Int
     @State private var collectionScope: BadgeCollectionScope
     @State private var workoutBadges: [WorkoutCollectionBadge] = []
+    @State private var sharingCollection: BadgeCollectionShare?
     @State private var scope = SeasonalMissionScope.world
     @State private var filter = SeasonalMissionFilter.all
     @State private var continent = SeasonalMissionContinent.all
@@ -54,7 +55,7 @@ struct SeasonalMissionHubView: View {
     }
 
     private var collectionWithLifecycle: some View {
-        collectionScroll
+        collectionWithShare
         .refreshable {
             await model.refreshLastEvidence()
             workoutBadges = PersonalRecordStore.shared.collectionBadges()
@@ -67,6 +68,24 @@ struct SeasonalMissionHubView: View {
         .onReceive(NotificationCenter.default.publisher(for: .workoutBadgeCollectionDidChange).receive(on: DispatchQueue.main)) { _ in
             workoutBadges = PersonalRecordStore.shared.collectionBadges()
         }
+    }
+
+    private var collectionWithShare: some View {
+        collectionScroll
+            .toolbar {
+                if let collection = shareCollection {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button { sharingCollection = collection } label: {
+                            Image(systemName: "square.and.arrow.up")
+                        }
+                        .accessibilityLabel("Share Collection")
+                        .accessibilityIdentifier("badge-collection-share")
+                    }
+                }
+            }
+            .sheet(item: $sharingCollection) { collection in
+                ShareImageSheet(source: .badges(collection), title: collection.title)
+            }
     }
 
     private var collectionScroll: some View {
@@ -103,6 +122,35 @@ struct SeasonalMissionHubView: View {
             .frame(maxWidth: 920)
             .frame(maxWidth: .infinity)
         }
+    }
+
+    private var shareCollection: BadgeCollectionShare? {
+        let workout = workoutBadges.filter(\.isUnlocked).map(BadgeShareItem.workout)
+        let seasonal = model.awards.values.compactMap { award -> BadgeShareItem? in
+            guard let occurrence = award.occurrenceSnapshot
+                ?? model.occurrences(year: award.year).first(where: { $0.id == award.occurrenceID }) else { return nil }
+            if collectionScope == .seasonal {
+                guard award.year == selectedYear else { return nil }
+                if scope == .world && occurrence.definition.regionCode != nil { return nil }
+                if scope == .countries && occurrence.definition.regionCode == nil { return nil }
+            }
+            return .seasonal(occurrence, award)
+        }
+        let items: [BadgeShareItem]
+        let title: String
+        switch collectionScope {
+        case .all:
+            items = workout + seasonal
+            title = String(localized: "Badge Collection")
+        case .workout:
+            items = workout
+            title = String(localized: "Workout Badges")
+        case .seasonal:
+            items = seasonal
+            let name = scope == .world ? String(localized: "World Collection") : String(localized: "Country Collection")
+            title = name + " · " + selectedYear.formatted(.number.grouping(.never))
+        }
+        return items.isEmpty ? nil : BadgeCollectionShare(title: title, items: items)
     }
 
     private func ensureSelectedYearAvailable() {
@@ -533,6 +581,7 @@ private struct WorkoutCollectionBadgeTile: View {
 
 private struct WorkoutCollectionBadgeDetailView: View {
     let badge: WorkoutCollectionBadge
+    @State private var showingShare = false
     @Environment(\.appTheme) private var theme
     var body: some View {
         ScrollView {
@@ -578,6 +627,19 @@ private struct WorkoutCollectionBadgeDetailView: View {
         }
         .background { DetailWaveBackground() }
         .navigationTitle("Workout Badge")
+        .toolbar {
+            if badge.isUnlocked {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { showingShare = true } label: { Image(systemName: "square.and.arrow.up") }
+                        .accessibilityLabel("Share Badge")
+                        .accessibilityIdentifier("badge-detail-share")
+                }
+            }
+        }
+        .sheet(isPresented: $showingShare) {
+            ShareImageSheet(source: .badges(BadgeCollectionShare(title: badge.collectionTitle, items: [.workout(badge)])),
+                            title: badge.collectionTitle)
+        }
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("badge-collection-workout-detail")
     }
@@ -592,7 +654,7 @@ private struct WorkoutCollectionBadgeDetailView: View {
     }
 }
 
-private extension WorkoutCollectionBadge {
+extension WorkoutCollectionBadge {
     var isCumulativeGoal: Bool { definition != nil && !id.hasPrefix("milestone-") }
 
     var collectionActivityName: String? {
@@ -665,6 +727,7 @@ private struct SeasonalMissionCountryView: View {
     @State private var representative: SeasonalMissionOccurrence?
     @State private var total = 0
     @State private var earned = 0
+    @State private var sharingCountry: BadgeCollectionShare?
 
     var body: some View {
         ScrollView {
@@ -720,6 +783,18 @@ private struct SeasonalMissionCountryView: View {
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("seasonal-country-collection")
+        .toolbar {
+            if let collection = countryShareCollection {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { sharingCountry = collection } label: { Image(systemName: "square.and.arrow.up") }
+                        .accessibilityLabel("Share Collection")
+                        .accessibilityIdentifier("badge-country-share")
+                }
+            }
+        }
+        .sheet(item: $sharingCountry) { collection in
+            ShareImageSheet(source: .badges(collection), title: collection.title)
+        }
         .onChange(of: selectedYear, initial: true) { rebuild() }
         .onChange(of: filter) { rebuild() }
         .onChange(of: model.awards.count) { rebuild() }
@@ -731,6 +806,17 @@ private struct SeasonalMissionCountryView: View {
         .onChange(of: model.availableYears) {
             if !model.availableYears.contains(selectedYear) { selectedYear = model.currentEditionYear }
         }
+    }
+
+    private var countryShareCollection: BadgeCollectionShare? {
+        let items = model.occurrences(year: selectedYear)
+            .filter { $0.definition.regionCode == regionCode }
+            .compactMap { occurrence -> BadgeShareItem? in
+                guard let award = model.awards[occurrence.id] else { return nil }
+                return .seasonal(occurrence, award)
+            }
+        let title = SeasonalMissionRegionRow.name(for: regionCode) + " · " + selectedYear.formatted(.number.grouping(.never))
+        return items.isEmpty ? nil : BadgeCollectionShare(title: title, items: items)
     }
 
     private func rebuild() {

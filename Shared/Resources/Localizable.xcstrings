@@ -2558,6 +2558,23 @@
         }
       }
     },
+    "%lld badges earned" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld個のバッジを獲得"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld개 배지 획득"
+          }
+        }
+      }
+    },
     "%lld bpm" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4399,6 +4416,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "+%@pt"
+          }
+        }
+      }
+    },
+    "+%lld more earned badges" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ほか%lld個の獲得バッジ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "획득 배지 %lld개 더 있음"
           }
         }
       }
@@ -72211,6 +72245,23 @@
         }
       }
     },
+    "Share Badge" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バッジを共有"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "배지 공유"
+          }
+        }
+      }
+    },
     "Share Card" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -72224,6 +72275,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "공유 카드"
+          }
+        }
+      }
+    },
+    "Share Collection" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コレクションを共有"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "컬렉션 공유"
           }
         }
       }
@@ -92752,6 +92820,23 @@
       }
     },
     "Workout Badge" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトバッジ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 배지"
+          }
+        }
+      }
+    },
+    "Workout Badges" : {
       "extractionState" : "manual",
       "localizations" : {
         "ja" : {

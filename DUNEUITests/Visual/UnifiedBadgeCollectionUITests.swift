@@ -11,11 +11,19 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         app.descendants(matching: .any)[id].firstMatch
     }
 
-    private func tap(_ id: String, maxSwipes: Int = 16) {
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded(id, maxSwipes: maxSwipes), id)
+    private func tap(_ id: String, maxSwipes: Int = 16, direction: ScrollDirection = .up) {
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(id, maxSwipes: maxSwipes, direction: direction), id)
         let target = item(id)
         XCTAssertTrue(target.isHittable, id)
         target.tap()
+    }
+
+    private func tapBack() {
+        let native = app.navigationBars.buttons.firstMatch
+        let back = native.exists && native.isHittable ? native : app.buttons["BackButton"].firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5))
+        XCTAssertTrue(back.isHittable)
+        back.tap()
     }
 
     private func openCollection(from entry: String) {
@@ -32,6 +40,21 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         XCTAssertTrue(item("badge-collection-scope-all").isSelected)
     }
 
+    private func assertSharePreview(named name: String) {
+        XCTAssertTrue(item("share-image-sheet").waitForExistence(timeout: 10))
+        XCTAssertTrue(item("share-image-preview").waitForExistence(timeout: 15))
+        XCTAssertTrue(item("share-image-send").waitForExistence(timeout: 5))
+        if !item("share-image-preview").isHittable {
+            _ = app.scrollToHittableElementIfNeeded("share-image-preview", maxSwipes: 6, direction: .down)
+        }
+        addScreenshotAttachment(named: name)
+    }
+
+    private func closeSharePreview() {
+        tap("share-image-close", maxSwipes: 6)
+        XCTAssertTrue(item("share-image-sheet").waitForNonExistence(timeout: 5))
+    }
+
     func testLifeCollectionDefaultWorkoutFiltersAndDetail() {
         navigateToLife()
         openCollection(from: "life-seasonal-missions")
@@ -42,21 +65,19 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         XCTAssertTrue(item("badge-collection-workout-filter-all").waitForExistence(timeout: 8))
         addScreenshotAttachment(named: "badge-collection-workout-all")
         tap("badge-collection-workout-filter-earned")
-        XCTAssertTrue(item("badge-collection-workout-item-badge-first-pr").waitForExistence(timeout: 8))
+        XCTAssertTrue(item("badge-collection-workout-filter-earned").isSelected)
         addScreenshotAttachment(named: "badge-collection-workout-earned")
         tap("badge-collection-workout-item-milestone-running-distanceMeters-tier-1")
         XCTAssertTrue(item("badge-collection-workout-detail").waitForExistence(timeout: 8))
         addScreenshotAttachment(named: "badge-collection-workout-dated-detail")
-        let back = app.navigationBars.buttons.firstMatch
-        XCTAssertTrue(back.waitForExistence(timeout: 5))
-        back.tap()
+        tapBack()
         tap("badge-collection-workout-item-badge-first-pr")
         XCTAssertTrue(item("badge-collection-workout-detail").waitForExistence(timeout: 8))
         addScreenshotAttachment(named: "badge-collection-workout-undated-detail")
-        XCTAssertTrue(back.waitForExistence(timeout: 5))
-        back.tap()
-        tap("badge-collection-workout-filter-locked")
-        XCTAssertTrue(item("badge-collection-workout-item-badge-50-prs").waitForExistence(timeout: 8))
+        tapBack()
+        tap("badge-collection-workout-filter-locked", direction: .down)
+        XCTAssertTrue(item("badge-collection-workout-filter-locked").isSelected)
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("badge-collection-workout-item-badge-50-prs", maxSwipes: 16))
         addScreenshotAttachment(named: "badge-collection-workout-locked")
     }
 
@@ -103,5 +124,63 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         tap("seasonal-scope-countries")
         XCTAssertTrue(item("seasonal-region-search").waitForExistence(timeout: 8))
         addScreenshotAttachment(named: "badge-collection-seasonal-countries")
+    }
+
+    func testCollectionShareFormatAndDatePreview() {
+        navigateToLife()
+        openCollection(from: "life-seasonal-missions")
+        addScreenshotAttachment(named: "badge-collection-share-source")
+        tap("badge-collection-share")
+        assertSharePreview(named: "badge-collection-share-feed-preview")
+
+        XCTAssertTrue(item("share-image-format").exists)
+        let story = app.buttons["Story 9:16"].firstMatch
+        XCTAssertTrue(story.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("share-image-format", maxSwipes: 6))
+        story.tap()
+        XCTAssertTrue(item("share-image-preview").waitForExistence(timeout: 15))
+        XCTAssertTrue(item("share-image-send").waitForExistence(timeout: 5))
+        addScreenshotAttachment(named: "badge-collection-share-story-preview")
+
+        let date = app.switches["share-image-date"].firstMatch
+        XCTAssertTrue(date.waitForExistence(timeout: 5))
+        let previousDateValue = date.value as? String
+        tap("share-image-date", maxSwipes: 6)
+        XCTAssertNotEqual(date.value as? String, previousDateValue)
+        assertSharePreview(named: "badge-collection-share-story-date-preview")
+
+        let feed = app.buttons["Feed 4:5"].firstMatch
+        XCTAssertTrue(feed.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("share-image-format", maxSwipes: 6, direction: .down))
+        feed.tap()
+        assertSharePreview(named: "badge-collection-share-feed-date-preview")
+        closeSharePreview()
+    }
+
+    func testEarnedWorkoutBadgeDetailSharePreview() {
+        navigateToLife()
+        openCollection(from: "life-seasonal-missions")
+        tap("badge-collection-scope-workout")
+        tap("badge-collection-workout-filter-earned")
+        XCTAssertTrue(item("badge-collection-workout-filter-earned").isSelected)
+        tap("badge-collection-workout-item-milestone-running-distanceMeters-tier-1")
+        XCTAssertTrue(item("badge-collection-workout-detail").waitForExistence(timeout: 8))
+        addScreenshotAttachment(named: "badge-workout-earned-share-detail")
+        tap("badge-detail-share")
+        assertSharePreview(named: "badge-workout-earned-share-preview")
+        closeSharePreview()
+    }
+
+    func testEarnedSeasonalBadgeDetailSharePreview() {
+        navigateToLife()
+        openCollection(from: "life-seasonal-missions")
+        tap("badge-collection-scope-seasonal")
+        tap("seasonal-filter-earned")
+        tap("seasonal-badge-running-day")
+        XCTAssertTrue(item("seasonal-mission-detail").waitForExistence(timeout: 8))
+        addScreenshotAttachment(named: "badge-seasonal-earned-share-detail")
+        tap("badge-detail-share")
+        assertSharePreview(named: "badge-seasonal-earned-share-preview")
+        closeSharePreview()
     }
 }
