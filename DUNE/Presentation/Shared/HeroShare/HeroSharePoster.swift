@@ -99,6 +99,10 @@ struct HeroSharePoster: View {
             } else {
             primaryValue
             statusText
+            if snapshot.metric == .insight, showsEventTimes, let cutoff = snapshot.referenceTime {
+                Text("Through \(cutoff.formatted(date: .omitted, time: .shortened))")
+                    .font(.system(size: 10, weight: .medium))
+            }
             }
             if [.recovery, .tonightSleep, .workoutLoad, .bodyAge].contains(snapshot.metric) { statusText }
             if snapshot.metric == .insight {
@@ -192,29 +196,87 @@ struct HeroSharePoster: View {
     }
 
     private var clockDial: some View {
-        HStack(spacing: 18) {
+        let events: [HeroShareSnapshot.TimelineEvent] = {
+            if case .timeline(let events) = snapshot.evidence { return events.filter { !$0.isPlanned } }
+            return []
+        }()
+        return HStack(spacing: 18) {
             ZStack {
                 Circle().strokeBorder(ink.opacity(0.4), lineWidth: 1)
-                ForEach(0..<24, id: \.self) { hour in
-                    Capsule().fill(ink.opacity(hour.isMultiple(of: 6) ? 0.8 : 0.35))
-                        .frame(width: 1, height: hour.isMultiple(of: 6) ? 8 : 4)
-                        .offset(y: -50).rotationEffect(.degrees(Double(hour) * 15))
-                }
-                if showsEventTimes, let time = snapshot.referenceTime {
-                    Text(time, format: .dateTime.hour().minute())
-                        .font(.system(size: 16, weight: .bold, design: .rounded))
+                if showsEventTimes {
+                    ForEach(0..<96, id: \.self) { tick in
+                        Capsule().fill(ink.opacity(tick.isMultiple(of: 4) ? 0.8 : 0.35))
+                            .frame(width: 1, height: tick.isMultiple(of: 4) ? 6 : 3)
+                            .offset(y: -50).rotationEffect(.degrees(Double(tick) * 3.75))
+                    }
+                    ForEach(Array(events.enumerated()), id: \.offset) { index, event in
+                        if let time = event.time {
+                            let start = clockFraction(time)
+                            let duration = event.end.map { max(0, $0.timeIntervalSince(time)) } ?? 0
+                            let end = min(1, start + duration / 86_400)
+                            Circle().trim(from: start, to: max(min(1, start + 0.006), end))
+                                .stroke(eventColor(event, index: index), style: StrokeStyle(lineWidth: 5, lineCap: .round))
+                                .rotationEffect(.degrees(-90)).padding(10)
+                        }
+                    }
+                    if let time = snapshot.referenceTime {
+                        Capsule().fill(accent).frame(width: 3, height: 11)
+                            .offset(y: -47).rotationEffect(.degrees(clockFraction(time) * 360))
+                        Text(time, format: .dateTime.hour().minute())
+                            .font(.system(size: 16, weight: .bold, design: .rounded))
+                    }
+                    ForEach([0, 6, 12, 18], id: \.self) { hour in
+                        let angle = Double(hour) * .pi / 12 - .pi / 2
+                        Text(verbatim: String(format: "%02d", hour)).font(.system(size: 9, weight: .medium))
+                            .offset(x: 34 * cos(angle), y: 34 * sin(angle))
+                    }
+                } else {
+                    ForEach(Array(events.enumerated()), id: \.offset) { index, event in
+                        let count = max(events.count, 1)
+                        let start = Double(index) / Double(count)
+                        let end = Double(index + 1) / Double(count)
+                        Circle().trim(from: start + 0.006, to: end - 0.006)
+                            .stroke(eventColor(event, index: index), style: StrokeStyle(lineWidth: 6, lineCap: .round))
+                            .rotationEffect(.degrees(-90)).padding(7)
+                    }
+                    Text(snapshot.value.formatted()).font(.system(size: 29, weight: .bold, design: .rounded))
                 }
             }.frame(width: 112, height: 112)
             VStack(alignment: .leading, spacing: 5) {
                 Text(snapshot.value.formatted()).font(.system(size: 32, weight: .bold, design: .rounded))
                 Text("Records").font(.system(size: 13, weight: .medium))
+                if events.count == snapshot.value {
+                    let sleepCount = events.filter { $0.symbol == "bed.double.fill" }.count
+                    let workouts = events.filter { $0.symbol == "figure.run" }.count
+                    if sleepCount > 0 {
+                        Text(verbatim: "\(String(localized: "Sleep"))  \(sleepCount.formatted())")
+                            .font(.system(size: 12, weight: .semibold))
+                    }
+                    if workouts > 0 {
+                        Text(verbatim: "\(String(localized: "Workouts"))  \(workouts.formatted())")
+                            .font(.system(size: 12, weight: .semibold))
+                    }
+                }
             }
         }
     }
 
+    private func clockFraction(_ date: Date) -> Double {
+        let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+        return Double((parts.hour ?? 0) * 60 + (parts.minute ?? 0)) / 1440
+    }
+
+    private func eventColor(_ event: HeroShareSnapshot.TimelineEvent, index: Int) -> Color {
+        event.symbol == "bed.double.fill" ? theme.metricSleep : (index.isMultiple(of: 2) ? chartInk : theme.metricActivity)
+    }
+
     @ViewBuilder
     private var artwork: some View {
-        if let image = edition?.artwork(for: snapshot.metric.preset, scheme: scheme).poster {
+        if let asset = snapshot.insightLandscapeAsset {
+            Image(asset).resizable().scaledToFill()
+                .frame(width: size.width, height: isStory ? 300 : 200).clipped()
+                .mask { LinearGradient(colors: [.black, .black, .clear], startPoint: .top, endPoint: .bottom) }
+        } else if let image = edition?.artwork(for: snapshot.metric.preset, scheme: scheme).poster {
             Image(uiImage: image)
                 .resizable()
                 .scaledToFill()
@@ -433,7 +495,7 @@ struct HeroSharePoster: View {
                     if let duration = workout.durationSeconds {
                         Text(verbatim: (duration / 60).hoursMinutesFormatted)
                     }
-                    if showsEventTimes, let time = workout.end {
+                    if showsEventTimes, let time = workout.time {
                         Text(time, format: .dateTime.hour().minute())
                     }
                 }.font(.system(size: 10, weight: .medium))

@@ -264,8 +264,8 @@ struct HeroSharePreview: View {
                     var parts = [request.showsNames ? (event.privateName ?? event.title) : event.title]
                     if let seconds = event.durationSeconds { parts.append((seconds / 60).hoursMinutesFormatted) }
                     if request.showsSources, let source = event.source { parts.append(source) }
-                    if request.showsEventTimes, let end = event.end {
-                        parts.append(end.formatted(.dateTime.hour().minute().locale(request.locale)))
+                    if request.showsEventTimes, let start = event.time {
+                        parts.append(start.formatted(.dateTime.hour().minute().locale(request.locale)))
                     }
                     return parts.joined(separator: ", ")
                 }
@@ -294,6 +294,9 @@ struct HeroSharePreview: View {
             break
         }
         if request.showsEventTimes { details.append(String(localized: "Show event times")) }
+        if request.showsEventTimes, let referenceTime = snapshot.referenceTime {
+            details.append(referenceTime.formatted(.dateTime.hour().minute().locale(request.locale)))
+        }
         if request.showsNames { details.append(String(localized: "Show activity names")) }
         if request.showsSources { details.append(String(localized: "Show sources")) }
         if request.showsQR { details.append(String(localized: "Show app QR code")) }

@@ -18,6 +18,14 @@ extension HeroShareSnapshot {
     }
 
     static func todayInsight(_ snapshot: TodayInsightSnapshot) -> Self? {
+        guard var result = insightSnapshot(snapshot) else { return nil }
+        result.insightLandscapeAsset = snapshot.landscape.rawValue
+        result.referenceTime = !snapshot.historical && snapshot.cutoff.timeIntervalSinceReferenceDate.isFinite
+            ? snapshot.cutoff : nil
+        return result
+    }
+
+    private static func insightSnapshot(_ snapshot: TodayInsightSnapshot) -> Self? {
         guard snapshot.hasReading else { return nil }
         switch snapshot.focus {
         case .pending:
@@ -65,6 +73,7 @@ extension HeroShareSnapshot {
                 result.privateName = name.isEmpty ? nil : name
                 let source = workout.source?.trimmingCharacters(in: .whitespacesAndNewlines)
                 result.source = source?.isEmpty == false ? source : nil
+                result.insightWorkouts = activityWorkoutEvents([workout])
                 return result
             }
             guard let distance else { return nil }
@@ -76,6 +85,7 @@ extension HeroShareSnapshot {
             result.privateName = name.isEmpty ? nil : name
             let source = workout.source?.trimmingCharacters(in: .whitespacesAndNewlines)
             result.source = source?.isEmpty == false ? source : nil
+            result.insightWorkouts = activityWorkoutEvents([workout])
             return result
         case .activity(let activity):
             guard !snapshot.activityLoading else { return nil }
@@ -96,7 +106,9 @@ extension HeroShareSnapshot {
             guard let steps = activity.steps, steps.isFinite, (0...200_000).contains(steps) else { return nil }
             let count = Int(steps.rounded())
             var result = Self(metric: .insight, value: count, total: nil, date: snapshot.day,
-                        evidence: .none,
+                        evidence: .facts(activity.workouts.isEmpty ? [] : [
+                            Fact(title: String(localized: "Workouts"), value: activity.workouts.count.formatted())
+                        ]),
                         displayValue: count.formatted(), status: String(localized: "Steps"), isPartial: activity.partial)
             if !activity.workouts.isEmpty {
                 result.insightFacts = [Fact(title: String(localized: "Workouts"), value: activity.workouts.count.formatted())]
@@ -108,7 +120,8 @@ extension HeroShareSnapshot {
     }
 
     @MainActor
-    static func todayTimeline(_ timeline: TodayTimeline, day: Date, isPartial: Bool) -> Self? {
+    static func todayTimeline(_ timeline: TodayTimeline, day: Date, isPartial: Bool,
+                              now: Date? = nil, calendar: Calendar = .current) -> Self? {
         let hasSleepSession = timeline.timed.contains { if case .sleep = $0.record { return true }; return false }
         let rows = (timeline.timed + timeline.untimed).filter { row in
             switch row.record {
@@ -177,7 +190,9 @@ extension HeroShareSnapshot {
                     footerNote: rows.count > events.count
                         ? String(localized: "Showing \(events.count) of \(rows.count) timeline events") : nil,
                     isPartial: isPartial)
-        result.referenceTime = recorded.compactMap(\.time).max()
+        if let now, now.timeIntervalSinceReferenceDate.isFinite, calendar.isDate(day, inSameDayAs: now) {
+            result.referenceTime = now
+        }
         return result
     }
 

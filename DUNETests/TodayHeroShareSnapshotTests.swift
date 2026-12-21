@@ -49,6 +49,17 @@ struct TodayHeroShareSnapshotTests {
         #expect(HeroShareSnapshot.todayInsight(insight(.activity(zero), loading: true)) == nil)
     }
 
+    @Test("Steps-only insight still carries observed workout rows and landscape")
+    func stepsWithUntimedWorkouts() {
+        let workout = TodayInsight.Workout(id: "workout", title: "Recorded Run", start: day,
+                                           end: nil, duration: nil, distance: nil, source: nil)
+        let activity = TodayInsight.Activity(workouts: [workout], steps: 400, totalDuration: nil, partial: true)
+        let result = HeroShareSnapshot.todayInsight(insight(.activity(activity)))
+        #expect(result?.insightWorkouts.count == 1)
+        #expect(result?.insightLandscapeAsset == TodayInsightLandscape.morning.rawValue)
+        #expect(result?.evidence == .facts([.init(title: String(localized: "Workouts"), value: "1")]))
+    }
+
     @Test("Activity duration keeps observed steps and workout count")
     func activityBreakdown() {
         let workout = TodayInsight.Workout(id: "private-id", title: "Private Run", start: day,

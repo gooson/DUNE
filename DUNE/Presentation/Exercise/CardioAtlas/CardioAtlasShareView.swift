@@ -383,7 +383,8 @@ struct CardioAtlasShareCard: View {
     }
 
     private var averagePace: String? {
-        guard let meters = session.distanceMeters, meters.isFinite, meters > 0,
+        guard [.running, .walking, .hiking].contains(session.activityType),
+              let meters = session.distanceMeters, meters.isFinite, meters > 0,
               session.duration.isFinite, session.duration > 0 else { return nil }
         let seconds = session.duration / (meters / 1000)
         guard seconds.isFinite, (1...86_400).contains(seconds) else { return nil }
@@ -398,7 +399,7 @@ struct CardioAtlasShareCard: View {
                 if showsDate {
                     Text(session.date, format: .dateTime.year().month(.abbreviated).day())
                         .font(.caption)
-                        .foregroundStyle(DS.Color.textSecondary)
+                        .foregroundStyle(posterStyle.ink.opacity(0.74))
                 }
             }
 
@@ -410,7 +411,7 @@ struct CardioAtlasShareCard: View {
             if style == .paceRibbon {
                 Label(style.title, systemImage: style.symbol)
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(DS.Color.textSecondary)
+                    .foregroundStyle(posterStyle.ink.opacity(0.74))
             }
 
             if style == .signature {
@@ -427,26 +428,26 @@ struct CardioAtlasShareCard: View {
             } else if snapshotUnavailable {
                 Label("Map could not be loaded", systemImage: "wifi.exclamationmark")
                     .font(.caption)
-                    .foregroundStyle(DS.Color.textSecondary)
+                    .foregroundStyle(posterStyle.ink.opacity(0.74))
                     .frame(maxWidth: .infinity, minHeight: 100)
                     .background(DS.Color.surfacePrimary, in: RoundedRectangle(cornerRadius: DS.Radius.sm))
             } else if locationStatus != .excluded, let message = locationStatus.message {
                 Text(message)
                     .font(.caption)
-                    .foregroundStyle(DS.Color.textSecondary)
+                    .foregroundStyle(posterStyle.ink.opacity(0.74))
                     .frame(maxWidth: .infinity, minHeight: 100)
                     .background(DS.Color.surfacePrimary, in: RoundedRectangle(cornerRadius: DS.Radius.sm))
             }
             if mapImage != nil {
                 Text("Map data © Apple")
                     .font(.caption2)
-                    .foregroundStyle(DS.Color.textSecondary)
+                    .foregroundStyle(posterStyle.ink.opacity(0.74))
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
             if (mapImage != nil || style == .signature), let message = locationStatus.message {
                 Text(message)
                     .font(.caption)
-                    .foregroundStyle(DS.Color.textSecondary)
+                    .foregroundStyle(posterStyle.ink.opacity(0.74))
             }
 
             HStack(alignment: .firstTextBaseline) {
@@ -457,13 +458,13 @@ struct CardioAtlasShareCard: View {
                         .lineLimit(1)
                     Text(distance == nil ? "Duration" : "Distance")
                         .font(.caption)
-                        .foregroundStyle(DS.Color.textSecondary)
+                        .foregroundStyle(posterStyle.ink.opacity(0.74))
                 }
                 Spacer()
                 if distance != nil {
                     VStack(alignment: .trailing, spacing: DS.Spacing.xs) {
                         Text(duration).font(.title3.weight(.medium))
-                        Text("Duration").font(.caption).foregroundStyle(DS.Color.textSecondary)
+                        Text("Duration").font(.caption).foregroundStyle(posterStyle.ink.opacity(0.74))
                     }
                 }
             }

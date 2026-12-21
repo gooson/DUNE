@@ -114,6 +114,7 @@ struct HeroShareSnapshot: Equatable, Sendable {
     var insightFacts: [Fact] = []
     /// Actual workouts in the activity insight, in source display order. No record objects leave this boundary.
     var insightWorkouts: [TimelineEvent] = []
+    var insightLandscapeAsset: String? = nil
     var privateName: String? = nil
     var source: String? = nil
     var componentScores: [ComponentScore] = []
@@ -123,6 +124,7 @@ struct HeroShareSnapshot: Equatable, Sendable {
     var referenceTime: Date? = nil
 
     var hasEventTimes: Bool {
+        if metric == .insight, referenceTime != nil { return true }
         if insightWorkouts.contains(where: { $0.time != nil || $0.end != nil }) { return true }
         guard case .timeline(let events) = evidence else { return false }
         return events.contains { $0.time != nil }
