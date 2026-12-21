@@ -220,6 +220,13 @@ private struct SettingsHome: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.tabSettingsActions) private var tabSettingsActions
 
+    private var diagnosticsBadge: Text {
+        #if DEBUG
+        if !SiriDiagnosticGate.usesSimulatorFixture { return Text("DEBUG") }
+        #endif
+        return Text("TestFlight")
+    }
+
     var body: some View {
         ScrollView {
             VStack(spacing: DS.Spacing.md) {
@@ -270,7 +277,7 @@ private struct SettingsHome: View {
                         Divider()
                         HStack(spacing: DS.Spacing.sm) {
                             menuRow(.diagnostics, id: "diagnostics", title: "Diagnostics", subtitle: "Voice and notification test", symbol: "waveform")
-                            Text("TestFlight")
+                            diagnosticsBadge
                                 .font(.caption2.weight(.semibold))
                                 .foregroundStyle(theme.accentColor)
                                 .padding(.horizontal, DS.Spacing.xs)

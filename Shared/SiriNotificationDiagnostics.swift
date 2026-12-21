@@ -2,24 +2,25 @@ import Foundation
 import StoreKit
 import UserNotifications
 
-/// Only a verified sandbox transaction enables diagnostics on installed apps.
+/// Development builds and verified TestFlight sandbox installs can use diagnostics.
 enum SiriDiagnosticGate {
     static func allows(
-        verifiedSandbox: Bool, bundleMatches: Bool, debugBuild: Bool,
-        simulator: Bool, arguments: [String]
+        verifiedSandbox: Bool, bundleMatches: Bool, debugBuild: Bool
     ) -> Bool {
-        if debugBuild { return simulator && arguments.contains("--uitesting-siri-diagnostics") }
-        return verifiedSandbox && bundleMatches
+        debugBuild || (verifiedSandbox && bundleMatches)
+    }
+
+    static var usesSimulatorFixture: Bool {
+        #if DEBUG && targetEnvironment(simulator)
+        return ProcessInfo.processInfo.arguments.contains("--uitesting-siri-diagnostics")
+        #else
+        return false
+        #endif
     }
 
     static func isAvailable() async -> Bool {
         #if DEBUG
-        #if targetEnvironment(simulator)
-        return allows(verifiedSandbox: false, bundleMatches: false, debugBuild: true,
-                      simulator: true, arguments: ProcessInfo.processInfo.arguments)
-        #else
-        return false
-        #endif
+        return allows(verifiedSandbox: false, bundleMatches: false, debugBuild: true)
         #else
         do {
             guard case .verified(let transaction) = try await AppTransaction.shared else { return false }
@@ -32,7 +33,7 @@ enum SiriDiagnosticGate {
             #endif
             return allows(verifiedSandbox: transaction.environment == .sandbox,
                           bundleMatches: bundleIDs.contains(transaction.bundleID),
-                          debugBuild: false, simulator: false, arguments: [])
+                          debugBuild: false)
         } catch {
             // Missing or unverifiable installation evidence must close the gate.
             return false
