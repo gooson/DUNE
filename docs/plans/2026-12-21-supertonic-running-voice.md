@@ -1,7 +1,7 @@
 ---
 topic: supertonic-running-voice
 date: 2026-12-21
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - docs/solutions/architecture/2026-10-25-watch-running-feedback.md
@@ -12,7 +12,7 @@ related_solutions:
 
 ## Context and requirements
 
-DUNE already schedules Watch running cues and can route split cues to an iPhone playing headphone audio. Use locally generated Supertonic 3 Korean recordings for that path, with four built-in voices (M1, M5, F1, F5) and F5 as the default for new and existing settings. Make the voice selectable and previewable in the running feedback settings. Keep interval, duration, pace alerts, volume, interruption, and non-Korean language behavior consistent. Display an AI-generated voice disclosure. The app uses pre-generated clips and needs no model or network during a workout.
+DUNE already schedules Watch running cues and can route split cues to an iPhone playing headphone audio. Use locally generated Supertonic 3 Korean recordings for that path, with four built-in voices (M1, M5, F1, F5) and F5 as the default for new and existing settings. Make the voice selectable and previewable in the phone Workout Settings and Watch running feedback settings. The approved chooser shows Arin (F5, default), Seoha (F1), Ian (M1), and Taeo (M5), with independent selection and playback controls. Synchronize the preference across paired phone and Watch with backward-compatible stored IDs. Keep interval, duration, pace alerts, volume, interruption, and non-Korean language behavior consistent. Display an AI-generated voice disclosure. The app uses pre-generated clips and needs no model or network during a workout.
 
 ## Approach
 
@@ -35,7 +35,7 @@ Store each voice as a binary sequence of individually encoded M4A files and a sm
 | DUNE/project.yml | Shared code and folder resources in iPhone and Watch targets |
 | DUNEWatch/Managers/RunningFeedbackSettings.swift, RunningVoiceFeedback.swift, WatchRunningVoiceSpeaker.swift, WorkoutManager.swift | Persist F5 default, construct typed recording, preview, routing |
 | DUNE/Domain/Models/WatchConnectivityModels.swift, DUNE/Data/WatchConnectivity/WatchSessionManager.swift | Optional recording transport and same voice on phone |
-| DUNEWatch/Views/Cardio/RunningFeedbackSettingsView.swift, localized catalogs | Selector, preview, disclosure |
+| Phone Settings, Siri Diagnostics, DUNEWatch/Views/Cardio/RunningFeedbackSettingsView.swift, localized catalogs | Named chooser, local preview, disclosure and persistent selection |
 | DUNEWatchTests, DUNETests, DUNEWatchUITests | Unit, resource and focused UI verification |
 | docs/design/layout-map/watch-running-feedback.md, Watch actual design map | Updated setting layout and actual capture |
 
@@ -44,7 +44,7 @@ Store each voice as a binary sequence of individually encoded M4A files and a sm
 1. Generate all supported clips for each of the four voices with Supertonic 3, validate coverage and AAC index ranges, record measured sizes and license.
 2. Implement the typed recording and playback path with route, cancellation, failure and legacy compatibility cases; run targeted Watch feedback/recording and iPhone connectivity tests.
 3. Add native Watch voice selection/preview and translated disclosure; verify new/default, four choices, persistence, preview behavior and actual C17/C18 screens using the worktree-owned Watch simulator.
-4. Build iPhone and Watch, check string catalog format and manual extraction, review diff, resolve significant findings, update solution and capture evidence; ship only verified head.
+4. Build iPhone and Watch, check string catalog format and manual extraction, review diff, resolve significant findings and update the solution. The physical iPad playback and earlier settings tests passed. Following the chooser redesign, the user explicitly waived further device/UI verification and fresh captures.
 
 ## Risks and edge cases
 
@@ -55,4 +55,4 @@ Store each voice as a binary sequence of individually encoded M4A files and a sm
 
 ## Release
 
-User-visible running-voice improvement qualifies for an update note; actual Watch settings captures and the voice-selection path serve as release evidence.
+User-visible running-voice improvement qualifies for an update note; the physical iPad playback evidence and approved voice-selection layout support the announcement. New actual captures and physical paired/locked-device checks remain pending.
