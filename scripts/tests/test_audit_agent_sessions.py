@@ -434,6 +434,124 @@ class AuditAgentSessionsTests(unittest.TestCase):
                          (2, 1, 44))
         self.assertNotIn("private-command", json.dumps(workflow))
 
+    def test_structured_approval_observations_deduplicate_and_report_only_aggregates(self):
+        when = "2026-10-05T00:00:00Z"
+        parent_path = self.codex / "sessions/parent.jsonl"
+        write_lines(parent_path, [
+            codex_event(when, "session_meta", {"id": "parent", "cwd": "/work/DUNE"}),
+            codex_event(when, "turn_context", {"turn_id": "other-origin", "cwd": "/work/DUNE"}),
+            codex_event(when, "turn_context", {"turn_id": "origin", "cwd": "/work/DUNE"}),
+        ])
+        action = {"tool": "exec_command", "command": ["/bin/zsh", "-lc", "git ls-remote --heads origin refs/heads/private-branch"],
+                  "cwd": "/private-action-directory", "sandbox_permissions": "require_escalated",
+                  "justification": "private-justification"}
+        def message(texts):
+            return {"type": "message", "role": "user", "content": [
+                {"type": "input_text", "text": text} for text in texts]}
+        def request(action, split=True):
+            value = json.dumps(action)
+            texts = ["untrusted prompt", ">>> APPROVAL REQUEST START", "Context",
+                     "Planned action JSON:", value, ">>> APPROVAL REQUEST END"]
+            return message(texts if split else ["\n".join(texts)])
+        cases = [
+            ("first", "origin", [request(action)]),
+            ("repeat", "origin", [request({**action, "justification": "other-private"}, False)]),
+            ("different", "origin", [request({**action, "cwd": "/different-private-directory"})]),
+            ("different-parent", "other-origin", [request(action)]),
+            ("unparsed", "origin", [message([">>> APPROVAL REQUEST START", "truncated"])]),
+            ("conflicting", "origin", [request(action), request({**action, "tty": True})]),
+            ("missing", "origin", []),
+            ("unlinked", "absent-parent", [request(action)]),
+            ("mcp", "origin", [request({"tool": "mcp_tool_call", "server": "private-server",
+                "tool_name": "private-tool", "arguments": {"token": "private-token"}})]),
+        ]
+        events = [codex_event(when, "session_meta", {"id": "review"})]
+        for index, (turn, origin, messages) in enumerate(cases):
+            time = f"2026-10-05T00:00:{index:02}Z"
+            events.append(codex_event(time, "event_msg", {"type": "task_started", "turn_id": turn,
+                "turn_attribution": {"turn_trigger": "guardian_review", "parent_turn_id": origin}}))
+            events.extend(codex_event(time, "response_item", item) for item in messages)
+            events.extend([
+                codex_event(time, "token_usage_record", {"turn_id": turn, "response_id": f"r-{index}",
+                    "usage": {"input_tokens": 20, "cached_input_tokens": 15, "output_tokens": 2}}),
+                codex_event(time, "event_msg", {"type": "task_complete", "turn_id": turn}),
+            ])
+        write_lines(self.codex / "sessions/review.jsonl", events)
+        write_lines(self.codex / "archived_sessions/review.jsonl", events)
+        workflow = self.audit()["workflow"]
+        project = workflow["approval_requests_by_project"]["DUNE"]
+        self.assertEqual(project["review_turns_observed"], 8)
+        self.assertEqual(project["requests_observed"], 7)
+        self.assertEqual(project["parsed_requests"], 5)
+        self.assertEqual(project["unparsed_requests"], 1)
+        self.assertEqual(project["conflicting_requests"], 1)
+        self.assertEqual(project["missing_requests"], 1)
+        self.assertEqual(project["repeat_candidate_requests"], 1)
+        self.assertEqual(project["review_fresh_tokens"], 56)
+        self.assertEqual(project["parsed_review_fresh_tokens"], 35)
+        self.assertEqual(project["repeat_candidate_review_fresh_tokens"], 7)
+        self.assertEqual(project["review_turns_with_incomplete_usage"], 0)
+        self.assertEqual(project["categories"], {"exec_git_remote_read": 4, "mcp_tool_call": 1})
+        self.assertEqual(project["category_review_fresh_tokens"], {"exec_git_remote_read": 28, "mcp_tool_call": 7})
+        self.assertEqual(project["repeat_candidate_categories"], {"exec_git_remote_read": 1})
+        self.assertEqual(workflow["approval_requests_by_project"]["unknown"]["unlinked_review_turns"], 1)
+        self.assertEqual(workflow["approval_request_coverage"]["review_fresh_tokens"], 63)
+        self.assertEqual(len(workflow["approval_requests_by_parent"]), 2)
+        self.assertEqual(workflow["approval_requests_by_parent"][0]["parent_turn_id"], "origin")
+        rendered = json.dumps(workflow)
+        for sensitive in ("git ls-remote", "private-branch", "private-action-directory", "private-justification", "require_escalated",
+                          "private-server", "private-tool", "private-token", "untrusted prompt"):
+            self.assertNotIn(sensitive, rendered)
+
+    def test_approval_observation_requires_complete_structured_action_and_conservative_command_shape(self):
+        def observe(value):
+            return audit_module.approval_observation({"type": "message", "role": "user", "content": [
+                {"text": ">>> APPROVAL REQUEST START\n" + value + "\n>>> APPROVAL REQUEST END"}]})
+        for command in ("git status --short; pwd", "git status $(secret)", "git status > file", "git push",
+                        "git ls-remote origin && git push"):
+            self.assertEqual(observe(json.dumps({"tool": "exec_command", "command": ["/bin/zsh", "-lc", command]}))[2],
+                             "exec_git")
+        for command, category in (("git ls-remote --heads origin", "exec_git_remote_read"),
+                                  ("xcrun simctl list", "exec_xcode_simulator"),
+                                  ("python3 scripts/example.py", "exec_script"),
+                                  ("scripts/test-unit.sh --help", "exec_script"),
+                                  ("github status", "exec_other")):
+            self.assertEqual(observe(json.dumps({"tool": "exec_command", "command": ["/bin/zsh", "-lc", command]}))[2],
+                             category)
+        self.assertEqual(observe('{"tool":"exec_command","command":["git","status"]}')[2], "exec_simple_read_candidate")
+        self.assertEqual(observe('{"tool":"secret-tool","value":"secret"}')[2], "other_tool")
+        for value in ('{"tool":"exec_command"}', '{"tool":"exec_command","command":null}',
+                      '{"tool":"exec_command","tool":"other","command":["git"]}', '{"tool":"other","value":NaN}'):
+            self.assertEqual(observe(value), ("unparsed", None, None))
+
+    def test_approval_window_boundary_retains_outside_request_and_partial_usage_without_repeat(self):
+        before, when = "2026-09-30T23:59:59Z", "2026-10-01T00:00:00Z"
+        write_lines(self.codex / "sessions/parent.jsonl", [
+            codex_event(before, "session_meta", {"id": "parent", "cwd": "/work/DUNE"}),
+            codex_event(before, "turn_context", {"turn_id": "origin", "cwd": "/work/DUNE"}),
+        ])
+        def started(turn):
+            return {"type": "task_started", "turn_id": turn, "turn_attribution": {
+                "turn_trigger": "guardian_review", "parent_turn_id": "origin"}}
+        request = {"type": "message", "role": "user", "content": [{"text":
+            '>>> APPROVAL REQUEST START\n{"tool":"exec_command","command":["git","status"]}\n>>> APPROVAL REQUEST END'}]}
+        write_lines(self.codex / "sessions/review.jsonl", [
+            codex_event(before, "session_meta", {"id": "review"}),
+            codex_event(before, "event_msg", started("old")),
+            codex_event(before, "response_item", request),
+            codex_event(when, "token_usage_record", {"turn_id": "old", "response_id": "old-r", "usage": {"input_tokens": 9}}),
+            codex_event(when, "event_msg", {"type": "task_complete", "turn_id": "old"}),
+            codex_event(when, "event_msg", started("new")),
+            codex_event(when, "response_item", request),
+            codex_event(when, "event_msg", {"type": "task_complete", "turn_id": "new"}),
+        ])
+        counts = self.audit()["workflow"]["approval_request_coverage"]
+        self.assertEqual((counts["requests_observed"], counts["outside_window_requests"], counts["parsed_requests"]),
+                         (1, 1, 1))
+        self.assertEqual(counts["repeat_candidate_requests"], 0)
+        self.assertEqual(counts["review_turns_with_incomplete_usage"], 2)
+        self.assertEqual(counts["review_fresh_tokens"], 9)
+
     def test_legacy_deltas_use_prewindow_baseline_and_ignore_repeats(self):
         def counter(time, value):
             return codex_event(time, "event_msg", {"type": "token_count", "info": {
@@ -661,6 +779,26 @@ class AuditAgentSessionsTests(unittest.TestCase):
         with target.open("wb") as output:
             subprocess.run(["zstd", "-q", "-c", str(source)], check=True, stdout=output)
         self.assertEqual(self.audit()["tokens"]["total"], 5)
+
+    def test_compressed_jsonl_node_fallback_when_zstd_cli_is_unavailable(self):
+        node = shutil.which("node")
+        if not node or subprocess.run([node, "-e", "process.exit(typeof require('node:zlib').zstdCompressSync "
+                                       "=== 'function' ? 0 : 1)"], check=False).returncode:
+            self.skipTest("Node Zstandard support unavailable")
+        source = self.root / "compressed.jsonl"
+        write_lines(source, [codex_event("2026-10-02T00:00:00Z", "token_usage_record", {
+            "response_id": "compressed", "usage": {"input_tokens": 3, "output_tokens": 2}})])
+        target = self.codex / "sessions" / "compressed.jsonl.zst"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run([node, "-e", "const fs = require('node:fs'); const zlib = require('node:zlib');"
+                        "fs.writeFileSync(process.argv[2], zlib.zstdCompressSync(fs.readFileSync(process.argv[1])));",
+                        str(source), str(target)], check=True)
+        with mock.patch.object(audit_module.shutil, "which", side_effect=lambda binary: node if binary == "node" else None):
+            self.assertEqual(self.audit()["tokens"]["total"], 5)
+            target.write_bytes(b"malformed")
+            report = self.audit()
+        self.assertEqual(report["coverage"]["files_scanned"], 0)
+        self.assertEqual(len(report["coverage"]["read_errors"]), 1)
 
 
 if __name__ == "__main__":

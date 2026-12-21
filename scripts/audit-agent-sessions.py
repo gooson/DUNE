@@ -16,6 +16,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -37,6 +38,13 @@ WRAPPED_PROCESS_WAIT = re.compile(
     r"(?:\)|\s*;\s*text\(\1(?:\.output)?\))?\s*;?\s*"
 )
 ESCALATION_SIGNAL = re.compile(r"""(?<![\w.])sandbox_permissions["']?\s*:\s*["']require_escalated["']""")
+APPROVAL_START = ">>> APPROVAL REQUEST START"
+APPROVAL_END = ">>> APPROVAL REQUEST END"
+SIMPLE_READ_COMMAND = re.compile(
+    r"(?:git status(?: --short| --porcelain(?:=v1)?| -sb)?|git diff --check|"
+    r"git rev-parse(?: --show-toplevel| --abbrev-ref HEAD| HEAD)|pwd)"
+)
+GIT_REMOTE_READ_COMMAND = re.compile(r"git ls-remote(?: [A-Za-z0-9_./:@%+=,-]+)*")
 
 
 def timestamp(value: Any) -> datetime | None:
@@ -139,7 +147,20 @@ def codex_role(payload: dict[str, Any]) -> str:
 
 def jsonl_lines(path: Path) -> Iterator[tuple[int, str]]:
     if path.suffix == ".zst":
-        process = subprocess.Popen(["zstd", "-dc", "--", str(path)], stdout=subprocess.PIPE,
+        zstd = shutil.which("zstd")
+        node = shutil.which("node") if zstd is None else None
+        if zstd:
+            command = [zstd, "-dc", "--", str(path)]
+        elif node:
+            command = [node, "-e", "const fs = require('node:fs');"
+                       "const zlib = require('node:zlib');"
+                       "const {pipeline} = require('node:stream');"
+                       "pipeline(fs.createReadStream(process.argv[1]), zlib.createZstdDecompress(),"
+                       "process.stdout, error => { if (error) process.exitCode = 1; });",
+                       str(path)]
+        else:
+            raise OSError("compressed session needs zstd or Node with Zstandard support")
+        process = subprocess.Popen(command, stdout=subprocess.PIPE,
                                    stderr=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace")
         assert process.stdout is not None
         try:
@@ -147,7 +168,7 @@ def jsonl_lines(path: Path) -> Iterator[tuple[int, str]]:
         finally:
             process.stdout.close()
         if process.wait() != 0:
-            raise OSError("zstd failed to read compressed session")
+            raise OSError("compressed session decompression failed (zstd or Node Zstandard support required)")
     else:
         with path.open(encoding="utf-8", errors="replace") as source:
             yield from enumerate(source, 1)
@@ -232,6 +253,100 @@ def wait_observation(value: Any, target: tuple[str, str]) -> tuple[str, bytes | 
     return "running", hashlib.sha256(rest.encode("utf-8")).digest()
 
 
+def unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON key")
+        result[key] = value
+    return result
+
+
+def approval_command_category(command: list[str]) -> str:
+    if (len(command) == 3 and command[0] in {"/bin/zsh", "/bin/bash", "/bin/sh", "zsh", "bash", "sh"}
+            and command[1] in {"-lc", "-c"}):
+        exact_command = command[2]
+        first_word = re.match(r"\s*([^\s;&|<>]+)(?=\s|[;&|<>]|$)", exact_command)
+        executable = first_word[1] if first_word else ""
+    else:
+        executable = command[0]
+        exact_command = " ".join(command) if all(re.fullmatch(r"[A-Za-z0-9_./:@%+=,-]+", arg) for arg in command) else ""
+    if SIMPLE_READ_COMMAND.fullmatch(exact_command):
+        return "exec_simple_read_candidate"
+    if GIT_REMOTE_READ_COMMAND.fullmatch(exact_command):
+        return "exec_git_remote_read"
+    name = Path(executable).name
+    if name == "git":
+        return "exec_git"
+    if name in {"xcodebuild", "xcrun", "xcodegen", "simctl", "devicectl"}:
+        return "exec_xcode_simulator"
+    if (name in {"python", "python3", "bash", "sh", "zsh", "ruby", "swift", "node"}
+            or executable.startswith(("scripts/", "./scripts/"))):
+        return "exec_script"
+    return "exec_other"
+
+
+def approval_observation(payload: dict[str, Any]) -> tuple[str, bytes | None, str | None] | None:
+    if payload.get("type") != "message" or payload.get("role") != "user":
+        return None
+    content = payload.get("content")
+    if not isinstance(content, list):
+        return None
+    body = "\n".join(block["text"] for block in content if isinstance(block, dict)
+                     and isinstance(block.get("text"), str))
+    if APPROVAL_START not in body and APPROVAL_END not in body:
+        return None
+    if body.count(APPROVAL_START) > 1 or body.count(APPROVAL_END) > 1:
+        return "conflict", None, None
+    before, start_marker, remainder = body.partition(APPROVAL_START)
+    region, end_marker, _ = remainder.partition(APPROVAL_END)
+    if not start_marker or not end_marker or APPROVAL_END in before:
+        return "unparsed", None, None
+    label = "Planned action JSON:"
+    if region.count(label) > 1:
+        return "conflict", None, None
+    if label in region:
+        candidate = region.partition(label)[2].strip()
+    else:
+        json_start = re.search(r"(?m)^\s*\{", region)
+        candidate = region[json_start.start():].strip() if json_start else ""
+    try:
+        action = json.loads(candidate, object_pairs_hook=unique_json_object)
+        if not isinstance(action, dict) or not identifier(action.get("tool")) or len(action) < 2:
+            return "unparsed", None, None
+        tool = action["tool"]
+        if tool == "exec_command":
+            command = action.get("command")
+            if not isinstance(command, list) or not command or not all(isinstance(arg, str) for arg in command):
+                return "unparsed", None, None
+            category = approval_command_category(command)
+        elif tool == "mcp_tool_call":
+            if not identifier(action.get("server")) or not identifier(action.get("tool_name")) or "arguments" not in action:
+                return "unparsed", None, None
+            category = "mcp_tool_call"
+        else:
+            category = tool if tool in {"apply_patch", "write_stdin"} else "other_tool"
+        # Compare the whole structured action (including its environment and requested scope).
+        # The explanatory justification does not influence execution. The digest is transient.
+        comparable = {key: value for key, value in action.items() if key != "justification"}
+        if len(comparable) < 2:
+            return "unparsed", None, None
+        encoded = json.dumps(comparable, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    except (ValueError, RecursionError):
+        return "unparsed", None, None
+    return "parsed", hashlib.sha256(encoded.encode("utf-8")).digest(), category
+
+
+def approval_metrics() -> dict[str, Any]:
+    return {"review_turns_observed": 0, "requests_observed": 0, "parsed_requests": 0,
+            "unparsed_requests": 0, "conflicting_requests": 0, "missing_requests": 0,
+            "outside_window_requests": 0, "unlinked_review_turns": 0, "conflicting_parent_links": 0,
+            "repeat_candidate_requests": 0, "review_turns_with_usage": 0,
+            "review_turns_with_incomplete_usage": 0, "review_fresh_tokens": 0, "parsed_review_fresh_tokens": 0,
+            "repeat_candidate_review_fresh_tokens": 0, "categories": Counter(),
+            "category_review_fresh_tokens": Counter(), "repeat_candidate_categories": Counter()}
+
+
 def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -> dict[str, Any]:
     paths = [("codex", p) for folder in (codex_root / "sessions", codex_root / "archived_sessions")
              if folder.exists() for p in folder.rglob("*.jsonl*") if p.name.endswith((".jsonl", ".jsonl.zst"))]
@@ -244,7 +359,8 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                                 "usage_without_supported_fields": 0, "usage_missing_response_id": 0,
                                 "modern_usage_records": 0, "legacy_usage_records": 0,
                                 "claude_usage_messages": 0, "codex_foreign_session_meta": 0,
-                                "codex_inherited_events": 0, "codex_foreign_usage_records": 0}
+                                "codex_inherited_events": 0, "codex_foreign_usage_records": 0,
+                                "untimed_approval_request_messages": 0, "approval_request_messages_without_turn": 0}
     rows: list[dict[str, Any]] = []
     observed_spans: dict[tuple[str, str], tuple[datetime, datetime]] = {}
     last_task_events: dict[str, tuple[datetime, int, str]] = {}
@@ -269,6 +385,9 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
     review_terminals: dict[tuple[str, str], datetime] = {}
     guardian_usage_outside: set[tuple[str, str]] = set()
     guardian_usage: dict[tuple[str, str], dict[str, int]] = {}
+    approval_starts: dict[tuple[str, str], datetime] = {}
+    approval_parent_links: dict[tuple[str, str], set[str]] = defaultdict(set)
+    approval_observations: dict[tuple[str, str], dict[tuple[str, bytes | None, str | None], datetime]] = defaultdict(dict)
     subagent_links: set[tuple[str, str]] = set()
     evidence_gaps_by_session: dict[str, Counter[str]] = defaultdict(Counter)
     unattributed_evidence_gaps: Counter[str] = Counter()
@@ -342,6 +461,9 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                         file_evidence_gaps["untimed_usage"] += 1
                     if kind == "event_msg" and payload.get("type") in ("task_started", "task_complete", "turn_aborted"):
                         file_evidence_gaps["untimed_task_events"] += 1
+                    if (provider == "codex" and kind == "response_item" and row["role"] == "guardian"
+                            and approval_observation(payload) is not None):
+                        coverage["untimed_approval_request_messages"] += 1
                     continue
                 current = in_window(when, start, end)
                 first_observed = min(first_observed, when) if first_observed is not None else when
@@ -422,6 +544,11 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                                 row["role"] = "guardian"
                                 parent_turn = identifier(attribution.get("parent_turn_id"))
                                 review_turn = identifier(payload.get("turn_id"))
+                                if review_turn:
+                                    review_key = (row["session_id"], review_turn)
+                                    approval_starts[review_key] = min(when, approval_starts.get(review_key, when))
+                                    if parent_turn:
+                                        approval_parent_links[review_key].add(parent_turn)
                                 if parent_turn and review_turn:
                                     review_key = (row["session_id"], review_turn)
                                     guardian_parents[review_key] = parent_turn
@@ -445,6 +572,15 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                         if identity not in seen_events:
                             seen_events.add(identity)
                             row["events"]["compacted"] += 1
+                    elif (kind == "response_item" and payload.get("type") == "message" and row["role"] == "guardian"):
+                        observation = approval_observation(payload)
+                        if observation is not None:
+                            if current_turn == "unknown":
+                                coverage["approval_request_messages_without_turn"] += int(current)
+                            else:
+                                review = (row["session_id"], current_turn)
+                                observed = approval_observations[review]
+                                observed[observation] = min(when, observed.get(observation, when))
                     elif kind == "response_item" and current:
                         subtype = payload.get("type")
                         if subtype in ("function_call", "custom_tool_call"):
@@ -702,6 +838,64 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                 or not in_window(guardian_starts[review], start, end) or not in_window(terminal, start, end)
                 or evidence_gaps_by_session.get(review[0])):
             parents_with_incomplete_reviews.add(parent[0])
+    approval_by_parent: dict[tuple[str, str], dict[str, Any]] = {}
+    approval_by_project: dict[str, dict[str, Any]] = defaultdict(approval_metrics)
+    approval_coverage = approval_metrics()
+    seen_actions_by_parent: dict[tuple[str, str], set[bytes]] = defaultdict(set)
+    review_keys = approval_starts.keys() | approval_observations.keys() | guardian_usage.keys()
+    for review in sorted(review_keys, key=lambda key: (min(approval_observations.get(key, {}).values(), default=end), key)):
+        observations = approval_observations.get(review, {})
+        observed_in_window = any(in_window(when, start, end) for when in observations.values())
+        if not observed_in_window and not in_window(approval_starts.get(review), start, end) and review not in guardian_usage:
+            continue
+        links = approval_parent_links.get(review, set())
+        parent_turn = next(iter(links)) if len(links) == 1 else None
+        parent = turn_projects.get(parent_turn) if parent_turn else None
+        project = parent[1] if parent else "unknown"
+        buckets = [approval_coverage, approval_by_project[project]]
+        parent_key = None
+        if parent and parent_turn:
+            parent_key = (parent[0], parent_turn)
+            buckets.append(approval_by_parent.setdefault(parent_key, {
+                "parent_session_id": parent[0], "parent_turn_id": parent_turn, "project": project, **approval_metrics(),
+            }))
+        status = "missing"
+        repeat = False
+        category = None
+        if observed_in_window:
+            if len(observations) != 1 or any(item[0] == "conflict" for item in observations):
+                status = "conflicting"
+            else:
+                status, digest, category = next(iter(observations))
+                if parent_key and status == "parsed" and digest is not None:
+                    actions = seen_actions_by_parent[parent_key]
+                    repeat = digest in actions
+                    actions.add(digest)
+        elif observations:
+            status = "outside_window"
+        usage = guardian_usage.get(review)
+        fresh = max(0, usage["input"] - usage["cached"]) + usage["output"] if usage else 0
+        incomplete = (usage is None or review in guardian_usage_outside
+                      or not in_window(approval_starts.get(review), start, end)
+                      or not in_window(review_terminals.get(review), start, end)
+                      or bool(evidence_gaps_by_session.get(review[0])))
+        for bucket in buckets:
+            bucket["review_turns_observed"] += 1
+            bucket["requests_observed"] += int(observed_in_window)
+            bucket[f"{status}_requests"] += 1
+            bucket["unlinked_review_turns"] += int(parent is None)
+            bucket["conflicting_parent_links"] += int(len(links) > 1)
+            bucket["repeat_candidate_requests"] += int(repeat)
+            bucket["review_turns_with_usage"] += int(usage is not None)
+            bucket["review_turns_with_incomplete_usage"] += int(incomplete)
+            bucket["review_fresh_tokens"] += fresh
+            bucket["parsed_review_fresh_tokens"] += fresh if status == "parsed" else 0
+            bucket["repeat_candidate_review_fresh_tokens"] += fresh if repeat else 0
+            if category:
+                bucket["categories"][category] += 1
+                bucket["category_review_fresh_tokens"][category] += fresh
+                if repeat:
+                    bucket["repeat_candidate_categories"][category] += 1
     for metrics in waits.values():
         metrics["unmatched_calls"] = metrics["eligible_calls"] - metrics["matched_results"]
     unlinked_subagents = subagents_with_usage - {child for _, child in subagent_links}
@@ -717,11 +911,16 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                                    "first_observed_usage_model_effort": "model and effort of the earliest counted Codex usage in the window",
                                    "workflow_wait": "matched in-window tool calls and results, with explicit target and running state",
                                    "workflow_approval": "parent turn attribution; escalation signals are not per-action review links",
+                                   "workflow_approval_requests": "one observed guardian review turn per key; marked requests classified by structured action and conservative command prefix or exact shape; repeated exact actions within the same linked parent are candidates only, ignoring justification; in-window review fresh tokens are input minus cached reads plus output; categories do not establish permissions, safety, or avoidability",
                                    "tool_output_proxy": "UTF-8 bytes of serialized locally recorded output, including image payloads"},
             "groups": {dimension: dict(sorted(values.items())) for dimension, values in groups.items()},
             "event_counts": dict(event_counts), "tool_calls": dict(calls),
             "tool_output_proxy": output_proxy,
             "workflow": {"waiting_by_project": dict(waits), "approval_reviews_unlinked": unlinked_reviews,
+                         "approval_request_coverage": approval_coverage,
+                         "approval_requests_by_project": dict(approval_by_project),
+                         "approval_requests_by_parent": sorted(approval_by_parent.values(), key=lambda item: (
+                             -item["review_fresh_tokens"], item["parent_turn_id"], item["parent_session_id"])),
                          "approval_reviews_incomplete_parent_sessions": sorted(parents_with_incomplete_reviews),
                          "codex_subagent_links": [
                              {"parent_session_id": parent, "child_session_id": child}
