@@ -36,7 +36,7 @@ python3 scripts/compare-session-windows.py --before .codex-checks/session-audit/
 - 리뷰 입력 수집: `python3 scripts/codex-context.py snapshot --base main`. 실제 PR base를 사용한다. 시스템 임시 디렉터리의 manifest와 branch/staged/unstaged patch를 공유하고 본문 전체를 채팅에 재출력하지 않는다. `check <디렉터리>`가 실패하면 기존 snapshot으로 리뷰 완료를 선언하지 않는다. untracked 내용은 manifest의 경로에서 별도로 읽는다. 더 이상 사용하지 않는 snapshot 디렉터리는 작업 종료 시 정리할 수 있다.
 
 - 단계 인계: `python3 scripts/codex-context.py handoff <snapshot-directory> --phase <phase> --next-task <task> --evidence <검증 ID>`. 저장된 snapshot의 현재 상태를 다시 확인해 경로·fingerprint·증거 참조만 전달한다. 참조한 검증 ID의 성공과 범위는 기존 `codex-pipeline.py check`/phase 검증에서 별도로 확인한다.
-- 오류 조사: 표준 실행기의 오류 요약을 먼저 읽고 필요하면 `python3 scripts/codex-context.py log-excerpt <log> --start-line <first> --end-line <last> --max-bytes 8192`로 실제 주요 구간만 조회한다. 결과의 잘린 범위와 원본 경로는 보존하며 추가 근거가 필요한 부분을 선택한다.
+- 오류 조사: 표준 실행기의 오류 요약을 먼저 읽고 필요하면 `python3 scripts/codex-context.py log-excerpt <log> --start-line <first> --end-line <last> --max-bytes 8192`로 실제 주요 구간만 조회한다. 결과의 잘린 범위와 원본 경로는 보존하며 추가 근거가 필요한 부분을 선택한다. 서로 독립적인 오류 위치·최종 요약·관련 줄 구간은 한 tool call로 묶고 모델 호출 수를 줄인다. 짧은 로그의 모든 관련 내용이 정해진 출력 한도 내에 있으면 한 번에 확인한다. 출력 bytes 감소만으로 효과를 판단하지 않는다.
 
 - 명령 실행/대기는 셸 도구에 맡긴다. 실행만을 위한 모델이나 별도 agent를 생성하지 않는다. 언어 판단이 필요한 여러 화면 조작·캡처 수집은 `skill-compat.md`의 실행 검증 수집 위임 조건을 따른다.
 - 표준 실행기: `scripts/test-unit.sh`, `scripts/test-ui.sh`, `scripts/test-watch-ui.sh`. 기본 파일 로그와 요약을 사용하고, 로그 전체를 `cat`하지 않는다. CI streaming 기본 동작은 유지한다.
