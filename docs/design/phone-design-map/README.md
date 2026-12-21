@@ -17,7 +17,7 @@ status: in-progress
 
 # DUNE 전체 디자인맵
 
-2026-12-21 운동·기구 심볼 적용 후 [통합 실제 화면 지도](actual/index.html)의 W01·W02·W03·W05·W06·W31을 일반 iPhone·iPad·Duo 접힘/펼침에서, A20을 iPhone에서, H01·H02·H03·D01·P01·S04·S01을 Watch 46mm에서 갱신했다 (32개 화면). 시뮬레이터 iOS/watchOS 27.3의 관련 UI 12개 및 단위 25개가 통과했다. Duo는 LCD/LCD-1 활성 상태 전후 readback과 동기화한 원본 PNG+AX를 사용했으며, 수치 힌지 각도는 조회되지 않았다. 기기별 인덱스에 새 캡처의 리비전과 해시를 기록했다. A20의 iPad·Duo 및 아이콘만 교체한 A01·A05·A06·A07·A13·A24, P04·P06, W14·W16·W20·W21·W22·W23·W24·W27·W28·W32·W33, S02·S04와 그 외 Watch 상태는 이번 선택 경로에서 별도 갱신하지 않았다. [구현·검증 기록](../../solutions/architecture/2026-12-21-exercise-workout-symbol-catalog.md) 참조.
+2026-12-21 운동·기구 심볼 적용 후 [통합 실제 화면 지도](actual/index.html)의 W01·W02·W03·W05·W06·W31을 일반 iPhone·iPad·Duo 접힘/펼침에서, A20을 iPhone에서, H01·H02·H03·D01·P01·S04·S01을 Watch 46mm에서 갱신했다 (32개 화면). 시뮬레이터 iOS/watchOS 27.3의 관련 UI 12개 및 단위 25개가 통과했다. 최신 운동 평가 PR 통합 후 W05·W06·W31의 iPhone 경로를 1회 추가 실행해 새 캡처로 갱신했다. Duo는 LCD/LCD-1 활성 상태 전후 readback과 동기화한 원본 PNG+AX를 사용했으며, 수치 힌지 각도는 조회되지 않았다. 기기별 인덱스에 새 캡처의 리비전과 해시를 기록했다. A20의 iPad·Duo 및 아이콘만 교체한 A01·A05·A06·A07·A13·A24, P04·P06, W14·W16·W20·W21·W22·W23·W24·W27·W28·W32·W33, S02·S04와 그 외 Watch 상태는 이번 선택 경로에서 별도 갱신하지 않았다. [구현·검증 기록](../../solutions/architecture/2026-12-21-exercise-workout-symbol-catalog.md) 참조.
 
 
 2026-12-21 [운동 폼 코치 실제 화면](actual/exercise-form-coach-2026-12-21/index.html)에 P02·P03·P09–P13·W27과 Watch 폼 코치 요청의 실제 캡처 38장 및 기기별 검증 범위를 등록한다. iPhone 10개·iPad 3개·Duo 접힘/펼침 각 3개·Watch 1개 테스트가 통과했고 Duo는 활성 LCD·LCD-1을 전후 대조했다. 합성 관절 데이터와 테스트 영상으로 얻은 캡처이며, 화면별 소스와 테스트의 통과 여부를 [검증 출처](actual/exercise-form-coach-2026-12-21/evidence.json)에 기록한다.
