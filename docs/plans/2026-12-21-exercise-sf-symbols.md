@@ -1,7 +1,7 @@
 ---
 topic: exercise-sf-symbols
 date: 2026-12-21
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - general/2026-02-23-equipment-svg-asset-migration.md
@@ -76,3 +76,11 @@ Apple SF Symbols HIG 및 27.3 시스템 메타데이터의 교차 플랫폼 가�
 ## Confidence
 
 High — 승인된 SVG 원본과 실제 시스템 심볼 메타데이터가 확보되어 있고 기존 앱의 ID 및 공용 표시 컴포넌트를 재사용할 수 있다.
+
+## Implementation and verification
+
+- 245개 승인 매핑과 108개 공용 벡터가 원본과 일치한다. iOS·Watch·visionOS 빌드에서 네임스페이스와 템플릿 리소스를 확인했다.
+- 통합 main 소스에서 관련 3개 단위 스위트 25/25 통과. iPhone 4개, iPad 2개, Duo 외부/내부 각 2개, Watch 2개 UI 경로 통과.
+- 일반 iPhone·iPad·Duo 접힘/펼침 W01·W02·W03·W05·W06·W31, iPhone A20 및 Watch H01·H02·H03·D01·P01·S04·S01 실제 캡처 32장을 통합 실제 화면 지도에 반영했다. 다른 아이콘 소비 화면은 이번 핵심 경로 검증에서 다시 촬영하지 않았다.
+- 27.3 기기에서 가용성 분기와 대체 이미지를 단위 테스트했다. 구형 OS 실제 실행, 실물 기기 및 visionOS 실제 UI는 미검증이다.
+- 결과와 적용 원칙은 [운동·기구 심볼 단일 카탈로그](../solutions/architecture/2026-12-21-exercise-workout-symbol-catalog.md) 참조.
