@@ -124,14 +124,7 @@ struct WellnessBodySummaryCard: View {
                     .accessibilityIdentifier("wellness-inbody-latest")
                 }
 
-                if dynamicTypeSize.isAccessibilitySize {
-                    actionButtons(horizontal: false)
-                } else {
-                    ViewThatFits(in: .horizontal) {
-                        actionButtons(horizontal: true)
-                        actionButtons(horizontal: false)
-                    }
-                }
+                actionButtons(horizontal: !dynamicTypeSize.isAccessibilitySize)
             }
         }
     }
@@ -150,18 +143,26 @@ struct WellnessBodySummaryCard: View {
     private var actionContents: some View {
         Button(action: onAdd) {
             Label("Add Body Record", systemImage: "plus")
-                .frame(maxWidth: .infinity, minHeight: 44)
+                .font(.subheadline.weight(.semibold))
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
+                .multilineTextAlignment(.center)
+                .frame(minWidth: 0, maxWidth: .infinity, minHeight: 44)
         }
         .buttonStyle(.bordered)
+        .buttonBorderShape(.roundedRectangle(radius: DS.Radius.md))
         .tint(DS.Color.body)
         .accessibilityIdentifier("wellness-add-body-record")
 
         if let onImport {
             Button(action: onImport) {
                 Label("Import InBody Results", systemImage: "doc.viewfinder")
-                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .font(.subheadline.weight(.semibold))
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
+                    .multilineTextAlignment(.center)
+                    .frame(minWidth: 0, maxWidth: .infinity, minHeight: 44)
             }
             .buttonStyle(.borderedProminent)
+            .buttonBorderShape(.roundedRectangle(radius: DS.Radius.md))
             .tint(.accentColor)
             .accessibilityIdentifier("wellness-import-inbody")
         }
