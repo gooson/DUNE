@@ -17,22 +17,22 @@ enum SpecializedShareSource {
         return false
     }
 
-    func pageCount(style: BadgeGrandPosterStyle) -> Int {
-        if case .badges(let collection) = self { return collection.pageCount(style: style) }
-        return 1
+    var isBadge: Bool {
+        if case .badges = self { return true }
+        return false
     }
 
     @MainActor
     func render(format: HeroShareFormat, theme: AppTheme, scheme: ColorScheme,
                 showsDate: Bool, showsQR: Bool = false,
-                badgeStyle: BadgeGrandPosterStyle = .standard, page: Int = 0) -> UIImage? {
+                badgeStyle: BadgeGrandPosterStyle = .standard) -> UIImage? {
         switch self {
         case let .workout(data, unit):
             WorkoutShareService.renderPoster(data: data, weightUnit: unit, format: format,
                                              theme: theme, scheme: scheme, showsDate: showsDate, showsQR: showsQR)
         case let .badges(collection):
             collection.render(format: format, theme: theme, scheme: scheme, showsDate: showsDate, showsQR: showsQR,
-                              style: badgeStyle, page: page)
+                              style: badgeStyle)
         case let .personalRecord(data, color):
             PRShareService.renderPoster(data: data, accentColor: color, format: format,
                                         theme: theme, scheme: scheme, showsDate: showsDate, showsQR: showsQR)
@@ -54,11 +54,9 @@ struct ShareImageSheet: View {
     @State private var showsDate = true
     @State private var showsQR = true
     @State private var badgeStyle: BadgeGrandPosterStyle = .standard
-    @State private var page = 0
     private struct Result {
         let request: String
         let image: UIImage?
-        let pages: [BadgeSharePNG]
     }
     @State private var result: Result?
     @State private var retry = 0
@@ -70,7 +68,7 @@ struct ShareImageSheet: View {
     }
 
     private var selectionKey: String {
-        "\(format.rawValue)|\(theme)|\(appearance)|\(showsDate)|\(showsQR)|\(badgeStyle.rawValue)|\(page)|\(retry)"
+        "\(format.rawValue)|\(theme)|\(appearance)|\(showsDate)|\(showsQR)|\(badgeStyle.rawValue)|\(retry)"
     }
 
     var body: some View {
@@ -82,9 +80,6 @@ struct ShareImageSheet: View {
                         SharePosterImage(image: rendered, title: title, supportsOriginalSize: badgeStyle != .standard)
                             .frame(maxHeight: 380)
                             .accessibilityIdentifier("share-image-preview")
-                        if result.pages.count > 1 {
-                            pageControls(count: result.pages.count)
-                        }
                     } else if let result, result.request == request {
                         ContentUnavailableView("Image unavailable", systemImage: "photo")
                         Button("Try again") { retry += 1 }
@@ -127,23 +122,19 @@ struct ShareImageSheet: View {
                     }
                     Toggle("Show app QR code", isOn: $showsQR)
                         .accessibilityIdentifier("share-image-qr")
-                    if let result, result.request == request {
-                        if result.pages.count > 1, let rendered = result.image {
-                            // The currently selected poster represents the complete collection in the share sheet.
-                            ShareLink(items: result.pages, preview: { _ in
-                                SharePreview(title, image: Image(uiImage: rendered))
-                            }) {
-                                Label("Share All Images", systemImage: "square.and.arrow.up")
-                                    .frame(maxWidth: .infinity, minHeight: 44)
+                    if let result, result.request == request, let rendered = result.image {
+                        if source.isBadge {
+                            ShareLink(item: BadgeShareJPEG(image: rendered),
+                                      preview: SharePreview(title, image: Image(uiImage: rendered))) {
+                                shareLabel
                             }
                             .buttonStyle(.borderedProminent)
                             .tint(theme.accentColor)
                             .accessibilityIdentifier("share-image-send")
-                        } else if let rendered = result.image {
+                        } else {
                             ShareLink(item: EditionPNG(image: rendered),
                                       preview: SharePreview(title, image: Image(uiImage: rendered))) {
-                                Label("Share Image", systemImage: "square.and.arrow.up")
-                                    .frame(maxWidth: .infinity, minHeight: 44)
+                                shareLabel
                             }
                             .buttonStyle(.borderedProminent)
                             .tint(theme.accentColor)
@@ -165,7 +156,6 @@ struct ShareImageSheet: View {
                 guard !Task.isCancelled, selectionKey == request else { return }
                 render(request: request)
             }
-            .onChange(of: badgeStyle) { _, _ in page = 0 }
             .onAppear {
                 theme = appTheme
                 appearance = colorScheme
@@ -182,54 +172,17 @@ struct ShareImageSheet: View {
         .accessibilityIdentifier("share-image-badge-style")
     }
 
-    private func pageControls(count: Int) -> some View {
-        HStack {
-            Button { page -= 1 } label: {
-                Image(systemName: "chevron.left").frame(minWidth: 44, minHeight: 44)
-            }
-                .disabled(page == 0)
-                .accessibilityLabel("Previous page")
-                .accessibilityIdentifier("share-image-previous-page")
-            Spacer()
-            Text("Page \(page + 1) of \(count)")
-                .font(.subheadline.monospacedDigit())
-                .accessibilityIdentifier("share-image-page")
-            Spacer()
-            Button { page += 1 } label: {
-                Image(systemName: "chevron.right").frame(minWidth: 44, minHeight: 44)
-            }
-                .disabled(page >= count - 1)
-                .accessibilityLabel("Next page")
-                .accessibilityIdentifier("share-image-next-page")
-        }
-        .buttonStyle(.bordered)
+    private var shareLabel: some View {
+        Label("Share Image", systemImage: "square.and.arrow.up")
+            .frame(maxWidth: .infinity, minHeight: 44)
     }
 
     @MainActor
     private func render(request: String) {
-        let count = source.pageCount(style: badgeStyle)
-        guard count > 0 else {
-            result = Result(request: request, image: nil, pages: [])
-            return
-        }
-        guard page < count else {
-            page = 0
-            return
-        }
         let image = source.render(format: format, theme: theme, scheme: appearance,
-                                  showsDate: showsDate, showsQR: showsQR, badgeStyle: badgeStyle, page: page)
+                                  showsDate: showsDate, showsQR: showsQR, badgeStyle: badgeStyle)
         guard !Task.isCancelled, selectionKey == request else { return }
-        // The preview retains one bitmap. System sharing requests the other immutable pages on demand.
-        let pages: [BadgeSharePNG]
-        if case .badges(let collection) = source, count > 1, image != nil {
-            pages = (0..<count).map { index in
-                BadgeSharePNG(collection: collection, format: format, theme: theme, appearance: appearance,
-                              showsDate: showsDate, showsQR: showsQR, style: badgeStyle, page: index)
-            }
-        } else {
-            pages = []
-        }
-        result = Result(request: request, image: image, pages: pages)
+        result = Result(request: request, image: image)
     }
 
     /// Remains reachable while the image options scroll, including the compact Duo sheet.
@@ -254,30 +207,19 @@ struct ShareImageSheet: View {
     }
 }
 
-struct BadgeSharePNG: Transferable, Sendable {
-    let collection: BadgeCollectionShare
-    let format: HeroShareFormat
-    let theme: AppTheme
-    let appearance: ColorScheme
-    let showsDate: Bool
-    let showsQR: Bool
-    let style: BadgeGrandPosterStyle
-    let page: Int
+/// Social platforms accept a single high-quality JPEG; keep its native feed/story dimensions.
+struct BadgeShareJPEG: Transferable {
+    let image: UIImage
 
     static var transferRepresentation: some TransferRepresentation {
-        DataRepresentation(exportedContentType: .png) { try await $0.exportPNG() }
-            .suggestedFileName { "DUNE-\($0.page + 1).png" }
+        DataRepresentation(exportedContentType: .jpeg) { try $0.exportJPEG() }
+            .suggestedFileName("DUNE.jpg")
     }
 
-    @MainActor
-    func exportPNG() throws -> Data {
-        try Task.checkCancellation()
-        let data = autoreleasepool {
-            collection.render(format: format, theme: theme, scheme: appearance, showsDate: showsDate,
-                              showsQR: showsQR, style: style, page: page)?.pngData()
+    func exportJPEG() throws -> Data {
+        guard let data = image.jpegData(compressionQuality: 0.94) else {
+            throw CocoaError(.fileWriteUnknown)
         }
-        try Task.checkCancellation()
-        guard let data else { throw CocoaError(.fileWriteUnknown) }
         return data
     }
 }

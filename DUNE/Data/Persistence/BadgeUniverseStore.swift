@@ -6,7 +6,7 @@ actor BadgeUniverseStore {
     static let shared: BadgeUniverseStore = {
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("--uitesting"),
-           ProcessInfo.processInfo.arguments.contains("--ui-grand-badge-pages") {
+           ProcessInfo.processInfo.arguments.contains("--ui-grand-badge-single-image") {
             return BadgeUniverseStore(grandPosterFixture: BadgeUniverseCatalog.shared.definitions)
         }
         if ProcessInfo.processInfo.arguments.contains("--uitesting") || ProcessInfo.processInfo.arguments.contains("--ui-testing") || ProcessInfo.processInfo.arguments.contains("--ui-test-badge-universe") || ProcessInfo.processInfo.arguments.contains("--seed-mock") {
@@ -23,12 +23,15 @@ actor BadgeUniverseStore {
     }
 
     #if DEBUG
-    /// A dedicated, in-memory UI fixture for verifying decorated collections across page boundaries.
+    /// A dedicated, in-memory UI fixture for verifying a large, visually repetitive decorated collection.
     private init(grandPosterFixture definitions: [BadgeUniverseDefinition]) {
         url = nil
         let now = Date()
-        for (index, definition) in definitions.enumerated() where
-            definition.artworkName != nil && !definition.isLegacyDefinition && definition.qualifies(definition.threshold) {
+        let earned = definitions.filter { !$0.isLegacyDefinition && $0.qualifies($0.threshold) }
+        let strength = earned.filter { $0.collection == "근력·세부 운동" }
+        let other = earned.filter { $0.collection != "근력·세부 운동" }
+        let sample = Array(strength.prefix(815)) + Array(other.prefix(100))
+        for (index, definition) in sample.enumerated() {
             let date = now.addingTimeInterval(-Double(index + 1))
             let year = definition.isAnnual ? Calendar.current.component(.year, from: date) : nil
             let id = definition.awardID(year: year)

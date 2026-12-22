@@ -56,6 +56,47 @@ enum BadgeShareItem: Sendable {
     }
 }
 
+/// A poster can combine visually identical medals without altering earned records.
+struct BadgePosterGroup {
+    enum Identity: Hashable {
+        case workout(String, String?)
+        case seasonal(String, Int, Int)
+        case universe(BadgeUniverseArtwork.ShareIdentity)
+    }
+
+    let item: BadgeShareItem
+    var count = 1
+    var showsEngraving = true
+
+    @MainActor
+    func identity(includeEngraving: Bool) -> Identity {
+        switch item {
+        case .workout(let badge):
+            let artwork = WorkoutMedalArtwork.collection(badge)
+            return .workout(artwork.image, includeEngraving ? artwork.plaque : nil)
+        case .seasonal(let occurrence, let award):
+            return .seasonal(occurrence.definition.id, occurrence.year, award.artworkVersion)
+        case .universe(let definition, let award, _, _):
+            let artwork = BadgeUniverseArtwork(model: .shared, definition: definition, year: award.year, unlocked: true)
+            return .universe(artwork.shareIdentity(includeEngraving: includeEngraving))
+        }
+    }
+
+    @MainActor @ViewBuilder
+    func artwork(size: CGFloat) -> some View {
+        switch item {
+        case .workout(let badge):
+            WorkoutBadgeMedalArtwork(artwork: .collection(badge), isUnlocked: true, diameter: size,
+                                     showsPlaque: showsEngraving)
+        case .universe(let definition, let award, _, _):
+            BadgeUniverseArtwork(model: .shared, definition: definition, year: award.year, unlocked: true,
+                                 showsEngraving: showsEngraving)
+        case .seasonal:
+            item.artwork
+        }
+    }
+}
+
 /// Display-only evidence frozen when the sheet opens. No raw measurement or workout identity enters the poster.
 struct BadgeShareMetric: Sendable {
     let currentValue: String?
@@ -131,30 +172,48 @@ struct BadgeCollectionShare: Identifiable, Sendable {
     }
     static func displayLimit(for format: HeroShareFormat) -> Int { format == .story ? 9 : 6 }
 
-    static let grandPageCapacity = 96
+    static let grandPosterCapacity = 96
 
-    func pageCount(style: BadgeGrandPosterStyle) -> Int {
-        guard !items.isEmpty else { return 0 }
-        return style == .standard ? 1 : (items.count - 1) / Self.grandPageCapacity + 1
+    /// Preserve numbered engravings when possible. For large collections, combine the same
+    /// sculpture across thresholds and replace its engraving with the group's earned count.
+    @MainActor
+    func posterGroups() -> [BadgePosterGroup] {
+        let exact = Self.merge(items.map { BadgePosterGroup(item: $0) }, includeEngraving: true)
+        guard exact.count > Self.grandPosterCapacity else { return exact }
+        return Self.merge(exact, includeEngraving: false)
     }
 
-    func pageRange(style: BadgeGrandPosterStyle, page: Int) -> Range<Int>? {
-        guard (0..<pageCount(style: style)).contains(page) else { return nil }
-        if style == .standard { return items.indices }
-        let start = page * Self.grandPageCapacity
-        return start..<min(items.count, start + Self.grandPageCapacity)
+    @MainActor
+    private static func merge(_ input: [BadgePosterGroup], includeEngraving: Bool) -> [BadgePosterGroup] {
+        var groups: [BadgePosterGroup] = []
+        var indices: [BadgePosterGroup.Identity: Int] = [:]
+        for group in input {
+            let identity = group.identity(includeEngraving: includeEngraving)
+            if let index = indices[identity] {
+                groups[index].count += group.count
+                if !includeEngraving { groups[index].showsEngraving = false }
+            } else {
+                indices[identity] = groups.count
+                groups.append(group)
+            }
+        }
+        return groups
     }
 
     @MainActor
     func render(
         format: HeroShareFormat, theme: AppTheme, scheme: ColorScheme, showsDate: Bool, showsQR: Bool = false,
-        style: BadgeGrandPosterStyle = .standard, page: Int = 0
+        style: BadgeGrandPosterStyle = .standard
     ) -> UIImage? {
-        guard let range = pageRange(style: style, page: page) else { return nil }
+        guard !items.isEmpty else { return nil }
         if style != .standard {
+            let groups = posterGroups()
+            let overflow = groups.count > Self.grandPosterCapacity
+            let visible = Array(groups.prefix(overflow ? Self.grandPosterCapacity - 1 : Self.grandPosterCapacity))
+            let remaining = groups.dropFirst(visible.count).reduce(0) { $0 + $1.count }
             let poster = BadgeGrandCollectionPoster(
                 collection: self, format: format, theme: theme, scheme: scheme,
-                showsDate: showsDate, showsQR: showsQR, style: style, page: page, range: range
+                showsDate: showsDate, showsQR: showsQR, style: style, groups: visible, remaining: remaining
             )
             let renderer = ImageRenderer(content: poster)
             renderer.proposedSize = ProposedViewSize(format.size)
@@ -461,22 +520,19 @@ struct BadgeGrandCollectionPoster: View {
     let showsDate: Bool
     let showsQR: Bool
     let style: BadgeGrandPosterStyle
-    let page: Int
-    let range: Range<Int>
+    let groups: [BadgePosterGroup]
+    let remaining: Int
 
     private var story: Bool { format == .story }
     private var foot: CGFloat { story ? 1700 : 1248 }
     private var ink: Color { scheme == .dark ? BadgeRevealPalette.gold : BadgeRevealPalette.bronze.mix(with: .black, by: 0.5) }
     private var label: String {
-        var parts = [String]()
-        let pages = collection.pageCount(style: style)
-        if pages > 1 { parts.append("\(page + 1) / \(pages)") }
-        if showsDate { parts.append(collection.capturedAt.formatted(date: .abbreviated, time: .omitted)) }
-        return parts.joined(separator: "   ·   ")
+        showsDate ? collection.capturedAt.formatted(date: .abbreviated, time: .omitted) : ""
     }
 
     var body: some View {
-        let layout = BadgeGrandPosterLayout(range: range, format: format, style: style)
+        let count = groups.count + (remaining > 0 ? 1 : 0)
+        let layout = BadgeGrandPosterLayout(range: 0..<count, format: format, style: style)
         let palette = SocialShareCardStyle(theme: theme, scheme: scheme)
         ZStack {
             Canvas { context, _ in
@@ -484,14 +540,17 @@ struct BadgeGrandCollectionPoster: View {
                     .draw(in: &context)
             }
             ForEach(layout.medals) { medal in
-                collection.items[medal.id].artwork
+                groupedMedal(medal)
                     .frame(width: medal.size, height: medal.size)
                     .shadow(color: .black.opacity(0.55), radius: medal.size * 0.055, y: medal.size * 0.03)
                     .position(medal.center)
             }
             Canvas { context, _ in
                 for medal in layout.medals where medal.glints {
-                    let point = CGPoint(x: medal.center.x + medal.size * 0.24, y: medal.center.y - medal.size * 0.34)
+                    // Keep the decoration away from the earned-count plaque.
+                    let hasCount = medal.id >= groups.count || groups[medal.id].count > 1
+                    let xOffset = medal.size * (hasCount ? -0.24 : 0.24)
+                    let point = CGPoint(x: medal.center.x + xOffset, y: medal.center.y - medal.size * 0.34)
                     context.gleam(at: point, size: max(7, medal.size * 0.1))
                 }
             }
@@ -507,6 +566,40 @@ struct BadgeGrandCollectionPoster: View {
         .frame(width: format.size.width, height: format.size.height)
         .environment(\.appTheme, theme)
         .environment(\.colorScheme, scheme)
+    }
+
+    @ViewBuilder
+    private func groupedMedal(_ medal: BadgeGrandPosterLayout.Medal) -> some View {
+        if medal.id < groups.count {
+            let group = groups[medal.id]
+            group.artwork(size: medal.size)
+                .overlay(alignment: .topTrailing) {
+                    if group.count > 1 { countPlaque(group.count, size: medal.size) }
+                }
+        } else {
+            VStack(spacing: 2) {
+                Image(systemName: "medal.fill")
+                    .font(.system(size: medal.size * 0.34, weight: .semibold))
+                Text("Other Badges")
+                    .font(.system(size: medal.size * 0.16, weight: .bold))
+                    .lineLimit(2).multilineTextAlignment(.center)
+                countPlaque(remaining, size: medal.size)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(ink.opacity(0.12), in: Circle())
+        }
+    }
+
+    private func countPlaque(_ count: Int, size: CGFloat) -> some View {
+        Text(verbatim: "×\(count.formatted())")
+            .font(.system(size: min(38, max(16, size * 0.21)), weight: .heavy, design: .rounded))
+            .monospacedDigit()
+            .foregroundStyle(.white)
+            .lineLimit(1).minimumScaleFactor(0.65)
+            .padding(.horizontal, max(3, size * 0.035))
+            .padding(.vertical, max(2, size * 0.015))
+            .background(.black.opacity(0.92), in: Capsule())
+            .overlay { Capsule().strokeBorder(BadgeRevealPalette.gold, lineWidth: max(1, size * 0.012)) }
     }
 
     @ViewBuilder private var heading: some View {
