@@ -7,6 +7,7 @@ enum NotificationPresentationDestination: Hashable {
     case personalRecords(requestID: Int)
     case sleepDetail(requestID: Int)
     case postureAssessment(requestID: Int)
+    case checkIn(requestID: Int)
     case dailyDigest(requestID: Int)
     case notificationHub(itemID: String?, requestID: Int)
 }
@@ -33,6 +34,7 @@ enum NotificationPresentationPlan: Equatable {
     case openCompetition
     case openNotificationHub
     case openSleepDetailInWellness(requestID: Int)
+    case openCheckInInToday(requestID: Int)
     case openDailyDigestInToday(requestID: Int)
     case openLifeChecklist
 }
@@ -56,6 +58,8 @@ enum NotificationPresentationPlanner {
             return .openSleepDetailInWellness(requestID: requestID)
         case .postureAssessment:
             return .push(.postureAssessment(requestID: requestID))
+        case .checkIn:
+            return .openCheckInInToday(requestID: requestID)
         case .dailyDigest:
             return .openDailyDigestInToday(requestID: requestID)
         case .healthTrend:
@@ -71,7 +75,7 @@ enum NotificationPresentationPlanner {
         case .push(let destination):
             [destination]
         case .openWorkoutInActivity, .openCompetition, .openNotificationHub, .openSleepDetailInWellness,
-             .openDailyDigestInToday, .openLifeChecklist:
+             .openDailyDigestInToday, .openLifeChecklist, .openCheckInInToday:
             []
         }
     }
@@ -169,6 +173,10 @@ struct NotificationPresentationState {
             paths.clearAll(except: .wellness)
             selectedSection = .wellness
             paths.setPath([.sleepDetail(requestID: requestID)], for: .wellness)
+        case .openCheckInInToday(let requestID):
+            paths.setPath([.checkIn(requestID: requestID)], for: .today)
+            selectedSection = .today
+            notificationHubSignal += 1
         case .openDailyDigestInToday(let requestID):
             paths.setPath([.dailyDigest(requestID: requestID)], for: .today)
             selectedSection = .today
@@ -964,6 +972,8 @@ struct ContentView: View {
             NotificationSleepDetailPushView(sharedHealthDataService: sharedHealthDataService)
         case .postureAssessment:
             PostureHistoryView()
+        case .checkIn:
+            CheckInScheduleView(canReadHealth: canLoadHealthKitData)
         case .dailyDigest:
             DailyDigestNotificationView(
                 sharedHealthDataService: sharedHealthDataService,

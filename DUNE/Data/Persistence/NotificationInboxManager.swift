@@ -218,7 +218,7 @@ final class NotificationInboxManager: @unchecked Sendable {
             userInfo[UserInfoKeys.routeKind] = route.destination.rawValue
             userInfo[UserInfoKeys.trendMetric] = route.trendMetric?.rawValue
             userInfo[UserInfoKeys.trendDate] = route.trendReferenceDate?.timeIntervalSince1970
-        case .dailyDigest, .lifeChecklist:
+        case .dailyDigest, .lifeChecklist, .checkIn:
             userInfo[UserInfoKeys.routeKind] = route.destination.rawValue
         }
         return userInfo
@@ -302,6 +302,8 @@ final class NotificationInboxManager: @unchecked Sendable {
             return .healthTrend(metric: metric, referenceDate: Date(timeIntervalSince1970: timestamp))
         case .lifeChecklist:
             return .lifeChecklist
+        case .checkIn:
+            return .checkIn
         }
     }
 

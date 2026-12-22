@@ -431,6 +431,8 @@ final class NotificationThrottleStore: @unchecked Sendable {
                 routeKey = "trend:\(route.trendMetric?.rawValue ?? "-"):\(route.trendReferenceDate?.timeIntervalSince1970 ?? 0)"
             case .lifeChecklist:
                 routeKey = "lifeChecklist"
+            case .checkIn:
+                routeKey = "checkIn"
             }
         } else {
             routeKey = "none"

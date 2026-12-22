@@ -35,6 +35,12 @@ GROUPS = {
         "CumulativeStressDayEvidence|누적 스트레스 기록 근거|누적 스트레스의 시간 선택|push|저장 구간/시간대 참고 기록/측정 시각/출처",
         "TodayEnergyView|에너지 잔량|오늘 에너지 카드|push|배터리/기록 시간축/구간 선택/원본",
         "TodayEnergyInputStatusView|에너지 입력 상태|에너지 잔량|push|수면/운동/HRV/출처",
+        "BriefingArchiveView|지난 브리핑|Today·아침 브리핑|push|날짜별 보관 목록/생성 시각/누락",
+        "BriefingArchiveDetail|작성 당시 브리핑|보관함·선택 날짜|push|날짜/생성 시각/원문/근거",
+        "BriefingMeasurementsView|브리핑 측정 근거 비교|작성 당시 브리핑·선택 날짜|push|당시 값/현재 원본/출처/변경 상태",
+        "CheckInScheduleView|체크인 일정|Today·보관함·알림|push|실제 다음 알림/오늘 체크인/수정",
+        "CheckInSettingsView|체크인 설정|체크인 일정·결과|push|반복/요일/시간/권한/저장·취소",
+        "CheckInDayView|오늘 체크인|체크인 일정|push|운동과 생활 기록/회고/저장·건너뜀",
     ],
     "활동 · 분석": [
         "ActivityView|활동|탭|root|준비도/회복 지도/운동 기록",
@@ -179,6 +185,8 @@ GROUPS = {
 
 # Explicit inline properties preserve existing numbering and source identity.
 NAMED_INLINE = [
+    ("T36", "시작 · 오늘 · 알림", "체크인 결과", "Dashboard/CheckInView.swift",
+     "CheckInDayView", "result", "오늘 체크인 저장·건너뜀", "state", "회고 결과/다음 알림/수정"),
     ("L14", "라이프 · 습관", "섭취 추가·수정", "Life/LifeIntakeSection.swift",
      "LifeIntakeSection", "formPage", "Life 빠른 기록·이력", "sheet", "양/시각/저장"),
     ("L15", "라이프 · 습관", "섭취 이력", "Life/LifeIntakeSection.swift",

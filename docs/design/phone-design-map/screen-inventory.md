@@ -7,9 +7,9 @@ status: draft
 
 # 폰 계열 전체 화면 인벤토리
 
-SwiftUI View와 인라인 프레젠테이션 **166개**를 화면 단위로 대조한다. A04·W17·W18은 현재 iOS 앱의 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
+SwiftUI View와 인라인 프레젠테이션 **173개**를 화면 단위로 대조한다. A04·W17·W18은 현재 iOS 앱의 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
 
-## 시작 · 오늘 · 알림 (29)
+## 시작 · 오늘 · 알림 (36)
 
 | ID | 화면 | 진입 | 표시 방식 | 일반 iPhone | iPad | Duo | 코드 |
 |---|---|---|---|---|---|---|---|
@@ -42,6 +42,13 @@ SwiftUI View와 인라인 프레젠테이션 **166개**를 화면 단위로 대�
 | T27 | 누적 스트레스 기록 근거 | 누적 스트레스의 시간 선택 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/Components/CumulativeStressDayEvidence.swift:3` |
 | T28 | 에너지 잔량 | 오늘 에너지 카드 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/TodayEnergyView.swift:107` |
 | T29 | 에너지 입력 상태 | 에너지 잔량 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/TodayEnergyView.swift:403` |
+| T30 | 지난 브리핑 | Today·아침 브리핑 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/BriefingArchiveView.swift:3` |
+| T31 | 작성 당시 브리핑 | 보관함·선택 날짜 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/BriefingArchiveView.swift:190` |
+| T32 | 브리핑 측정 근거 비교 | 작성 당시 브리핑·선택 날짜 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/BriefingArchiveView.swift:278` |
+| T33 | 체크인 일정 | Today·보관함·알림 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/CheckInView.swift:126` |
+| T34 | 체크인 설정 | 체크인 일정·결과 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/CheckInView.swift:202` |
+| T35 | 오늘 체크인 | 체크인 일정 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/CheckInView.swift:470` |
+| T36 | 체크인 결과 | 오늘 체크인 저장·건너뜀 | state | 현재 흐름 내부 | 세션 내부 | 초안·타이머 유지 | `DUNE/Presentation/Dashboard/CheckInView.swift:619` |
 
 ## 활동 · 분석 (29)
 
