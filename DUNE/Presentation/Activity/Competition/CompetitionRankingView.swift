@@ -1,5 +1,26 @@
 import SwiftUI
 
+/// A window's navigation path must never retain a player's nickname or score.
+/// Row identifiers are local to a ranking and can recur after a different account signs in.
+struct CompetitionRankRoute: Hashable {
+    let generation: UUID
+    let entryID: String
+    let event: CompetitionEvent
+    let scope: CompetitionScope
+    let previous: Bool
+    let week: CompetitionWeek
+
+    @MainActor
+    func resolve(in model: CompetitionModel) -> CompetitionRank? {
+        guard generation == model.generation, model.connection == .connected,
+              !model.publicationAvailable || model.enabledEvents.contains(event),
+              let ranking = model.ranking(event: event, scope: scope, previous: previous),
+              ranking.week == week else { return nil }
+        if let mine = ranking.localEntry, mine.id == entryID { return mine }
+        return ranking.entries.first { $0.id == entryID }
+    }
+}
+
 struct CompetitionRankingView: View {
     let model: CompetitionModel
     let event: CompetitionEvent
@@ -133,8 +154,8 @@ struct CompetitionRankingView: View {
             .accessibilityIdentifier("competition-ranking-updated")
     }
 
-    private func detailRoute(_ entry: CompetitionRank, week: CompetitionWeek) -> ActivityDetailDestination {
-        .competitionRankDetail(CompetitionRankRoute(
+    private func detailRoute(_ entry: CompetitionRank, week: CompetitionWeek) -> CompetitionDestination {
+        .rankDetail(CompetitionRankRoute(
             generation: model.generation, entryID: entry.id, event: event,
             scope: scope, previous: previous, week: week
         ))
@@ -142,7 +163,9 @@ struct CompetitionRankingView: View {
 
     private func podium(_ entry: CompetitionRank, week: CompetitionWeek, height: CGFloat) -> some View {
         let color = entry.rank == 1 ? theme.accentColor : DS.Color.activity
-        return NavigationLink(value: detailRoute(entry, week: week)) {
+        return NavigationLink {
+            CompetitionDestinationView(destination: detailRoute(entry, week: week))
+        } label: {
             VStack(spacing: DS.Spacing.sm) {
                 if entry.rank == 1 {
                     Image(systemName: "crown.fill").foregroundStyle(color).accessibilityHidden(true)
@@ -170,7 +193,9 @@ struct CompetitionRankingView: View {
     }
 
     private func rankLink(_ entry: CompetitionRank, week: CompetitionWeek, identifier: String) -> some View {
-        NavigationLink(value: detailRoute(entry, week: week)) {
+        NavigationLink {
+            CompetitionDestinationView(destination: detailRoute(entry, week: week))
+        } label: {
             HStack(spacing: DS.Spacing.sm) {
                 CompetitionAvatar(entry: entry, size: 34)
                 VStack(alignment: .leading, spacing: DS.Spacing.xxs) {

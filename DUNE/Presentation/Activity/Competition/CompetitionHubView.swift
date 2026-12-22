@@ -1,5 +1,55 @@
 import SwiftUI
 
+/// League screens can be opened from any tab's navigation stack.
+enum CompetitionDestination: Hashable {
+    case hub
+    case score(event: CompetitionEvent)
+    case ranking(event: CompetitionEvent, scope: CompetitionScope, previous: Bool)
+    case rankDetail(CompetitionRankRoute)
+}
+
+/// Resolves the route when its screen is shown, including account and event access checks.
+struct CompetitionDestinationView: View {
+    let destination: CompetitionDestination
+    var canLoadHealthKitData = true
+
+    @ViewBuilder
+    var body: some View {
+        switch destination {
+        case .hub:
+            CompetitionHubView(canLoadHealthKitData: canLoadHealthKitData)
+        case .score(let event):
+            availableDestination(event: event) {
+                CompetitionScoreView(model: .shared, event: event)
+            }
+        case .ranking(let event, let scope, let previous):
+            availableDestination(event: event) {
+                CompetitionRankingView(model: .shared, event: event, scope: scope, previous: previous)
+            }
+        case .rankDetail(let route):
+            if let entry = route.resolve(in: .shared) {
+                CompetitionRankDetail(entry: entry, event: route.event, scope: route.scope, week: route.week)
+            } else {
+                ContentUnavailableView("Destination Unavailable", systemImage: "person.crop.circle.badge.xmark")
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func availableDestination<Content: View>(
+        event: CompetitionEvent,
+        @ViewBuilder content: () -> Content
+    ) -> some View {
+        let model = CompetitionModel.shared
+        if model.connection == .connected,
+           !model.canSubmit || !model.publicationAvailable || model.enabledEvents.contains(event) {
+            content()
+        } else {
+            ContentUnavailableView("Game Center Disconnected", systemImage: "person.crop.circle.badge.xmark")
+        }
+    }
+}
+
 struct CompetitionEntryCard: View {
     private let model: CompetitionModel
 
@@ -46,13 +96,15 @@ struct CompetitionEntryCard: View {
 
 struct CompetitionHubView: View {
     private let model: CompetitionModel
+    private let canLoadHealthKitData: Bool
     @Environment(\.appTheme) private var theme
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var event: CompetitionEvent = .weeklyActivity
 
-    init(model: CompetitionModel = .shared) {
+    init(model: CompetitionModel = .shared, canLoadHealthKitData: Bool) {
         self.model = model
+        self.canLoadHealthKitData = canLoadHealthKitData
     }
 
     private var isJoining: Bool {
@@ -103,7 +155,9 @@ struct CompetitionHubView: View {
                     .accessibilityIdentifier("competition-refresh")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    NavigationLink(value: ActivityDetailDestination.competitionSettings) {
+                    NavigationLink {
+                        CompetitionSettingsView()
+                    } label: {
                         Label("Sharing Settings", systemImage: "gearshape")
                     }
                     .accessibilityIdentifier("competition-settings")
@@ -192,7 +246,9 @@ struct CompetitionHubView: View {
                     actions
                 }
             } else {
-                NavigationLink(value: ActivityDetailDestination.competitionSettings) {
+                NavigationLink {
+                    CompetitionSettingsView()
+                } label: {
                     CompetitionRow(title: String(localized: "Choose Events to Share"), icon: "lock")
                 }
                 .buttonStyle(CardNavigationButtonStyle())
@@ -205,7 +261,9 @@ struct CompetitionHubView: View {
     private var standings: some View {
         VStack(spacing: DS.Spacing.lg) {
             if model.canSubmit {
-                NavigationLink(value: ActivityDetailDestination.competitionScore(event: event)) {
+                NavigationLink {
+                    CompetitionDestinationView(destination: .score(event: event))
+                } label: {
                     CompetitionScoreCard(event: event, scores: model.localScores, showLink: true)
                 }
                 .buttonStyle(CardNavigationButtonStyle())
@@ -226,7 +284,9 @@ struct CompetitionHubView: View {
         _ scope: CompetitionScope, icon: String, id: String
     ) -> some View {
         let rank = model.ranking(event: event, scope: scope, previous: false)?.localEntry?.rank
-        return NavigationLink(value: ActivityDetailDestination.competitionRanking(event: event, scope: scope, previous: false)) {
+        return NavigationLink {
+            CompetitionDestinationView(destination: .ranking(event: event, scope: scope, previous: false))
+        } label: {
             CompetitionRow(title: scope.leagueTitle, icon: icon, value: rank.map(CompetitionDisplay.rank))
         }
         .buttonStyle(CardNavigationButtonStyle())
@@ -259,7 +319,9 @@ struct CompetitionHubView: View {
                         .disabled(!ready)
                         .accessibilityIdentifier("competition-challenge")
                     } else {
-                        NavigationLink(value: ActivityDetailDestination.competitionSettings) {
+                        NavigationLink {
+                    CompetitionSettingsView()
+                } label: {
                             CompetitionRow(
                                 title: String(localized: "Friend Challenge"), icon: "bolt.fill",
                                 subtitle: String(localized: "Choose whether to share scores for 1-on-1 challenges.")
@@ -272,9 +334,9 @@ struct CompetitionHubView: View {
             }
             StandardCard(padding: 0) {
                 VStack(spacing: 0) {
-                    NavigationLink(value: ActivityDetailDestination.competitionRanking(
-                        event: event, scope: .world, previous: true
-                    )) {
+                    NavigationLink {
+                        CompetitionDestinationView(destination: .ranking(event: event, scope: .world, previous: true))
+                    } label: {
                         CompetitionRow(title: String(localized: "Previous Results"), icon: "clock")
                     }
                     .buttonStyle(CardNavigationButtonStyle())
@@ -299,7 +361,9 @@ struct CompetitionHubView: View {
     }
 
     private var badgeLink: some View {
-        NavigationLink(value: SeasonalMissionRoute.collection(.workout)) {
+        NavigationLink {
+            SeasonalMissionHubView(model: .shared, initialScope: .workout, canLoadHealthKitData: canLoadHealthKitData)
+        } label: {
             CompetitionRow(title: String(localized: "Badge Collection"), icon: "medal.fill")
         }
         .buttonStyle(CardNavigationButtonStyle())
