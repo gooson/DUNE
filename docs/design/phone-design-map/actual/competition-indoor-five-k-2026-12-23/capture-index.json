@@ -60,7 +60,8 @@
           "ax_attachment": "A24-disconnected-AX_0_0045F11A-DC3E-42AD-8FE3-0EBA825C62A5.txt",
           "ax_sha256": "a38d7b50fb437db4d5caec4fc263287574a93e878ceae7e1aaf74529dfdb43a0",
           "captured_at": 1797968903.26,
-          "asserted_copy": "Game Center에 연결해 주간 활동과 5km 기록을 비교해 보세요."
+          "asserted_copy": "Game Center에 연결해 주간 활동과 5km 기록을 비교해 보세요.",
+          "ax_file": "ax/iphone-A25-disconnected.txt"
         },
         {
           "screen_id": "A25",
@@ -78,7 +79,8 @@
           "ax_attachment": "A24-five-k-indoor-AX_0_140950B5-1F50-499B-8762-31C57A0F26AE.txt",
           "ax_sha256": "dc6fd616fa82f02b667c88147ac993853af544a0304ef3cafb191463f3f0d76e",
           "captured_at": 1797969028.864,
-          "asserted_copy": "가장 빠른 5km 기록"
+          "asserted_copy": "가장 빠른 5km 기록",
+          "ax_file": "ax/iphone-A25-five-k.txt"
         },
         {
           "screen_id": "A26",
@@ -96,7 +98,8 @@
           "ax_attachment": "A28-five-k-indoor-previous-AX_0_D41DABC1-BFDB-4CF9-B06D-88963091695F.txt",
           "ax_sha256": "23544512ad5625ea8dcf95a1d481fdf206d6d3bfb303bafaf921b87450b2c8dd",
           "captured_at": 1797968942.884,
-          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요.",
+          "ax_file": "ax/iphone-A26-previous.txt"
         },
         {
           "screen_id": "A26",
@@ -114,7 +117,8 @@
           "ax_attachment": "A25-five-k-indoor-rules-AX_0_023376A7-814F-4F95-B5FD-F65E1AE00A55.txt",
           "ax_sha256": "a16ed3b8bfcba2e1583a1003d1b9ade577eda8ea7a866b8da92835fb3304c40f",
           "captured_at": 1797968985.366,
-          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요.",
+          "ax_file": "ax/iphone-A26-ranking.txt"
         },
         {
           "screen_id": "A27",
@@ -132,7 +136,8 @@
           "ax_attachment": "A25-five-k-indoor-rank-detail-AX_0_841EBA5D-6006-4830-B7DA-34A3A2B3D2EB.txt",
           "ax_sha256": "f6e67485e97f2fc15dadbb8fa4e4ffc225c1c1ec644e223e7f7ab8470c818142",
           "captured_at": 1797968991.911,
-          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요.",
+          "ax_file": "ax/iphone-A27-rank-detail.txt"
         },
         {
           "screen_id": "A28",
@@ -150,9 +155,12 @@
           "ax_attachment": "A26-five-k-indoor-AX_0_C158E705-7717-4BDE-88E0-807746BBA9DA.txt",
           "ax_sha256": "8002de7ee219c85f17a181572ae4d8de86db51e3098e20bf6169e7f2d73e3822",
           "captured_at": 1797969035.466,
-          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요.",
+          "ax_file": "ax/iphone-A28-score.txt"
         }
-      ]
+      ],
+      "attachment_manifest": "attachment-manifests/iphone.json",
+      "original_xcresult_present_at_finalization": false
     },
     {
       "device": "ipad",
@@ -203,7 +211,8 @@
           "ax_attachment": "A24-disconnected-AX_0_CEF21738-7A74-4CF9-84E7-2F064803AE25.txt",
           "ax_sha256": "28f5d66c218301de8777e17be4c378317ab5045a266bcde69012d9a805a3e7c7",
           "captured_at": 1797969123.205,
-          "asserted_copy": "Game Center에 연결해 주간 활동과 5km 기록을 비교해 보세요."
+          "asserted_copy": "Game Center에 연결해 주간 활동과 5km 기록을 비교해 보세요.",
+          "ax_file": "ax/ipad-A25-disconnected.txt"
         },
         {
           "screen_id": "A26",
@@ -221,7 +230,8 @@
           "ax_attachment": "A28-five-k-indoor-previous-AX_0_BAD22C0E-C135-4D5F-8F36-5AC9AF713188.txt",
           "ax_sha256": "9f84928ba89fe10dbcee4087f3925b2d97552f28ecb504ea7cd4da1cdae83beb",
           "captured_at": 1797969151.075,
-          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요.",
+          "ax_file": "ax/ipad-A26-previous.txt"
         },
         {
           "screen_id": "A26",
@@ -239,7 +249,8 @@
           "ax_attachment": "A25-five-k-indoor-rules-AX_0_B9F65EF2-BB74-4340-AB77-7A5F03D77EF9.txt",
           "ax_sha256": "c7f835545464487faab7ea5abd7ab8a4dd00f0eb3ce5f54296e88af753fc6c07",
           "captured_at": 1797969182.973,
-          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요.",
+          "ax_file": "ax/ipad-A26-ranking.txt"
         },
         {
           "screen_id": "A27",
@@ -257,9 +268,12 @@
           "ax_attachment": "A25-five-k-indoor-rank-detail-AX_0_DBA51E61-F927-4E7A-ABE1-B14883D8D0C6.txt",
           "ax_sha256": "6e8bfb4f6da8bad6898fac1e7c1eb055ee7630e8286b052ec038fd8ead945332",
           "captured_at": 1797969189.726,
-          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요.",
+          "ax_file": "ax/ipad-A27-rank-detail.txt"
         }
-      ]
+      ],
+      "attachment_manifest": "attachment-manifests/ipad.json",
+      "original_xcresult_present_at_finalization": true
     },
     {
       "device": "duo-closed",
@@ -311,7 +325,8 @@
           "ax_attachment": "A24-disconnected-AX_0_10BDF834-A0B8-4642-BA15-047E67D72ED1.txt",
           "ax_sha256": "9173241e1b23654a76873ffd1f75cd409c2b91567ec0bc436bbbff36f1e5b786",
           "captured_at": 1797969290.219,
-          "asserted_copy": "Game Center에 연결해 주간 활동과 5km 기록을 비교해 보세요."
+          "asserted_copy": "Game Center에 연결해 주간 활동과 5km 기록을 비교해 보세요.",
+          "ax_file": "ax/duo-closed-A25-disconnected.txt"
         },
         {
           "screen_id": "A25",
@@ -329,7 +344,8 @@
           "ax_attachment": "A24-five-k-indoor-AX_0_3603EE0A-7F82-4FC9-AB61-C24A25FF3534.txt",
           "ax_sha256": "fab2242f604b663de85e607a2425306d6a33d579164df0c73e8155feb92ba3f5",
           "captured_at": 1797969416.975,
-          "asserted_copy": "가장 빠른 5km 기록"
+          "asserted_copy": "가장 빠른 5km 기록",
+          "ax_file": "ax/duo-closed-A25-five-k.txt"
         },
         {
           "screen_id": "A26",
@@ -347,7 +363,8 @@
           "ax_attachment": "A28-five-k-indoor-previous-AX_0_56C67548-1844-40D5-9DE8-1BD11E5AE712.txt",
           "ax_sha256": "f612edd638840d4c955d559ce40ffdfa90387c861ee9a5052a58b8ba12797149",
           "captured_at": 1797969330.756,
-          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요.",
+          "ax_file": "ax/duo-closed-A26-previous.txt"
         },
         {
           "screen_id": "A26",
@@ -365,7 +382,8 @@
           "ax_attachment": "A25-five-k-indoor-rules-AX_0_36A9F229-5ABE-4DA6-BBB7-B224C0CAB3AA.txt",
           "ax_sha256": "06a46965f077b995cb0015dd64ac66550a2afa42a38c33f552bf03cd178bc09d",
           "captured_at": 1797969373.922,
-          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요.",
+          "ax_file": "ax/duo-closed-A26-ranking.txt"
         },
         {
           "screen_id": "A27",
@@ -383,7 +401,8 @@
           "ax_attachment": "A25-five-k-indoor-rank-detail-AX_0_49BE7EF6-0639-4432-BF68-3C3B3DAEB344.txt",
           "ax_sha256": "5af7e3675c4499f539973c4a9db523d3bdf723ddb3c8e659fdd193018299983d",
           "captured_at": 1797969380.87,
-          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요.",
+          "ax_file": "ax/duo-closed-A27-rank-detail.txt"
         },
         {
           "screen_id": "A28",
@@ -401,9 +420,12 @@
           "ax_attachment": "A26-five-k-indoor-AX_0_93B3D1F8-233B-4508-AA4E-62A2F50F83E4.txt",
           "ax_sha256": "f0006bbab2933cca8b2e3fcee60e902825473699a91c65111453db453338b01e",
           "captured_at": 1797969423.913,
-          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요.",
+          "ax_file": "ax/duo-closed-A28-score.txt"
         }
-      ]
+      ],
+      "attachment_manifest": "attachment-manifests/duo-closed.json",
+      "original_xcresult_present_at_finalization": true
     },
     {
       "device": "duo-open",
@@ -455,7 +477,8 @@
           "ax_attachment": "A24-disconnected-AX_0_F143C866-73A6-48E6-965C-F2A46C29E22B.txt",
           "ax_sha256": "7f093e947e11bc4e92ce801a702f2548919fda214a3f52d5dc3ee516cc4c0b24",
           "captured_at": 1797969466.717,
-          "asserted_copy": "Game Center에 연결해 주간 활동과 5km 기록을 비교해 보세요."
+          "asserted_copy": "Game Center에 연결해 주간 활동과 5km 기록을 비교해 보세요.",
+          "ax_file": "ax/duo-open-A25-disconnected.txt"
         },
         {
           "screen_id": "A25",
@@ -473,7 +496,8 @@
           "ax_attachment": "A24-five-k-indoor-AX_0_955B0CD2-83D0-45D9-907C-8CF41BB05F68.txt",
           "ax_sha256": "b60a8e6ee7851e49c071d8fb872521532b9336d73b4322794119fac1b5a0fcb1",
           "captured_at": 1797969572.079,
-          "asserted_copy": "가장 빠른 5km 기록"
+          "asserted_copy": "가장 빠른 5km 기록",
+          "ax_file": "ax/duo-open-A25-five-k.txt"
         },
         {
           "screen_id": "A26",
@@ -491,7 +515,8 @@
           "ax_attachment": "A28-five-k-indoor-previous-AX_0_03C22029-5545-477F-AF19-CB7E266A43EE.txt",
           "ax_sha256": "7fb22a91d92bf228260b5182da7de94ae9939dd9fae29b9c5c7106ad85799cba",
           "captured_at": 1797969499.966,
-          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요.",
+          "ax_file": "ax/duo-open-A26-previous.txt"
         },
         {
           "screen_id": "A26",
@@ -509,7 +534,8 @@
           "ax_attachment": "A25-five-k-indoor-rules-AX_0_81ACB411-B017-4497-B1C2-42B64CE898FB.txt",
           "ax_sha256": "bfce9e579f2b1472a48a3df45d3fd6d87f1d1f61aaf2ea0c373b16ecc92014dc",
           "captured_at": 1797969535.758,
-          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요.",
+          "ax_file": "ax/duo-open-A26-ranking.txt"
         },
         {
           "screen_id": "A27",
@@ -527,7 +553,8 @@
           "ax_attachment": "A25-five-k-indoor-rank-detail-AX_0_193CE18F-BBBF-49BB-9166-E46205E7F75A.txt",
           "ax_sha256": "7853d664ca3342041cc626e7898de07314ad31f9f84bd4cc41b48a09e2dbe5e8",
           "captured_at": 1797969542.947,
-          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요.",
+          "ax_file": "ax/duo-open-A27-rank-detail.txt"
         },
         {
           "screen_id": "A28",
@@ -545,9 +572,12 @@
           "ax_attachment": "A26-five-k-indoor-AX_0_D6F56E0E-CA5D-480C-A614-4FE7A24592B8.txt",
           "ax_sha256": "8d1ef8d220657b36f2e26ebedb4a21411425044d3c79b6e0e071c1f3bab1876b",
           "captured_at": 1797969579.028,
-          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요.",
+          "ax_file": "ax/duo-open-A28-score.txt"
         }
-      ]
+      ],
+      "attachment_manifest": "attachment-manifests/duo-open.json",
+      "original_xcresult_present_at_finalization": true
     }
   ],
   "duo_panel_evidence": {
@@ -596,5 +626,5 @@
       }
     }
   },
-  "scope_note": "실제 기기 운동 표본, Game Center 서버 계정, 일본어 화면은 미검증. 합성 기록 UI와 실제 Domain 계산을 검증했다."
+  "scope_note": "실제 기기 운동 표본, Game Center 서버 계정, 일본어 화면은 미검증. 합성 기록 UI와 실제 Domain 계산을 검증했다. iPhone xcresult 원본은 PNG·AX 추출 이후 Xcode가 자동 정리했으며 원본 attachment manifest, 추출 PNG·AX, 성공 로그의 결과 JSON을 보존했다."
 }

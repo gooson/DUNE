@@ -1,0 +1,102 @@
+Optional(Attributes: Application, 0x106be12c0, pid: 52714, label: '듄'
+Element subtree:
+ →Application, 0x106be12c0, pid: 52714, label: '듄'
+    Window (Main), 0x106be0c80, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x106be21c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x106be0500, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x106be2e40, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x106be1180, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x106be30c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x106be2080, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x106be2300, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x106be3340, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x106be3c00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x106be2d00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        Other, 0x106be1f40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                          Other, 0x106be35c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                            NavigationBar, 0x106be03c0, {{0.0, 96.0}, {1032.0, 160.0}}, identifier: '순위표'
+                              Button, 0x106be17c0, {{10.0, 96.0}, {44.0, 44.0}}, identifier: 'BackButton', label: '운동 리그'
+                              StaticText, 0x106be3e80, {{20.0, 207.5}, {88.5, 41.0}}, label: '순위표'
+                            Other, 0x106be3840, {{0.0, 0.0}, {1032.0, 1376.0}}
+                              Other, 0x106be2f80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                Other, 0x109e1de00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                  Other, 0x109e1c000, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                    Image, 0x109e1fc00, {{0.0, -108.0}, {1032.0, 1484.0}}
+                                    ScrollView, 0x109e1f840, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                      Other, 0x109e1f480, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                        Other, 0x109e1cb40, {{0.0, 0.0}, {1032.0, 244.0}}
+                                      Other, 0x109e1dcc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                      Other, 0x109e1e1c0, {{0.0, 256.0}, {1032.0, 828.5}}
+                                        StaticText, 0x109e1d040, {{152.0, 272.0}, {65.0, 24.0}}, label: '5K 타임'
+                                        Button, 0x109e1cf00, {{152.0, 312.0}, {364.0, 44.0}}, identifier: 'competition-scope-world', label: '전 세계'
+                                        Button, 0x109e1ebc0, {{516.0, 312.0}, {364.0, 44.0}}, identifier: 'competition-scope-friends', label: '친구', Selected
+                                        StaticText, 0x109e1d2c0, {{152.0, 372.0}, {291.5, 16.0}}, label: '친구 순위를 선택해도 전체 사용자가 기록을 볼 수 있어요.'
+                                        StaticText, 0x109e1c640, {{176.0, 404.0}, {45.0, 16.0}}, label: '프리시즌'
+                                        StaticText, 0x109e1e940, {{176.0, 422.0}, {350.0, 16.0}}, label: '2026년 12월 22일 오전 3:01 – 2026년 12월 28일 오전 12:00'
+                                        Button, 0x109e1e300, {{152.0, 454.0}, {728.0, 60.0}}, identifier: 'competition-my-rank', label: '내 순위, 3위, 23:40'
+                                          StaticText, 0x109e1c780, {{164.0, 467.0}, {34.0, 34.0}}, label: 'D'
+                                          StaticText, 0x109e1f0c0, {{206.0, 463.8}, {48.5, 20.5}}, label: '내 순위'
+                                          StaticText, 0x109e1d680, {{206.0, 486.2}, {22.5, 18.0}}, label: '3위'
+                                          StaticText, 0x109e1db80, {{803.0, 473.8}, {48.5, 20.5}}, label: '23:40'
+                                          Image, 0x109e1fac0, {{861.5, 479.0}, {6.0, 10.5}}, identifier: 'chevron.right', label: '앞으로'
+                                        Button, 0x109e1cc80, {{172.0, 609.5}, {226.5, 154.5}}, identifier: 'competition-rank-2', label: 'Sable, 23:24, 2위'
+                                          StaticText, 0x109e1ea80, {{261.5, 609.5}, {48.0, 48.0}}, label: 'S'
+                                          StaticText, 0x109e1e580, {{265.3, 665.5}, {40.0, 18.0}}, label: 'Sable'
+                                          StaticText, 0x109e1e6c0, {{267.6, 691.5}, {35.5, 14.5}}, label: '23:24'
+                                          StaticText, 0x109e1e440, {{276.6, 722.2}, {17.5, 33.5}}, label: '2위'
+                                        Button, 0x109e1f980, {{402.5, 550.0}, {227.0, 214.0}}, identifier: 'competition-rank-1', label: 'Nori, 23:08, 1위'
+                                          Image, 0x106a8b480, {{505.5, 551.5}, {21.5, 16.5}}, identifier: 'crown.fill', label: '채워진 왕관'
+                                          StaticText, 0x106a8b0c0, {{485.0, 577.5}, {62.0, 62.0}}, label: 'N'
+                                          StaticText, 0x106a8b980, {{501.0, 647.5}, {30.0, 18.0}}, label: 'Nori'
+                                          StaticText, 0x106a88f00, {{498.2, 673.5}, {35.5, 14.5}}, label: '23:08'
+                                          StaticText, 0x106a8ad00, {{509.0, 713.2}, {14.0, 33.5}}, label: '1위'
+                                        Button, 0x106a8b840, {{633.5, 619.5}, {226.5, 144.5}}, identifier: 'competition-rank-3', label: 'DUNE, 23:40, 3위'
+                                          StaticText, 0x106a8b5c0, {{722.5, 619.5}, {48.0, 48.0}}, label: 'D'
+                                          StaticText, 0x106a88780, {{725.7, 675.5}, {42.0, 18.0}}, label: 'DUNE'
+                                          StaticText, 0x106a8b340, {{728.9, 701.5}, {35.5, 14.5}}, label: '23:40'
+                                          StaticText, 0x106a8b700, {{737.7, 727.2}, {18.0, 33.5}}, label: '3위'
+                                        Button, 0x106a8af80, {{152.0, 800.0}, {728.0, 60.0}}, identifier: 'competition-rank-4', label: 'Luna, 4위, 23:56'
+                                          StaticText, 0x10a934000, {{164.0, 813.0}, {34.0, 34.0}}, label: 'L'
+                                          StaticText, 0x10a934140, {{206.0, 809.8}, {39.0, 20.5}}, label: 'Luna'
+                                          StaticText, 0x10a934280, {{206.0, 832.2}, {22.5, 18.0}}, label: '4위'
+                                          StaticText, 0x10a9343c0, {{803.0, 819.8}, {48.5, 20.5}}, label: '23:56'
+                                          Image, 0x10a934500, {{861.5, 825.0}, {6.0, 10.5}}, identifier: 'chevron.right', label: '앞으로'
+                                        Button, 0x10a934640, {{152.0, 860.5}, {728.0, 60.0}}, identifier: 'competition-rank-5', label: 'Echo, 5위, 24:12'
+                                          StaticText, 0x10a934780, {{164.0, 873.5}, {34.0, 34.0}}, label: 'E'
+                                          StaticText, 0x10a9348c0, {{206.0, 870.2}, {39.5, 20.5}}, label: 'Echo'
+                                          StaticText, 0x10a934a00, {{206.0, 892.8}, {22.5, 18.0}}, label: '5위'
+                                          StaticText, 0x10a934b40, {{803.0, 880.2}, {48.5, 20.5}}, label: '24:12'
+                                          Image, 0x10a934c80, {{861.5, 885.5}, {6.0, 10.5}}, identifier: 'chevron.right', label: '앞으로'
+                                        StaticText, 0x10a934dc0, {{152.0, 936.5}, {223.5, 16.0}}, identifier: 'competition-ranking-updated', label: '2026년 12월 23일 오전 4:52 업데이트됨'
+                                        Button, 0x10a934f00, {{152.0, 968.5}, {728.0, 50.0}}, identifier: 'competition-leaderboard-open', label: 'Game Center에서 전체 순위 보기'
+                                        StaticText, 0x10a935040, {{152.0, 1034.5}, {661.0, 34.0}}, label: '완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요.'
+                                      Other, 0x10a935180, {{999.0, 204.0}, {30.0, 1142.0}}, label: '수직 스크롤 막대, 1페이지', value: 0%
+                                        Other, 0x10a9352c0, {{1026.0, 478.5}, {3.0, 869.0}}
+                                      Other, 0x10a935400, {{999.0, 204.0}, {30.0, 1142.0}}, label: '수직 스크롤 막대, 1페이지', value: 0%
+                                        Other, 0x10a935540, {{1026.0, 478.5}, {3.0, 869.0}}
+                            Toolbar, 0x10a935680, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'Toolbar', label: '도구 막대'
+                              Other, 0x10a9357c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x10a935900, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x10a935a40, {{0.0, 32.0}, {1032.0, 44.0}}
+                    Button, 0x10a935b80, {{321.5, 36.0}, {56.0, 36.0}}, identifier: 'ToggleSideBar', label: '사이드바 토글'
+                    Button, 0x10a935cc0, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today'
+                      Button, 0x10a935e00, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today'
+                    Button, 0x10a935f40, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                      Button, 0x10a936080, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                    Button, 0x10a9361c0, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                      Button, 0x10a936300, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                    Button, 0x10a936440, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+                      Button, 0x10a936580, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+              Other, 0x10a9366c0, {{0.0, 32.0}, {1032.0, 1324.0}}
+              Other, 0x10a936800, {{516.0, 694.0}, {0.0, 0.0}}
+    Window, 0x10a936940, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10a936a80, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10a936bc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x106be12c0, pid: 52714, label: '듄'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10a936d00, pid: 52714, label: '듄'
+  }
+)

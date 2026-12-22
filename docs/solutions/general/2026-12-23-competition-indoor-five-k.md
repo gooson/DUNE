@@ -41,3 +41,5 @@ related_solutions:
 - 수정 전과 수정 후의 실제 Domain 계산기를 합성 데이터로 실행했다. 수정 후에는 변동 페이스 15km의 가장 빠른 5km가 20:00(공백 없음), 20:01(1ms·10ms 공백), 11ms·1초 공백에서는 기록 없음으로 확인됐다.
 - 실제 사용자가 볼 수 있는 기능 공지 후보. iPhone에서 운동 리그 → 5K 타임을 열면 검증 가능한 완료 실내·실외 러닝의 최단 5km 시간이 계산된다. 기기에서 거리·시간 표본을 읽을 수 있어야 한다.
 - 전용 iOS 앱 빌드와 단위 58/58 통과. iPhone 4/4, iPad 3/3, Duo 접힘·펼침 각각 4/4, 총 15개 UI 통과. [실제 화면 22장](../../design/phone-design-map/actual/competition-indoor-five-k-2026-12-23/index.html)에는 캡처 원본과 AX 검증 출처를 연결했다. 실제 HealthKit 데이터와 Game Center 계정, 일본어 UI는 미확인이다.
+
+일반 iPhone의 xcresult 원본은 추출 이후 Xcode의 보존 정책에 의해 정리됐다. 실제 PNG·AX와 attachment manifest, 선택 테스트 성공 결과 JSON은 실제 디자인맵에 보존했다.
