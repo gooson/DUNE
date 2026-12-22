@@ -167,6 +167,49 @@ class SimulatorWorktreeTests(unittest.TestCase):
         ''', check=False)
         self.assertNotEqual(failed.returncode, 0)
 
+    def test_malformed_successful_baseline_stops_before_simulator_mutation(self):
+        root = self.worktrees[0]
+        source = "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"
+        result = self.shell(root, f"""
+        _find_simulator_by_name() {{ return 0; }}
+        _simctl_bounded() {{
+            if [[ "$2" == "list" ]]; then
+                printf '{{"devices":{{"mock":{{}}}}}}'
+            else
+                echo 'unexpected mutation' >&2
+                return 1
+            fi
+        }}
+        ensure_worktree_simulator {source} 'iPhone Test'
+        """, check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("Invalid simulator baseline", result.stderr)
+        self.assertNotIn("unexpected mutation", result.stderr)
+        self.assertEqual(registry.read_registry(root), [])
+        self.assertEqual(registry.orphan_files(root), [])
+
+    def test_malformed_name_query_stops_clone_and_reset(self):
+        root = self.worktrees[0]
+        for command in (
+            "ensure_worktree_simulator AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE 'iPhone Test'",
+            "reset_worktree_simulator 'Apple Watch Test'",
+        ):
+            with self.subTest(command=command):
+                result = self.shell(root, """
+                _simctl_bounded() {
+                    if [[ "$2" == "list" && "$4" == "available" ]]; then
+                        printf '{"devices":{"mock":{}}}'
+                    else
+                        echo 'unexpected mutation or baseline' >&2
+                        return 1
+                    fi
+                }
+                """ + command, check=False)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("Could not query simulator", result.stderr)
+                self.assertNotIn("unexpected mutation or baseline", result.stderr)
+
     def test_registry_deletes_only_recorded_matching_device(self):
         root = self.worktrees[0]
         udid = "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"
@@ -408,6 +451,54 @@ path.write_text(json.dumps(state))
                 run.assert_not_called()
                 self.assertIn("Simulator registry error:", stderr.getvalue())
                 self.assertEqual(registry.read_registry(root), [])
+
+    def test_duplicate_json_keys_cannot_erase_ownership_evidence(self):
+        root = self.worktrees[0]
+        udid = "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"
+        name = "iPhone" + registry.worktree_suffix(root)
+        registry.write_registry(root, [{"udid": udid, "name": name,
+                                        "worktree": str(root.resolve()), "preclone_verified": True}])
+        registry.mark_orphan(root, udid, name)
+        device = json.dumps({"udid": udid, "name": name, "state": "Shutdown"})
+        duplicate = '{"devices":{"mock":[' + device + '],"mock":[]}}'
+        duplicate_top_level = '{"devices":{"mock":[' + device + ']},"devices":{}}'
+        duplicate_id = '{"devices":{"mock":[{"udid":"' + udid + '","udid":"invalid"}]}}'
+        before = registry.registry_path(root).read_bytes()
+        marker_before = registry.orphan_files(root)[0].read_bytes()
+        for response in (duplicate, duplicate_top_level, duplicate_id):
+            with self.subTest(response=response):
+                output = subprocess.CompletedProcess([], 0, response)
+                with mock.patch.object(registry, "run_simctl", return_value=output) as run:
+                    with self.assertRaisesRegex(ValueError, "duplicate simctl JSON key"):
+                        registry.cleanup(root)
+                run.assert_called_once_with("list", "devices", "-j", capture_output=True)
+                self.assertEqual(registry.registry_path(root).read_bytes(), before)
+                self.assertEqual(registry.orphan_files(root)[0].read_bytes(), marker_before)
+                baseline = self.root / "baseline.json"
+                baseline.write_text(response)
+                with self.assertRaisesRegex(ValueError, "duplicate simctl JSON key"):
+                    registry.read_baseline(str(baseline))
+
+    def test_mixed_case_udid_registration_and_orphan_reuse(self):
+        root = self.worktrees[0]
+        udid = "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"
+        name = "iPhone Test" + registry.worktree_suffix(root)
+        output = subprocess.CompletedProcess([], 0, json.dumps({"devices": {"mock": [
+            {"udid": udid.lower(), "name": name, "state": "Shutdown"},
+        ]}}))
+        with mock.patch.object(registry, "run_simctl", return_value=output):
+            self.assertEqual(registry.reconcile_clone(root, name, set()), 0)
+            registry.record(root, udid.lower(), name, set())
+            self.assertTrue(registry.is_recorded(root, udid.lower(), name))
+        self.assertEqual(len(registry.read_registry(root)), 1)
+        registry.mark_orphan(root, udid, name)
+        self.assertTrue(registry.is_orphan(root, udid.lower()))
+        result = self.shell(root, f"""
+        _find_simulator_by_name() {{ echo {udid.lower()}; }}
+        ensure_worktree_simulator 11111111-2222-3333-4444-555555555555 'iPhone Test'
+        """, check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("unresolved orphan marker", result.stderr)
 
     def test_valid_empty_inventory_clears_absent_ownership_evidence(self):
         root = self.worktrees[0]

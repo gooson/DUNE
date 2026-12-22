@@ -2,7 +2,7 @@
 tags: [simulator, ownership, cleanup, python, testing]
 date: 2026-12-23
 category: plan
-status: approved
+status: implemented
 topic: simulator-inventory-validation
 confidence: high
 related_solutions: ["docs/solutions/testing/2026-12-06-readiness-json.md", "docs/solutions/testing/2026-12-13-simulator-four-way.md"]
@@ -30,13 +30,16 @@ related_brainstorms: []
 | File | Change Type | Description |
 |---|---|---|
 | scripts/lib/worktree-simulator-registry.py | fix | live 및 baseline JSON 검증 |
-| scripts/tests/test-simulator-worktree.py | test | 잘못된 목록과 정상 빈 목록 회귀 |
+| scripts/lib/simulator-worktree.sh | fix | 이름 조회와 복제 전 기준 목록 검증 |
+| scripts/codex-pipeline.py | fix | 변경된 runner source closure를 검토된 parallel lock profile로 등록 |
+| scripts/tests/test-simulator-worktree.py | test | 잘못된 목록과 정상 빈 목록, 복제 사전 조건 회귀 |
 
 ## Implementation Steps
 
 1. 임시 registry와 orphan marker로 cleanup 실패 및 보존을 검증하는 테스트를 추가한다.
 2. 공통 목록 변환 함수에서 구조, UDID 및 중복을 확인한다. live와 baseline 조회에 적용한다.
-3. 기존 clone/cleanup 계약과 호스트에서 확보한 정상 목록을 검사한다.
+3. 이름 조회와 복제 전 저장된 기준 목록에 같은 검증을 적용한다. 기존/신규 parallel lock source profile을 유지한다.
+4. 기존 clone/cleanup, lock 감사 계약과 호스트에서 확보한 정상 목록을 검사한다.
 
 ## Edge Cases
 
@@ -46,7 +49,9 @@ related_brainstorms: []
 | 기기 항목이 객체가 아니거나 UDID 불량, 중복 | 목록 전체 거절 |
 | 유효한 빈 배열 | 실제 부재로 처리 |
 | 삭제 후 목록 오류 | 등록 보존 및 nonzero |
-| clone 전 목록 오류 | 등록 및 rollback 판단 실패 |
+| clone 전 목록 오류 | source shutdown과 clone 전에 중단하고 등록 및 rollback 판단도 거절 |
+| 중복 JSON 키와 대소문자만 다른 UDID | 중복 키 및 중복 기기 거절, 소유권 비교는 대소문자 무시 |
+| 이름 조회 실패 또는 여러 일치 기기 | 복제 및 초기화 중단 |
 
 ## Testing Strategy
 

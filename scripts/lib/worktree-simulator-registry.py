@@ -66,13 +66,17 @@ def mark_orphan(root: Path, udid: str, name: str) -> None:
 
 
 def is_orphan(root: Path, udid: str) -> bool:
-    return any(path.stem == udid for path in orphan_files(root))
+    return any(path.stem.upper() == udid.upper() for path in orphan_files(root))
+
+
+def same_udid(candidate: object, udid: str) -> bool:
+    return isinstance(candidate, str) and candidate.upper() == udid.upper()
 
 
 def is_recorded(root: Path, udid: str, name: str) -> bool:
     root = root.resolve()
     with registry_lock(root):
-        return any(item.get("udid") == udid and item.get("name") == name
+        return any(same_udid(item.get("udid"), udid) and item.get("name") == name
                    and item.get("worktree") == str(root)
                    and item.get("preclone_verified") is True
                    for item in read_registry(root))
@@ -164,9 +168,25 @@ def parse_device_inventory(data: object) -> dict[str, dict]:
     return inventory
 
 
+def decode_device_inventory(text: str) -> dict[str, dict]:
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"duplicate simctl JSON key: {key}")
+            result[key] = value
+        return result
+
+    return parse_device_inventory(json.loads(text, object_pairs_hook=unique_object))
+
+
+def read_baseline(path: str) -> set[str]:
+    return set(decode_device_inventory(Path(path).read_text()))
+
+
 def devices() -> dict[str, dict]:
     result = run_simctl("list", "devices", "-j", capture_output=True)
-    return parse_device_inventory(json.loads(result.stdout))
+    return decode_device_inventory(result.stdout)
 
 
 def record(root: Path, udid: str, name: str, preexisting: set[str]) -> None:
@@ -180,9 +200,9 @@ def record(root: Path, udid: str, name: str, preexisting: set[str]) -> None:
         if existing is None or existing.get("name") != name:
             raise ValueError("new simulator identity does not match simctl")
         records = read_registry(root)
-        if any(item.get("udid") == udid and item.get("name") != name for item in records):
+        if any(same_udid(item.get("udid"), udid) and item.get("name") != name for item in records):
             raise ValueError("simulator UDID has a conflicting ownership record")
-        if not any(item.get("udid") == udid for item in records):
+        if not any(same_udid(item.get("udid"), udid) for item in records):
             records.append({"udid": udid, "name": name, "worktree": str(root),
                             "preclone_verified": True})
             write_registry(root, records)
@@ -212,9 +232,9 @@ def reconcile_clone(root: Path, name: str, preexisting: set[str]) -> int:
     if not name.endswith(worktree_suffix(root)):
         raise ValueError("clone name does not belong to this worktree")
     snapshot = devices()
+    previous_ids = {old.upper() for old in preexisting}
     candidates = [udid for udid, device in snapshot.items()
-                  if device.get("name") == name and UDID.fullmatch(udid)
-                  and udid.upper() not in {old.upper() for old in preexisting}]
+                  if device.get("name") == name and udid not in previous_ids]
     if not candidates:
         print(f"No new simulator named {name} was found after clone failure.", file=sys.stderr)
         return 0
@@ -330,22 +350,31 @@ def _cleanup(root: Path, target_name: str | None = None) -> int:
 
 def main() -> int:
     operations = {"record", "reconcile-clone", "cleanup", "cleanup-name", "absent", "rollback-safe", "mark-orphan",
-                  "is-orphan", "is-recorded"}
+                  "is-orphan", "is-recorded", "find-name", "validate-baseline"}
     if len(sys.argv) < 3 or sys.argv[1] not in operations:
-        print("Usage: worktree-simulator-registry.py record ROOT UDID NAME BASELINE_JSON | reconcile-clone ROOT NAME BASELINE_JSON | cleanup ROOT | cleanup-name ROOT NAME | absent ROOT UDID | rollback-safe ROOT UDID NAME BASELINE_JSON | mark-orphan ROOT UDID NAME | is-orphan ROOT UDID | is-recorded ROOT UDID NAME",
+        print("Usage: worktree-simulator-registry.py record ROOT UDID NAME BASELINE_JSON | reconcile-clone ROOT NAME BASELINE_JSON | cleanup ROOT | cleanup-name ROOT NAME | absent ROOT UDID | rollback-safe ROOT UDID NAME BASELINE_JSON | mark-orphan ROOT UDID NAME | is-orphan ROOT UDID | is-recorded ROOT UDID NAME | find-name ROOT NAME (stdin JSON) | validate-baseline ROOT BASELINE_JSON",
               file=sys.stderr)
         return 2
     operation = sys.argv[1]
     root = Path(sys.argv[2]).resolve()
     try:
+        if operation == "validate-baseline" and len(sys.argv) == 4:
+            read_baseline(sys.argv[3])
+            return 0
+        if operation == "find-name" and len(sys.argv) == 4:
+            matches = [device["udid"] for device in decode_device_inventory(sys.stdin.read()).values()
+                       if device["name"] == sys.argv[3] and device.get("isAvailable", True)]
+            if len(matches) > 1:
+                raise ValueError("multiple simulators match the requested name")
+            if matches:
+                print(matches[0])
+            return 0
         if operation == "record" and len(sys.argv) == 6:
-            baseline = json.loads(Path(sys.argv[5]).read_text())
-            preexisting = set(parse_device_inventory(baseline))
+            preexisting = read_baseline(sys.argv[5])
             record(root, sys.argv[3], sys.argv[4], preexisting)
             return 0
         if operation == "reconcile-clone" and len(sys.argv) == 5:
-            baseline = json.loads(Path(sys.argv[4]).read_text())
-            preexisting = set(parse_device_inventory(baseline))
+            preexisting = read_baseline(sys.argv[4])
             return reconcile_clone(root, sys.argv[3], preexisting)
         if operation == "cleanup" and len(sys.argv) == 3:
             return cleanup(root)
@@ -354,8 +383,7 @@ def main() -> int:
         if operation == "absent" and len(sys.argv) == 4 and UDID.fullmatch(sys.argv[3]):
             return 0 if sys.argv[3].upper() not in devices() else 1
         if operation == "rollback-safe" and len(sys.argv) == 6:
-            baseline = json.loads(Path(sys.argv[5]).read_text())
-            preexisting = set(parse_device_inventory(baseline))
+            preexisting = read_baseline(sys.argv[5])
             return 0 if rollback_safe(root, sys.argv[3], sys.argv[4], preexisting) else 1
         if operation == "mark-orphan" and len(sys.argv) == 5:
             mark_orphan(root, sys.argv[3], sys.argv[4])
