@@ -34,17 +34,18 @@ private struct LauncherTimelineProvider: TimelineProvider {
 
 private struct LauncherComplicationView: View {
     @Environment(\.widgetFamily) private var family
+    @Environment(\.widgetRenderingMode) private var renderingMode
 
     var body: some View {
         switch family {
         case .accessoryCircular:
             ZStack {
                 AccessoryWidgetBackground()
-                mark(size: 30)
+                mark(size: 32)
             }
             .accessibilityLabel(Text("Open DUNE"))
         case .accessoryCorner:
-            mark(size: 28)
+            mark(size: 30)
                 .widgetLabel { Text(verbatim: "DUNE") }
                 .accessibilityLabel(Text("Open DUNE"))
         case .accessoryRectangular:
@@ -57,12 +58,14 @@ private struct LauncherComplicationView: View {
     }
 
     private func mark(size: CGFloat) -> some View {
-        Image("WatchLauncherMark")
-            .renderingMode(.template)
+        let fullColor = renderingMode == .fullColor
+        return Image(fullColor ? "WatchLauncherFullColorMark" : "WatchLauncherMark")
+            .renderingMode(fullColor ? .original : .template)
             .resizable()
             .scaledToFit()
             .frame(width: size, height: size)
             .foregroundStyle(.primary)
+            .widgetAccentable(renderingMode == .accented)
     }
 
     private var label: some View {
