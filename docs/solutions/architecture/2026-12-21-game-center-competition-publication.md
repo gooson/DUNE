@@ -53,6 +53,8 @@ related_files:
 
 `GameCenterCompetitionService`는 인증 결과를 수신하는 핸들러를 유지하고, 현재 인증된 플레이어가 있으면 연결을 즉시 재사용한다. 자동 인증에서 받은 로그인 화면은 수동 연결까지 보류하며 일반 연결은 15초, 실제 로그인 화면이 열린 경우에는 120초의 대기 시간을 적용한다. [Apple의 인증 흐름](https://developer.apple.com/documentation/gamekit/authenticating-a-player)에서 설명하는 여러 번의 핸들러 호출과 계정 상태 변경을 고려한 방식이다.
 
+리뷰 후에는 인증 대기 실패가 반환되기 전에 도착한 유효 플레이어 응답을 연결에 반영하며 UIKit이 화면 표시를 확인한 뒤에만 장시간 대기를 적용한다. 인증이 끊기는 순간 종목·대결 공개 또는 알림을 해제해도 저장된 권한을 축소하며, 다시 인증할 때까지 추가 동의는 받지 않는다. 순위 조회 전용 연결도 인증 실패 화면에서 명시적으로 해제할 수 있다.
+
 전용 iPhone 18 Pro Max(iOS 27.3)에서 CompetitionModel 및 Game Center 인증 서비스 단위 테스트 41개와 A25·A29의 실제 연결 취소·저장된 참가 복원·인증 실패 UI 테스트 3개가 통과했다. [실제 화면 6장과 출처](../../design/phone-design-map/actual/competition-authentication-2026-12-23/index.html)를 등록했다. iPad·Duo UI 검증은 저장소 실행권 점유로 시작하지 못했으며 실제 Apple 계정 인증은 미검증이다.
 
 GameKit의 Most Recent Score에는 원자적 비교 후 쓰기가 없다. 여러 기기의 동시 최초 제출은 실제 계정 및 운영 정책 검토가 필요하다. 공개 철회 후 이미 게시된 회차 결과를 지우는 범위도 Game Center 서비스에 달려 있다. 정식 배포 점수 전송은 출시 검증이 완료될 때까지 차단하며 사용자 승인에 따라 검증된 TestFlight 설치에서만 테스트 게시를 허용한다.

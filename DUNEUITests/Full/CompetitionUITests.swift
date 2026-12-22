@@ -21,7 +21,9 @@ final class CompetitionUITests: SeededUITestBaseCase {
         if name.contains("testUnavailable") { arguments.append("--competition-unavailable") }
         if name.contains("testPublicationDisabled") { arguments.append("--competition-publication-disabled") }
         if name.contains("testCancelConnection") { arguments.append("--competition-connecting") }
-        if name.contains("testSavedSessionReconnect") { arguments.append("--competition-reconnect") }
+        if name.contains("testSavedSessionReconnect") || name.contains("testForgetSavedSessionWhileUnavailable") {
+            arguments += ["--competition-reconnect", "--competition-session-persist", "--competition-session-reset"]
+        }
         if name.contains("testFriendChallengeSharing") { arguments.append("--competition-no-challenge") }
         return arguments
     }
@@ -217,13 +219,13 @@ final class CompetitionUITests: SeededUITestBaseCase {
     func testSavedSessionReconnect() {
         openLeague(connected: false)
         visible("unavailable")
-        if !isPad { visible("revoke") }
+        visible(isPad ? "forget-connection" : "revoke")
         capture("A24-saved-connection-unavailable")
         tap("connect")
         visible("cancel")
         tap("cancel")
         visible("connect")
-        if !isPad { visible("revoke") }
+        visible(isPad ? "forget-connection" : "revoke")
         capture("A24-saved-connection-cancelled")
         tap("connect")
         visible("event-weekly")
@@ -238,9 +240,46 @@ final class CompetitionUITests: SeededUITestBaseCase {
             XCTAssertTrue(visible("opt-challenge").isSelected)
         }
         capture("A27-saved-connection-restored")
+        relaunchWithoutReseedingConnection()
+        openLeague()
+        if isPad { visible("read-only") }
+        tap("settings")
+        if !isPad {
+            XCTAssertTrue(visible("opt-weekly").isSelected)
+            XCTAssertTrue(visible("opt-five-k").isSelected)
+            XCTAssertTrue(visible("opt-challenge").isSelected)
+        }
+        capture("A27-saved-connection-relaunched")
         tap("disconnect")
         visible("connect")
         XCTAssertFalse(element("revoke").exists)
+        XCTAssertFalse(element("forget-connection").exists)
+        relaunchWithoutReseedingConnection()
+        openLeague(connected: false)
+        XCTAssertFalse(element("revoke").exists || element("forget-connection").exists)
+        XCTAssertFalse(element("event-weekly").exists)
+    }
+
+    func testForgetSavedSessionWhileUnavailable() {
+        openLeague(connected: false)
+        visible("unavailable")
+        tap(isPad ? "forget-connection" : "revoke")
+        visible("connect")
+        XCTAssertFalse(element("revoke").exists || element("forget-connection").exists)
+        capture("A24-saved-connection-forgotten")
+        relaunchWithoutReseedingConnection()
+        openLeague(connected: false)
+        XCTAssertFalse(element("revoke").exists || element("forget-connection").exists)
+        XCTAssertFalse(element("event-weekly").exists)
+    }
+
+    private func relaunchWithoutReseedingConnection() {
+        var relaunch = launchConfiguration
+        relaunch.resetState = false
+        relaunch.additionalArguments.removeAll {
+            ["--competition-connected", "--competition-reconnect", "--competition-session-reset"].contains($0)
+        }
+        launchApp(with: relaunch)
     }
 
     func testWeeklyStandings() {

@@ -276,6 +276,50 @@ struct CompetitionModelTests {
         #expect(client.sent == [80, 40])
     }
 
+    @Test("A callback arriving before an authentication failure resumes restores the verified account")
+    func lateSuccessDuringConnection() async throws {
+        let client = Client()
+        try client.store.save(.init(account: client.account, events: [.weeklyActivity]))
+        let model = client.model()
+        client.authenticated = false
+        client.failAuthentication = true
+        client.beforeAuthentication = {
+            client.authenticated = true
+            client.onPlayerChange?()
+        }
+        await model.restoreConnection()
+        #expect(model.connection == .connected)
+        #expect(model.enabledEvents == [.weeklyActivity])
+        #expect(client.sent == [80])
+    }
+
+    @Test("Partial withdrawals and reminder opt-out survive authentication loss")
+    func withdrawalWhileUnauthenticated() async throws {
+        let client = Client()
+        try client.store.save(.init(account: client.account, events: Set(CompetitionEvent.allCases),
+                                   challengeEnabled: true, remindersEnabled: true))
+        let model = client.model()
+        await model.restoreConnection()
+        let challengeLoads = client.challengeLoads
+        client.authenticated = false
+        await model.updateConsent(events: [.weeklyActivity], challengeEnabled: false)
+        await model.setRemindersEnabled(false)
+        #expect(model.connection == .unavailable)
+        #expect(model.enabledEvents.isEmpty)
+        #expect(client.store.state?.events == [.weeklyActivity])
+        #expect(client.store.state?.challengeEnabled == false)
+        #expect(client.store.state?.remindersEnabled == false)
+        await model.updateConsent(events: Set(CompetitionEvent.allCases), challengeEnabled: true)
+        #expect(client.store.state?.events == [.weeklyActivity])
+        #expect(client.store.state?.challengeEnabled == false)
+        client.authenticated = true
+        client.points = 40
+        await model.restoreConnection()
+        #expect(model.enabledEvents == [.weeklyActivity])
+        #expect(!model.challengeEnabled && !model.remindersEnabled)
+        #expect(client.challengeLoads == challengeLoads)
+    }
+
     @Test("Canceling sign-in keeps the saved league, while disconnecting withdraws it")
     func cancelReconnect() async throws {
         let client = Client()
@@ -311,6 +355,13 @@ struct CompetitionModelTests {
         #expect(restored.ranking(event: .weeklyActivity, scope: .world, previous: false) != nil)
         #expect(client.interactive == [true, false])
         #expect(client.sent.isEmpty)
+        client.authenticated = false
+        client.onPlayerChange?()
+        #expect(restored.connection == .unavailable)
+        #expect(restored.hasRememberedConnection)
+        restored.disconnect()
+        #expect(!restored.hasRememberedConnection)
+        #expect(client.store.rememberedAccount == nil)
     }
 
     @Test("An explicit different-account sign-in starts a fresh unpublished preview")
@@ -918,6 +969,23 @@ struct GameCenterAuthenticationTests {
         #expect(driver.presenter.presented === controller)
     }
 
+    @Test("An unpresented login sheet keeps the short timeout and can be retried", arguments: [true, false])
+    func failedPresentation(completes: Bool) async throws {
+        let driver = AuthenticationDriver()
+        let controller = UIViewController()
+        driver.onInstall = { driver.handler?(controller, nil) }
+        driver.presenter.completesPresentation = completes
+        let service = driver.service(timeout: .milliseconds(10))
+        await #expect(throws: CompetitionError.self) { try await service.authenticate(interactive: true) }
+        #expect(driver.presenter.presented === controller)
+        driver.presenter.onPresent = {
+            driver.player = CompetitionPlayer(account: "A", nickname: "DUNE")
+            driver.handler?(nil, nil)
+        }
+        try await service.authenticate(interactive: true)
+        #expect(driver.installs == 1)
+    }
+
     @MainActor
     private final class AuthenticationDriver {
         var player: CompetitionPlayer?
@@ -946,12 +1014,13 @@ struct GameCenterAuthenticationTests {
     private final class RecordingPresenter: UIViewController {
         var presented: UIViewController?
         var onPresent: (() -> Void)?
+        var completesPresentation = true
 
         override func present(_ viewControllerToPresent: UIViewController, animated flag: Bool,
                               completion: (() -> Void)? = nil) {
             presented = viewControllerToPresent
             onPresent?()
-            completion?()
+            if completesPresentation { completion?() }
         }
     }
 }

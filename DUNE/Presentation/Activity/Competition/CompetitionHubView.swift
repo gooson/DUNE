@@ -216,6 +216,10 @@ struct CompetitionHubView: View {
                 Button("Stop Sharing All Scores") { model.disconnect() }
                     .frame(minHeight: 44)
                     .accessibilityIdentifier("competition-revoke")
+            } else if model.hasRememberedConnection {
+                Button("Disconnect Game Center") { model.disconnect() }
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("competition-forget-connection")
             } else if model.canSubmit && !model.publicationAvailable {
                 CompetitionPublicationNotice()
             } else {

@@ -25,11 +25,13 @@ extension CompetitionModel {
     fileprivate static func fixture(phone: Bool, arguments: [String]) -> CompetitionModel {
         let client = CompetitionFixture(arguments: arguments)
         let persistentReminders = arguments.contains("--competition-reminders-persist")
-        let fixtureDefaults = persistentReminders ? UserDefaults(suiteName: "dune.competition.fixture.reminders") : nil
+        let persistentSession = arguments.contains("--competition-session-persist")
+        let fixtureDefaults = persistentSession ? UserDefaults(suiteName: "dune.competition.fixture.session")
+            : persistentReminders ? UserDefaults(suiteName: "dune.competition.fixture.reminders") : nil
         let directory = fixtureDefaults != nil
-            ? URL.applicationSupportDirectory.appending(path: "CompetitionFixtureReminders") : nil
+            ? URL.applicationSupportDirectory.appending(path: persistentSession ? "CompetitionFixtureSession" : "CompetitionFixtureReminders") : nil
         let store = CompetitionParticipationStore(directory: directory, defaults: fixtureDefaults ?? .standard)
-        if arguments.contains("--competition-reminders-reset") {
+        if arguments.contains("--competition-reminders-reset") || arguments.contains("--competition-session-reset") {
             store.rememberedAccount = nil
             try? store.save(nil)
         }

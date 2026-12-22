@@ -121,11 +121,20 @@ final class GameCenterCompetitionService: CompetitionClient {
             pendingController = controller
             if let token = attempt {
                 if interactive, let presenter = presenterProvider() {
-                    pendingController = nil
                     authenticationController = controller
-                    // Only the actual system sign-in sheet needs a longer user-input budget.
-                    armTimeout(.seconds(120), token: token)
-                    presenter.present(controller, animated: true)
+                    armTimeout(initialTimeout, token: token)
+                    presenter.present(controller, animated: true) { [weak self, weak controller] in
+                        guard let self, let controller, attempt == token,
+                              authenticationController === controller else { return }
+                        guard controller.presentingViewController != nil else {
+                            authenticationController = nil
+                            finish(.failure(CompetitionError.unavailable))
+                            return
+                        }
+                        pendingController = nil
+                        // Extend the wait only after UIKit confirms the sign-in sheet.
+                        armTimeout(.seconds(120), token: token)
+                    }
                 } else {
                     finish(.failure(CompetitionError.unavailable))
                 }
@@ -149,7 +158,10 @@ final class GameCenterCompetitionService: CompetitionClient {
     }
 
     private func abandonAttempt(_ error: Error) {
-        authenticationController?.dismiss(animated: true)
+        if let controller = authenticationController, controller.presentingViewController != nil {
+            pendingController = nil
+            controller.dismiss(animated: true)
+        }
         authenticationController = nil
         needsNewHandler = pendingController == nil
         finish(.failure(error))
@@ -170,7 +182,9 @@ final class GameCenterCompetitionService: CompetitionClient {
             .first { $0.activationState == .foregroundActive && $0.keyWindow != nil }
         var host = scene?.keyWindow?.rootViewController
         while let presented = host?.presentedViewController { host = presented }
-        return host?.isBeingDismissed == false ? host : nil
+        guard let host, host.viewIfLoaded?.window != nil,
+              !host.isBeingDismissed, !host.isBeingPresented else { return nil }
+        return host
     }
 
     func disconnect() {

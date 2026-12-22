@@ -29,6 +29,7 @@ final class CompetitionModel {
     @ObservationIgnored private var needsAllEvents = false
     @ObservationIgnored private var requestIDs: [Key: UUID] = [:]
     @ObservationIgnored private var backgroundRetryDeferred = false
+    @ObservationIgnored private var authenticatedDuringConnection = false
     @ObservationIgnored var onSummaryChange: (@MainActor (CompetitionRank?, Date?) -> Void)?
 
     let canSubmit: Bool
@@ -36,6 +37,7 @@ final class CompetitionModel {
     private(set) var remindersEnabled: Bool
     private(set) var reminderPermissionDenied = false
     private(set) var hasSavedConsent: Bool
+    private(set) var hasRememberedConnection: Bool
     private(set) var connection = CompetitionConnection.disconnected
     private(set) var nickname: String?
     private(set) var enabledEvents: Set<CompetitionEvent> = []
@@ -62,6 +64,7 @@ final class CompetitionModel {
         self.reminderScheduler = reminderScheduler
         self.remindersEnabled = store.state?.remindersEnabled == true
         self.hasSavedConsent = store.state?.events.isEmpty == false
+        self.hasRememberedConnection = store.rememberedAccount != nil
         self.now = now
         client.onPlayerChange = { [weak self] in self?.playerDidChange() }
     }
@@ -95,10 +98,17 @@ final class CompetitionModel {
     private func connect(interactive: Bool) async {
         guard !Task.isCancelled, connection != .connecting, connection != .connected else { return }
         backgroundRetryDeferred = false
+        authenticatedDuringConnection = false
         connection = .connecting
         let token = generation
         do {
-            try await client.authenticate(interactive: interactive)
+            do {
+                try await client.authenticate(interactive: interactive)
+            } catch {
+                // A successful GameKit callback can arrive before a timed-out await resumes.
+                guard token == generation, !Task.isCancelled,
+                      authenticatedDuringConnection, client.player != nil else { throw error }
+            }
             guard token == generation else { return }
             try Task.checkCancellation()
             guard let player = client.player, !player.account.isEmpty else { throw CompetitionError.unavailable }
@@ -110,12 +120,12 @@ final class CompetitionModel {
                 }
                 hasSavedConsent = false
                 remindersEnabled = false
-                store.rememberedAccount = nil
+                rememberAccount(nil)
                 try store.save(nil)
             }
             account = player.account
             nickname = player.nickname
-            store.rememberedAccount = player.account
+            rememberAccount(player.account)
             enabledEvents = publicationAvailable ? store.state?.events ?? [] : []
             challengeEnabled = enabledEvents.contains(.weeklyActivity) && store.state?.challengeEnabled == true
             connection = .connected
@@ -140,10 +150,15 @@ final class CompetitionModel {
     func disconnect() {
         clearSession(connection: .disconnected)
         client.disconnect()
-        store.rememberedAccount = nil
+        rememberAccount(nil)
         hasSavedConsent = false
         remindersEnabled = false
         do { try store.save(nil) } catch { status = .unavailable }
+    }
+
+    private func rememberAccount(_ account: String?) {
+        store.rememberedAccount = account
+        hasRememberedConnection = account != nil
     }
 
     private func clearSession(connection: CompetitionConnection) {
@@ -164,11 +179,13 @@ final class CompetitionModel {
     /// Only this explicit action may present the system authorization prompt.
     func setRemindersEnabled(_ enabled: Bool) async {
         checkIdentity()
-        guard connection == .connected, let account,
-              !enabledEvents.isEmpty, var state = store.state,
-              state.account == account else {
+        guard canSubmit, var state = store.state, !state.events.isEmpty else {
             if !enabled { cancelReminders() }
             return
+        }
+        // Disabling a previously saved reminder remains valid even if authentication is lost.
+        if enabled {
+            guard connection == .connected, state.account == account, !enabledEvents.isEmpty else { return }
         }
         reminderRevision = UUID()
         if !enabled { reminderScheduler?.cancel() }
@@ -222,7 +239,11 @@ final class CompetitionModel {
 
     private func playerDidChange() {
         checkIdentity()
-        guard connection != .connected, connection != .connecting, client.player != nil,
+        if connection == .connecting {
+            authenticatedDuringConnection = client.player != nil
+            return
+        }
+        guard connection != .connected, client.player != nil,
               hasSavedConsent || store.rememberedAccount != nil else { return }
         // GameKit can complete authentication after the initial wait expired.
         let token = generation
@@ -248,8 +269,20 @@ final class CompetitionModel {
         events: Set<CompetitionEvent>, preview: CompetitionScores? = nil, challengeEnabled requested: Bool? = nil
     ) async {
         checkIdentity()
-        guard canSubmit, connection == .connected, let account else {
-            if events.isEmpty, hasSavedConsent { disconnect() }
+        guard canSubmit else { return }
+        guard connection == .connected, let account else {
+            // Honor withdrawals from a settings action that raced with authentication loss.
+            // Without a verified player, only narrowing the existing consent is permitted.
+            guard let saved = store.state else { return }
+            if events.isEmpty {
+                disconnect()
+                return
+            }
+            let retained = saved.events.intersection(events)
+            let keepChallenge = saved.challengeEnabled && requested != false && retained.contains(.weeklyActivity)
+            if retained != saved.events || keepChallenge != saved.challengeEnabled {
+                try? saveConsent(retained, account: saved.account, challenge: keepChallenge)
+            }
             return
         }
         let confirmedWeek = canOpenChallenge ? syncedChallengeWeek : nil
@@ -314,14 +347,14 @@ final class CompetitionModel {
         }
         do {
             try store.save(events.isEmpty ? nil : state)
-            enabledEvents = events
+            if connection == .connected { enabledEvents = events }
             if events.isEmpty {
                 cancelReminders()
                 remindersEnabled = false
-            } else {
+            } else if connection == .connected {
                 Task { await refreshReminders() }
             }
-            challengeEnabled = state.challengeEnabled
+            challengeEnabled = connection == .connected && state.challengeEnabled
             hasSavedConsent = !events.isEmpty
         } catch {
             disconnect()
