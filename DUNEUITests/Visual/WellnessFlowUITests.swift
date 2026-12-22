@@ -208,7 +208,7 @@ final class WellnessFlowUITests: SeededUITestBaseCase {
             let days = (0..<7).map { waitForElement("wellness-sleep-day-\($0)", timeout: 10) }
             XCTAssertEqual(days.count, 7)
             // All seven slots share one row; reveal its middle before checking hit targets.
-            reveal("wellness-sleep-day-3")
+            _ = reveal("wellness-sleep-day-3")
             for day in days {
                 XCTAssertGreaterThanOrEqual(day.frame.width, 44, "Each calendar slot needs a full-width hit target")
                 XCTAssertGreaterThanOrEqual(day.frame.height, 44, "Each calendar slot needs a 44pt hit target")
@@ -276,7 +276,7 @@ final class WellnessFlowUITests: SeededUITestBaseCase {
             }
             launchApp(with: configuration)
             navigateToWellness()
-            reveal("wellness-sleep-day-6")
+            _ = reveal("wellness-sleep-day-6")
             let viewport = app.scrollViews.firstMatch.frame.intersection(app.windows.firstMatch.frame)
             for slot in [2, 6] {
                 let day = waitForElement("wellness-sleep-day-\(slot)", timeout: 10)
@@ -295,7 +295,7 @@ final class WellnessFlowUITests: SeededUITestBaseCase {
                 XCTAssertLessThan(labels[0].frame.maxX, labels[1].frame.minX)
                 XCTAssertLessThan(labels[1].frame.maxX, labels[2].frame.minX)
             } else {
-                reveal("wellness-hero-sleep", direction: .down)
+                _ = reveal("wellness-hero-sleep", direction: .down)
             }
             addScreenshotAttachment(named: "H01-sleep-2-records-\(maximumAX ? "MaxAX" : "dark")")
         }

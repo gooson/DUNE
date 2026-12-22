@@ -5,7 +5,8 @@ import Vision
 final class WatchWorkoutLiveActivityUITests: UITestBaseCase {
     // These tests inspect SpringBoard, so the app-navigation setup in the base
     // class is deliberately skipped. The base teardown still ends the app.
-    override func setUpWithError() throws {
+    @MainActor
+    override func setUp() async throws {
         continueAfterFailure = false
     }
 

@@ -4,7 +4,8 @@
 final class PostureCaptureDiagnosticsSmokeTests: XCTestCase {
     private var app: XCUIApplication!
 
-    override func setUpWithError() throws {
+    @MainActor
+    override func setUp() async throws {
         continueAfterFailure = false
         app = XCUIApplication()
         app.launchArguments = [
@@ -16,10 +17,11 @@ final class PostureCaptureDiagnosticsSmokeTests: XCTestCase {
         app.launch()
     }
 
-    override func tearDownWithError() throws {
+    @MainActor
+    override func tearDown() async throws {
         app?.terminate()
         app = nil
-        try super.tearDownWithError()
+        try await super.tearDown()
     }
 
     func testLaunchesDirectlyIntoPostureCapture() throws {

@@ -1886,12 +1886,13 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
                       "The completed first set should keep session Done enabled")
     }
 
-    override func setUpWithError() throws {
+    @MainActor
+    override func setUp() async throws {
         if name == "-[ActivityExerciseRegressionTests testActivityExerciseMixAtMaximumAccessibilityTextSize]" {
             // This exact MAX case includes host capture handshakes and real chart interactions.
             executionTimeAllowance = 360
         }
-        try super.setUpWithError()
+        try await super.setUp()
     }
 
     func testActivityRootShowsPrimaryRegressionAnchors() throws {
@@ -5708,7 +5709,7 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
             remove.auditTap()
         }
 
-        let assignTemplate = plan.buttons.matching(NSPredicate(
+        let assignTemplate = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH %@ AND label CONTAINS %@",
             "weekly-plan-template-", Fixture.singleTemplate
         )).firstMatch

@@ -1,5 +1,6 @@
 @preconcurrency import XCTest
 
+@MainActor
 final class DailveUITestsLaunchTests: XCTestCase {
     private var app: XCUIApplication!
 
@@ -7,20 +8,22 @@ final class DailveUITestsLaunchTests: XCTestCase {
         false
     }
 
-    override func setUpWithError() throws {
+    @MainActor
+    override func setUp() async throws {
         continueAfterFailure = false
         app = XCUIApplication()
         // Terminate any lingering instance before launch (CI resilience)
         app.terminate()
     }
 
-    override func tearDownWithError() throws {
+    @MainActor
+    override func tearDown() async throws {
         if let app {
             app.terminate()
             _ = app.wait(for: .notRunning, timeout: 2)
         }
         app = nil
-        try super.tearDownWithError()
+        try await super.tearDown()
     }
 
     @MainActor

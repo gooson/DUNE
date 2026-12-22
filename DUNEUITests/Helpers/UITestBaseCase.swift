@@ -2,6 +2,7 @@
 
 /// Base class for all UI tests providing shared setup, interruption handling,
 /// and convenience navigation helpers.
+@MainActor
 class UITestBaseCase: XCTestCase {
     enum LaunchScenario: String {
         case empty = "empty"
@@ -115,7 +116,8 @@ class UITestBaseCase: XCTestCase {
         waitpid(pid, &status, 0)
     }
 
-    override func tearDownWithError() throws {
+    @MainActor
+    override func tearDown() async throws {
         if let app {
             VisualAudit.capture("before teardown \(name)")
             if let failureCount = testRun?.failureCount, failureCount > 0 {
@@ -129,10 +131,11 @@ class UITestBaseCase: XCTestCase {
             continueAfterFailure = savedContinueAfterFailure
         }
         app = nil
-        try super.tearDownWithError()
+        try await super.tearDown()
     }
 
-    override func setUpWithError() throws {
+    @MainActor
+    override func setUp() async throws {
         continueAfterFailure = false
 
         launchApp()

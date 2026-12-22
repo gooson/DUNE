@@ -5,8 +5,9 @@ import UIKit
 /// Verifies key UI elements exist and the screen renders without crashing.
 @MainActor
 final class SettingsSmokeTests: UITestBaseCase {
-    override func setUpWithError() throws {
-        try super.setUpWithError()
+    @MainActor
+    override func setUp() async throws {
+        try await super.setUp()
         navigateToSettings()
     }
 

@@ -1,7 +1,23 @@
 import SwiftUI
 
 extension EnvironmentValues {
-    @Entry var requestWorkoutHealthAccess: (@MainActor () async -> WorkoutHealthAccessResult)? = nil
+    @Entry var requestWorkoutHealthAccess: WorkoutHealthAccessAction? = nil
+}
+
+struct WorkoutHealthAccessAction: Equatable {
+    let runtimeID: UUID
+    let scenePhase: ScenePhase
+    let request: @MainActor () async -> WorkoutHealthAccessResult
+
+    // The app supplies the same action while its runtime and captured scene phase are current.
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.runtimeID == rhs.runtimeID && lhs.scenePhase == rhs.scenePhase
+    }
+
+    @MainActor
+    func callAsFunction() async -> WorkoutHealthAccessResult {
+        await request()
+    }
 }
 
 enum WorkoutHealthAccessResult {
@@ -110,7 +126,7 @@ struct WorkoutHealthAccessGate<Content: View>: View {
 }
 
 struct AppleHealthConnectionButton: View {
-    let request: @MainActor () async -> WorkoutHealthAccessResult
+    let request: WorkoutHealthAccessAction
 
     @State private var isRequesting = false
     @State private var requestFailed = false

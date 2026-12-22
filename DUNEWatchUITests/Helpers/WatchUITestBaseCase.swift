@@ -71,6 +71,7 @@ enum WatchAXID {
     static let sessionSummaryDoneLabels = ["Done", "완료", "完了", "Finishing...", "마무리 중...", "完了処理中..."]
 }
 
+@MainActor
 class WatchUITestBaseCase: XCTestCase {
     let fixtureStrengthSetCount = 3
 
@@ -139,7 +140,8 @@ class WatchUITestBaseCase: XCTestCase {
         return application.wait(for: .notRunning, timeout: timeout)
     }
 
-    override func setUpWithError() throws {
+    @MainActor
+    override func setUp() async throws {
         continueAfterFailure = false
         launchApp()
     }
@@ -159,7 +161,8 @@ class WatchUITestBaseCase: XCTestCase {
         launchApp(with: configuration)
     }
 
-    override func tearDownWithError() throws {
+    @MainActor
+    override func tearDown() async throws {
         if let app {
             if let failureCount = testRun?.failureCount, failureCount > 0 {
                 addScreenshotAttachment(named: defaultArtifactName(suffix: "failure"))
@@ -167,7 +170,7 @@ class WatchUITestBaseCase: XCTestCase {
             _ = terminateIfRunning(app, timeout: 2)
         }
         app = nil
-        try super.tearDownWithError()
+        try await super.tearDown()
     }
 
     @discardableResult

@@ -22,6 +22,7 @@ enum VisualAudit {
         isEnabled ? ["--ui-test-theme", "crimsonWake", "--ui-test-style", "dark"] : []
     }
 
+    @MainActor
     static func capture(_ action: String, file: String = #fileID, line: UInt = #line) {
         guard isEnabled else { return }
         // Navigation and keyboard transitions can outlive XCTest's idle signal.
@@ -105,6 +106,7 @@ enum VisualAudit {
         }
     }
 
+    @MainActor
     static func unavailable(_ reason: String) -> Error {
         if isEnabled {
             capture("unavailable: \(reason)")
@@ -525,7 +527,7 @@ enum AXID {
 extension XCTestCase {
     /// Registers an interruption monitor that auto-accepts system permission alerts
     /// (Location, HealthKit, Notifications, etc.).
-    /// Call in `setUpWithError()` before `app.launch()`.
+    /// Call during setup before `app.launch()`.
     nonisolated func addSystemPermissionMonitor() {
         _ = addUIInterruptionMonitor(withDescription: "System Permission Alert") { alert in
             MainActor.assumeIsolated {
