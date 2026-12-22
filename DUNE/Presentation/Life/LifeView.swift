@@ -359,6 +359,7 @@ private struct HabitListQueryView: View {
         let habit: HabitDefinition
         let date: Date
         let originDay: Date
+        var initialAddition: Double?
     }
     @State private var journalSelection: JournalSelection?
     @State private var journalReceipt: LifeQuickRecordReceipt?
@@ -421,6 +422,9 @@ private struct HabitListQueryView: View {
                 onRecord: { habit, date in
                     journalSelection = JournalSelection(habit: habit, date: date, originDay: date)
                 },
+                onRepeatDuration: { habit, date, amount in
+                    journalSelection = JournalSelection(habit: habit, date: date, originDay: date, initialAddition: amount)
+                },
                 onOpenReceipt: { receipt in
                     if let habit = habitsByID[receipt.habitID], LifeJournalPins.isEligible(habit) {
                         journalSelection = JournalSelection(habit: habit, date: receipt.day, originDay: receipt.originDay)
@@ -452,7 +456,8 @@ private struct HabitListQueryView: View {
             viewModel.validationError = nil
             onJournalDismissed()
         }) { selection in
-            LifeQuickRecordSheet(habit: selection.habit, additionalLogs: habitLogs, initialDate: selection.date) { date, value, notDone in
+            LifeQuickRecordSheet(habit: selection.habit, additionalLogs: habitLogs, initialDate: selection.date,
+                                 initialAddition: selection.initialAddition) { date, value, notDone in
                 let saved = replaceValue(for: selection.habit, value: value, date: date,
                                          isPastEntry: !Calendar.current.isDateInToday(date),
                                          explicitNotDone: notDone, persist: true)

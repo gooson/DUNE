@@ -7,6 +7,117 @@ struct IntakeLedgerTests {
 
     private let cup = CoffeeServing(name: "Morning", caffeineMG: 85, volumeML: 275, includesWater: true)
 
+    @Test("Daily history preserves gaps, effective goals and calendar boundaries", arguments: [7, 30, 90])
+    func dailyHistory(days: Int) throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "America/Los_Angeles"))
+        let end = try #require(calendar.date(from: DateComponents(year: 2026, month: 3, day: 9, hour: 9)))
+        let today = calendar.startOfDay(for: end)
+        let first = try #require(calendar.date(byAdding: .day, value: 1 - days, to: today))
+        let yesterday = try #require(calendar.date(byAdding: .day, value: -1, to: today))
+        let tomorrow = try #require(calendar.date(byAdding: .day, value: 1, to: today))
+        var ledger = IntakeLedger()
+        try ledger.setGoals(.init(water: 2_000), at: first.addingTimeInterval(-1), calendar: calendar)
+        try ledger.setGoals(.init(caffeine: 300), at: end, calendar: calendar)
+        try ledger.setGoals(.init(water: 500), at: tomorrow, calendar: calendar)
+        for time in [first.addingTimeInterval(-1), first, today, tomorrow] {
+            ledger.insert(.init(kind: .water, amount: 200, consumedAt: time, source: .phone), calendar: calendar)
+        }
+        let coffee = IntakeRecord(kind: .caffeine, amount: 85, consumedAt: end, source: .phone, coffee: cup.details)
+        ledger.insert(coffee, calendar: calendar)
+        for inclusion in [IntakeInclusion.pending, .excluded] {
+            ledger.insert(.init(
+                kind: .caffeine, amount: 100, consumedAt: yesterday, source: .phone,
+                inclusion: inclusion, coffee: cup.details
+            ), calendar: calendar)
+        }
+
+        let history = ledger.dailyHistory(endingOn: end, days: days, calendar: calendar)
+        #expect(history.count == days)
+        #expect(history.first?.date == first)
+        #expect(history.last?.date == today)
+        #expect(history.compactMap(\.summary.water) == [200, 475])
+        #expect(history.compactMap(\.summary.caffeine) == [85])
+        #expect(history.last?.summary.lastCaffeineAt == end)
+        #expect(history.last?.records.first == coffee)
+        #expect(history.last?.goals == IntakeGoals(caffeine: 300))
+        let gap = try #require(history.first { $0.date == yesterday })
+        #expect(gap.goals == IntakeGoals(water: 2_000))
+        #expect(gap.records.count == 2)
+        #expect(gap.summary == IntakeSummary(records: []))
+        #expect(history.dropLast().allSatisfy { $0.goals.water == 2_000 })
+        #expect(ledger.dailyHistory(endingOn: end, days: 0).isEmpty)
+    }
+
+    @Test func recentRecordsSurviveSnapshotGapWithoutChangingTotals() throws {
+        var ledger = IntakeLedger()
+        let earlier = now.addingTimeInterval(-5 * 86_400)
+        let water = IntakeRecord(kind: .water, amount: 325, consumedAt: earlier, source: .phone)
+        let coffee = IntakeRecord(
+            kind: .caffeine, amount: 85, consumedAt: earlier.addingTimeInterval(600), source: .watch, coffee: cup.details
+        )
+        ledger.insert(.init(kind: .water, amount: 125, consumedAt: earlier.addingTimeInterval(-60), source: .phone))
+        ledger.insert(water)
+        ledger.insert(coffee)
+        ledger.insert(.init(kind: .water, amount: 200, consumedAt: now, source: .phone, inclusion: .pending))
+        ledger.insert(.init(kind: .caffeine, amount: 60, consumedAt: now, source: .watch, inclusion: .excluded))
+        let deleted = watchRecord()
+        ledger.insert(deleted)
+        ledger.remove(id: deleted.id)
+        try ledger.receive(IntakeCommand(action: .create, record: deleted), now: now)
+
+        let data = try JSONEncoder().encode(IntakeSnapshot(ledger: ledger, now: now))
+        let snapshot = try JSONDecoder().decode(IntakeSnapshot.self, from: data)
+        #expect(snapshot.recentRecords?.count == 2)
+        #expect(ledger.recentRecord(kind: .water) == water)
+        #expect(ledger.recentRecord(kind: .caffeine) == coffee)
+        #expect(snapshot.recentRecord(kind: .water) == water)
+        #expect(snapshot.recentRecord(kind: .caffeine) == coffee)
+        #expect(IntakeSummary(records: snapshot.records) == IntakeSummary(records: []))
+        #expect(!snapshot.covers(earlier))
+        ledger.remove(id: coffee.id)
+        #expect(IntakeSnapshot(ledger: ledger, now: now).recentRecord(kind: .caffeine) == nil)
+    }
+
+    @Test func legacySnapshotUsesIncludedRecordsAndStableTieBreak() throws {
+        var ledger = IntakeLedger()
+        let low = try #require(UUID(uuidString: "00000000-0000-0000-0000-000000000001"))
+        let high = try #require(UUID(uuidString: "00000000-0000-0000-0000-000000000002"))
+        let first = IntakeRecord(id: low, kind: .water, amount: 100, consumedAt: now, source: .phone)
+        let second = IntakeRecord(id: high, kind: .water, amount: 150, consumedAt: now, source: .phone)
+        ledger.insert(second)
+        ledger.insert(first)
+        ledger.insert(.init(kind: .caffeine, amount: 60, consumedAt: now, source: .watch, inclusion: .pending))
+        let data = try JSONEncoder().encode(IntakeSnapshot(ledger: ledger, now: now))
+        #expect(!String(decoding: data, as: UTF8.self).contains("recentRecords"))
+        let snapshot = try JSONDecoder().decode(IntakeSnapshot.self, from: data)
+        #expect(ledger.recentRecord(kind: .water) == second)
+        #expect(snapshot.recentRecord(kind: .water) == second)
+        #expect(snapshot.recentRecord(kind: .water, excluding: [second.id]) == first)
+        #expect(snapshot.recentRecord(kind: .caffeine) == nil)
+    }
+
+    @Test func repeatWaitsForReceiptAndAnOlderSnapshotCannotReverseUndo() throws {
+        var ledger = IntakeLedger()
+        let older = watchRecord(timeOffset: -4 * 86_400)
+        ledger.insert(older)
+        let repeated = watchRecord()
+        let create = IntakeCommand(action: .create, record: repeated)
+        try ledger.receive(create, now: now)
+        ledger.revision += 1
+        let created = IntakeSnapshot(ledger: ledger, now: now)
+        #expect(created.recentRecord(kind: .water, excluding: [repeated.id]) == older)
+        #expect(created.recentRecord(kind: .water) == repeated)
+        try ledger.receive(IntakeCommand(action: .delete, record: repeated), now: now)
+        ledger.revision += 1
+        try ledger.receive(create, now: now)
+        let undone = IntakeSnapshot(ledger: ledger, now: now)
+        #expect(undone.shouldReplace(created))
+        #expect(!created.shouldReplace(undone))
+        #expect(undone.recentRecord(kind: .water) == older)
+        #expect(undone.records.isEmpty)
+    }
+
     @Test func scalesFromOneCupAndChecksBothLimits() throws {
         let half = try #require(cup.scaled(halfCups: 1))
         #expect(half.caffeineMG == 43)

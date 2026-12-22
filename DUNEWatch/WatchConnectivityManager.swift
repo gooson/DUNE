@@ -573,7 +573,8 @@ final class WatchConnectivityManager: NSObject {
     }
 
     func requestIntakeSnapshot() {
-        guard WCSession.isSupported(), WCSession.default.activationState == .activated, WCSession.default.isReachable else {
+        guard WatchIntakeStore.shared.allowsConnectivity, WCSession.isSupported(),
+              WCSession.default.activationState == .activated, WCSession.default.isReachable else {
             return
         }
         WCSession.default.sendMessage([IntakeConnectivityKey.refresh: true], replyHandler: nil, errorHandler: nil)

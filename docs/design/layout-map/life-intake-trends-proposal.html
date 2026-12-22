@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Life · 시간과 섭취 기록 | DUNE 디자인 시안</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;letter-spacing:-.02em;color:#f8ecdc;background:#1d1a18;font-variant-numeric:tabular-nums;word-break:keep-all;--art:url('../../../DUNE/Resources/ArtistEditions/desertWarm.jpg')}
+body{margin:0;background:radial-gradient(ellipse at 28% 27%,#4c3b30,transparent 63%),linear-gradient(145deg,#2c241e,#161618);min-height:100vh}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit;border:none;background:none;padding:0}
+button,select{cursor:pointer;touch-action:manipulation}
+button{min-height:44px}
+button:active{opacity:.66}
+:focus-visible{outline:3px solid #369bce;outline-offset:1px}
+button:disabled{opacity:.3;cursor:default}
+a{color:inherit;text-underline-offset:3px}
+svg{display:block;flex-shrink:0}
+main{width:min(1216px,96%);margin:auto;padding:24px 0 42px}
+header,nav,.row,.tools,.segments,.heading,.center,.control,.title,.timeline,.amount,.tabs,.foot{display:flex;align-items:center}
+header,.row,.heading,.foot,.title{justify-content:space-between;gap:8px}
+.tools,.control,.center{gap:6px}
+.center,.control{justify-content:center}
+header{margin-bottom:20px;flex-wrap:wrap;gap:16px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:22px;line-height:1.2;letter-spacing:-.045em}
+.brand{font-size:11px;color:#e3b985;letter-spacing:.17em;font-weight:700;margin-bottom:5px}
+nav,.segments,.tools{background:#ffffff0c;border:1px solid #ffffff18;border-radius:30px;padding:3px}
+nav button,.tools button,.tools select{padding:0 14px;min-height:38px;border-radius:23px;font-size:13px;font-weight:600;color:#e4d4c4;white-space:nowrap}
+nav [aria-pressed=true],.tools [aria-pressed=true]{background:#f2ddc0;color:#432d1d}
+.tools{gap:0}
+.tools select{max-width:136px;background:#ffffff0a;color-scheme:dark}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px);align-items:start}
+.single{grid-template-columns:minmax(0,402px);justify-content:center}
+.wide{grid-template-columns:minmax(0,1040px);justify-content:center}
+.frame{min-width:0;container-type:inline-size}
+.screen,dialog{
+ --base:#faf2e5;--sheet:#fffaf2;--text:#35261f;--quiet:#735f50;--accent:#87502f;--rule:#deceba;--well:#f1e8db;
+ --cup:#984212;--water:#116578;--clock:#614e8b;--shadow:#7047220d;--glass:#fffcf6ed;--shade:#ffffff74;
+ color:var(--text);background:var(--base);position:relative;isolation:isolate;overflow:hidden;
+ font-size:14px;border-radius:34px;box-shadow:0 0 0 1px #ffffff46,0 20px 42px #0003;letter-spacing:-.02em;
+}
+.dark .screen,.dark dialog{
+ --base:#26201d;--text:#fff2e1;--sheet:#352d28;--quiet:#d9c3b0;--accent:#edb475;--rule:#604d40;--well:#43382e;
+ --cup:#ffb46d;--water:#77ddef;--clock:#c7b6ff;--shadow:#0001;--glass:#43362ef0;--shade:#ffffff09;color-scheme:dark
+}
+.screen::before,.hero::before{content:"";position:absolute;inset:0 0 auto;width:100%;height:175px;background:var(--art) center 89%/cover no-repeat;mask-image:linear-gradient(black 52%, transparent);-webkit-mask-image:linear-gradient(black 52%, transparent);z-index:-1}
+.dark .screen::before{filter:brightness(.46) saturate(1.45);opacity:.82}
+.screen{padding:0 15px 14px}
+.status{height:37px;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 15px;font-weight:660;letter-spacing:0;font-size:14px}
+.title{height:58px;margin-bottom:10px}
+.title h2{font-size:19px;font-weight:730;text-shadow:0 1px 6px var(--base)}
+.title h2.big{font-size:32px;letter-spacing:-.05em}
+.round{display:grid;place-items:center;width:44px;height:44px;flex:none;color:var(--accent);border-radius:50%;background:var(--glass);border:1px solid var(--shade);box-shadow:0 2px 9px #44260c19}
+.hero{background:linear-gradient(125deg,#3c2a20,#604630);color:#fff0d9;padding:12px 15px;border-radius:21px;position:relative;overflow:hidden;isolation:isolate}
+.hero::before{opacity:.1;mix-blend-mode:screen;height:100%;mask-image:none;-webkit-mask-image:none}
+.eyebrow{color:#f2c584;font-size:11px;letter-spacing:.19em;font-weight:700}
+.hero strong{font-size:20px;letter-spacing:-.04em}
+.hero .row{line-height:1.6}
+small,.small{font-size:12px}
+.muted{color:var(--quiet)}
+.heading{min-height:48px}
+.heading h3,h3{font-size:17px;font-weight:710}
+.textbtn,.textbtn:visited{font-size:13px;color:var(--accent);font-weight:640}
+.day{margin:2px 0 10px;border-radius:18px;background:var(--glass);font-weight:600}
+.day button{min-width:44px;color:var(--accent)}
+.day button:nth-child(2){flex:1;color:var(--text)}
+.day button:first-child svg,.day button:last-child svg{margin:auto}
+.cards{display:grid;gap:9px}
+.time{--tone:var(--clock);--deep:#443958;--color:#bcadff;--light:#ede5ff}
+.caffeine{--tone:var(--cup);--deep:#63371f;--color:#ffac56;--light:#ffe9b2}
+.water{--tone:var(--water);--deep:#104958;--color:#42d0eb;--light:#c4fbff}
+.metric{display:grid;grid-template-columns:1fr 44px;align-items:center;min-height:106px;border:1px solid color-mix(in srgb,var(--tone) 19%,transparent);background:linear-gradient(113deg,color-mix(in srgb,var(--tone) 13%,var(--sheet)),var(--sheet) 78%);border-radius:20px;box-shadow:0 4px 9px var(--shadow)}
+.open{display:grid;grid-template-columns:23% 1fr 30%;gap:6px;align-items:center;text-align:left;width:100%;padding:12px 0 12px 8px;height:100%}
+.glow{width:100%;filter:drop-shadow(0 5px 5px #61432a1f)}
+.metric-name{font-weight:700;color:var(--tone);display:flex;gap:2px;align-items:center}
+.amount{gap:4px;align-items:baseline;white-space:nowrap}
+.amount b,.amount strong{font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;font-size:clamp(25px,8cqw,32px);letter-spacing:-.045em;line-height:1.25}
+.amount span{font-weight:600;font-size:14px}
+.open small{margin-top:3px;display:block}
+.mini{color:var(--tone);width:100%;align-self:center}
+.add{color:var(--tone);display:grid;place-items:center}
+.add svg{border-radius:100%;padding:6px;background:color-mix(in srgb,var(--tone) 11%,transparent)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+.actions button,.primary,.secondary{border-radius:15px;background:color-mix(in srgb,var(--water) 12%,var(--sheet));color:var(--water);font-size:15px;font-weight:670;min-height:50px}
+.actions .quick{background:var(--water);color:var(--sheet)}
+.subactions{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px}
+.tabs{justify-content:space-around;background:var(--glass);border:1px solid var(--shade);border-radius:34px;box-shadow:0 3px 16px #50290814;padding:4px;color:var(--text)}
+.tabs span{display:grid;place-items:center;gap:1px;font-size:10px;padding:4px 0;width:25%;font-weight:650}
+.tabs span:last-child{background:var(--well);color:var(--accent);border-radius:26px}
+.segments{background:var(--glass);border:1px solid var(--shade);margin:2px 0 11px;box-shadow:0 3px 12px var(--shadow)}
+.segments button{flex:1;min-width:44px;min-height:44px;border-radius:26px;font-weight:660}
+.segments [aria-pressed=true]{background:var(--tone);color:var(--sheet)}
+.graph{position:relative;border-radius:24px;color:white;overflow:hidden;background:radial-gradient(ellipse at top right,color-mix(in srgb,var(--deep) 68%,var(--color)),transparent 48%),linear-gradient(150deg,var(--deep),color-mix(in srgb,var(--deep),#100f12 51%));box-shadow:0 6px 16px var(--shadow);padding:12px 15px 15px}
+.graph .day{margin:-7px -10px 0;justify-content:flex-start;gap:0;background:none;width:max-content}
+.graph .day button{color:#fff;font-size:14px}
+.graph .day button:nth-child(2){color:var(--light);min-width:0}
+.graph .amount b{font-size:clamp(41px,12.5cqw,54px);line-height:1.1}
+.graph .amount span{color:var(--light);font-size:19px}
+.detail-illustration{position:absolute;width:27%;max-width:102px;right:12px;top:17px;filter:drop-shadow(0 6px 11px #1609032e)}
+.statusline{color:var(--light);font-size:13px;font-weight:620;margin-top:5px;min-height:21px}
+.plot{position:relative;margin:8px 0;touch-action:pan-y;cursor:crosshair;border-radius:10px}
+.plot svg{width:100%;height:auto;overflow:visible}
+.plot:focus-visible{outline:2px solid white}
+.legend{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;color:#fff0;line-height:1.5;color:var(--light)}
+.dashed{display:inline-block;width:16px;border-top:1.5px dashed currentColor;margin-right:5px;vertical-align:middle}
+.summary{margin-top:10px;padding-top:10px;border-top:1px solid #ffffff38;display:flex;justify-content:space-between;gap:10px}
+.summary div{display:grid;gap:1px}
+.summary div:last-child{text-align:right}
+.summary small{color:var(--light)}
+.summary b{font-size:18px}
+.records{background:var(--sheet);border-radius:20px;padding:0 15px;box-shadow:0 3px 10px var(--shadow);margin-top:11px}
+.timeline{position:relative;height:50px;font-size:11px;color:var(--quiet);margin:0 4px 5px;justify-content:space-between;align-items:flex-end;padding-bottom:4px}
+.timeline::before{content:"";display:block;position:absolute;inset:13px 0 auto;height:3px;border-radius:5px;background:var(--rule)}
+.timeline i{position:absolute;bottom:29px;transform:translateX(-50%);background:var(--tone);border:1px solid var(--sheet);border-radius:6px;width:8px;height:14px}
+.entry{border-top:1px solid color-mix(in srgb,var(--rule) 74%,transparent);padding:9px 0;min-height:54px;gap:11px}
+.entry time{font-size:14px;color:var(--quiet);font-weight:550}
+.entry .who{flex:1}
+.entry small{display:block;color:var(--quiet);margin-top:1px}
+.entry strong{font-size:16px;color:var(--tone)}
+.entry .dot{width:7px;height:7px;border-radius:10px;background:var(--tone)}
+.no-data{padding:22px 4px;text-align:center}
+.no-data button{display:block;margin:4px auto 0}
+.foot{font-size:13px;color:#dbc7b0;margin-top:19px;flex-wrap:wrap;gap:12px}
+.foot a{color:#f4ddbf}
+.note{font-size:13px;line-height:1.75;color:#cfbfaf;margin-top:23px;border-top:1px solid #ffffff26;padding-top:16px}
+.note summary{font-size:14px;color:#e6d2b9;cursor:pointer;font-weight:600}
+.note p{margin-top:10px}
+figure img{width:100%;display:block;border-radius:34px}
+figcaption,.compare-title{font-weight:600;margin:0 auto 12px;text-align:center;font-size:14px;color:#ecd4b6}
+.wide .screen{padding:0 24px 22px}
+.wide .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wide .metric .open{grid-template-columns:30% 1fr;gap:10px;padding:16px 0 16px 15px}
+.wide .metric .mini{grid-column:1/-1;width:100%;max-height:95px}
+.wide .hero,.wide .day,.wide .tabs,.wide .segments{max-width:480px;margin-inline:auto}
+.wide .detail-grid{display:grid;grid-template-columns:1.3fr 1fr;align-items:start;gap:16px}
+.wide .records{margin-top:0}
+.wide .graph{padding:18px 22px}
+.wide .graph .day{margin:-8px 0 2px}
+.wide .actions,.wide .subactions{max-width:460px;margin-inline:auto}
+dialog{width:min(380px,93%);max-height:90vh;overflow-y:auto;border:1px solid var(--rule);padding:18px 20px;border-radius:24px;position:fixed}
+dialog::backdrop{background:#1c1009a6;backdrop-filter:blur(6px)}
+dialog .heading{margin-bottom:14px}
+dialog label{display:grid;gap:6px;font-size:14px;font-weight:600;margin-top:12px}
+dialog input:not([type=checkbox]),dialog select{width:100%;padding:10px 12px;border:1px solid var(--rule);background:var(--sheet);border-radius:12px;min-height:46px;font-size:17px}
+dialog .primary{margin-top:20px;background:var(--accent);color:var(--base);width:100%}
+dialog .check{min-height:44px;display:flex;align-items:center}
+dialog input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
+dialog .entry:first-child{border:0}
+#toast{position:fixed;z-index:10;left:50%;bottom:18px;transform:translateX(-50%);background:#241f1a;color:#fff7ee;padding:5px 8px 5px 18px;border:1px solid #ffffff38;border-radius:22px;box-shadow:0 10px 30px #0004;width:max-content;max-width:96vw;font-size:14px}
+#toast[hidden]{display:none}#toast{font-size:13px}#toast button{padding:0 12px;font-weight:bold;color:#f3c590}
+@media(max-width:1090px){main{width:97%}.board{gap:12px}.screen{padding-inline:11px}header{gap:10px;justify-content:center}h1{font-size:19px}.tools button,.tools select,nav button{padding-inline:10px}}
+@media(max-width:940px){main{max-width:746px;width:95%;padding-top:16px}.board:not(.wide):not(.single){grid-template-columns:repeat(2,minmax(0,1fr))}.wide .cards{grid-template-columns:1fr}.wide .metric .open{grid-template-columns:15% 1fr 32%;padding:12px}.wide .metric .mini{grid-column:auto}.wide .detail-grid{grid-template-columns:1fr}.wide .records{margin:12px 0 0}.wide .screen{max-width:530px;margin:auto}.wide .hero,.wide .tabs,.wide .day,.wide .segments{max-width:none}.wide .graph .day{margin-left:-10px}}
+@media(max-width:660px){main{width:min(96%,408px);padding:14px 0 24px}.board:not(.wide):not(.single){grid-template-columns:1fr;gap:21px}header{margin-bottom:12px;justify-content:space-between;column-gap:3px}nav{order:3;width:100%;justify-content:space-around;gap:0}nav button{font-size:12px;padding:0 6px}.tools select,.tools button{font-size:12px;padding:0 8px}h1{font-size:16px}.brand{font-size:9px;margin-bottom:2px}.wide .screen{padding:0 11px 14px}.wide .metric .open{grid-template-columns:22% 1fr 30%;gap:6px;padding:12px 0 12px 8px}.wide .graph{padding:12px 15px 15px}.foot{line-height:1.7}.screen{border-radius:29px}.board{row-gap:18px}}
+@container(max-width:342px){.open{grid-template-columns:21% 1fr 25%;gap:3px;padding-left:5px}.graph{padding-inline:12px}.graph .day button{font-size:13px}.graph .day{margin-left:-10px}.entry{gap:7px}.entry .who,.entry time,.metric-name{font-size:13px}.entry strong{font-size:14px}.open small{font-size:11px}.statusline,.legend{font-size:11px}.amount span{font-size:12px}.summary b{font-size:16px}.detail-illustration{width:25%;right:8px;top:28px}.subactions button{font-size:12px}.actions button{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){button:hover{filter:brightness(1.07)}.metric:hover{border-color:var(--tone)}.open:hover .glow{transform:translateY(-2px)}.glow{transition:transform .2s}}
+
+.repeat{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:13px;font-weight:640;color:var(--tone);background:color-mix(in srgb,var(--tone) 12%,var(--sheet));border-radius:16px;min-height:48px;margin-top:9px;width:100%;padding:6px 13px}
+.repeat b{font-size:15px;white-space:nowrap}
+.metric .repeat{margin-top:0;grid-column:1/-1;border-radius:0 0 19px 19px;min-height:44px;padding:6px 14px}
+.metric .repeat b{font-size:14px}
+.repeat small{font-weight:520}
+.open{padding-block:8px}
+.metric{min-height:117px}
+.repeat label{cursor:inherit}
+.repeat span{text-align:left}
+nav button{padding:0 11px}
+.watchgrid{grid-template-columns:repeat(3, minmax(0,1fr));gap:24px}
+.watchfigure{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;align-items:start}
+.watchfigure h3{width:100%;font-size:16px;text-align:center;color:#f1d3ae}
+.watchface,.watchfigure img{color:#fff;background:#000;border:6px solid #504b47;box-shadow:0 0 0 2px #191615,0 8px 22px #0003;border-radius:48px;position:relative;display:block;width:220px;height:260px;font-size:15px;overflow:auto;scrollbar-width:none}
+.watchface{padding:9px}
+.watchface::-webkit-scrollbar{display:none}
+.watchface.smallwatch{width:174px;height:209px;border-radius:37px;padding:7px;font-size:13px}
+.watchface .head{font-size:13px;padding:1px 9px 6px;color:#f8e8dd}
+.watchface button{display:block;width:100%;background:#242120;border-radius:17px;margin-bottom:6px;color:white;font-weight:600;padding:7px}
+.watchface button.water{background:#0d323c;color:#61dfff}
+.watchface button.caffeine{background:#3c271d;color:#ffd1a1}
+.watchface small,.watchface strong{display:block}
+.watchface small{font-size:11px;font-weight:500;line-height:1.35}
+.watchface strong{font-size:1.38em;line-height:1.18}
+.watchface p{font-size:.92em;line-height:1.35;margin-bottom:8px;color:#d8cbc4;text-align:center}
+.watchface .row{gap:5px}
+.watchface .row button{flex:1;min-height:52px;font-size:.91em}
+.watchface .back{color:#ffe0b0;background:#342e29}
+.watch-totals{margin:11px 4px 10px;font-size:.95em}
+.watch-totals .row{margin-top:6px}
+.watch-totals .row b{font-size:1.15em}
+.watch-totals small{color:#c8bfba}
+.watch-totals .track{height:5px;background:#16373c;border-radius:5px;margin:4px 0}
+.watch-totals .track i{display:block;height:100%;border-radius:inherit;background:#61dfff}
+.watchface button.recent{display:flex;align-items:center;justify-content:space-around;gap:2px;padding:7px 5px}.watchface button.recent .glow{width:24%;flex-shrink:0}.watchface button.recent span{flex:1}.watchface.smallwatch button.recent .glow{width:20%}.watchface.smallwatch button.recent small{font-size:10px}.watchfigure .text{width:100%;font-size:13px;text-align:center;color:#dec9b4}
+@media(max-width:670px){nav button{padding-inline:4px;font-size:11px}.watchgrid{grid-template-columns:1fr}.watchfigure{row-gap:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="brand">DUNE　/　LIFE　 ·　 디자인 시안</div><h1>시간과 섭취 기록</h1></div>
+<nav id="views" aria-label="시안 선택"></nav>
+<div class="tools">
+<select id="scenario" aria-label="예시 상태"><option value="normal">기록 있는 날</option><option value="missing">하루 미기록</option><option value="over">목표·상한 초과</option><option value="unset">기준 미설정</option><option value="gap">사흘간 미기록</option><option value="empty">첫 기록 전</option><option value="unpin">고정 습관 없음</option></select>
+<button id="dark" aria-pressed="false">다크</button>
+</div>
+</header>
+<div id="board" class="board"></div>
+<div class="foot"><span>그래프를 누르거나 좌우로 끌어 날짜를 바꿔 보세요. 세 화면에 같은 날짜가 반영돼요.</span><span>예시 기록 · 앱에 저장되지 않아요</span></div>
+<details class="note"><summary>표시 기준과 실제 앱 화면</summary>
+<p>시간은 빠른 기록에 고정한 시간형 습관 한 가지입니다. 예시에서는 독서를 골랐어요. 시간형 습관이 없을 때는 고정할 습관을 선택할 수 있어요. 오늘의 습관 요약은 오늘 기준으로 남고 빠른 기록만 선택한 날짜를 따라갑니다.</p>
+<p>독서 시간은 하루 합계와 최근 입력한 분량을 따로 보여 줍니다. 최근 추가량을 저장한 경우에만 다음 입력 창에 채우고 확인해요. 이 시안의 오늘 합계 45분은 20분과 25분 두 번의 입력으로 구성했습니다.</p>
+<p>그래프는 기기에서 본 날짜별 섭취량을 보여 줍니다. 수분에는 물과 ‘수분에 포함’을 선택한 커피의 음료량만 한 번씩 합산해요. 카페인은 입력한 함량만 더합니다. 합계에서 제외한 기록과 미기록일은 평균에서 빠집니다. 점선은 그날 적용된 개인 목표나 상한입니다. 예시는 12월 1일에 기준을 변경했어요.</p>
+<p>2026년 12월 22일을 오늘로 설정한 합성 예시입니다. 상태를 바꾸면 이 페이지에서 추가한 기록이 초기화됩니다. 빠른 기록과 섭취 추이의 화면 구성, 날짜 이동, 예시 입력만 조작할 수 있어요. 시스템 탭과 상단 습관 요약은 배치 참고용입니다.</p>
+<p>최근 한 번의 양은 합계에 포함된 확정 기록 중 섭취 시각이 가장 늦은 항목에서 가져옵니다. 물에는 물 기록만, 커피에는 마신 양·카페인 함량·수분 포함 여부를 함께 기억합니다. 다른 기기에 전달하려면 오늘과 어제 외의 마지막 확정 기록도 기기 간 동기화 정보에 추가해야 합니다. Watch 전송 대기 중인 항목은 다음 추천에 쓰지 않아요. 이 시안에서는 전송과 되돌리기를 모의로 처리합니다.</p>
+<p>기존 앱 캡처　<a href="../phone-design-map/actual/watch-home-intake-2026-12-16/index.html">Watch 빠른 기록</a>　<a href="../phone-design-map/actual/coffee-intake-2026-12-13/index.html">수분·커피</a>　<a href="../phone-design-map/actual/life-intake-2026-12-13/index.html">목표·상한과 내역</a>　<a href="../phone-design-map/actual/today-life-quick-record-2026-12-18/index.html">고정 습관</a>　<a href="index.html#life-title">레이아웃 맵</a></p>
+</details>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<div id="toast" hidden role="status"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+const views={all:'모아보기',life:'Life',water:'수분',caffeine:'카페인',wide:'넓게',watch:'Watch',compare:'전후 비교'};
+const kindName={time:'독서 시간',water:'수분',caffeine:'카페인'};
+const units={time:'분',water:'mL',caffeine:'mg'};
+const week=['일','월','화','수','목','금','토'];
+const fmt=n=>n==null?'—':n.toLocaleString('ko-KR');
+const date=n=>new Date(Date.UTC(2026,11,22+n));
+const iso=n=>date(n).toISOString().slice(0,10);
+const md=n=>`${date(n).getUTCMonth()+1}.${date(n).getUTCDate()}`;
+const dayName=n=>(n===0?'오늘 · ':'')+md(n)+' ('+week[date(n).getUTCDay()]+')';
+const rawIcons={
+ left:'M15 4l-8 8 8 8',right:'M9 4l8 8-8 8',add:'M12 4v16M4 12h16',close:'M5 5l14 14M5 19L19 5',
+ today:'M12 21C-5 10 4-1 12 6c8-7 17 4 0 15ZM4 12h5l2-4 2 8 2-4h5',
+ fire:'M13 2Q14 9 8 12L6 7C-2 20 13 26 19 18Q25 10 13 2ZM10 20Q7 17 13 13Q17 20 13 21',
+ leaf:'M20 19C4 22 1 11 3 3c5 3 21-3 17 16ZM8 10q5 5 14 11',
+ list:'M3 6l2 2 4-5M12 6h9M12 13h9M12 20h9M3 13h4M3 20h4',
+ calendar:'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16'
+};
+const icon=(name,size=20)=>`<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><path d="${rawIcons[name]}" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const control=(action,label,glyph,cls='round',disabled=false)=>`<button class="${cls}" data-do="${action}" aria-label="${label}" ${disabled?'disabled':''}>${icon(glyph,cls==='add'?30:20)}</button>`;
+const status=`<div class="status" aria-hidden="true">19:42<svg width="64" height="15" viewBox="0 0 64 15" fill="currentColor"><path d="M0 13V9H3V13 M5 13V7H8V13 M10 13V4H13V13 M15 13V1H18V13"/><path d="M21 5q8-8 16 0l-2 2q-6-6-12 0ZM24 8q5-5 10 0l-2 2q-3-3-6 0ZM27 11q2-2 4 0l-2 2Z"/><rect x="41" y="2" width="20" height="11" rx="3" stroke="currentColor" fill="none"/><rect x="43" y="4" width="15" height="7" rx="1.5"/><path d="M63 5v5" stroke="currentColor" stroke-width="2"/></svg></div>`;
+let gid=0;
+function illustration(k){
+ const id='ink'+(++gid);
+ const gradients=(colors,i)=>`<linearGradient id="${id+i}" x1="0" x2="1" y1="0" y2="1">${colors.map((c,j)=>`<stop offset="${j/(colors.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+ const paint=i=>'url(#'+id+i+')';
+ const palettes={
+   water:[['#ecfcff','#8cdcf3','#328ca7','#d4ffff'],['#aef6ff','#36cdea','#087fa7','#04b1d1'],['#f3ffff','#8feaff','#12aecf']],
+   caffeine:[['#fff6dc','#f5c281','#a65c27','#673316'],['#9e531f','#552609','#291003'],['#fff7df','#d09250','#ba6c30']],
+   time:[['#efe6ff','#c8b6fc','#6a57a0','#473175'],['#fcfaff','#e8deff','#cec1ff'],['#7862ba','#44347b']]
+ };
+ const art={
+ water:`<g transform="rotate(-8 50 52)">
+   <path d="M19 23Q50 10 81 23L74 81C71 95 29 95 26 81Z" fill="${paint(0)}" fill-opacity=".48" stroke="#90caca" stroke-width="1.5"/>
+   <path d="M23 42C37 30 62 47 77 37L72 79C66 90 34 90 28 79Z" fill="${paint(1)}"/>
+   <path d="M23 42C39 26 68 45 77 37C65 52 39 51 23 42Z" fill="#a7f7ff" stroke="#e1ffff"/>
+   <path d="M24 25L31 77Q32 82 39 82" fill="none" stroke="#fff" stroke-width="3" opacity=".73" stroke-linecap="round"/>
+   <ellipse cx="50" cy="22" rx="31" ry="8" fill="#eaffff" fill-opacity=".41" stroke="#fff" stroke-width="2.5"/>
+   <path d="M61 57h10M64 64h6M60 71h9" stroke="#ddfcff" stroke-width="1.8" stroke-linecap="round"/>
+   <g fill="#e9ffff"><circle cx="42" cy="64" r="2"/><circle cx="50" cy="54" r="3.5" opacity=".55"/><circle cx="45" cy="74" r="2.5" opacity=".6"/></g>
+   </g><path d="M69 1C65 9 60 12 60 18a9 9 0 1018 0C78 13 72 7 69 1Z" fill="${paint(2)}" stroke="#eaffff" stroke-width="1.2"/><path d="M64 17l2-4" stroke="white" stroke-width="2" stroke-linecap="round"/>`,
+ caffeine:`<path d="M28 24c9-7-7-11 3-19m13 18C56 15 35 11 48 2m11 22c9-6-3-10 4-15" stroke="${paint(2)}" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+   <ellipse cx="48" cy="79" rx="42" ry="11" fill="${paint(0)}" stroke="#f1c99d"/><ellipse cx="46" cy="77" rx="38" ry="9" fill="${paint(2)}"/>
+   <path d="M73 43C98 35 98 66 71 67" stroke="${paint(0)}" stroke-width="8" fill="none"/>
+   <path d="M13 40Q15 80 43 80Q75 81 77 40Z" fill="${paint(0)}"/>
+   <ellipse cx="45" cy="40" rx="32" ry="12.6" fill="${paint(1)}" stroke="#fff0cc" stroke-width="3"/>
+   <ellipse cx="45" cy="41" rx="27" ry="9" fill="none" stroke="#e5a758" stroke-width="1.4"/>
+   <path d="M28 39c1-7 19-9 29-3-8-2-16-1-20 1 18-3 30 8 11 10C35 49 26 44 28 39Z" fill="#f2c389"/>
+   <path d="M23 54q3 10 10 14" fill="none" stroke="#ffefc5" stroke-width="4" opacity=".75" stroke-linecap="round"/>
+   <g transform="rotate(-32 75 81)"><ellipse cx="75" cy="81" rx="12" ry="7" fill="${paint(1)}"/><path d="M64 81c12-4 12 4 22 0" fill="none" stroke="#da9963" stroke-width="1.5"/></g>`,
+ time:`<circle cx="50" cy="52" r="39" fill="${paint(0)}" stroke="#eee4ff" stroke-width="1.5"/><circle cx="49" cy="50" r="33" fill="${paint(1)}" stroke="#917ec4" stroke-width="2"/>
+  ${Array.from({length:12},(_,i)=>`<path d="M49 22v${i%3?3:5}" transform="rotate(${30*i},49,50)" stroke="#8167b7" stroke-width="2" stroke-linecap="round"/>`).join('')}
+  <path d="M38 39L49 50 68 41" fill="none" stroke="${paint(2)}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 50l-8 20" stroke="#cc8465" stroke-width="2.3" stroke-linecap="round"/><circle cx="49" cy="50" r="4" fill="#625098"/><path d="M16 41Q23 15 54 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>`
+ };
+ return `<svg class="glow" viewBox="0 0 100 100" aria-hidden="true"><defs>${palettes[k].map(gradients).join('')}</defs>${art[k]}</svg>`;
+}
+const isView=n=>Object.hasOwn(views,n);
+let view=isView(params.get('view'))?params.get('view'):'all',wideDetail='life',selected=0,span=7,end=0,scenario='normal',pinned=true,events={},settings={};
+const earliest=-179;
+const hour=t=>+t.split(':')[0]+ +t.split(':')[1]/60;
+function samples(mode){
+ scenario=mode;
+ $('scenario').value=mode;
+ pinned=mode!=='unpin';
+ events={};settings={};selected=0;end=0;
+ for(let d=earliest;d<=0;d++){
+   settings[d]=mode==='unset'||mode==='empty'?{}:d<-21?{water:1800,caffeine:240}:{water:2000,caffeine:200};
+   const rows=events[d]=[];
+   if(mode==='empty'||(mode==='gap'&&d>=-2)||(mode==='missing'&&d===0)||(d< -6&&-d%11===0))continue;
+   const water=d>=-6?[1600,2100,1450,2350,1750,2150,1850][d+6]:1500+50*((-d*17)%22);
+   const caffeine=d>=-6?[80,155,110,230,85,125,165][d+6]:65+5*((-d*13)%33);
+   const time=d>=-6?[25,40,20,60,35,20,45][d+6]:15+5*(-d%8);
+   if(d===0)rows.push({kind:'time',q:20},{kind:'time',q:25});
+   else rows.push({kind:'time',q:time});
+   const total=mode==='over'&&d===0?2400:water;
+   const dose=mode==='over'&&d===0?260:caffeine;
+   rows.push({kind:'water',at:'07:10',q:250,device:'Watch'},
+     {kind:'caffeine',at:'08:40',q:Math.min(95,dose),name:'아메리카노',volume:300,ml:300,device:'iPhone'},
+     {kind:'water',at:'10:20',q:350,device:'Watch'},
+     {kind:'water',at:'12:45',q:500,device:'iPhone'},
+     {kind:'water',at:'17:40',q:total-1400,device:'Watch'});
+   if(dose>95)rows.push({kind:'caffeine',at:d%2?'15:20':'14:30',q:dose-95,name:'카페라테',volume:220,device:'Watch'});
+ }
+}
+function records(k,d=selected){
+ return events[d].filter(e=>e.kind===k||(k==='water'&&e.ml)).map(e=>({...e,q:k==='water'&&e.ml?e.ml:e.q})).sort((a,b)=>(b.at||'').localeCompare(a.at||''));
+}
+function total(k,d=selected){
+ const rows=records(k,d);
+ return rows.length?rows.reduce((a,e)=>a+e.q,0):null;
+}
+const amount=(k,n)=>`<div class="amount"><b>${fmt(n)}</b>${n==null?'':`<span>${units[k]}</span>`}</div>`;
+function dateRow(){
+ return `<div class="row day">${control('prev','전날','left','',selected<=earliest)}<button class="center" data-do="date">${dayName(selected)} ${icon('calendar',15)}</button>${control('next','다음 날','right','',selected>=0)}</div>`;
+}
+function windowDates(n=span,last=end){return Array.from({length:n},(_,i)=>last-n+1+i)}
+function mini(k){
+ const ds=windowDates(7,Math.max(earliest+6,selected));
+ const vals=ds.map(d=>total(k,d)),hi=Math.max(...vals,1);
+ return `<svg class="mini" viewBox="0 0 98 56" aria-hidden="true">${vals.map((v,i)=>{
+  const h=v==null?0:41*v/hi;
+  return v==null?`<circle cx="${7+14*i}" cy="47" r="2" fill="none" stroke="currentColor"/>`:
+   `<rect x="${2+14*i}" y="${48-h}" width="10" height="${h}" rx="4" fill="currentColor" opacity="${ds[i]===selected?1:.28+.35*v/hi}"/>`;
+ }).join('')}<path d="M0 53H98" stroke="currentColor" opacity=".15"/></svg>`;
+}
+function metric(k){
+ const t=total(k),isTime=k==='time',unpin=isTime&&!pinned,rows=records(k);
+ const caption=unpin?'습관 고정':t==null?'미기록':isTime?'하루 목표 60분':'최근 '+rows[0].at;
+ const name=unpin?'시간':kindName[k];
+ return `<div class="metric ${k}"><button class="open" data-do="${unpin?'pin':isTime?'add-time':'open-'+k}" aria-label="${name} ${caption}, ${isTime?'기록':'추이 보기'}">
+ ${illustration(k)}<div><span class="metric-name">${name}${icon('right',13)}</span>${amount(k,unpin?null:t)}<small class="muted">${caption}</small></div>
+ ${unpin?'':mini(k)}</button>${control(unpin?'pin':'add-'+k,name+' 추가','add','add')}${unpin?'':repeatButton(k,true)}</div>`;
+}
+function life(){
+ return `<section class="screen" aria-label="Life 빠른 기록">${status}
+ <div class="title"><h2 class="big">Life</h2><button class="round" aria-label="기록 추가" data-do="pick">${icon('add',25)}</button></div>
+ <div class="hero"><div class="row"><span class="eyebrow">HABITS</span><small>오늘</small></div>
+ <div class="row"><strong>오늘의 습관</strong><b>1 / 3 완료</b></div></div>
+ <div class="heading"><h3>빠른 기록 <small class="muted" style="font-weight:500">· 7일 추이</small></h3><button class="textbtn" data-do="pin">고정 편집</button></div>
+ ${dateRow()}<div class="cards">${['time','caffeine','water'].map(metric).join('')}</div>
+ <div class="actions"><button class="quick" data-do="quick-250">+ 250 mL</button><button data-do="quick-500">+ 500 mL</button></div>
+ <div class="subactions">${[['pick','직접 기록'],['history','섭취 내역'],['goals','목표·상한']].map(([a,n])=>`<button class="textbtn" data-do="${a}">${n}</button>`).join('')}</div>
+ <div class="tabs" aria-hidden="true">${[['today','Today'],['fire','Activity'],['leaf','Wellness'],['list','Life']].map(([a,n])=>`<span>${icon(a,21)}${n}</span>`).join('')}</div></section>`;
+}
+function chart(k,days,values){
+ const w=320,left=13,right=278,top=13,bottom=142;
+ const limits=days.map(d=>settings[d][k]??null);
+ const tick=k==='water'?500:50;
+ const max=Math.max(2*tick,Math.ceil(Math.max(...values,...limits)/(2*tick))*2*tick);
+ const y=v=>bottom-(bottom-top)*v/max,dx=(right-left)/days.length,x=i=>left+(i+.5)*dx;
+ const isWater=k==='water',pick=days.indexOf(selected),id='gradient'+(++gid);
+ const txt=(a,b,t,anchor='middle')=>`<text x="${a}" y="${b}" text-anchor="${anchor}" font-size="11.5" fill="currentColor" opacity=".9">${t}</text>`;
+ const path=(p,stroke='currentColor',size=1,extra='')=>`<path d="${p}" stroke="${stroke}" stroke-width="${size}" fill="none" ${extra}/>`;
+ const circle=(i,q,r)=>`<circle cx="${x(i)}" cy="${y(q)}" r="${r}" fill="var(--color)" stroke="white" stroke-width="${i===pick?2.3:1.1}"/>`;
+ let graph=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--light)"/><stop offset=".4" stop-color="var(--color)" stop-opacity=".8"/><stop offset="1" stop-color="var(--color)" stop-opacity="${isWater?.07:.55}"/></linearGradient></defs>`;
+ for(const v of [max,max/2,0]){
+  graph+=path(`M${left} ${y(v)}H${right}`,'white',1,'opacity=".23"')+txt(w,y(v)+4,fmt(v),'end');
+ }
+ graph+=`<rect x="${x(pick)-Math.max(3,dx*.46)}" y="4" rx="${Math.min(9,dx*.4)}" width="${Math.max(6,dx*.92)}" height="144" fill="#fff" opacity=".1"/>`;
+ const index=span===7?[0,1,2,3,4,5,6]:[0,Math.floor(span/4),Math.floor(span/2),Math.floor(span*.75),span-1];
+ for(const i of index)graph+=txt(x(i),162,md(days[i]));
+ if(isWater){
+  // Draw independent runs. A missing day has no interpolated value.
+  for(let i=0;i<span;i++){
+   if(values[i]==null)continue;
+   let p=`M${x(i)} ${y(values[i])}`,a=i;
+   while(i+1<span&&values[i+1]!=null){
+    const mid=x(i)+dx/2;
+    p+=span===7?` C${mid} ${y(values[i])} ${mid} ${y(values[i+1])} ${x(i+1)} ${y(values[i+1])}`:` L${x(i+1)} ${y(values[i+1])}`;i++;
+   }
+   if(a===i)graph+=circle(i,values[i],2.1);
+   else graph+=`<path d="${p}V${bottom}H${x(a)}Z" fill="url(#${id})" opacity=".55"/>`+path(p,'var(--color)',span===7?3.6:1.8,'stroke-linejoin="round"');
+  }
+ }else{
+  const bw=dx*(span===7?.58:.72);
+  values.forEach((v,i)=>{
+   if(v==null)return;
+   graph+=`<rect x="${x(i)-bw/2}" y="${y(v)}" width="${bw}" height="${bottom-y(v)}" rx="${Math.min(6,bw/2)}" fill="url(#${id})" opacity="${i===pick?1:.82}"/>`;
+  });
+ }
+ let target='';
+ limits.forEach((v,i)=>{
+  if(v==null)return;
+  if(i===0||limits[i-1]==null)target+=`M${x(i)-dx/2} ${y(v)}`;
+  else if(v!==limits[i-1])target+=`V${y(v)}`;
+  target+=`H${x(i)+dx/2}`;
+ });
+ if(target)graph+=path(target,'white',1.4,'stroke-dasharray="4 4" opacity=".85"');
+ values.forEach((v,i)=>{
+  if(v==null)graph+=txt(x(i),bottom-4,'·');
+  else if(i===pick||(span===7&&isWater))graph+=circle(i,v,i===pick?5.5:3.3);
+ });
+ return `<div role="slider" tabindex="0" aria-label="${kindName[k]} 기록 날짜" aria-valuemin="1" aria-valuemax="${span}" aria-valuenow="${pick+1}" aria-valuetext="${dayName(selected)} ${values[pick]==null?'미기록':fmt(values[pick])+units[k]}" class="plot" data-plot="${k}"><svg viewBox="0 0 320 170" aria-hidden="true">${graph}</svg></div>`;
+}
+function eventRow(e,k){
+ const title=e.name||kindName[e.kind];
+ const sub=[e.device,e.kind==='caffeine'&&e.volume?e.volume+' mL':'',e.ml?'수분에 포함':''].filter(Boolean).join(' · ');
+ return `<div class="row entry ${k}"><time>${e.at}</time><i class="dot"></i><div class="who"><b>${title}</b><small>${sub}</small></div><strong>${fmt(e.q)} ${units[k]}</strong></div>`;
+}
+function detail(k){
+ const isWater=k==='water',unit=units[k],name=kindName[k],days=windowDates(),vals=days.map(d=>total(k,d));
+ const filtered=vals.filter(v=>v!=null),n=filtered.length;
+ const rows=records(k),t=total(k),goal=settings[selected][k],label=isWater?'목표':'개인 상한';
+ const latest=rows[0]?.at;
+ const line=t==null?'이날은 기록이 없어요':isWater?
+   (goal?`목표의 ${Math.round(t/goal*100)}%`:rows.length+'회 기록'):
+   '마지막 '+latest;
+ const diff=t!=null&&goal&&t>goal?' · '+fmt(t-goal)+' '+unit+' 초과':'';
+ const avg=n?fmt(Math.round(filtered.reduce((a,b)=>a+b,0)/n))+' '+unit:'—';
+ const range=md(days[0])+' – '+md(end);
+ return `<section class="screen ${k}" aria-label="${name} 섭취 추이">${status}
+ <div class="title">${control('back','Life로 돌아가기','left')}<h2>${name} 섭취</h2>${control('add-'+k,name+' 추가','add')}</div>
+ <div class="segments" aria-label="조회 기간">${[7,30,90].map(p=>`<button data-do="span-${p}" aria-pressed="${span===p}">${p}일</button>`).join('')}</div>
+ <div class="detail-grid"><div>
+ <div class="graph">${dateRow()}<div class="detail-illustration">${illustration(k)}</div>${amount(k,t)}
+ <div class="statusline">${line+diff}</div>
+ ${chart(k,days,vals)}
+ <div class="legend"><span>${range}</span><span>${goal?`<i class="dashed"></i>${label} ${fmt(goal)} ${unit}`:`${label} 미설정`}</span></div>
+ <div class="summary"><div><small>기록일 평균</small><b>${avg}</b></div><div><small>기록한 날</small><b>${n} / ${span}일</b></div></div>
+ </div>
+ ${repeatButton(k)}
+ </div><div class="records">
+ <div class="heading"><h3>${md(selected)} 섭취 내역</h3><button class="textbtn" data-do="goals">목표·상한</button></div>
+ ${rows.length?`<div class="timeline" aria-label="하루 중 섭취 시간">${[0,6,12,18,24].map(t=>`<span>${t}시</span>`).join('')}${rows.map(e=>`<i style="left:${hour(e.at)/24*100}%" title="${e.at}"></i>`).join('')}</div>${rows.map(e=>eventRow(e,k)).join('')}`:
+ `<div class="no-data muted">${n?'이날 기록한 내역이 없어요.':'이 기간에 기록한 내역이 없어요.'}<button class="textbtn" data-do="add-${k}">${name} 기록 추가</button></div>`}
+ </div></div></section>`;
+}
+let watchPending=null,undoRecord=null,watchScreen='quick';
+function recent(k){
+ for(let d=0;d>=earliest;d--){
+  const found=events[d].slice().reverse().filter(e=>e.kind===k).sort((a,b)=>(b.at||'').localeCompare(a.at||''))[0];
+  if(found)return found;
+ }
+ return null;
+}
+function repeatButton(k,compact=false){
+ const e=recent(k);
+ if(!e)return `<button class="repeat" data-do="add-${k}">${kindName[k]} 입력${icon('add',17)}</button>`;
+ const name=k==='time'?'최근 입력':(e.name||kindName[k]),label=k==='time'?'추가량 확인':selected===0?'다시 기록':'시간 확인';
+ const sub=e.volume?` · ${e.volume} mL${e.ml?' · 수분 포함':' · 수분 제외'}`:'';
+ return `<button class="repeat" data-do="repeat-${k}" aria-label="${name} ${e.q} ${units[k]}${sub} ${label}"><span>${name}${!compact?sub:sub&&e.ml?' · 수분 포함':''} <small>· ${label}</small></span><b>＋ ${fmt(e.q)} ${units[k]}</b></button>`;
+}
+function watchTotals(){
+ const w=total('water',0),c=total('caffeine',0),goals=settings[0];
+ const last=records('caffeine',0)[0]?.at;
+ return `<div class="watch-totals"><b>오늘 합계</b>
+ <div class="row" style="color:#61dfff">수분<b>${w==null?'미기록':fmt(w)+' mL'}</b></div>
+ ${w!=null&&goals.water?`<div class="track"><i style="width:${Math.min(100,w/goals.water*100)}%"></i></div>`:''}
+ ${goals.water?`<small>목표 ${fmt(goals.water)} mL</small>`:''}
+ <div class="row" style="color:#ffd1a1">카페인<b>${c==null?'미기록':fmt(c)+' mg'}</b></div>
+ ${goals.caffeine?`<small>상한 ${fmt(goals.caffeine)} mg${c>goals.caffeine?' · 초과':''}</small>`:''}
+ ${last?`<small>마지막 ${last}</small>`:''}
+ <small style="margin-top:7px">iPhone 합계 수신됨</small></div>`;
+}
+function watchFace(small){
+ const button=(doIt,txt,cls='')=>`<button data-do="watch-${doIt}" class="${cls}">${txt}</button>`;
+ const repeat=k=>{
+   const e=recent(k);
+   if(!e)return button('add-'+k,kindName[k]+' 입력',k);
+   return button('repeat-'+k,`${illustration(k)}<span><small>${e.name||kindName[k]} 다시 기록</small><strong>＋ ${e.q} ${units[k]}</strong>${e.volume?`<small>${e.volume} mL · 수분 ${e.ml?'포함':'제외'}</small>`:''}</span>`,k+' recent');
+ };
+ let content='';
+ if(watchPending){
+   const e=watchPending;
+   content=`<p>Watch에 저장했어요</p><strong style="text-align:center">${e.q} ${units[e.kind]}</strong><p>${e.name||kindName[e.kind]} · ${e.at}<br>${e.ml?e.ml+' mL 수분 포함<br>':''}iPhone 전송 대기</p>${button('undo','기록 되돌리기','water')}${button('send','전송 완료 예시')}`;
+ }else if(watchScreen==='saved'){
+   content=`<p>iPhone에 전달했어요</p>${button('quick','빠른 기록으로','back')}`;
+ }else if(watchScreen==='more'){
+   content=`${button('quick','‹ 빠른 기록','back')}<div class="row">${button('quick-250','250 mL','water')}${button('quick-500','500 mL','water')}</div>${button('add-water','물 직접 입력')}${button('add-caffeine','커피 직접 입력','caffeine')}${button('favorite','☆ 내 커피 · 95 mg','caffeine')}`;
+ }else content=repeat('water')+repeat('caffeine')+button('more','직접 입력 · 내 커피','back')+watchTotals();
+ return `<section class="watchfigure"><h3>시안 · ${small?'40':'46'}mm</h3><div class="watchface ${small?'smallwatch':''}"><div class="row head"><span>섭취 기록</span><b>19:42</b></div>${content}</div><p class="text">${small?'시계 안에서 아래로 스크롤할 수 있어요.':'함량과 음료량을 따로 기억해요.'}</p></section>`;
+}
+function watchView(){
+ const dir='../phone-design-map/actual/watch-home-intake-2026-12-16/';
+ return `<div class="watchfigure"><h3>기존 앱 캡처 · 46mm</h3><img alt="기존 Watch 물 250과 500 mL 바로 기록" src="${dir}H06-46mm.png"><img alt="기존 Watch 커피 편집 화면" src="${dir}H06-coffee-46mm.png"></div>${watchFace(false)}${watchFace(true)}`;
+}
+function render(){
+ $('views').innerHTML=Object.entries(views).map(([key,name])=>`<button data-do="view-${key}" aria-pressed="${view===key}">${name}</button>`).join('');
+ const board=$('board');
+ const frame=html=>`<div class="frame">${html}</div>`;
+ const screen=k=>k==='life'?life():detail(k);
+ const capture=(name,src)=>`<figure><figcaption>기존 앱 캡처 · ${name}</figcaption><img src="../phone-design-map/actual/coffee-intake-2026-12-13/iphone-${src}.png" alt="${name}"></figure>`;
+ board.className='board '+(view==='wide'?'wide':view==='watch'?'watchgrid':view==='all'||view==='compare'?'':'single');
+ if(view==='watch')board.innerHTML=watchView();
+ else if(view==='compare')board.innerHTML=capture('Life','summary')+frame('<div class="compare-title">시안 · Life</div>'+life())+capture('선택일 섭취 내역','history');
+ else board.innerHTML=(view==='all'?['life','water','caffeine']:[view==='wide'?wideDetail:view]).map(k=>frame(screen(k))).join('');
+ document.querySelector('.foot span').textContent=view==='watch'?'Watch의 최근 양을 누르면 기기 저장과 전송 대기를 모의로 확인할 수 있어요.':view==='compare'?'실제 앱 캡처에서 수분 중심의 기존 배치를 비교해 보세요.':
+   view==='life'||(view==='wide'&&wideDetail==='life')?'카페인이나 수분을 눌러 추이를 열고, 다시 기록으로 최근 한 번의 양을 추가해 보세요.':
+   view==='all'?'그래프를 누르거나 좌우로 끌면 세 화면의 날짜가 함께 바뀌어요.':'그래프를 누르거나 좌우로 끌어 날짜를 바꿔 보세요.';
+}
+function selectDay(n){
+ selected=Math.max(earliest,Math.min(0,n));
+ end=Math.max(earliest+span-1,Math.min(0,Math.max(selected,Math.min(end,selected+span-1))));
+ render();
+}
+function go(k){
+ if(view==='wide'&&['life','water','caffeine'].includes(k))wideDetail=k;
+ else {view=k;wideDetail='life'}
+ render();
+ window.scrollTo(0,0);
+}
+const sheet=$('sheet');
+function show(title,body,save,onSave){
+ sheet.innerHTML=`<div class="heading"><h3 id="sheetTitle">${title}</h3>${control('close','닫기','close')}</div><form>${body}${save?`<button class="primary" type="submit">${save}</button>`:''}</form>`;
+ sheet.querySelector('form').onsubmit=ev=>{
+   ev.preventDefault();
+   const data=Object.fromEntries(new FormData(ev.target));
+   if(onSave&&onSave(data)!==false)sheet.close();
+ };
+ if(!sheet.open)sheet.showModal();
+}
+function showGoals(){
+ const goals=settings[selected];
+ const input=(k,name)=>`<label>${name} (${units[k]})<input type="number" name="${k}" min="1" max="9999" placeholder="미설정" value="${goals[k]||''}"></label>`;
+ show('목표·상한',`<p class="muted">${md(selected)}부터 적용합니다. 비워 두면 기준을 해제해요.</p>${input('water','수분 목표')}${input('caffeine','카페인 상한')}`,'저장',data=>{
+  for(let i=selected;i<=0;i++)settings[i]={water:+data.water||null,caffeine:+data.caffeine||null};
+  render();
+ });
+}
+function showHistory(){
+ const items=events[selected].filter(e=>e.kind!=='time').sort((a,b)=>b.at.localeCompare(a.at));
+ show(dayName(selected)+' 섭취 내역',items.map(e=>eventRow(e,e.kind)).join('')||'<p>이날은 기록이 없어요.</p>');
+}
+function showDate(){
+ show('기록 날짜',`<label>날짜 선택<input type="date" name="date" min="${iso(earliest)}" max="${iso(0)}" value="${iso(selected)}" required></label>`,'이 날짜 보기',data=>selectDay(Math.round((Date.parse(data.date)-date(0))/86400000)));
+}
+function showEntry(k,seed={},watch=false){
+ const d=watch?0:selected;
+ const isCoffee=k==='caffeine',isTime=k==='time';
+ const maximum=isTime?1440-(total(k,d)||0):9999;
+ if(maximum<=0){show('독서 시간','<p>하루에 1,440분까지 기록할 수 있어요.</p>');return}
+ const options=['카페인','아메리카노','카페라테','에스프레소'];
+ const inputs=`<p class="muted">${watch?'Watch · ':''}${dayName(d)}${isTime?' · 기존 합계 '+fmt(total(k,d))+'분':''}</p>
+ ${isCoffee?`<label>음료<select name="name">${options.map(n=>`<option ${n===seed.name?'selected':''}>${n}</option>`).join('')}</select></label>`:''}
+ <label>${isTime?'추가 시간':isCoffee?'카페인 함량':'물의 양'} (${units[k]})<input required name="q" type="number" min="${isTime?'0.1':'1'}" step="${isTime?'0.1':'1'}" max="${maximum}" value="${seed.q||''}"></label>
+ ${isCoffee?`<label>음료량 (mL)<input name="volume" type="number" min="1" max="9999" value="${seed.volume||''}"></label><label class="check"><input name="include" type="checkbox" ${seed.ml?'checked':''}>수분에 포함</label>`:''}
+ ${isTime?'':`<label>마신 시각<input required type="time" name="at" value="${d===0?'19:42':seed.at||'12:00'}" max="${d===0?'19:42':'23:59'}"></label>`}`;
+ show(kindName[k]+' 기록',inputs,'기록 추가',data=>{
+   const e={kind:k,q:+data.q};
+   if(!isTime)e.at=data.at;
+   if(isCoffee){
+    e.name=data.name;
+    if(data.volume)e.volume=+data.volume;
+    if(data.include)e.ml=e.volume;
+   }
+   save(e,d,watch);
+ });
+ if(isCoffee){
+  const form=sheet.querySelector('form');
+  const update=()=>form.elements.volume.required=form.elements.include.checked;
+  form.elements.include.onchange=update;update();
+ }
+}
+function save(e,d=0,watch=false){
+ const record={...e,device:watch?'Watch':'iPhone'};
+ if(watch){watchPending=record;render();return}
+ events[d].push(record);undoRecord={record,d};
+ render();
+ $('toast').innerHTML=`${md(d)} · ${e.name||kindName[e.kind]} ${fmt(e.q)} ${units[e.kind]} 추가${e.ml?' · 수분 '+e.ml+' mL':''}<button data-do="undo">되돌리기</button>`;
+ $('toast').hidden=false;
+}
+function repeat(kind,watch=false){
+ const e=recent(kind);
+ if(!e)return showEntry(kind,{},watch);
+ if(!watch&&(selected<0||kind==='time'))return showEntry(kind,e);
+ const copy={...e};
+ copy.at='19:42';
+ save(copy,0,watch);
+}
+function quick(q,watch=false){
+ if(!watch&&selected<0)return showEntry('water',{q});
+ save({kind:'water',q,at:'19:42'},0,watch);
+}
+function watchAction(action){
+ const [op,k]=action.split('-');
+ if(op==='repeat')return repeat(k,true);
+ if(op==='quick'&&k)return quick(+k,true);
+ if(op==='favorite')return showEntry('caffeine',{name:'아메리카노',q:95,volume:300,ml:300},true);
+ if(op==='add')return showEntry(k,{},true);
+ if(op==='undo'){watchPending=null;watchScreen='quick'}
+ else if(op==='send'&&watchPending){events[0].push(watchPending);watchPending=null;watchScreen='saved'}
+ else watchScreen=op;
+ render();
+}
+document.addEventListener('click',ev=>{
+ const button=ev.target.closest('button[data-do]');
+ if(!button||button.disabled)return;
+ const action=button.dataset.do;
+ const [op,arg]=action.split('-');
+ if(op==='close')return sheet.close();
+ if(sheet.open)sheet.close();
+ switch(op){
+ case 'view':view=arg;wideDetail='life';if(arg==='watch')$('toast').hidden=true;go(arg);break;
+ case 'open':go(arg);break;
+ case 'back':go('life');break;
+ case 'span':span=+arg;end=0;selectDay(selected);break;
+ case 'prev':selectDay(selected-1);break;
+ case 'next':selectDay(selected+1);break;
+ case 'date':showDate();break;
+ case 'history':showHistory();break;
+ case 'goals':showGoals();break;
+ case 'add':showEntry(arg);break;
+ case 'quick':quick(+arg);break;
+ case 'repeat':repeat(arg);break;
+ case 'watch':watchAction(action.slice(6));break;
+ case 'undo':
+   if(undoRecord){
+    const {d,record}=undoRecord;
+    events[d]=events[d].filter(e=>e!==record);
+    undoRecord=null;$('toast').hidden=true;render();
+   }
+   break;
+ case 'pin':
+   show('시간형 습관',`<label class="check"><input type="checkbox" name="pin" ${pinned?'checked':''}>독서 시간</label>`,'저장',d=>{pinned=!!d.pin;render()});break;
+ case 'pick':
+   show('직접 기록',(pinned?['time','water','caffeine']:['water','caffeine']).map(k=>`<button class="repeat ${k}" type="button" data-do="add-${k}">${kindName[k]}${icon('add')}</button>`).join(''));break;
+ }
+});
+let drag=null;
+function scrub(ev){
+ if(!drag)return;
+ const index=Math.floor(((ev.clientX-drag.left)/drag.width*320-13)/265*span);
+ const d=end-span+1+Math.max(0,Math.min(span-1,index));
+ if(d!==selected)selectDay(d);
+}
+$('board').addEventListener('pointerdown',ev=>{
+ const el=ev.target.closest('.plot');
+ if(el){drag=el.getBoundingClientRect();$('board').setPointerCapture(ev.pointerId);scrub(ev)}
+});
+$('board').addEventListener('pointermove',scrub);
+for(const evt of ['pointercancel','pointerup','lostpointercapture'])$('board').addEventListener(evt,()=>drag=null);
+document.addEventListener('keydown',ev=>{
+ const k=ev.target.dataset.plot;
+ if(!k||!['ArrowLeft','ArrowRight'].includes(ev.key))return;
+ ev.preventDefault();selectDay(selected+(ev.key==='ArrowLeft'?-1:1));
+ document.querySelector('[data-plot="'+k+'"]').focus();
+});
+$('dark').onclick=()=>{
+ const flag=document.body.classList.toggle('dark');
+ $('dark').setAttribute('aria-pressed',flag);
+ $('dark').textContent=flag?'라이트':'다크';
+};
+$('scenario').onchange=()=>{
+ watchPending=null;undoRecord=null;watchScreen='quick';$('toast').hidden=true;
+ samples($('scenario').value);render();
+};
+if(params.get('theme')==='dark')$('dark').click();
+$('scenario').value=params.get('state')||'normal';
+samples($('scenario').value||'normal');
+render();
+</script>
+</body>
+</html>

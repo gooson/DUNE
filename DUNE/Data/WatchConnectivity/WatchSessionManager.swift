@@ -610,6 +610,7 @@ final class WatchSessionManager: NSObject {
     }
 
     private func receiveIntakeCommand(_ data: Data, using session: WCSession) {
+        guard IntakePhoneStore.shared.allowsConnectivity else { return }
         guard let command = try? JSONDecoder().decode(IntakeCommand.self, from: data) else { return }
 
         let snapshot: IntakeSnapshot?

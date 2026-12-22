@@ -1,0 +1,522 @@
+[
+  {
+    "screen": "L01",
+    "title": "시간·카페인·수분 균형",
+    "device": "iPhone 18 Pro · 통합본",
+    "source": "55cf1c9e4",
+    "test": "LifeIntakeTrendsUITests/testBalancedCardsAndDurationManualEntry()",
+    "attachment": "life-design-map-intake-balanced-cards-duration_0_C93C59A0-6BA2-48EE-B8E0-F04052F79962.png",
+    "file": "iphone-final-intake-balanced-cards-duration.png",
+    "device_id": "A3D9AF49-6AD1-4B97-B418-2A5C11F92EDB"
+  },
+  {
+    "screen": "L01",
+    "title": "수분과 목표",
+    "device": "iPhone 18 Pro · 통합본",
+    "source": "55cf1c9e4",
+    "test": "LifeIntakeTrendsUITests/testBalancedCardsAndDurationManualEntry()",
+    "attachment": "life-design-map-intake-balanced-cards-water_0_DDDB14F0-1BB8-4A59-90EF-5378731BDB7E.png",
+    "file": "iphone-final-intake-balanced-cards-water.png",
+    "device_id": "A3D9AF49-6AD1-4B97-B418-2A5C11F92EDB"
+  },
+  {
+    "screen": "L01",
+    "title": "시간 추가",
+    "device": "iPhone 18 Pro · 통합본",
+    "source": "55cf1c9e4",
+    "test": "LifeIntakeTrendsUITests/testBalancedCardsAndDurationManualEntry()",
+    "attachment": "life-design-map-intake-duration-entry_0_599EFCC5-8720-42A8-BCE8-2D12C3A1DF5E.png",
+    "file": "iphone-final-intake-duration-entry.png",
+    "device_id": "A3D9AF49-6AD1-4B97-B418-2A5C11F92EDB"
+  },
+  {
+    "screen": "L01",
+    "title": "최근 시간 기억",
+    "device": "iPhone 18 Pro · 통합본",
+    "source": "55cf1c9e4",
+    "test": "LifeIntakeTrendsUITests/testBalancedCardsAndDurationManualEntry()",
+    "attachment": "life-design-map-intake-duration-repeat-ready_0_E94E5FA1-0024-41D6-AE08-50D6325E2605.png",
+    "file": "iphone-final-intake-duration-repeat-ready.png",
+    "device_id": "A3D9AF49-6AD1-4B97-B418-2A5C11F92EDB"
+  },
+  {
+    "screen": "L01",
+    "title": "최근량 재사용 확인",
+    "device": "iPhone 18 Pro · 통합본",
+    "source": "55cf1c9e4",
+    "test": "LifeIntakeTrendsUITests/testBalancedCardsAndDurationManualEntry()",
+    "attachment": "life-design-map-intake-duration-repeat-confirmation_0_3E66BB86-2563-4703-9128-B8B86304A352.png",
+    "file": "iphone-final-intake-duration-repeat-confirmation.png",
+    "device_id": "A3D9AF49-6AD1-4B97-B418-2A5C11F92EDB"
+  },
+  {
+    "screen": "L34",
+    "title": "그래프 터치 선택",
+    "device": "iPhone 18 Pro · 통합본",
+    "source": "55cf1c9e4",
+    "test": "LifeIntakeTrendsUITests/testChartTapSelectsDayAndTrendAddReturnsToSelection()",
+    "attachment": "life-design-map-water-trend-direct-selection_0_8F4C8A85-47B3-4B44-9C5D-98681E7A4FED.png",
+    "file": "iphone-final-water-trend-direct-selection.png",
+    "device_id": "A3D9AF49-6AD1-4B97-B418-2A5C11F92EDB"
+  },
+  {
+    "screen": "L14",
+    "title": "수분 입력",
+    "device": "iPhone 18 Pro",
+    "source": "3b937165e",
+    "test": "LifeIntakeUITests/testAddWaterHistorySourceAndUndo()",
+    "attachment": "life-design-map-intake-water-form_0_3B25A81E-270B-4226-8806-59EC13CB0FFA.png",
+    "file": "iphone-first-intake-water-form.png",
+    "device_id": "A3D9AF49-6AD1-4B97-B418-2A5C11F92EDB"
+  },
+  {
+    "screen": "L14",
+    "title": "커피 상세 입력",
+    "device": "iPhone 18 Pro",
+    "source": "3b937165e",
+    "test": "LifeIntakeUITests/testCoffeeDetailsFavoriteHistoryEditAndUndo()",
+    "attachment": "life-design-map-intake-coffee-details_0_63CDA678-8FAA-48AD-BE43-C52474681E39.png",
+    "file": "iphone-first-intake-coffee-details.png",
+    "device_id": "A3D9AF49-6AD1-4B97-B418-2A5C11F92EDB"
+  },
+  {
+    "screen": "L15",
+    "title": "최근 수분 재기록",
+    "device": "iPhone 18 Pro",
+    "source": "3b937165e",
+    "test": "LifeIntakeTrendsUITests/testRepeatWaterCreatesFreshEntryAndUndoRestoresReadback()",
+    "attachment": "life-design-map-water-repeat-history_0_232CE356-D243-4BE5-87B4-D842365A097E.png",
+    "file": "iphone-first-water-repeat-history.png",
+    "device_id": "A3D9AF49-6AD1-4B97-B418-2A5C11F92EDB"
+  },
+  {
+    "screen": "L15",
+    "title": "최근 커피 재기록",
+    "device": "iPhone 18 Pro",
+    "source": "3b937165e",
+    "test": "LifeIntakeTrendsUITests/testRepeatCoffeeKeepsServingAndIncludedWaterAndUndoRestoresReadback()",
+    "attachment": "life-design-map-coffee-repeat-history_0_EB4D4D15-AE3A-4659-AB6D-F6C14767B6FF.png",
+    "file": "iphone-first-coffee-repeat-history.png",
+    "device_id": "A3D9AF49-6AD1-4B97-B418-2A5C11F92EDB"
+  },
+  {
+    "screen": "L14",
+    "title": "과거 수분 시간 선택",
+    "device": "iPhone 18 Pro",
+    "source": "3b937165e",
+    "test": "LifeIntakeTrendsUITests/testPastWaterRepeatRequiresTimeConfirmationAndAllowsCancel()",
+    "attachment": "life-design-map-water-repeat-past-confirmation_0_1F9294FB-A2F8-41D0-BB7C-9DE6053A46FC.png",
+    "file": "iphone-first-water-repeat-past-confirmation.png",
+    "device_id": "A3D9AF49-6AD1-4B97-B418-2A5C11F92EDB"
+  },
+  {
+    "screen": "L14",
+    "title": "과거 커피 시간 선택",
+    "device": "iPhone 18 Pro",
+    "source": "3b937165e",
+    "test": "LifeIntakeTrendsUITests/testPastCoffeeRepeatRequiresTimeConfirmationAndKeepsServing()",
+    "attachment": "life-design-map-coffee-repeat-past-confirmation_0_407A55A0-F1BE-4EA8-BDAB-F669FA1AD1FE.png",
+    "file": "iphone-first-coffee-repeat-past-confirmation.png",
+    "device_id": "A3D9AF49-6AD1-4B97-B418-2A5C11F92EDB"
+  },
+  {
+    "screen": "L01",
+    "title": "되돌리기 이후 복원",
+    "device": "iPhone 18 Pro",
+    "source": "3b937165e",
+    "test": "LifeIntakeTrendsUITests/testRepeatedIntakePersistsAcrossRelaunchAndUndo()",
+    "attachment": "life-design-map-intake-persistent-undo-relaunch_0_E057C3A4-1398-460F-9051-56D9BDDEB521.png",
+    "file": "iphone-first-intake-persistent-undo-relaunch.png",
+    "device_id": "A3D9AF49-6AD1-4B97-B418-2A5C11F92EDB"
+  },
+  {
+    "screen": "L34",
+    "title": "수분 7일",
+    "device": "iPhone 18 Pro",
+    "source": "2a28ca1bc",
+    "test": "LifeIntakeTrendsUITests/testWaterTrendPeriodsSelectedDayAndMissingDay()",
+    "attachment": "life-design-map-water-trend-7-days_0_0E8FA3D9-68D3-4354-A394-C02D4FAC88CB.png",
+    "file": "iphone-gesture-water-trend-7-days.png",
+    "device_id": "A3D9AF49-6AD1-4B97-B418-2A5C11F92EDB"
+  },
+  {
+    "screen": "L34",
+    "title": "수분 30일",
+    "device": "iPhone 18 Pro",
+    "source": "2a28ca1bc",
+    "test": "LifeIntakeTrendsUITests/testWaterTrendPeriodsSelectedDayAndMissingDay()",
+    "attachment": "life-design-map-water-trend-30-days_0_C6C74BCB-14FD-457D-BAA9-C49B93AF509B.png",
+    "file": "iphone-gesture-water-trend-30-days.png",
+    "device_id": "A3D9AF49-6AD1-4B97-B418-2A5C11F92EDB"
+  },
+  {
+    "screen": "L34",
+    "title": "수분 90일",
+    "device": "iPhone 18 Pro",
+    "source": "2a28ca1bc",
+    "test": "LifeIntakeTrendsUITests/testWaterTrendPeriodsSelectedDayAndMissingDay()",
+    "attachment": "life-design-map-water-trend-90-days_0_0C3E73BB-04F0-4C4D-8F1A-B9C5EF8654D6.png",
+    "file": "iphone-gesture-water-trend-90-days.png",
+    "device_id": "A3D9AF49-6AD1-4B97-B418-2A5C11F92EDB"
+  },
+  {
+    "screen": "L34",
+    "title": "수분 미기록 날짜",
+    "device": "iPhone 18 Pro",
+    "source": "2a28ca1bc",
+    "test": "LifeIntakeTrendsUITests/testWaterTrendPeriodsSelectedDayAndMissingDay()",
+    "attachment": "life-design-map-water-trend-missing-day_0_92D83994-62DC-4F4A-8CE8-B2241232C6E1.png",
+    "file": "iphone-gesture-water-trend-missing-day.png",
+    "device_id": "A3D9AF49-6AD1-4B97-B418-2A5C11F92EDB"
+  },
+  {
+    "screen": "L34",
+    "title": "선택한 수분 기록",
+    "device": "iPhone 18 Pro",
+    "source": "2a28ca1bc",
+    "test": "LifeIntakeTrendsUITests/testWaterTrendPeriodsSelectedDayAndMissingDay()",
+    "attachment": "life-design-map-water-trend-recorded-history_0_CB5D64F4-56A0-4720-B1C8-E58497FA84D0.png",
+    "file": "iphone-gesture-water-trend-recorded-history.png",
+    "device_id": "A3D9AF49-6AD1-4B97-B418-2A5C11F92EDB"
+  },
+  {
+    "screen": "L35",
+    "title": "카페인 기록 날짜",
+    "device": "iPhone 18 Pro",
+    "source": "2a28ca1bc",
+    "test": "LifeIntakeTrendsUITests/testCaffeineTrendPeriodsAndSelectedServing()",
+    "attachment": "life-design-map-caffeine-trend-recorded-day_0_39770A8E-B8B1-43AF-AAD6-54D79B4B3E8A.png",
+    "file": "iphone-gesture-caffeine-trend-recorded-day.png",
+    "device_id": "A3D9AF49-6AD1-4B97-B418-2A5C11F92EDB"
+  },
+  {
+    "screen": "L35",
+    "title": "카페인 30일",
+    "device": "iPhone 18 Pro",
+    "source": "2a28ca1bc",
+    "test": "LifeIntakeTrendsUITests/testCaffeineTrendPeriodsAndSelectedServing()",
+    "attachment": "life-design-map-caffeine-trend-30-days_0_993527D3-A4E6-4399-80FC-62CFA130EB13.png",
+    "file": "iphone-gesture-caffeine-trend-30-days.png",
+    "device_id": "A3D9AF49-6AD1-4B97-B418-2A5C11F92EDB"
+  },
+  {
+    "screen": "L35",
+    "title": "선택한 커피 기록",
+    "device": "iPhone 18 Pro",
+    "source": "2a28ca1bc",
+    "test": "LifeIntakeTrendsUITests/testCaffeineTrendPeriodsAndSelectedServing()",
+    "attachment": "life-design-map-caffeine-trend-recorded-history_0_66E66938-4750-4333-B605-FEF5C3891553.png",
+    "file": "iphone-gesture-caffeine-trend-recorded-history.png",
+    "device_id": "A3D9AF49-6AD1-4B97-B418-2A5C11F92EDB"
+  },
+  {
+    "screen": "L01",
+    "title": "빠른 기록",
+    "device": "iPad Pro 13-inch",
+    "source": "55cf1c9e4",
+    "test": "LifeIntakeTrendsUITests/testBalancedCardsAndDurationManualEntry()",
+    "attachment": "life-design-map-intake-balanced-cards-duration_0_CAA5FC95-CAFC-4540-8756-966EF9116944.png",
+    "file": "ipad-intake-balanced-cards-duration.png",
+    "device_id": "ED35430E-8E17-46F4-BC8B-6A03DB0D8127"
+  },
+  {
+    "screen": "L01",
+    "title": "수분과 목표",
+    "device": "iPad Pro 13-inch",
+    "source": "55cf1c9e4",
+    "test": "LifeIntakeTrendsUITests/testBalancedCardsAndDurationManualEntry()",
+    "attachment": "life-design-map-intake-balanced-cards-water_0_3B4CBA7A-94CE-4EDE-AF19-37E44BF9C0D3.png",
+    "file": "ipad-intake-balanced-cards-water.png",
+    "device_id": "ED35430E-8E17-46F4-BC8B-6A03DB0D8127"
+  },
+  {
+    "screen": "L34",
+    "title": "수분 7일",
+    "device": "iPad Pro 13-inch",
+    "source": "55cf1c9e4",
+    "test": "LifeIntakeTrendsUITests/testWaterTrendPeriodsSelectedDayAndMissingDay()",
+    "attachment": "life-design-map-water-trend-7-days_0_73D8AE09-1D92-4162-968E-95B35537D04F.png",
+    "file": "ipad-water-trend-7-days.png",
+    "device_id": "ED35430E-8E17-46F4-BC8B-6A03DB0D8127"
+  },
+  {
+    "screen": "L34",
+    "title": "수분 미기록",
+    "device": "iPad Pro 13-inch",
+    "source": "55cf1c9e4",
+    "test": "LifeIntakeTrendsUITests/testWaterTrendPeriodsSelectedDayAndMissingDay()",
+    "attachment": "life-design-map-water-trend-missing-day_0_151D4088-15A0-40B3-AE42-D56B4BAC2BA5.png",
+    "file": "ipad-water-trend-missing-day.png",
+    "device_id": "ED35430E-8E17-46F4-BC8B-6A03DB0D8127"
+  },
+  {
+    "screen": "L35",
+    "title": "카페인 상세",
+    "device": "iPad Pro 13-inch",
+    "source": "55cf1c9e4",
+    "test": "LifeIntakeTrendsUITests/testCaffeineTrendPeriodsAndSelectedServing()",
+    "attachment": "life-design-map-caffeine-trend-recorded-day_0_CE9CF4F0-5ACA-4CDB-9838-960E63783A0E.png",
+    "file": "ipad-caffeine-trend-recorded-day.png",
+    "device_id": "ED35430E-8E17-46F4-BC8B-6A03DB0D8127"
+  },
+  {
+    "screen": "L01",
+    "title": "빠른 기록",
+    "device": "Duo 접힘",
+    "source": "55cf1c9e4",
+    "test": "LifeIntakeTrendsUITests/testBalancedCardsAndDurationManualEntry()",
+    "attachment": "life-design-map-intake-balanced-cards-duration_0_72B4AA8D-3D1C-4CD2-9DE7-A5AE1C745FE2.png",
+    "file": "duo-intake-balanced-cards-duration.png",
+    "device_id": "E6B84830-DB37-497C-BB55-F32B2049915D"
+  },
+  {
+    "screen": "L01",
+    "title": "수분과 목표",
+    "device": "Duo 접힘",
+    "source": "55cf1c9e4",
+    "test": "LifeIntakeTrendsUITests/testBalancedCardsAndDurationManualEntry()",
+    "attachment": "life-design-map-intake-balanced-cards-water_0_1663357D-BC5B-4682-8F10-7C3113EA4C50.png",
+    "file": "duo-intake-balanced-cards-water.png",
+    "device_id": "E6B84830-DB37-497C-BB55-F32B2049915D"
+  },
+  {
+    "screen": "L34",
+    "title": "수분 7일",
+    "device": "Duo 접힘",
+    "source": "55cf1c9e4",
+    "test": "LifeIntakeTrendsUITests/testWaterTrendPeriodsSelectedDayAndMissingDay()",
+    "attachment": "life-design-map-water-trend-7-days_0_7EA065CA-A7FD-45B4-9FA0-184443DC29ED.png",
+    "file": "duo-water-trend-7-days.png",
+    "device_id": "E6B84830-DB37-497C-BB55-F32B2049915D"
+  },
+  {
+    "screen": "L34",
+    "title": "수분 미기록",
+    "device": "Duo 접힘",
+    "source": "55cf1c9e4",
+    "test": "LifeIntakeTrendsUITests/testWaterTrendPeriodsSelectedDayAndMissingDay()",
+    "attachment": "life-design-map-water-trend-missing-day_0_B57C4F6C-DE88-4B93-9777-D9F833DC5F43.png",
+    "file": "duo-water-trend-missing-day.png",
+    "device_id": "E6B84830-DB37-497C-BB55-F32B2049915D"
+  },
+  {
+    "screen": "L35",
+    "title": "카페인 상세",
+    "device": "Duo 접힘",
+    "source": "55cf1c9e4",
+    "test": "LifeIntakeTrendsUITests/testCaffeineTrendPeriodsAndSelectedServing()",
+    "attachment": "life-design-map-caffeine-trend-recorded-day_0_3978C5E8-4843-48F9-824B-C65B4E4D0425.png",
+    "file": "duo-caffeine-trend-recorded-day.png",
+    "device_id": "E6B84830-DB37-497C-BB55-F32B2049915D"
+  },
+  {
+    "screen": "L01",
+    "title": "빠른 기록",
+    "device": "Duo 펼침",
+    "source": "55cf1c9e4",
+    "test": "LifeIntakeTrendsUITests/testBalancedCardsAndDurationManualEntry()",
+    "attachment": "life-design-map-intake-balanced-cards-duration_0_E568AAB5-FC5C-448C-AB53-8C1AFF021703.png",
+    "file": "duo-open-intake-balanced-cards-duration.png",
+    "device_id": "E6B84830-DB37-497C-BB55-F32B2049915D"
+  },
+  {
+    "screen": "L01",
+    "title": "수분과 목표",
+    "device": "Duo 펼침",
+    "source": "55cf1c9e4",
+    "test": "LifeIntakeTrendsUITests/testBalancedCardsAndDurationManualEntry()",
+    "attachment": "life-design-map-intake-balanced-cards-water_0_C489B8C7-23A2-4312-ABC6-FAD33063DFCA.png",
+    "file": "duo-open-intake-balanced-cards-water.png",
+    "device_id": "E6B84830-DB37-497C-BB55-F32B2049915D"
+  },
+  {
+    "screen": "L34",
+    "title": "수분 7일",
+    "device": "Duo 펼침",
+    "source": "55cf1c9e4",
+    "test": "LifeIntakeTrendsUITests/testWaterTrendPeriodsSelectedDayAndMissingDay()",
+    "attachment": "life-design-map-water-trend-7-days_0_B34AC208-142F-4A2E-9C3D-91052EE08559.png",
+    "file": "duo-open-water-trend-7-days.png",
+    "device_id": "E6B84830-DB37-497C-BB55-F32B2049915D"
+  },
+  {
+    "screen": "L34",
+    "title": "수분 미기록",
+    "device": "Duo 펼침",
+    "source": "55cf1c9e4",
+    "test": "LifeIntakeTrendsUITests/testWaterTrendPeriodsSelectedDayAndMissingDay()",
+    "attachment": "life-design-map-water-trend-missing-day_0_A8FE27D4-9704-48FB-99AF-72C1E895ABDF.png",
+    "file": "duo-open-water-trend-missing-day.png",
+    "device_id": "E6B84830-DB37-497C-BB55-F32B2049915D"
+  },
+  {
+    "screen": "L35",
+    "title": "카페인 상세",
+    "device": "Duo 펼침",
+    "source": "55cf1c9e4",
+    "test": "LifeIntakeTrendsUITests/testCaffeineTrendPeriodsAndSelectedServing()",
+    "attachment": "life-design-map-caffeine-trend-recorded-day_0_72345D90-4D8A-42C8-AD1C-5A75B4F5D2D6.png",
+    "file": "duo-open-caffeine-trend-recorded-day.png",
+    "device_id": "E6B84830-DB37-497C-BB55-F32B2049915D"
+  },
+  {
+    "screen": "H06",
+    "title": "최근 수분과 카페인",
+    "device": "Watch SE 3 40mm · 최종",
+    "source": "55cf1c9e4",
+    "test": "WatchIntakeRecentUITests/testRepeatWaterLocallyAndUndo()",
+    "attachment": "watch-design-map-intake-recent-options_0_6B6C21A6-7087-4F52-84F7-35CBF3CBD7D5.png",
+    "file": "watch40-repair-intake-recent-options.png",
+    "device_id": "82F54E2B-982C-4422-BAE7-108B95B80797"
+  },
+  {
+    "screen": "H06",
+    "title": "최근 커피",
+    "device": "Watch SE 3 40mm · 최종",
+    "source": "55cf1c9e4",
+    "test": "WatchIntakeRecentUITests/testRepeatCoffeeWithIncludedWaterAndUndo()",
+    "attachment": "watch-design-map-intake-recent-coffee_0_1422D929-A5CB-4BFD-928D-E00DE283989A.png",
+    "file": "watch40-repair-intake-recent-coffee.png",
+    "device_id": "82F54E2B-982C-4422-BAE7-108B95B80797"
+  },
+  {
+    "screen": "H07",
+    "title": "수분 저장",
+    "device": "Watch SE 3 40mm · 최종",
+    "source": "55cf1c9e4",
+    "test": "WatchIntakeRecentUITests/testRepeatWaterLocallyAndUndo()",
+    "attachment": "watch-design-map-intake-repeat-water-saved_0_8BA01A9E-5DF6-4651-BA6D-44FE2FFCA330.png",
+    "file": "watch40-repair-intake-repeat-water-saved.png",
+    "device_id": "82F54E2B-982C-4422-BAE7-108B95B80797"
+  },
+  {
+    "screen": "H07",
+    "title": "커피 저장",
+    "device": "Watch SE 3 40mm · 최종",
+    "source": "55cf1c9e4",
+    "test": "WatchIntakeRecentUITests/testRepeatCoffeeWithIncludedWaterAndUndo()",
+    "attachment": "watch-design-map-intake-repeat-coffee-saved_0_064E8EFC-6B3E-4183-A74A-9FCDB32B3783.png",
+    "file": "watch40-repair-intake-repeat-coffee-saved.png",
+    "device_id": "82F54E2B-982C-4422-BAE7-108B95B80797"
+  },
+  {
+    "screen": "H07",
+    "title": "커피 되돌리기",
+    "device": "Watch SE 3 40mm · 최종",
+    "source": "55cf1c9e4",
+    "test": "WatchIntakeRecentUITests/testRepeatCoffeeWithIncludedWaterAndUndo()",
+    "attachment": "watch-design-map-intake-repeat-coffee-undone_0_962AE3E1-8084-4512-B7F1-C6FAF1B01231.png",
+    "file": "watch40-repair-intake-repeat-coffee-undone.png",
+    "device_id": "82F54E2B-982C-4422-BAE7-108B95B80797"
+  },
+  {
+    "screen": "H06",
+    "title": "최근 기록 없음",
+    "device": "Watch SE 3 40mm · 최종",
+    "source": "55cf1c9e4",
+    "test": "WatchIntakeRecentUITests/testNoRecentRecordKeepsManualAndPresetEntry()",
+    "attachment": "watch-design-map-intake-no-recent-options_0_DA70B0E1-0896-4D8B-A271-3E645B2E1BBF.png",
+    "file": "watch40-repair-intake-no-recent-options.png",
+    "device_id": "82F54E2B-982C-4422-BAE7-108B95B80797"
+  },
+  {
+    "screen": "H06",
+    "title": "다른 기록 옵션",
+    "device": "Watch SE 3 40mm · 최종",
+    "source": "55cf1c9e4",
+    "test": "WatchIntakeRecentUITests/testRecentOptionsOpenPresetsCustomEntryAndFavorites()",
+    "attachment": "watch-design-map-intake-other-options-favorite_0_AECA05D1-8299-41BF-9F68-A12B0FD1F364.png",
+    "file": "watch40-repair-intake-other-options-favorite.png",
+    "device_id": "82F54E2B-982C-4422-BAE7-108B95B80797"
+  },
+  {
+    "screen": "H07",
+    "title": "재실행 후 복원",
+    "device": "Watch SE 3 40mm · 최종",
+    "source": "55cf1c9e4",
+    "test": "WatchIntakeRecentUITests/testRepeatedIntakeQueuePersistsAcrossRelaunchAndUndo()",
+    "attachment": "watch-design-map-intake-persistent-first-relaunch_0_336691FE-468B-4108-9E81-69FC03DEFAA3.png",
+    "file": "watch40-repair-intake-persistent-first-relaunch.png",
+    "device_id": "82F54E2B-982C-4422-BAE7-108B95B80797"
+  },
+  {
+    "screen": "H06",
+    "title": "최근 수분과 카페인",
+    "device": "Watch Series 12 46mm · 최종",
+    "source": "55cf1c9e4",
+    "test": "WatchIntakeRecentUITests/testRepeatWaterLocallyAndUndo()",
+    "attachment": "watch-design-map-intake-recent-options_0_F543D4B5-C5BA-4E40-A02E-107E53278BF2.png",
+    "file": "watch46-final-intake-recent-options.png",
+    "device_id": "99DF6C00-26EA-4C89-A07F-569C196D798E"
+  },
+  {
+    "screen": "H06",
+    "title": "최근 커피",
+    "device": "Watch Series 12 46mm · 최종",
+    "source": "55cf1c9e4",
+    "test": "WatchIntakeRecentUITests/testRepeatCoffeeWithIncludedWaterAndUndo()",
+    "attachment": "watch-design-map-intake-recent-coffee_0_239A7E08-74B7-48D1-B4A9-A3414C88542E.png",
+    "file": "watch46-final-intake-recent-coffee.png",
+    "device_id": "99DF6C00-26EA-4C89-A07F-569C196D798E"
+  },
+  {
+    "screen": "H07",
+    "title": "수분 저장",
+    "device": "Watch Series 12 46mm · 최종",
+    "source": "55cf1c9e4",
+    "test": "WatchIntakeRecentUITests/testRepeatWaterLocallyAndUndo()",
+    "attachment": "watch-design-map-intake-repeat-water-saved_0_DDEDB143-7323-4DE0-AA92-A44708ACA9E1.png",
+    "file": "watch46-final-intake-repeat-water-saved.png",
+    "device_id": "99DF6C00-26EA-4C89-A07F-569C196D798E"
+  },
+  {
+    "screen": "H07",
+    "title": "커피 저장",
+    "device": "Watch Series 12 46mm · 최종",
+    "source": "55cf1c9e4",
+    "test": "WatchIntakeRecentUITests/testRepeatCoffeeWithIncludedWaterAndUndo()",
+    "attachment": "watch-design-map-intake-repeat-coffee-saved_0_FA907A2F-4528-4624-A639-2F40C8B1E5C4.png",
+    "file": "watch46-final-intake-repeat-coffee-saved.png",
+    "device_id": "99DF6C00-26EA-4C89-A07F-569C196D798E"
+  },
+  {
+    "screen": "H07",
+    "title": "커피 되돌리기",
+    "device": "Watch Series 12 46mm · 최종",
+    "source": "55cf1c9e4",
+    "test": "WatchIntakeRecentUITests/testRepeatCoffeeWithIncludedWaterAndUndo()",
+    "attachment": "watch-design-map-intake-repeat-coffee-undone_0_F779AEA4-6B15-4030-BADF-C5112E514A42.png",
+    "file": "watch46-final-intake-repeat-coffee-undone.png",
+    "device_id": "99DF6C00-26EA-4C89-A07F-569C196D798E"
+  },
+  {
+    "screen": "H06",
+    "title": "다른 기록 옵션",
+    "device": "Watch Series 12 46mm · 최종",
+    "source": "55cf1c9e4",
+    "test": "WatchIntakeRecentUITests/testRecentOptionsOpenPresetsCustomEntryAndFavorites()",
+    "attachment": "watch-design-map-intake-other-options-favorite_0_DA334793-7F3C-4FBF-89A5-3D6FFD87B5EA.png",
+    "file": "watch46-final-intake-other-options-favorite.png",
+    "device_id": "99DF6C00-26EA-4C89-A07F-569C196D798E"
+  },
+  {
+    "screen": "H07",
+    "title": "재실행 후 복원",
+    "device": "Watch Series 12 46mm · 최종",
+    "source": "55cf1c9e4",
+    "test": "WatchIntakeRecentUITests/testRepeatedIntakeQueuePersistsAcrossRelaunchAndUndo()",
+    "attachment": "watch-design-map-intake-persistent-first-relaunch_0_DE068960-6A20-4254-8127-17254A7F09A6.png",
+    "file": "watch46-final-intake-persistent-first-relaunch.png",
+    "device_id": "99DF6C00-26EA-4C89-A07F-569C196D798E"
+  },
+  {
+    "screen": "H06",
+    "title": "최근 기록 없음",
+    "device": "Watch Series 12 46mm",
+    "source": "2a28ca1bc",
+    "test": "WatchIntakeRecentUITests/testNoRecentRecordKeepsManualAndPresetEntry()",
+    "attachment": "watch-design-map-intake-no-recent-options_0_82E6521C-69CB-49C2-9890-C9B2B3D4BC11.png",
+    "file": "watch46-first-intake-no-recent-options.png",
+    "device_id": "3EB832FC-FA32-4760-A49A-880B0F666954"
+  }
+]

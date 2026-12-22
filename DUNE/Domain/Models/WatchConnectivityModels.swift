@@ -504,6 +504,8 @@ struct IntakeSnapshot: Codable, Equatable, Sendable {
     let records: [IntakeRecord]
     let goals: [IntakeGoalChange]
     let coffeeFavorites: [CoffeeFavorite]?
+    /// At most one older entry per kind, kept separate from the two days of totals.
+    let recentRecords: [IntakeRecord]?
 
     init(ledger: IntakeLedger, now: Date, calendar: Calendar = .current) {
         ledgerID = ledger.id
@@ -517,6 +519,11 @@ struct IntakeSnapshot: Codable, Equatable, Sendable {
         end = windowEnd
         records = ledger.records.values.filter { $0.consumedAt >= windowStart && $0.consumedAt < windowEnd }
             .sorted { $0.id.uuidString < $1.id.uuidString }
+        let older = ledger.records.values.lazy.filter { $0.consumedAt < windowStart }
+        let recent = IntakeKind.allCases.compactMap {
+            IntakeRecord.mostRecent(kind: $0, in: older, excluding: ledger.deleted)
+        }
+        recentRecords = recent.isEmpty ? nil : recent
         let first = ledger.goalChanges.last(where: { $0.date < windowStart })
         goals = (first.map { [$0] } ?? []) + ledger.goalChanges.filter { $0.date >= windowStart && $0.date < windowEnd }
     }
@@ -524,6 +531,18 @@ struct IntakeSnapshot: Codable, Equatable, Sendable {
     func covers(_ day: Date, calendar: Calendar = .current) -> Bool {
         let dayStart = calendar.startOfDay(for: day)
         return dayStart >= start && dayStart < end
+    }
+
+    func recentRecord(kind: IntakeKind, excluding pendingIDs: Set<UUID> = []) -> IntakeRecord? {
+        // Legacy snapshots still contain the full two-day window.
+        IntakeRecord.mostRecent(kind: kind, in: records, excluding: pendingIDs)
+            ?? IntakeRecord.mostRecent(kind: kind, in: recentRecords ?? [], excluding: pendingIDs)
+    }
+
+    func shouldReplace(_ current: IntakeSnapshot?) -> Bool {
+        guard let current else { return true }
+        guard ledgerID == current.ledgerID else { return generatedAt >= current.generatedAt }
+        return (revision, generatedAt) >= (current.revision, current.generatedAt)
     }
 }
 

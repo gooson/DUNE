@@ -1,5 +1,16 @@
 # Life and Watch intake
 
+## 수분·카페인 추이 및 최근량 다시 기록
+
+2026-12-23 [승인된 비주얼 시안](life-intake-trends-proposal.html)을 네이티브 코드에 적용했다. L01 빠른 기록에서 고정한 시간형 습관, 카페인, 수분을 같은 카드 구조로 표시한다. 넓은 폭에서는 폭에 맞춰 병렬 배치하고 큰 글씨에서는 세로로 배치한다.
+
+- L34 수분 추이와 L35 카페인 추이는 선택일 합계, 7·30·90일 그래프, 당시 목표·상한, 기록일 평균과 실제 기록일 수, 시각·기기 출처 및 일별 내역으로 이어진다. 미기록일은 그래프 공백과 표시로 구분한다. 음료량 수분 합산을 선택한 커피는 수분 내역에 음료량을 주값으로 표시한다.
+- 최근량은 전체 이력에서 가장 최근에 합계에 포함된 실제 종류별 기록으로 찾는다. 커피의 이름·카페인 함량·음료량·수분 합산 선택을 함께 복제한다. 오늘 바로 기록하며 과거에는 양과 시각을 먼저 확인한다. 시간형 습관은 성공적으로 저장한 추가량만 별도로 기억하며 다시 입력하기 전에 확인한다.
+- H06 Watch에서 최근량 버튼을 위에 배치하고, 다른 섭취 옵션에서 250·500mL, 직접 입력, 내 커피를 연다. 오늘 합계와 수분 목표, 카페인 상한, 마지막 카페인 시각 및 전송 상태는 아래에서 확인한다. H07 저장·되돌리기와 iPhone 전송 대기 흐름을 유지한다.
+- Watch 스냅샷의 오늘·어제 합계 자료와 과거 최종 확정량을 별개 필드로 전송한다. 전송 대기 또는 취소 대기 항목은 최근 확정량 추천에서 빠지고, 오래된 스냅샷은 기존 자료에서 찾는다.
+
+실제 화면 및 검증 결과는 승인 시안과 별도로 실제 화면 디자인맵에서 추적한다. 실기기 전송은 물리 Apple Watch와 iPhone의 연결 및 저장·수신·되돌리기 확인이 완료되어야 검증된 것으로 기록한다.
+
 The approved browser prototype is a simulation with synthetic intake. The app entry points are the Life Quick Journal below its hero (L01) and the water-drop button in the idle Watch home toolbar (H01). The Life title and device navigation retain the existing theme and tab hierarchy.
 
 | Surface | Reading order and actions |

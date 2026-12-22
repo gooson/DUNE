@@ -102,6 +102,20 @@ struct IntakeRecord: Codable, Equatable, Identifiable, Sendable {
     var reviewAgainst: UUID?
     var coffee: CoffeeDetails?
 
+    static func newestFirst(_ lhs: Self, _ rhs: Self) -> Bool {
+        if lhs.consumedAt != rhs.consumedAt { return lhs.consumedAt > rhs.consumedAt }
+        return lhs.id.uuidString > rhs.id.uuidString
+    }
+
+    /// Coffee volume can count toward hydration, but only a water entry can seed a water repeat.
+    static func mostRecent(
+        kind: IntakeKind, in records: some Sequence<IntakeRecord>, excluding ignored: Set<UUID> = []
+    ) -> IntakeRecord? {
+        records.lazy.filter {
+            $0.kind == kind && $0.inclusion == .included && !ignored.contains($0.id)
+        }.min(by: newestFirst)
+    }
+
     func validate(now: Date, allowance: TimeInterval = 0) throws {
         guard Self.amountRange.contains(amount), consumedAt.timeIntervalSince1970.isFinite,
               coffee == nil || (kind == .caffeine && coffee?.isValid == true),
@@ -153,6 +167,15 @@ struct IntakeCandidatePair: Identifiable, Equatable, Sendable {
     let candidate: IntakeRecord
 }
 
+struct IntakeDailyHistory: Identifiable, Equatable, Sendable {
+    var id: Date { date }
+    let date: Date
+    let summary: IntakeSummary
+    let goals: IntakeGoals
+    /// Keep all entries available for review. Only included entries contribute to the summary.
+    let records: [IntakeRecord]
+}
+
 enum IntakeError: Error {
     case invalidRecord
     case invalidGoal
@@ -177,7 +200,39 @@ struct IntakeLedger: Codable, Equatable, Sendable {
 
     func records(on date: Date, calendar: Calendar = .current) -> [IntakeRecord] {
         records.values.filter { calendar.isDate($0.consumedAt, inSameDayAs: date) }
-            .sorted { ($0.consumedAt, $0.id.uuidString) > ($1.consumedAt, $1.id.uuidString) }
+            .sorted(by: IntakeRecord.newestFirst)
+    }
+
+    func recentRecord(kind: IntakeKind) -> IntakeRecord? {
+        IntakeRecord.mostRecent(kind: kind, in: records.values, excluding: deleted)
+    }
+
+    func dailyHistory(endingOn date: Date, days: Int, calendar: Calendar = .current) -> [IntakeDailyHistory] {
+        guard days > 0,
+              let first = calendar.date(byAdding: .day, value: 1 - days, to: date),
+              let end = calendar.dateInterval(of: .day, for: date)?.end else { return [] }
+        let start = calendar.startOfDay(for: first)
+        var grouped: [Date: [IntakeRecord]] = [:]
+        for record in records.values where record.consumedAt >= start && record.consumedAt < end {
+            grouped[calendar.startOfDay(for: record.consumedAt), default: []].append(record)
+        }
+
+        // Walk sorted goal changes once, including goals set later on the same calendar day.
+        var changes = goalChanges[...]
+        var goals = IntakeGoals()
+        var history: [IntakeDailyHistory] = []
+        var day = start
+        while day < end, let next = calendar.dateInterval(of: .day, for: day)?.end, next > day {
+            while let change = changes.first, change.date < next {
+                goals = changes.removeFirst().goals
+            }
+            let entries = (grouped[day] ?? []).sorted(by: IntakeRecord.newestFirst)
+            history.append(IntakeDailyHistory(
+                date: day, summary: IntakeSummary(records: entries), goals: goals, records: entries
+            ))
+            day = next
+        }
+        return history
     }
 
     func goals(on date: Date, calendar: Calendar = .current) -> IntakeGoals {

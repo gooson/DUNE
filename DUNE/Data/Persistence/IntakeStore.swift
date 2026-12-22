@@ -6,25 +6,42 @@ import UIKit
 
 private struct IntakeStateFile<State: Codable> {
     let url: URL?
+    let isFixture: Bool
 
     init(_ name: String) {
 #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("--ui-test-intake") {
-            url = nil
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("--ui-test-intake") {
+            isFixture = true
+            // Only an explicit fixture UUID opts into disk persistence. Never use a raw argument as a path.
+            guard arguments.contains("--ui-test-intake-recent"),
+                  let flag = arguments.firstIndex(of: "--ui-test-intake-persistent-id"),
+                  let value = arguments.dropFirst(flag + 1).first,
+                  let id = UUID(uuidString: value) else {
+                url = nil
+                return
+            }
+            url = URL.applicationSupportDirectory
+                .appending(path: "IntakeUITests", directoryHint: .isDirectory)
+                .appending(path: id.uuidString, directoryHint: .isDirectory)
+                .appending(path: name)
             return
         }
 #endif
+        isFixture = false
         url = URL.applicationSupportDirectory
             .appending(path: "Intake", directoryHint: .isDirectory)
             .appending(path: name)
     }
 
-    func load(defaultValue: State) throws -> State {
-        guard let url else { return defaultValue }
+    func load(defaultValue: @autoclosure () -> State) throws -> State {
+        guard let url else { return defaultValue() }
         do {
             return try JSONDecoder().decode(State.self, from: Data(contentsOf: url))
         } catch CocoaError.fileReadNoSuchFile {
-            return defaultValue
+            let initial = defaultValue()
+            if isFixture { try save(initial) }
+            return initial
         }
     }
 
@@ -34,6 +51,31 @@ private struct IntakeStateFile<State: Codable> {
         try JSONEncoder().encode(state).write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
     }
 }
+
+#if DEBUG
+private func recentIntakeFixture(now: Date) -> IntakeLedger {
+    let calendar = Calendar.current
+    var ledger = IntakeLedger()
+    ledger.coffeeFavorites = [
+        CoffeeServing(name: "Fixture black", caffeineMG: 90, volumeML: nil, includesWater: false),
+        CoffeeServing(name: "Fixture decaf", caffeineMG: 15, volumeML: 150, includesWater: false)
+    ].compactMap { try? CoffeeFavorite($0, at: now) }
+    if let start = calendar.date(byAdding: .day, value: -100, to: now) {
+        try? ledger.setGoals(IntakeGoals(water: 2_000, caffeine: 400), at: start)
+    }
+    for (offset, water, caffeine) in [(-40, 250, 50), (-10, 500, 80), (-3, 325, 85)] {
+        guard let day = calendar.date(byAdding: .day, value: offset, to: now) else { continue }
+        let morning = calendar.startOfDay(for: day).addingTimeInterval(9 * 3_600)
+        ledger.insert(IntakeRecord(kind: .water, amount: water, consumedAt: morning, source: .phone))
+        let coffee = offset == -3 ? CoffeeDetails(name: "Test latte", volumeML: 275, includesWater: true) : nil
+        ledger.insert(IntakeRecord(
+            kind: .caffeine, amount: caffeine, consumedAt: morning.addingTimeInterval(3_600),
+            source: .phone, coffee: coffee
+        ))
+    }
+    return ledger
+}
+#endif
 
 #if os(iOS)
 @MainActor @Observable
@@ -47,29 +89,38 @@ final class IntakePhoneStore {
     var undoToken: UUID? { undo?.revision == ledger.revision ? undo?.token : nil }
     var isReadUnavailable: Bool { loadingFailed }
     var badgeEvidenceLedger: IntakeLedger? { loadingFailed ? nil : ledger }
+    var allowsConnectivity: Bool { !file.isFixture }
 
     private init() {
-        do { ledger = try file.load(defaultValue: ledger) }
+        do { ledger = try file.load(defaultValue: initialLedger()) }
         catch { loadingFailed = true }
+    }
+
+    private func initialLedger() -> IntakeLedger {
 #if DEBUG
-        // Only the in-memory UI test ledger may receive synthetic cross-device entries.
-        if file.url == nil, ProcessInfo.processInfo.arguments.contains("--ui-test-coffee-comparison") {
+        guard file.isFixture else { return ledger }
+        let arguments = ProcessInfo.processInfo.arguments
+        var result = arguments.contains("--ui-test-intake-recent") ? recentIntakeFixture(now: .now) : ledger
+        if arguments.contains("--ui-test-coffee-comparison") {
             let time = Date()
             let local: IntakeSource = UIDevice.current.userInterfaceIdiom == .pad ? .tablet : .phone
             for source in [local, .watch] {
                 let coffee = CoffeeDetails(name: nil, volumeML: source == .watch ? 250 : 300,
                                            includesWater: source != .watch)
-                ledger.insert(IntakeRecord(kind: .caffeine, amount: 80, consumedAt: time,
+                result.insert(IntakeRecord(kind: .caffeine, amount: 80, consumedAt: time,
                                            source: source, coffee: coffee))
             }
         }
+        return result
+#else
+        return ledger
 #endif
     }
 
     func retryRead() {
         guard loadingFailed else { return }
         do {
-            ledger = try file.load(defaultValue: ledger)
+            ledger = try file.load(defaultValue: initialLedger())
             loadingFailed = false
             WatchSessionManager.shared.publishIntakeSnapshot()
         } catch {
@@ -78,6 +129,10 @@ final class IntakePhoneStore {
     }
 
     func records(on day: Date) -> [IntakeRecord] { ledger.records(on: day) }
+    func recentRecord(kind: IntakeKind) -> IntakeRecord? { ledger.recentRecord(kind: kind) }
+    func dailyHistory(endingOn date: Date, days: Int) -> [IntakeDailyHistory] {
+        ledger.dailyHistory(endingOn: date, days: days)
+    }
     func goals(on day: Date) -> IntakeGoals { ledger.goals(on: day) }
     func candidatePairs(on day: Date) -> [IntakeCandidatePair] { ledger.candidatePairs(on: day) }
 
@@ -147,11 +202,12 @@ final class IntakePhoneStore {
     }
 
     func snapshot() -> IntakeSnapshot? {
-        guard !loadingFailed else { return nil }
+        guard !loadingFailed, allowsConnectivity else { return nil }
         return IntakeSnapshot(ledger: ledger, now: .now)
     }
 
     func receive(_ command: IntakeCommand) throws {
+        guard allowsConnectivity else { throw IntakeError.storageUnavailable }
         var next = ledger
         try next.receive(command, now: .now)
         try commit(next)
@@ -204,13 +260,30 @@ final class WatchIntakeStore {
     private var loadingFailed = false
     var pendingCount: Int { state.pending.count }
     var failedCount: Int { state.pending.count(where: \.failed) }
+    var allowsConnectivity: Bool { !file.isFixture }
 
     private init() {
-        do { state = try file.load(defaultValue: state) }
+        do { state = try file.load(defaultValue: initialState()) }
         catch { loadingFailed = true }
     }
 
+    private func initialState() -> WatchIntakeState {
+#if DEBUG
+        if file.isFixture, ProcessInfo.processInfo.arguments.contains("--ui-test-intake-recent") {
+            let now = Date()
+            return WatchIntakeState(snapshot: IntakeSnapshot(ledger: recentIntakeFixture(now: now), now: now))
+        }
+#endif
+        return state
+    }
+
     func hasSnapshot(on day: Date) -> Bool { state.snapshot?.covers(day) == true }
+
+    func recentRecord(kind: IntakeKind) -> IntakeRecord? {
+        // A context update may arrive before the create receipt or while an undo is queued.
+        let pendingIDs = Set(state.pending.compactMap { $0.command.record?.id })
+        return state.snapshot?.recentRecord(kind: kind, excluding: pendingIDs)
+    }
 
     func goals(on day: Date) -> IntakeGoals {
         guard let snapshot = state.snapshot, snapshot.covers(day),
@@ -272,7 +345,7 @@ final class WatchIntakeStore {
     }
 
     func commandsToSend(includeFailed: Bool) -> [IntakeCommand] {
-        guard !loadingFailed else { return [] }
+        guard !loadingFailed, allowsConnectivity else { return [] }
         return state.pending.filter { includeFailed || !$0.failed }.map(\.command)
     }
 
@@ -285,12 +358,14 @@ final class WatchIntakeStore {
     }
 
     func receive(_ snapshot: IntakeSnapshot) {
+        guard allowsConnectivity else { return }
         var next = state
         apply(snapshot, to: &next)
         if next != state { persistCallback(next) }
     }
 
     func receive(_ receipt: IntakeReceipt) {
+        guard allowsConnectivity else { return }
         guard let snapshot = receipt.snapshot else {
             markFailed(receipt.commandID)
             return
@@ -303,6 +378,7 @@ final class WatchIntakeStore {
 
     private func refresh(skipFailed: Bool) {
         loadIfNecessary()
+        guard allowsConnectivity else { return }
         WatchConnectivityManager.shared.flushIntakeCommands(includeFailed: !skipFailed)
         WatchConnectivityManager.shared.requestIntakeSnapshot()
     }
@@ -312,6 +388,7 @@ final class WatchIntakeStore {
         var next = state
         next.pending.append(WatchIntakeOperation(command: command))
         try commit(next)
+        guard allowsConnectivity else { return }
         WatchConnectivityManager.shared.flushIntakeCommands()
     }
 
@@ -333,17 +410,12 @@ final class WatchIntakeStore {
     }
 
     private func apply(_ snapshot: IntakeSnapshot, to state: inout WatchIntakeState) {
-        if let current = state.snapshot {
-            if snapshot.ledgerID == current.ledgerID {
-                guard (snapshot.revision, snapshot.generatedAt) >= (current.revision, current.generatedAt) else { return }
-            } else {
-                guard snapshot.generatedAt >= current.generatedAt else { return }
-            }
-        }
+        guard snapshot.shouldReplace(state.snapshot) else { return }
         state.snapshot = snapshot
     }
 
     private func setFailure(_ failed: Bool, for id: UUID) {
+        guard allowsConnectivity else { return }
         var next = state
         guard let index = next.pending.firstIndex(where: { $0.command.id == id }),
               next.pending[index].failed != failed else { return }
@@ -354,7 +426,7 @@ final class WatchIntakeStore {
     private func loadIfNecessary() {
         guard loadingFailed else { return }
         do {
-            state = try file.load(defaultValue: state)
+            state = try file.load(defaultValue: initialState())
             loadingFailed = false
         } catch { return }
     }
