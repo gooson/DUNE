@@ -284,6 +284,13 @@ final class WatchIntakeRecentUITests: WatchUITestBaseCase {
         _ = reveal("watch-intake-summary")
         addScreenshotAttachment(named: "watch-design-map-intake-persistent-first-relaunch")
 
+        // The summary is below the repeat controls. Offscreen Watch AX frames can
+        // be stale, so return toward the top of the intake scroll explicitly.
+        let recentCoffee = element("watch-intake-repeat-caffeine")
+        for _ in 0..<6 {
+            if recentCoffee.isHittable && app.frame.contains(recentCoffee.frame) { break }
+            app.swipeDown()
+        }
         tap("watch-intake-repeat-caffeine")
         assertLocalSave()
         assertLabel("watch-intake-summary", contains: "875 mL")
