@@ -55,7 +55,7 @@ related_files:
 
 리뷰 후에는 인증 대기 실패가 반환되기 전에 도착한 유효 플레이어 응답을 연결에 반영하며 UIKit이 화면 표시를 확인한 뒤에만 장시간 대기를 적용한다. 인증이 끊기는 순간 종목·대결 공개 또는 알림을 해제해도 저장된 권한을 축소하며, 다시 인증할 때까지 추가 동의는 받지 않는다. 순위 조회 전용 연결도 인증 실패 화면에서 명시적으로 해제할 수 있다.
 
-전용 iPhone 18 Pro Max(iOS 27.3)에서 CompetitionModel 및 Game Center 인증 서비스 단위 테스트 41개와 A25·A29의 실제 연결 취소·저장된 참가 복원·인증 실패 UI 테스트 3개가 통과했다. [실제 화면 6장과 출처](../../design/phone-design-map/actual/competition-authentication-2026-12-23/index.html)를 등록했다. iPad·Duo UI 검증은 저장소 실행권 점유로 시작하지 못했으며 실제 Apple 계정 인증은 미검증이다.
+최종 리뷰 수정 후 전용 iPhone 18 Pro Max(iOS 27.3)에서 CompetitionModel 및 Game Center 인증 서비스 단위 테스트 44개가 통과했다. 실제 UI는 iPhone 4개, iPad 2개, Duo 접힘·펼침 각각 2개로 총 10개가 통과했으며, 앱 재실행 후 동의 복원과 연결 해제 유지까지 확인했다. Duo는 비활성 디스플레이 캡처 실패를 Full 플랜으로 해결했고, 펼침은 전용 앱 실행 후 내부 LCD-1 활성 상태를 전후 조회했다. [실제 화면 26장과 출처](../../design/phone-design-map/actual/competition-authentication-2026-12-23/index.html)를 등록했다. 합성 서버 점수 초기화에 따른 재실행 캡처의 게시 충돌 안내와 실제 Apple 계정 인증 미검증 범위도 출처에 기록했다.
 
 GameKit의 Most Recent Score에는 원자적 비교 후 쓰기가 없다. 여러 기기의 동시 최초 제출은 실제 계정 및 운영 정책 검토가 필요하다. 공개 철회 후 이미 게시된 회차 결과를 지우는 범위도 Game Center 서비스에 달려 있다. 정식 배포 점수 전송은 출시 검증이 완료될 때까지 차단하며 사용자 승인에 따라 검증된 TestFlight 설치에서만 테스트 게시를 허용한다.
 
