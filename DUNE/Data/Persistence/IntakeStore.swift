@@ -35,6 +35,27 @@ private struct IntakeStateFile<State: Codable> {
     }
 }
 
+#if DEBUG
+private func recentIntakeFixture(now: Date) -> IntakeLedger {
+    let calendar = Calendar.current
+    var ledger = IntakeLedger()
+    if let start = calendar.date(byAdding: .day, value: -100, to: now) {
+        try? ledger.setGoals(IntakeGoals(water: 2_000, caffeine: 400), at: start)
+    }
+    for (offset, water, caffeine) in [(-40, 250, 50), (-10, 500, 80), (-3, 325, 85)] {
+        guard let day = calendar.date(byAdding: .day, value: offset, to: now) else { continue }
+        let morning = calendar.startOfDay(for: day).addingTimeInterval(9 * 3_600)
+        ledger.insert(IntakeRecord(kind: .water, amount: water, consumedAt: morning, source: .phone))
+        let coffee = offset == -3 ? CoffeeDetails(name: "Test latte", volumeML: 275, includesWater: true) : nil
+        ledger.insert(IntakeRecord(
+            kind: .caffeine, amount: caffeine, consumedAt: morning.addingTimeInterval(3_600),
+            source: .phone, coffee: coffee
+        ))
+    }
+    return ledger
+}
+#endif
+
 #if os(iOS)
 @MainActor @Observable
 final class IntakePhoneStore {
@@ -52,6 +73,9 @@ final class IntakePhoneStore {
         do { ledger = try file.load(defaultValue: ledger) }
         catch { loadingFailed = true }
 #if DEBUG
+        if file.url == nil, ProcessInfo.processInfo.arguments.contains("--ui-test-intake-recent") {
+            ledger = recentIntakeFixture(now: .now)
+        }
         // Only the in-memory UI test ledger may receive synthetic cross-device entries.
         if file.url == nil, ProcessInfo.processInfo.arguments.contains("--ui-test-coffee-comparison") {
             let time = Date()
@@ -78,6 +102,10 @@ final class IntakePhoneStore {
     }
 
     func records(on day: Date) -> [IntakeRecord] { ledger.records(on: day) }
+    func recentRecord(kind: IntakeKind) -> IntakeRecord? { ledger.recentRecord(kind: kind) }
+    func dailyHistory(endingOn date: Date, days: Int) -> [IntakeDailyHistory] {
+        ledger.dailyHistory(endingOn: date, days: days)
+    }
     func goals(on day: Date) -> IntakeGoals { ledger.goals(on: day) }
     func candidatePairs(on day: Date) -> [IntakeCandidatePair] { ledger.candidatePairs(on: day) }
 
@@ -147,11 +175,12 @@ final class IntakePhoneStore {
     }
 
     func snapshot() -> IntakeSnapshot? {
-        guard !loadingFailed else { return nil }
+        guard !loadingFailed, file.url != nil else { return nil }
         return IntakeSnapshot(ledger: ledger, now: .now)
     }
 
     func receive(_ command: IntakeCommand) throws {
+        guard file.url != nil else { throw IntakeError.storageUnavailable }
         var next = ledger
         try next.receive(command, now: .now)
         try commit(next)
@@ -208,9 +237,21 @@ final class WatchIntakeStore {
     private init() {
         do { state = try file.load(defaultValue: state) }
         catch { loadingFailed = true }
+#if DEBUG
+        if file.url == nil, ProcessInfo.processInfo.arguments.contains("--ui-test-intake-recent") {
+            let now = Date()
+            state.snapshot = IntakeSnapshot(ledger: recentIntakeFixture(now: now), now: now)
+        }
+#endif
     }
 
     func hasSnapshot(on day: Date) -> Bool { state.snapshot?.covers(day) == true }
+
+    func recentRecord(kind: IntakeKind) -> IntakeRecord? {
+        // A context update may arrive before the create receipt or while an undo is queued.
+        let pendingIDs = Set(state.pending.compactMap { $0.command.record?.id })
+        return state.snapshot?.recentRecord(kind: kind, excluding: pendingIDs)
+    }
 
     func goals(on day: Date) -> IntakeGoals {
         guard let snapshot = state.snapshot, snapshot.covers(day),
@@ -272,7 +313,7 @@ final class WatchIntakeStore {
     }
 
     func commandsToSend(includeFailed: Bool) -> [IntakeCommand] {
-        guard !loadingFailed else { return [] }
+        guard !loadingFailed, file.url != nil else { return [] }
         return state.pending.filter { includeFailed || !$0.failed }.map(\.command)
     }
 
@@ -285,12 +326,14 @@ final class WatchIntakeStore {
     }
 
     func receive(_ snapshot: IntakeSnapshot) {
+        guard file.url != nil else { return }
         var next = state
         apply(snapshot, to: &next)
         if next != state { persistCallback(next) }
     }
 
     func receive(_ receipt: IntakeReceipt) {
+        guard file.url != nil else { return }
         guard let snapshot = receipt.snapshot else {
             markFailed(receipt.commandID)
             return
@@ -333,13 +376,7 @@ final class WatchIntakeStore {
     }
 
     private func apply(_ snapshot: IntakeSnapshot, to state: inout WatchIntakeState) {
-        if let current = state.snapshot {
-            if snapshot.ledgerID == current.ledgerID {
-                guard (snapshot.revision, snapshot.generatedAt) >= (current.revision, current.generatedAt) else { return }
-            } else {
-                guard snapshot.generatedAt >= current.generatedAt else { return }
-            }
-        }
+        guard snapshot.shouldReplace(state.snapshot) else { return }
         state.snapshot = snapshot
     }
 
