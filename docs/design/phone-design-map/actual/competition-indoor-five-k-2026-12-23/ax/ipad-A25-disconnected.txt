@@ -1,0 +1,67 @@
+Optional(Attributes: Application, 0x109e1fe80, pid: 52634, label: '듄'
+Element subtree:
+ →Application, 0x109e1fe80, pid: 52634, label: '듄'
+    Window (Main), 0x109e1df40, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x109e1d680, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x109e1f200, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x109e1c000, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x109e1c140, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x109e1f0c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x109e1ca00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x109e1e440, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x109e1f980, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x109e1dcc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x109e1de00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        Other, 0x109e1ee40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                          Other, 0x109e1fc00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                            NavigationBar, 0x109e1c640, {{0.0, 96.0}, {1032.0, 160.0}}, identifier: '운동 리그'
+                              Button, 0x109e1e1c0, {{10.0, 96.0}, {44.0, 44.0}}, identifier: 'BackButton', label: '뒤로'
+                              StaticText, 0x109e1ef80, {{20.0, 207.5}, {125.0, 41.0}}, label: '운동 리그'
+                            Other, 0x109e1fd40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                              Other, 0x109e1cdc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                Other, 0x109e1fac0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                  Other, 0x109e1e080, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                    Image, 0x109e1f480, {{0.0, -108.0}, {1032.0, 1484.0}}
+                                    ScrollView, 0x109e1e300, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                      Other, 0x109e1cc80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                        Other, 0x106a8ad00, {{0.0, 0.0}, {1032.0, 244.0}}
+                                      Other, 0x106a8b0c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                      Other, 0x106a8b700, {{0.0, 256.0}, {1032.0, 454.5}}
+                                        StaticText, 0x106a8b340, {{413.8, 432.0}, {204.5, 24.0}}, label: '친구와 함께하는 주간 리그'
+                                        StaticText, 0x106a8b480, {{299.0, 468.0}, {434.0, 20.5}}, label: 'Game Center에 연결해 주간 활동과 5km 기록을 비교해 보세요.'
+                                        Button, 0x106a88f00, {{152.0, 536.5}, {728.0, 50.0}}, identifier: 'competition-connect', label: 'Game Center 연결'
+                                        StaticText, 0x106a8af80, {{416.8, 602.5}, {198.5, 16.0}}, label: '연결만 하면 기록이 공개되지는 않아요.'
+                                        Button, 0x106a8b980, {{152.0, 634.5}, {728.0, 60.0}}, identifier: 'competition-badges', label: '배지 컬렉션'
+                                          StaticText, 0x106a8b840, {{152.0, 634.5}, {728.0, 60.0}}, label: '배지 컬렉션'
+                                          Image, 0x106a88780, {{172.0, 655.0}, {16.0, 19.0}}, identifier: 'medal.fill', label: '메달, 채워짐'
+                                          Image, 0x106a8b5c0, {{857.5, 659.5}, {6.0, 10.5}}, identifier: 'chevron.right', label: '앞으로'
+                                      Other, 0x106be3480, {{999.0, 204.0}, {30.0, 1140.0}}, label: '수직 스크롤 막대, 1페이지', value: 0%
+                                        Other, 0x106be3840, {{1026.0, 798.5}, {3.0, 542.5}}
+                                      Other, 0x106be3ac0, {{999.0, 204.0}, {30.0, 1140.0}}, label: '수직 스크롤 막대, 1페이지', value: 0%
+                                        Other, 0x106be3980, {{1026.0, 798.5}, {3.0, 542.5}}
+                            Toolbar, 0x106be0500, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'Toolbar', label: '도구 막대'
+                              Other, 0x106be3e80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x106be03c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x106be35c0, {{0.0, 32.0}, {1032.0, 44.0}}
+                    Button, 0x106be0a00, {{321.5, 36.0}, {56.0, 36.0}}, identifier: 'ToggleSideBar', label: '사이드바 토글'
+                    Button, 0x106be21c0, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today'
+                      Button, 0x106be2580, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today'
+                    Button, 0x106be2800, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                      Button, 0x106be1540, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                    Button, 0x106be1f40, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                      Button, 0x106be30c0, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                    Button, 0x106be17c0, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+                      Button, 0x106be1900, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+              Other, 0x106be1cc0, {{0.0, 32.0}, {1032.0, 1324.0}}
+              Other, 0x106be1b80, {{516.0, 694.0}, {0.0, 0.0}}
+    Window, 0x106be2e40, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x106be3c00, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x106be3340, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x109e1fe80, pid: 52634, label: '듄'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x106be2f80, pid: 52634, label: '듄'
+  }
+)

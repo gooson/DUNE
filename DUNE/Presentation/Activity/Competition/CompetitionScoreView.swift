@@ -63,7 +63,7 @@ struct CompetitionScoreCard: View {
         if scores?.score(for: event) == nil {
             Text("No score yet")
         } else if event == .fiveK {
-            Text("Fastest outdoor 5K")
+            Text("Fastest 5K")
         } else if let minutes = scores?.days.last(where: { $0.date <= .now && Date.now < $0.date.addingTimeInterval(86_400) })?.activeMinutes {
             Text("\(minutes.formattedWithSeparator) min · 30 min daily goal")
         } else {

@@ -197,7 +197,7 @@ struct CompetitionHubView: View {
                             .accessibilityIdentifier("competition-unavailable")
                     } else {
                         Text("A Weekly League With Friends").font(DS.Typography.sectionTitle)
-                        Text("Connect to Game Center to compare weekly activity and outdoor 5K times.")
+                        Text("Connect to Game Center to compare weekly activity and 5K times.")
                     }
                 }
                 .multilineTextAlignment(.center)
