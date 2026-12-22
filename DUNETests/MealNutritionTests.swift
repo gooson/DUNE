@@ -62,7 +62,7 @@ struct MealNutritionTests {
         item.importedEvidence = evidence
         let imported = MealRecord(consumedAt: .now, kind: .lunch, items: [item], importedHealthID: evidence.id)
         try store.save(imported)
-        let saved = try #require(store.records(on: imported.consumedAt).first)
+        let saved = try #require(try store.records(on: imported.consumedAt).first)
         #expect(saved.items.first?.importedEvidence == evidence)
         #expect(saved.items.first?.consumedNutrients.energyKcal == 130)
         #expect(try store.recentItems().isEmpty)
@@ -98,14 +98,14 @@ struct MealNutritionTests {
 
         var meal = MealRecord(consumedAt: .now, kind: .lunch, items: [food()])
         try store.save(meal, exportRequested: true)
-        let persisted = try #require(store.records(on: meal.consumedAt).first)
-        let first = try #require(store.pendingExports().first)
+        let persisted = try #require(try store.records(on: meal.consumedAt).first)
+        let first = try #require(try store.pendingExports().first)
         #expect(first.version == 1)
         #expect(first.target == persisted)
 
         meal.items[0].quantity = 200
         try store.save(meal)
-        let updated = try #require(store.pendingExports().first)
+        let updated = try #require(try store.pendingExports().first)
         #expect(updated.version == 2)
         #expect(updated.target?.items.first?.quantity == 200)
     }
@@ -115,18 +115,18 @@ struct MealNutritionTests {
         var meal = MealRecord(consumedAt: .now, kind: .lunch, items: [food()])
         try store.save(meal)
         try store.queueExport(meal.id)
-        let first = try #require(store.exportJob(for: meal.id))
+        let first = try #require(try store.exportJob(for: meal.id))
         #expect(first.version == 1)
         meal.items = [food(amount: 100)]
         try store.save(meal)
-        let updated = try #require(store.exportJob(for: meal.id))
+        let updated = try #require(try store.exportJob(for: meal.id))
         #expect(updated.version == 2)
         #expect(updated.previous?.items.count == 1)
         #expect(updated.target?.items.first?.quantity == 100)
         try await store.syncPendingExports { job in #expect(job.id == meal.id) }
         #expect(try store.pendingExports().isEmpty)
         try store.delete(meal.id)
-        let deleted = try #require(store.pendingExports().first)
+        let deleted = try #require(try store.pendingExports().first)
         #expect(deleted.target == nil)
         #expect(deleted.previous?.id == meal.id)
         try await store.syncPendingExports { _ in }
