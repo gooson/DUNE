@@ -293,7 +293,8 @@ final class BriefingCheckInUITests: SeededUITestBaseCase {
         XCTAssertEqual(reminderHour().value as? String, savedHour)
         tap("checkin-daily")
         XCTAssertTrue(element("checkin-daily").isSelected)
-        tap("checkin-settings-cancel")
+        XCTAssertFalse(element("checkin-settings-cancel").exists)
+        nativeBack()
         XCTAssertEqual(visibleText("checkin-next-notification"), savedNext)
 
         relaunchPreservingFixture()
@@ -428,9 +429,11 @@ final class BriefingCheckInUITests: SeededUITestBaseCase {
         assertResult(status: "Check-in completed", answer: "I followed my plan")
         tap("checkin-result-settings-link")
         waitForScreen("checkin-settings-screen")
-        tap("checkin-settings-cancel")
+        XCTAssertFalse(element("checkin-settings-cancel").exists)
+        nativeBack()
         assertResult(status: "Check-in completed", answer: "I followed my plan")
-        tap("checkin-result-close")
+        XCTAssertFalse(element("checkin-result-close").exists)
+        nativeBack()
         waitForScreen("checkin-schedule-screen")
 
         relaunchPreservingFixture()
@@ -454,7 +457,8 @@ final class BriefingCheckInUITests: SeededUITestBaseCase {
     func testCancelCheckInPreservesExistingAnswer() {
         openCheckIn()
         chooseAnswer(0)
-        tap("checkin-cancel")
+        XCTAssertFalse(element("checkin-cancel").exists)
+        nativeBack()
         waitForScreen("checkin-schedule-screen")
         tap("checkin-start")
         waitForScreen("checkin-screen")
@@ -465,7 +469,8 @@ final class BriefingCheckInUITests: SeededUITestBaseCase {
         tap("checkin-edit")
         waitForScreen("checkin-screen")
         chooseAnswer(1)
-        tap("checkin-cancel")
+        XCTAssertFalse(element("checkin-cancel").exists)
+        nativeBack()
         assertResult(status: "Check-in completed", answer: "I took a break")
         capture("checkin-edit-cancelled")
 
@@ -477,6 +482,7 @@ final class BriefingCheckInUITests: SeededUITestBaseCase {
 
     func testSkipCheckInPersistsWithoutReflection() {
         openCheckIn()
+        chooseAnswer(0)
         tap("checkin-skip")
         assertResult(status: "Skipped today", answer: "No reflection")
         capture("checkin-skipped")
@@ -485,6 +491,13 @@ final class BriefingCheckInUITests: SeededUITestBaseCase {
         openSchedule()
         tap("checkin-start")
         assertResult(status: "Skipped today", answer: "No reflection")
+        tap("checkin-edit")
+        waitForScreen("checkin-screen")
+        XCTAssertFalse(element("checkin-skip").exists)
+        XCTAssertFalse(element("checkin-answer-0").isSelected)
+        chooseAnswer(2)
+        tap("checkin-save")
+        assertResult(status: "Check-in completed", answer: "I took a break")
     }
 
     func testCompleteCheckInWithoutEvidenceOrOptionalReflection() {
@@ -503,15 +516,7 @@ final class BriefingCheckInUITests: SeededUITestBaseCase {
 
     // Capture the native screen independently of functional regression selectors.
     func testDesignCaptureNativeFlow() throws {
-        var configuration = launchConfiguration
-        for (flag, value) in [("-AppleLanguages", "(ko)"), ("-AppleLocale", "ko_KR")] {
-            if let index = configuration.additionalArguments.firstIndex(of: flag) {
-                configuration.additionalArguments[index + 1] = value
-            }
-        }
-        configuration.additionalArguments += ["--ui-test-theme", "desertWarm", "--ui-test-style", "dark"]
-        launchApp(with: configuration)
-        try waitForInitialScreenReady()
+        try launchDesignCaptureFixture()
         navigateToDashboard()
         _ = app.scrollToHittableElementIfNeeded("today-briefing-archive", maxSwipes: 8)
         XCTAssertTrue(element("today-briefing-archive").isHittable)
@@ -537,7 +542,8 @@ final class BriefingCheckInUITests: SeededUITestBaseCase {
         tap("checkin-weekday")
         tap("checkin-weekday-4")
         capture("checkin-native-settings")
-        tap("checkin-settings-cancel")
+        XCTAssertFalse(element("checkin-settings-cancel").exists)
+        nativeBack()
         tap("checkin-start")
         waitForScreen("checkin-screen")
         chooseAnswer(0)
@@ -546,6 +552,54 @@ final class BriefingCheckInUITests: SeededUITestBaseCase {
         waitForScreen("checkin-result-screen")
         XCTAssertTrue(element("checkin-result-answer").waitForExistence(timeout: 8))
         capture("checkin-native-completed")
+    }
+
+    func testCheckInNavigationDesignCapture() throws {
+        try launchDesignCaptureFixture()
+        openSchedule()
+        tap("checkin-settings-link")
+        waitForScreen("checkin-settings-screen")
+        XCTAssertTrue(app.setSwitch("checkin-enabled", to: true))
+        tap("checkin-weekly")
+        tap("checkin-weekday")
+        tap("checkin-weekday-4")
+        XCTAssertFalse(element("checkin-settings-cancel").exists)
+        XCTAssertTrue(element("checkin-settings-save").isHittable)
+        capture("checkin-native-settings")
+        nativeBack()
+        waitForScreen("checkin-schedule-screen")
+        tap("checkin-start")
+        waitForScreen("checkin-screen")
+        chooseAnswer(0)
+        XCTAssertFalse(element("checkin-cancel").exists)
+        XCTAssertTrue(element("checkin-save").isHittable)
+        capture("checkin-native-reflection")
+        tap("checkin-save")
+        waitForScreen("checkin-result-screen")
+        XCTAssertTrue(element("checkin-result-answer").waitForExistence(timeout: 8))
+        XCTAssertFalse(element("checkin-result-close").exists)
+        capture("checkin-native-completed")
+        tap("checkin-edit")
+        waitForScreen("checkin-screen")
+        XCTAssertTrue(element("checkin-answer-0").isSelected)
+        XCTAssertFalse(element("checkin-skip").exists)
+        capture("checkin-native-edit-reflection")
+        nativeBack()
+        waitForScreen("checkin-result-screen")
+        nativeBack()
+        waitForScreen("checkin-schedule-screen")
+    }
+
+    private func launchDesignCaptureFixture() throws {
+        var configuration = launchConfiguration
+        for (flag, value) in [("-AppleLanguages", "(ko)"), ("-AppleLocale", "ko_KR")] {
+            if let index = configuration.additionalArguments.firstIndex(of: flag) {
+                configuration.additionalArguments[index + 1] = value
+            }
+        }
+        configuration.additionalArguments += ["--ui-test-theme", "desertWarm", "--ui-test-style", "dark"]
+        launchApp(with: configuration)
+        try waitForInitialScreenReady()
     }
 
     // MARK: - Shared actions and assertions
@@ -590,6 +644,8 @@ final class BriefingCheckInUITests: SeededUITestBaseCase {
         } else {
             let button = app.navigationBars.firstMatch.buttons.firstMatch
             XCTAssertTrue(button.waitForExistence(timeout: 5) && button.isHittable)
+            XCTAssertNotEqual(button.identifier, "checkin-settings-save")
+            XCTAssertNotEqual(button.identifier, "checkin-save")
             button.tap()
         }
     }
