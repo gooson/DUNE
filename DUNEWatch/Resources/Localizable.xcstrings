@@ -45,6 +45,23 @@
         }
       }
     },
+    "%@ · Record again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · 再記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · 다시 기록"
+          }
+        }
+      }
+    },
     "%@ / %@ %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2169,6 +2186,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "카페인"
+          }
+        }
+      }
+    },
+    "Caffeine limit: %@ mg" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カフェイン上限: %@ mg"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카페인 상한: %@ mg"
           }
         }
       }

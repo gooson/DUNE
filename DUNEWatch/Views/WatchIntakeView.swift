@@ -89,7 +89,15 @@ struct WatchIntakeView: View {
 
     private var quickContent: some View {
         let summary = store.summary(on: today)
+        let recentWater = store.recentRecord(kind: .water)
+        let recentCaffeine = store.recentRecord(kind: .caffeine)
         return VStack(alignment: .leading, spacing: 8) {
+            if let recentWater {
+                repeatIntakeButton(recentWater)
+            }
+            if let recentCaffeine {
+                repeatIntakeButton(recentCaffeine)
+            }
             HStack(spacing: 8) {
                 preset(.water, amount: 250, title: "250 mL", id: "watch-intake-water-250")
                 preset(.water, amount: 500, title: "500 mL", id: "watch-intake-water-500")
@@ -132,7 +140,55 @@ struct WatchIntakeView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
+            if let errorMessage { errorLabel(errorMessage) }
         }
+    }
+
+    private func repeatIntakeButton(_ record: IntakeRecord) -> some View {
+        let isWater = record.kind == .water
+        let color: Color = isWater ? .cyan : DS.Color.desertBronze
+        let name = isWater ? String(localized: "Water") : record.coffee?.name ?? String(localized: "Caffeine")
+        let quantity = "\(record.amount.formatted()) \(record.kind.unit)"
+        return Button {
+            save(kind: record.kind, amount: record.amount, at: .now, coffee: record.coffee)
+        } label: {
+            HStack(spacing: 8) {
+                Image(systemName: isWater ? "drop.fill" : "cup.and.saucer.fill")
+                    .font(.title3.weight(.semibold))
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("\(name) · Record again")
+                        .font(.caption2.weight(.semibold))
+                        .lineLimit(2)
+                    Text(verbatim: "+ \(quantity)")
+                        .font(.title3.weight(.bold))
+                        .monospacedDigit()
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                    if let coffee = record.coffee, let volume = coffee.volumeML {
+                        Group {
+                            if coffee.includesWater {
+                                Text("\(volume, specifier: "%lld") mL counted toward water")
+                            } else {
+                                Text("\(volume, specifier: "%lld") mL drink")
+                            }
+                        }
+                        .font(.caption2)
+                        .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 9)
+            .padding(.vertical, 5)
+            .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+            .foregroundStyle(isWater ? Color.cyan : Color.primary)
+            .background(color.opacity(0.23), in: RoundedRectangle(cornerRadius: 13))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier(isWater ? "watch-intake-repeat-water" : "watch-intake-repeat-caffeine")
     }
 
     private func totals(_ summary: IntakeSummary) -> some View {
@@ -183,6 +239,11 @@ struct WatchIntakeView: View {
             }
             if let last = summary.lastCaffeineAt {
                 Text("Last caffeine: \(last.formatted(date: .omitted, time: .shortened))")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+            if let limit = goals.caffeine {
+                Text("Caffeine limit: \(limit.formatted()) mg")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
