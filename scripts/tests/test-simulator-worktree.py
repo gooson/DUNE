@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Check simulator isolation without booting or deleting any simulator."""
 
+import contextlib
 import importlib.util
+import io
 import json
 import os
 import pathlib
@@ -183,6 +185,78 @@ class SimulatorWorktreeTests(unittest.TestCase):
         _find_simulator_by_name 'Apple Watch Test'
         ''', check=False)
         self.assertNotEqual(failed.returncode, 0)
+
+    def test_malformed_successful_baseline_stops_before_simulator_mutation(self):
+        root = self.worktrees[0]
+        source = "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"
+        trace = self.root / "simctl-calls.txt"
+        env = dict(os.environ, MOCK_TRACE=str(trace))
+        result = self.shell(root, f"""
+        _find_simulator_by_name() {{ return 0; }}
+        _simctl_bounded() {{
+            printf '%s\\n' "$2" >> "$MOCK_TRACE"
+            if [[ "$2" == "list" ]]; then
+                printf '{{"devices":{{"mock":{{}}}}}}'
+            else
+                echo 'unexpected mutation' >&2
+                return 1
+            fi
+        }}
+        ensure_worktree_simulator {source} 'iPhone Test'
+        """, check=False, env=env)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("Invalid simulator baseline", result.stderr)
+        self.assertEqual(trace.read_text().splitlines(), ["list"])
+        self.assertNotIn("unexpected mutation", result.stderr)
+        self.assertEqual(registry.read_registry(root), [])
+        self.assertEqual(registry.orphan_files(root), [])
+
+    def test_malformed_name_query_stops_clone_and_reset(self):
+        root = self.worktrees[0]
+        for command in (
+            "ensure_worktree_simulator AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE 'iPhone Test'",
+            "reset_worktree_simulator 'Apple Watch Test'",
+        ):
+            with self.subTest(command=command):
+                result = self.shell(root, """
+                _simctl_bounded() {
+                    if [[ "$2" == "list" && "$4" == "available" ]]; then
+                        printf '{"devices":{"mock":{}}}'
+                    else
+                        echo 'unexpected mutation or baseline' >&2
+                        return 1
+                    fi
+                }
+                """ + command, check=False)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("Could not query simulator", result.stderr)
+                self.assertNotIn("unexpected mutation or baseline", result.stderr)
+
+    def test_name_query_rejects_ambiguous_or_invalid_available_devices(self):
+        root = self.worktrees[0]
+        name = "iPhone Test"
+        device = {"udid": "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE",
+                  "name": name, "state": "Shutdown", "isAvailable": True}
+        other = dict(device, udid="11111111-2222-3333-4444-555555555555")
+        for entries in ([device, other], [dict(device, isAvailable=None)],
+                        [dict(device, isAvailable="false")]):
+            with self.subTest(entries=entries):
+                env = dict(os.environ, MOCK_INVENTORY=json.dumps({"devices": {"mock": entries}}))
+                result = self.shell(root, """
+                _simctl_bounded() { printf '%s' "$MOCK_INVENTORY"; }
+                _find_simulator_by_name 'iPhone Test'
+                """, check=False, env=env)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(result.stdout, "")
+        env = dict(os.environ, MOCK_INVENTORY=json.dumps({"devices": {"mock": [
+            device, dict(other, isAvailable=False),
+        ]}}))
+        result = self.shell(root, """
+        _simctl_bounded() { printf '%s' "$MOCK_INVENTORY"; }
+        _find_simulator_by_name 'iPhone Test'
+        """, env=env)
+        self.assertEqual(result.stdout.strip(), device["udid"])
 
     def test_registry_deletes_only_recorded_matching_device(self):
         root = self.worktrees[0]
@@ -413,6 +487,150 @@ path.write_text(json.dumps(state))
             self.assertEqual(registry.cleanup(root), 1)
         self.assertEqual([item["udid"] for item in registry.read_registry(root)], [first])
         self.assertEqual(set(state), {first})
+
+    def test_malformed_device_inventory_preserves_ownership_evidence(self):
+        root = self.worktrees[0]
+        udid = "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"
+        name = "iPhone" + registry.worktree_suffix(root)
+        record = {"udid": udid, "name": name, "worktree": str(root.resolve()),
+                  "preclone_verified": True}
+        registry.write_registry(root, [record])
+        registry.mark_orphan(root, udid, name)
+        registry_before = registry.registry_path(root).read_bytes()
+        marker = registry.orphan_files(root)[0]
+        marker_before = marker.read_bytes()
+        device = {"udid": udid, "name": name, "state": "Shutdown"}
+        malformed = [
+            None, [], {}, {"devices": None}, {"devices": []},
+            {"devices": {"mock": {}}}, {"devices": {"mock": ""}},
+            {"devices": {"mock": None}}, {"devices": {"mock": [None]}},
+            {"devices": {"mock": [{}]}},
+            {"devices": {"mock": [{"udid": "invalid"}]}},
+            {"devices": {"mock": [{"udid": udid, "state": "Shutdown"}]}},
+            {"devices": {"mock": [{"udid": udid, "name": name}]}},
+            {"devices": {"mock": [dict(device, isAvailable=None)]}},
+            {"devices": {"mock": [dict(device, isAvailable="false")]}},
+            {"devices": {"mock": [device, device]}},
+            {"devices": {"mock": [device], "other": [dict(device, udid=udid.lower())]}},
+        ]
+        for response in malformed:
+            with self.subTest(response=response):
+                registry.registry_path(root).write_bytes(registry_before)
+                marker.write_bytes(marker_before)
+                output = subprocess.CompletedProcess([], 0, json.dumps(response))
+                with mock.patch.object(registry, "run_simctl", return_value=output) as run, \
+                        mock.patch.object(registry.sys, "argv", ["registry", "cleanup", str(root)]), \
+                        contextlib.redirect_stderr(io.StringIO()) as stderr:
+                    self.assertEqual(registry.main(), 1)
+                run.assert_called_once_with("list", "devices", "-j", capture_output=True)
+                self.assertIn("Simulator registry error:", stderr.getvalue())
+                self.assertEqual(registry.registry_path(root).read_bytes(), registry_before)
+                self.assertEqual(marker.read_bytes(), marker_before)
+
+    def test_malformed_baseline_rejects_registration_and_rollback(self):
+        root = self.worktrees[0]
+        udid = "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"
+        name = "iPhone" + registry.worktree_suffix(root)
+        baseline = self.root / "baseline.json"
+        baseline.write_text('{"devices":{"mock":{}}}')
+        for operation, args in [
+            ("record", [udid, name]),
+            ("rollback-safe", [udid, name]),
+            ("reconcile-clone", [name]),
+        ]:
+            with self.subTest(operation=operation):
+                with mock.patch.object(registry, "run_simctl") as run, \
+                        mock.patch.object(registry.sys, "argv",
+                                          ["registry", operation, str(root), *args, str(baseline)]), \
+                        contextlib.redirect_stderr(io.StringIO()) as stderr:
+                    self.assertEqual(registry.main(), 1)
+                run.assert_not_called()
+                self.assertIn("Simulator registry error:", stderr.getvalue())
+                self.assertEqual(registry.read_registry(root), [])
+
+    def test_duplicate_json_keys_cannot_erase_ownership_evidence(self):
+        root = self.worktrees[0]
+        udid = "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"
+        name = "iPhone" + registry.worktree_suffix(root)
+        registry.write_registry(root, [{"udid": udid, "name": name,
+                                        "worktree": str(root.resolve()), "preclone_verified": True}])
+        registry.mark_orphan(root, udid, name)
+        device = json.dumps({"udid": udid, "name": name, "state": "Shutdown"})
+        duplicate = '{"devices":{"mock":[' + device + '],"mock":[]}}'
+        duplicate_top_level = '{"devices":{"mock":[' + device + ']},"devices":{}}'
+        duplicate_id = '{"devices":{"mock":[{"udid":"' + udid + '","udid":"invalid"}]}}'
+        before = registry.registry_path(root).read_bytes()
+        marker_before = registry.orphan_files(root)[0].read_bytes()
+        for response in (duplicate, duplicate_top_level, duplicate_id):
+            with self.subTest(response=response):
+                output = subprocess.CompletedProcess([], 0, response)
+                with mock.patch.object(registry, "run_simctl", return_value=output) as run:
+                    with self.assertRaisesRegex(ValueError, "duplicate simctl JSON key"):
+                        registry.cleanup(root)
+                run.assert_called_once_with("list", "devices", "-j", capture_output=True)
+                self.assertEqual(registry.registry_path(root).read_bytes(), before)
+                self.assertEqual(registry.orphan_files(root)[0].read_bytes(), marker_before)
+                baseline = self.root / "baseline.json"
+                baseline.write_text(response)
+                with self.assertRaisesRegex(ValueError, "duplicate simctl JSON key"):
+                    registry.read_baseline(str(baseline))
+
+    def test_mixed_case_udid_registration_and_orphan_reuse(self):
+        root = self.worktrees[0]
+        udid = "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"
+        name = "iPhone Test" + registry.worktree_suffix(root)
+        output = subprocess.CompletedProcess([], 0, json.dumps({"devices": {"mock": [
+            {"udid": udid.lower(), "name": name, "state": "Shutdown"},
+        ]}}))
+        with mock.patch.object(registry, "run_simctl", return_value=output):
+            self.assertEqual(registry.reconcile_clone(root, name, set()), 0)
+            registry.record(root, udid.lower(), name, set())
+            self.assertTrue(registry.is_recorded(root, udid.lower(), name))
+        self.assertEqual(len(registry.read_registry(root)), 1)
+        registry.mark_orphan(root, udid, name)
+        self.assertTrue(registry.is_orphan(root, udid.lower()))
+        result = self.shell(root, f"""
+        _find_simulator_by_name() {{ echo {udid.lower()}; }}
+        ensure_worktree_simulator 11111111-2222-3333-4444-555555555555 'iPhone Test'
+        """, check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("unresolved orphan marker", result.stderr)
+
+    def test_valid_empty_inventory_clears_absent_ownership_evidence(self):
+        root = self.worktrees[0]
+        udid = "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"
+        name = "iPhone" + registry.worktree_suffix(root)
+        registry.write_registry(root, [{"udid": udid, "name": name,
+                                        "worktree": str(root.resolve()), "preclone_verified": True}])
+        registry.mark_orphan(root, udid, name)
+        output = subprocess.CompletedProcess([], 0, '{"devices":{"mock":[]}}')
+        with mock.patch.object(registry, "run_simctl", return_value=output) as run:
+            self.assertEqual(registry.cleanup(root), 0)
+        run.assert_called_once_with("list", "devices", "-j", capture_output=True)
+        self.assertEqual(registry.read_registry(root), [])
+        self.assertFalse(registry.is_orphan(root, udid))
+
+    def test_unconfirmed_delete_preserves_registration_on_malformed_inventory(self):
+        root = self.worktrees[0]
+        udid = "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"
+        name = "iPhone" + registry.worktree_suffix(root)
+        record = {"udid": udid, "name": name, "worktree": str(root.resolve()),
+                  "preclone_verified": True}
+        registry.write_registry(root, [record])
+        # The delete command returned success but the subsequent readback is invalid.
+        initial = subprocess.CompletedProcess([], 0, json.dumps({"devices": {"mock": [
+            {"udid": udid.lower(), "name": name, "state": "Shutdown"},
+        ]}}))
+        deletion = subprocess.CompletedProcess([], 0)
+        malformed = subprocess.CompletedProcess([], 0, '{"devices":{"mock":{}}}')
+        with mock.patch.object(registry, "run_simctl", side_effect=[initial, deletion, malformed]) as run:
+            self.assertEqual(registry.cleanup(root), 1)
+        self.assertEqual(run.call_args_list, [
+            mock.call("list", "devices", "-j", capture_output=True),
+            mock.call("delete", udid),
+            mock.call("list", "devices", "-j", capture_output=True),
+        ])
+        self.assertEqual(registry.read_registry(root), [record])
 
     def test_cleanup_preserves_registry_when_device_listing_fails(self):
         root = self.worktrees[0]

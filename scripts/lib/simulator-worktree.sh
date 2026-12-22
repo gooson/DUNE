@@ -146,17 +146,8 @@ _find_simulator_by_name() {
     local target_name="$1"
     local devices_json
     devices_json=$(_simctl_bounded 30 list devices available -j 2>/dev/null) || return 1
-    SIMCTL_TARGET="$target_name" python3 -c "
-import json, os, sys
-data = json.load(sys.stdin)
-target = os.environ['SIMCTL_TARGET']
-for runtime, devices in data.get('devices', {}).items():
-    for device in devices:
-        if device.get('name') == target and device.get('isAvailable', True):
-            print(device['udid'])
-            sys.exit(0)
-sys.exit(0)
-" 2>/dev/null <<< "$devices_json"
+    python3 "$_SIM_WORKTREE_LIB_DIR/worktree-simulator-registry.py" find-name \
+        "${_WT_TOPLEVEL:-$PWD}" "$target_name" <<< "$devices_json"
 }
 
 # Query simulators matching a pattern. Prints "udid\tname" per line.
@@ -255,6 +246,12 @@ ensure_worktree_simulator() {
     if ! _simctl_bounded 30 list devices -j >"$baseline_file"; then
         rm -f "$baseline_file"
         echo >&2 "Error: Could not capture simulator baseline before clone."
+        return 1
+    fi
+    if ! python3 "$_WT_TOPLEVEL/scripts/lib/worktree-simulator-registry.py" validate-baseline \
+        "$_WT_TOPLEVEL" "$baseline_file"; then
+        rm -f "$baseline_file"
+        echo >&2 "Error: Invalid simulator baseline; refusing to clone."
         return 1
     fi
     echo >&2 "Creating worktree simulator '$clone_name' from [$source_udid]..."
