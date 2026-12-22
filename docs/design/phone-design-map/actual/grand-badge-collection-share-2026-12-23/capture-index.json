@@ -1,0 +1,513 @@
+{
+  "screen": "L26",
+  "syntheticData": true,
+  "devices": {
+    "iphone": {
+      "passed": 4,
+      "sources": [
+        "Test-DUNEUITests-2026.12.23_03-36-07-+0900.xcresult",
+        "Test-DUNEUITests-2026.12.23_03-50-23-+0900.xcresult"
+      ],
+      "simulatorName": "iPhone 18 Pro Max-wt-DUNE-a78e-b7b6a0b4d9fa",
+      "simulatorUDID": "F8562011-7A2F-4911-BCF9-FE53A10DBA3C"
+    },
+    "ipad": {
+      "passed": 2,
+      "sources": [
+        "Test-DUNEUITests-2026.12.23_03-46-47-+0900.xcresult",
+        "Test-DUNEUITests-2026.12.23_04-00-27-+0900.xcresult"
+      ],
+      "simulatorName": "iPad Pro 13-inch (M5)-wt-DUNE-a78e-b7b6a0b4d9fa",
+      "simulatorUDID": "B880439F-E69D-466D-90C1-C138A42341AD"
+    },
+    "duo-folded": {
+      "passed": 1,
+      "sources": [
+        "Test-DUNEUITests-2026.12.23_03-54-56-+0900.xcresult"
+      ],
+      "beforeDisplayReadback": "duo-folded-before.json",
+      "afterDisplayReadback": "duo-folded-after.json",
+      "simulatorName": "iPhone Duo-wt-DUNE-a78e-b7b6a0b4d9fa",
+      "simulatorUDID": "F46B820E-1586-4437-8F01-B2310F659CC0"
+    },
+    "duo-open": {
+      "passed": 1,
+      "sources": [
+        "Test-DUNEUITests-2026.12.23_03-58-05-+0900.xcresult"
+      ],
+      "beforeDisplayReadback": "duo-open-before.json",
+      "afterDisplayReadback": "duo-open-after.json",
+      "simulatorName": "iPhone Duo-wt-DUNE-a78e-b7b6a0b4d9fa",
+      "simulatorUDID": "F46B820E-1586-4437-8F01-B2310F659CC0"
+    }
+  },
+  "captures": [
+    {
+      "path": "images/iphone-hall-qr-on-controls.png",
+      "screen": "L26",
+      "device": "iphone",
+      "label": "QR 기본 켜짐 및 다시 켜기",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionHallShareAppearanceAndQRCode()",
+      "source": "Test-DUNEUITests-2026.12.23_03-36-07-+0900.xcresult",
+      "sourceRevision": "9f0561b179327a934785009e48fbb7f0c30c5e8b",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "87e790d1a8b8b131f7098a43d1d3e046bd9100f71f9a27e7b4b3f640996c9e2e"
+    },
+    {
+      "path": "images/iphone-crown-date-on-controls.png",
+      "screen": "L26",
+      "device": "iphone",
+      "label": "날짜 기본 켜짐 및 다시 켜기",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionCrownShareFormatsAndDate()",
+      "source": "Test-DUNEUITests-2026.12.23_03-36-07-+0900.xcresult",
+      "sourceRevision": "9f0561b179327a934785009e48fbb7f0c30c5e8b",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "d7ceb0cd3c5d0564f3408af1f12730250bd961f11a9b3e31459c03305d2ca5e2"
+    },
+    {
+      "path": "images/iphone-hall-story-ocean-dark.png",
+      "screen": "L26",
+      "device": "iphone",
+      "label": "명예의 전당 · Ocean 다크",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionHallShareAppearanceAndQRCode()",
+      "source": "Test-DUNEUITests-2026.12.23_03-36-07-+0900.xcresult",
+      "sourceRevision": "9f0561b179327a934785009e48fbb7f0c30c5e8b",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "fdba2dd5218850739edacf866a7bc6fbc7f8878ebe9de425fa3b83edeb73fdaa"
+    },
+    {
+      "path": "images/iphone-hall-story-qr-off.png",
+      "screen": "L26",
+      "device": "iphone",
+      "label": "명예의 전당 · QR 끄기",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionHallShareAppearanceAndQRCode()",
+      "source": "Test-DUNEUITests-2026.12.23_03-36-07-+0900.xcresult",
+      "sourceRevision": "9f0561b179327a934785009e48fbb7f0c30c5e8b",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "31482db383fca3ac8ba3e78c2991f1e004b9c8dc0c5b9d97a10935599374e8ad"
+    },
+    {
+      "path": "images/iphone-multiple-hall-story-second.png",
+      "screen": "L26",
+      "device": "iphone",
+      "label": "명예의 전당 · 스토리 두 번째 장",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionMultiplePages()",
+      "source": "Test-DUNEUITests-2026.12.23_03-50-23-+0900.xcresult",
+      "sourceRevision": "20104f31b60441f976ebdaa235ec6373153c9ee6",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "56d6b09210453a65f0cd32e70d331499614c1117551460f8d209ce7523f54e0a"
+    },
+    {
+      "path": "images/iphone-hall-story-enlarged.png",
+      "screen": "L26",
+      "device": "iphone",
+      "label": "명예의 전당 · 스토리 전체 보기",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionHallShareAppearanceAndQRCode()",
+      "source": "Test-DUNEUITests-2026.12.23_03-36-07-+0900.xcresult",
+      "sourceRevision": "9f0561b179327a934785009e48fbb7f0c30c5e8b",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "1b60ab59cf53a313286d348010c89152ebb1bcf3974551a1f0e47ba7871b3c2e"
+    },
+    {
+      "path": "images/iphone-multiple-hall-first.png",
+      "screen": "L26",
+      "device": "iphone",
+      "label": "명예의 전당 · 첫 장 미리보기",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionMultiplePages()",
+      "source": "Test-DUNEUITests-2026.12.23_03-50-23-+0900.xcresult",
+      "sourceRevision": "20104f31b60441f976ebdaa235ec6373153c9ee6",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "897ba299ce7cf7c5efd36c4c32e95bbb2cea106ab033b45ac5af04fac0200534"
+    },
+    {
+      "path": "images/iphone-multiple-hall-first-enlarged.png",
+      "screen": "L26",
+      "device": "iphone",
+      "label": "명예의 전당 · 첫 장 전체 보기",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionMultiplePages()",
+      "source": "Test-DUNEUITests-2026.12.23_03-50-23-+0900.xcresult",
+      "sourceRevision": "20104f31b60441f976ebdaa235ec6373153c9ee6",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "ad66747a10f9c3d4c0a299cffbb5d07cfc02a73f932b0ebb87b1b5f008a108fb"
+    },
+    {
+      "path": "images/iphone-hall-feed.png",
+      "screen": "L26",
+      "device": "iphone",
+      "label": "명예의 전당 · 피드와 기본 설정",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionHallShareAppearanceAndQRCode()",
+      "source": "Test-DUNEUITests-2026.12.23_03-36-07-+0900.xcresult",
+      "sourceRevision": "9f0561b179327a934785009e48fbb7f0c30c5e8b",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "ebb856ac145fc220c5bd71c5ec873ba76bfc513d38901edb8207a67fb8921ccb"
+    },
+    {
+      "path": "images/iphone-crown-story-date-off.png",
+      "screen": "L26",
+      "device": "iphone",
+      "label": "별의 왕관 · 날짜 끄기",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionCrownShareFormatsAndDate()",
+      "source": "Test-DUNEUITests-2026.12.23_03-36-07-+0900.xcresult",
+      "sourceRevision": "9f0561b179327a934785009e48fbb7f0c30c5e8b",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "79397ee1788aa826748127b5a29aa13b0d5a105b827c6804a84b7971da3bf2d4"
+    },
+    {
+      "path": "images/iphone-multiple-second.png",
+      "screen": "L26",
+      "device": "iphone",
+      "label": "별의 왕관 · 두 번째 장",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionMultiplePages()",
+      "source": "Test-DUNEUITests-2026.12.23_03-50-23-+0900.xcresult",
+      "sourceRevision": "20104f31b60441f976ebdaa235ec6373153c9ee6",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "2888afea334f1f0f3fccfa43c35e8480b8f95e3385e400c674cc5cb6263887a9"
+    },
+    {
+      "path": "images/iphone-crown-story-enlarged.png",
+      "screen": "L26",
+      "device": "iphone",
+      "label": "별의 왕관 · 스토리 전체 보기",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionCrownShareFormatsAndDate()",
+      "source": "Test-DUNEUITests-2026.12.23_03-36-07-+0900.xcresult",
+      "sourceRevision": "9f0561b179327a934785009e48fbb7f0c30c5e8b",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "5a393cf19a020d10ee207746a3fbc0f57d26ea2ae008ecb8b651bc5d49486f6e"
+    },
+    {
+      "path": "images/iphone-multiple-first.png",
+      "screen": "L26",
+      "device": "iphone",
+      "label": "별의 왕관 · 여러 장 중 첫 장",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionMultiplePages()",
+      "source": "Test-DUNEUITests-2026.12.23_03-50-23-+0900.xcresult",
+      "sourceRevision": "20104f31b60441f976ebdaa235ec6373153c9ee6",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "00e8ee1b3953c16a0dc7ae8a3e744c8f7e06f48304322ae06dd6efada512ae5e"
+    },
+    {
+      "path": "images/iphone-crown-story-original-size.png",
+      "screen": "L26",
+      "device": "iphone",
+      "label": "별의 왕관 · 원본 크기 확대",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionCrownShareFormatsAndDate()",
+      "source": "Test-DUNEUITests-2026.12.23_03-36-07-+0900.xcresult",
+      "sourceRevision": "9f0561b179327a934785009e48fbb7f0c30c5e8b",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "eab8c3c748c4bf48f01e6adc06c4fb8b4c7ec74b2df7a0a0f8a0f6a577eb74ee"
+    },
+    {
+      "path": "images/iphone-multiple-first-enlarged.png",
+      "screen": "L26",
+      "device": "iphone",
+      "label": "별의 왕관 · 첫 장 전체 보기",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionMultiplePages()",
+      "source": "Test-DUNEUITests-2026.12.23_03-50-23-+0900.xcresult",
+      "sourceRevision": "20104f31b60441f976ebdaa235ec6373153c9ee6",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "524281777d3ed890738788ff86893150c9d987374bb80fd90575c5f721c4ea5a"
+    },
+    {
+      "path": "images/iphone-crown-feed.png",
+      "screen": "L26",
+      "device": "iphone",
+      "label": "별의 왕관 · 피드와 기본 설정",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionCrownShareFormatsAndDate()",
+      "source": "Test-DUNEUITests-2026.12.23_03-36-07-+0900.xcresult",
+      "sourceRevision": "9f0561b179327a934785009e48fbb7f0c30c5e8b",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "a4d32ca7ba2ab483ec8abd1065a6a4efa883a56706d1473fd06c9ec03f7b79a6"
+    },
+    {
+      "path": "images/iphone-multiple-system-share.png",
+      "screen": "L26",
+      "device": "iphone",
+      "label": "전체 이미지 시스템 공유",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionMultiplePages()",
+      "source": "Test-DUNEUITests-2026.12.23_03-50-23-+0900.xcresult",
+      "sourceRevision": "20104f31b60441f976ebdaa235ec6373153c9ee6",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "a9d61bcb08e7e7f0737994a00e96fb8a503ba9642b5334a09d47b2c4f017eee7"
+    },
+    {
+      "path": "images/ipad-multiple-hall-story-second.png",
+      "screen": "L26",
+      "device": "ipad",
+      "label": "명예의 전당 · 스토리 두 번째 장",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionMultiplePages()",
+      "source": "Test-DUNEUITests-2026.12.23_04-00-27-+0900.xcresult",
+      "sourceRevision": "20104f31b60441f976ebdaa235ec6373153c9ee6",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "47743047894699335d9af67e1b04246ee33004acf1998f236caaa3c98fc3d14f"
+    },
+    {
+      "path": "images/ipad-multiple-hall-first-enlarged.png",
+      "screen": "L26",
+      "device": "ipad",
+      "label": "명예의 전당 · 첫 장 전체 보기",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionMultiplePages()",
+      "source": "Test-DUNEUITests-2026.12.23_04-00-27-+0900.xcresult",
+      "sourceRevision": "20104f31b60441f976ebdaa235ec6373153c9ee6",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "e45d1b494ca1262d9e71c83138a8394befad4d6f6cd88ce91be0f511afdd344d"
+    },
+    {
+      "path": "images/ipad-multiple-first.png",
+      "screen": "L26",
+      "device": "ipad",
+      "label": "별의 왕관 · 여러 장 중 첫 장",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionMultiplePages()",
+      "source": "Test-DUNEUITests-2026.12.23_04-00-27-+0900.xcresult",
+      "sourceRevision": "20104f31b60441f976ebdaa235ec6373153c9ee6",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "2a4a7d4c3b7db7764e5c8d50a4449837a33da961fad9284e53c34277d920d672"
+    },
+    {
+      "path": "images/ipad-multiple-first-enlarged.png",
+      "screen": "L26",
+      "device": "ipad",
+      "label": "별의 왕관 · 첫 장 전체 보기",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionMultiplePages()",
+      "source": "Test-DUNEUITests-2026.12.23_04-00-27-+0900.xcresult",
+      "sourceRevision": "20104f31b60441f976ebdaa235ec6373153c9ee6",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "183aeb4e19e4d5e905854ab94c7d879ee3c6264fb4b8abc1d890fded5f3d3820"
+    },
+    {
+      "path": "images/ipad-multiple-system-share.png",
+      "screen": "L26",
+      "device": "ipad",
+      "label": "전체 이미지 시스템 공유",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionMultiplePages()",
+      "source": "Test-DUNEUITests-2026.12.23_04-00-27-+0900.xcresult",
+      "sourceRevision": "20104f31b60441f976ebdaa235ec6373153c9ee6",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "32c2aee5d261538f963e02f0e591402b3e5ec3409ac8469d179582425dc53071"
+    },
+    {
+      "path": "images/duo-folded-multiple-hall-story-second.png",
+      "screen": "L26",
+      "device": "duo-folded",
+      "label": "명예의 전당 · 스토리 두 번째 장",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionMultiplePages()",
+      "source": "Test-DUNEUITests-2026.12.23_03-54-56-+0900.xcresult",
+      "sourceRevision": "20104f31b60441f976ebdaa235ec6373153c9ee6",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "23d0d1387008c77e8451cc895352a81ca880e7c182d94c7e857d6a0b54c90184"
+    },
+    {
+      "path": "images/duo-folded-multiple-hall-first-enlarged.png",
+      "screen": "L26",
+      "device": "duo-folded",
+      "label": "명예의 전당 · 첫 장 전체 보기",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionMultiplePages()",
+      "source": "Test-DUNEUITests-2026.12.23_03-54-56-+0900.xcresult",
+      "sourceRevision": "20104f31b60441f976ebdaa235ec6373153c9ee6",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "a28fac450b35f68522c39dd0ca6b5023237c60a72af8a4d24482b1106d7eb60e"
+    },
+    {
+      "path": "images/duo-folded-multiple-first.png",
+      "screen": "L26",
+      "device": "duo-folded",
+      "label": "별의 왕관 · 여러 장 중 첫 장",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionMultiplePages()",
+      "source": "Test-DUNEUITests-2026.12.23_03-54-56-+0900.xcresult",
+      "sourceRevision": "20104f31b60441f976ebdaa235ec6373153c9ee6",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "c6c65ab16b5d12ce0ec65f649cee305933d9d797e010af8d5eda1d7545e3fc46"
+    },
+    {
+      "path": "images/duo-folded-multiple-first-enlarged.png",
+      "screen": "L26",
+      "device": "duo-folded",
+      "label": "별의 왕관 · 첫 장 전체 보기",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionMultiplePages()",
+      "source": "Test-DUNEUITests-2026.12.23_03-54-56-+0900.xcresult",
+      "sourceRevision": "20104f31b60441f976ebdaa235ec6373153c9ee6",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "15523a6cc80bb7f0f0223d3f12b9d21ce293fa9242d42a8749a4ecd17144e1eb"
+    },
+    {
+      "path": "images/duo-folded-multiple-system-share.png",
+      "screen": "L26",
+      "device": "duo-folded",
+      "label": "전체 이미지 시스템 공유",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionMultiplePages()",
+      "source": "Test-DUNEUITests-2026.12.23_03-54-56-+0900.xcresult",
+      "sourceRevision": "20104f31b60441f976ebdaa235ec6373153c9ee6",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "26e1628e1af7b23c8aefe118ac4d8a3f972df45601dbbce7e15cd0eeb5a8fa3a"
+    },
+    {
+      "path": "images/duo-open-multiple-hall-story-second.png",
+      "screen": "L26",
+      "device": "duo-open",
+      "label": "명예의 전당 · 스토리 두 번째 장",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionMultiplePages()",
+      "source": "Test-DUNEUITests-2026.12.23_03-58-05-+0900.xcresult",
+      "sourceRevision": "20104f31b60441f976ebdaa235ec6373153c9ee6",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "sha256": "2870ff0ad37c3bd51c17179ed7b8f7ae76c4b610492479ef0ab082cefcb1d5be"
+    },
+    {
+      "path": "images/duo-open-multiple-hall-first-enlarged.png",
+      "screen": "L26",
+      "device": "duo-open",
+      "label": "명예의 전당 · 첫 장 전체 보기",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionMultiplePages()",
+      "source": "Test-DUNEUITests-2026.12.23_03-58-05-+0900.xcresult",
+      "sourceRevision": "20104f31b60441f976ebdaa235ec6373153c9ee6",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "sha256": "dab85b2a2ef9e8ca86cf30af7a2b0f513984ff55a4ab5e71e3ffcdca25a56599"
+    },
+    {
+      "path": "images/duo-open-multiple-first.png",
+      "screen": "L26",
+      "device": "duo-open",
+      "label": "별의 왕관 · 여러 장 중 첫 장",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionMultiplePages()",
+      "source": "Test-DUNEUITests-2026.12.23_03-58-05-+0900.xcresult",
+      "sourceRevision": "20104f31b60441f976ebdaa235ec6373153c9ee6",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "sha256": "0b94329a46929a5cc2bcb02b5cf9eac36c0e2bef30bc3373a7cf5cd898084ae7"
+    },
+    {
+      "path": "images/duo-open-multiple-first-enlarged.png",
+      "screen": "L26",
+      "device": "duo-open",
+      "label": "별의 왕관 · 첫 장 전체 보기",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionMultiplePages()",
+      "source": "Test-DUNEUITests-2026.12.23_03-58-05-+0900.xcresult",
+      "sourceRevision": "20104f31b60441f976ebdaa235ec6373153c9ee6",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "sha256": "8d9979936f4b482e16247964691d13d4573af25ba2c1769c53460685c6f60f3e"
+    },
+    {
+      "path": "images/duo-open-multiple-system-share.png",
+      "screen": "L26",
+      "device": "duo-open",
+      "label": "전체 이미지 시스템 공유",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionMultiplePages()",
+      "source": "Test-DUNEUITests-2026.12.23_03-58-05-+0900.xcresult",
+      "sourceRevision": "20104f31b60441f976ebdaa235ec6373153c9ee6",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "sha256": "335e2bfd83112b92627a21b556d8881d5f55d84a6e5da60515342a883909adb3"
+    }
+  ],
+  "verification": {
+    "unit": {
+      "passed": 20,
+      "failures": 0,
+      "sourceRevision": "9f0561b179327a934785009e48fbb7f0c30c5e8b",
+      "resultBundle": "grand-share-unit.xcresult"
+    },
+    "ui": {
+      "passedExecutions": 8,
+      "failures": 0,
+      "finalAppSourceRevision": "20104f31b60441f976ebdaa235ec6373153c9ee6",
+      "lockNote": "Initial repository lock timed out before execution. The user approved dedicated worktree parallel validation; selected tests subsequently passed."
+    },
+    "syntheticShareExample": {
+      "earnedBadges": 278,
+      "pages": 3,
+      "systemShareImageCount": 3
+    }
+  }
+}

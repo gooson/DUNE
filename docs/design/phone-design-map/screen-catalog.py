@@ -164,7 +164,7 @@ GROUPS = {
         "SeasonalMissionAwardView|기념일 배지 공개|획득한 미션 상세|sheet|배지/에디션/날짜/기록/완료",
         "WorkoutBadgeCollectionView|운동 배지 컬렉션|통합 배지 컬렉션 운동 탭|state|종목별 현재 최고 기록/누적 목표 진행도/획득·잠김 필터",
         "WorkoutCollectionBadgeDetailView|운동 배지 상세|운동 배지|push|현재 최고 기록·기록일/최초 획득 기록·날짜/계단 세부 수치/공유",
-        "ShareImageSheet|배지 이미지 공유|컬렉션 또는 획득 배지 상세|sheet|피드·스토리/테마/밝기/날짜/공유",
+        "ShareImageSheet|배지 이미지 공유|컬렉션 또는 획득 배지 상세|sheet|별의 왕관·명예의 전당·기본/피드·스토리/테마/밝기/날짜·QR/전체 이미지 공유·원본 크기",
     ],
     "설정 · 기타": [
         "SettingsView|설정|오늘 도구막대|push|운동 기본값/테마/권한",
