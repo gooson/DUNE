@@ -33,6 +33,7 @@ final class BriefingCheckInUITests: SeededUITestBaseCase {
             "--ui-briefing-checkin", "--ui-briefing-reset", "--ui-briefing-checkin-reset",
             "--ui-today-brief-fixture", "--ui-dashboard-hour", "8", "--ui-disable-animations",
             "-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-morningBriefingDisabled", "YES",
+            "-nearbyWorkoutTransferEnabled", "NO",
         ]
     }
 
@@ -500,6 +501,42 @@ final class BriefingCheckInUITests: SeededUITestBaseCase {
         assertResult(status: "Check-in completed", answer: "No reflection")
     }
 
+    // Capture the native screen independently of functional regression selectors.
+    func testDesignCaptureNativeFlow() {
+        navigateToDashboard()
+        _ = app.scrollToHittableElementIfNeeded("today-briefing-archive", maxSwipes: 8)
+        XCTAssertTrue(element("today-briefing-archive").isHittable)
+        capture("today-briefing-checkin-entry")
+        tap("today-briefing-archive")
+        waitForScreen("briefing-archive-screen")
+        capture("briefing-archive-native-list")
+        tap(entryID(daysAgo: 1))
+        waitForScreen("briefing-archive-detail")
+        capture("briefing-archive-native-detail")
+        tap("briefing-archive-evidence")
+        waitForScreen("briefing-archive-compare")
+        assertComparison()
+        capture("briefing-archive-native-compare")
+        tap("briefing-archive-checkin")
+        waitForScreen("checkin-schedule-screen")
+        capture("checkin-native-schedule")
+        tap("checkin-settings-link")
+        waitForScreen("checkin-settings-screen")
+        XCTAssertTrue(app.setSwitch("checkin-enabled", to: true))
+        tap("checkin-weekly")
+        tap("checkin-weekday")
+        tap("checkin-weekday-4")
+        capture("checkin-native-settings")
+        tap("checkin-settings-cancel")
+        tap("checkin-start")
+        waitForScreen("checkin-screen")
+        chooseAnswer(0)
+        capture("checkin-native-reflection")
+        tap("checkin-save")
+        assertResult(status: "Check-in completed", answer: "I followed my plan")
+        capture("checkin-native-completed")
+    }
+
     // MARK: - Shared actions and assertions
 
     private func element(_ id: String) -> XCUIElement {
@@ -547,7 +584,10 @@ final class BriefingCheckInUITests: SeededUITestBaseCase {
     }
 
     private func capture(_ label: String) {
-        addScreenshotAttachment(named: label)
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = label
+        attachment.lifetime = .keepAlways
+        add(attachment)
     }
 
     private func launchFixture(extraArguments: [String]) {
