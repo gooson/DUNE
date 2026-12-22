@@ -170,7 +170,7 @@ def parse_device_inventory(data: object) -> dict[str, dict]:
     return inventory
 
 
-def decode_device_inventory(text: str) -> dict[str, dict]:
+def decode_simctl_json(text: str) -> object:
     def unique_object(pairs):
         result = {}
         for key, value in pairs:
@@ -179,7 +179,23 @@ def decode_device_inventory(text: str) -> dict[str, dict]:
             result[key] = value
         return result
 
-    return parse_device_inventory(json.loads(text, object_pairs_hook=unique_object))
+    return json.loads(text, object_pairs_hook=unique_object)
+
+
+def decode_device_inventory(text: str) -> dict[str, dict]:
+    return parse_device_inventory(decode_simctl_json(text))
+
+
+def find_identity(text: str, udid: str) -> tuple[str, str, str, str]:
+    data = decode_simctl_json(text)
+    device = parse_device_inventory(data).get(udid.upper())
+    if device is None or not device.get("isAvailable", True):
+        raise ValueError("requested simulator is unavailable")
+    runtime = next(runtime for runtime, entries in data["devices"].items() if device in entries)
+    fields = (device["udid"], device["name"], runtime, device.get("deviceTypeIdentifier", ""))
+    if not all(isinstance(field, str) and not any(char in field for char in "\t\r\n") for field in fields):
+        raise ValueError("invalid simulator identity fields")
+    return fields
 
 
 def read_baseline(path: str) -> set[str]:
@@ -352,9 +368,9 @@ def _cleanup(root: Path, target_name: str | None = None) -> int:
 
 def main() -> int:
     operations = {"record", "reconcile-clone", "cleanup", "cleanup-name", "absent", "rollback-safe", "mark-orphan",
-                  "is-orphan", "is-recorded", "find-name", "validate-baseline"}
+                  "is-orphan", "is-recorded", "verify-owned", "find-name", "find-identity", "validate-baseline"}
     if len(sys.argv) < 3 or sys.argv[1] not in operations:
-        print("Usage: worktree-simulator-registry.py record ROOT UDID NAME BASELINE_JSON | reconcile-clone ROOT NAME BASELINE_JSON | cleanup ROOT | cleanup-name ROOT NAME | absent ROOT UDID | rollback-safe ROOT UDID NAME BASELINE_JSON | mark-orphan ROOT UDID NAME | is-orphan ROOT UDID | is-recorded ROOT UDID NAME | find-name ROOT NAME (stdin JSON) | validate-baseline ROOT BASELINE_JSON",
+        print("Usage: worktree-simulator-registry.py record ROOT UDID NAME BASELINE_JSON | reconcile-clone ROOT NAME BASELINE_JSON | cleanup ROOT | cleanup-name ROOT NAME | absent ROOT UDID | rollback-safe ROOT UDID NAME BASELINE_JSON | mark-orphan ROOT UDID NAME | is-orphan ROOT UDID | is-recorded ROOT UDID NAME | verify-owned ROOT UDID NAME | find-name ROOT NAME (stdin JSON) | find-identity ROOT UDID (stdin JSON) | validate-baseline ROOT BASELINE_JSON",
               file=sys.stderr)
         return 2
     operation = sys.argv[1]
@@ -371,6 +387,11 @@ def main() -> int:
             if matches:
                 print(matches[0])
             return 0
+        if operation == "find-identity" and len(sys.argv) == 4:
+            print("\t".join(find_identity(sys.stdin.read(), sys.argv[3])))
+            return 0
+        if operation == "verify-owned" and len(sys.argv) == 5:
+            return 0 if is_recorded(root, sys.argv[3], sys.argv[4]) and not is_orphan(root, sys.argv[3]) else 1
         if operation == "record" and len(sys.argv) == 6:
             preexisting = read_baseline(sys.argv[5])
             record(root, sys.argv[3], sys.argv[4], preexisting)

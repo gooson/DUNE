@@ -257,7 +257,7 @@ sys.exit(1)
         exit 2
     fi
     if [[ "${DUNE_REQUIRE_OWNED_SIMULATOR:-0}" == "1" ]]; then
-        require_owned_simulator "$SIMULATOR_UDID"
+        require_owned_simulator "$SIMULATOR_UDID" iOS
     fi
 fi
 

@@ -55,7 +55,7 @@ def fake_runner_tools(directory: Path) -> Path:
                       '*/worktree-simulator-registry.py:is-orphan) exit 1 ;;\n'
                       '*/worktree-simulator-registry.py:cleanup-name) '
                       'printf "reset\\n" >> "$FAKE_ACTIONS"; touch "$FAKE_RESET_DONE"; exit 0 ;;\n'
-                      '*/worktree-simulator-registry.py:is-recorded) '
+                      '*/worktree-simulator-registry.py:is-recorded|*/worktree-simulator-registry.py:verify-owned) '
                       'if [ "$FAKE_UNOWNED_SIMULATOR" = 1 ]; then exit 1; fi; exit 0 ;;\n'
                       '*/worktree-simulator-registry.py:record) exit 0 ;;\nesac\n'
                       f'exec "{sys.executable}" "$@"\n')
@@ -108,6 +108,19 @@ class RunnerOptionValueTests(unittest.TestCase):
         result, commands = self.intercepted_run(WATCH_RUNNER, "--cleanup-simulators", "--log-file")
         self.assertEqual((result.returncode, commands), (2, []))
         self.assertIn("--log-file requires", result.stderr)
+
+    def test_dedicated_vision_runner_wraps_no_options_in_deadline_and_lock(self) -> None:
+        runner = ROOT / "scripts/vision-window-placement-smoke.sh"
+        result, commands = self.intercepted_run(runner, DUNE_REQUIRE_OWNED_SIMULATOR="1")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(Path(commands[0][0]).name, "command-deadline.py")
+        self.assertEqual(values(commands[0], "--seconds"), ["1200"])
+        self.assertEqual(commands[0][-1], str(runner))
+        result, commands = self.intercepted_run(runner, DUNE_REQUIRE_OWNED_SIMULATOR="1",
+                                                DUNE_UI_WATCHDOG_ACTIVE="1")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(Path(commands[0][0]).name, "simulator-test-lock.py")
+        self.assertEqual(commands[0][-1], str(runner))
 
     def test_normal_watch_watchdog_uses_log_and_preserves_options(self) -> None:
         log_args = ("--log-file", "first.log", "--log-file", "./-test results/watch.log")
@@ -718,7 +731,7 @@ class RunnerIntegrationTests(unittest.TestCase):
 
     def test_dedicated_ui_runner_rejects_unowned_explicit_device_before_boot(self) -> None:
         devices = {"com.apple.CoreSimulator.SimRuntime.iOS-27-1":
-                   [{"udid": DUO_UDID, "name": "DUNE Duo Visual Audit", "isAvailable": True}]}
+                   [{"udid": DUO_UDID, "name": "DUNE Duo Visual Audit", "state": "Booted", "isAvailable": True}]}
         result, simctl_calls, build_calls = self.run_explicit_device_fixture(devices, dedicated=True, unowned=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(build_calls, [])

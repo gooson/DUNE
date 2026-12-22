@@ -418,12 +418,39 @@ else:
         self.assertEqual(self.shell(root, command, env=env).stdout.strip(), created)
         self.assertEqual(self.shell(root, command, env=env).stdout.strip(), created)
         self.shell(root, f"require_owned_simulator {created}", env=env)
+        self.assertEqual(self.shell(root, f"apply_worktree_destination 'id={created}' 'iPhone Test' iOS explicit",
+                                    env=env).stdout.strip(), f"platform=iOS Simulator,id={created}")
+        for udid, platform in ((source, "iOS"), (created, "watchOS")):
+            result = self.shell(root, f"apply_worktree_destination 'id={udid}' 'Test' {platform} explicit",
+                                check=False, env=env)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(result.stdout, "")
         self.assertNotEqual(self.shell(other, f"require_owned_simulator {created}", check=False, env=env).returncode, 0)
         self.assertNotEqual(self.shell(root, f"require_owned_simulator {source}", check=False, env=env).returncode, 0)
         self.assertEqual(json.loads(state_path.read_text())[source]["state"], "Booted")
         actions = [json.loads(line)[0] for line in call_path.read_text().splitlines()]
         self.assertEqual(actions.count("create"), 1)
         self.assertTrue(set(actions) <= {"create", "list"})
+
+    def test_dedicated_names_distinguish_same_model_across_runtimes_and_types(self):
+        command = "_dedicated_simulator_name 'iPhone Test' '{runtime}' '{device_type}'"
+        root = self.worktrees[0]
+        names = [self.shell(root, command.format(runtime=runtime, device_type=device_type)).stdout.strip()
+                 for runtime, device_type in (("iOS-27-0", "iPhone-17"), ("iOS-27-1", "iPhone-17"),
+                                              ("iOS-27-0", "iPhone-17-Pro"))]
+        self.assertEqual(len(set(names)), 3)
+        self.assertTrue(all(name.endswith(registry.worktree_suffix(root)) for name in names))
+
+    def test_identity_rejects_ambiguous_or_unavailable_inventory(self):
+        udid = "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"
+        runtime = "com.apple.CoreSimulator.SimRuntime.iOS-27-0"
+        device = {"udid": udid, "name": "iPhone Test", "state": "Shutdown", "isAvailable": True,
+                  "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17"}
+        self.assertEqual(registry.find_identity(json.dumps({"devices": {runtime: [device]}}), udid),
+                         (udid, device["name"], runtime, device["deviceTypeIdentifier"]))
+        for entries in ([device, device], [dict(device, isAvailable=False)], [dict(device, isAvailable="true")]):
+            with self.subTest(entries=entries), self.assertRaises(ValueError):
+                registry.find_identity(json.dumps({"devices": {runtime: entries}}), udid)
 
     def test_failed_clone_records_partial_device_and_never_uses_shared_source(self):
         root = self.worktrees[0]

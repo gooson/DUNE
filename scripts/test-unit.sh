@@ -437,8 +437,10 @@ if [[ "$RUN_IOS" -eq 1 ]]; then
     if [[ "$DRY_RUN" -eq 0 ]]; then
         if [[ -z "${DAILVE_IOS_DESTINATION:-}" ]]; then
             IOS_DESTINATION="$(resolve_sim_destination "iOS" "iOS-${IOS_SIM_OS//./-}" "$IOS_SIM_NAME" "$IOS_SIM_OS" "27")"
+            IOS_DESTINATION=$(apply_worktree_destination "$IOS_DESTINATION" "$IOS_SIM_NAME" "iOS")
+        else
+            IOS_DESTINATION=$(apply_worktree_destination "$IOS_DESTINATION" "$IOS_SIM_NAME" "iOS" explicit)
         fi
-        IOS_DESTINATION=$(apply_worktree_destination "$IOS_DESTINATION" "$IOS_SIM_NAME" "iOS")
         if [[ "$BUILD_BEFORE_BOOT" -eq 0 ]]; then
             preboot_from_destination "$IOS_DESTINATION" "iOS"
         fi
@@ -451,15 +453,19 @@ fi
 
 if [[ "$RUN_WATCH" -eq 1 ]]; then
     if [[ "$DRY_RUN" -eq 0 ]]; then
+        WATCH_DESTINATION_KIND=""
         if [[ -z "${DAILVE_WATCH_DESTINATION:-}" ]]; then
             WATCH_DESTINATION=$(python3 "$ROOT_DIR/scripts/lib/watch-simulator-preflight.py" --select "$WATCH_SIM_NAME" "$WATCH_SIM_OS")
         else
             # An explicit destination is strict: never substitute another Watch.
+            if [[ "$WATCH_DESTINATION" =~ (^|,)[[:space:]]*id= ]]; then
+                WATCH_DESTINATION_KIND=explicit
+            fi
             WATCH_DESTINATION=$(python3 "$ROOT_DIR/scripts/lib/watch-simulator-preflight.py" "$WATCH_DESTINATION")
         fi
         # A reused worktree clone must still match the selected source.
         WATCH_SOURCE_ID="${WATCH_DESTINATION##*id=}"
-        WATCH_DESTINATION=$(apply_worktree_destination "$WATCH_DESTINATION" "$WATCH_SIM_NAME" "watchOS")
+        WATCH_DESTINATION=$(apply_worktree_destination "$WATCH_DESTINATION" "$WATCH_SIM_NAME" "watchOS" "$WATCH_DESTINATION_KIND")
         WATCH_DESTINATION=$(python3 "$ROOT_DIR/scripts/lib/watch-simulator-preflight.py" "$WATCH_DESTINATION" --match-source "$WATCH_SOURCE_ID")
         if [[ "$BUILD_BEFORE_BOOT" -eq 0 ]]; then
             preboot_from_destination "$WATCH_DESTINATION" "watchOS"

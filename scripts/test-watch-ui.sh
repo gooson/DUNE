@@ -234,7 +234,7 @@ RESOLVED_WATCH_SIM_OS="$WATCH_SIM_OS"
 
 if [[ -n "$DEVICE_INFO" ]]; then
     IFS=$'\t' read -r DEVICE_UDID RESOLVED_WATCH_SIM_NAME RESOLVED_WATCH_SIM_OS <<< "$DEVICE_INFO"
-    reset_worktree_simulator "$RESOLVED_WATCH_SIM_NAME"
+    reset_worktree_simulator "$RESOLVED_WATCH_SIM_NAME" "$DEVICE_UDID"
     DEVICE_UDID=$(ensure_worktree_simulator "$DEVICE_UDID" "$RESOLVED_WATCH_SIM_NAME")
     DESTINATION="id=${DEVICE_UDID}"
     wait_for_simulator_boot "$DEVICE_UDID" "watchOS"
