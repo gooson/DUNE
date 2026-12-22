@@ -182,6 +182,18 @@ struct NotificationPresentationStateReducerTests {
         #expect(state.paths.life.isEmpty)
     }
 
+    @Test("Check-in reminder opens its schedule in Today")
+    func checkInRouteAppliesState() {
+        var state = makeState(selectedSection: .life)
+        state.paths.life = makePath(count: 1)
+        state.apply(NotificationNavigationRequest(itemID: "check-in", route: .checkIn))
+
+        #expect(state.selectedSection == .today)
+        #expect(state.paths.today.count == 1)
+        #expect(state.paths.life.isEmpty)
+        #expect(NotificationPresentationPlanner.plan(for: .checkIn, requestID: 4) == .openCheckInInToday(requestID: 4))
+    }
+
     @Test("life checklist selects Life and reveals the checklist")
     func lifeChecklistRouteAppliesState() {
         var state = makeState(selectedSection: .today)

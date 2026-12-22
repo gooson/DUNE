@@ -10,6 +10,7 @@ struct NotificationRoute: Codable, Sendable, Hashable {
         case sleepDetail
         case postureAssessment
         case dailyDigest
+        case checkIn
         case lifeChecklist
         case healthTrend
     }
@@ -63,6 +64,7 @@ struct NotificationRoute: Codable, Sendable, Hashable {
         NotificationRoute(destination: .healthTrend, workoutID: nil, trendMetric: metric, trendReferenceDate: referenceDate)
     }
 
+    static let checkIn = NotificationRoute(destination: .checkIn, workoutID: nil)
     static let lifeChecklist = NotificationRoute(destination: .lifeChecklist, workoutID: nil)
 }
 
