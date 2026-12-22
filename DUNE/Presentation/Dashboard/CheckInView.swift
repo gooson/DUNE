@@ -300,15 +300,10 @@ private struct CheckInSettingsView: View {
             }
         }
         .disabled(isSaving)
-        .navigationBarBackButtonHidden(true)
+        .navigationBarBackButtonHidden(isSaving)
         .englishNavigationTitle("Check-in Settings")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) {
-                Button("Cancel") { dismiss() }
-                    .disabled(isSaving)
-                    .accessibilityIdentifier("checkin-settings-cancel")
-            }
             ToolbarItem(placement: .confirmationAction) {
                 Button { save() } label: {
                     if isSaving { ProgressView() }
@@ -493,15 +488,31 @@ private struct CheckInDayView: View {
     let canReadHealth: Bool
     let store: CheckInStore
     let showsArchiveLink: Bool
+    private let editingRecord: CheckInRecord?
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @State private var evidence: CheckInEvidence?
-    @State private var editing = false
     @State private var answer: CheckInAnswer?
     @State private var saveError = false
 
+    init(day: Date, canReadHealth: Bool, store: CheckInStore, showsArchiveLink: Bool,
+         editingRecord: CheckInRecord? = nil) {
+        self.day = day
+        self.canReadHealth = canReadHealth
+        self.store = store
+        self.showsArchiveLink = showsArchiveLink
+        self.editingRecord = editingRecord
+        _answer = State(initialValue: editingRecord?.answer)
+    }
+
     private var record: CheckInRecord? { store.record(on: day) }
-    private var showsResult: Bool { record != nil && !editing }
+    private var showsResult: Bool { record != nil && editingRecord == nil }
+
+    private var navigationTitle: String {
+        if showsResult { return "Check-in Record" }
+        if editingRecord?.status == .completed { return "Edit Reflection" }
+        return "Today's Check-in"
+    }
 
     var body: some View {
         CheckInColumn {
@@ -511,8 +522,16 @@ private struct CheckInDayView: View {
                 entry
             }
         }
-        .englishNavigationTitle(showsResult ? "Check-in Record" : "Today's Check-in")
+        .englishNavigationTitle(navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if !showsResult {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") { save(status: .completed) }
+                        .accessibilityIdentifier("checkin-save")
+                }
+            }
+        }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(showsResult ? "checkin-result-screen" : "checkin-screen")
         .task(id: day) {
@@ -567,25 +586,22 @@ private struct CheckInDayView: View {
                         .accessibilityIdentifier("checkin-answer-\(choice.rawValue)")
                         .accessibilityAddTraits(answer == choice ? .isSelected : [])
                     }
+                    if record == nil {
+                        Divider()
+                        Button { save(status: .skipped) } label: {
+                            Label("Skip Today", systemImage: "arrow.turn.down.right")
+                                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                                .contentShape(Rectangle())
+                        }
+                        .font(.subheadline)
+                        .foregroundStyle(.tint)
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("checkin-skip")
+                    }
                 }
             }
             Text("Reflection is optional. Your workout and habit records stay separate.")
                 .font(.subheadline).foregroundStyle(.secondary)
-            if record == nil {
-                Button("Skip Today") { save(status: .skipped) }
-                    .frame(maxWidth: .infinity, minHeight: 44)
-                    .accessibilityIdentifier("checkin-skip")
-            }
-            Button("Save") { save(status: .completed) }
-                .frame(maxWidth: .infinity, minHeight: 44)
-                .buttonStyle(.borderedProminent)
-                .accessibilityIdentifier("checkin-save")
-            Button("Cancel") {
-                if editing { editing = false; answer = record?.answer }
-                else { dismiss() }
-            }
-            .frame(maxWidth: .infinity, minHeight: 44)
-            .accessibilityIdentifier("checkin-cancel")
         }
     }
 
@@ -660,9 +676,9 @@ private struct CheckInDayView: View {
                 .frame(maxWidth: .infinity)
             }
             InlineCard {
-                Button {
-                    answer = record.answer
-                    editing = true
+                NavigationLink {
+                    CheckInDayView(day: day, canReadHealth: canReadHealth, store: store,
+                                   showsArchiveLink: showsArchiveLink, editingRecord: record)
                 } label: {
                     CheckInLinkLabel(title: record.status == .skipped ? "Check in Again" : "Edit Reflection", icon: "square.and.pencil")
                 }
@@ -696,16 +712,13 @@ private struct CheckInDayView: View {
                     .accessibilityIdentifier("checkin-result-archive-link")
                 }
             }
-            Button("Done") { dismiss() }
-                .frame(maxWidth: .infinity, minHeight: 44)
-                .accessibilityIdentifier("checkin-result-close")
         }
     }
 
     private func save(status: CheckInRecord.Status) {
         do {
             try store.saveRecord(on: day, status: status, answer: answer)
-            editing = false
+            if editingRecord != nil { dismiss() }
         } catch {
             saveError = true
         }
