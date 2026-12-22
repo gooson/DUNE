@@ -118,7 +118,9 @@ struct WellnessView: View {
                                 CloudSyncWaitingView {
                                     Task {
                                         viewModel.loadData()
-                                        if let bodyAgeResearch { await bodyAgeSession.refresh(bodyAgeResearch.load) }
+                                        MealNutritionSection()
+
+                        if let bodyAgeResearch { await bodyAgeSession.refresh(bodyAgeResearch.load) }
                                     }
                                 }
                             } else {

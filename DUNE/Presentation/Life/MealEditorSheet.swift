@@ -1,0 +1,362 @@
+import SwiftUI
+
+struct MealEditorSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var record: MealRecord
+    let store: MealStore
+    @State private var showSearch = false
+    @State private var itemEditor: MealItem?
+    @State private var replacement: MealItem?
+    @State private var pendingResult: MealCaptureResult?
+    @State private var pendingItem: MealItem?
+    @State private var chooseFoodAfterEdit = false
+    @State private var captureMode: MealCaptureMode?
+    @State private var confirmDelete = false
+    @State private var confirmDiscard = false
+    @State private var errorMessage: String?
+    @State private var exportRequested = false
+    @State private var isSaving = false
+    private let original: MealRecord
+
+    init(record: MealRecord, store: MealStore) {
+        original = record
+        _record = State(initialValue: record)
+        self.store = store
+    }
+
+    private var isExisting: Bool { !original.items.isEmpty }
+    private var isDirty: Bool { record != original }
+    private var canSave: Bool { record.isValid && record.items.allSatisfy { !$0.isEstimated } && record.consumedAt <= Date.now && !isSaving }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    MealMacroSummary(summary: MealNutritionSummary(records: [record]))
+                }
+                Section("Foods") {
+                    ForEach(record.items) { item in
+                        Button {
+                            itemEditor = item
+                        } label: {
+                            HStack {
+                                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                                    Text(verbatim: item.name)
+                                        .font(.body.weight(.medium))
+                                    if let quantity = item.quantity {
+                                        Text(verbatim: "\(MealDisplay.value(quantity)) \(item.unit.symbol)")
+                                            .font(.caption).foregroundStyle(.secondary)
+                                    } else {
+                                        Text("Amount unknown").font(.caption).foregroundStyle(.secondary)
+                                    }
+                                    if item.isEstimated {
+                                        Text("Review needed").font(.caption).foregroundStyle(.orange)
+                                    }
+                                    Text(verbatim: item.source).font(.caption2).foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                Text(verbatim: MealDisplay.energy(item.consumedNutrients.energyKcal))
+                                    .foregroundStyle(.secondary)
+                                Image(systemName: "chevron.right").font(.caption)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("meal-editor-item")
+                        .swipeActions {
+                            Button("Remove", role: .destructive) { remove(item.id) }
+                        }
+                    }
+                    Button("Find food", systemImage: "magnifyingglass") { replacement = nil; barcodeQuery = ""; showSearch = true }
+                        .accessibilityIdentifier("meal-editor-search")
+                    Button("Manual entry", systemImage: "square.and.pencil") { itemEditor = .manual() }
+                        .accessibilityIdentifier("meal-editor-manual")
+                    Button("Meal Photo", systemImage: "camera") { captureMode = .food }
+                        .accessibilityIdentifier("meal-editor-photo")
+                    Button("Nutrition Label", systemImage: "text.viewfinder") { captureMode = .label }
+                        .accessibilityIdentifier("meal-editor-label")
+                    Button("Barcode", systemImage: "barcode.viewfinder") { captureMode = .barcode }
+                        .accessibilityIdentifier("meal-editor-barcode")
+                }
+                Section("Meal time") {
+                    Picker("Meal", selection: $record.kind) {
+                        ForEach(MealKind.allCases) { kind in
+                            Text(verbatim: kind.title).tag(kind)
+                        }
+                    }
+                    .accessibilityIdentifier("meal-editor-kind")
+                    DatePicker("Date and time", selection: $record.consumedAt, in: ...Date.now)
+                        .accessibilityIdentifier("meal-editor-date")
+                }
+                if record.importedHealthID == nil {
+                    Section {
+                        Toggle("Export to Health", isOn: $exportRequested)
+                            .accessibilityIdentifier("meal-editor-health-export")
+                        if (try? store.exportJob(for: record.id)) != nil {
+                            Text("Changes to exported meals are queued for Health sync.").font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                if let errorMessage {
+                    Section { Text(verbatim: errorMessage).foregroundStyle(.secondary) }
+                }
+                if isExisting {
+                    Section {
+                        Button("Delete meal", role: .destructive) { confirmDelete = true }
+                            .accessibilityIdentifier("meal-editor-delete")
+                    }
+                }
+            }
+            .navigationTitle(isExisting ? "Edit meal" : "Add meal")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") {
+                        if isDirty { confirmDiscard = true } else { dismiss() }
+                    }
+                    .accessibilityIdentifier("meal-editor-cancel")
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") { Task { await save() } }
+                        .disabled(!canSave)
+                        .accessibilityIdentifier("meal-editor-save")
+                }
+            }
+            .confirmationDialog("Discard changes?", isPresented: $confirmDiscard, titleVisibility: .visible) {
+                Button("Discard", role: .destructive) { dismiss() }
+            }
+            .confirmationDialog("Delete this meal?", isPresented: $confirmDelete, titleVisibility: .visible) {
+                Button("Delete meal", role: .destructive) { delete() }
+            }
+        }
+        .interactiveDismissDisabled(isDirty)
+        .sheet(isPresented: $showSearch, onDismiss: {
+            if let pendingItem { itemEditor = pendingItem; self.pendingItem = nil }
+        }) {
+            MealFoodSearchSheet(store: store, initialQuery: replacement?.name ?? barcodeQuery) { item in
+                if let replacement {
+                    var item = item
+                    item.id = replacement.id
+                    if replacement.unit == item.unit { item.quantity = replacement.quantity }
+                    item.isEstimated = true
+                    upsert(item)
+                    pendingItem = item
+                } else {
+                    let newItem = item.newItem()
+                    upsert(newItem)
+                    pendingItem = newItem
+                }
+            }
+        }
+        .sheet(item: $itemEditor, onDismiss: {
+            if chooseFoodAfterEdit { chooseFoodAfterEdit = false; showSearch = true }
+        }) { item in
+            MealItemEditorSheet(item: item, saved: record.items.contains { $0.id == item.id }, store: store,
+                                onSave: upsert, onRemove: { remove(item.id) },
+                                onChooseFood: { replacement = $0; chooseFoodAfterEdit = true })
+        }
+        .sheet(item: $captureMode, onDismiss: {
+            if let pendingResult { self.pendingResult = nil; consumeCapture(pendingResult) }
+        }) { mode in
+            MealCaptureSheet(mode: mode, onResult: { pendingResult = $0 })
+        }
+    }
+
+    private func upsert(_ item: MealItem) {
+        if let index = record.items.firstIndex(where: { $0.id == item.id }) { record.items[index] = item }
+        else { record.items.append(item) }
+    }
+
+    private func remove(_ id: UUID) { record.items.removeAll { $0.id == id } }
+
+    private func consumeCapture(_ result: MealCaptureResult) {
+        switch result {
+        case .foods(let candidates):
+            for candidate in candidates.prefix(max(0, 100 - record.items.count)) {
+                upsert(.fromPhoto(candidate))
+            }
+        case .label(let label):
+            let item = MealItem.fromLabel(label)
+            itemEditor = item
+        case .barcodes(let codes):
+            guard let code = codes.first else { return }
+            Task {
+                do {
+                    let matches = try await FoodCatalogStore.shared.lookup(barcode: code)
+                    if let first = matches.first, matches.count == 1 {
+                        itemEditor = .fromCatalog(first)
+                    } else {
+                        barcodeQuery = code
+                        replacement = nil
+                        showSearch = true
+                    }
+                } catch { errorMessage = String(localized: "Food search is unavailable.") }
+            }
+        }
+    }
+
+    @State private var barcodeQuery = ""
+
+    private func save() async {
+        guard canSave else { return }
+        isSaving = true
+        defer { isSaving = false }
+        do {
+            try store.save(record)
+            if exportRequested {
+                try store.queueExport(record.id)
+                do {
+                    try await MealHealthService.shared.requestWriteAccess()
+                    try await store.syncPendingExports { job in
+                        try await MealHealthService.shared.sync(previous: job.previous, current: job.target, version: job.version)
+                    }
+                } catch { /* The durable pending job is surfaced in Life for retry. */ }
+            }
+            dismiss()
+        } catch {
+            errorMessage = String(localized: "Could not save meal. Try again.")
+        }
+    }
+
+    private func delete() {
+        do { try store.delete(record.id); dismiss() }
+        catch { errorMessage = String(localized: "Could not delete meal. Try again.") }
+    }
+}
+
+extension MealCaptureMode: Identifiable, Hashable {
+    var id: Self { self }
+}
+
+struct MealItemEditorSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    @State var item: MealItem
+    let saved: Bool
+    let store: MealStore
+    let onSave: (MealItem) -> Void
+    let onRemove: () -> Void
+    let onChooseFood: (MealItem) -> Void
+    @FocusState private var textFocused: Bool
+    @State private var isFavorite = false
+    @State private var error = false
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Food") {
+                    TextField("Food name", text: $item.name)
+                        .focused($textFocused)
+                        .accessibilityIdentifier("meal-item-name")
+                    Button("Choose food from catalog", systemImage: "magnifyingglass") {
+                        dismiss()
+                        onChooseFood(item)
+                    }
+                    .accessibilityIdentifier("meal-item-catalog")
+                    Button(isFavorite ? "Remove favorite" : "Add favorite", systemImage: isFavorite ? "star.fill" : "star") {
+                        do { try store.toggleFavorite(item); isFavorite.toggle() } catch { self.error = true }
+                    }
+                    .disabled(!item.isValid)
+                    .accessibilityIdentifier("meal-item-favorite")
+                    Text(verbatim: item.source)
+                        .foregroundStyle(.secondary)
+                    if let release = item.sourceRelease { Text(verbatim: release).font(.caption).foregroundStyle(.secondary) }
+                }
+                Section("Amount eaten") {
+                    if item.hasAbsoluteNutrients == true {
+                        Text("Amount unknown").foregroundStyle(.secondary)
+                    } else {
+                    TextField("Amount", value: $item.quantity, format: .number)
+                        .keyboardType(.decimalPad)
+                        .focused($textFocused)
+                        .accessibilityIdentifier("meal-item-amount")
+                    Picker("Unit", selection: $item.unit) {
+                        ForEach(MealQuantityUnit.allCases, id: \.self) {
+                            Text(verbatim: $0.symbol).tag($0)
+                        }
+                    }
+                    .disabled(item.sourceID != nil)
+                    .accessibilityIdentifier("meal-item-unit")
+                    if let serving = item.servingAmount {
+                        Button {
+                            item.quantity = serving
+                        } label: {
+                            Text("One serving · \(MealDisplay.value(serving)) \(item.unit.symbol)")
+                        }
+                        .accessibilityIdentifier("meal-item-serving")
+                    }
+                    Toggle("Amount unknown", isOn: Binding(
+                        get: { item.quantity == nil },
+                        set: { unknown in item.quantity = unknown ? nil : item.servingAmount ?? item.basisAmount }
+                    ))
+                    .accessibilityIdentifier("meal-item-unknown")
+                    if item.isEstimated {
+                        Text("Confirm the food and amount before saving.").font(.caption).foregroundStyle(.secondary)
+                    }
+                    }
+                }
+                Section("Nutrition values") {
+                    if item.sourceID == nil && item.hasAbsoluteNutrients != true {
+                        if item.requiresBasisConfirmation != nil {
+                            Toggle("Confirm reference amount", isOn: Binding(get: { item.requiresBasisConfirmation == false }, set: { item.requiresBasisConfirmation = !$0 }))
+                            .accessibilityIdentifier("meal-item-confirm-basis")
+                        }
+                        TextField("Reference amount", value: $item.basisAmount, format: .number)
+                            .keyboardType(.decimalPad)
+                        .focused($textFocused)
+                            .accessibilityIdentifier("meal-item-basis")
+                        nutrientField("Energy (kcal)", value: $item.basisNutrients.energyKcal, id: "energy")
+                        nutrientField("Carbohydrates (g)", value: $item.basisNutrients.carbohydratesG, id: "carbs")
+                        nutrientField("Protein (g)", value: $item.basisNutrients.proteinG, id: "protein")
+                        nutrientField("Fat (g)", value: $item.basisNutrients.fatG, id: "fat")
+                        nutrientField("Sugar (g)", value: $item.basisNutrients.sugarG, id: "sugar")
+                        nutrientField("Fiber (g)", value: $item.basisNutrients.fiberG, id: "fiber")
+                        nutrientField("Sodium (mg)", value: $item.basisNutrients.sodiumMG, id: "sodium")
+                        nutrientField("Saturated fat (g)", value: $item.basisNutrients.saturatedFatG, id: "saturated")
+                    } else {
+                        Text("Per \(MealDisplay.value(item.basisAmount)) \(item.unit.symbol)")
+                            .foregroundStyle(.secondary)
+                        LabeledContent("Energy", value: MealDisplay.energy(item.basisNutrients.energyKcal))
+                        LabeledContent("Carbohydrates", value: MealDisplay.value(item.basisNutrients.carbohydratesG))
+                        LabeledContent("Protein", value: MealDisplay.value(item.basisNutrients.proteinG))
+                        LabeledContent("Fat", value: MealDisplay.value(item.basisNutrients.fatG))
+                    }
+                    Text("Leave unknown nutrition values blank.").font(.caption).foregroundStyle(.secondary)
+                }
+                if saved {
+                    Section {
+                        Button("Remove food", role: .destructive) { onRemove(); dismiss() }
+                            .accessibilityIdentifier("meal-item-remove")
+                    }
+                }
+                if error { Text("Could not save favorite. Try again.").foregroundStyle(.secondary) }
+            }
+            .scrollDismissesKeyboard(.interactively)
+            .navigationTitle("Food and amount")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() }.accessibilityIdentifier("meal-item-cancel") }
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("Done") { textFocused = false }.accessibilityIdentifier("meal-item-keyboard-done")
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Confirm") {
+                        item.isEstimated = false
+                        onSave(item)
+                        dismiss()
+                    }
+                    .disabled(!item.isValid)
+                    .accessibilityIdentifier("meal-item-confirm")
+                }
+            }
+            .onAppear { isFavorite = (try? store.favorites().contains { $0.favoriteKey == item.favoriteKey }) ?? false }
+        }
+    }
+
+    private func nutrientField(_ title: LocalizedStringKey, value: Binding<Double?>, id: String) -> some View {
+        TextField(title, value: value, format: .number)
+            .keyboardType(.decimalPad)
+                        .focused($textFocused)
+            .accessibilityIdentifier("meal-item-\(id)")
+    }
+}
