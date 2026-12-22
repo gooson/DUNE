@@ -74,6 +74,7 @@ struct LifeMealSection: View {
                 }
             }
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("life-meal-section")
         .task(id: LoadKey(date: selectedDate, revision: store.revision)) { load() }
         .sheet(item: $editor) { record in

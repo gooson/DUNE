@@ -31,9 +31,16 @@ final class MealNutritionUITests: UITestBaseCase {
     }
 
     private func reveal(_ identifier: String) -> XCUIElement {
-        if !app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 8, timeoutPerCheck: 0.5) {
-            XCTAssertTrue(app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 8, direction: .down,
-                                                              timeoutPerCheck: 0.5), "\(identifier) must be reachable")
+        let reachable = app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 8, timeoutPerCheck: 0.5)
+            || app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 8, direction: .down, timeoutPerCheck: 0.5)
+        if !reachable {
+            let artifactName = "meal-reveal-\(identifier)-failure"
+            addScreenshotAttachment(named: artifactName)
+            let hierarchy = XCTAttachment(string: app.debugDescription)
+            hierarchy.name = "\(artifactName)-ax"
+            hierarchy.lifetime = .keepAlways
+            add(hierarchy)
+            XCTFail("\(identifier) must be reachable")
         }
         return element(identifier)
     }

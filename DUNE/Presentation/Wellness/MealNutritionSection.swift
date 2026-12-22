@@ -186,6 +186,7 @@ struct MealNutritionDetailSheet: View {
                         Text(verbatim: "\(MealDisplay.value(selectedReading.value)) \(selectedReading.unit)")
                         Text(verbatim: selectedReading.id.uuidString).font(.caption2).foregroundStyle(.secondary)
                     }
+                    .accessibilityElement(children: .contain)
                     .accessibilityIdentifier("meal-glucose-source")
                 }
             }
