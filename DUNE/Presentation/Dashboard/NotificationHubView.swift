@@ -218,6 +218,7 @@ struct NotificationHubView: View {
         case settings
         case unavailable(itemID: String)
         case personalRecords(itemID: String)
+        case competition(itemID: String)
         case sleepDetail(itemID: String)
         case postureAssessment(itemID: String)
         case dailyDigest(itemID: String)
@@ -236,6 +237,8 @@ struct NotificationHubView: View {
                 return "unavailable-\(itemID)"
             case .personalRecords(let itemID):
                 return "personal-records-\(itemID)"
+            case .competition(let itemID):
+                return "competition-\(itemID)"
             case .sleepDetail(let itemID):
                 return "sleep-detail-\(itemID)"
             case .postureAssessment(let itemID):
@@ -301,6 +304,8 @@ struct NotificationHubView: View {
                 NotificationDestinationUnavailableView(itemID: itemID)
             case .personalRecords:
                 NotificationPersonalRecordsPushView(sharedHealthDataService: sharedHealthDataService)
+            case .competition:
+                CompetitionHubView(canLoadHealthKitData: canLoadHealthKitData)
             case .sleepDetail:
                 NotificationSleepDetailPushView(sharedHealthDataService: sharedHealthDataService)
             case .postureAssessment:
@@ -598,7 +603,7 @@ struct NotificationHubView: View {
         }
         let resolvedRoute = inboxManager.resolvedRoute(for: item)
         let route = resolvedRoute?.destination
-        if route == .workoutDetail || route == .lifeChecklist || route == .competition {
+        if route == .workoutDetail || route == .lifeChecklist {
             if inboxManager.open(itemID: item.id) == nil {
                 destination = .unavailable(itemID: item.id)
             }
@@ -631,7 +636,9 @@ struct NotificationHubView: View {
             destination = .dailyDigest(itemID: opened.id)
         case .notificationHub:
             destination = messageDestination(for: opened)
-        case .workoutDetail, .lifeChecklist, .competition:
+        case .competition:
+            destination = .competition(itemID: opened.id)
+        case .workoutDetail, .lifeChecklist:
             break
         case nil:
             if let metric = NotificationHubMetricResolver.metric(for: opened) {

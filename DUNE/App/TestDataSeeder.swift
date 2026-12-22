@@ -1484,6 +1484,16 @@ enum TestDataSeeder {
         }
 
         if scenario == .notificationRoutingSeeded {
+            if ProcessInfo.processInfo.arguments.contains("--ui-competition-notification") {
+                insights.insert(HealthInsight(
+                    type: .stepGoal,
+                    title: "Workout League Route Fixture",
+                    body: "Open this week's workout league.",
+                    severity: .informational,
+                    date: referenceDate,
+                    route: .competition
+                ), at: 0)
+            }
             if ProcessInfo.processInfo.arguments.contains("--ui-goal-inbox-fixture") {
                 let steps = CelebrationSnapshot.Metric(label: String(localized: "Steps"), value: 12_345,
                     unit: .steps, reference: 10_000, referenceKind: .goal)
