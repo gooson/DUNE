@@ -384,9 +384,9 @@ struct CheckInEvidence {
         }
         let workoutCount = workouts.count
         let completedCount = habits.filter(\.completed).count
-        let workoutLabel = String(localized: "Workouts")
+        let workoutSummary = String(localized: "\(workoutCount) workouts")
         let habitLabel = String(localized: "Habits")
-        return "\(workoutLabel) \(workoutCount.formatted()) · \(habitLabel) \(completedCount.formatted())/\(habits.count.formatted())"
+        return "\(workoutSummary) · \(habitLabel) \(completedCount.formatted())/\(habits.count.formatted())"
     }
 
     static func formattedDuration(_ seconds: TimeInterval) -> String {

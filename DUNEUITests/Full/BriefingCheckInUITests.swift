@@ -502,7 +502,16 @@ final class BriefingCheckInUITests: SeededUITestBaseCase {
     }
 
     // Capture the native screen independently of functional regression selectors.
-    func testDesignCaptureNativeFlow() {
+    func testDesignCaptureNativeFlow() throws {
+        var configuration = launchConfiguration
+        for (flag, value) in [("-AppleLanguages", "(ko)"), ("-AppleLocale", "ko_KR")] {
+            if let index = configuration.additionalArguments.firstIndex(of: flag) {
+                configuration.additionalArguments[index + 1] = value
+            }
+        }
+        configuration.additionalArguments += ["--ui-test-theme", "desertWarm", "--ui-test-style", "dark"]
+        launchApp(with: configuration)
+        try waitForInitialScreenReady()
         navigateToDashboard()
         _ = app.scrollToHittableElementIfNeeded("today-briefing-archive", maxSwipes: 8)
         XCTAssertTrue(element("today-briefing-archive").isHittable)
@@ -515,7 +524,8 @@ final class BriefingCheckInUITests: SeededUITestBaseCase {
         capture("briefing-archive-native-detail")
         tap("briefing-archive-evidence")
         waitForScreen("briefing-archive-compare")
-        assertComparison()
+        XCTAssertTrue(element("briefing-archive-status-sleep-changed").waitForExistence(timeout: 8))
+        XCTAssertTrue(element("briefing-archive-status-rhr-added").waitForExistence(timeout: 8))
         capture("briefing-archive-native-compare")
         tap("briefing-archive-checkin")
         waitForScreen("checkin-schedule-screen")
@@ -533,7 +543,8 @@ final class BriefingCheckInUITests: SeededUITestBaseCase {
         chooseAnswer(0)
         capture("checkin-native-reflection")
         tap("checkin-save")
-        assertResult(status: "Check-in completed", answer: "I followed my plan")
+        waitForScreen("checkin-result-screen")
+        XCTAssertTrue(element("checkin-result-answer").waitForExistence(timeout: 8))
         capture("checkin-native-completed")
     }
 
@@ -712,7 +723,9 @@ final class BriefingCheckInUITests: SeededUITestBaseCase {
     private func changeReminderHour() -> String? {
         let hour = reminderHour()
         let previous = hour.value as? String
-        hour.adjust(toPickerWheelValue: "9")
+        // Both native 12- and 24-hour wheels expose these two-digit hours.
+        let requested = previous?.contains("10") == true ? "11" : "10"
+        hour.adjust(toPickerWheelValue: requested)
         XCTAssertNotEqual(hour.value as? String, previous)
         return hour.value as? String
     }
