@@ -62,6 +62,21 @@ enum MealKind: String, Codable, CaseIterable, Identifiable, Sendable {
     var id: Self { self }
 }
 
+/// Original Health object identity and provenance, including correlation members.
+struct MealSourceEvidence: Codable, Equatable, Sendable {
+    let id: UUID
+    let name: String
+    let bundleIdentifier: String
+    var version: String? = nil
+    var device: String? = nil
+    var syncIdentifier: String? = nil
+    var syncVersion: Int64? = nil
+    var productType: String? = nil
+    var operatingSystem: String? = nil
+    var deviceIdentifier: String? = nil
+    var children: [MealSourceEvidence] = []
+}
+
 struct MealItem: Codable, Equatable, Identifiable, Sendable {
     var id = UUID()
     var name: String
@@ -77,6 +92,10 @@ struct MealItem: Codable, Equatable, Identifiable, Sendable {
     var isEstimated = false
     var hasAbsoluteNutrients: Bool? = nil
     var requiresBasisConfirmation: Bool? = nil
+    var importedEvidence: MealSourceEvidence? = nil
+
+    // An imported quantity snapshot is not a reference food that can be reused.
+    var isReusable: Bool { hasAbsoluteNutrients != true && importedEvidence == nil }
 
     var consumedNutrients: MealNutrients {
         if hasAbsoluteNutrients == true { return basisNutrients }
@@ -116,7 +135,13 @@ struct MealRecord: Codable, Equatable, Identifiable, Sendable {
     var isValid: Bool {
         consumedAt.timeIntervalSince1970.isFinite &&
         !items.isEmpty && items.count <= 100 && items.allSatisfy(\.isValid) &&
+        (importedHealthID != nil || items.allSatisfy(\.isReusable)) &&
         Set(items.map(\.id)).count == items.count
+    }
+
+    var canExportToHealth: Bool {
+        importedHealthID == nil && items.allSatisfy(\.isReusable) &&
+        items.contains { !$0.isEstimated && $0.consumedNutrients.hasKnownValue }
     }
 }
 

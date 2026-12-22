@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct MealEditorSheet: View {
     @Environment(\.dismiss) private var dismiss
@@ -7,7 +8,8 @@ struct MealEditorSheet: View {
     @State private var showSearch = false
     @State private var itemEditor: MealItem?
     @State private var replacement: MealItem?
-    @State private var pendingResult: MealCaptureResult?
+    @State private var pendingResult: MealCaptureReview?
+    @State private var captureContexts: [UUID: MealItemCaptureContext] = [:]
     @State private var pendingItem: MealItem?
     @State private var chooseFoodAfterEdit = false
     @State private var captureMode: MealCaptureMode?
@@ -28,7 +30,7 @@ struct MealEditorSheet: View {
     private var isExisting: Bool { !original.items.isEmpty }
     private var isImported: Bool { record.importedHealthID != nil }
     private var hasExport: Bool { (try? store.exportJob(for: record.id)) != nil }
-    private var canExport: Bool { record.items.contains { !$0.isEstimated && $0.consumedNutrients.hasKnownValue } }
+    private var canExport: Bool { record.canExportToHealth }
     private var isDirty: Bool { record != original }
     private var canSave: Bool { record.isValid && record.items.allSatisfy { !$0.isEstimated } && record.consumedAt <= Date.now && !isSaving }
 
@@ -116,6 +118,8 @@ struct MealEditorSheet: View {
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background { SheetWaveBackground() }
             .disabled(isSaving)
             .onChange(of: canExport) { _, allowed in if !allowed { exportRequested = false } }
             .navigationTitle(isExisting ? "Edit meal" : "Add meal")
@@ -163,9 +167,10 @@ struct MealEditorSheet: View {
         }
         .sheet(item: $itemEditor, onDismiss: {
             if chooseFoodAfterEdit { chooseFoodAfterEdit = false; showSearch = true }
+            discardUnusedCaptureContexts()
         }) { item in
             MealItemEditorSheet(item: item, saved: record.items.contains { $0.id == item.id }, store: store,
-                                onSave: upsert, onRemove: { remove(item.id) },
+                                captureContext: captureContexts[item.id], onSave: upsert, onRemove: { remove(item.id) },
                                 onChooseFood: { replacement = $0; chooseFoodAfterEdit = true })
         }
         .confirmationDialog("Choose barcode", isPresented: Binding(get: { !barcodeChoices.isEmpty }, set: { if !$0 { barcodeChoices = [] } })) {
@@ -184,16 +189,31 @@ struct MealEditorSheet: View {
         else { record.items.append(item) }
     }
 
-    private func remove(_ id: UUID) { record.items.removeAll { $0.id == id } }
+    private func remove(_ id: UUID) {
+        record.items.removeAll { $0.id == id }
+        captureContexts.removeValue(forKey: id)
+    }
 
-    private func consumeCapture(_ result: MealCaptureResult) {
-        switch result {
+    private func discardUnusedCaptureContexts() {
+        let savedIDs = Set(record.items.map(\.id))
+        captureContexts = captureContexts.filter { savedIDs.contains($0.key) || $0.key == replacement?.id }
+    }
+
+    private func consumeCapture(_ review: MealCaptureReview) {
+        switch review.result {
         case .foods(let candidates):
             for candidate in candidates.prefix(max(0, 100 - record.items.count)) {
-                upsert(.fromPhoto(candidate))
+                let item = MealItem.fromPhoto(candidate)
+                captureContexts[item.id] = MealItemCaptureContext(
+                    previewData: review.previewData, content: .candidate(candidate)
+                )
+                upsert(item)
             }
         case .label(let label):
             let item = MealItem.fromLabel(label)
+            captureContexts[item.id] = MealItemCaptureContext(
+                previewData: review.previewData, content: .label(label.recognizedText)
+            )
             itemEditor = item
         case .barcodes(let codes):
             if codes.count > 1 { barcodeChoices = codes }
@@ -219,9 +239,8 @@ struct MealEditorSheet: View {
         isSaving = true
         defer { isSaving = false }
         do {
-            try store.save(record)
+            try store.save(record, exportRequested: exportRequested)
             if exportRequested {
-                try store.queueExport(record.id)
                 do {
                     try await MealHealthService.shared.requestWriteAccess()
                     try await store.syncPendingExports(ids: [record.id]) { job in
@@ -250,16 +269,20 @@ struct MealItemEditorSheet: View {
     @State var item: MealItem
     let saved: Bool
     let store: MealStore
+    let captureContext: MealItemCaptureContext?
     let onSave: (MealItem) -> Void
     let onRemove: () -> Void
     let onChooseFood: (MealItem) -> Void
     @FocusState private var textFocused: String?
     @State private var isFavorite = false
     @State private var error = false
+    @State private var showReviewPhoto = false
+    @State private var showRecognizedText = false
 
     var body: some View {
         NavigationStack {
             Form {
+                if let captureContext { captureReview(captureContext) }
                 Section("Food") {
                     TextField("Food name", text: $item.name)
                         .focused($textFocused, equals: "name")
@@ -280,6 +303,19 @@ struct MealItemEditorSheet: View {
                     Text(verbatim: item.source)
                         .foregroundStyle(.secondary)
                     if let release = item.sourceRelease { Text(verbatim: release).font(.caption).foregroundStyle(.secondary) }
+                    if let evidence = item.importedEvidence {
+                        DisclosureGroup("Measurement source") {
+                            Text(verbatim: evidence.name)
+                            Text(verbatim: evidence.bundleIdentifier).font(.caption)
+                            if let device = evidence.device { Text(verbatim: device).font(.caption) }
+                            if let version = evidence.version { Text(verbatim: version).font(.caption) }
+                            Text(verbatim: evidence.id.uuidString).font(.caption2)
+                            ForEach(evidence.children, id: \.id) { child in
+                                Text(verbatim: "\(child.name) · \(child.id.uuidString)").font(.caption2)
+                            }
+                        }
+                        .accessibilityIdentifier("meal-item-import-source")
+                    }
                 }
                 Section("Amount eaten") {
                     if item.hasAbsoluteNutrients == true {
@@ -356,6 +392,8 @@ struct MealItemEditorSheet: View {
                 }
                 if error { Text("Could not save favorite. Try again.").foregroundStyle(.secondary) }
             }
+            .scrollContentBackground(.hidden)
+            .background { SheetWaveBackground() }
             .scrollDismissesKeyboard(.interactively)
             .navigationTitle("Food and amount")
             .navigationBarTitleDisplayMode(.inline)
@@ -377,6 +415,72 @@ struct MealItemEditorSheet: View {
                 }
             }
             .onAppear { isFavorite = (try? store.favorites().contains { $0.favoriteKey == item.favoriteKey }) ?? false }
+            .sheet(isPresented: $showReviewPhoto) {
+                if let captureContext, let image = UIImage(data: captureContext.previewData) {
+                    NavigationStack {
+                        ScrollView([.horizontal, .vertical]) {
+                            Image(uiImage: image)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 900)
+                                .accessibilityLabel("Selected photo")
+                        }
+                        .background { SheetWaveBackground() }
+                        .navigationTitle("Selected photo")
+                        .navigationBarTitleDisplayMode(.inline)
+                        .toolbar {
+                            ToolbarItem(placement: .confirmationAction) {
+                                Button("Done") { showReviewPhoto = false }
+                                    .accessibilityIdentifier("meal-item-review-photo-done")
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private func captureReview(_ context: MealItemCaptureContext) -> some View {
+        Section("Photo review") {
+            if let image = UIImage(data: context.previewData) {
+                Button {
+                    showReviewPhoto = true
+                } label: {
+                    VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                        Image(uiImage: image)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(maxWidth: .infinity, maxHeight: 140)
+                            .accessibilityHidden(true)
+                        Label("View photo", systemImage: "arrow.up.left.and.arrow.down.right")
+                    }
+                }
+                .accessibilityIdentifier("meal-item-review-photo")
+            }
+
+            switch context.content {
+            case .candidate(let candidate):
+                Text(verbatim: candidate.name).font(.headline)
+                if !candidate.evidence.isEmpty {
+                    Text(verbatim: candidate.evidence)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("meal-item-review-evidence")
+                }
+                if let grams = candidate.estimatedGrams {
+                    Text("Estimated amount: \(grams.formatted()) g").font(.caption)
+                } else {
+                    Text("Amount unknown").font(.caption)
+                }
+            case .label(let text):
+                DisclosureGroup("Recognized label text", isExpanded: $showRecognizedText) {
+                    Text(verbatim: text)
+                        .font(.caption)
+                        .textSelection(.enabled)
+                        .accessibilityIdentifier("meal-item-review-label-text")
+                }
+                .accessibilityIdentifier("meal-item-review-label-toggle")
+            }
         }
     }
 

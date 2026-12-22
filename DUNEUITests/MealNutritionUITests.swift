@@ -270,6 +270,11 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertFalse(element("meal-editor-save").isEnabled)
         tap("meal-editor-item")
         XCTAssertEqual(element("meal-item-name").value as? String, "Synthetic rice")
+        XCTAssertEqual(reveal("meal-item-review-evidence").label, "Synthetic grain photo")
+        tap("meal-item-review-photo")
+        XCTAssertTrue(element("meal-item-review-photo-done").waitForExistence(timeout: 5))
+        addScreenshotAttachment(named: "meal-photo-correction-source")
+        tap("meal-item-review-photo-done")
         enter("meal-item-amount", "120")
         tap("meal-item-confirm")
         saveMeal()
@@ -286,6 +291,10 @@ final class MealNutritionUITests: UITestBaseCase {
         tap("meal-capture-review")
         XCTAssertTrue(element("meal-item-name").waitForExistence(timeout: 5))
         XCTAssertEqual(element("meal-item-name").value as? String, "Sample yogurt")
+        tap("meal-item-review-label-toggle")
+        XCTAssertTrue(reveal("meal-item-review-label-text").label.contains("Calories 120 kcal"))
+        addScreenshotAttachment(named: "meal-label-correction-source")
+        tap("meal-item-review-label-toggle")
         enter("meal-item-amount", "150")
         let confirmBasis = app.switches["meal-item-confirm-basis"].firstMatch
         if confirmBasis.exists && confirmBasis.value as? String == "0" { confirmBasis.tap() }

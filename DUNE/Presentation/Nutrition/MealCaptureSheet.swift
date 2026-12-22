@@ -22,16 +22,34 @@ enum MealCaptureResult: Sendable {
     case barcodes([String])
 }
 
+/// Only the current meal editor holds the compressed review image. It is never
+/// included in a meal record, favorite, catalog entry or HealthKit write.
+struct MealCaptureReview {
+    let result: MealCaptureResult
+    let previewData: Data
+}
+
+struct MealItemCaptureContext {
+    enum Content {
+        case candidate(MealPhotoCandidate)
+        case label(String)
+    }
+
+    let previewData: Data
+    let content: Content
+}
+
 struct MealCaptureSheet: View {
     let mode: MealCaptureMode
     private let recognizer: any MealRecognizing
-    let onResult: (MealCaptureResult) -> Void
+    let onResult: (MealCaptureReview) -> Void
 
     @Environment(\.dismiss) private var dismiss
     @State private var pickerItem: PhotosPickerItem?
     @State private var request: CaptureRequest?
     @State private var cameraPresented = false
     @State private var preview: UIImage?
+    @State private var previewData: Data?
     @State private var result: MealCaptureResult?
     @State private var failure: LocalizedStringKey?
     @State private var busy = false
@@ -47,7 +65,7 @@ struct MealCaptureSheet: View {
     }
 
     init(mode: MealCaptureMode, recognizer: any MealRecognizing = MealImageRecognizer(),
-         onResult: @escaping (MealCaptureResult) -> Void) {
+         onResult: @escaping (MealCaptureReview) -> Void) {
         self.mode = mode
         #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments
@@ -86,10 +104,10 @@ struct MealCaptureSheet: View {
                             .foregroundStyle(.secondary)
                             .accessibilityIdentifier("meal-capture-error")
                     }
-                    if let result {
+                    if let result, let previewData {
                         review(result)
                         Button {
-                            onResult(result)
+                            onResult(MealCaptureReview(result: result, previewData: previewData))
                             dismiss()
                         } label: {
                             Text("Review Results").frame(maxWidth: .infinity)
@@ -124,7 +142,7 @@ struct MealCaptureSheet: View {
                     }
                     #endif
                     if failure != nil {
-                        Button("Return to Food Search") { dismiss() }
+                        Button("Back to meal") { dismiss() }
                             .accessibilityIdentifier("meal-capture-return-search")
                     }
                 }
@@ -197,6 +215,7 @@ struct MealCaptureSheet: View {
         result = nil
         failure = nil
         preview = nil
+        previewData = nil
         busy = true
         request = CaptureRequest(source: source)
     }
@@ -215,10 +234,15 @@ struct MealCaptureSheet: View {
             }
             try Task.checkCancellation()
             guard request?.id == capture.id,
-                  let image = InBodyReportRecognizer.thumbnail(from: data, maxEdge: 720) else {
+                  let image = InBodyReportRecognizer.thumbnail(from: data, maxEdge: 1800) else {
                 throw MealRecognitionError.invalidImage
             }
-            preview = UIImage(cgImage: image)
+            let sourcePreview = UIImage(cgImage: image)
+            guard let compressed = sourcePreview.jpegData(compressionQuality: 0.85) else {
+                throw MealRecognitionError.invalidImage
+            }
+            preview = sourcePreview
+            previewData = compressed
 
             let recognition: MealCaptureResult
             switch mode {

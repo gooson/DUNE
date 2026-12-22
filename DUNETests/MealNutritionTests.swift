@@ -49,6 +49,67 @@ struct MealNutritionTests {
         #expect(throws: MealStoreError.self) { try store.save(duplicate) }
     }
 
+    @Test func importedSnapshotsCannotBeReusedOrExported() throws {
+        let store = try MealStore(inMemory: true)
+        let evidence = MealSourceEvidence(
+            id: UUID(), name: "Other app", bundleIdentifier: "fixture.source", version: "2",
+            device: "Fixture sensor", children: [
+                MealSourceEvidence(id: UUID(), name: "Other app", bundleIdentifier: "fixture.source")
+            ]
+        )
+        var item = food(amount: nil)
+        item.hasAbsoluteNutrients = true
+        item.importedEvidence = evidence
+        let imported = MealRecord(consumedAt: .now, kind: .lunch, items: [item], importedHealthID: evidence.id)
+        try store.save(imported)
+        let saved = try #require(store.records(on: imported.consumedAt).first)
+        #expect(saved.items.first?.importedEvidence == evidence)
+        #expect(saved.items.first?.consumedNutrients.energyKcal == 130)
+        #expect(try store.recentItems().isEmpty)
+        #expect(throws: MealStoreError.self) { try store.toggleFavorite(item) }
+        #expect(throws: MealStoreError.self) { try store.queueExport(imported.id) }
+
+        // Existing imported records may lack detailed evidence. They remain
+        // readable while their absolute nutrient totals remain non-reusable.
+        item.importedEvidence = nil
+        let legacy = MealRecord(consumedAt: .now, kind: .lunch, items: [item], importedHealthID: UUID())
+        try store.save(legacy)
+        #expect(try store.recentItems().isEmpty)
+        let cloned = MealRecord(consumedAt: .now, kind: .lunch, items: [item.newItem()])
+        #expect(!cloned.isValid)
+        #expect(throws: MealStoreError.self) { try store.save(cloned, exportRequested: true) }
+        #expect(throws: MealStoreError.self) { try store.save(cloned) }
+        #expect(try store.pendingExports().isEmpty)
+        #expect(try store.records(on: imported.consumedAt).count == 2)
+
+        let local = MealRecord(consumedAt: .now, kind: .lunch, items: [food()])
+        try store.save(local)
+        try store.toggleFavorite(local.items[0])
+        #expect(try store.recentItems().map(\.id) == [local.items[0].id])
+        #expect(try store.favorites().map(\.id) == [local.items[0].id])
+    }
+
+    @Test func savingWithExportRequestCommitsTheMealAndItsJobTogether() throws {
+        let store = try MealStore(inMemory: true)
+        let invalid = MealRecord(consumedAt: .now, kind: .lunch, items: [food(amount: nil)])
+        #expect(throws: MealStoreError.self) { try store.save(invalid, exportRequested: true) }
+        #expect(try store.records(on: invalid.consumedAt).isEmpty)
+        #expect(try store.pendingExports().isEmpty)
+
+        var meal = MealRecord(consumedAt: .now, kind: .lunch, items: [food()])
+        try store.save(meal, exportRequested: true)
+        let persisted = try #require(store.records(on: meal.consumedAt).first)
+        let first = try #require(store.pendingExports().first)
+        #expect(first.version == 1)
+        #expect(first.target == persisted)
+
+        meal.items[0].quantity = 200
+        try store.save(meal)
+        let updated = try #require(store.pendingExports().first)
+        #expect(updated.version == 2)
+        #expect(updated.target?.items.first?.quantity == 200)
+    }
+
     @Test func exportQueueSurvivesEditsAndDelete() async throws {
         let store = try MealStore(inMemory: true)
         var meal = MealRecord(consumedAt: .now, kind: .lunch, items: [food()])

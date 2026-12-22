@@ -62,6 +62,7 @@ struct MealNutritionDetailSheet: View {
     @State private var measurements: [MealGlucoseReading] = []
     @State private var loadedGlucose = false
     @State private var glucoseLoading = false
+    @State private var glucoseAuthorizing = false
     @State private var glucoseError = false
     @State private var recordError = false
     @State private var selectedReading: MealGlucoseReading?
@@ -105,6 +106,7 @@ struct MealNutritionDetailSheet: View {
                 .frame(maxWidth: DS.Layout.rootContentMaxWidth)
                 .frame(maxWidth: .infinity)
             }
+            .background { SheetWaveBackground() }
             .navigationTitle("Nutrition")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.accessibilityIdentifier("meal-nutrition-done") } }
@@ -130,7 +132,7 @@ struct MealNutritionDetailSheet: View {
     private var glucoseSection: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.md) {
             Text("Meals and blood glucose").font(DS.Typography.sectionTitle)
-            if glucoseLoading { ProgressView() }
+            if glucoseLoading || glucoseAuthorizing { ProgressView() }
             else if glucoseError { Text("Could not load glucose records. Try again.").foregroundStyle(.secondary) }
             else if loadedGlucose && measurements.isEmpty {
                 Text("No glucose measurements received.").foregroundStyle(.secondary)
@@ -150,6 +152,7 @@ struct MealNutritionDetailSheet: View {
                             .foregroundStyle(.orange)
                     }
                 }
+                .chartXScale(domain: interval.map { $0.start...$0.end } ?? day...day.addingTimeInterval(86_400))
                 .frame(height: 180)
                 .accessibilityIdentifier("meal-glucose-chart")
                 Text("Glucose measurements and meal times are shown together. Missing readings remain blank.")
@@ -189,7 +192,7 @@ struct MealNutritionDetailSheet: View {
             Button("Load glucose from Health", systemImage: "heart.text.clipboard") {
                 Task { await loadGlucose(requestAccess: true) }
             }
-            .disabled(glucoseLoading)
+            .disabled(glucoseLoading || glucoseAuthorizing)
             .accessibilityIdentifier("meal-glucose-load")
         }
         .padding(DS.Spacing.lg)
@@ -205,6 +208,17 @@ struct MealNutritionDetailSheet: View {
     }
 
     private func loadGlucose(requestAccess: Bool) async {
+        if requestAccess {
+            guard !glucoseAuthorizing else { return }
+            glucoseAuthorizing = true
+            defer { glucoseAuthorizing = false }
+            do {
+                try await MealHealthService.shared.requestGlucoseReadAccess()
+                wantsGlucose = true
+                await loadGlucose(requestAccess: false)
+            } catch { glucoseError = true }
+            return
+        }
         guard let interval else { return }
         let request = UUID()
         glucoseRequest = request
@@ -226,7 +240,6 @@ struct MealNutritionDetailSheet: View {
         }
         #endif
         do {
-            if requestAccess { try await MealHealthService.shared.requestGlucoseReadAccess() }
             wantsGlucose = true
             let readings = try await MealHealthService.shared.glucose(in: interval)
             guard self.interval == interval, glucoseRequest == request, !Task.isCancelled else { return }
@@ -234,7 +247,7 @@ struct MealNutritionDetailSheet: View {
             loadedGlucose = true
             glucoseError = false
         } catch {
-            guard glucoseRequest == request, !Task.isCancelled else { return }
+            guard glucoseRequest == request, self.interval == interval, !Task.isCancelled else { return }
             measurements = []
             glucoseError = true
         }

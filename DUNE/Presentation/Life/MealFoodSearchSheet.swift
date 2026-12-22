@@ -57,6 +57,8 @@ struct MealFoodSearchSheet: View {
                 }
             }
             .searchable(text: $query, prompt: "Food name or barcode")
+            .scrollContentBackground(.hidden)
+            .background { SheetWaveBackground() }
             .navigationTitle("Find food")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -141,6 +143,8 @@ struct MealCatalogPacksSheet: View {
                 }
                 if failed { Text("Could not update food database. Try again.").foregroundStyle(.secondary) }
             }
+            .scrollContentBackground(.hidden)
+            .background { SheetWaveBackground() }
             .navigationTitle("Food databases")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             .task { await refresh() }

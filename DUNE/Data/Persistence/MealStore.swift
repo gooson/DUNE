@@ -130,24 +130,28 @@ final class MealStore {
 
     func recentItems() throws -> [MealItem] {
         _ = revision
-        var descriptor = FetchDescriptor<MealRecordEntity>(sortBy: [SortDescriptor(\.consumedAt, order: .reverse)])
+        var descriptor = FetchDescriptor<MealRecordEntity>(
+            predicate: #Predicate { $0.importedHealthID == nil },
+            sortBy: [SortDescriptor(\.consumedAt, order: .reverse)]
+        )
         descriptor.fetchLimit = 30
         let items = try requiredContext().fetch(descriptor).flatMap {
             try decode($0.payload, as: MealRecord.self).items
         }
         var seen = Set<String>()
-        return Array(items.filter { seen.insert($0.favoriteKey).inserted }.prefix(20))
+        return Array(items.filter { $0.isReusable && seen.insert($0.favoriteKey).inserted }.prefix(20))
     }
 
     func favorites() throws -> [MealItem] {
         _ = revision
         return try requiredContext().fetch(FetchDescriptor<MealFavoriteEntity>(sortBy: [SortDescriptor(\.updatedAt, order: .reverse)]))
             .map { try decode($0.payload, as: MealItem.self) }
+            .filter(\.isReusable)
     }
 
     func toggleFavorite(_ item: MealItem) throws {
         let context = try requiredContext()
-        guard item.isValid else { throw MealStoreError.invalidRecord }
+        guard item.isValid, item.isReusable else { throw MealStoreError.invalidRecord }
         try perform(context) {
             let key = item.favoriteKey
             let matching = try context.fetch(FetchDescriptor<MealFavoriteEntity>(predicate: #Predicate { $0.key == key }))
@@ -156,10 +160,11 @@ final class MealStore {
         }
     }
 
-    func save(_ input: MealRecord) throws {
+    func save(_ input: MealRecord, exportRequested: Bool = false) throws {
         let context = try requiredContext()
         guard !isExporting else { throw MealStoreError.busy }
-        guard input.isValid, input.consumedAt <= .now.addingTimeInterval(60) else { throw MealStoreError.invalidRecord }
+        guard input.isValid, input.consumedAt <= .now.addingTimeInterval(60),
+              !exportRequested || input.canExportToHealth else { throw MealStoreError.invalidRecord }
         var record = input
         record.modifiedAt = .now
         try perform(context) {
@@ -177,9 +182,12 @@ final class MealStore {
             }
             if let export = try findExport(record.id, in: context) {
                 var job = try decode(export.payload, as: MealExportJob.self)
+                guard record.importedHealthID == nil else { throw MealStoreError.invalidRecord }
                 job.revise(to: record)
                 export.payload = try JSONEncoder().encode(job)
                 export.pending = job.pending
+            } else if exportRequested {
+                context.insert(try MealExportEntity(job: MealExportJob(id: record.id, target: record, version: 1)))
             }
         }
     }
@@ -223,7 +231,7 @@ final class MealStore {
         try perform(context) {
             guard let entity = try findRecord(id, in: context) else { throw MealStoreError.missingRecord }
             let record = try decode(entity.payload, as: MealRecord.self)
-            guard record.importedHealthID == nil, record.items.contains(where: { !$0.isEstimated && $0.consumedNutrients.hasKnownValue }) else { throw MealStoreError.invalidRecord }
+            guard record.isValid, record.canExportToHealth else { throw MealStoreError.invalidRecord }
             if let export = try findExport(id, in: context) {
                 var job = try decode(export.payload, as: MealExportJob.self)
                 if !job.pending { job.revise(to: record) }

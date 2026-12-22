@@ -32,6 +32,10 @@ struct MealHealthImportSheet: View {
                             .font(.subheadline)
                         Text(verbatim: food.source.name + (food.source.device.map { " · \($0)" } ?? ""))
                             .font(.caption).foregroundStyle(.secondary)
+                        DisclosureGroup("Measurement source") {
+                            Text(verbatim: food.source.bundleIdentifier).font(.caption)
+                            Text(verbatim: food.id.uuidString).font(.caption2)
+                        }
                         if localRecords.contains(where: { $0.importedHealthID == food.id }) {
                             Label("Already imported", systemImage: "checkmark.circle").foregroundStyle(.secondary)
                         } else if isDuplicateCandidate(food) {
@@ -46,6 +50,8 @@ struct MealHealthImportSheet: View {
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background { SheetWaveBackground() }
             .navigationTitle("Health nutrition")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
@@ -83,12 +89,20 @@ struct MealHealthImportSheet: View {
         } catch { failed = true }
     }
 
+    private func evidence(_ source: MealHealthSource, children: [MealSourceEvidence] = []) -> MealSourceEvidence {
+        MealSourceEvidence(id: source.id, name: source.name, bundleIdentifier: source.bundleIdentifier,
+                           version: source.version, device: source.device, syncIdentifier: source.syncIdentifier,
+                           syncVersion: source.syncVersion, productType: source.productType,
+                           operatingSystem: source.operatingSystem, deviceIdentifier: source.deviceIdentifier, children: children)
+    }
+
     private func importFood(_ food: MealHealthFood) {
         do {
             let name = food.name ?? String(localized: "Nutrition record")
             let item = MealItem(name: name, quantity: nil, unit: .grams, basisAmount: 1,
                                 basisNutrients: food.nutrients, source: food.source.name,
-                                sourceID: food.id.uuidString, hasAbsoluteNutrients: true)
+                                sourceID: food.id.uuidString, hasAbsoluteNutrients: true,
+                                importedEvidence: evidence(food.source, children: food.samples.map { evidence($0) }))
             let record = MealRecord(consumedAt: food.date, kind: .at(food.date),
                                     items: [item], importedHealthID: food.id)
             try store.save(record)
@@ -124,6 +138,8 @@ struct MealHealthSyncSheet: View {
                         .accessibilityIdentifier("meal-health-sync")
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background { SheetWaveBackground() }
             .navigationTitle("Health sync")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             .task { refresh() }
