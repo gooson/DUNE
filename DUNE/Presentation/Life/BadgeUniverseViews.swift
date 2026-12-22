@@ -688,6 +688,7 @@ struct BadgeUniverseArtwork: View {
     let definition: BadgeUniverseDefinition
     let year: Int?
     let unlocked: Bool
+    var showsEngraving = true
 
     // An engraved threshold is never reused for a different rule. Representative Astra art
     // has a fixed asset; other medals use the unlettered source sculpture or a metal/enamel plate.
@@ -701,9 +702,10 @@ struct BadgeUniverseArtwork: View {
         let index = values.firstIndex(where: { $0.id == definition.id }) ?? 0
         return Double(index) / Double(max(1, values.count - 1))
     }
+    private var grade: Int { tier < 0.34 ? 0 : tier < 0.67 ? 1 : 2 }
     private var metal: Color {
-        if tier < 0.34 { return Color(red: 0.78, green: 0.43, blue: 0.24) }
-        if tier < 0.67 { return Color(red: 0.74, green: 0.81, blue: 0.85) }
+        if grade == 0 { return Color(red: 0.78, green: 0.43, blue: 0.24) }
+        if grade == 1 { return Color(red: 0.74, green: 0.81, blue: 0.85) }
         return Color(red: 0.96, green: 0.76, blue: 0.32)
     }
     private var motif: (String, Color) {
@@ -750,6 +752,26 @@ struct BadgeUniverseArtwork: View {
         return definition.threshold.formatted(.number.precision(.fractionLength(0...4)))
     }
 
+    /// The same asset or generated sculpture, metal and engraving represents the same visual medal.
+    struct ShareIdentity: Hashable {
+        let image: String
+        let grade: Int?
+        let engraving: String?
+        let unit: String?
+        let year: Int?
+    }
+
+    func shareIdentity(includeEngraving: Bool) -> ShareIdentity {
+        if let name = model.artworkName(for: definition, year: year) {
+            return .init(image: name, grade: nil, engraving: nil, unit: nil, year: nil)
+        }
+        let image = template.map { "BadgeUniverseTemplate-" + $0 } ?? motif.0
+        return .init(image: image, grade: includeEngraving || template == nil ? grade : nil,
+                     engraving: includeEngraving ? engraving : nil,
+                     unit: includeEngraving && !definition.lowerIsBetter && !definition.isRepRecord ? definition.unitForDisplay : nil,
+                     year: includeEngraving && definition.isAnnual ? year : nil)
+    }
+
     var body: some View {
         GeometryReader { geometry in
             let side = min(geometry.size.width, geometry.size.height)
@@ -769,21 +791,8 @@ struct BadgeUniverseArtwork: View {
                         Image(systemName: motif.0).font(.system(size: side * 0.39, weight: .semibold))
                             .foregroundStyle(metal.gradient).offset(y: -side * 0.075)
                     }
-                    VStack(spacing: 0) {
-                        Spacer(minLength: 0)
-                        HStack(spacing: side * 0.025) {
-                            if definition.isAnnual, let year { Text(String(year)).font(.system(size: side * 0.09, weight: .bold)) }
-                            Text(engraving).font(.system(size: side * 0.17, weight: .black, design: .rounded)).monospacedDigit()
-                            if !definition.lowerIsBetter && !definition.unit.isEmpty && !definition.isRepRecord {
-                                Text(definition.unitForDisplay).font(.system(size: side * 0.075, weight: .bold)).lineLimit(1)
-                            }
-                        }
-                        .foregroundStyle(.white)
-                        .lineLimit(1).minimumScaleFactor(0.55)
-                        .padding(.horizontal, side * 0.055).padding(.vertical, side * 0.025)
-                        .background(.black.opacity(0.89), in: RoundedRectangle(cornerRadius: side * 0.035))
-                        .overlay(RoundedRectangle(cornerRadius: side * 0.035).stroke(metal, lineWidth: max(0.5, side * 0.014)))
-                        .padding(.bottom, side * 0.13)
+                    if showsEngraving {
+                        engravingPlaque(side: side)
                     }
                 }
             }
@@ -792,5 +801,24 @@ struct BadgeUniverseArtwork: View {
         }
         .grayscale(unlocked ? 0 : 1).opacity(unlocked ? 1 : 0.52)
         .accessibilityHidden(true)
+    }
+
+    private func engravingPlaque(side: CGFloat) -> some View {
+        VStack(spacing: 0) {
+            Spacer(minLength: 0)
+            HStack(spacing: side * 0.025) {
+                if definition.isAnnual, let year { Text(String(year)).font(.system(size: side * 0.09, weight: .bold)) }
+                Text(engraving).font(.system(size: side * 0.17, weight: .black, design: .rounded)).monospacedDigit()
+                if !definition.lowerIsBetter && !definition.unit.isEmpty && !definition.isRepRecord {
+                    Text(definition.unitForDisplay).font(.system(size: side * 0.075, weight: .bold)).lineLimit(1)
+                }
+            }
+            .foregroundStyle(.white)
+            .lineLimit(1).minimumScaleFactor(0.55)
+            .padding(.horizontal, side * 0.055).padding(.vertical, side * 0.025)
+            .background(.black.opacity(0.89), in: RoundedRectangle(cornerRadius: side * 0.035))
+            .overlay(RoundedRectangle(cornerRadius: side * 0.035).stroke(metal, lineWidth: max(0.5, side * 0.014)))
+            .padding(.bottom, side * 0.13)
+        }
     }
 }

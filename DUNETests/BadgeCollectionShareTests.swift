@@ -201,31 +201,75 @@ struct BadgeCollectionShareTests {
         #expect(album.displayedDate == capturedAt)
     }
 
-    @Test("Decorated pages use every frozen earned item once, including the last partial page",
-          arguments: [0, 1, 8, 32, 96, 97, 192, 193])
-    func pageCoverage(count: Int) throws {
+    @Test("Duplicate medal artwork is represented once while every earned badge is counted",
+          arguments: [0, 1, 8, 96, 97, 915])
+    func repeatedArtwork(count: Int) {
         let items = Array(repeating: BadgeShareItem.workout(badge), count: count)
         let collection = BadgeCollectionShare(title: "Badges", items: items)
-        #expect(collection.supportsGrandPoster == (count > 1))
-        #expect(collection.pageCount(style: .standard) == (count == 0 ? 0 : 1))
+        let groups = collection.posterGroups()
+        #expect(collection.items.count == count)
+        #expect(groups.count == (count == 0 ? 0 : 1))
+        #expect(groups.reduce(0) { $0 + $1.count } == count)
+        #expect(groups.allSatisfy { $0.showsEngraving })
+    }
+
+    @Test("A large collection of different exercise achievements merges common sculptures")
+    func largeCollectionGrouping() throws {
+        let definitions = BadgeUniverseCatalog.shared.definitions.filter {
+            !$0.isLegacyDefinition && $0.artworkName == nil && $0.qualifies($0.threshold)
+        }
+        let strength = definitions.filter { $0.collection == "근력·세부 운동" }
+        let other = definitions.filter { $0.collection != "근력·세부 운동" }
+        let sample = Array(strength.prefix(815)) + Array(other.prefix(100))
+        let items = sample.map { definition in
+            let award = BadgeUniverseAward(id: definition.id, badgeID: definition.id, year: nil,
+                                           earnedAt: .now, value: definition.threshold, sourceID: "sample")
+            return BadgeShareItem.universe(definition, award, nil, false)
+        }
+        let collection = BadgeCollectionShare(title: "Badges", items: items, isCollection: true)
+        let groups = collection.posterGroups()
+        #expect(collection.items.count == 915)
+        #expect(groups.count < BadgeCollectionShare.grandPosterCapacity)
+        #expect(groups.reduce(0) { $0 + $1.count } == 915)
+        #expect(groups.contains { $0.count > 1 && !$0.showsEngraving })
         for style in [BadgeGrandPosterStyle.crown, .hall] {
-            let pages = collection.pageCount(style: style)
-            #expect(pages == (count + 95) / 96)
-            var indices = [Int]()
-            for page in 0..<pages {
-                let range = try #require(collection.pageRange(style: style, page: page))
-                #expect(range.count == min(96, count - page * 96))
-                indices.append(contentsOf: range)
-            }
-            #expect(indices == Array(collection.items.indices))
-            #expect(collection.render(format: .feed, theme: .desertWarm, scheme: .dark, showsDate: true,
-                                      style: style, page: -1) == nil)
-            #expect(collection.render(format: .story, theme: .desertWarm, scheme: .dark, showsDate: true,
-                                      style: style, page: pages) == nil)
+            let image = try #require(collection.render(format: .story, theme: .desertWarm, scheme: .light,
+                                                       showsDate: true, showsQR: true, style: style))
+            let data = try BadgeShareJPEG(image: image).exportJPEG()
+            let decoded = try #require(UIImage(data: data)?.cgImage)
+            #expect(decoded.width == 1080)
+            #expect(decoded.height == 1920)
+            let png = try #require(image.pngData())
+            #expect(data.count < png.count)
+            print("915-badge \(style) story: JPEG \(data.count) bytes, PNG \(png.count) bytes")
         }
     }
 
-    @Test("Every page density stays within the artwork area and clears the date, QR and adjacent medals")
+    @Test("More than 96 distinct fixed artworks still export one complete poster")
+    func distinctArtworkOverflow() throws {
+        let definitions = BadgeUniverseCatalog.shared.definitions.filter {
+            !$0.isLegacyDefinition && $0.artworkName != nil && $0.qualifies($0.threshold)
+        }
+        let items = definitions.map { definition in
+            let year = definition.isAnnual ? 2026 : nil
+            let award = BadgeUniverseAward(id: definition.awardID(year: year), badgeID: definition.id,
+                                           year: year, earnedAt: .now, value: definition.threshold, sourceID: "sample")
+            return BadgeShareItem.universe(definition, award, nil, false)
+        }
+        let album = BadgeCollectionShare(title: "Badges", items: items, isCollection: true)
+        let groups = album.posterGroups()
+        #expect(groups.count > BadgeCollectionShare.grandPosterCapacity)
+        #expect(groups.reduce(0) { $0 + $1.count } == items.count)
+        for style in [BadgeGrandPosterStyle.crown, .hall] {
+            let image = try #require(album.render(format: .feed, theme: .desertWarm, scheme: .light,
+                                                  showsDate: true, showsQR: true, style: style))
+            let data = try BadgeShareJPEG(image: image).exportJPEG()
+            #expect(UIImage(data: data)?.cgImage?.width == 1080)
+            #expect(UIImage(data: data)?.cgImage?.height == 1350)
+        }
+    }
+
+    @Test("Every supported poster density stays within the artwork area and clears the date, QR and adjacent medals")
     func medalPlacement() {
         for format in HeroShareFormat.allCases {
             for style in [BadgeGrandPosterStyle.crown, .hall] {
@@ -245,14 +289,13 @@ struct BadgeCollectionShareTests {
         }
     }
 
-    @Test("Both grand posters export exact pixels for sparse and dense pages", arguments: [1, 8, 32, 96, 97])
+    @Test("Both grand posters export exact pixels for sparse and large collections", arguments: [1, 8, 32, 96, 915])
     func grandPosterDimensions(count: Int) throws {
         let items = Array(repeating: BadgeShareItem.workout(badge), count: count)
         let album = BadgeCollectionShare(title: "Badges", items: items, isCollection: true)
-        let page = count > 96 ? 1 : 0
         for (style, format) in [(BadgeGrandPosterStyle.crown, HeroShareFormat.feed), (.hall, .story)] {
             let image = try #require(album.render(format: format, theme: .oceanCool, scheme: .dark,
-                                                  showsDate: true, showsQR: true, style: style, page: page))
+                                                  showsDate: true, showsQR: true, style: style))
             #expect(image.cgImage?.width == 1080)
             #expect(image.cgImage?.height == (format == .feed ? 1350 : 1920))
         }
@@ -287,19 +330,18 @@ struct BadgeCollectionShareTests {
         #expect(try pixels(original, sky) != pixels(render(scheme: .light), sky))
     }
 
-    @Test("Lazy system share requests export distinct PNGs for every page")
-    func grandPosterPageExports() throws {
-        let album = BadgeCollectionShare(title: "Badges", items: Array(repeating: .workout(badge), count: 97))
-        let pages = try (0..<album.pageCount(style: .crown)).map { page in
-            try BadgeSharePNG(collection: album, format: .feed, theme: .desertWarm, appearance: .dark,
-                              showsDate: true, showsQR: true, style: .crown, page: page).exportPNG()
-        }
-        #expect(pages.count == 2)
-        #expect(pages[0] != pages[1])
-        for data in pages {
-            let image = try #require(UIImage(data: data)?.cgImage)
-            #expect(image.width == 1080)
-            #expect(image.height == 1350)
-        }
+    @Test("One social JPEG preserves the complete poster size and reduces the payload")
+    func grandPosterJPEGExport() throws {
+        let album = BadgeCollectionShare(title: "Badges", items: Array(repeating: .workout(badge), count: 915))
+        let image = try #require(album.render(format: .feed, theme: .desertWarm, scheme: .dark,
+                                              showsDate: true, showsQR: true, style: .crown))
+        let data = try BadgeShareJPEG(image: image).exportJPEG()
+        #expect(data.starts(with: [0xff, 0xd8]))
+        let decoded = try #require(UIImage(data: data)?.cgImage)
+        #expect(decoded.width == 1080)
+        #expect(decoded.height == 1350)
+        let png = try #require(image.pngData())
+        #expect(data.count < png.count)
+        print("Badge poster export: JPEG \(data.count) bytes, PNG \(png.count) bytes")
     }
 }

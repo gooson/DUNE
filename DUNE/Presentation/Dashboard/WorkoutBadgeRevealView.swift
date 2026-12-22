@@ -431,14 +431,16 @@ struct WorkoutBadgeMedalArtwork: View {
     let artwork: WorkoutMedalArtwork
     let isUnlocked: Bool
     let diameter: CGFloat
+    var showsPlaque = true
 
     var body: some View {
         ZStack(alignment: .bottom) {
             Image(artwork.image)
                 .resizable()
                 .scaledToFit()
-            plaque
-                .padding(.bottom, diameter * 0.025)
+            if showsPlaque {
+                plaque.padding(.bottom, diameter * 0.025)
+            }
         }
         .frame(width: diameter, height: diameter)
         .saturation(isUnlocked ? 1 : 0.08)
