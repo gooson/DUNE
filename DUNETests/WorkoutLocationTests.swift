@@ -517,7 +517,9 @@ import CryptoKit
 @MainActor
 final class HealthKitAndFileArrivalTests: XCTestCase {
     private struct Fixture {
-        let workout: HKWorkout
+        let workoutID: UUID
+        let startDate: Date
+        let endDate: Date
         let recordID: UUID
         let sets: [UUID]
         let place: WorkoutPlace
@@ -529,12 +531,12 @@ final class HealthKitAndFileArrivalTests: XCTestCase {
     }
 
     /// Local QA attachments for a clean replacement-device receiver. No HealthKit sample is saved.
-    func testExportSyntheticReplacementDeviceFixture() throws {
+    func testExportSyntheticReplacementDeviceFixture() async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         let source = root.appendingPathComponent("source")
         try FileManager.default.createDirectory(at: source, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
-        let fixture = try makeSource(in: source, archiveDirectory: root)
+        let fixture = try await makeSource(in: source, archiveDirectory: root)
         try FileManager.default.removeItem(at: source)
         struct Manifest: Encodable {
             let format = "DUNE-synthetic-replacement-v1"
@@ -554,8 +556,8 @@ final class HealthKitAndFileArrivalTests: XCTestCase {
             let key: String
         }
         let ciphertext = try Data(contentsOf: fixture.url)
-        let manifest = Manifest(workoutID: fixture.workout.uuid, recordID: fixture.recordID,
-                                date: fixture.workout.startDate, sets: fixture.sets, place: fixture.place,
+        let manifest = Manifest(workoutID: fixture.workoutID, recordID: fixture.recordID,
+                                date: fixture.startDate, sets: fixture.sets, place: fixture.place,
                                 portraitID: fixture.portraitID, photoHash: fixture.photoHash, rewards: fixture.rewards,
                                 fileHash: Data(SHA256.hash(data: ciphertext)), key: fixture.key)
         for (name, bytes, type) in [
@@ -583,18 +585,8 @@ final class HealthKitAndFileArrivalTests: XCTestCase {
         let source = root.appendingPathComponent("source")
         try FileManager.default.createDirectory(at: source, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
-        let fixture = try makeSource(in: source, archiveDirectory: root)
-        try await HKHealthStore().save(fixture.workout)
-        let uuid = fixture.workout.uuid
-        addTeardownBlock {
-            let predicate = HKSamplePredicate.workout(Self.ownedWorkoutPredicate(uuid))
-            let query = HKSampleQueryDescriptor(predicates: [predicate], sortDescriptors: [], limit: 1)
-            let remaining = try await query.result(for: HKHealthStore())
-            if !remaining.isEmpty {
-                let cleaned = try await Self.removeOwnedWorkout(uuid)
-                XCTAssertEqual(cleaned, 1)
-            }
-        }
+        let fixture = try await makeSource(in: source, archiveDirectory: root, createHealthKitWorkout: true)
+        let uuid = fixture.workoutID
         let present = try await readWorkout(fixture)
         XCTAssertEqual(present.map(\.id), [uuid.uuidString])
         try FileManager.default.removeItem(at: source)
@@ -657,7 +649,7 @@ final class HealthKitAndFileArrivalTests: XCTestCase {
         let source = root.appendingPathComponent("source")
         try FileManager.default.createDirectory(at: source, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
-        let fixture = try makeSource(in: source, archiveDirectory: root)
+        let fixture = try await makeSource(in: source, archiveDirectory: root, createHealthKitWorkout: true)
         try FileManager.default.removeItem(at: source)
         XCTAssertFalse(FileManager.default.fileExists(atPath: source.path))
 
@@ -669,11 +661,11 @@ final class HealthKitAndFileArrivalTests: XCTestCase {
             let container = try diskStore(at: target)
             let context = container.mainContext
             XCTAssertEqual(try context.fetchCount(FetchDescriptor<ExerciseRecord>()), 0)
-            let absent = try await readWorkout(fixture)
-            XCTAssertTrue(absent.isEmpty)
             let model = ExerciseViewModel(personalRecordStore: PersonalRecordStore(defaults: defaults))
+            // The source workout is saved by HKWorkoutBuilder. Delay its arrival
+            // in the receiver's model until the selected point in the restore flow.
+            XCTAssertTrue(model.healthKitWorkouts.isEmpty)
             if healthFirst {
-                try await deliverWorkout(fixture.workout)
                 let summaries = try await readWorkout(fixture)
                 model.healthKitWorkouts = summaries
                 let row = try XCTUnwrap(model.allExercises.first)
@@ -689,9 +681,7 @@ final class HealthKitAndFileArrivalTests: XCTestCase {
             model.manualRecords = try context.fetch(FetchDescriptor<ExerciseRecord>())
             if !healthFirst {
                 XCTAssertEqual(model.allExercises.map(\.id), [fixture.recordID.uuidString])
-                let beforeDelivery = try await readWorkout(fixture)
-                XCTAssertTrue(beforeDelivery.isEmpty)
-                try await deliverWorkout(fixture.workout)
+                XCTAssertTrue(model.healthKitWorkouts.isEmpty)
             }
             let arrived = try await readWorkout(fixture)
             model.healthKitWorkouts = arrived
@@ -706,7 +696,7 @@ final class HealthKitAndFileArrivalTests: XCTestCase {
         let context = reopened.mainContext
         let records = try context.fetch(FetchDescriptor<ExerciseRecord>())
         let summaries = try await readWorkout(fixture)
-        XCTAssertEqual(summaries.map(\.id), [fixture.workout.uuid.uuidString])
+        XCTAssertEqual(summaries.map(\.id), [fixture.workoutID.uuidString])
         XCTAssertEqual(summaries.first?.strengthArchive?.recordID, fixture.recordID)
         let account = PersonalRecordStore(defaults: defaults)
         let model = ExerciseViewModel(personalRecordStore: account)
@@ -731,7 +721,7 @@ final class HealthKitAndFileArrivalTests: XCTestCase {
         XCTAssertEqual(photos.map(\.id), [fixture.portraitID])
         XCTAssertEqual(Data(SHA256.hash(data: try XCTUnwrap(photos.first?.frontImageData))), fixture.photoHash)
         XCTAssertEqual(account.records(for: .stairClimbing)[.longestDuration]?.workoutID,
-                       fixture.workout.uuid.uuidString)
+                       fixture.workoutID.uuidString)
         ActivityViewModel(personalRecordStore: account).refreshCardioPersonalRecords(with: summaries)
         XCTAssertEqual(account.records(for: .stairClimbing)[.longestDuration]?.isIndoor, true)
         XCTAssertEqual(account.rewardHistory(), fixture.rewards)
@@ -750,7 +740,7 @@ final class HealthKitAndFileArrivalTests: XCTestCase {
             XCTAssertEqual(rows.map(\.id), [fixture.recordID.uuidString])
             let row = try XCTUnwrap(rows.first)
             XCTAssertEqual(row.source, .manual)
-            XCTAssertEqual(row.linkedWorkoutID, fixture.workout.uuid.uuidString)
+            XCTAssertEqual(row.linkedWorkoutID, fixture.workoutID.uuidString)
             XCTAssertEqual(row.completedSets.map(\.id), fixture.sets)
             XCTAssertEqual(row.completedSets.compactMap(\.reps), [8, 6])
             XCTAssertEqual(row.completedSets.compactMap(\.weight), [15, 20])
@@ -766,19 +756,33 @@ final class HealthKitAndFileArrivalTests: XCTestCase {
     }
 
     private func readWorkout(_ fixture: Fixture) async throws -> [WorkoutSummary] {
-        let workout = fixture.workout
-        return try await WorkoutQueryService(manager: .shared)
-            .fetchWorkouts(start: workout.startDate.addingTimeInterval(-1), end: workout.endDate.addingTimeInterval(1))
-            .filter { $0.id == workout.uuid.uuidString || $0.strengthArchive?.recordID == fixture.recordID }
+        try await WorkoutQueryService(manager: .shared)
+            .fetchWorkouts(start: fixture.startDate.addingTimeInterval(-1), end: fixture.endDate.addingTimeInterval(1))
+            .filter { $0.id == fixture.workoutID.uuidString || $0.strengthArchive?.recordID == fixture.recordID }
     }
 
-    private func deliverWorkout(_ workout: HKWorkout) async throws {
-        try await HKHealthStore().save(workout)
+    private func createNativeWorkout(start: Date, end: Date, metadata: [String: Any]) async throws -> UUID {
+        let store = HKHealthStore()
+        let configuration = HKWorkoutConfiguration()
+        configuration.activityType = .stairClimbing
+        configuration.locationType = .indoor
+        let builder = HKWorkoutBuilder(healthStore: store, configuration: configuration, device: .local())
+        try await builder.beginCollection(at: start)
+        try await builder.addMetadata(metadata)
+        try await builder.endCollection(at: end)
+        let finishedWorkout = try await builder.finishWorkout()
+        let workout = try XCTUnwrap(finishedWorkout)
         let uuid = workout.uuid
         addTeardownBlock {
-            let removed = try await Self.removeOwnedWorkout(uuid)
-            XCTAssertEqual(removed, 1)
+            let predicate = HKSamplePredicate.workout(Self.ownedWorkoutPredicate(uuid))
+            let query = HKSampleQueryDescriptor(predicates: [predicate], sortDescriptors: [], limit: 1)
+            let remaining = try await query.result(for: HKHealthStore())
+            if !remaining.isEmpty {
+                let removed = try await Self.removeOwnedWorkout(uuid)
+                XCTAssertEqual(removed, 1)
+            }
         }
+        return uuid
     }
 
     private nonisolated static func removeOwnedWorkout(_ uuid: UUID) async throws -> Int {
@@ -808,7 +812,9 @@ final class HealthKitAndFileArrivalTests: XCTestCase {
         return result
     }
 
-    private func makeSource(in directory: URL, archiveDirectory: URL) throws -> Fixture {
+    private func makeSource(
+        in directory: URL, archiveDirectory: URL, createHealthKitWorkout: Bool = false
+    ) async throws -> Fixture {
         let source = try diskStore(at: directory.appendingPathComponent("old-device.store"))
         let suite = "Arrival.source." + UUID().uuidString
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
@@ -823,10 +829,17 @@ final class HealthKitAndFileArrivalTests: XCTestCase {
         var metadata = HealthKitWorkoutTitle.metadata(exerciseName: title)
         metadata[WorkoutStrengthArchive.metadataKey] = try XCTUnwrap(archive.encodedMetadata())
         metadata[HKMetadataKeyIndoorWorkout] = true
-        let workout = HKWorkout(activityType: .stairClimbing, start: start,
-                                end: start.addingTimeInterval(120), duration: 120,
-                                totalEnergyBurned: nil, totalDistance: nil, metadata: metadata)
-        let hkID = workout.uuid.uuidString
+        let end = start.addingTimeInterval(120)
+        let workoutID: UUID
+        if createHealthKitWorkout {
+            let beforeSave = try await WorkoutQueryService(manager: .shared)
+                .fetchWorkouts(start: start.addingTimeInterval(-1), end: end.addingTimeInterval(1))
+            XCTAssertFalse(beforeSave.contains { $0.strengthArchive?.recordID == record.id })
+            workoutID = try await createNativeWorkout(start: start, end: end, metadata: metadata)
+        } else {
+            workoutID = UUID()
+        }
+        let hkID = workoutID.uuidString
         record.healthKitWorkoutID = hkID
         let place = try XCTUnwrap(WorkoutPlace(latitude: 0.125, longitude: 0.25, name: "Synthetic gym", source: .manual))
         let location = WorkoutLocationRecord(localRecordID: record.id, payload: WorkoutLocationPayload(isIndoor: true, place: place))
@@ -851,7 +864,8 @@ final class HealthKitAndFileArrivalTests: XCTestCase {
         let url = archiveDirectory.appendingPathComponent("synthetic.dunebackup")
         let plaintext = try AppOwnedBackup.encode(from: context, defaults: defaults)
         try EncryptedRecoveryArchive.seal(plaintext, recoveryKey: key).write(to: url, options: .atomic)
-        return Fixture(workout: workout, recordID: record.id, sets: [first.id, second.id], place: place,
+        return Fixture(workoutID: workoutID, startDate: start, endDate: end,
+                       recordID: record.id, sets: [first.id, second.id], place: place,
                        portraitID: portrait.id, photoHash: Data(SHA256.hash(data: image)),
                        rewards: events, key: key, url: url)
     }

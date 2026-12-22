@@ -45,7 +45,7 @@ struct WorkoutCalendarEntryRow<History: View, Actuals: View>: View {
                     } label: {
                         // Existing W15 tests and users start an assigned template from this button.
                         Label { Text("Start Workout") } icon: { Image(systemName: "play.fill") }
-                            .accessibilityLabel(Text("Start Workout") + Text(verbatim: " · " + template.name))
+                            .accessibilityLabel(Text("\(Text("Start Workout")) · \(template.name)"))
                     }
                     .accessibilityIdentifier("weekly-plan-selected-template")
                 }

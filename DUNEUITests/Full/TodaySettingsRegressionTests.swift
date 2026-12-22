@@ -22,8 +22,9 @@ final class TodaySettingsRegressionTests: SeededUITestBaseCase {
         ]
     }
 
-    override func setUpWithError() throws {
-        try super.setUpWithError()
+    @MainActor
+    override func setUp() async throws {
+        try await super.setUp()
         navigateToDashboard()
     }
 
@@ -1584,7 +1585,8 @@ final class CloudSyncConsentRegressionTests: UITestBaseCase {
         ]
     }
 
-    override func setUpWithError() throws {
+    @MainActor
+    override func setUp() async throws {
         continueAfterFailure = false
         launchApp()
     }

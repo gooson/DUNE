@@ -1,0 +1,511 @@
+{
+  "source_revision": "26911042a6fe38feb903d1ea5f7fa0b4836aee0c",
+  "source_worktree_dirty": false,
+  "source_diff_sha256": "c09f0efa1af481409870b69e1494d0c2d5cfb6dc0cac9506e18020333aac5bd9",
+  "platform": "iOS Simulator 27.3",
+  "fixture": "DEBUG의 합성 Game Center 인증 응답 및 운동 리그 데이터. 한국어, DUNE 테마 라이트. 합성 서버 점수는 프로세스 재실행 시 초기화된다. 재실행 후 일부 iPhone 설정 캡처의 게시 충돌 안내는 이 테스트 데이터 특성이다.",
+  "runs": [
+    {
+      "device": "iPhone 18 Pro Max",
+      "device_id": "A38D09C8-A452-4017-8CB2-7E359EFD1E13",
+      "xcresult": ".xcodebuild/competition-auth-ui-ship-iphone.xcresult",
+      "passed": 4,
+      "failed": 0,
+      "requested_selectors": [
+        "DUNEUITests/CompetitionUITests/testCancelConnection",
+        "DUNEUITests/CompetitionUITests/testForgetSavedSessionWhileUnavailable",
+        "DUNEUITests/CompetitionUITests/testSavedSessionReconnect",
+        "DUNEUITests/CompetitionUITests/testUnavailable"
+      ],
+      "captures": [
+        {
+          "screen_id": "A25",
+          "label": "연결 중 · 취소",
+          "file": "images/iphone-A25-connecting.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "36b4574964c01650863b9c66ce903507df69a2e11d284287b562f054caa3e90d",
+          "test": "CompetitionUITests/testCancelConnection()",
+          "attachment": "A24-connecting_0_10CC8190-5B74-4CCF-811B-27AD33EB5FB2.png",
+          "captured_at": "2026-12-22T17:17:55.404000+00:00"
+        },
+        {
+          "screen_id": "A25",
+          "label": "첫 연결 실패",
+          "file": "images/iphone-A25-unavailable.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "20a0117fb54d96594d7a4081e587626ecd449662e2ec0bf332255dcb71ebace2",
+          "test": "CompetitionUITests/testUnavailable()",
+          "attachment": "A24-unavailable_0_810CFACB-B4DE-4300-B29C-A197FD309F72.png",
+          "captured_at": "2026-12-22T17:21:35.930000+00:00"
+        },
+        {
+          "screen_id": "A25",
+          "label": "기존 연결 복원 실패",
+          "file": "images/iphone-A25-saved-unavailable.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "d8a3ced286f89536e7de2befa0fdd85e9f21aefc569839d99c5ce18592311b2d",
+          "test": "CompetitionUITests/testSavedSessionReconnect()",
+          "attachment": "A24-saved-connection-unavailable_0_07F7F5A0-787E-4BFF-A410-2EA164E927E8.png",
+          "captured_at": "2026-12-22T17:19:36.007000+00:00"
+        },
+        {
+          "screen_id": "A25",
+          "label": "재연결 취소 후",
+          "file": "images/iphone-A25-saved-cancelled.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "a77dd9d67f217740812bbf514002b8d446e37cc1b65c02d37c600487cb53b1eb",
+          "test": "CompetitionUITests/testSavedSessionReconnect()",
+          "attachment": "A24-saved-connection-cancelled_0_FEAF52D7-8BBE-4E9A-A2B6-0915540E9225.png",
+          "captured_at": "2026-12-22T17:19:43.442000+00:00"
+        },
+        {
+          "screen_id": "A25",
+          "label": "기존 계정 재연결",
+          "file": "images/iphone-A25-saved-restored.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "0e1c43438c8a4addbe739d6435c9c40c62e679fbd5fa9630ed8dc44b875d1a29",
+          "test": "CompetitionUITests/testSavedSessionReconnect()",
+          "attachment": "A24-saved-connection-restored_0_978AF67C-07D6-4BEB-A4D8-A78B45362C35.png",
+          "captured_at": "2026-12-22T17:19:47.344000+00:00"
+        },
+        {
+          "screen_id": "A29",
+          "label": "공개 설정 복원",
+          "file": "images/iphone-A29-sharing-restored.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "0ef3f611e9c7c9a958b997cd1683e619fd6032a9d95d12a13150d4a68c286300",
+          "test": "CompetitionUITests/testSavedSessionReconnect()",
+          "attachment": "A27-saved-connection-restored_0_CFA5787A-E4D6-4534-9BFD-DC7A11FCC5BE.png",
+          "captured_at": "2026-12-22T17:19:56.321000+00:00"
+        },
+        {
+          "screen_id": "A29",
+          "label": "앱 재실행 후 연결 및 설정 유지",
+          "file": "images/iphone-A29-sharing-relaunched.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "2fe8807e90928ec4dd363c3ad51af9c654919656c3ea8883871cf3377fc2949a",
+          "test": "CompetitionUITests/testSavedSessionReconnect()",
+          "attachment": "A27-saved-connection-relaunched_0_C152F9DD-EA51-4C7D-9607-773096A7856F.png",
+          "captured_at": "2026-12-22T17:20:30.863000+00:00"
+        },
+        {
+          "screen_id": "A25",
+          "label": "인증 실패 중 명시적 연결 해제",
+          "file": "images/iphone-A25-saved-forgotten.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "fe3ae174796667473b272423805b101e26aa8f7a1c17aab74ed55e50f590c243",
+          "test": "CompetitionUITests/testForgetSavedSessionWhileUnavailable()",
+          "attachment": "A24-saved-connection-forgotten_0_1C77D690-4CB9-430E-B70A-4B0348AA464F.png",
+          "captured_at": "2026-12-22T17:18:34.079000+00:00"
+        }
+      ],
+      "visual_review": "캡처 원본에서 제목·상태·조작 대상·복원 설정의 가독성을 확인했다."
+    },
+    {
+      "device": "iPad Pro 13형(M5)",
+      "device_id": "D0F64D98-E25B-4489-BFB6-D2A4D93FAB3D",
+      "xcresult": ".xcodebuild/competition-auth-ui-ship-ipad.xcresult",
+      "passed": 2,
+      "failed": 0,
+      "requested_selectors": [
+        "DUNEUITests/CompetitionUITests/testForgetSavedSessionWhileUnavailable",
+        "DUNEUITests/CompetitionUITests/testSavedSessionReconnect"
+      ],
+      "captures": [
+        {
+          "screen_id": "A25",
+          "label": "기존 연결 복원 실패",
+          "file": "images/ipad-A25-saved-unavailable.png",
+          "width": 2064,
+          "height": 2752,
+          "sha256": "bbfcb68acc8910f1c956395d5856f24df990d067d5dd0e52a041bc7e31d78f62",
+          "test": "CompetitionUITests/testSavedSessionReconnect()",
+          "attachment": "A24-saved-connection-unavailable_0_5FD8FAD7-6946-489D-833E-35927BD25AC3.png",
+          "captured_at": "2026-12-22T17:23:57.625000+00:00"
+        },
+        {
+          "screen_id": "A25",
+          "label": "재연결 취소 후",
+          "file": "images/ipad-A25-saved-cancelled.png",
+          "width": 2064,
+          "height": 2752,
+          "sha256": "080a17ebc73319ceea6dac7e0b9c364c356174701983d9bbd2807b0b29159522",
+          "test": "CompetitionUITests/testSavedSessionReconnect()",
+          "attachment": "A24-saved-connection-cancelled_0_029E2483-5230-4959-9CBE-CA1D9CF20076.png",
+          "captured_at": "2026-12-22T17:24:05.005000+00:00"
+        },
+        {
+          "screen_id": "A25",
+          "label": "기존 계정 재연결",
+          "file": "images/ipad-A25-saved-restored.png",
+          "width": 2064,
+          "height": 2752,
+          "sha256": "369e203000b19781072e32d595fa3d23ec8b9cfc6b1b53b14ef69fa692b79102",
+          "test": "CompetitionUITests/testSavedSessionReconnect()",
+          "attachment": "A24-saved-connection-restored_0_86588ADC-51F4-45C7-848F-8D767FC0F3FA.png",
+          "captured_at": "2026-12-22T17:24:09.944000+00:00"
+        },
+        {
+          "screen_id": "A29",
+          "label": "공개 설정 복원",
+          "file": "images/ipad-A29-sharing-restored.png",
+          "width": 2064,
+          "height": 2752,
+          "sha256": "1a9a24002c91cbf64c7245018edb762c1b63949045fc477d739c2d715d060d48",
+          "test": "CompetitionUITests/testSavedSessionReconnect()",
+          "attachment": "A27-saved-connection-restored_0_85DD76DE-F92E-4EC8-96B1-8A38A00FCF7C.png",
+          "captured_at": "2026-12-22T17:24:14.145000+00:00"
+        },
+        {
+          "screen_id": "A29",
+          "label": "앱 재실행 후 연결 및 설정 유지",
+          "file": "images/ipad-A29-sharing-relaunched.png",
+          "width": 2064,
+          "height": 2752,
+          "sha256": "1a9a24002c91cbf64c7245018edb762c1b63949045fc477d739c2d715d060d48",
+          "test": "CompetitionUITests/testSavedSessionReconnect()",
+          "attachment": "A27-saved-connection-relaunched_0_E4583C4B-1E87-42B3-904F-A3785ABFBCBF.png",
+          "captured_at": "2026-12-22T17:24:37.401000+00:00"
+        },
+        {
+          "screen_id": "A25",
+          "label": "인증 실패 중 명시적 연결 해제",
+          "file": "images/ipad-A25-saved-forgotten.png",
+          "width": 2064,
+          "height": 2752,
+          "sha256": "7657677aa8c0845a3d9d1adcd06f497df776ffa24b273af725f5dac2c373e84b",
+          "test": "CompetitionUITests/testForgetSavedSessionWhileUnavailable()",
+          "attachment": "A24-saved-connection-forgotten_0_C9D397C8-90BD-4DB4-A7A7-2BC0DC17EFA4.png",
+          "captured_at": "2026-12-22T17:23:13.144000+00:00"
+        }
+      ],
+      "visual_review": "캡처 원본에서 제목·상태·조작 대상·복원 설정의 가독성을 확인했다."
+    },
+    {
+      "device": "iPhone Duo 접힘",
+      "device_id": "166C0169-5448-4048-9F30-AAC12C558158",
+      "xcresult": ".xcodebuild/competition-auth-ui-ship-duo-retry-closed.xcresult",
+      "passed": 2,
+      "failed": 0,
+      "requested_selectors": [
+        "DUNEUITests/CompetitionUITests/testForgetSavedSessionWhileUnavailable",
+        "DUNEUITests/CompetitionUITests/testSavedSessionReconnect"
+      ],
+      "captures": [
+        {
+          "screen_id": "A25",
+          "label": "기존 연결 복원 실패",
+          "file": "images/duo-closed-A25-saved-unavailable.png",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "f8239542cb9063f55ac211a1427296954a866496f29cac7e3b7cbcc98bce8919",
+          "test": "CompetitionUITests/testSavedSessionReconnect()",
+          "attachment": "A24-saved-connection-unavailable_0_3A2F6CB8-E64D-42B3-9A84-00AE1B1D2358.png",
+          "captured_at": "2026-12-22T17:30:19.213000+00:00"
+        },
+        {
+          "screen_id": "A25",
+          "label": "재연결 취소 후",
+          "file": "images/duo-closed-A25-saved-cancelled.png",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "cad488e66a1e9d3467f246dcde9fdf1ad967ea5bea4e8776d83475d74f18479a",
+          "test": "CompetitionUITests/testSavedSessionReconnect()",
+          "attachment": "A24-saved-connection-cancelled_0_9921123C-B392-4B16-BA5A-FCAD4689405D.png",
+          "captured_at": "2026-12-22T17:30:25.839000+00:00"
+        },
+        {
+          "screen_id": "A25",
+          "label": "기존 계정 재연결",
+          "file": "images/duo-closed-A25-saved-restored.png",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "ac5d4034aab2c238830866489fef0c2f48ac9a4968abb9005552906fe41bef9f",
+          "test": "CompetitionUITests/testSavedSessionReconnect()",
+          "attachment": "A24-saved-connection-restored_0_5CF94410-7CB8-4C77-8127-680EEE2464A2.png",
+          "captured_at": "2026-12-22T17:30:29.150000+00:00"
+        },
+        {
+          "screen_id": "A29",
+          "label": "공개 설정 복원",
+          "file": "images/duo-closed-A29-sharing-restored.png",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "3114156d68ebda0685040742daec11be0b03332887607f380db632c518b39192",
+          "test": "CompetitionUITests/testSavedSessionReconnect()",
+          "attachment": "A27-saved-connection-restored_0_503D6234-DB0E-4EF2-90FD-B719DAA46A62.png",
+          "captured_at": "2026-12-22T17:30:36.211000+00:00"
+        },
+        {
+          "screen_id": "A29",
+          "label": "앱 재실행 후 연결 및 설정 유지",
+          "file": "images/duo-closed-A29-sharing-relaunched.png",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "bddf133dc14f36c8047a1b8a0ff681e7a6e4d61860fcbfb75076a2030fbf832c",
+          "test": "CompetitionUITests/testSavedSessionReconnect()",
+          "attachment": "A27-saved-connection-relaunched_0_C159D7B0-29AB-4D83-B2BE-B09E5033F7B3.png",
+          "captured_at": "2026-12-22T17:31:12.241000+00:00"
+        },
+        {
+          "screen_id": "A25",
+          "label": "인증 실패 중 명시적 연결 해제",
+          "file": "images/duo-closed-A25-saved-forgotten.png",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "e90e18ec094ce8e13ef470f77709cc88e00515aba656b3f1ec01988f3fab4ba9",
+          "test": "CompetitionUITests/testForgetSavedSessionWhileUnavailable()",
+          "attachment": "A24-saved-connection-forgotten_0_1E04AF08-50E6-412C-BC83-756AEB4751D2.png",
+          "captured_at": "2026-12-22T17:29:16.215000+00:00"
+        }
+      ],
+      "active_display": {
+        "before": {
+          "active": true,
+          "backlightState": "activeOn",
+          "bounds": [
+            [
+              0,
+              0
+            ],
+            [
+              1398,
+              2034
+            ]
+          ],
+          "chromeIdentifier": "com.apple.dt.devicekit.chrome.phone15",
+          "currentOrientation": "rot0",
+          "displayId": 1,
+          "framebufferMaskIdentifier": "1C896A2B-F0D7-405C-8D0F-66E4B80AD044",
+          "name": "LCD",
+          "nativeOrientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "physicalSize": [
+            3.039130449295044,
+            4.421739101409912
+          ],
+          "pointScale": 3,
+          "primary": true,
+          "type": {
+            "integrated": {}
+          },
+          "uniqueId": "DD30373D-9EE9-46EF-8DC8-BC40AABED63D"
+        },
+        "after": {
+          "active": true,
+          "backlightState": "activeOn",
+          "bounds": [
+            [
+              0,
+              0
+            ],
+            [
+              1398,
+              2034
+            ]
+          ],
+          "chromeIdentifier": "com.apple.dt.devicekit.chrome.phone15",
+          "currentOrientation": "rot0",
+          "displayId": 1,
+          "framebufferMaskIdentifier": "1C896A2B-F0D7-405C-8D0F-66E4B80AD044",
+          "name": "LCD",
+          "nativeOrientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "physicalSize": [
+            3.039130449295044,
+            4.421739101409912
+          ],
+          "pointScale": 3,
+          "primary": true,
+          "type": {
+            "integrated": {}
+          },
+          "uniqueId": "DD30373D-9EE9-46EF-8DC8-BC40AABED63D"
+        }
+      },
+      "previous_attempt": {
+        "xcresult": ".xcodebuild/competition-auth-ui-ship-duo-closed.xcresult",
+        "failed": 2,
+        "stage": "setup visual audit",
+        "error": "Cannot screenshot inactive display",
+        "remediation": "DUNEUITests-Full plan with app screenshot attachments and verified active panel"
+      },
+      "visual_review": "캡처 원본에서 제목·상태·조작 대상·복원 설정의 가독성을 확인했다."
+    },
+    {
+      "device": "iPhone Duo 펼침",
+      "device_id": "166C0169-5448-4048-9F30-AAC12C558158",
+      "xcresult": ".xcodebuild/competition-auth-ui-ship-duo-wake-open.xcresult",
+      "passed": 2,
+      "failed": 0,
+      "requested_selectors": [
+        "DUNEUITests/CompetitionUITests/testForgetSavedSessionWhileUnavailable",
+        "DUNEUITests/CompetitionUITests/testSavedSessionReconnect"
+      ],
+      "captures": [
+        {
+          "screen_id": "A25",
+          "label": "기존 연결 복원 실패",
+          "file": "images/duo-open-A25-saved-unavailable.png",
+          "width": 2006,
+          "height": 2852,
+          "sha256": "5b4fed1071d83fd73bfb0849ac151c29ea4494f8a8774174796ac7cd43024681",
+          "test": "CompetitionUITests/testSavedSessionReconnect()",
+          "attachment": "A24-saved-connection-unavailable_0_5068C799-01B7-4F78-9CD4-09E8CB91F511.png",
+          "captured_at": "2026-12-22T17:34:57.458000+00:00"
+        },
+        {
+          "screen_id": "A25",
+          "label": "재연결 취소 후",
+          "file": "images/duo-open-A25-saved-cancelled.png",
+          "width": 2006,
+          "height": 2852,
+          "sha256": "cdb9a395a88a43fb1398a7373320274c64ee9b81f59b280db90858274c21920e",
+          "test": "CompetitionUITests/testSavedSessionReconnect()",
+          "attachment": "A24-saved-connection-cancelled_0_33F88FF0-1132-4885-A778-43AC16B15A19.png",
+          "captured_at": "2026-12-22T17:35:04.169000+00:00"
+        },
+        {
+          "screen_id": "A25",
+          "label": "기존 계정 재연결",
+          "file": "images/duo-open-A25-saved-restored.png",
+          "width": 2006,
+          "height": 2852,
+          "sha256": "8f09a1a1387d024676af5fd8be44af492497dd632679fac09ae7b01c32c190a0",
+          "test": "CompetitionUITests/testSavedSessionReconnect()",
+          "attachment": "A24-saved-connection-restored_0_DC2501FA-5E5E-4480-988E-5D3134096C92.png",
+          "captured_at": "2026-12-22T17:35:07.259000+00:00"
+        },
+        {
+          "screen_id": "A29",
+          "label": "공개 설정 복원",
+          "file": "images/duo-open-A29-sharing-restored.png",
+          "width": 2006,
+          "height": 2852,
+          "sha256": "f91ea1ab081792e456c58893b7767d52eb336483b617560f81c2b8b512a28158",
+          "test": "CompetitionUITests/testSavedSessionReconnect()",
+          "attachment": "A27-saved-connection-restored_0_A68FDF00-8DAD-4AF1-9E08-62A402B585CF.png",
+          "captured_at": "2026-12-22T17:35:14.424000+00:00"
+        },
+        {
+          "screen_id": "A29",
+          "label": "앱 재실행 후 연결 및 설정 유지",
+          "file": "images/duo-open-A29-sharing-relaunched.png",
+          "width": 2006,
+          "height": 2852,
+          "sha256": "b8a082278265119e9124140af2e1600d0195f47d1d92a9393bb4d74ef54e820f",
+          "test": "CompetitionUITests/testSavedSessionReconnect()",
+          "attachment": "A27-saved-connection-relaunched_0_43040EE1-B82B-45D3-A4BD-C81524132667.png",
+          "captured_at": "2026-12-22T17:35:42.850000+00:00"
+        },
+        {
+          "screen_id": "A25",
+          "label": "인증 실패 중 명시적 연결 해제",
+          "file": "images/duo-open-A25-saved-forgotten.png",
+          "width": 2006,
+          "height": 2852,
+          "sha256": "07f9ec9b8ca667cf59f4db503684c6494dc05f53960d0054c08bd06b784e2fb1",
+          "test": "CompetitionUITests/testForgetSavedSessionWhileUnavailable()",
+          "attachment": "A24-saved-connection-forgotten_0_561EDBA1-AB67-46DC-A95B-B236E2A0B592.png",
+          "captured_at": "2026-12-22T17:34:07.923000+00:00"
+        }
+      ],
+      "active_display": {
+        "before": {
+          "active": true,
+          "backlightState": "activeOn",
+          "bounds": [
+            [
+              0,
+              0
+            ],
+            [
+              2007,
+              2853
+            ]
+          ],
+          "chromeIdentifier": "com.apple.dt.devicekit.chrome.phone14",
+          "currentOrientation": "rot90",
+          "displayId": 3,
+          "framebufferMaskIdentifier": "BF0DC480-5EE2-4EC1-B02B-C75E94759832",
+          "name": "LCD-1",
+          "nativeOrientation": "rot0",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "physicalSize": [
+            4.363043308258057,
+            6.202173709869385
+          ],
+          "pointScale": 3,
+          "primary": false,
+          "type": {
+            "integrated": {}
+          },
+          "uniqueId": "12B11AE0-0706-4265-AC51-415FE6FF039E"
+        },
+        "after": {
+          "active": true,
+          "backlightState": "activeOn",
+          "bounds": [
+            [
+              0,
+              0
+            ],
+            [
+              2007,
+              2853
+            ]
+          ],
+          "chromeIdentifier": "com.apple.dt.devicekit.chrome.phone14",
+          "currentOrientation": "rot90",
+          "displayId": 3,
+          "framebufferMaskIdentifier": "BF0DC480-5EE2-4EC1-B02B-C75E94759832",
+          "name": "LCD-1",
+          "nativeOrientation": "rot0",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "physicalSize": [
+            4.363043308258057,
+            6.202173709869385
+          ],
+          "pointScale": 3,
+          "primary": false,
+          "type": {
+            "integrated": {}
+          },
+          "uniqueId": "12B11AE0-0706-4265-AC51-415FE6FF039E"
+        }
+      },
+      "previous_attempt": {
+        "stage": "pre-execution panel readback",
+        "error": "Internal LCD-1 backlight on but active panel not switched",
+        "remediation": "Launch the owned fixture app and confirm active LCD-1 before XCTest"
+      },
+      "visual_review": "캡처 원본에서 제목·상태·조작 대상·복원 설정의 가독성을 확인했다."
+    }
+  ],
+  "unverified": [
+    {
+      "scope": "실제 Apple Game Center 계정 및 서버 인증",
+      "reason": "시뮬레이터는 격리된 테스트 응답 사용"
+    }
+  ]
+}

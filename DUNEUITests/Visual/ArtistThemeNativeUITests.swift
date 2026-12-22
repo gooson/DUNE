@@ -189,7 +189,8 @@ final class ArtistThemeNativeUITests: ActivityExerciseSeededUITestBaseCase {
         close.auditTap()
     }
 
-    override func setUpWithError() throws {
+    @MainActor
+    override func setUp() async throws {
         continueAfterFailure = false
     }
 

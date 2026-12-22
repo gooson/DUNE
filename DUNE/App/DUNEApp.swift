@@ -580,7 +580,7 @@ struct DUNEApp: App {
                 await requestDeferredNotificationAuthorizationIfNeeded()
                 await recheckNightlyHRVIfReady()
                 if hasStartedRuntimeServices, canLoadHealthKitData {
-                    await CompetitionModel.shared.refreshIfParticipating()
+                    await CompetitionModel.shared.restoreConnection()
                 }
                 await CompetitionModel.shared.refreshReminders()
                 if !Self.isRunningXCTest || CheckInStore.isUITestFixture {
@@ -620,7 +620,7 @@ struct DUNEApp: App {
             widgetLinkSignal: widgetLinkSignal,
             hasFailedHealthKitAuthorization: hasFailedHealthKitAuthorizationThisLaunch
         )
-        .environment(\.requestWorkoutHealthAccess, workoutHealthAccessRequest)
+        .environment(\.requestWorkoutHealthAccess, workoutHealthAccessRequest(for: appRuntime))
         .id(appRuntime.revision)
         .sheet(isPresented: $showConsentSheet) {
             CloudSyncConsentView(isPresented: $showConsentSheet)
@@ -741,12 +741,12 @@ struct DUNEApp: App {
         }
     }
 
-    private var workoutHealthAccessRequest: (@MainActor () async -> WorkoutHealthAccessResult)? {
+    private func workoutHealthAccessRequest(for runtime: AppRuntime) -> WorkoutHealthAccessAction? {
 #if DEBUG
         if Self.isRunningUITests,
            ProcessInfo.processInfo.arguments.contains("--ui-workout-health-offer") {
             guard !hasRequestedHealthKitAuthorization else { return nil }
-            return {
+            return WorkoutHealthAccessAction(runtimeID: runtime.revision, scenePhase: scenePhase) {
                 hasRequestedHealthKitAuthorization = true
                 return .completed(canSaveWorkouts: !ProcessInfo.processInfo.arguments.contains("--ui-deny-workout-write"))
             }
@@ -757,7 +757,9 @@ struct DUNEApp: App {
               !hasRequestedHealthKitAuthorization || hasPendingHealthKitRequest else {
             return nil
         }
-        return { await requestWorkoutHealthAccess() }
+        return WorkoutHealthAccessAction(runtimeID: runtime.revision, scenePhase: scenePhase) {
+            await requestWorkoutHealthAccess()
+        }
     }
 
     private var shouldRequestNotificationAuthorizationAutomatically: Bool {
@@ -905,7 +907,7 @@ struct DUNEApp: App {
             WatchSessionManager.shared.publishCompetitionSnapshot(.init(generatedAt: now, record: record))
         }
         if canLoadHealthKitData {
-            Task { await CompetitionModel.shared.refreshIfParticipating() }
+            Task { await CompetitionModel.shared.restoreConnection() }
         }
 
         // Request bulk sync of recent Watch workouts that may not have synced via CloudKit

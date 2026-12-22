@@ -527,7 +527,7 @@ struct WorkoutRouteRecorderTests {
         var job: WorkoutRouteSaveJob? = WorkoutRouteSaveJob(points: try routeSegments(), writer: writer) {
             completions += 1
         }
-        weak var weakJob = job
+        weak let weakJob = job
         job?.start(timeout: 0.01)
         let deadline = Date().addingTimeInterval(1)
         while completions == 0, Date() < deadline { try await Task.sleep(for: .milliseconds(5)) }

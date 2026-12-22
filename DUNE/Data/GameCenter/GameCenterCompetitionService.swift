@@ -16,12 +16,62 @@ final class GameCenterCompetitionService: CompetitionClient {
 
     private var publishingEnabled: Bool { Self.productionPublishingEnabled }
 
+    typealias AuthenticationHandler = @MainActor (UIViewController?, Error?) -> Void
+
+    private let playerProvider: () -> CompetitionPlayer?
+    private let setAuthenticationHandler: (AuthenticationHandler?) -> Void
+    private let presenterProvider: () -> UIViewController?
+    private let canAuthenticate: () -> Bool
+    private let initialTimeout: Duration
     private weak var authenticationController: UIViewController?
+    private var pendingController: UIViewController?
     private var authentication: CheckedContinuation<Void, Error>?
     private var attempt: UUID?
+    private var handlerID: UUID?
+    private var needsNewHandler = false
+    private var interactive = false
+    private var timeout: Task<Void, Never>?
     var onPlayerChange: (() -> Void)?
 
-    var player: CompetitionPlayer? {
+    convenience init() {
+        self.init(
+            playerProvider: { Self.currentPlayer },
+            setAuthenticationHandler: { handler in
+                if let handler {
+                    GKLocalPlayer.local.authenticateHandler = { controller, error in
+                        Task { @MainActor in handler(controller, error) }
+                    }
+                } else {
+                    GKLocalPlayer.local.authenticateHandler = nil
+                }
+            },
+            presenterProvider: { Self.presenter },
+            canAuthenticate: {
+                let process = ProcessInfo.processInfo
+                return !process.arguments.contains("--uitesting")
+                    && !process.arguments.contains("--healthkit-permission-uitest")
+                    && process.environment["XCTestConfigurationFilePath"] == nil
+            }
+        )
+    }
+
+    init(
+        playerProvider: @escaping () -> CompetitionPlayer?,
+        setAuthenticationHandler: @escaping (AuthenticationHandler?) -> Void,
+        presenterProvider: @escaping () -> UIViewController?,
+        canAuthenticate: @escaping () -> Bool,
+        initialTimeout: Duration = .seconds(15)
+    ) {
+        self.playerProvider = playerProvider
+        self.setAuthenticationHandler = setAuthenticationHandler
+        self.presenterProvider = presenterProvider
+        self.canAuthenticate = canAuthenticate
+        self.initialTimeout = initialTimeout
+    }
+
+    var player: CompetitionPlayer? { playerProvider() }
+
+    private static var currentPlayer: CompetitionPlayer? {
         let local = GKLocalPlayer.local
         guard local.isAuthenticated, local.scopedIDsArePersistent(), !local.gamePlayerID.isEmpty else { return nil }
         // An opaque local key associates consent with this account without recording the player ID.
@@ -30,51 +80,100 @@ final class GameCenterCompetitionService: CompetitionClient {
     }
 
     func authenticate(interactive: Bool) async throws {
-        let process = ProcessInfo.processInfo
-        guard !process.arguments.contains("--uitesting"),
-              !process.arguments.contains("--healthkit-permission-uitest"),
-              process.environment["XCTestConfigurationFilePath"] == nil,
-              authentication == nil else { throw CompetitionError.unavailable }
+        guard canAuthenticate(), attempt == nil else { throw CompetitionError.unavailable }
+        try Task.checkCancellation()
+        // An initialized, currently authenticated player already has a live GameKit session.
+        if handlerID != nil, player != nil { return }
         let token = UUID()
         attempt = token
-        let timeout = Task { @MainActor [weak self] in
-            try await Task.sleep(for: .seconds(interactive ? 120 : 15))
-            guard let self, attempt == token, authentication != nil else { return }
-            disconnect()
-        }
-        defer { timeout.cancel() }
+        self.interactive = interactive
         try await withTaskCancellationHandler {
-            try Task.checkCancellation()
             try await withCheckedThrowingContinuation { continuation in
                 authentication = continuation
-                GKLocalPlayer.local.authenticateHandler = { [weak self] controller, error in
-                    Task { @MainActor [weak self] in
-                        guard let self, attempt == token else { return }
-                        guard authentication != nil else {
-                            onPlayerChange?()
-                            return
-                        }
-                        if interactive, let controller, let presenter = Self.presenter {
-                            authenticationController = controller
-                            presenter.present(controller, animated: true)
-                            return
-                        }
-                        authenticationController = nil
-                        let result = authentication
-                        authentication = nil
-                        if controller == nil, error == nil, player != nil {
-                            result?.resume()
-                        } else {
-                            result?.resume(throwing: CompetitionError.unavailable)
-                        }
-                    }
+                armTimeout(initialTimeout, token: token)
+                if let pendingController {
+                    handleAuthentication(controller: pendingController)
+                } else if handlerID == nil || needsNewHandler {
+                    installHandler()
+                    if attempt == token, player != nil { finish(.success(())) }
                 }
             }
         } onCancel: {
             Task { @MainActor [weak self] in
-                if self?.attempt == token { self?.disconnect() }
+                if self?.attempt == token { self?.abandonAttempt(CancellationError()) }
             }
         }
+    }
+
+    private func installHandler() {
+        let id = UUID()
+        handlerID = id
+        needsNewHandler = false
+        setAuthenticationHandler { [weak self] controller, _ in
+            guard let self, handlerID == id else { return }
+            handleAuthentication(controller: controller)
+        }
+    }
+
+    private func handleAuthentication(controller: UIViewController?) {
+        if let controller {
+            if authenticationController != nil { return }
+            pendingController = controller
+            if let token = attempt {
+                if interactive, let presenter = presenterProvider() {
+                    authenticationController = controller
+                    armTimeout(initialTimeout, token: token)
+                    presenter.present(controller, animated: true) { [weak self, weak controller] in
+                        guard let self, let controller, attempt == token,
+                              authenticationController === controller else { return }
+                        guard controller.presentingViewController != nil else {
+                            authenticationController = nil
+                            finish(.failure(CompetitionError.unavailable))
+                            return
+                        }
+                        pendingController = nil
+                        // Extend the wait only after UIKit confirms the sign-in sheet.
+                        armTimeout(.seconds(120), token: token)
+                    }
+                } else {
+                    finish(.failure(CompetitionError.unavailable))
+                }
+            }
+        } else {
+            pendingController = nil
+            authenticationController = nil
+            needsNewHandler = player == nil
+            finish(needsNewHandler ? .failure(CompetitionError.unavailable) : .success(()))
+        }
+        onPlayerChange?()
+    }
+
+    private func armTimeout(_ duration: Duration, token: UUID) {
+        timeout?.cancel()
+        timeout = Task { @MainActor [weak self] in
+            do { try await Task.sleep(for: duration) } catch { return }
+            guard let self, attempt == token else { return }
+            abandonAttempt(CompetitionError.unavailable)
+        }
+    }
+
+    private func abandonAttempt(_ error: Error) {
+        if let controller = authenticationController, controller.presentingViewController != nil {
+            pendingController = nil
+            controller.dismiss(animated: true)
+        }
+        authenticationController = nil
+        needsNewHandler = pendingController == nil
+        finish(.failure(error))
+    }
+
+    private func finish(_ result: Result<Void, Error>) {
+        let continuation = authentication
+        authentication = nil
+        attempt = nil
+        timeout?.cancel()
+        timeout = nil
+        continuation?.resume(with: result)
     }
 
     private static var presenter: UIViewController? {
@@ -83,17 +182,18 @@ final class GameCenterCompetitionService: CompetitionClient {
             .first { $0.activationState == .foregroundActive && $0.keyWindow != nil }
         var host = scene?.keyWindow?.rootViewController
         while let presented = host?.presentedViewController { host = presented }
-        return host?.isBeingDismissed == false ? host : nil
+        guard let host, host.viewIfLoaded?.window != nil,
+              !host.isBeingDismissed, !host.isBeingPresented else { return nil }
+        return host
     }
 
     func disconnect() {
-        guard attempt != nil else { return }
-        attempt = nil
-        GKLocalPlayer.local.authenticateHandler = nil
-        authenticationController?.dismiss(animated: true)
-        authenticationController = nil
-        authentication?.resume(throwing: CancellationError())
-        authentication = nil
+        if handlerID != nil {
+            handlerID = nil
+            setAuthenticationHandler(nil)
+        }
+        pendingController = nil
+        abandonAttempt(CancellationError())
     }
 
     func isOffline(_ error: Error) -> Bool {

@@ -4,13 +4,13 @@
 final class BriefingCheckInUITests: SeededUITestBaseCase {
     override var initialTabSelectionArgument: String? { "today" }
 
-    override func setUpWithError() throws {
+    override func setUp() async throws {
 #if !targetEnvironment(simulator)
         guard ProcessInfo.processInfo.environment["DUNE_BRIEFING_PHYSICAL_QA"] == "1" else {
             throw XCTSkip("Physical tests require the isolated briefing QA application.")
         }
 #endif
-        try super.setUpWithError()
+        try await super.setUp()
     }
 
     override func launchApp(with configuration: LaunchConfiguration? = nil) {

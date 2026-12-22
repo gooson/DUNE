@@ -474,6 +474,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.raftel.dailve.watch.tests
         GENERATE_INFOPLIST_FILE: true
+        # Test bundles declare no App Intents.
+        LM_SKIP_METADATA_EXTRACTION: YES
     dependencies:
       - target: DUNEWatch
 
@@ -486,6 +488,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.raftel.dailve.uitests
         GENERATE_INFOPLIST_FILE: true
+        # UI runner bundles declare no App Intents.
+        LM_SKIP_METADATA_EXTRACTION: YES
         TEST_TARGET_NAME: DUNE
     dependencies:
       - target: DUNE
@@ -499,6 +503,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.raftel.dailve.watch.uitests
         GENERATE_INFOPLIST_FILE: true
+        # UI runner bundles declare no App Intents.
+        LM_SKIP_METADATA_EXTRACTION: YES
         TEST_TARGET_NAME: DUNEWatch
     dependencies:
       - target: DUNEWatch

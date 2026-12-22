@@ -4,7 +4,8 @@
 /// Each fixture provides only the preceding qualifying days; the UI contributes the final day.
 @MainActor
 final class AppStoreRatingUITests: SeededUITestBaseCase {
-    override func setUpWithError() throws {
+    @MainActor
+    override func setUp() async throws {
         // The isolated fixture for each route is supplied before its first launch.
         continueAfterFailure = false
     }

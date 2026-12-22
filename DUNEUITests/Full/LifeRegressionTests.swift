@@ -13,8 +13,9 @@ final class LifeRegressionTests: SeededUITestBaseCase {
         ]
     }
 
-    override func setUpWithError() throws {
-        try super.setUpWithError()
+    @MainActor
+    override func setUp() async throws {
+        try await super.setUp()
     }
 
     func testDesertHeroKeepsTodayReachableWithoutChecklistCTA() throws {

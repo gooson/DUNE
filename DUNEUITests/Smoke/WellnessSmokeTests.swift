@@ -36,8 +36,9 @@ final class WellnessFirstLaunchSmokeTests: XCTestCase {
 /// Verifies key UI elements exist and the screen renders without crashing.
 @MainActor
 final class WellnessSmokeTests: UITestBaseCase {
-    override func setUpWithError() throws {
-        try super.setUpWithError()
+    @MainActor
+    override func setUp() async throws {
+        try await super.setUp()
         navigateToWellness()
     }
 
@@ -196,8 +197,9 @@ final class WellnessSeededSmokeTests: SeededUITestBaseCase {
         ]
     }
 
-    override func setUpWithError() throws {
-        try super.setUpWithError()
+    @MainActor
+    override func setUp() async throws {
+        try await super.setUp()
         navigateToWellness()
     }
 

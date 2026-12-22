@@ -3,7 +3,7 @@ import Foundation
 import OSLog
 
 @MainActor
-final class AVRunningVoiceSpeaker: NSObject, @preconcurrency AVSpeechSynthesizerDelegate, @preconcurrency AVAudioPlayerDelegate {
+final class AVRunningVoiceSpeaker: NSObject, @preconcurrency AVSpeechSynthesizerDelegate, AVAudioPlayerDelegate {
     private static let logger = Logger(subsystem: "com.raftel.dailve", category: "RunningVoiceFeedback")
     private let synthesizer = AVSpeechSynthesizer()
     private var onFinish: (@MainActor () -> Void)?
@@ -31,8 +31,8 @@ final class AVRunningVoiceSpeaker: NSObject, @preconcurrency AVSpeechSynthesizer
         )
         #endif
         NotificationCenter.default.addObserver(
-            self, selector: #selector(audioSessionWasInterrupted(_:)),
-            name: AVAudioSession.interruptionNotification, object: AVAudioSession.sharedInstance()
+            self, selector: #selector(audioSessionDidBecomeInactive(_:)),
+            name: AVAudioSession.didBecomeInactiveNotification, object: AVAudioSession.sharedInstance()
         )
     }
 
@@ -196,13 +196,14 @@ final class AVRunningVoiceSpeaker: NSObject, @preconcurrency AVSpeechSynthesizer
         stop(notifyCompletion: true)
     }
 
-    @objc private nonisolated func audioSessionWasInterrupted(_ notification: Notification) {
-        guard let type = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
-              type == AVAudioSession.InterruptionType.began.rawValue else { return }
+    @objc private nonisolated func audioSessionDidBecomeInactive(_ notification: Notification) {
+        guard let context = notification.userInfo?[AVAudioSession.deactivationContextKey] as? AVAudioSession.DeactivationContext,
+              context.source == .system else { return }
         let interruptedAt = ContinuousClock.now
         Task { @MainActor [weak self] in
             guard let self, let startedAt = self.playbackStartedAt,
                   startedAt <= interruptedAt else { return }
+            self.isSessionActive = false
             self.stop(notifyCompletion: true)
         }
     }

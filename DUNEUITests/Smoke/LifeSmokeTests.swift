@@ -6,8 +6,9 @@
 final class LifeSmokeTests: UITestBaseCase {
     override var initialTabSelectionArgument: String? { "life" }
 
-    override func setUpWithError() throws {
-        try super.setUpWithError()
+    @MainActor
+    override func setUp() async throws {
+        try await super.setUp()
     }
 
     // MARK: - Elements
@@ -145,8 +146,9 @@ final class LifeSmokeTests: UITestBaseCase {
 final class LifeSeededSmokeTests: SeededUITestBaseCase {
     override var initialTabSelectionArgument: String? { "life" }
 
-    override func setUpWithError() throws {
-        try super.setUpWithError()
+    @MainActor
+    override func setUp() async throws {
+        try await super.setUp()
     }
 
     func testHeroProgressExists() throws {
@@ -318,7 +320,6 @@ final class LifeSeededSmokeTests: SeededUITestBaseCase {
             app.openLifeHabitActions(named: archivedHabitName, maxSwipes: 8),
             "Habit actions should open from the seeded habit row"
         )
-        let actionsButton = app.descendants(matching: .any)[AXID.lifeHabitActions(archivedHabitName)].firstMatch
 
         let archiveButton = app.descendants(matching: .any)[AXID.lifeHabitActionArchive].firstMatch
         XCTAssertTrue(archiveButton.waitForExistence(timeout: 3), "Archive action should appear in the habit actions menu")

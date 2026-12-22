@@ -19,8 +19,9 @@ final class HealthKitPermissionUITests: XCTestCase {
         return env || args.contains("--run-healthkit-permission-uitest")
     }
 
-    override func setUpWithError() throws {
-        try super.setUpWithError()
+    @MainActor
+    override func setUp() async throws {
+        try await super.setUp()
         guard Self.shouldRunManualPermissionFlow else {
             throw XCTSkip("Manual-only test. Set \(Self.manualRunEnvKey)=1 to run.")
         }

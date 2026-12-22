@@ -13,8 +13,9 @@ final class WellnessRegressionTests: SeededUITestBaseCase {
         ]
     }
 
-    override func setUpWithError() throws {
-        try super.setUpWithError()
+    @MainActor
+    override func setUp() async throws {
+        try await super.setUp()
         navigateToWellness()
     }
 
@@ -1161,9 +1162,10 @@ final class PostureVisualAuditTests: SeededUITestBaseCase {
         ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "--ui-visual-posture-fixtures"]
     }
 
-    override func setUpWithError() throws {
+    @MainActor
+    override func setUp() async throws {
         guard VisualAudit.isEnabled else { throw XCTSkip("Opt-in visual audit only") }
-        try super.setUpWithError()
+        try await super.setUp()
     }
 
     func testPostureHistoryAndDetail() throws {

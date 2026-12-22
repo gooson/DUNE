@@ -36,8 +36,8 @@ enum FormCoachUITestFixture {
             let linked = try fixtureWorkout(in: context)
             let duration = 12.8
             let size = CGSize(width: 960, height: 384)
-            try store.save(report: makeReport(id: priorID, score: 72, offset: -3600), videoURL: nil, recordID: nil, setID: nil)
-            try store.save(report: makeReport(id: currentID, score: 84, offset: 0, duration: duration, imageSize: size), videoURL: video, recordID: linked.id, setID: linked.completedSets.first?.id)
+            _ = try store.save(report: makeReport(id: priorID, score: 72, offset: -3600), videoURL: nil, recordID: nil, setID: nil)
+            _ = try store.save(report: makeReport(id: currentID, score: 84, offset: 0, duration: duration, imageSize: size), videoURL: video, recordID: linked.id, setID: linked.completedSets.first?.id)
         } catch {
             assertionFailure("Failed to seed form coach fixture: \(error)")
         }
