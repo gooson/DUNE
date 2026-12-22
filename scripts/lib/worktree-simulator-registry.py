@@ -140,11 +140,33 @@ def run_simctl(*args: str, capture_output: bool = False) -> subprocess.Completed
                           pass_fds=tuple(inherited))
 
 
+def parse_device_inventory(data: object) -> dict[str, dict]:
+    if not isinstance(data, dict) or not isinstance(data.get("devices"), dict):
+        raise ValueError("simctl devices response must contain a devices object")
+
+    inventory = {}
+    for entries in data["devices"].values():
+        if not isinstance(entries, list):
+            raise ValueError("simctl runtime devices must be an array")
+        for device in entries:
+            if not isinstance(device, dict):
+                raise ValueError("simctl device must be an object")
+            udid = device.get("udid")
+            if not isinstance(udid, str) or not UDID.fullmatch(udid):
+                raise ValueError("simctl device must have a valid UDID")
+            if (not isinstance(device.get("name"), str) or not device["name"]
+                    or not isinstance(device.get("state"), str) or not device["state"]):
+                raise ValueError("simctl device must have a name and state")
+            key = udid.upper()
+            if key in inventory:
+                raise ValueError(f"duplicate simctl device UDID: {key}")
+            inventory[key] = device
+    return inventory
+
+
 def devices() -> dict[str, dict]:
     result = run_simctl("list", "devices", "-j", capture_output=True)
-    data = json.loads(result.stdout)
-    return {device["udid"]: device
-            for runtime in data["devices"].values() for device in runtime}
+    return parse_device_inventory(json.loads(result.stdout))
 
 
 def record(root: Path, udid: str, name: str, preexisting: set[str]) -> None:
@@ -154,7 +176,7 @@ def record(root: Path, udid: str, name: str, preexisting: set[str]) -> None:
     if udid.upper() in {existing.upper() for existing in preexisting}:
         raise ValueError("cloned simulator existed before clone")
     with registry_lock(root):
-        existing = devices().get(udid)
+        existing = devices().get(udid.upper())
         if existing is None or existing.get("name") != name:
             raise ValueError("new simulator identity does not match simctl")
         records = read_registry(root)
@@ -181,7 +203,7 @@ def rollback_safe(root: Path, udid: str, name: str, preexisting: set[str]) -> bo
         return False
     if udid.upper() in {existing.upper() for existing in preexisting}:
         return False
-    return devices().get(udid, {}).get("name") == name
+    return devices().get(udid.upper(), {}).get("name") == name
 
 
 def reconcile_clone(root: Path, name: str, preexisting: set[str]) -> int:
@@ -245,7 +267,7 @@ def _cleanup(root: Path, target_name: str | None = None) -> int:
                     or not isinstance(name, str) or not UDID.fullmatch(udid)
                     or not name.endswith(worktree_suffix(root))):
                 raise ValueError("invalid orphan marker")
-            if udid in snapshot:
+            if udid.upper() in snapshot:
                 print(f"Manual cleanup required for untracked clone: {name} [{udid}]",
                       file=sys.stderr)
                 unresolved_orphans += 1
@@ -270,7 +292,7 @@ def _cleanup(root: Path, target_name: str | None = None) -> int:
             selected_remaining += 1
             continue
         try:
-            current = snapshot.get(udid)
+            current = snapshot.get(udid.upper())
             if current is None:
                 print(f"Already absent: {name} [{udid}]")
                 continue
@@ -282,15 +304,15 @@ def _cleanup(root: Path, target_name: str | None = None) -> int:
             if current.get("state") != "Shutdown":
                 run_simctl("shutdown", udid)
                 for _ in range(10):
-                    if devices().get(udid, {}).get("state") == "Shutdown":
+                    if devices().get(udid.upper(), {}).get("state") == "Shutdown":
                         break
                     time.sleep(1)
                 else:
                     raise RuntimeError("shutdown was not confirmed")
             run_simctl("delete", udid)
-            if udid in devices():
+            if udid.upper() in devices():
                 raise RuntimeError("simulator still exists after delete")
-            snapshot.pop(udid, None)
+            snapshot.pop(udid.upper(), None)
             print(f"Deleted: {name} [{udid}]")
             deleted += 1
         except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired, ValueError, KeyError,
@@ -318,25 +340,22 @@ def main() -> int:
     try:
         if operation == "record" and len(sys.argv) == 6:
             baseline = json.loads(Path(sys.argv[5]).read_text())
-            preexisting = {device["udid"] for runtime in baseline["devices"].values()
-                           for device in runtime}
+            preexisting = set(parse_device_inventory(baseline))
             record(root, sys.argv[3], sys.argv[4], preexisting)
             return 0
         if operation == "reconcile-clone" and len(sys.argv) == 5:
             baseline = json.loads(Path(sys.argv[4]).read_text())
-            preexisting = {device["udid"] for runtime in baseline["devices"].values()
-                           for device in runtime}
+            preexisting = set(parse_device_inventory(baseline))
             return reconcile_clone(root, sys.argv[3], preexisting)
         if operation == "cleanup" and len(sys.argv) == 3:
             return cleanup(root)
         if operation == "cleanup-name" and len(sys.argv) == 4:
             return cleanup(root, sys.argv[3])
         if operation == "absent" and len(sys.argv) == 4 and UDID.fullmatch(sys.argv[3]):
-            return 0 if sys.argv[3] not in devices() else 1
+            return 0 if sys.argv[3].upper() not in devices() else 1
         if operation == "rollback-safe" and len(sys.argv) == 6:
             baseline = json.loads(Path(sys.argv[5]).read_text())
-            preexisting = {device["udid"] for runtime in baseline["devices"].values()
-                           for device in runtime}
+            preexisting = set(parse_device_inventory(baseline))
             return 0 if rollback_safe(root, sys.argv[3], sys.argv[4], preexisting) else 1
         if operation == "mark-orphan" and len(sys.argv) == 5:
             mark_orphan(root, sys.argv[3], sys.argv[4])
