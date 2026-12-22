@@ -16,6 +16,9 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
             arguments += ["--competition-fixture", "--competition-connected", "--ui-delay-workout-badge-restore",
                           "--ui-test-theme", "redBreath", "--ui-test-style", "dark"]
         }
+        if name.contains("testGrandCollectionMultiplePages") {
+            arguments.append("--ui-grand-badge-pages")
+        }
         return arguments
     }
 
@@ -68,6 +71,96 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
                       "Share close action remains visible while scrolling options")
         close.tap()
         XCTAssertTrue(item("share-image-sheet").waitForNonExistence(timeout: 5))
+    }
+
+    private func openGrandCollectionShare() {
+        navigateToLife()
+        openCollection(from: "life-seasonal-missions")
+        tap("badge-collection-share")
+        XCTAssertTrue(item("share-image-preview").waitForExistence(timeout: 15))
+        XCTAssertTrue(item("share-image-badge-style").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Celestial Crown"].firstMatch.isSelected)
+        XCTAssertTrue(app.buttons["Feed 4:5"].firstMatch.isSelected)
+        XCTAssertEqual(app.switches["share-image-date"].firstMatch.value as? String, "1")
+        XCTAssertEqual(app.switches["share-image-qr"].firstMatch.value as? String, "1")
+    }
+
+    private func selectGrandShareSegment(_ label: String, in identifier: String) {
+        let scroll = app.scrollViews["share-image-sheet"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible(identifier, in: scroll), identifier)
+        let segment = app.buttons[label].firstMatch
+        XCTAssertTrue(segment.waitForExistence(timeout: 5) && segment.isHittable, label)
+        segment.tap()
+        XCTAssertTrue(segment.isSelected, label)
+        XCTAssertTrue(item("share-image-preview").waitForExistence(timeout: 15))
+    }
+
+    private func setGrandShareSwitch(_ identifier: String, to value: String) {
+        let toggle = app.switches[identifier].firstMatch
+        let scroll = app.scrollViews["share-image-sheet"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible(identifier, in: scroll), identifier)
+        XCTAssertNotEqual(toggle.value as? String, value)
+        toggle.tap()
+        XCTAssertEqual(toggle.value as? String, value)
+        XCTAssertTrue(item("share-image-preview").waitForExistence(timeout: 15))
+    }
+
+    private func captureGrandPoster(named name: String, enlarged: Bool = false, originalSize: Bool = false) -> Data {
+        let preview = item("share-image-preview")
+        let scroll = app.scrollViews["share-image-sheet"].firstMatch
+        XCTAssertTrue(preview.waitForExistence(timeout: 15))
+        XCTAssertTrue(app.revealFullyVisible("share-image-preview", in: scroll))
+        XCTAssertTrue(item("share-image-send").waitForExistence(timeout: 5))
+        addScreenshotAttachment(named: name)
+        let renderedPreview = preview.screenshot().pngRepresentation
+        guard enlarged else { return renderedPreview }
+
+        preview.tap()
+        let image = item("share-poster-enlarged-image")
+        let close = app.buttons["share-poster-enlarged-close"].firstMatch
+        XCTAssertTrue(image.waitForExistence(timeout: 5))
+        XCTAssertTrue(close.waitForExistence(timeout: 5) && close.isHittable)
+        addScreenshotAttachment(named: "\(name)-enlarged")
+        if originalSize {
+            let sizeButton = app.buttons["share-poster-original-size"].firstMatch
+            XCTAssertTrue(sizeButton.waitForExistence(timeout: 5) && sizeButton.isHittable)
+            XCTAssertEqual(sizeButton.label, "Original size")
+            sizeButton.tap()
+            XCTAssertEqual(sizeButton.label, "Fit to screen")
+            XCTAssertTrue(image.waitForExistence(timeout: 5))
+            addScreenshotAttachment(named: "\(name)-original-size")
+            sizeButton.tap()
+            XCTAssertEqual(sizeButton.label, "Original size")
+            XCTAssertTrue(image.waitForExistence(timeout: 5))
+        }
+        close.tap()
+        XCTAssertTrue(image.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(item("share-image-preview").waitForExistence(timeout: 5))
+        return renderedPreview
+    }
+
+    private func openAndCancelSystemShare(named name: String) {
+        tap("share-image-send", maxSwipes: 6)
+        let shareSheet = item("ActivityListView")
+        XCTAssertTrue(shareSheet.waitForExistence(timeout: 20))
+        addScreenshotAttachment(named: name)
+        let dismiss = app.buttons["header.closeButton"].firstMatch
+        if dismiss.exists && dismiss.isHittable {
+            dismiss.tap()
+        } else {
+            let window = app.windows.firstMatch.frame
+            let popover = shareSheet.frame
+            let candidates = [CGPoint(x: window.midX, y: popover.minY - 24),
+                              CGPoint(x: popover.minX - 24, y: popover.midY),
+                              CGPoint(x: popover.maxX + 24, y: popover.midY)]
+            guard let point = candidates.first(where: {
+                window.insetBy(dx: 12, dy: 12).contains($0) && !popover.contains($0)
+            }) else { XCTFail("No safe cancellation point outside the share popover"); return }
+            app.coordinate(withNormalizedOffset: .zero)
+                .withOffset(CGVector(dx: point.x - window.minX, dy: point.y - window.minY)).tap()
+        }
+        XCTAssertTrue(shareSheet.waitForNonExistence(timeout: 8))
+        XCTAssertTrue(item("share-image-preview").waitForExistence(timeout: 5))
     }
 
     func testLifeCollectionDefaultWorkoutFiltersAndDetail() {
@@ -273,26 +366,7 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         app.buttons["Feed 4:5"].firstMatch.tap()
         assertSharePreview(named: "badge-current-running-share-feed-qr")
 
-        tap("share-image-send", maxSwipes: 6)
-        let shareSheet = item("ActivityListView")
-        XCTAssertTrue(shareSheet.waitForExistence(timeout: 20))
-        addScreenshotAttachment(named: "badge-current-running-system-share")
-        let dismiss = app.buttons["header.closeButton"].firstMatch
-        if dismiss.exists && dismiss.isHittable {
-            dismiss.tap()
-        } else {
-            let window = app.windows.firstMatch.frame
-            let popover = shareSheet.frame
-            let candidates = [CGPoint(x: window.midX, y: popover.minY - 24),
-                              CGPoint(x: popover.minX - 24, y: popover.midY),
-                              CGPoint(x: popover.maxX + 24, y: popover.midY)]
-            guard let point = candidates.first(where: {
-                window.insetBy(dx: 12, dy: 12).contains($0) && !popover.contains($0)
-            }) else { XCTFail("No safe cancellation point outside the share popover"); return }
-            app.coordinate(withNormalizedOffset: .zero)
-                .withOffset(CGVector(dx: point.x - window.minX, dy: point.y - window.minY)).tap()
-        }
-        XCTAssertTrue(shareSheet.waitForNonExistence(timeout: 8))
+        openAndCancelSystemShare(named: "badge-current-running-system-share")
         closeSharePreview()
     }
 
@@ -407,6 +481,119 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         qr.tap()
         XCTAssertEqual(qr.value as? String, "0")
         assertSharePreview(named: "badge-collection-qr-off")
+        closeSharePreview()
+    }
+
+    func testGrandCollectionCrownShareFormatsAndDate() {
+        openGrandCollectionShare()
+
+        selectGrandShareSegment("Light appearance", in: "share-image-appearance")
+        selectGrandShareSegment("Classic", in: "share-image-badge-style")
+        let classic = captureGrandPoster(named: "L26-grand-classic-feed")
+        selectGrandShareSegment("Celestial Crown", in: "share-image-badge-style")
+        let crownFeed = captureGrandPoster(named: "L26-grand-crown-feed", enlarged: true)
+        XCTAssertNotEqual(crownFeed, classic, "Changing the collection style must refresh the poster")
+
+        selectGrandShareSegment("Story 9:16", in: "share-image-format")
+        let crownStory = captureGrandPoster(named: "L26-grand-crown-story", enlarged: true, originalSize: true)
+        XCTAssertNotEqual(crownStory, crownFeed, "Story must render a different poster from Feed")
+
+        setGrandShareSwitch("share-image-date", to: "0")
+        addScreenshotAttachment(named: "L26-grand-crown-date-off-controls")
+        let crownWithoutDate = captureGrandPoster(named: "L26-grand-crown-story-date-off")
+        XCTAssertNotEqual(crownWithoutDate, crownStory, "Removing the date must refresh the poster")
+        setGrandShareSwitch("share-image-date", to: "1")
+        addScreenshotAttachment(named: "L26-grand-crown-date-on-controls")
+        let crownWithDate = captureGrandPoster(named: "L26-grand-crown-story-date-on")
+        XCTAssertNotEqual(crownWithDate, crownWithoutDate, "Restoring the date must refresh the poster")
+        XCTAssertTrue(app.buttons["Celestial Crown"].firstMatch.isSelected)
+        XCTAssertTrue(app.buttons["Story 9:16"].firstMatch.isSelected)
+        XCTAssertEqual(app.switches["share-image-qr"].firstMatch.value as? String, "1")
+
+        selectGrandShareSegment("Feed 4:5", in: "share-image-format")
+        openAndCancelSystemShare(named: "L26-grand-crown-system-share")
+        closeSharePreview()
+        XCTAssertTrue(item("badge-collection-scope-all").isSelected)
+    }
+
+    func testGrandCollectionHallShareAppearanceAndQRCode() {
+        openGrandCollectionShare()
+
+        selectGrandShareSegment("Hall of Honor", in: "share-image-badge-style")
+        selectGrandShareSegment("Light appearance", in: "share-image-appearance")
+        let hallFeed = captureGrandPoster(named: "L26-grand-hall-feed", enlarged: true)
+
+        selectGrandShareSegment("Story 9:16", in: "share-image-format")
+        let hallStory = captureGrandPoster(named: "L26-grand-hall-story", enlarged: true)
+        XCTAssertNotEqual(hallStory, hallFeed, "Story must render a different poster from Feed")
+        selectGrandShareSegment("Dark appearance", in: "share-image-appearance")
+        let hallDark = captureGrandPoster(named: "L26-grand-hall-story-dark")
+        XCTAssertNotEqual(hallDark, hallStory, "Dark appearance must refresh the poster")
+
+        let scroll = app.scrollViews["share-image-sheet"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible("share-image-theme", in: scroll))
+        item("share-image-theme").tap()
+        let ocean = app.buttons["Ocean Cool"].firstMatch
+        XCTAssertTrue(ocean.waitForExistence(timeout: 5) && ocean.isHittable)
+        ocean.tap()
+        let oceanDark = captureGrandPoster(named: "L26-grand-hall-story-ocean-dark")
+        XCTAssertNotEqual(oceanDark, hallDark, "Changing the theme must refresh the poster")
+
+        setGrandShareSwitch("share-image-qr", to: "0")
+        addScreenshotAttachment(named: "L26-grand-hall-qr-off-controls")
+        let hallWithoutQR = captureGrandPoster(named: "L26-grand-hall-story-qr-off")
+        XCTAssertNotEqual(hallWithoutQR, oceanDark, "Removing the QR must refresh the poster")
+        setGrandShareSwitch("share-image-qr", to: "1")
+        addScreenshotAttachment(named: "L26-grand-hall-qr-on-controls")
+        let hallWithQR = captureGrandPoster(named: "L26-grand-hall-story-qr-on")
+        XCTAssertNotEqual(hallWithQR, hallWithoutQR, "Restoring the QR must refresh the poster")
+        XCTAssertTrue(app.buttons["Hall of Honor"].firstMatch.isSelected)
+        XCTAssertTrue(app.buttons["Story 9:16"].firstMatch.isSelected)
+        XCTAssertTrue(app.buttons["Dark appearance"].firstMatch.isSelected)
+        XCTAssertEqual(app.switches["share-image-date"].firstMatch.value as? String, "1")
+
+        openAndCancelSystemShare(named: "L26-grand-hall-system-share")
+        closeSharePreview()
+        XCTAssertTrue(item("badge-collection-scope-all").isSelected)
+    }
+
+    func testGrandCollectionMultiplePages() {
+        navigateToLife()
+        openCollection(from: "life-seasonal-missions")
+        let largeCollection = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", ".*[1-9][0-9]{2,} earned.*")).firstMatch
+        XCTAssertTrue(largeCollection.waitForExistence(timeout: 25), "Synthetic earned collection exceeds one page")
+        tap("badge-collection-share")
+        let page = item("share-image-page")
+        XCTAssertTrue(page.waitForExistence(timeout: 25))
+        XCTAssertTrue(page.label.hasPrefix("Page 1 of"))
+        let previous = app.buttons["share-image-previous-page"].firstMatch
+        let next = app.buttons["share-image-next-page"].firstMatch
+        XCTAssertFalse(previous.isEnabled)
+        XCTAssertTrue(next.isEnabled)
+        let first = captureGrandPoster(named: "L26-grand-multiple-first", enlarged: true)
+        tap("share-image-next-page", maxSwipes: 6)
+        XCTAssertTrue(page.waitForExistence(timeout: 15))
+        XCTAssertTrue(page.label.hasPrefix("Page 2 of"))
+        XCTAssertTrue(previous.isEnabled)
+        let second = captureGrandPoster(named: "L26-grand-multiple-second")
+        XCTAssertNotEqual(first, second)
+        tap("share-image-previous-page", maxSwipes: 6)
+        XCTAssertTrue(page.waitForExistence(timeout: 15))
+        XCTAssertTrue(page.label.hasPrefix("Page 1 of"))
+        tap("share-image-next-page", maxSwipes: 6)
+        XCTAssertTrue(page.waitForExistence(timeout: 15))
+        selectGrandShareSegment("Hall of Honor", in: "share-image-badge-style")
+        XCTAssertTrue(page.waitForExistence(timeout: 15))
+        XCTAssertTrue(page.label.hasPrefix("Page 1 of"))
+        _ = captureGrandPoster(named: "L26-grand-multiple-hall-first", enlarged: true)
+        tap("share-image-next-page", maxSwipes: 6)
+        XCTAssertTrue(page.waitForExistence(timeout: 15))
+        selectGrandShareSegment("Story 9:16", in: "share-image-format")
+        XCTAssertTrue(page.waitForExistence(timeout: 15))
+        XCTAssertTrue(page.label.hasPrefix("Page 2 of"))
+        _ = captureGrandPoster(named: "L26-grand-multiple-hall-story-second")
+        XCTAssertEqual(item("share-image-send").label, "Share All Images")
+        openAndCancelSystemShare(named: "L26-grand-multiple-system-share")
         closeSharePreview()
     }
 
