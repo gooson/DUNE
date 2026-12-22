@@ -35,6 +35,7 @@ python3 scripts/compare-session-windows.py --before .codex-checks/session-audit/
 ## 실행과 출력
 
 - 지침 크기 진단: `python3 scripts/codex-context.py inventory`. 본문 없이 파일 수·총 bytes·상위 10개만 출력한다. 필수 문서를 생략하는 도구가 아니며, bytes를 토큰 절감률로 환산하지 않는다.
+- 지침 원문 조회: `python3 scripts/codex-context.py instructions --index .codex/skill-compat.md`로 heading별 범위·크기를 확인한다. `python3 scripts/codex-context.py instructions '.codex/skill-compat.md::Core Rules' '.codex/skill-compat.md::/ship'`처럼 필요한 직속 heading 본문을 함께 읽는다. 하위 heading은 별도 선택하고 필수 skill 전체는 경로만 지정한다. 기본 출력은 16 KiB로 제한하며 필요하면 `--max-bytes`를 명시한다. 초과하면 원문을 부분 출력하지 않는다. 동일한 selector는 한 호출에서 병합한다.
 - 리뷰 입력 수집: `python3 scripts/codex-context.py snapshot --base main`. 실제 PR base를 사용한다. 시스템 임시 디렉터리의 manifest와 branch/staged/unstaged patch를 공유하고 본문 전체를 채팅에 재출력하지 않는다. `check <디렉터리>`가 실패하면 기존 snapshot으로 리뷰 완료를 선언하지 않는다. untracked 내용은 manifest의 경로에서 별도로 읽는다. 더 이상 사용하지 않는 snapshot 디렉터리는 작업 종료 시 정리할 수 있다.
 
 - 단계 인계: `python3 scripts/codex-context.py handoff <snapshot-directory> --phase <phase> --next-task <task> --evidence <검증 ID>`. 저장된 snapshot의 현재 상태를 다시 확인해 경로·fingerprint·증거 참조만 전달한다. 참조한 검증 ID의 성공과 범위는 기존 `codex-pipeline.py check`/phase 검증에서 별도로 확인한다.
@@ -105,7 +106,7 @@ python3 scripts/codex-pipeline.py report
 - 전문가 결과는 `phase <관점> passed --review-file <파일> --source agent --context <기준-diff> --scope <관점> --content-only`로 보존한다. 실제 검토 후 findings/미해결 항목이 있는 파일만 등록한다. 도구는 파일 무결성과 소스 최신성을 검사하며 내용의 승인 여부를 판단하지 않는다. open P1/P2가 있으면 passed로 등록하지 않는다.
 - `phase <이름> skipped --reason <근거>`는 정당한 면제 기록에만 사용한다. `report`/`status`에서 stale 증거는 재사용 불가다. 외부 상태·ignored 파일은 context와 별도 확인이 필요하다.
 - fingerprint는 안전을 위해 worktree 전체를 포함한다. `--scope`는 설명/일치 조건이며 의존성 추론이나 부분 hash 옵션이 아니다. 문서만 추가해도 기존 증거는 stale이 된다. 리뷰의 영향 밖 변경이라면 기존 findings와 이후 diff를 사람이/agent가 재확인한 근거 파일을 작성하고 해당 관점의 review 기록을 새로 등록한다. 이 절차는 기존 검토를 다시 전부 수행하라는 뜻이 아니며, 오래된 자동 테스트 receipt를 임의로 갱신하는 데 사용하지 않는다.
-- 문서를 실제 읽은 뒤 `doc remember`로 hash를 기록한다. `doc check`는 변경 유무만 확인하며 원문 이해를 증명하지 않는다. 내용이 컨텍스트에서 사라졌다면 다시 읽는다. 별도의 원문 복제본이나 자동 축약본을 source of truth로 만들지 않는다.
+- 문서 전체를 실제 읽은 뒤 `doc remember <경로>...`로 hash를 한 번에 기록한다. 같은 담당자의 컨텍스트에 내용이 남아 있을 때 `doc check <경로>...`로 재사용하며 변경·미등록 경로만 다시 읽는다. hash는 원문 이해를 증명하지 않는다. 다른 담당자나 compaction으로 내용이 사라졌다면 다시 읽는다. 별도의 원문 복제본이나 자동 축약본을 source of truth로 만들지 않는다.
 
 ## 병행 PR의 통합과 원격 조회
 

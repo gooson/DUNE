@@ -677,7 +677,7 @@ def main():
     item.add_argument("--timeout", type=float, default=1200)
     item = sub.add_parser("doc")
     item.add_argument("operation", choices=("remember", "check"))
-    item.add_argument("path")
+    item.add_argument("paths", nargs="+")
     raw = sys.argv[1:]
     if raw[:1] in (["run"], ["check"]):
         if "--" not in raw:
@@ -708,16 +708,29 @@ def main():
                 check_record(root, store, args.id, args.context, args.scope, args.command, args.content_only)
                 print(f"valid: {args.id}")
             elif args.action == "doc":
-                path = document_path(root, args.path)
-                state = store / f"doc-{key_for(str(path.relative_to(root)))}.json"
-                digest = CHECK.file_hash(path)
+                documents = {}
+                for value in args.paths:
+                    path = document_path(root, value)
+                    relative = str(path.relative_to(root))
+                    if relative not in documents:
+                        state = store / f"doc-{key_for(relative)}.json"
+                        documents[relative] = (state, CHECK.file_hash(path))
                 if args.operation == "remember":
-                    write_json(state, {"file": str(path.relative_to(root)), "hash": digest, "recorded": time.time()})
-                    print(f"document hash recorded: {args.path} {digest}")
-                elif read_json(state, {}).get("hash") != digest:
-                    raise ValueError("document changed or was not recorded")
+                    for relative, (state, digest) in documents.items():
+                        write_json(state, {"file": relative, "hash": digest, "recorded": time.time()})
+                    if len(documents) == 1:
+                        print(f"document hash recorded: {args.paths[0]} {next(iter(documents.values()))[1]}")
+                    else:
+                        print(f"document hashes recorded: {len(documents)}")
                 else:
-                    print(f"document hash current: {args.path}")
+                    stale = [relative for relative, (state, digest) in documents.items()
+                             if read_json(state, {}).get("hash") != digest]
+                    if stale:
+                        raise ValueError("document changed or was not recorded: " + ", ".join(stale))
+                    if len(documents) == 1:
+                        print(f"document hash current: {args.paths[0]}")
+                    else:
+                        print(f"document hashes current: {len(documents)}")
             elif args.action == "phase":
                 record = {"schema_version": 1, "worktree": str(root),
                           "phase": args.name, "status": args.status, "recorded": time.time()}

@@ -795,6 +795,24 @@ sys.exit(int(sys.argv[1]))
         self.assertNotEqual(self.cli("doc", "check", "input.txt").returncode, 0)
         self.assertEqual(json.loads(self.cli("report").stdout)["phases"][0]["status"], "stale")
 
+    def test_document_batch_deduplicates_and_reports_only_stale_paths(self):
+        recorded = self.cli("doc", "remember", "input.txt", "review.md", "input.txt")
+        self.assertEqual(recorded.returncode, 0, recorded.stderr)
+        self.assertIn("document hashes recorded: 2", recorded.stdout)
+        current = self.cli("doc", "check", "input.txt", "review.md")
+        self.assertEqual(current.returncode, 0, current.stderr)
+        self.assertIn("document hashes current: 2", current.stdout)
+        (self.root / "review.md").write_text("changed", encoding="utf-8")
+        stale = self.cli("doc", "check", "input.txt", "review.md")
+        self.assertNotEqual(stale.returncode, 0)
+        self.assertIn("review.md", stale.stderr)
+        self.assertNotIn("input.txt", stale.stderr)
+
+    def test_document_batch_validates_before_recording(self):
+        result = self.cli("doc", "remember", "input.txt", "missing.md")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotEqual(self.cli("doc", "check", "input.txt").returncode, 0)
+
     def test_phase_requires_valid_evidence_or_skip_reason(self):
         self.assertNotEqual(self.cli("phase", "Build", "passed", "--evidence", "missing").returncode, 0)
         self.assertNotEqual(self.cli("phase", "UI", "skipped").returncode, 0)
