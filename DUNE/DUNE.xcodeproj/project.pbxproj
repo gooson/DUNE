@@ -1424,6 +1424,7 @@
 		BCFFA18648C500FB776CB835 /* ExerciseIntelligenceCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6631712C71C1A743997DDD2B /* ExerciseIntelligenceCard.swift */; };
 		BD034093011D7A004F61F3AA /* WatchOutdoorElevationUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33205DC7507C67B57FB4E6CF /* WatchOutdoorElevationUITests.swift */; };
 		BD2FEB61549271B50E0E2768 /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3D2B94931917A328870CCC32 /* CoreLocation.framework */; };
+		BD47A7702CA61EF220EF5D39 /* LifeIntakeTrendView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F41A517CBC3F62000D5BCA4A /* LifeIntakeTrendView.swift */; };
 		BDC3418ADEAFC0C05E58EAD3 /* ConfirmDeleteRecordModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = C36B0B0AE5FD74696DED9783 /* ConfirmDeleteRecordModifier.swift */; };
 		BDCFDDF3D5C1F09827F589A6 /* CumulativeStressScore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1476EAA26BD1FF4B625DA34 /* CumulativeStressScore.swift */; };
 		BDE77829E5F4F16777F77D5B /* WorkoutSymbols.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6DDD816B89F22BC5771B10BB /* WorkoutSymbols.xcassets */; };
@@ -3545,6 +3546,7 @@
 		F340A9C6A809AB62D3D71558 /* AnalyzeWASOUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyzeWASOUseCaseTests.swift; sourceTree = "<group>"; };
 		F391CBC02911569DF383F9CA /* HabitComparison.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitComparison.swift; sourceTree = "<group>"; };
 		F40EB4E81DB71F266DF52565 /* ChartSelectionInteractionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartSelectionInteractionTests.swift; sourceTree = "<group>"; };
+		F41A517CBC3F62000D5BCA4A /* LifeIntakeTrendView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeIntakeTrendView.swift; sourceTree = "<group>"; };
 		F42FA08F3EBC0232355BD823 /* NotificationActivityDestinationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationActivityDestinationTests.swift; sourceTree = "<group>"; };
 		F43559878197F4AC8DFFC627 /* DUNEWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DUNEWidget.entitlements; sourceTree = "<group>"; };
 		F4396F05A555F0310A8668BD /* RecoveryOverviewSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecoveryOverviewSection.swift; sourceTree = "<group>"; };
@@ -3856,6 +3858,7 @@
 				69D69BC5EFF480ED2914F5B7 /* LifeHabitHeroView.swift */,
 				9A0E504FB42C920A0E3CF171 /* LifeHealthKitWorkouts.swift */,
 				222B8A794E0C0F0077277FE7 /* LifeIntakeSection.swift */,
+				F41A517CBC3F62000D5BCA4A /* LifeIntakeTrendView.swift */,
 				BB0C3868CE8D848784C16A41 /* LifeJournalSection.swift */,
 				A4597B477A6139CA218D2198 /* LifeQuickRecordSheet.swift */,
 				263AAAF83E0C648B7D04269D /* LifeRhythmCard.swift */,
@@ -6537,15 +6540,15 @@
 			projectRoot = "";
 			targets = (
 				A4ACD568A2B7000DFD7E7C13 /* DUNE */,
-				33EB1CBD3B8E788B5F401232 /* DUNEWatch */,
-				0600A218615647D94C382EB2 /* DUNEWatchWidget */,
-				7CA335C885340A207CEB2A3E /* DUNEWidget */,
 				F7CBC4C7F676358AC40B083E /* DUNETests */,
-				7B503DA239023223B8865093 /* DUNEWatchTests */,
 				833CAB217673600DBAA6FD92 /* DUNEUITests */,
-				F7306B08EA93A4BF3E881760 /* DUNEWatchUITests */,
 				F3B47560669FA59B542C864B /* DUNEVision */,
 				47CC536186237256FC35D96D /* DUNEVisionWidgets */,
+				33EB1CBD3B8E788B5F401232 /* DUNEWatch */,
+				7B503DA239023223B8865093 /* DUNEWatchTests */,
+				F7306B08EA93A4BF3E881760 /* DUNEWatchUITests */,
+				0600A218615647D94C382EB2 /* DUNEWatchWidget */,
+				7CA335C885340A207CEB2A3E /* DUNEWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -7118,6 +7121,7 @@
 				6450FD1E259E801D934BEF70 /* LifeHabitHeroView.swift in Sources */,
 				0FAB5DCB59F65B65D408F0B5 /* LifeHealthKitWorkouts.swift in Sources */,
 				3135636DED9BA11F952E9C63 /* LifeIntakeSection.swift in Sources */,
+				BD47A7702CA61EF220EF5D39 /* LifeIntakeTrendView.swift in Sources */,
 				DC2997460F1E1A48E0E728F8 /* LifeJournalSection.swift in Sources */,
 				8BCBC4E3CC076D96684FA4E3 /* LifeQuickRecordSheet.swift in Sources */,
 				C49FCE8A02A1225A04C35641 /* LifeRhythmCard.swift in Sources */,

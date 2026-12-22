@@ -3,12 +3,16 @@ import UIKit
 
 /// The selected-day intake ledger is separate from the existing water habit.
 @MainActor
-struct LifeIntakeSection: View {
+struct LifeIntakeSection<DurationCard: View>: View {
     @Binding var selectedDate: Date
+    @ViewBuilder let durationCard: () -> DurationCard
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var store = IntakePhoneStore.shared
     @State private var page: Page?
+    @State private var returnTrend: IntakeKind?
+    @State private var trendRange = 7
+    @State private var trendEnd = Calendar.current.startOfDay(for: Date())
     @State private var waterGoalInput = ""
     @State private var caffeineLimitInput = ""
     @State private var initialWaterGoalInput = ""
@@ -18,6 +22,7 @@ struct LifeIntakeSection: View {
     @State private var feedback: String?
     @State private var feedbackUndoToken: UUID?
     @State private var feedbackDay: Date?
+    @State private var feedbackKind: IntakeKind?
     @State private var errorMessage: String?
     @State private var recordToDelete: IntakeRecord?
     @State private var discardDestination: DiscardDestination?
@@ -89,6 +94,7 @@ struct LifeIntakeSection: View {
 
     private enum Page: Identifiable {
         case history
+        case trend(IntakeKind)
         case form(FormDraft)
         case goals
         case compare(UUID)
@@ -102,6 +108,7 @@ struct LifeIntakeSection: View {
 
     var body: some View {
         if store.isReadUnavailable {
+            durationCard()
             VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                 Text("Water and Caffeine")
                     .font(.headline)
@@ -120,29 +127,13 @@ struct LifeIntakeSection: View {
     }
 
     private var intakeCard: some View {
-        let records = dayRecords
-        let summary = IntakeSummary(records: records)
+        let summary = IntakeSummary(records: dayRecords)
         let goals = store.goals(on: selectedDate)
+        let history = store.dailyHistory(endingOn: selectedDate, days: 7)
         return VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-            adaptableRow {
-                Text("Water intake")
-                    .font(DS.Typography.sectionTitle)
-                    .accessibilityAddTraits(.isHeader)
-            } trailing: {
-                Button(action: openGoals) {
-                    Text("Goals & limit")
-                        .font(.subheadline.weight(.semibold))
-                        .frame(minHeight: 44)
-                        .contentShape(Rectangle())
-                }
-                .accessibilityIdentifier("life-intake-goals")
-            }
-            WaterIntakeHero(
-                summary: summary, goal: goals.water,
-                isToday: Calendar.current.isDateInToday(selectedDate),
-                addWater: logWater
-            )
-            feedbackView
+            metricCards(summary: summary, goals: goals, history: history)
+            waterPresets
+            if feedbackKind == nil { feedbackView }
             if let candidate = store.candidatePairs(on: selectedDate).first {
                 Button {
                     openComparison(candidate)
@@ -152,40 +143,14 @@ struct LifeIntakeSection: View {
                 }
                 .accessibilityIdentifier("life-intake-compare")
             }
-            adaptableRow {
-                Button {
-                    openAdd()
-                } label: {
-                    Text("Manual entry")
-                        .frame(minHeight: 44)
-                        .contentShape(Rectangle())
-                }
-                .accessibilityIdentifier("life-intake-add")
-            } trailing: {
-                Button {
-                    open(.history)
-                } label: {
-                    Text("View history")
-                        .frame(minHeight: 44)
-                        .contentShape(Rectangle())
-                }
-                .accessibilityIdentifier("life-intake-history")
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: DS.Spacing.md) { intakeLinks }
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) { intakeLinks }
             }
             .font(.subheadline.weight(.semibold))
             .tint(DS.Color.waterAction)
-            Divider()
-            caffeineRow(summary: summary, limit: goals.caffeine)
-            if let latest = records.first {
-                Divider()
-                Text("Recent intake")
-                    .font(.subheadline.weight(.semibold))
-                recordRow(latest) { open(.history) }
-            }
         }
-        .padding(.horizontal, DS.Spacing.lg)
-        .padding(.vertical, DS.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.lg))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("life-intake-summary")
         .sheet(item: $page) { currentPage in
@@ -201,7 +166,7 @@ struct LifeIntakeSection: View {
                                 } label: {
                                     Image(systemName: "chevron.left")
                                 }
-                                .accessibilityLabel("Back to intake history")
+                                .accessibilityLabel(returnTrend == nil ? Text("Back to intake history") : Text("Back to intake trend"))
                                 .accessibilityIdentifier("life-intake-sheet-back")
                             } else {
                                 Button {
@@ -219,6 +184,10 @@ struct LifeIntakeSection: View {
                                 Button { openAdd() } label: { Image(systemName: "plus") }
                                     .accessibilityLabel("Add intake")
                                     .accessibilityIdentifier("life-intake-sheet-add")
+                            case .trend(let kind):
+                                Button { openAdd(kind: kind) } label: { Image(systemName: "plus") }
+                                    .accessibilityLabel("Add intake")
+                                    .accessibilityIdentifier("life-intake-trend-add")
                             case .form(let draft):
                                 Button { save(draft) } label: { Image(systemName: "checkmark") }
                                     .accessibilityLabel(draft.id == nil
@@ -240,9 +209,9 @@ struct LifeIntakeSection: View {
                     guard let record = recordToDelete else { return }
                     do {
                         try store.delete(id: record.id)
-                        setFeedback(String(localized: "Intake deleted"))
+                        setFeedback(String(localized: "Intake deleted"), kind: record.kind)
                         errorMessage = nil
-                        page = .history
+                        page = returnPage
                     } catch {
                         errorMessage = String(localized: "Could not delete intake.")
                     }
@@ -271,6 +240,7 @@ struct LifeIntakeSection: View {
                 Button("Keep editing", role: .cancel) {}
             }
             .presentationDetents([.large])
+            .presentationSizing(.page)
         }
     }
 
@@ -287,49 +257,460 @@ struct LifeIntakeSection: View {
         }
     }
 
-    private func caffeineRow(summary: IntakeSummary, limit: Int?) -> some View {
-        adaptableRow {
-            VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                Label("Caffeine", systemImage: "cup.and.saucer.fill")
-                    .font(.headline)
-                if let amount = summary.caffeine, let last = summary.lastCaffeineAt {
-                    Text(verbatim: "\(amount.formatted()) mg")
-                        .font(.title3.bold())
+    @ViewBuilder
+    private func metricCards(summary: IntakeSummary, goals: IntakeGoals,
+                             history: [IntakeDailyHistory]) -> some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            metricStack(summary: summary, goals: goals, history: history)
+        } else {
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .top, spacing: DS.Spacing.sm) {
+                    durationCard().frame(minWidth: 230)
+                    metricCard(kind: .caffeine, summary: summary, goals: goals, history: history)
+                        .frame(minWidth: 230)
+                    metricCard(kind: .water, summary: summary, goals: goals, history: history)
+                        .frame(minWidth: 230)
+                }
+                metricStack(summary: summary, goals: goals, history: history)
+            }
+        }
+    }
+
+    private func metricStack(summary: IntakeSummary, goals: IntakeGoals,
+                             history: [IntakeDailyHistory]) -> some View {
+        VStack(spacing: DS.Spacing.sm) {
+            durationCard()
+            metricCard(kind: .caffeine, summary: summary, goals: goals, history: history)
+            metricCard(kind: .water, summary: summary, goals: goals, history: history)
+        }
+    }
+
+    @ViewBuilder
+    private var intakeLinks: some View {
+        Button("Manual entry") { openAdd() }
+            .frame(minHeight: 44)
+            .accessibilityIdentifier("life-intake-add")
+        Button("View history") { open(.history) }
+            .frame(minHeight: 44)
+            .accessibilityIdentifier("life-intake-history")
+        Button("Goals & limit") { openGoals() }
+            .frame(minHeight: 44)
+            .accessibilityIdentifier("life-intake-goals")
+    }
+
+    private var waterPresets: some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: 10))
+            : AnyLayout(HStackLayout(spacing: 10))
+        return layout {
+            ForEach(IntakeKind.water.presets, id: \.self) { amount in
+                Button { logWater(amount) } label: {
+                    Label {
+                        Text(verbatim: "\(amount.formatted()) mL")
+                    } icon: {
+                        Image(systemName: "plus")
+                    }
+                        .font(.headline)
                         .monospacedDigit()
+                        .foregroundStyle(DS.Color.waterAction)
+                        .frame(maxWidth: .infinity, minHeight: 56)
+                        .background(DS.Color.activityWater.opacity(DS.Opacity.overlay),
+                                    in: RoundedRectangle(cornerRadius: DS.Radius.lg))
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Calendar.current.isDateInToday(selectedDate)
+                    ? Text("Log \(amount, specifier: "%lld") mL of water now")
+                    : Text("Choose time for \(amount, specifier: "%lld") mL of water"))
+                .accessibilityIdentifier("life-intake-water-\(amount)")
+            }
+        }
+    }
+
+    private func metricCard(kind: IntakeKind, summary: IntakeSummary, goals: IntakeGoals,
+                            history: [IntakeDailyHistory]) -> some View {
+        let color = kind == .water ? DS.Color.waterAction : DS.Color.desertBronze
+        return LifeJournalMetricCard(
+            color: color, icon: kind == .water ? "drop.fill" : "cup.and.saucer.fill",
+            values: history.map { day in
+                (kind == .water ? day.summary.water : day.summary.caffeine).map(Double.init)
+            },
+            open: { openTrend(kind) }, add: { openAdd(kind: kind) },
+            identifier: "life-intake-\(kind.rawValue)",
+            addIdentifier: "life-intake-\(kind.rawValue)-add",
+            addLabel: kind == .water ? Text("Add intake") : Text("Log caffeine")
+        ) {
+            metricValues(kind: kind, summary: summary, goals: goals)
+        } action: {
+            VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                if feedbackKind == kind { feedbackView }
+                repeatButton(kind)
+            }
+        }
+    }
+
+    private func metricValues(kind: IntakeKind, summary: IntakeSummary, goals: IntakeGoals,
+                              prominent: Bool = false) -> some View {
+        let amount = kind == .water ? summary.water : summary.caffeine
+        let color = kind == .water ? DS.Color.waterAction : DS.Color.desertBronze
+        return VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+            HStack(spacing: DS.Spacing.xs) {
+                (kind == .water ? Text("Water intake") : Text("Caffeine"))
+                    .font(.subheadline.weight(.semibold))
+                Image(systemName: "chevron.right")
+                    .font(.caption2.weight(.semibold))
+                    .accessibilityHidden(true)
+            }
+            .foregroundStyle(color)
+            if let amount {
+                Text(verbatim: "\(amount.formatted()) \(kind.unit)")
+                    .font(.system(prominent ? .largeTitle : .title2, design: .rounded, weight: .bold))
+                    .monospacedDigit()
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                (kind == .water ? Text("No water recorded") : Text("No caffeine recorded"))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+            if kind == .water, let goal = goals.water {
+                Text("Goal: \(goal.formatted()) mL")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                if let progress = summary.waterProgress(goal: goal) {
+                    Text(progress, format: .percent.precision(.fractionLength(0)).rounded(rule: .toNearestOrAwayFromZero))
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(color)
+                }
+            } else if kind == .water {
+                Text("Water goal not set")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            if kind == .caffeine {
+                if let last = summary.lastCaffeineAt {
                     Text("Last at \(last.formatted(date: .omitted, time: .shortened))")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                } else {
-                    Text("No caffeine recorded")
-                        .font(.subheadline)
+                        .font(.caption)
                         .foregroundStyle(.secondary)
                 }
-                if let limit {
+                if let limit = goals.caffeine {
                     Text("Personal limit: \(limit.formatted()) mg")
-                        .font(.subheadline)
-                    if let amount = summary.caffeine, amount > limit {
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    if let amount, amount > limit {
                         Text("Above your limit")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(DS.Color.caution)
+                    }
+                } else {
+                    Text("Caffeine limit not set")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+
+    private func repeatButton(_ kind: IntakeKind) -> some View {
+        let recent = store.recentRecord(kind: kind)
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: DS.Spacing.sm))
+        return Button {
+            if let recent { repeatIntake(recent) }
+            else { openAdd(kind: kind) }
+        } label: {
+            layout {
+                if let recent {
+                    VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                        Text(recent.coffee?.name ?? (kind == .water
+                             ? String(localized: "Drinking water") : String(localized: "Caffeine")))
                             .font(.subheadline.weight(.semibold))
+                        (Calendar.current.isDateInToday(selectedDate) ? Text("Record again") : Text("Confirm time"))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        if let coffee = recent.coffee, let volume = coffee.volumeML {
+                            Text(verbatim: "\(volume.formatted()) mL")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                            (coffee.includesWater ? Text("Included in water") : Text("Not included in water"))
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 0) }
+                    Label {
+                        Text(verbatim: "\(recent.amount.formatted()) \(kind.unit)")
+                            .monospacedDigit()
+                    } icon: {
+                        Image(systemName: "plus")
+                    }
+                    .font(.subheadline.weight(.semibold))
+                } else {
+                    (kind == .water ? Text("Add intake") : Text("Log caffeine"))
+                        .font(.subheadline.weight(.semibold))
+                    Spacer()
+                    Image(systemName: "plus")
+                }
+            }
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .contentShape(Rectangle())
+            .foregroundStyle(kind == .water ? DS.Color.waterAction : DS.Color.desertBronze)
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("life-intake-repeat-\(kind.rawValue)")
+    }
+
+    private func openTrend(_ kind: IntakeKind) {
+        trendRange = 7
+        trendEnd = Calendar.current.startOfDay(for: selectedDate)
+        returnTrend = nil
+        open(.trend(kind))
+    }
+
+    private func moveTrendDate(by offset: Int) {
+        let calendar = Calendar.current
+        guard let next = calendar.date(byAdding: .day, value: offset, to: selectedDate),
+              next <= Date(), next >= Self.earliestDate else { return }
+        selectedDate = next
+    }
+
+    private func keepTrendSelectionVisible() {
+        let calendar = Calendar.current
+        let selected = calendar.startOfDay(for: selectedDate)
+        let first = calendar.date(byAdding: .day, value: 1 - trendRange, to: trendEnd) ?? trendEnd
+        if selected > trendEnd {
+            trendEnd = selected
+        } else if selected < first {
+            let last = calendar.date(byAdding: .day, value: trendRange - 1, to: selected) ?? selected
+            trendEnd = min(last, calendar.startOfDay(for: Date()))
+        }
+    }
+
+    private func trendPage(_ kind: IntakeKind) -> some View {
+        let history = store.dailyHistory(endingOn: trendEnd, days: trendRange).filter { $0.date >= Self.earliestDate }
+        let selected = history.first { Calendar.current.isDate($0.date, inSameDayAs: selectedDate) }
+        let summary = selected?.summary ?? IntakeSummary(records: dayRecords)
+        let goals = selected?.goals ?? store.goals(on: selectedDate)
+        let amounts = history.compactMap { kind == .water ? $0.summary.water : $0.summary.caffeine }
+        let average = amounts.isEmpty ? nil : Double(amounts.reduce(0, +)) / Double(amounts.count)
+        let records = (selected?.records ?? dayRecords).filter {
+            $0.kind == kind || (kind == .water && $0.coffee?.includesWater == true)
+        }
+        return ScrollView {
+            VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                HStack(spacing: DS.Spacing.xs) {
+                    ForEach([7, 30, 90], id: \.self) { range in
+                        Button {
+                            trendRange = range
+                            keepTrendSelectionVisible()
+                        } label: {
+                            Text("\(range, specifier: "%lld") days")
+                                .font(.subheadline.weight(.semibold))
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                                .background(range == trendRange ? Color.accentColor.opacity(0.18) : .clear,
+                                            in: RoundedRectangle(cornerRadius: DS.Radius.md))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(range == trendRange ? .isSelected : [])
+                        .accessibilityIdentifier("life-intake-period-\(range)")
+                    }
+                }
+
+                let chartPanel = trendChartPanel(kind: kind, history: history, summary: summary,
+                                                 goals: goals, average: average, recordedCount: amounts.count)
+                let historyPanel = trendHistoryPanel(records: records, kind: kind)
+                if dynamicTypeSize.isAccessibilitySize {
+                    chartPanel
+                    historyPanel
+                } else {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(alignment: .top, spacing: DS.Spacing.md) {
+                            chartPanel.frame(minWidth: 340)
+                            historyPanel.frame(minWidth: 260)
+                        }
+                        VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                            chartPanel
+                            historyPanel
+                        }
                     }
                 }
             }
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("life-intake-caffeine")
-        } trailing: {
-            Button {
-                openAdd(kind: .caffeine)
-            } label: {
-                Text("Log caffeine")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.primary)
-                    .padding(.horizontal, DS.Spacing.md)
-                    .frame(minHeight: 44)
-                    .background(DS.Color.desertBronze.opacity(DS.Opacity.border),
-                                in: RoundedRectangle(cornerRadius: DS.Radius.md))
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("life-intake-caffeine-add")
+            .padding(DS.Spacing.lg)
         }
+        .background(DS.Color.surfacePrimary)
+        .accessibilityIdentifier("life-intake-trend")
+        .onChange(of: selectedDate) { _, _ in keepTrendSelectionVisible() }
+    }
+
+    private func trendChartPanel(kind: IntakeKind, history: [IntakeDailyHistory],
+                                 summary: IntakeSummary, goals: IntakeGoals,
+                                 average: Double?, recordedCount: Int) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            StandardCard {
+                VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                    trendDateControls
+                    VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                        Text(selectedDate, format: .dateTime.year().month().day())
+                            .font(.caption)
+                        HStack(alignment: .center, spacing: DS.Spacing.md) {
+                            metricValues(kind: kind, summary: summary, goals: goals, prominent: true)
+                            Spacer(minLength: 0)
+                            if !dynamicTypeSize.isAccessibilitySize {
+                                Image(systemName: kind == .water ? "drop.fill" : "cup.and.saucer.fill")
+                                    .font(.system(size: 47, weight: .semibold))
+                                    .foregroundStyle(kind == .water ? DS.Color.waterAction : DS.Color.desertBronze)
+                                    .accessibilityHidden(true)
+                            }
+                        }
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("life-intake-trend-selected")
+                    LifeIntakeTrendChart(kind: kind, history: history, selectedDate: $selectedDate)
+                    if history.contains(where: { kind == .water ? $0.goals.water != nil : $0.goals.caffeine != nil }) {
+                        Label {
+                            kind == .water ? Text("Daily water goal") : Text("Daily caffeine limit")
+                        } icon: {
+                            Image(systemName: "line.horizontal.3")
+                        }
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    }
+                    if history.contains(where: { kind == .water ? $0.summary.water == nil : $0.summary.caffeine == nil }) {
+                        HStack(spacing: DS.Spacing.xs) {
+                            Circle().strokeBorder(Color.secondary, lineWidth: 1)
+                                .frame(width: 6, height: 6)
+                                .accessibilityHidden(true)
+                            Text("Not recorded")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    Divider()
+                    adaptableRow {
+                        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                            Text("Average on recorded days")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                            if let average {
+                                Text(verbatim: "\(average.formatted(.number.precision(.fractionLength(0)))) \(kind.unit)")
+                                    .font(.title3.bold())
+                            } else {
+                                Text("—").font(.title3.bold())
+                            }
+                        }
+                    } trailing: {
+                        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                            Text("Recorded days")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                            Text(verbatim: "\(recordedCount) / \(history.count)")
+                                .font(.title3.bold())
+                        }
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("life-intake-trend-statistics")
+                }
+            }
+            StandardCard(padding: DS.Spacing.md) {
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    feedbackView
+                    repeatButton(kind)
+                }
+            }
+        }
+    }
+
+    private var trendDateControls: some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: DS.Spacing.xs))
+        return layout {
+            Button { moveTrendDate(by: -1) } label: {
+                Image(systemName: "chevron.left").frame(width: 44, height: 44)
+            }
+            .disabled(Calendar.current.startOfDay(for: selectedDate) <= Self.earliestDate)
+            .accessibilityLabel("Previous day")
+            .accessibilityIdentifier("life-intake-trend-previous")
+            DatePicker("Date", selection: $selectedDate, in: Self.earliestDate...Date(), displayedComponents: .date)
+                .labelsHidden()
+                .frame(maxWidth: .infinity)
+                .accessibilityIdentifier("life-intake-trend-date")
+            Button { moveTrendDate(by: 1) } label: {
+                Image(systemName: "chevron.right").frame(width: 44, height: 44)
+            }
+            .disabled(Calendar.current.isDateInToday(selectedDate))
+            .accessibilityLabel("Next day")
+            .accessibilityIdentifier("life-intake-trend-next")
+        }
+    }
+
+    private func trendHistoryPanel(records: [IntakeRecord], kind: IntakeKind) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.md) {
+            adaptableRow {
+                Text("Intake history").font(.headline)
+            } trailing: {
+                Button("Goals & limit") { openGoals() }
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("life-intake-goals")
+            }
+            if records.isEmpty {
+                Text("No intake recorded for this day.")
+                    .foregroundStyle(.secondary)
+            } else {
+                StandardCard {
+                    VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                        intakeTimeline(records: records, kind: kind)
+                        Divider()
+                        ForEach(records) { record in
+                            recordRow(record, metric: kind) { openEdit(record) }
+                            if record.id != records.last?.id { Divider() }
+                        }
+                    }
+                }
+            }
+            if let candidate = store.candidatePairs(on: selectedDate).first {
+                Button {
+                    openComparison(candidate)
+                } label: {
+                    Label("Compare nearby records", systemImage: "square.on.square")
+                        .frame(minHeight: 44)
+                }
+                .accessibilityIdentifier("life-intake-compare")
+            }
+        }
+    }
+
+    private func intakeTimeline(records: [IntakeRecord], kind: IntakeKind) -> some View {
+        let color = kind == .water ? DS.Color.waterAction : DS.Color.desertBronze
+        let calendar = Calendar.current
+        return VStack(spacing: DS.Spacing.xs) {
+            GeometryReader { geometry in
+                ZStack(alignment: .leading) {
+                    Capsule()
+                        .fill(color.opacity(0.22))
+                        .frame(height: 2)
+                    ForEach(records) { record in
+                        let components = calendar.dateComponents([.hour, .minute], from: record.consumedAt)
+                        let minutes = (components.hour ?? 0) * 60 + (components.minute ?? 0)
+                        Circle()
+                            .fill(record.inclusion == .included ? color : Color.secondary.opacity(0.55))
+                            .frame(width: 7, height: 7)
+                            .offset(x: max(0, geometry.size.width - 7) * CGFloat(minutes) / 1440)
+                    }
+                }
+                .frame(maxHeight: .infinity)
+            }
+            .frame(height: 12)
+            HStack {
+                ForEach([0, 6, 12, 18, 24], id: \.self) { hour in
+                    if hour != 0 { Spacer(minLength: 0) }
+                    Text(verbatim: String(format: "%02d:00", hour)).font(.caption2)
+                }
+            }
+            .foregroundStyle(.secondary)
+        }
+        .accessibilityHidden(true)
     }
 
     @ViewBuilder
@@ -337,6 +718,8 @@ struct LifeIntakeSection: View {
         switch page {
         case .history:
             historyPage
+        case .trend(let kind):
+            trendPage(kind)
         case .form(let draft):
             formPage(draft)
         case .goals:
@@ -347,8 +730,9 @@ struct LifeIntakeSection: View {
     }
 
     private func canReturnToHistory(from page: Page) -> Bool {
-        switch page {
-        case .form(let draft): draft.returnToHistory
+        if returnTrend != nil, case .goals = page { return true }
+        return switch page {
+        case .form(let draft): draft.returnToHistory || returnTrend != nil
         case .compare: true
         default: false
         }
@@ -375,8 +759,8 @@ struct LifeIntakeSection: View {
     private func finishLeave(_ destination: DiscardDestination?) {
         errorMessage = nil
         switch destination {
-        case .close: page = nil
-        case .history: page = .history
+        case .close: page = nil; returnTrend = nil
+        case .history: page = returnPage
         case nil: break
         }
     }
@@ -384,6 +768,7 @@ struct LifeIntakeSection: View {
     private func navigationTitle(_ page: Page) -> LocalizedStringKey {
         switch page {
         case .history: "Intake history"
+        case .trend(let kind): kind == .water ? "Water intake" : "Caffeine intake"
         case .form(let draft): draft.id == nil ? "Add intake" : "Edit intake"
         case .goals: "Goals and limit"
         case .compare: "Compare intake"
@@ -435,18 +820,19 @@ struct LifeIntakeSection: View {
         .accessibilityIdentifier("life-intake-history-list")
     }
 
-    private func recordRow(_ record: IntakeRecord, action: @escaping () -> Void) -> some View {
+    private func recordRow(_ record: IntakeRecord, metric: IntakeKind? = nil,
+                           action: @escaping () -> Void) -> some View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                 ViewThatFits(in: .horizontal) {
                     HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.sm) {
                         recordTimeAndType(record)
                         Spacer(minLength: 0)
-                        recordQuantity(record)
+                        recordQuantity(record, metric: metric)
                     }
                     VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                         recordTimeAndType(record)
-                        recordQuantity(record)
+                        recordQuantity(record, metric: metric)
                     }
                 }
                 .font(.subheadline.weight(.semibold))
@@ -486,14 +872,20 @@ struct LifeIntakeSection: View {
         }
     }
 
-    private func recordQuantity(_ record: IntakeRecord) -> some View {
-        VStack(alignment: .trailing, spacing: 2) {
+    private func recordQuantity(_ record: IntakeRecord, metric: IntakeKind? = nil) -> some View {
+        let waterVolume = metric == .water && record.kind == .caffeine && record.coffee?.includesWater == true
+            ? record.coffee?.volumeML : nil
+        return VStack(alignment: .trailing, spacing: 2) {
             HStack(spacing: DS.Spacing.xs) {
-                Text(record.amount.formatted()).monospacedDigit()
-                Text(record.kind.unit)
+                Text((waterVolume ?? record.amount).formatted()).monospacedDigit()
+                Text(waterVolume == nil ? record.kind.unit : "mL")
             }
             if let coffee = record.coffee {
-                if let volume = coffee.volumeML {
+                if waterVolume != nil {
+                    Text(verbatim: "\(record.amount.formatted()) mg")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                } else if let volume = coffee.volumeML {
                     Text(verbatim: "\(volume.formatted()) mL")
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -765,7 +1157,7 @@ struct LifeIntakeSection: View {
                             try store.resolve(pair, include: includedIDs)
                             setFeedback(String(localized: "Totals updated"))
                             errorMessage = nil
-                            page = .history
+                            page = returnPage
                         } catch {
                             errorMessage = String(localized: "Could not update totals.")
                         }
@@ -825,7 +1217,7 @@ struct LifeIntakeSection: View {
                     Button {
                         do {
                             try store.undoLastChange(token: feedbackUndoToken)
-                            setFeedback(String(localized: "Change undone"))
+                            setFeedback(String(localized: "Change undone"), kind: feedbackKind)
                             errorMessage = nil
                         } catch {
                             errorMessage = String(localized: "Could not undo change.")
@@ -839,7 +1231,7 @@ struct LifeIntakeSection: View {
                 }
             }
         }
-        if let errorMessage, page == nil {
+        if let errorMessage, page == nil || isTrendOpen {
             Text(errorMessage)
                 .font(.caption)
                 .foregroundStyle(DS.Color.negative)
@@ -847,7 +1239,8 @@ struct LifeIntakeSection: View {
         }
     }
 
-    private func setFeedback(_ message: String) {
+    private func setFeedback(_ message: String, kind: IntakeKind? = nil) {
+        feedbackKind = kind
         feedback = message
         feedbackDay = selectedDate
         feedbackUndoToken = store.undoToken
@@ -857,7 +1250,19 @@ struct LifeIntakeSection: View {
         Calendar.current.date(from: DateComponents(year: 1900, month: 1, day: 1)) ?? .distantPast
     }
 
+    private var isTrendOpen: Bool {
+        if case .trend? = page { return true }
+        return false
+    }
+
+    private var returnPage: Page {
+        if let returnTrend { return .trend(returnTrend) }
+        return .history
+    }
+
     private func open(_ page: Page) {
+        if case .trend(let kind)? = self.page { returnTrend = kind }
+        else if self.page == nil { returnTrend = nil }
         errorMessage = nil
         self.page = page
     }
@@ -872,21 +1277,43 @@ struct LifeIntakeSection: View {
             let record = try store.save(kind: .water, amount: amount, consumedAt: now)
             setFeedback(record.inclusion == .pending
                         ? String(localized: "Saved for comparison")
-                        : String(localized: "Logged \(amount) mL of water"))
+                        : String(localized: "Logged \(amount) mL of water"), kind: .water)
             errorMessage = nil
         } catch {
+            feedbackKind = .water
             errorMessage = String(localized: "Could not save intake.")
         }
     }
 
-    private func openAdd(kind: IntakeKind = .water, amount: Int? = nil) {
+    private func repeatIntake(_ recent: IntakeRecord) {
+        guard Calendar.current.isDateInToday(selectedDate) else {
+            openAdd(kind: recent.kind, amount: recent.amount, coffee: recent.coffee)
+            return
+        }
+        if recent.kind == .water {
+            logWater(recent.amount)
+            return
+        }
+        do {
+            let record = try store.save(kind: recent.kind, amount: recent.amount, consumedAt: Date(), coffee: recent.coffee)
+            setFeedback(record.inclusion == .pending
+                        ? String(localized: "Saved for comparison")
+                        : String(localized: "Intake saved"), kind: recent.kind)
+            errorMessage = nil
+        } catch {
+            feedbackKind = recent.kind
+            errorMessage = String(localized: "Could not save intake.")
+        }
+    }
+
+    private func openAdd(kind: IntakeKind = .water, amount: Int? = nil, coffee: CoffeeDetails? = nil) {
         let fromHistory: Bool
         if case .history? = page { fromHistory = true } else { fromHistory = false }
         let calendar = Calendar.current
         let noon = calendar.date(bySettingHour: 12, minute: 0, second: 0, of: selectedDate) ?? selectedDate
         open(.form(FormDraft(
             kind: kind, amount: amount, consumedAt: min(Date(), noon),
-            useNow: calendar.isDateInToday(selectedDate), returnToHistory: fromHistory
+            useNow: calendar.isDateInToday(selectedDate), returnToHistory: fromHistory, coffee: coffee
         )))
     }
 
@@ -929,9 +1356,11 @@ struct LifeIntakeSection: View {
             _ = try store.save(id: draft.id, kind: draft.kind, amount: amount,
                                consumedAt: date, coffee: coffee)
             selectedDate = Calendar.current.startOfDay(for: date)
-            setFeedback(draft.id == nil ? String(localized: "Intake saved") : String(localized: "Intake updated"))
+            setFeedback(draft.id == nil ? String(localized: "Intake saved") : String(localized: "Intake updated"),
+                        kind: draft.kind)
             errorMessage = nil
-            page = draft.returnToHistory ? .history : nil
+            if returnTrend != nil { keepTrendSelectionVisible() }
+            page = draft.returnToHistory || returnTrend != nil ? returnPage : nil
         } catch {
             errorMessage = String(localized: "Could not save intake.")
         }
@@ -983,7 +1412,7 @@ struct LifeIntakeSection: View {
             try store.setGoals(IntakeGoals(water: water, caffeine: caffeine))
             setFeedback(String(localized: "Settings saved"))
             errorMessage = nil
-            page = nil
+            page = returnTrend != nil ? returnPage : nil
         } catch {
             errorMessage = String(localized: "Could not save settings.")
         }

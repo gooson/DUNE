@@ -12232,6 +12232,23 @@
         }
       }
     },
+    "Average on recorded days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録日の平均"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록일 평균"
+          }
+        }
+      }
+    },
     "Average Pace" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12847,6 +12864,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "섭취 내역으로 돌아가기"
+          }
+        }
+      }
+    },
+    "Back to intake trend" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摂取推移に戻る"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섭취 추이로 돌아가기"
           }
         }
       }
@@ -16219,6 +16253,23 @@
         }
       }
     },
+    "Caffeine intake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カフェイン摂取"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카페인 섭취"
+          }
+        }
+      }
+    },
     "Caffeine limit" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16232,6 +16283,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "카페인 상한"
+          }
+        }
+      }
+    },
+    "Caffeine limit not set" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カフェイン上限未設定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카페인 상한 미설정"
           }
         }
       }
@@ -23296,6 +23364,23 @@
         }
       }
     },
+    "Confirm amount to add" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "追加する時間を確認"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추가량 확인"
+          }
+        }
+      }
+    },
     "Confirm Date" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -23338,6 +23423,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "결과지의 측정 일시를 확인해 주세요."
+          }
+        }
+      }
+    },
+    "Confirm time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時刻を確認"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시간 확인"
           }
         }
       }
@@ -45452,6 +45554,23 @@
         }
       }
     },
+    "Intake trend" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摂取推移"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섭취 추이"
+          }
+        }
+      }
+    },
     "Intake updated" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -55436,6 +55555,23 @@
         }
       }
     },
+    "Next day" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "翌日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음 날짜"
+          }
+        }
+      }
+    },
     "Next due %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -63745,6 +63881,7 @@
       }
     },
     "Page %@ of %@" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -64988,6 +65125,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "필라테스"
+          }
+        }
+      }
+    },
+    "Pin a habit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "習慣をピン留め"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "습관 고정"
           }
         }
       }
@@ -66819,6 +66973,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이전 배지"
+          }
+        }
+      }
+    },
+    "Previous day" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 날짜"
           }
         }
       }
@@ -69560,6 +69731,23 @@
         }
       }
     },
+    "Record again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もう一度記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 기록"
+          }
+        }
+      }
+    },
     "Record amount" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -70046,6 +70234,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "최근 7일 중 %lld일 기록"
+          }
+        }
+      }
+    },
+    "Recorded days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録した日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록한 날"
           }
         }
       }
@@ -99875,6 +100080,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수분 목표"
+          }
+        }
+      }
+    },
+    "Water goal not set" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水分目標未設定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수분 목표 미설정"
           }
         }
       }
