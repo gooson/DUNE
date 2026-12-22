@@ -217,7 +217,7 @@ Codex가 iOS·iPadOS·Duo·watchOS의 보이는 화면 배치, 글자, 상태, �
 
 ### /cleanup
 
-- **한 번에 조사한다.** `git fetch --prune origin`, `git worktree list --porcelain`, local/remote refs와 Codex 채팅 상태를 조회한다. 최신 `origin/main`의 조상인 브랜치만 확인 대상으로 좁힌다. GitHub의 같은 저장소·main 대상 PR이 실제 머지됐고 삭제할 ref가 머지된 PR head에 포함되며 merge commit이 최신 main에 포함됨을 확인한다. 원격 ref는 PR head와 정확히 일치해야 한다. PR 조회는 병렬 또는 일괄 처리하며 `gh`가 없으면 GitHub connector로 바로 확인한다.
+- **한 번에 조사한다.** 기본 브랜치 fetch, `git ls-remote --heads origin`, `git worktree list --porcelain`, local/remote refs와 Codex 채팅 상태를 조회한다. 최신 `origin/main`의 조상인 브랜치만 확인 대상으로 좁힌다. GitHub의 같은 저장소·main 대상 PR이 실제 머지됐고 삭제할 ref가 머지된 PR head에 포함되며 merge commit이 최신 main에 포함됨을 확인한다. 원격 ref는 PR head와 정확히 일치해야 한다. PR 조회는 병렬 또는 일괄 처리하며 `gh`가 없으면 GitHub connector로 바로 확인한다.
 - **활성 세션을 보호한다.** 현재·primary checkout과 다른 활성/미종료 채팅 소유 worktree 및 연결 브랜치, 미커밋·미추적 파일, PR 증명 없는 ref, 머지 이후 진행된 ref를 보존한다. Codex 채팅 목록의 종료·archived 상태와 checkout 경로를 확인한다. 프로세스·Git 잠금·소유 자원도 확인하고 다른 세션이 살아 있어도 대상과 무관하면 진행한다. 같은 커밋이나 프로세스 부재만으로 삭제하지 않는다.
 - **승인 범위를 한 번에 확정한다.** 사용자의 현재 요청에서 명시적으로 승인한 삭제 범위를 재확인하지 않는다. 워크트리·로컬·원격 정리를 함께 승인했다면 한 번에 실행한다. 추가 승인이 필요한 경우에는 워크트리·로컬·원격 후보를 한 번에 제시하고 실제 삭제 범위를 확인한다. 원격 삭제가 요청·승인되지 않은 경우 해당 ref는 보존한다. 런타임 자동 권한 검토에는 실제 사용자 승인 범위와 후보의 근거를 전달한다.
 - **한 번에 실행한다.** worktree가 이미 삭제된 브랜치는 로컬 ref만 정리한다. Worktree 제거는 아래 종료 절차를 적용하되 `/cleanup`에서는 대상 worktree 전용 teardown 잠금만 사용한다. 다른 worktree의 공용 simulator/test 잠금 때문에 대기하거나 반복 조회하지 않는다. 대상 자체의 잠금·활성 사용·복구 오류가 있으면 그 대상만 보존하고 나머지는 계속 처리한다. 외부 캐시 조회는 필요한 대상에만 실행하고 내부 빌드 산출물은 worktree와 함께 제거한다.
