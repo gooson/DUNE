@@ -55,7 +55,8 @@ def fake_runner_tools(directory: Path) -> Path:
                       '*/worktree-simulator-registry.py:is-orphan) exit 1 ;;\n'
                       '*/worktree-simulator-registry.py:cleanup-name) '
                       'printf "reset\\n" >> "$FAKE_ACTIONS"; touch "$FAKE_RESET_DONE"; exit 0 ;;\n'
-                      '*/worktree-simulator-registry.py:is-recorded|'
+                      '*/worktree-simulator-registry.py:is-recorded|*/worktree-simulator-registry.py:verify-owned) '
+                      'if [ "$FAKE_UNOWNED_SIMULATOR" = 1 ]; then exit 1; fi; exit 0 ;;\n'
                       '*/worktree-simulator-registry.py:record) exit 0 ;;\nesac\n'
                       f'exec "{sys.executable}" "$@"\n')
     python.chmod(0o755)
@@ -107,6 +108,19 @@ class RunnerOptionValueTests(unittest.TestCase):
         result, commands = self.intercepted_run(WATCH_RUNNER, "--cleanup-simulators", "--log-file")
         self.assertEqual((result.returncode, commands), (2, []))
         self.assertIn("--log-file requires", result.stderr)
+
+    def test_dedicated_vision_runner_wraps_no_options_in_deadline_and_lock(self) -> None:
+        runner = ROOT / "scripts/vision-window-placement-smoke.sh"
+        result, commands = self.intercepted_run(runner, DUNE_REQUIRE_OWNED_SIMULATOR="1")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(Path(commands[0][0]).name, "command-deadline.py")
+        self.assertEqual(values(commands[0], "--seconds"), ["1200"])
+        self.assertEqual(commands[0][-1], str(runner))
+        result, commands = self.intercepted_run(runner, DUNE_REQUIRE_OWNED_SIMULATOR="1",
+                                                DUNE_UI_WATCHDOG_ACTIVE="1")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(Path(commands[0][0]).name, "simulator-test-lock.py")
+        self.assertEqual(commands[0][-1], str(runner))
 
     def test_normal_watch_watchdog_uses_log_and_preserves_options(self) -> None:
         log_args = ("--log-file", "first.log", "--log-file", "./-test results/watch.log")
@@ -664,7 +678,8 @@ class LogVerifierTests(unittest.TestCase):
 
 class RunnerIntegrationTests(unittest.TestCase):
     def run_explicit_device_fixture(self, devices: dict, requested: str = DUO_UDID,
-                                    list_failure: bool = False) -> tuple[subprocess.CompletedProcess[str], list[str], list[str]]:
+                                    list_failure: bool = False, *, dedicated: bool = False,
+                                    unowned: bool = False) -> tuple[subprocess.CompletedProcess[str], list[str], list[str]]:
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
             fake_bin = fake_runner_tools(base)
@@ -694,6 +709,8 @@ class RunnerIntegrationTests(unittest.TestCase):
                    "DUNE_SIM_TEST_LOCK_FD": "fixture", "FAKE_SIMCTL_CALLS": str(calls),
                    "FAKE_BUILD_CALLS": str(build_calls), "FAKE_DEVICES_JSON": str(device_json),
                    "FAKE_REQUESTED_UDID": requested,
+                   "DUNE_REQUIRE_OWNED_SIMULATOR": "1" if dedicated else "0",
+                   "FAKE_UNOWNED_SIMULATOR": "1" if unowned else "0",
                    "FAKE_LIST_FAILURE": "1" if list_failure else "0"}
             result = subprocess.run(["bash", str(RUNNER), "--no-regen", "--no-stream-log",
                                      "--log-file", str(log), "--simulator-udid", requested,
@@ -711,6 +728,14 @@ class RunnerIntegrationTests(unittest.TestCase):
         self.assertIn("-destination id=" + DUO_UDID, build_calls[0])
         self.assertNotIn("clone", " ".join(simctl_calls))
         self.assertTrue(any(call == "simctl boot " + DUO_UDID for call in simctl_calls))
+
+    def test_dedicated_ui_runner_rejects_unowned_explicit_device_before_boot(self) -> None:
+        devices = {"com.apple.CoreSimulator.SimRuntime.iOS-27-1":
+                   [{"udid": DUO_UDID, "name": "DUNE Duo Visual Audit", "state": "Booted", "isAvailable": True}]}
+        result, simctl_calls, build_calls = self.run_explicit_device_fixture(devices, dedicated=True, unowned=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(build_calls, [])
+        self.assertFalse(any(call.startswith("simctl boot ") for call in simctl_calls))
 
     def test_missing_unavailable_or_non_ios_device_fails_closed(self) -> None:
         cases = [

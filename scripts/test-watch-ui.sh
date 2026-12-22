@@ -97,6 +97,7 @@ fi
 source "$ROOT_DIR/scripts/lib/regen-project.sh"
 source "$ROOT_DIR/scripts/lib/simulator-boot.sh"
 source "$ROOT_DIR/scripts/lib/simulator-worktree.sh"
+require_simulator_worktree
 source "$ROOT_DIR/scripts/lib/xcodebuild-resources.sh"
 configure_xcodebuild_resources ui
 TEST_SUMMARY="$ROOT_DIR/scripts/lib/test-log-summary.py"
@@ -179,7 +180,7 @@ regen_project
 echo "Ensuring watch simulator '$WATCH_SIM_NAME' is booted..."
 DEVICE_INFO=$(_simctl_bounded 30 list devices available -j \
     | python3 -c "
-import json, re, sys
+import json, os, re, sys
 requested_name = '${WATCH_SIM_NAME}'
 requested_os = '${WATCH_SIM_OS}'
 data = json.load(sys.stdin)
@@ -197,6 +198,8 @@ for runtime, devices in data['devices'].items():
         continue
     for device in devices:
         if not device.get('isAvailable', True):
+            continue
+        if os.environ.get('DUNE_REQUIRE_OWNED_SIMULATOR') == '1' and '-wt-' in device['name']:
             continue
         candidates.append((device['name'], os_version, device['udid']))
 
@@ -231,7 +234,7 @@ RESOLVED_WATCH_SIM_OS="$WATCH_SIM_OS"
 
 if [[ -n "$DEVICE_INFO" ]]; then
     IFS=$'\t' read -r DEVICE_UDID RESOLVED_WATCH_SIM_NAME RESOLVED_WATCH_SIM_OS <<< "$DEVICE_INFO"
-    reset_worktree_simulator "$RESOLVED_WATCH_SIM_NAME"
+    reset_worktree_simulator "$RESOLVED_WATCH_SIM_NAME" "$DEVICE_UDID"
     DEVICE_UDID=$(ensure_worktree_simulator "$DEVICE_UDID" "$RESOLVED_WATCH_SIM_NAME")
     DESTINATION="id=${DEVICE_UDID}"
     wait_for_simulator_boot "$DEVICE_UDID" "watchOS"

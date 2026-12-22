@@ -9,8 +9,13 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+ORIGINAL_ARGS=("$@")
 cd "$ROOT_DIR"
 source "$ROOT_DIR/scripts/lib/regen-project.sh"
+source "$ROOT_DIR/scripts/lib/simulator-worktree.sh"
+source "$ROOT_DIR/scripts/lib/simulator-boot.sh"
+source "$ROOT_DIR/scripts/lib/xcodebuild-resources.sh"
+configure_xcodebuild_resources build
 
 PROJECT_SPEC="DUNE/project.yml"
 PROJECT_FILE="DUNE/DUNE.xcodeproj"
@@ -78,6 +83,20 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
+if [[ "${DUNE_REQUIRE_OWNED_SIMULATOR:-0}" == "1" ]]; then
+    if [[ -z "${DUNE_UI_WATCHDOG_ACTIVE:-}" ]]; then
+        exec python3 "$ROOT_DIR/scripts/lib/command-deadline.py" --seconds "${DUNE_UI_TEST_WALL_TIMEOUT:-1200}" -- \
+            "$ROOT_DIR/scripts/vision-window-placement-smoke.sh" ${ORIGINAL_ARGS[@]+"${ORIGINAL_ARGS[@]}"}
+    fi
+    if [[ -n "${DUNE_SIM_TEST_LOCK_FD:-}" ]]; then
+        python3 "$ROOT_DIR/scripts/lib/simulator-test-lock.py" "$ROOT_DIR" --verify
+    else
+        exec python3 "$ROOT_DIR/scripts/lib/simulator-test-lock.py" "$ROOT_DIR" -- \
+            "$ROOT_DIR/scripts/vision-window-placement-smoke.sh" ${ORIGINAL_ARGS[@]+"${ORIGINAL_ARGS[@]}"}
+    fi
+    require_simulator_worktree
+fi
+
 mkdir -p "$DERIVED_DATA_DIR" "$ARTIFACT_DIR" "$LOG_DIR"
 regen_project
 
@@ -93,6 +112,7 @@ if [[ "$SKIP_BUILD" -ne 1 ]]; then
         -scheme "$SCHEME" \
         -destination "$BUILD_DESTINATION" \
         -derivedDataPath "$DERIVED_DATA_DIR" \
+        ${XCODEBUILD_RESOURCE_ARGS[@]+"${XCODEBUILD_RESOURCE_ARGS[@]}"} \
         CODE_SIGNING_ALLOWED=NO \
         CODE_SIGNING_REQUIRED=NO \
         >"$LOG_FILE" 2>&1
@@ -117,8 +137,8 @@ fi
 
 echo "Resolving an available visionOS simulator..."
 DEVICE_INFO="$(
-    SIMULATOR_NAME="$SIMULATOR_NAME" SIMULATOR_OS="$SIMULATOR_OS" \
-    xcrun simctl list devices available -j | python3 -c '
+    _simctl_bounded 30 list devices available -j | \
+    SIMULATOR_NAME="$SIMULATOR_NAME" SIMULATOR_OS="$SIMULATOR_OS" python3 -c '
 import json
 import os
 import re
@@ -140,6 +160,8 @@ for runtime, devices in data["devices"].items():
     os_version = parse_os(runtime)
     for device in devices:
         if not device.get("isAvailable", True):
+            continue
+        if os.environ.get("DUNE_REQUIRE_OWNED_SIMULATOR") == "1" and "-wt-" in device["name"]:
             continue
         candidates.append((device["name"], os_version, device["udid"]))
 
@@ -174,15 +196,23 @@ if [[ -z "$DEVICE_INFO" ]]; then
 fi
 
 IFS=$'\t' read -r DEVICE_UDID RESOLVED_SIMULATOR_NAME RESOLVED_SIMULATOR_OS <<< "$DEVICE_INFO"
+if [[ "${DUNE_REQUIRE_OWNED_SIMULATOR:-0}" == "1" ]]; then
+    DEVICE_UDID=$(ensure_worktree_simulator "$DEVICE_UDID" "$RESOLVED_SIMULATOR_NAME")
+    require_owned_simulator "$DEVICE_UDID" visionOS
+fi
 echo "Using simulator: $RESOLVED_SIMULATOR_NAME (${RESOLVED_SIMULATOR_OS:-unknown}) [$DEVICE_UDID]"
 
-xcrun simctl boot "$DEVICE_UDID" 2>/dev/null || true
-xcrun simctl bootstatus "$DEVICE_UDID" -b
-xcrun simctl terminate "$DEVICE_UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
-xcrun simctl install "$DEVICE_UDID" "$APP_PATH"
+if [[ "${DUNE_REQUIRE_OWNED_SIMULATOR:-0}" == "1" ]]; then
+    wait_for_simulator_boot "$DEVICE_UDID" "visionOS"
+else
+    xcrun simctl boot "$DEVICE_UDID" 2>/dev/null || true
+    xcrun simctl bootstatus "$DEVICE_UDID" -b
+fi
+_simctl_bounded 30 terminate "$DEVICE_UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
+_simctl_bounded 120 install "$DEVICE_UDID" "$APP_PATH"
 
 echo "Launching placement smoke flow..."
-xcrun simctl launch "$DEVICE_UDID" "$BUNDLE_ID" \
+_simctl_bounded 30 launch "$DEVICE_UDID" "$BUNDLE_ID" \
     --seed-mock \
     "$SMOKE_LAUNCH_ARGUMENT"
 
@@ -190,7 +220,7 @@ echo "Waiting ${WAIT_SECONDS}s for windows to open..."
 sleep "$WAIT_SECONDS"
 
 echo "Capturing screenshot to $OUTPUT_PATH"
-xcrun simctl io "$DEVICE_UDID" screenshot "$OUTPUT_PATH"
+_simctl_bounded 30 io "$DEVICE_UDID" screenshot "$OUTPUT_PATH"
 
 NOTE_PATH="${OUTPUT_PATH%.png}.txt"
 cat >"$NOTE_PATH" <<EOF

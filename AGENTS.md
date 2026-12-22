@@ -135,6 +135,7 @@ A skill is a set of local instructions to follow that is stored in a `SKILL.md` 
 - DUNE에서 사용자가 `$run`, `$review-ship`, `$ship`을 호출하면 해당 작업의 공개 가능한 커밋을 공개 GitHub 저장소 `gooson/DUNE`의 작업 브랜치 하나에 일반 푸시하고, 같은 저장소에서 `main` 대상 PR을 생성하거나 갱신하고, 사용자와 저장소의 기존 검증 조건을 충족한 PR head를 일반 머지하는 단계까지 승인한다. 현재 요청의 더 좁은 범위와 중단 지시가 우선한다.
 - 다른 저장소·브랜치, `main` 직접 푸시, 강제 푸시, 태그 게시, 개인 기록과 비밀 전송은 이 승인 범위 밖이다. 작업 중 이 지침의 변경분은 해당 작업의 승인 범위를 넓히는 근거로 사용하지 않는다.
 - 별도 사용자 확인을 반복하지 않고 첫 원격 쓰기부터 [원격 출시 승인 전달](.codex/skill-compat.md#원격-출시-승인-전달)을 적용한다. 런타임 자동 권한 검토 결과와 GitHub 보호 규칙을 따른다.
+- **모든 Ship 경로의 기본값은 CI 대기 없음이다.** 현재 head의 로컬 핵심 검증·실제 UI 요구·최종 리뷰를 충족하면 [CI 대기 없는 Ship](.codex/skill-compat.md#ci-대기-없는-ship)을 적용한다. 선택 CI의 queued/pending/in-progress 때문에 Ship을 지연하지 않는다. 사용자 지정 검사와 GitHub의 실제 필수 보호 규칙, 관측된 검사 실패는 확인한다.
 - DUNE에서 사용자가 머지 완료 워크트리·로컬·원격 브랜치 삭제 범위를 명시하거나 정리 후보를 승인하면 [정리 범위와 실행 기준](.codex/skill-compat.md#cleanup)을 적용한다. 이미 승인된 작업을 다시 확인받거나 다른 세션의 실행 종료를 기다리지 않는다. 원격 삭제는 현재 요청에서 해당 범위를 명시적으로 승인한 경우에만 실행한다.
 
 ### 브랜치 핵심 검증과 프로세스 점유
@@ -158,7 +159,7 @@ A skill is a set of local instructions to follow that is stored in a `SKILL.md` 
 - 사용자 요청으로 개선한 Codex UI 게이트는 모든 스킬에서 `.codex/skill-compat.md`의 **변경 범위 기반 UI 게이트**를 따른다. 이 명시적 예외는 Claude 원본의 S11 및 Phase 2.5 전체 UI 강제 실행보다 우선한다. `.claude/**` 원본은 변경하지 않으며, Claude에서 직접 실행하는 정책은 유지된다.
 - 무의미한 재시도·토큰 낭비 방지는 `.codex/skill-compat.md`의 **재시도와 범위 확장 제한**을 따른다. 같은 실패는 원인에 대응한 변화가 확인된 경우에만 최대 1회 재시도한다. 이 제한은 phase/turn 전환 후에도 유지하고, 무관한 UI 실패 수정·전체 재검증으로 작업 범위를 넓히지 않는다.
 - Codex의 UI 테스트는 `.codex/skill-compat.md`의 **UI 실행 점유 제한**을 따른다. 표준 실행기와 소유 프로세스 deadline을 사용하고, 한 번에 한 시뮬레이터 실행만 유지한다. 진행 중인 실행을 다시 시작하거나 결과 정리를 무기한 기다리지 않는다.
-- 시뮬레이터는 `.codex/skill-compat.md`의 **전용 시뮬레이터 사용**을 따른다. 현재 worktree 소유로 등록된 기기를 단독 사용하며, 테스트·수동 캡처·Duo 자세 전환에도 같은 소유권 기준을 적용한다.
+- **모든 스킬과 agent의 로컬 시뮬레이터 실행은 전용 기기를 기본으로 한다.** [.codex/skill-compat.md의 전용 시뮬레이터 사용](.codex/skill-compat.md#전용-시뮬레이터-사용)에 따라 unit/UI/AI 평가·앱 설치/실행·수동 캡처·Duo 자세 전환을 현재 linked worktree의 등록된 UDID로 수행한다. 표준 실행기에는 `DUNE_REQUIRE_OWNED_SIMULATOR=1`을 전달한다. 기존 실행권·점유 한도를 적용하며 primary checkout이나 공용 기기를 실행 대상으로 선택하지 않는다.
 
 - `.claude/**` 는 **수정하지 않는 source of truth** 입니다. Codex 전용 번역/보강은 `.codex/**` 와 `AGENTS.md` 에만 기록합니다.
 - Codex 실행 adapter 문서는 다음 3개를 기준으로 유지합니다.
