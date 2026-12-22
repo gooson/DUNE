@@ -1,5 +1,6 @@
 import Charts
 import SwiftUI
+import UIKit
 
 struct LifeIntakeMiniChart: View {
     let values: [Double?]
@@ -150,15 +151,12 @@ struct LifeIntakeTrendChart: View {
         return [0, history.count / 4, history.count / 2, history.count * 3 / 4, history.count - 1]
     }
 
-    private var selection: Binding<Double?> {
-        Binding(
-            get: { selectedIndex.map(Double.init) },
-            set: { position in
-                guard let position, position.isFinite, !history.isEmpty else { return }
-                let index = min(history.count - 1, max(0, Int(position.rounded())))
-                selectedDate = history[index].date
-            }
-        )
+    private func select(at location: CGPoint, proxy: ChartProxy, plotFrame: CGRect) {
+        guard plotFrame.contains(location), !history.isEmpty,
+              let position = proxy.value(atX: location.x - plotFrame.minX, as: Double.self),
+              position.isFinite else { return }
+        let index = min(history.count - 1, max(0, Int(position.rounded())))
+        selectedDate = history[index].date
     }
 
     var body: some View {
@@ -196,7 +194,12 @@ struct LifeIntakeTrendChart: View {
                             .foregroundStyle(color)
                             .symbolSize(index == selectedIndex ? 65 : 14)
                     } else {
-                        BarMark(x: .value("Day", Double(index)), y: .value("Amount", Double(value)), width: .ratio(0.65))
+                        RectangleMark(
+                            xStart: .value("Day", Double(index) - 0.32),
+                            xEnd: .value("Day", Double(index) + 0.32),
+                            yStart: .value("Amount", 0.0),
+                            yEnd: .value("Amount", Double(value))
+                        )
                             .foregroundStyle(LinearGradient(
                                 colors: [color, color.opacity(0.48)],
                                 startPoint: .top, endPoint: .bottom
@@ -225,7 +228,7 @@ struct LifeIntakeTrendChart: View {
         .chartXAxis {
             AxisMarks(values: axisIndices.map(Double.init)) { entry in
                 if let position = entry.as(Double.self), history.indices.contains(Int(position)) {
-                    AxisValueLabel {
+                    AxisValueLabel(centered: false, anchor: .top) {
                         Text(history[Int(position)].date, format: .dateTime.month(.defaultDigits).day())
                             .font(.caption2)
                     }
@@ -238,7 +241,17 @@ struct LifeIntakeTrendChart: View {
                 AxisValueLabel()
             }
         }
-        .chartXSelection(value: selection)
+        .chartOverlay { proxy in
+            GeometryReader { geometry in
+                if let anchor = proxy.plotFrame {
+                    let plotFrame = geometry[anchor]
+                    IntakeChartSelectionSurface { location in
+                        select(at: location, proxy: proxy, plotFrame: plotFrame)
+                    }
+                    .accessibilityHidden(true)
+                }
+            }
+        }
         .frame(height: 190)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Intake trend")
@@ -262,5 +275,60 @@ struct LifeIntakeTrendChart: View {
 
     func goal(_ day: IntakeDailyHistory) -> Int? {
         kind == .water ? day.goals.water : day.goals.caffeine
+    }
+}
+
+/// A directional pan lets the containing detail scroll vertically without selecting another day.
+private struct IntakeChartSelectionSurface: UIViewRepresentable {
+    let onSelect: (CGPoint) -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(onSelect: onSelect) }
+
+    func makeUIView(context: Context) -> UIView {
+        let view = UIView()
+        view.backgroundColor = .clear
+        let tap = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.handleTap(_:)))
+        tap.cancelsTouchesInView = false
+        let pan = UIPanGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.handlePan(_:)))
+        pan.maximumNumberOfTouches = 1
+        pan.cancelsTouchesInView = false
+        pan.delegate = context.coordinator
+        view.addGestureRecognizer(tap)
+        view.addGestureRecognizer(pan)
+        return view
+    }
+
+    func updateUIView(_ uiView: UIView, context: Context) {
+        context.coordinator.onSelect = onSelect
+    }
+
+    @MainActor
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        var onSelect: (CGPoint) -> Void
+
+        init(onSelect: @escaping (CGPoint) -> Void) { self.onSelect = onSelect }
+
+        @objc func handleTap(_ recognizer: UITapGestureRecognizer) {
+            guard recognizer.state == .ended, let view = recognizer.view else { return }
+            onSelect(recognizer.location(in: view))
+        }
+
+        @objc func handlePan(_ recognizer: UIPanGestureRecognizer) {
+            guard recognizer.state == .began || recognizer.state == .changed,
+                  let view = recognizer.view else { return }
+            onSelect(recognizer.location(in: view))
+        }
+
+        func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+            guard let pan = gestureRecognizer as? UIPanGestureRecognizer,
+                  let view = pan.view else { return true }
+            let velocity = pan.velocity(in: view)
+            return abs(velocity.x) > abs(velocity.y)
+        }
+
+        func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
+                               shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {
+            true
+        }
     }
 }

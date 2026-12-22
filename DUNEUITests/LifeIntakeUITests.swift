@@ -439,7 +439,8 @@ final class LifeIntakeKoreanUITests: UITestBaseCase {
             addScreenshotAttachment(named: "life-design-map-intake-ko-\(screenshot)")
         }
         func tap(_ identifier: String) {
-            XCTAssertTrue(app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 12))
+            XCTAssertTrue(app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 6)
+                || app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 12, direction: .down))
             app.buttons[identifier].firstMatch.tap()
         }
 
@@ -682,6 +683,14 @@ final class LifeIntakeTrendsUITests: SeededUITestBaseCase {
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: changed, object: chart)],
                                      timeout: 5), .completed,
                        "A chart tap should select another day")
+        let tappedDate = chart.value as? String
+        let dragStart = chart.coordinate(withNormalizedOffset: CGVector(dx: 0.35, dy: 0.48))
+        let dragEnd = chart.coordinate(withNormalizedOffset: CGVector(dx: 0.72, dy: 0.48))
+        dragStart.press(forDuration: 0.05, thenDragTo: dragEnd)
+        let dragged = NSPredicate(format: "value != %@", tappedDate ?? "")
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: dragged, object: chart)],
+                                     timeout: 5), .completed,
+                       "Horizontal chart scrubbing should select another day")
         let selectedDate = chart.value as? String
         XCTAssertNotNil(selectedDate)
         capture("life-design-map-water-trend-direct-selection")
