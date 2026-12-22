@@ -170,9 +170,12 @@ class SimulatorWorktreeTests(unittest.TestCase):
     def test_malformed_successful_baseline_stops_before_simulator_mutation(self):
         root = self.worktrees[0]
         source = "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"
+        trace = self.root / "simctl-calls.txt"
+        env = dict(os.environ, MOCK_TRACE=str(trace))
         result = self.shell(root, f"""
         _find_simulator_by_name() {{ return 0; }}
         _simctl_bounded() {{
+            printf '%s\\n' "$2" >> "$MOCK_TRACE"
             if [[ "$2" == "list" ]]; then
                 printf '{{"devices":{{"mock":{{}}}}}}'
             else
@@ -181,10 +184,11 @@ class SimulatorWorktreeTests(unittest.TestCase):
             fi
         }}
         ensure_worktree_simulator {source} 'iPhone Test'
-        """, check=False)
+        """, check=False, env=env)
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(result.stdout, "")
         self.assertIn("Invalid simulator baseline", result.stderr)
+        self.assertEqual(trace.read_text().splitlines(), ["list"])
         self.assertNotIn("unexpected mutation", result.stderr)
         self.assertEqual(registry.read_registry(root), [])
         self.assertEqual(registry.orphan_files(root), [])
@@ -209,6 +213,31 @@ class SimulatorWorktreeTests(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn("Could not query simulator", result.stderr)
                 self.assertNotIn("unexpected mutation or baseline", result.stderr)
+
+    def test_name_query_rejects_ambiguous_or_invalid_available_devices(self):
+        root = self.worktrees[0]
+        name = "iPhone Test"
+        device = {"udid": "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE",
+                  "name": name, "state": "Shutdown", "isAvailable": True}
+        other = dict(device, udid="11111111-2222-3333-4444-555555555555")
+        for entries in ([device, other], [dict(device, isAvailable=None)],
+                        [dict(device, isAvailable="false")]):
+            with self.subTest(entries=entries):
+                env = dict(os.environ, MOCK_INVENTORY=json.dumps({"devices": {"mock": entries}}))
+                result = self.shell(root, """
+                _simctl_bounded() { printf '%s' "$MOCK_INVENTORY"; }
+                _find_simulator_by_name 'iPhone Test'
+                """, check=False, env=env)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(result.stdout, "")
+        env = dict(os.environ, MOCK_INVENTORY=json.dumps({"devices": {"mock": [
+            device, dict(other, isAvailable=False),
+        ]}}))
+        result = self.shell(root, """
+        _simctl_bounded() { printf '%s' "$MOCK_INVENTORY"; }
+        _find_simulator_by_name 'iPhone Test'
+        """, env=env)
+        self.assertEqual(result.stdout.strip(), device["udid"])
 
     def test_registry_deletes_only_recorded_matching_device(self):
         root = self.worktrees[0]
@@ -414,6 +443,8 @@ path.write_text(json.dumps(state))
             {"devices": {"mock": [{"udid": "invalid"}]}},
             {"devices": {"mock": [{"udid": udid, "state": "Shutdown"}]}},
             {"devices": {"mock": [{"udid": udid, "name": name}]}},
+            {"devices": {"mock": [dict(device, isAvailable=None)]}},
+            {"devices": {"mock": [dict(device, isAvailable="false")]}},
             {"devices": {"mock": [device, device]}},
             {"devices": {"mock": [device], "other": [dict(device, udid=udid.lower())]}},
         ]

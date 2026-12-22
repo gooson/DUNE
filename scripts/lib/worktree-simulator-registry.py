@@ -161,6 +161,8 @@ def parse_device_inventory(data: object) -> dict[str, dict]:
             if (not isinstance(device.get("name"), str) or not device["name"]
                     or not isinstance(device.get("state"), str) or not device["state"]):
                 raise ValueError("simctl device must have a name and state")
+            if "isAvailable" in device and not isinstance(device["isAvailable"], bool):
+                raise ValueError("simctl device availability must be a boolean")
             key = udid.upper()
             if key in inventory:
                 raise ValueError(f"duplicate simctl device UDID: {key}")
