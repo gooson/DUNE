@@ -13,7 +13,8 @@ final class CompetitionUITests: SeededUITestBaseCase {
             "--ui-test-theme", "desertWarm", "--ui-test-style", dark ? "dark" : "light",
             "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"
         ]
-        if !name.contains("testJoin") && !name.contains("testUnavailable") && !name.contains("testCancelConnection") {
+        if !name.contains("testJoin") && !name.contains("testUnavailable") && !name.contains("testCancelConnection")
+            && !name.contains("testCompetitionCopyDisconnected") {
             arguments.append("--competition-connected")
         }
         if name.contains("testEmpty") { arguments.append("--competition-empty") }
@@ -98,6 +99,63 @@ final class CompetitionUITests: SeededUITestBaseCase {
         hierarchy.name = name + "-AX"
         hierarchy.lifetime = .keepAlways
         add(hierarchy)
+    }
+
+    func testCompetitionCopyDisconnected() {
+        openLeague(connected: false)
+        let description = app.staticTexts["Game Center에 연결해 주간 활동과 5km 기록을 비교해 보세요."]
+        XCTAssertTrue(description.waitForExistence(timeout: 5))
+        capture("A24-disconnected")
+    }
+
+    func testCompetitionCopyFiveKScore() throws {
+        try XCTSkipIf(isPad, "Score details are available on iPhone.")
+        openLeague()
+        tap("event-five-k")
+        let score = visible("score")
+        XCTAssertTrue(score.label.contains("가장 빠른 5km 기록"))
+        XCTAssertTrue(score.label.contains("23:40"))
+        capture("A24-five-k-indoor")
+        tap("score")
+        let subtitle = app.staticTexts["가장 빠른 5km 기록"]
+        XCTAssertTrue(subtitle.waitForExistence(timeout: 5))
+        let rules = visible("score-rules")
+        XCTAssertTrue(rules.label.contains("완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."))
+        capture("A26-five-k-indoor")
+        back(to: "friends")
+    }
+
+    func testCompetitionCopyFiveKRanking() {
+        openLeague()
+        tap("event-five-k")
+        tap("friends")
+        let ruleText = "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+        let rankingRules = app.staticTexts[ruleText]
+        XCTAssertTrue(rankingRules.waitForExistence(timeout: 5))
+        let rankingScroll = app.scrollViews.containing(.staticText, identifier: ruleText).firstMatch
+        XCTAssertTrue(app.revealFullyVisible(ruleText, in: rankingScroll))
+        capture("A25-five-k-indoor-rules")
+        tap("my-rank")
+        visible("rank-detail")
+        let detailRules = app.staticTexts[ruleText]
+        XCTAssertTrue(detailRules.waitForExistence(timeout: 5))
+        let detailScroll = app.scrollViews.containing(.staticText, identifier: ruleText).firstMatch
+        XCTAssertTrue(app.revealFullyVisible(ruleText, in: detailScroll))
+        capture("A25-five-k-indoor-rank-detail")
+        back(to: "my-rank")
+    }
+
+    func testCompetitionCopyFiveKPreviousRanking() {
+        openLeague()
+        tap("event-five-k")
+        tap("previous")
+        let ruleText = "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+        let rules = app.staticTexts[ruleText]
+        XCTAssertTrue(rules.waitForExistence(timeout: 5))
+        let scroll = app.scrollViews.containing(.staticText, identifier: ruleText).firstMatch
+        XCTAssertTrue(app.revealFullyVisible(ruleText, in: scroll))
+        capture("A28-five-k-indoor-previous")
+        back(to: "event-five-k")
     }
 
     func testJoinAndStopSharing() {

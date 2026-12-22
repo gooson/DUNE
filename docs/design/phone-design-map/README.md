@@ -130,6 +130,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-23 [실내·실외 5K 운동 리그 실제 화면](actual/competition-indoor-five-k-2026-12-23/index.html)에 A25 연결·5K 점수, A26 현재·지난 순위, A27 순위 상세, A28 점수 근거의 한국어 원본 22장을 등록했다. iPhone 4/4, iPad 3/3, Duo 접힘·펼침 각각 4/4 합성 기록 UI를 통과했다. [캡처 출처](actual/competition-indoor-five-k-2026-12-23/capture-index.json) 및 [Duo 활성 패널](actual/competition-indoor-five-k-2026-12-23/duo-panels.json)을 확인한다. 펼침 PNG는 원본 EXIF 회전 정보를 보존했다. 실제 HealthKit 기록과 Game Center 계정은 미검증이다.
+
 2026-12-23 [운동 리그 메달 실제 화면](actual/competition-medals-2026-12-23/index.html)에 T03·A01·A25·A28·A29·A30·W10의 원본 42장을 등록했다. iPhone 6/6, iPad 3/3, Duo 접힘·펼침 각각 6/6 합성 기록 UI를 통과했다. [촬영 출처와 검사](actual/competition-medals-2026-12-23/capture-index.json) 및 [Duo 활성 LCD/LCD-1 판독](actual/competition-medals-2026-12-23/duo-panels.json)을 확인한다. 물리 기기와 실제 Game Center 계정은 미검증이다.
 
 2026-12-23 [브리핑 보관과 체크인 실제 화면](actual/briefing-checkin-2026-12-23/index.html)의 물리 iPad Pro 13형(M4)에서 합성 기록으로 18개 기능과 1개 캡처 테스트를 통과했다. 실제 매일·매주 알림 예약 및 해제를 확인했으며 시스템 배너 전달·탭은 미검증이다. iPhone 18 Pro Max 전용 시뮬레이터에서 동일한 변경 범위의 8개 고유 UI 경로를 통과했고 한국어 다크 모드 및 영어 라이트 모드의 실제 앱 캡처를 보존했다. Duo는 현재 미검증이다.
