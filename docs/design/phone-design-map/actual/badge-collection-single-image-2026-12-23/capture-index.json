@@ -1,0 +1,273 @@
+{
+  "screen": "L26",
+  "sourceRevision": "472d2c9681052c0be857831a65343095cca62549",
+  "syntheticData": true,
+  "verification": {
+    "unitTestsPassed": 22,
+    "unitResultBundle": "dune-badge-single-a78e-unit-final.xcresult",
+    "mixed915StoryBytes": {
+      "crown": {
+        "jpeg": 818876,
+        "png": 3011770
+      },
+      "hall": {
+        "jpeg": 661771,
+        "png": 2969044
+      }
+    }
+  },
+  "devices": {
+    "phone": {
+      "name": "iPhone 18 Pro Max",
+      "passed": 1,
+      "resultBundle": "dune-badge-single-a78e-ui-phone-final.xcresult"
+    },
+    "ipad": {
+      "name": "iPad Pro 13형 (M5)",
+      "passed": 1,
+      "resultBundle": "dune-badge-single-a78e-ui-ipad-final.xcresult"
+    },
+    "duo-folded": {
+      "name": "iPhone Duo 접힘",
+      "passed": 1,
+      "resultBundle": "dune-badge-single-a78e-ui-duo-folded-final.xcresult",
+      "beforeDisplayReadback": "duo-folded-before.json",
+      "afterDisplayReadback": "duo-folded-after.json"
+    },
+    "duo-open": {
+      "name": "iPhone Duo 펼침",
+      "passed": 1,
+      "resultBundle": "dune-badge-single-a78e-ui-duo-open-final.xcresult",
+      "beforeDisplayReadback": "duo-open-before.json",
+      "afterDisplayReadback": "duo-open-after.json"
+    }
+  },
+  "captures": [
+    {
+      "filename": "images/phone-hall-system-share.png",
+      "device": "phone",
+      "deviceId": "C4F4C726-C5A0-4E3A-9564-8244514A3572",
+      "deviceName": "DUNE-badge-single-a78e",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionSingleImage()",
+      "originalAttachment": "L26-grand-single-hall-system-share_0_73A7430F-9DC4-40D1-94C3-887AD8534567.png",
+      "timestamp": 1797968687.403,
+      "size": [
+        1320,
+        2868
+      ],
+      "sha256": "8fda70b238f942040b15b0c302fcc6ac254c3160ca4946c4d9efb62b4361a2de"
+    },
+    {
+      "filename": "images/phone-hall-story-enlarged.png",
+      "device": "phone",
+      "deviceId": "C4F4C726-C5A0-4E3A-9564-8244514A3572",
+      "deviceName": "DUNE-badge-single-a78e",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionSingleImage()",
+      "originalAttachment": "L26-grand-single-hall-story-enlarged_0_3281E7D1-DB4E-4A59-B1A4-0DCDD481CEED.png",
+      "timestamp": 1797968681.205,
+      "size": [
+        1320,
+        2868
+      ],
+      "sha256": "c55a393e0333083a2a1beaf0b4683296bfac5e74cca94863e4446c38f980af97"
+    },
+    {
+      "filename": "images/phone-crown-system-share.png",
+      "device": "phone",
+      "deviceId": "C4F4C726-C5A0-4E3A-9564-8244514A3572",
+      "deviceName": "DUNE-badge-single-a78e",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionSingleImage()",
+      "originalAttachment": "L26-grand-single-crown-system-share_0_728B9240-C967-41FB-8BCB-7019DA4F8FCE.png",
+      "timestamp": 1797968646.142,
+      "size": [
+        1320,
+        2868
+      ],
+      "sha256": "1bf8ec89926be3a17d4561f5374b20f59c493ead9c36044f58c1d0146e010239"
+    },
+    {
+      "filename": "images/phone-crown-feed-enlarged.png",
+      "device": "phone",
+      "deviceId": "C4F4C726-C5A0-4E3A-9564-8244514A3572",
+      "deviceName": "DUNE-badge-single-a78e",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionSingleImage()",
+      "originalAttachment": "L26-grand-single-crown-feed-enlarged_0_6FE03655-B7DF-4A5B-8501-D180DB4C5612.png",
+      "timestamp": 1797968639.382,
+      "size": [
+        1320,
+        2868
+      ],
+      "sha256": "3049f65f8c9d2d6a928534e88b5e3c8acf79ea9e92bebd13d263fe8b07b51ecc"
+    },
+    {
+      "filename": "images/ipad-hall-system-share.png",
+      "device": "ipad",
+      "deviceId": "9B8EDDFD-BB98-489F-92D0-C4CF34F293F5",
+      "deviceName": "DUNE-badge-single-a78e-iPad",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionSingleImage()",
+      "originalAttachment": "L26-grand-single-hall-system-share_0_E188CC57-DC5E-4373-A75B-D9E1CDDF1696.png",
+      "timestamp": 1797968711.042,
+      "size": [
+        2064,
+        2752
+      ],
+      "sha256": "3331516cfd5553e992f8697ad15cf2aa6bb6adacaed02eddc5d6e9f79903c0fe"
+    },
+    {
+      "filename": "images/ipad-hall-story-enlarged.png",
+      "device": "ipad",
+      "deviceId": "9B8EDDFD-BB98-489F-92D0-C4CF34F293F5",
+      "deviceName": "DUNE-badge-single-a78e-iPad",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionSingleImage()",
+      "originalAttachment": "L26-grand-single-hall-story-enlarged_0_BD2B0DBD-FECA-4AF1-84B3-D2869B1AC021.png",
+      "timestamp": 1797968703.043,
+      "size": [
+        2064,
+        2752
+      ],
+      "sha256": "7bf56e7ee8e84b39c3a09b6464e78a3ebd89b53efcaf6e6a5be0e9797fd71e09"
+    },
+    {
+      "filename": "images/ipad-crown-system-share.png",
+      "device": "ipad",
+      "deviceId": "9B8EDDFD-BB98-489F-92D0-C4CF34F293F5",
+      "deviceName": "DUNE-badge-single-a78e-iPad",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionSingleImage()",
+      "originalAttachment": "L26-grand-single-crown-system-share_0_DCAF7A89-5D85-4520-BE04-3C62A526B86F.png",
+      "timestamp": 1797968667.076,
+      "size": [
+        2064,
+        2752
+      ],
+      "sha256": "75c977c3f105b8c619abc7838608592bc0cec2ae2ed73a7cf93352c9475c3eb9"
+    },
+    {
+      "filename": "images/ipad-crown-feed-enlarged.png",
+      "device": "ipad",
+      "deviceId": "9B8EDDFD-BB98-489F-92D0-C4CF34F293F5",
+      "deviceName": "DUNE-badge-single-a78e-iPad",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionSingleImage()",
+      "originalAttachment": "L26-grand-single-crown-feed-enlarged_0_ADEEDBB4-9FDE-4469-9D03-DB7AA52260B8.png",
+      "timestamp": 1797968659.546,
+      "size": [
+        2064,
+        2752
+      ],
+      "sha256": "843d6a9b559f7a63bb468cfe4d68823be7855b1c061f16db7f8a5b473b280dab"
+    },
+    {
+      "filename": "images/duo-folded-hall-system-share.png",
+      "device": "duo-folded",
+      "deviceId": "2793A351-6774-4311-9509-1A6B6494E3AD",
+      "deviceName": "DUNE-badge-single-a78e-Duo",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionSingleImage()",
+      "originalAttachment": "L26-grand-single-hall-system-share_0_40F52754-25C7-4C1F-BAE6-C37F63DCE132.png",
+      "timestamp": 1797968722.528,
+      "size": [
+        1398,
+        2034
+      ],
+      "sha256": "dab5d81209c1984b9042173bb72ce0a41e0b9942ba2b15687688aff3a394f1bb"
+    },
+    {
+      "filename": "images/duo-folded-hall-story-enlarged.png",
+      "device": "duo-folded",
+      "deviceId": "2793A351-6774-4311-9509-1A6B6494E3AD",
+      "deviceName": "DUNE-badge-single-a78e-Duo",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionSingleImage()",
+      "originalAttachment": "L26-grand-single-hall-story-enlarged_0_3A31C67C-43A5-454F-BB3A-63862A191154.png",
+      "timestamp": 1797968714.686,
+      "size": [
+        1398,
+        2034
+      ],
+      "sha256": "5d79084db26d5006e4cd7837129a419ef7dc2d9c562f2379a4bd0eab23c87118"
+    },
+    {
+      "filename": "images/duo-folded-crown-system-share.png",
+      "device": "duo-folded",
+      "deviceId": "2793A351-6774-4311-9509-1A6B6494E3AD",
+      "deviceName": "DUNE-badge-single-a78e-Duo",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionSingleImage()",
+      "originalAttachment": "L26-grand-single-crown-system-share_0_A0FF3E9A-9DBD-416D-B908-654999FC16E5.png",
+      "timestamp": 1797968679.226,
+      "size": [
+        1398,
+        2034
+      ],
+      "sha256": "9a81c8e88af92fca3bb21eacfc105d8d32321248096ddbc8eafbae2daaffdf6f"
+    },
+    {
+      "filename": "images/duo-folded-crown-feed-enlarged.png",
+      "device": "duo-folded",
+      "deviceId": "2793A351-6774-4311-9509-1A6B6494E3AD",
+      "deviceName": "DUNE-badge-single-a78e-Duo",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionSingleImage()",
+      "originalAttachment": "L26-grand-single-crown-feed-enlarged_0_A74D8F3B-CDDF-4F99-A298-FCE43C3A705A.png",
+      "timestamp": 1797968672.102,
+      "size": [
+        1398,
+        2034
+      ],
+      "sha256": "9e487c17fb6b95f46b6accbdd1023b389a6b0a1f01dd5ffcb7aba99633c59480"
+    },
+    {
+      "filename": "images/duo-open-hall-system-share.png",
+      "device": "duo-open",
+      "deviceId": "2793A351-6774-4311-9509-1A6B6494E3AD",
+      "deviceName": "DUNE-badge-single-a78e-Duo",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionSingleImage()",
+      "originalAttachment": "L26-grand-single-hall-system-share_0_D31A42CE-9417-4C08-B2AD-9B2CFBFAABE7.png",
+      "timestamp": 1797968898.963,
+      "size": [
+        2006,
+        2852
+      ],
+      "sha256": "d0b9573fc4a9bcbfb8d13c30ce7c633514afbcb827212b9460d7d9214be4c90c"
+    },
+    {
+      "filename": "images/duo-open-hall-story-enlarged.png",
+      "device": "duo-open",
+      "deviceId": "2793A351-6774-4311-9509-1A6B6494E3AD",
+      "deviceName": "DUNE-badge-single-a78e-Duo",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionSingleImage()",
+      "originalAttachment": "L26-grand-single-hall-story-enlarged_0_A59A5B24-7D92-4476-83B6-A43DF2F436B6.png",
+      "timestamp": 1797968891.13,
+      "size": [
+        2006,
+        2852
+      ],
+      "sha256": "cbaa594f06eb39db9eccdd4f1c054ac92d71d681f5aee6eee8165c0166045d31"
+    },
+    {
+      "filename": "images/duo-open-crown-system-share.png",
+      "device": "duo-open",
+      "deviceId": "2793A351-6774-4311-9509-1A6B6494E3AD",
+      "deviceName": "DUNE-badge-single-a78e-Duo",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionSingleImage()",
+      "originalAttachment": "L26-grand-single-crown-system-share_0_77C444F0-6210-464F-AFC0-9844875DC25D.png",
+      "timestamp": 1797968855.806,
+      "size": [
+        2006,
+        2852
+      ],
+      "sha256": "c6ccb357a74412865594702a90ee5aa8e6cb4a3c8ce4a68acafa2eb48120f792"
+    },
+    {
+      "filename": "images/duo-open-crown-feed-enlarged.png",
+      "device": "duo-open",
+      "deviceId": "2793A351-6774-4311-9509-1A6B6494E3AD",
+      "deviceName": "DUNE-badge-single-a78e-Duo",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionSingleImage()",
+      "originalAttachment": "L26-grand-single-crown-feed-enlarged_0_FF7E6C8E-5A40-4259-AE75-2A714396025E.png",
+      "timestamp": 1797968848.647,
+      "size": [
+        2006,
+        2852
+      ],
+      "sha256": "b69c5b4bdc31689f1c63fa8fc4ec63387b96d5da2a188ebd5008cb16fe2c5f3f"
+    }
+  ],
+  "initialFailure": "신규 대량 fixture와 함께 1,031 earned를 표시했으나, 이전 검사 정규식은 천 단위 쉼표를 처리하지 못했다. 실제 화면·AX로 확인하고 숫자 추출 검사를 수정했다.",
+  "scope": "배지 915개 이상 합성 이력, 두 장식 포스터와 피드·스토리, 날짜·QR 기본 ON, 단일 JPEG 공유. 실제 Instagram 확장과 실물 기기는 미검증."
+}
