@@ -23559,19 +23559,19 @@
         }
       }
     },
-    "Connect to Game Center to compare weekly activity and outdoor 5K times." : {
+    "Connect to Game Center to compare weekly activity and 5K times." : {
       "extractionState" : "manual",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Game Centerに接続して週間アクティビティや屋外5kmのタイムを競いましょう。"
+            "value" : "Game Centerに接続して週間アクティビティや5kmのタイムを競いましょう。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Game Center에 연결해 주간 활동과 실외 5km 기록을 비교해 보세요."
+            "value" : "Game Center에 연결해 주간 활동과 5km 기록을 비교해 보세요."
           }
         }
       }
@@ -34986,19 +34986,19 @@
         }
       }
     },
-    "Fastest outdoor 5K" : {
+    "Fastest 5K" : {
       "extractionState" : "manual",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "屋外5kmの最速記録"
+            "value" : "5kmの最速記録"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "가장 빠른 실외 5km 기록"
+            "value" : "가장 빠른 5km 기록"
           }
         }
       }
@@ -63745,6 +63745,7 @@
       }
     },
     "Page %@ of %@" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -105152,19 +105153,19 @@
         }
       }
     },
-    "Your fastest continuous 5 km from a completed outdoor run counts, including stops. Indoor runs and estimates from average pace or total distance are excluded." : {
+    "Your fastest continuous 5 km from a completed indoor or outdoor run counts, including stops. Estimates from average pace or total distance are excluded." : {
       "extractionState" : "manual",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "完了した屋外ランニングで連続した最速5kmの経過時間を競います。停止時間も含みます。屋内ランニングや平均ペース・総距離からの推定値は対象外です。"
+            "value" : "完了した屋内・屋外ランニングで連続した最速5kmの経過時間を競います。停止時間も含みます。平均ペース・総距離からの推定値は対象外です。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "완료한 실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 실내 달리기와 평균 페이스 또는 총거리로 추산한 기록은 제외해요."
+            "value" : "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
           }
         }
       }
