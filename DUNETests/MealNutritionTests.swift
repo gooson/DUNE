@@ -1,0 +1,74 @@
+import Foundation
+import Testing
+@testable import DUNE
+
+@MainActor
+struct MealNutritionTests {
+    private func food(amount: Double? = 150) -> MealItem {
+        MealItem(name: "Rice", quantity: amount, unit: .grams, basisAmount: 100,
+                 basisNutrients: MealNutrients(energyKcal: 130, carbohydratesG: 28, proteinG: 3, fatG: 0),
+                 source: "Fixture")
+    }
+
+    @Test func scaleAndPartialSummary() {
+        let item = food()
+        #expect(item.consumedNutrients.energyKcal == 195)
+        #expect(item.consumedNutrients.carbohydratesG == 42)
+        #expect(item.consumedNutrients.fatG == 0)
+        #expect(item.consumedNutrients.sodiumMG == nil)
+        let record = MealRecord(consumedAt: .now, kind: .lunch, items: [item, food(amount: nil)])
+        let summary = MealNutritionSummary(records: [record])
+        #expect(summary.nutrients.energyKcal == 195)
+        #expect(summary.incompleteItems == 1)
+        #expect(summary.items == 2)
+    }
+
+    @Test func storeEditDateAndDelete() throws {
+        let store = try MealStore(inMemory: true)
+        let date = Calendar.current.startOfDay(for: .now).addingTimeInterval(-3600)
+        var meal = MealRecord(consumedAt: date, kind: .dinner, items: [food()])
+        try store.save(meal)
+        #expect(try store.records(on: date).map(\.id) == [meal.id])
+        meal.consumedAt = date.addingTimeInterval(-86400)
+        try store.save(meal)
+        #expect(try store.records(on: date).isEmpty)
+        #expect(try store.records(on: meal.consumedAt).map(\.id) == [meal.id])
+        try store.delete(meal.id)
+        #expect(try store.records(on: meal.consumedAt).isEmpty)
+    }
+
+    @Test func invalidAndDuplicateImport() throws {
+        let store = try MealStore(inMemory: true)
+        var item = food()
+        item.quantity = .nan
+        #expect(!item.isValid)
+        let id = UUID()
+        let meal = MealRecord(consumedAt: .now, kind: .lunch, items: [food()], importedHealthID: id)
+        try store.save(meal)
+        let duplicate = MealRecord(consumedAt: .now.addingTimeInterval(-86400), kind: .lunch, items: [food()], importedHealthID: id)
+        #expect(throws: MealStoreError.self) { try store.save(duplicate) }
+    }
+
+    @Test func exportQueueSurvivesEditsAndDelete() async throws {
+        let store = try MealStore(inMemory: true)
+        var meal = MealRecord(consumedAt: .now, kind: .lunch, items: [food()])
+        try store.save(meal)
+        try store.queueExport(meal.id)
+        let first = try #require(store.exportJob(for: meal.id))
+        #expect(first.version == 1)
+        meal.items = [food(amount: 100)]
+        try store.save(meal)
+        let updated = try #require(store.exportJob(for: meal.id))
+        #expect(updated.version == 2)
+        #expect(updated.previous?.items.count == 1)
+        #expect(updated.target?.items.first?.quantity == 100)
+        try await store.syncPendingExports { job in #expect(job.id == meal.id) }
+        #expect(try store.pendingExports().isEmpty)
+        try store.delete(meal.id)
+        let deleted = try #require(store.pendingExports().first)
+        #expect(deleted.target == nil)
+        #expect(deleted.previous?.id == meal.id)
+        try await store.syncPendingExports { _ in }
+        #expect(try store.pendingExports().isEmpty)
+    }
+}
