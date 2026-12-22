@@ -21,10 +21,15 @@ struct ShareCardIcon: View {
 struct SharePosterImage: View {
     let image: UIImage
     let title: String
+    var supportsOriginalSize = false
     @State private var enlarged = false
+    @State private var originalSize = false
 
     var body: some View {
-        Button { enlarged = true } label: {
+        Button {
+            originalSize = false
+            enlarged = true
+        } label: {
             Image(uiImage: image)
                 .resizable()
                 .scaledToFit()
@@ -36,20 +41,48 @@ struct SharePosterImage: View {
         .accessibilityHint("View image full size")
         .fullScreenCover(isPresented: $enlarged) {
             NavigationStack {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFit()
-                    .padding(DS.Spacing.lg)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                Group {
+                    if originalSize {
+                        let pixels = CGSize(width: image.size.width * image.scale, height: image.size.height * image.scale)
+                        ScrollView([.horizontal, .vertical]) {
+                            enlargedImage
+                                .frame(width: pixels.width, height: pixels.height)
+                                .padding(DS.Spacing.lg)
+                        }
+                    } else {
+                        enlargedImage
+                            .scaledToFit()
+                            .padding(DS.Spacing.lg)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    }
+                }
                     .navigationTitle(Text(verbatim: title))
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
                             Button("Close") { enlarged = false }
+                                .accessibilityIdentifier("share-poster-enlarged-close")
+                        }
+                        if supportsOriginalSize {
+                            ToolbarItem(placement: .primaryAction) {
+                                Button {
+                                    originalSize.toggle()
+                                } label: {
+                                    Text(originalSize ? "Fit to screen" : "Original size")
+                                }
+                                .accessibilityIdentifier("share-poster-original-size")
+                            }
                         }
                     }
             }
         }
+    }
+
+    private var enlargedImage: some View {
+        Image(uiImage: image)
+            .resizable()
+            .accessibilityLabel(Text(verbatim: title))
+            .accessibilityIdentifier("share-poster-enlarged-image")
     }
 }
 
