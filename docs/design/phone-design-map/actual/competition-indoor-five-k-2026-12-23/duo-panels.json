@@ -1,0 +1,46 @@
+{
+  "duo-closed": {
+    "before": {
+      "active_panel": "LCD",
+      "display_id": 1,
+      "native_size": [
+        1398,
+        2034
+      ],
+      "orientation": "rot0",
+      "source": ".xcodebuild/competition-indoor-duo-closed-before.json"
+    },
+    "after": {
+      "active_panel": "LCD",
+      "display_id": 1,
+      "native_size": [
+        1398,
+        2034
+      ],
+      "orientation": "rot0",
+      "source": ".xcodebuild/competition-indoor-duo-closed-after.json"
+    }
+  },
+  "duo-open": {
+    "before": {
+      "active_panel": "LCD-1",
+      "display_id": 3,
+      "native_size": [
+        2007,
+        2853
+      ],
+      "orientation": "rot90",
+      "source": ".xcodebuild/competition-indoor-duo-open-before.json"
+    },
+    "after": {
+      "active_panel": "LCD-1",
+      "display_id": 3,
+      "native_size": [
+        2007,
+        2853
+      ],
+      "orientation": "rot90",
+      "source": ".xcodebuild/competition-indoor-duo-open-after.json"
+    }
+  }
+}

@@ -89,6 +89,7 @@ struct LifeJournalSection: View {
             LifeIntakeSection(selectedDate: $selectedDate) {
                 durationCard
             }
+            LifeMealSection(selectedDate: $selectedDate)
 
             if pinnedHabits.isEmpty {
                 Text("Pin a habit to record it here.")

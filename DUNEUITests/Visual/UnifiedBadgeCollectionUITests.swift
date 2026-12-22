@@ -16,8 +16,8 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
             arguments += ["--competition-fixture", "--competition-connected", "--ui-delay-workout-badge-restore",
                           "--ui-test-theme", "redBreath", "--ui-test-style", "dark"]
         }
-        if name.contains("testGrandCollectionMultiplePages") {
-            arguments.append("--ui-grand-badge-pages")
+        if name.contains("testGrandCollectionSingleImage") {
+            arguments.append("--ui-grand-badge-single-image")
         }
         return arguments
     }
@@ -557,45 +557,34 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         XCTAssertTrue(item("badge-collection-scope-all").isSelected)
     }
 
-    func testGrandCollectionMultiplePages() {
+    func testGrandCollectionSingleImage() {
         navigateToLife()
         openCollection(from: "life-seasonal-missions")
-        let largeCollection = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", ".*[1-9][0-9]{2,} earned.*")).firstMatch
-        XCTAssertTrue(largeCollection.waitForExistence(timeout: 25), "Synthetic earned collection exceeds one page")
+        let largeCollection = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "[0-9][0-9,]* earned")).firstMatch
+        XCTAssertTrue(largeCollection.waitForExistence(timeout: 25))
+        let earnedCount = Int(largeCollection.label.filter(\.isNumber)) ?? 0
+        XCTAssertGreaterThanOrEqual(earnedCount, 915, "Synthetic earned collection exceeds the artwork capacity")
         tap("badge-collection-share")
-        let page = item("share-image-page")
-        XCTAssertTrue(page.waitForExistence(timeout: 25))
-        XCTAssertTrue(page.label.hasPrefix("Page 1 of"))
-        let previous = app.buttons["share-image-previous-page"].firstMatch
-        let next = app.buttons["share-image-next-page"].firstMatch
-        XCTAssertFalse(previous.isEnabled)
-        XCTAssertTrue(next.isEnabled)
+        XCTAssertTrue(item("share-image-preview").waitForExistence(timeout: 25))
+        XCTAssertFalse(item("share-image-page").exists)
+        XCTAssertFalse(item("share-image-next-page").exists)
+        XCTAssertFalse(item("share-image-previous-page").exists)
         selectGrandShareSegment("Dark appearance", in: "share-image-appearance")
-        let first = captureGrandPoster(named: "L26-grand-multiple-first", enlarged: true)
-        tap("share-image-next-page", maxSwipes: 6)
-        XCTAssertTrue(page.waitForExistence(timeout: 15))
-        XCTAssertTrue(page.label.hasPrefix("Page 2 of"))
-        XCTAssertTrue(previous.isEnabled)
-        let second = captureGrandPoster(named: "L26-grand-multiple-second")
-        XCTAssertNotEqual(first, second)
-        tap("share-image-previous-page", maxSwipes: 6)
-        XCTAssertTrue(page.waitForExistence(timeout: 15))
-        XCTAssertTrue(page.label.hasPrefix("Page 1 of"))
-        tap("share-image-next-page", maxSwipes: 6)
-        XCTAssertTrue(page.waitForExistence(timeout: 15))
+        let crown = captureGrandPoster(named: "L26-grand-single-crown-feed", enlarged: true)
+        XCTAssertEqual(item("share-image-send").label, "Share Image")
+        openAndCancelSystemShare(named: "L26-grand-single-crown-system-share")
+
         selectGrandShareSegment("Hall of Honor", in: "share-image-badge-style")
-        XCTAssertTrue(page.waitForExistence(timeout: 15))
-        XCTAssertTrue(page.label.hasPrefix("Page 1 of"))
         selectGrandShareSegment("Light appearance", in: "share-image-appearance")
-        _ = captureGrandPoster(named: "L26-grand-multiple-hall-first", enlarged: true)
-        tap("share-image-next-page", maxSwipes: 6)
-        XCTAssertTrue(page.waitForExistence(timeout: 15))
+        let hall = captureGrandPoster(named: "L26-grand-single-hall-feed", enlarged: true)
+        XCTAssertNotEqual(crown, hall)
         selectGrandShareSegment("Story 9:16", in: "share-image-format")
-        XCTAssertTrue(page.waitForExistence(timeout: 15))
-        XCTAssertTrue(page.label.hasPrefix("Page 2 of"))
-        _ = captureGrandPoster(named: "L26-grand-multiple-hall-story-second")
-        XCTAssertEqual(item("share-image-send").label, "Share All Images")
-        openAndCancelSystemShare(named: "L26-grand-multiple-system-share")
+        _ = captureGrandPoster(named: "L26-grand-single-hall-story", enlarged: true)
+        XCTAssertFalse(item("share-image-page").exists)
+        XCTAssertEqual(item("share-image-send").label, "Share Image")
+        XCTAssertEqual(app.switches["share-image-date"].firstMatch.value as? String, "1")
+        XCTAssertEqual(app.switches["share-image-qr"].firstMatch.value as? String, "1")
+        openAndCancelSystemShare(named: "L26-grand-single-hall-system-share")
         closeSharePreview()
     }
 

@@ -50,13 +50,11 @@ struct CompetitionEvidenceServiceTests {
         #expect(source() != source(model: "Another device"))
     }
 
-    @Test("5K eligibility requires explicit outdoor running")
-    func outdoorRun() {
-        let outdoor = [HKMetadataKeyIndoorWorkout: false]
-        #expect(Service.isOutdoorRun(.running, metadata: outdoor))
-        #expect(!Service.isOutdoorRun(.running, metadata: nil))
-        #expect(!Service.isOutdoorRun(.running, metadata: [HKMetadataKeyIndoorWorkout: true]))
-        #expect(!Service.isOutdoorRun(.walking, metadata: outdoor))
+    @Test("5K eligibility accepts running regardless of indoor or outdoor location")
+    func eligibleRun() {
+        #expect(Service.isEligibleRun(.running))
+        #expect(!Service.isEligibleRun(.walking))
+        #expect(!Service.isEligibleRun(.cycling))
     }
 
     @Test("A known partial read window suppresses that metric for the week")

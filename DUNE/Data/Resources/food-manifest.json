@@ -1,0 +1,53 @@
+{
+  "food-kr": {
+    "version": 1,
+    "count": 23373,
+    "sha256": "f7584bf4b83bab3d3a63eaf159def0716ce38918006bd89243afb0ba986a9137",
+    "size": 11063289,
+    "sources": [
+      "https://www.data.go.kr/data/15100070/standard.do",
+      "https://www.data.go.kr/data/15100065/standard.do"
+    ],
+    "license": "공공데이터포털 이용허락범위 제한 없음",
+    "originalSHA256": {
+      "15100070.header.json": "fe6b35d1966a33d74d3622688d511887e4b5dc889ebba7f52add5ea4a00ae903",
+      "15100070.1.json": "527f84795fa2c51ec23f6892601c8903b83e75c3ae3e86b06dfc583149523d74",
+      "15100070.2.json": "8f36a1ed0aa8bc43cabf7174c07d30e9283f2aada835da671d46b7f7cb5724e4",
+      "15100065.header.json": "48030860c66f2033745cddaf3379e01d5f05f48ff01467be91c6d96f4aefe7d1",
+      "15100065.1.json": "2dcc52a10be6c4dcf1e1ff2f6daa24ab3f4ed8a81da6bb1d01d3d848fd004671"
+    }
+  },
+  "food-products": {
+    "version": 1,
+    "count": 50000,
+    "sha256": "f9e8e0aafeab79358e416ca016b75afecce060582a4f4c0fe39e032d4d25af0e",
+    "size": 26731309,
+    "sources": [
+      "https://www.data.go.kr/data/15100066/standard.do"
+    ],
+    "license": "공공데이터포털 이용허락범위 제한 없음",
+    "originalSHA256": {
+      "15100066.header.json": "2be02521ab71618e92f69538ed56fde0603b17410902a6815e7d8a7185ad5af8",
+      "15100066.1.json": "845a8710fe9231544433f1816764a7e6337a361425080876b01c725fe0bb2c50",
+      "15100066.2.json": "018e810f9c24b462625faa3481c2beaa80d9a50116377ca5b25528c42d13d98c",
+      "15100066.3.json": "75dcc4e18c22aa53087b59c11caae0171319f9289da584b5e14e01f73738a979",
+      "15100066.4.json": "27dcb3185cde61b55e9e9476fa51e6322207442e5517ffd411e510af77acb7ff",
+      "15100066.5.json": "891f5caaa7d436f7f10cad1d06fffb0fc565421e6fc302e3347602d00fd86aba"
+    }
+  },
+  "food-us": {
+    "version": 1,
+    "count": 586,
+    "sha256": "7c422db7781ade86712a638cc9607ea975e0b751eafdb2ef2737b39ac4edd9f5",
+    "size": 219548,
+    "sources": [
+      "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-10-29.zip",
+      "https://api.nal.usda.gov/fdc/v1/foods/search?query=kimchi&dataType=Branded&pageSize=200"
+    ],
+    "license": "USDA FoodData Central CC0 1.0",
+    "originalSHA256": {
+      "foundation-2026-10.zip": "dd414cc9f1a132626bad354ef6655972c78b44aff14f16114dc899708663c579",
+      "us-kimchi.json": "01221ab0df5d62f4d9c9709e4263c5a8b13f4d8f9e3724ad04e57adf6c5c56d3"
+    }
+  }
+}

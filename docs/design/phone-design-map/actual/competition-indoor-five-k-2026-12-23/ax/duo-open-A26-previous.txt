@@ -1,0 +1,127 @@
+Optional(Attributes: Application, 0x10618e6c0, pid: 54658, label: '듄'
+Element subtree:
+ →Application, 0x10618e6c0, pid: 54658, label: '듄'
+    Window, 0x10618dcc0, {{0.0, -0.0}, {951.0, 669.0}}
+      Other, 0x10618cc80, {{0.0, -0.0}, {951.0, 669.0}}
+      Other, 0x10618f980, {{0.0, -0.0}, {951.0, 669.0}}
+        Other, 0x10618cb40, {{0.0, -0.0}, {951.0, 669.0}}
+          Other, 0x10618c640, {{0.0, -0.0}, {951.0, 669.0}}
+            Other, 0x10618d900, {{0.0, -0.0}, {951.0, 669.0}}
+              Other, 0x10618f700, {{0.0, -0.0}, {867.0, 635.0}}
+              Other, 0x10618ef80, {{0.0, -0.0}, {951.0, 669.0}}
+                Other, 0x10618d7c0, {{0.0, -0.0}, {951.0, 669.0}}
+                  Other, 0x10618fac0, {{0.0, -0.0}, {951.0, 669.0}}
+                    Other, 0x10618c140, {{0.0, -0.0}, {951.0, 669.0}}
+                      Other, 0x10618e300, {{0.0, -0.0}, {951.0, 669.0}}
+                        Other, 0x10618d680, {{0.0, -0.0}, {951.0, 669.0}}
+                          Other, 0x10618d400, {{0.0, -0.0}, {951.0, 669.0}}
+                            NavigationBar, 0x10618c8c0, {{0.0, 24.0}, {951.0, 58.0}}, identifier: '지난 회차 결과'
+                            Toolbar, 0x10618de00, {{0.0, -0.0}, {951.0, 669.0}}, identifier: 'Toolbar', label: '도구 막대'
+                              Other, 0x10618c280, {{0.0, -0.0}, {951.0, 669.0}}
+                            Other, 0x10618ca00, {{0.0, -0.0}, {951.0, 669.0}}
+                              Other, 0x10618ebc0, {{0.0, -0.0}, {951.0, 669.0}}
+                                Other, 0x10618da40, {{0.0, -0.0}, {951.0, 669.0}}
+                                  Other, 0x10618d040, {{0.0, -0.0}, {951.0, 669.0}}
+                                    Image, 0x10618c3c0, {{0.0, -91.7}, {951.0, 760.7}}
+                                    ScrollView, 0x10618c780, {{0.0, -0.0}, {951.0, 669.0}}
+                                      Other, 0x10618e440, {{0.0, -75.7}, {867.0, 710.7}}
+                                        StaticText, 0x10618d540, {{69.5, -59.7}, {64.7, 24.0}}, label: '5K 타임'
+                                        Button, 0x102e935c0, {{69.7, -19.7}, {364.0, 44.0}}, identifier: 'competition-scope-world', label: '전 세계', Selected
+                                        Button, 0x102e91180, {{433.7, -19.7}, {364.0, 44.0}}, identifier: 'competition-scope-friends', label: '친구'
+                                        StaticText, 0x102fe2bc0, {{71.3, 40.3}, {380.5, 15.7}}, label: '2026년 12월 14일 오전 12:00 – 2026년 12월 21일 오전 12:00'
+                                        Button, 0x102fe17c0, {{69.7, 72.0}, {728.0, 60.0}}, identifier: 'competition-my-rank', label: '내 순위, 12위, 24:13'
+                                          StaticText, 0x102fe1540, {{81.7, 85.0}, {34.0, 34.0}}, label: 'D'
+                                          StaticText, 0x102fe1e00, {{123.5, 81.8}, {48.3, 20.3}}, label: '내 순위'
+                                          StaticText, 0x102fe3480, {{720.2, 91.8}, {48.3, 20.3}}, label: '24:13'
+                                          StaticText, 0x102fe0dc0, {{123.5, 104.2}, {31.7, 18.0}}, label: '12위'
+                                          Image, 0x102fe1f40, {{779.0, 97.0}, {6.0, 10.3}}, identifier: 'chevron.right', label: '앞으로'
+                                        Button, 0x102fe2d00, {{89.7, 227.0}, {226.7, 154.3}}, identifier: 'competition-rank-2', label: 'Sable, 21:33, 2위'
+                                          StaticText, 0x102fe2f80, {{179.0, 227.0}, {48.0, 48.0}}, label: 'S'
+                                          StaticText, 0x102fe2440, {{182.8, 283.0}, {40.0, 18.0}}, label: 'Sable'
+                                          StaticText, 0x102fe2080, {{185.0, 309.0}, {35.7, 14.3}}, label: '21:33'
+                                          StaticText, 0x102fe3340, {{194.2, 339.5}, {17.3, 33.7}}, label: '2위'
+                                        Button, 0x102fe1180, {{320.3, 168.0}, {226.7, 213.3}}, identifier: 'competition-rank-1', label: 'Nori, 21:17, 1위'
+                                          Image, 0x102fe0f00, {{423.0, 169.3}, {21.3, 16.3}}, identifier: 'crown.fill', label: '채워진 왕관'
+                                          StaticText, 0x102fe35c0, {{402.7, 195.0}, {62.0, 62.0}}, label: 'N'
+                                          StaticText, 0x102fe2800, {{418.5, 265.0}, {30.0, 18.0}}, label: 'Nori'
+                                          StaticText, 0x102fe2580, {{415.7, 291.0}, {35.7, 14.3}}, label: '21:17'
+                                          StaticText, 0x102fe1b80, {{426.5, 330.5}, {14.0, 33.7}}, label: '1위'
+                                        Button, 0x102fe1cc0, {{551.0, 237.0}, {226.7, 144.3}}, identifier: 'competition-rank-3', label: 'Reef, 21:49, 3위'
+                                          StaticText, 0x102fe3840, {{640.3, 237.0}, {48.0, 48.0}}, label: 'R'
+                                          StaticText, 0x102fe0280, {{647.8, 293.0}, {32.7, 18.0}}, label: 'Reef'
+                                          StaticText, 0x102fe3700, {{646.3, 319.0}, {35.7, 14.3}}, label: '21:49'
+                                          StaticText, 0x106aac000, {{655.2, 344.5}, {18.0, 33.7}}, label: '3위'
+                                        Button, 0x106aac140, {{69.7, 417.3}, {728.0, 60.0}}, identifier: 'competition-rank-11', label: 'Luna, 11위, 23:57'
+                                          StaticText, 0x106aac280, {{81.7, 430.3}, {34.0, 34.0}}, label: 'L'
+                                          StaticText, 0x106aac3c0, {{123.5, 427.2}, {39.0, 20.3}}, label: 'Luna'
+                                          StaticText, 0x106aac500, {{720.2, 437.2}, {48.3, 20.3}}, label: '23:57'
+                                          StaticText, 0x106aac640, {{123.5, 449.5}, {31.7, 18.0}}, label: '11위'
+                                          Image, 0x106aac780, {{779.0, 442.0}, {6.0, 10.3}}, identifier: 'chevron.right', label: '앞으로'
+                                        Button, 0x106aac8c0, {{69.7, 477.7}, {728.0, 60.0}}, identifier: 'competition-rank-13', label: 'Rin, 13위, 24:29'
+                                          StaticText, 0x106aaca00, {{81.7, 490.7}, {34.0, 34.0}}, label: 'R'
+                                          StaticText, 0x106aacb40, {{123.5, 487.5}, {25.3, 20.3}}, label: 'Rin'
+                                          StaticText, 0x106aacc80, {{720.2, 497.5}, {48.3, 20.3}}, label: '24:29'
+                                          StaticText, 0x106aacdc0, {{123.5, 509.8}, {31.7, 18.0}}, label: '13위'
+                                          Image, 0x106aacf00, {{779.0, 502.7}, {6.0, 10.3}}, identifier: 'chevron.right', label: '앞으로'
+                                        StaticText, 0x106aad040, {{69.5, 553.7}, {223.7, 15.7}}, identifier: 'competition-ranking-updated', label: '2026년 12월 23일 오전 4:58 업데이트됨'
+                                        StaticText, 0x106aad180, {{69.5, 585.3}, {660.7, 33.7}}, label: '완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요.'
+                                      Other, 0x106aad2c0, {{918.0, 82.0}, {30.0, 532.0}}, label: '수직 스크롤 막대, 2페이지', value: 100%
+                                        Other, 0x106aad400, {{945.0, 153.3}, {3.0, 457.7}}
+                                      Other, 0x106aad540, {{918.0, 82.0}, {30.0, 532.0}}, label: '수직 스크롤 막대, 2페이지', value: 100%
+                                        Other, 0x106aad680, {{945.0, 153.3}, {3.0, 457.7}}
+                Other, 0x106aad7c0, {{0.0, -0.0}, {951.0, 669.0}}
+                  Toolbar, 0x106aad900, {{0.0, -0.0}, {951.0, 669.0}}, identifier: 'Toolbar', label: '도구 막대'
+                    Other, 0x106aada40, {{0.0, -0.0}, {951.0, 669.0}}
+                      Other, 0x106aadb80, {{0.0, -0.0}, {951.0, 669.0}}
+                        Other, 0x106aadcc0, {{0.0, -0.0}, {951.0, 669.0}}
+                          Other, 0x106aade00, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x106aadf40, {{879.0, 124.0}, {48.0, 48.0}}
+                              Other, 0x106aae080, {{879.0, 124.0}, {48.0, 48.0}}
+                                Other, 0x106aae1c0, {{884.0, 129.0}, {38.0, 38.0}}
+                                  Other, 0x106aae300, {{884.0, 129.0}, {38.0, 38.0}}
+                                    Button, 0x106aae440, {{884.0, 129.0}, {38.0, 38.0}}, identifier: 'BackButton', label: '뒤로'
+                        Other, 0x106aae580, {{0.0, -0.0}, {951.0, 669.0}}
+                          Other, 0x106aae6c0, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x106aae800, {{879.0, 433.0}, {48.0, 212.0}}
+                              Other, 0x106aae940, {{879.0, 433.0}, {48.0, 212.0}}
+                                Other, 0x106aaea80, {{879.0, 433.0}, {48.0, 212.0}}
+                                  Other, 0x106aaebc0, {{879.0, 433.0}, {48.0, 212.0}}
+                                    Other, 0x106aaed00, {{879.0, 433.0}, {48.0, 212.0}}
+                                      Other, 0x106aaee40, {{879.0, 433.0}, {48.0, 212.0}}
+                                        Other, 0x106aaef80, {{879.0, 433.0}, {44.0, 58.0}}
+                                        Other, 0x106aaf0c0, {{879.0, 433.0}, {48.0, 212.0}}
+                                          Button, 0x106aaf200, {{881.0, 435.0}, {44.0, 58.0}}, label: 'Today'
+                                            Image, 0x106aaf340, {{890.3, 447.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: '채워진 텍스트 클립보드에 있는 하트'
+                                          Button, 0x106aaf480, {{881.0, 485.0}, {44.0, 58.0}}, label: 'Activity', Selected
+                                            Image, 0x106aaf5c0, {{891.3, 498.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: '불꽃'
+                                          Button, 0x106aaf700, {{881.0, 535.0}, {44.0, 58.0}}, label: 'Wellness'
+                                            Image, 0x106aaf840, {{888.7, 551.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: '나뭇잎'
+                                          Button, 0x106aaf980, {{881.0, 585.0}, {44.0, 58.0}}, label: 'Life'
+                                            Image, 0x106aafac0, {{887.0, 600.3}, {32.0, 27.3}}, identifier: 'checklist', label: '체크 표시가 있는 체크리스트'
+                                        Other, 0x106aafc00, {{879.0, 433.0}, {48.0, 212.0}}
+                                        Other, 0x106aafd40, {{879.0, 433.0}, {48.0, 212.0}}
+                                          Other, 0x106aafe80, {{879.0, 433.0}, {48.0, 212.0}}
+                                            Other, 0x106e5c000, {{879.0, 433.0}, {48.0, 212.0}}
+                                              Other, 0x106e5c140, {{879.0, 433.0}, {48.0, 212.0}}
+                                                Other, 0x106e5c280, {{879.0, 433.0}, {48.0, 212.0}}
+                                                  Other, 0x106e5c3c0, {{879.0, 433.0}, {48.0, 212.0}}
+                                              Other, 0x106e5c500, {{879.0, 433.0}, {48.0, 212.0}}
+                                                Other, 0x106e5c640, {{879.0, 433.0}, {48.0, 212.0}}
+                                        Other, 0x106e5c780, {{881.0, 485.0}, {44.0, 58.0}}
+                                          Other, 0x106e5c8c0, {{881.0, 485.0}, {44.0, 58.0}}
+                                            Other, 0x106e5ca00, {{881.0, 485.0}, {44.0, 58.0}}
+                                            Other, 0x106e5cb40, {{881.0, 485.0}, {44.0, 58.0}}
+                                              Other, 0x106e5cc80, {{881.0, 485.0}, {44.0, 58.0}}
+                                                Other, 0x106e5cdc0, {{881.0, 485.0}, {44.0, 58.0}}
+                                                  Other, 0x106e5cf00, {{881.0, 485.0}, {44.0, 58.0}}
+                                                Other, 0x106e5d040, {{881.0, 485.0}, {44.0, 58.0}}
+                                              Other, 0x106e5d180, {{881.0, 485.0}, {44.0, 58.0}}
+              Other, 0x106e5d2c0, {{433.5, 317.5}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x10618e6c0, pid: 54658, label: '듄'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x106e5d400, pid: 54658, label: '듄'
+  }
+)

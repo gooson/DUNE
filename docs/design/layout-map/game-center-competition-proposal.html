@@ -352,7 +352,7 @@ function score(s){
   const runs=['4:56','4:48','4:54','4:53','4:47'];
   return group([hero(s,true),missing(s)?status(s):s.mode?card(`<h3>1km 구간별 시간</h3><div class="splits">${runs.map((v,i)=>`<div><b>${v}</b><i style="height:${[72,68,71,70,67][i]}px"></i><small>${i+1}km</small></div>`).join('')}</div>`,'pad'):
     card(`<h3>이번 주 인정 시간</h3>${[30,24,30,24,s.status==='refreshed'?24:18].map((v,i)=>`<div class="spread"><span>${'월화수목금'[i]}요일</span><small>${v}분</small><b>${Math.floor(v*100/30)}점</b></div>`).join('')}`,'pad stack'),
-    card(`<h3>기록 인정 기준</h3><p class="subtle">${s.mode?'완료한 실외 달리기에서 연속 5km의 경과 시간이 짧을수록 순위가 높아요. 멈춘 시간도 포함해요. 구간 근거가 없는 총거리·평균 페이스나 실내 기록은 제외해요.':'운동 30분까지 하루 최대 100점을 받아요. 24분이면 80점이에요. 7일간 최대 700점이에요.'}</p>
+    card(`<h3>기록 인정 기준</h3><p class="subtle">${s.mode?'완료한 실내·실외 달리기에서 연속 5km의 경과 시간이 짧을수록 순위가 높아요. 멈춘 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요.':'운동 30분까지 하루 최대 100점을 받아요. 24분이면 80점이에요. 7일간 최대 700점이에요.'}</p>
     <p class="subtle">Apple 건강에 저장된 다른 앱의 운동도 확인해요. 중복·직접 입력·비정상 기록은 제외하고, 확인 중인 기록은 나중에 반영해요.</p>${note(period+' (한국 시간)')}`,'pad stack'),btn('world','전 세계 순위 보기','secondary')]);
 }
 function profile(s){
@@ -380,7 +380,7 @@ function consent(s){
   return group([
     first?`<div class="flex hero">${crest('cup',70)}${textPair('Game Center','모래별 · 로그인됨')}</div>`:note('Game Center · 모래별'),
     '<h3>공개할 종목과 이번 주 기록</h3>',
-    card(['주간 활동','5K 타임'].map((t,i)=>btn('opt'+i,icon(i?'flag':'fire')+textPair(t,i?'실외 5km 경과 시간 · 24:18':'운동 시간으로 계산한 점수 · 420점')+tick(s.draft[i]),'row',`role="checkbox" aria-checked="${s.draft[i]}"`)).join('')+challenge),
+    card(['주간 활동','5K 타임'].map((t,i)=>btn('opt'+i,icon(i?'flag':'fire')+textPair(t,i?'5km 경과 시간 · 24:18':'운동 시간으로 계산한 점수 · 420점')+tick(s.draft[i]),'row',`role="checkbox" aria-checked="${s.draft[i]}"`)).join('')+challenge),
     card(`<h3>누가 볼 수 있나요?</h3><p>${privacy}</p><p class="subtle">이번 주에 이미 마친 운동도 집계해요. 매주 월요일 자정(한국 시간)에 새로 시작해요.</p><p class="subtle">선택한 종목의 점수나 시간만 Game Center에 보내요. 원본 운동 기록, 심박수, 심박 변이도, 수면은 보내지 않아요.</p>${note('공개를 꺼도 이미 제출한 기록은 남을 수 있어요.')}`,'pad stack'),
     adding?checkbox('agree','선택한 종목의 기록을 매주 Game Center에 공개하는 데 동의해요.',s.checked):first?note('참여하려면 공개할 종목을 선택해 주세요.'):'',
     btn('save',first?'동의하고 참여':selected?'공개 설정 저장':'모든 종목 공개 중지','primary',!changed||(adding&&!s.checked)?'disabled':''),

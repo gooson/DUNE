@@ -7,6 +7,8 @@ category: plan
 status: in-progress
 ---
 
+2026-12-23 [식사 기록·영양·혈당 실제 화면](actual/meal-nutrition-2026-12-23/index.html)을 등록했다. Life 식사 기록과 Wellness 영양, 음식 검색·분량, 촬영 검토, 식품 DB 및 Health 연동의 합성 기록을 대상으로 한다. 캡처별 화면 ID, 기기, XCTest 결과, 소스 커밋, PNG 해시와 접근성 첨부는 [캡처 인덱스](actual/meal-nutrition-2026-12-23/capture-index.json)에 기록한다. 미촬영 화면은 갤러리에 표시한다. iPhone 17 전체 기능 경로 22개, iPad Pro 13형 대표 2개, Duo 접힘·펼침 대표 각 1개가 통과했다. 모든 기기는 iOS/iPadOS 27.3이다. PNG 106장(통과 테스트 98장, 실패 실행의 부분 증거 8장)과 AX 106장을 보존했다. [기기별 캡처 범위 및 Duo 활성 디스플레이 읽기](actual/meal-nutrition-2026-12-23/device-coverage.json)에서 아직 촬영하지 않은 세부 상태도 확인할 수 있다.
+
 2026-12-21 [공유 15종 재설계 실제 화면 및 기본 ON 추가 검증](actual/share-redesign-2026-12-21/index.html)을 등록했다. iPhone 18 Pro의 전체 15종 및 최종 영향 경로, iPad Pro 13형과 Duo 접힘·펼침의 대표 경로를 합성 기록으로 검증했다. 실제 파일과 화면 ID, 기기, 테스트 selector, 코드 커밋, SHA256은 manifest에 기록했다.
 2026-12-21 [인바디 상세와 출처별 통합 기록 실제 화면](actual/inbody-visual-history-2026-12-21/index.html)에 H06·H21–H24의 iPad 실기기와 전용 iPhone 시뮬레이터 PNG 33장을 추가했다. 합성 결과 119건으로 인바디·건강 앱·직접 입력 출처 필터와 BMI 통합 120건, 인체도와 세부 조작, 개별 측정 상세를 검증했다. 인바디 전용 추이 H22는 시뮬레이터에서 확인했다. [테스트와 캡처 출처](actual/inbody-visual-history-2026-12-21/evidence.json)에 기기·소스 커밋·결과 번들과 단위 테스트 38건 결과를 남겼다.
 
@@ -128,7 +130,9 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
-2026-12-23 [Life 빠른 기록·수분·카페인 추이 승인 시안](../layout-map/life-intake-trends-proposal.html)의 네이티브 구현을 완료하고 검증 중이다. 변경 화면 L01·L14·L15·L27·L28 및 Watch H06·H07의 새 캡처는 시뮬레이터 저장소 실행권 대기로 아직 등록하지 않았다. 일반 iOS·Watch 빌드와 섭취 도메인 검사는 통과했다. 물리 Apple Watch는 개발용 연결 목록에 없어 실제 전송 검증을 기다린다.
+2026-12-23 [Life 빠른 기록·수분·카페인 추이 승인 시안](../layout-map/life-intake-trends-proposal.html)의 네이티브 구현을 완료하고 검증 중이다. 변경 화면 L01·L14·L15·L34·L35 및 Watch H06·H07의 새 캡처는 시뮬레이터 저장소 실행권 대기로 아직 등록하지 않았다. 일반 iOS·Watch 빌드와 섭취 도메인 검사는 통과했다. 물리 Apple Watch는 개발용 연결 목록에 없어 실제 전송 검증을 기다린다.
+
+2026-12-23 [실내·실외 5K 운동 리그 실제 화면](actual/competition-indoor-five-k-2026-12-23/index.html)에 A25 연결·5K 점수, A26 현재·지난 순위, A27 순위 상세, A28 점수 근거의 한국어 원본 22장을 등록했다. iPhone 4/4, iPad 3/3, Duo 접힘·펼침 각각 4/4 합성 기록 UI를 통과했다. [캡처 출처](actual/competition-indoor-five-k-2026-12-23/capture-index.json) 및 [Duo 활성 패널](actual/competition-indoor-five-k-2026-12-23/duo-panels.json)을 확인한다. 펼침 PNG는 원본 EXIF 회전 정보를 보존했다. 실제 HealthKit 기록과 Game Center 계정은 미검증이다.
 
 2026-12-23 [운동 리그 메달 실제 화면](actual/competition-medals-2026-12-23/index.html)에 T03·A01·A25·A28·A29·A30·W10의 원본 42장을 등록했다. iPhone 6/6, iPad 3/3, Duo 접힘·펼침 각각 6/6 합성 기록 UI를 통과했다. [촬영 출처와 검사](actual/competition-medals-2026-12-23/capture-index.json) 및 [Duo 활성 LCD/LCD-1 판독](actual/competition-medals-2026-12-23/duo-panels.json)을 확인한다. 물리 기기와 실제 Game Center 계정은 미검증이다.
 
@@ -615,6 +619,8 @@ Duo에서는 전용 기기의 활성 디스플레이와 자세를 확인한 뒤 
 2026-12-20 [기념일 미션과 연도별 배지 실제 화면](actual/seasonal-missions-2026-12-20/index.html)을 등록했다. L18–L22 및 T03·A01·L01의 진입 카드를 일반 iPhone, iPad, Duo 접힘·펼침에서 각 4개 고유 UI 동작으로 검증했다. 변경된 카드 탭 영역은 iPhone 2개 핵심 동작으로 재확인했다. 합성 2027년 러닝 기록을 사용한 실제 화면 70장을 기기·테스트·source revision·SHA256과 함께 보존했다. Duo는 외부 LCD와 내부 LCD-1을 실행 전후 각각 확인했다. 설치된 devicectl은 숫자 힌지 각도 조회 명령을 제공하지 않아 실제 활성 디스플레이와 캡처 크기로 자세를 확인했다. Watch H08은 실행 가능한 현재 미션을 첫 카드에 배치한 뒤 실제 카드와 운동 선택 진입 1개 UI 동작을 통과했고 PNG 2장을 보존했다. 기존 스크롤 테스트 실패는 출처 기록에 남겼다. H06·H07은 기존 섭취 화면 ID다. [출처 기록](actual/seasonal-missions-2026-12-20/capture-index.json).
 
 2026-12-21 [운동·기념일 통합 배지 컬렉션과 이미지 공유 실제 화면](actual/unified-badge-collection-2026-12-21/index.html)을 추가했다. T03·A01·L01·A10 진입과 L18–L26의 변경 화면·배지 공유를 합성 기록으로 검증했다. 95장의 실제 XCTest 첨부와 기기·소스·검증 정보는 해당 캡처 인덱스에서 확인한다. [Astra 승인 시안](../layout-map/unified-badge-collection.md)과 실제 화면을 구분한다.
+
+2026-12-23 [L26 획득 배지 한 장 공유 보완](actual/badge-collection-single-image-2026-12-23/index.html)은 중복된 메달 조형과 각인을 획득 수로 합산하고 전체 수를 한 장에 표기한다. 1,037개 합성 획득 배지 포스터에서 두 장식 스타일, 피드·스토리, 날짜·QR 기본 활성, 이미지 공유를 확인했다. iPhone·iPad·Duo 접힘·펼침 각 1개 UI 경로 및 단위 22건 통과, 최종 원본 16장이다. 합성 915개 스토리 JPEG는 별의 왕관 818,876바이트, 명예의 전당 661,771바이트다. [실제 캡처 및 검사 출처](actual/badge-collection-single-image-2026-12-23/capture-index.json)에 기기별 결과를 기록한다. 실제 Instagram 앱 확장과 실물 기기는 미검증이다. 기존 공유 기능의 사용성 개선으로 별도의 신규 기능 공지는 필요하지 않다.
 
 2026-12-23 [L26 전체 획득 배지 기념 포스터](actual/grand-badge-collection-share-2026-12-23/index.html)는 별의 왕관·명예의 전당, 원본 크기, 날짜·QR 및 전체 이미지 공유의 실제 XCTest 화면을 보존한다. iPhone 4건, iPad 2건 및 Duo 접힘·펼침 각 1건의 UI 실행이 통과했고 32장의 실제 PNG를 기록했다. 합성 배지 278개를 세 장으로 공유하고 Duo 외부 LCD와 내부 LCD-1의 실제 활성 상태를 실행 전후에 확인했다. 화면별 기기와 소스 리비전, 원본 PNG 해시는 갤러리의 캡처 출처에 기록한다.
 

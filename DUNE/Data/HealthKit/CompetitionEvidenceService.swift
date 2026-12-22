@@ -48,7 +48,7 @@ struct CompetitionEvidenceService: CompetitionEvidenceFetching {
                     interval: interval, activeSeconds: workout.duration,
                     pauses: CardioWorkoutDetailQuery.pauseIntervals(pauses, in: interval)
                 )
-                guard includeRuns, Self.isOutdoorRun(workout.workoutActivityType, metadata: workout.metadata) else {
+                guard includeRuns, Self.isEligibleRun(workout.workoutActivityType) else {
                     result.append(entry)
                     continue
                 }
@@ -88,7 +88,7 @@ struct CompetitionEvidenceService: CompetitionEvidenceFetching {
         var result = entry
         do {
             try Task.checkCancellation()
-            result.outdoorRun = try await fetch()
+            result.runningDistances = try await fetch()
         } catch is CancellationError {
             throw CancellationError()
         } catch {
@@ -103,8 +103,9 @@ struct CompetitionEvidenceService: CompetitionEvidenceFetching {
         limit.map { $0 <= week.start } ?? true
     }
 
-    static func isOutdoorRun(_ activity: HKWorkoutActivityType, metadata: [String: Any]?) -> Bool {
-        activity == .running && metadata?[HKMetadataKeyIndoorWorkout] as? Bool == false
+    static func isEligibleRun(_ activity: HKWorkoutActivityType) -> Bool {
+        // Both indoor and outdoor runs require the same device-recorded distance evidence.
+        activity == .running
     }
 
     /// Kept in memory only, to compare the recording source of each linked sample.

@@ -38,7 +38,7 @@ extension CompetitionEvent {
         case .weeklyActivity:
             String(localized: "30 minutes earns 100 points per day, up to 700 per week. 24 minutes earns 80 points.")
         case .fiveK:
-            String(localized: "Your fastest continuous 5 km from a completed outdoor run counts, including stops. Indoor runs and estimates from average pace or total distance are excluded.")
+            String(localized: "Your fastest continuous 5 km from a completed indoor or outdoor run counts, including stops. Estimates from average pace or total distance are excluded.")
         }
     }
 
