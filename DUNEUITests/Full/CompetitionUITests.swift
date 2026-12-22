@@ -113,13 +113,37 @@ final class CompetitionUITests: SeededUITestBaseCase {
         try XCTSkipIf(isPad, "Score details are available on iPhone.")
         openLeague()
         tap("event-five-k")
+        let score = visible("score")
+        XCTAssertTrue(score.label.contains("Fastest 5K"))
+        XCTAssertTrue(score.label.contains("23:40"))
+        capture("A24-five-k-indoor")
         tap("score")
         let subtitle = app.staticTexts["Fastest 5K"]
         XCTAssertTrue(subtitle.waitForExistence(timeout: 5))
         let rules = visible("score-rules")
         XCTAssertTrue(rules.label.contains("Your fastest continuous 5 km from a completed indoor or outdoor run counts, including stops. Estimates from average pace or total distance are excluded."))
-        capture("A26-score")
+        capture("A26-five-k-indoor")
         back(to: "friends")
+    }
+
+    func testCompetitionCopyFiveKRanking() {
+        openLeague()
+        tap("event-five-k")
+        tap("friends")
+        let ruleText = "Your fastest continuous 5 km from a completed indoor or outdoor run counts, including stops. Estimates from average pace or total distance are excluded."
+        let rankingRules = app.staticTexts[ruleText]
+        XCTAssertTrue(rankingRules.waitForExistence(timeout: 5))
+        let rankingScroll = app.scrollViews.containing(.staticText, identifier: ruleText).firstMatch
+        XCTAssertTrue(app.revealFullyVisible(ruleText, in: rankingScroll))
+        capture("A25-five-k-indoor-rules")
+        tap("my-rank")
+        visible("rank-detail")
+        let detailRules = app.staticTexts[ruleText]
+        XCTAssertTrue(detailRules.waitForExistence(timeout: 5))
+        let detailScroll = app.scrollViews.containing(.staticText, identifier: ruleText).firstMatch
+        XCTAssertTrue(app.revealFullyVisible(ruleText, in: detailScroll))
+        capture("A25-five-k-indoor-rank-detail")
+        back(to: "my-rank")
     }
 
     func testJoinAndStopSharing() {

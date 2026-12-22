@@ -352,7 +352,7 @@ function score(s){
   const runs=['4:56','4:48','4:54','4:53','4:47'];
   return group([hero(s,true),missing(s)?status(s):s.mode?card(`<h3>1km 구간별 시간</h3><div class="splits">${runs.map((v,i)=>`<div><b>${v}</b><i style="height:${[72,68,71,70,67][i]}px"></i><small>${i+1}km</small></div>`).join('')}</div>`,'pad'):
     card(`<h3>이번 주 인정 시간</h3>${[30,24,30,24,s.status==='refreshed'?24:18].map((v,i)=>`<div class="spread"><span>${'월화수목금'[i]}요일</span><small>${v}분</small><b>${Math.floor(v*100/30)}점</b></div>`).join('')}`,'pad stack'),
-    card(`<h3>기록 인정 기준</h3><p class="subtle">${s.mode?'완료한 실외 달리기에서 연속 5km의 경과 시간이 짧을수록 순위가 높아요. 멈춘 시간도 포함해요. 구간 근거가 없는 총거리·평균 페이스나 실내 기록은 제외해요.':'운동 30분까지 하루 최대 100점을 받아요. 24분이면 80점이에요. 7일간 최대 700점이에요.'}</p>
+    card(`<h3>기록 인정 기준</h3><p class="subtle">${s.mode?'완료한 실내·실외 달리기에서 연속 5km의 경과 시간이 짧을수록 순위가 높아요. 멈춘 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요.':'운동 30분까지 하루 최대 100점을 받아요. 24분이면 80점이에요. 7일간 최대 700점이에요.'}</p>
     <p class="subtle">Apple 건강에 저장된 다른 앱의 운동도 확인해요. 중복·직접 입력·비정상 기록은 제외하고, 확인 중인 기록은 나중에 반영해요.</p>${note(period+' (한국 시간)')}`,'pad stack'),btn('world','전 세계 순위 보기','secondary')]);
 }
 function profile(s){
