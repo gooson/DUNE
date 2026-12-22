@@ -497,13 +497,15 @@ struct MealItemEditorSheet: View {
                     Text("Amount unknown").font(.caption)
                 }
             case .label(let text):
-                DisclosureGroup("Recognized label text", isExpanded: $showRecognizedText) {
+                DisclosureGroup(isExpanded: $showRecognizedText) {
                     Text(verbatim: text)
                         .font(.caption)
                         .textSelection(.enabled)
                         .accessibilityIdentifier("meal-item-review-label-text")
+                } label: {
+                    Text("Recognized label text")
+                        .accessibilityIdentifier("meal-item-review-label-toggle")
                 }
-                .accessibilityIdentifier("meal-item-review-label-toggle")
             }
         }
     }

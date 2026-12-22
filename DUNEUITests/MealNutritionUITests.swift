@@ -667,7 +667,7 @@ final class MealNutritionUITests: UITestBaseCase {
             XCTAssertTrue(waitForLabel(installed, containing: "Install", timeout: 90))
             app.buttons["Done"].tap()
             XCTAssertTrue(element("meal-search-packs").waitForExistence(timeout: 5))
-            app.navigationBars.buttons["Cancel"].tap()
+            app.navigationBars["Find food"].buttons["Cancel"].tap()
             tap("meal-editor-cancel")
             assertMeal(productName)
         }
