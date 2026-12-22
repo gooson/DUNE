@@ -1,7 +1,7 @@
 ---
 topic: Grand badge collection sharing
 date: 2026-12-23
-status: approved
+status: implemented
 confidence: high
 related_solutions: [2026-12-21-unified-badge-collection-and-sharing, 2026-12-21-share-poster-visual-redesign]
 ---
