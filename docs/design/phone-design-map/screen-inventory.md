@@ -46,9 +46,9 @@ SwiftUI View와 인라인 프레젠테이션 **173개**를 화면 단위로 대�
 | T31 | 작성 당시 브리핑 | 보관함·선택 날짜 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/BriefingArchiveView.swift:190` |
 | T32 | 브리핑 측정 근거 비교 | 작성 당시 브리핑·선택 날짜 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/BriefingArchiveView.swift:278` |
 | T33 | 체크인 일정 | Today·보관함·알림 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/CheckInView.swift:126` |
-| T34 | 체크인 설정 | 체크인 일정·결과 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/CheckInView.swift:202` |
-| T35 | 오늘 체크인 | 체크인 일정 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/CheckInView.swift:470` |
-| T36 | 체크인 결과 | 오늘 체크인 저장·건너뜀 | state | 현재 흐름 내부 | 세션 내부 | 초안·타이머 유지 | `DUNE/Presentation/Dashboard/CheckInView.swift:619` |
+| T34 | 체크인 설정 | 체크인 일정·결과 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/CheckInView.swift:214` |
+| T35 | 오늘 체크인 | 체크인 일정·결과 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/CheckInView.swift:486` |
+| T36 | 체크인 결과 | 오늘 체크인 저장·건너뜀 | state | 현재 흐름 내부 | 세션 내부 | 초안·타이머 유지 | `DUNE/Presentation/Dashboard/CheckInView.swift:656` |
 
 ## 활동 · 분석 (29)
 

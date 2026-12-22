@@ -116,7 +116,7 @@
       "testSourceRevision": "c39cf728b",
       "test": "BriefingCheckInUITests/testDesignCaptureNativeFlow",
       "xcresult": "dune-briefing-physical-resolved.xcresult",
-      "notes": "최종 검토 수정 반영 후 물리 iPad에서 캡처"
+      "notes": "이전 물리 iPad UI 캡처 · 후속 변경은 아래 iPad 시뮬레이터 화면에서 확인"
     },
     {
       "screenId": "T35",
@@ -132,7 +132,7 @@
       "testSourceRevision": "c39cf728b",
       "test": "BriefingCheckInUITests/testDesignCaptureNativeFlow",
       "xcresult": "dune-briefing-physical-resolved.xcresult",
-      "notes": "최종 검토 수정 반영 후 물리 iPad에서 캡처"
+      "notes": "이전 물리 iPad UI 캡처 · 후속 변경은 아래 iPad 시뮬레이터 화면에서 확인"
     },
     {
       "screenId": "T36",
@@ -148,7 +148,7 @@
       "testSourceRevision": "c39cf728b",
       "test": "BriefingCheckInUITests/testDesignCaptureNativeFlow",
       "xcresult": "dune-briefing-physical-resolved.xcresult",
-      "notes": "최종 검토 수정 반영 후 물리 iPad에서 캡처"
+      "notes": "이전 물리 iPad UI 캡처 · 후속 변경은 아래 iPad 시뮬레이터 화면에서 확인"
     },
     {
       "screenId": "T09",
@@ -203,54 +203,6 @@
       "title": "Today 진입점",
       "path": "iphone/today-briefing-checkin-entry.png",
       "sha256": "a31c141bfeb92c216cb876a5f7bd29d86a9db4d92f59cb649d82896ee3687ca1",
-      "device": "iPhone 18 Pro Max simulator",
-      "locale": "ko_KR",
-      "appearance": "dark",
-      "theme": "DUNE",
-      "syntheticData": true,
-      "appSourceRevision": "855ea0b8f",
-      "testSourceRevision": "c39cf728b",
-      "test": "BriefingCheckInUITests/testDesignCaptureNativeFlow",
-      "xcresult": "Test-DUNEUITests-2026.12.23_03-18-19-+0900.xcresult",
-      "notes": "상단 저장·취소 수정 반영 후 네이티브 캡처"
-    },
-    {
-      "screenId": "T36",
-      "title": "체크인 완료",
-      "path": "iphone/checkin-native-completed.png",
-      "sha256": "a06f74aa8ccbda81b73f9bf4e86eb064b20acff10b55d4deae759b35cc451eaf",
-      "device": "iPhone 18 Pro Max simulator",
-      "locale": "ko_KR",
-      "appearance": "dark",
-      "theme": "DUNE",
-      "syntheticData": true,
-      "appSourceRevision": "855ea0b8f",
-      "testSourceRevision": "c39cf728b",
-      "test": "BriefingCheckInUITests/testDesignCaptureNativeFlow",
-      "xcresult": "Test-DUNEUITests-2026.12.23_03-18-19-+0900.xcresult",
-      "notes": "상단 저장·취소 수정 반영 후 네이티브 캡처"
-    },
-    {
-      "screenId": "T35",
-      "title": "오늘 운동과 생활 회고",
-      "path": "iphone/checkin-native-reflection.png",
-      "sha256": "028e7c6562cf581e3677dd87409c1633db34105c83568ab39db7bdce78da20d7",
-      "device": "iPhone 18 Pro Max simulator",
-      "locale": "ko_KR",
-      "appearance": "dark",
-      "theme": "DUNE",
-      "syntheticData": true,
-      "appSourceRevision": "855ea0b8f",
-      "testSourceRevision": "c39cf728b",
-      "test": "BriefingCheckInUITests/testDesignCaptureNativeFlow",
-      "xcresult": "Test-DUNEUITests-2026.12.23_03-18-19-+0900.xcresult",
-      "notes": "상단 저장·취소 수정 반영 후 네이티브 캡처"
-    },
-    {
-      "screenId": "T34",
-      "title": "체크인 설정",
-      "path": "iphone/checkin-native-settings.png",
-      "sha256": "c123528da2bfc21ba591908edf4c71d4c69a9eed785b799a6d007881485e78fa",
       "device": "iPhone 18 Pro Max simulator",
       "locale": "ko_KR",
       "appearance": "dark",
@@ -325,6 +277,142 @@
       "test": "BriefingCheckInUITests/testDesignCaptureNativeFlow",
       "xcresult": "Test-DUNEUITests-2026.12.23_03-18-19-+0900.xcresult",
       "notes": "상단 저장·취소 수정 반영 후 네이티브 캡처"
+    },
+    {
+      "screenId": "T35",
+      "title": "저장한 회고 편집",
+      "path": "iphone/checkin-native-edit-reflection.png",
+      "sha256": "6091e8cc40c38107bd299b1b19225b4973540cdd9bb7b42ed5ca33fe1a704c8f",
+      "device": "iPhone 18 Pro Max simulator",
+      "xcresult": "Test-DUNEUITests-2026.12.23_03-50-49-+0900.xcresult",
+      "appSourceRevision": "9b1d9e1d7",
+      "testSourceRevision": "9b1d9e1d7",
+      "test": "BriefingCheckInUITests/testCheckInNavigationDesignCapture",
+      "locale": "ko_KR",
+      "appearance": "dark",
+      "theme": "DUNE",
+      "syntheticData": true,
+      "notes": "Astra 후속 UX · 시스템 뒤로가기와 상단 저장, 별도 회고 편집 푸시",
+      "orientation": "portrait"
+    },
+    {
+      "screenId": "T36",
+      "title": "체크인 완료",
+      "path": "iphone/checkin-native-completed.png",
+      "sha256": "b088c4503d19de361b4d22b1c15f54766c579514117c30e206cba152a5193b41",
+      "device": "iPhone 18 Pro Max simulator",
+      "xcresult": "Test-DUNEUITests-2026.12.23_03-50-49-+0900.xcresult",
+      "appSourceRevision": "9b1d9e1d7",
+      "testSourceRevision": "9b1d9e1d7",
+      "test": "BriefingCheckInUITests/testCheckInNavigationDesignCapture",
+      "locale": "ko_KR",
+      "appearance": "dark",
+      "theme": "DUNE",
+      "syntheticData": true,
+      "notes": "Astra 후속 UX · 시스템 뒤로가기와 상단 저장, 별도 회고 편집 푸시",
+      "orientation": "portrait"
+    },
+    {
+      "screenId": "T35",
+      "title": "오늘 운동과 생활 회고",
+      "path": "iphone/checkin-native-reflection.png",
+      "sha256": "ad57cfe0b47d101e88f0306818c4d277122390e7fb35f3b7ef64de39616d8621",
+      "device": "iPhone 18 Pro Max simulator",
+      "xcresult": "Test-DUNEUITests-2026.12.23_03-50-49-+0900.xcresult",
+      "appSourceRevision": "9b1d9e1d7",
+      "testSourceRevision": "9b1d9e1d7",
+      "test": "BriefingCheckInUITests/testCheckInNavigationDesignCapture",
+      "locale": "ko_KR",
+      "appearance": "dark",
+      "theme": "DUNE",
+      "syntheticData": true,
+      "notes": "Astra 후속 UX · 시스템 뒤로가기와 상단 저장, 별도 회고 편집 푸시",
+      "orientation": "portrait"
+    },
+    {
+      "screenId": "T34",
+      "title": "체크인 알림 설정",
+      "path": "iphone/checkin-native-settings.png",
+      "sha256": "122f014fae35684a994baea046bd126a479ddf1f8f1bfcd9dc41ec9b9b899a6f",
+      "device": "iPhone 18 Pro Max simulator",
+      "xcresult": "Test-DUNEUITests-2026.12.23_03-50-49-+0900.xcresult",
+      "appSourceRevision": "9b1d9e1d7",
+      "testSourceRevision": "9b1d9e1d7",
+      "test": "BriefingCheckInUITests/testCheckInNavigationDesignCapture",
+      "locale": "ko_KR",
+      "appearance": "dark",
+      "theme": "DUNE",
+      "syntheticData": true,
+      "notes": "Astra 후속 UX · 시스템 뒤로가기와 상단 저장, 별도 회고 편집 푸시",
+      "orientation": "portrait"
+    },
+    {
+      "screenId": "T35",
+      "title": "저장한 회고 편집",
+      "path": "ipad-simulator/checkin-native-edit-reflection.png",
+      "sha256": "183f8309488e671b223fb3694e57a5794841eb6c540596b38f1156acef50247f",
+      "device": "iPad Pro 13-inch (M5) simulator",
+      "xcresult": "Test-DUNEUITests-2026.12.23_04-05-41-+0900.xcresult",
+      "appSourceRevision": "9b1d9e1d7",
+      "testSourceRevision": "9b1d9e1d7",
+      "test": "BriefingCheckInUITests/testCheckInNavigationDesignCapture",
+      "locale": "ko_KR",
+      "appearance": "dark",
+      "theme": "DUNE",
+      "syntheticData": true,
+      "notes": "Astra 후속 UX · 시스템 뒤로가기와 상단 저장, 별도 회고 편집 푸시",
+      "orientation": "portrait"
+    },
+    {
+      "screenId": "T36",
+      "title": "체크인 완료",
+      "path": "ipad-simulator/checkin-native-completed.png",
+      "sha256": "f16f77a3c65132999c0801877773deeff7efefd362970f55d485611c92500c6c",
+      "device": "iPad Pro 13-inch (M5) simulator",
+      "xcresult": "Test-DUNEUITests-2026.12.23_04-05-41-+0900.xcresult",
+      "appSourceRevision": "9b1d9e1d7",
+      "testSourceRevision": "9b1d9e1d7",
+      "test": "BriefingCheckInUITests/testCheckInNavigationDesignCapture",
+      "locale": "ko_KR",
+      "appearance": "dark",
+      "theme": "DUNE",
+      "syntheticData": true,
+      "notes": "Astra 후속 UX · 시스템 뒤로가기와 상단 저장, 별도 회고 편집 푸시",
+      "orientation": "portrait"
+    },
+    {
+      "screenId": "T35",
+      "title": "오늘 운동과 생활 회고",
+      "path": "ipad-simulator/checkin-native-reflection.png",
+      "sha256": "a44b3109e534ae770f47ec473368e8542ee2fc4d02abd115212bd57e644a81bb",
+      "device": "iPad Pro 13-inch (M5) simulator",
+      "xcresult": "Test-DUNEUITests-2026.12.23_04-05-41-+0900.xcresult",
+      "appSourceRevision": "9b1d9e1d7",
+      "testSourceRevision": "9b1d9e1d7",
+      "test": "BriefingCheckInUITests/testCheckInNavigationDesignCapture",
+      "locale": "ko_KR",
+      "appearance": "dark",
+      "theme": "DUNE",
+      "syntheticData": true,
+      "notes": "Astra 후속 UX · 시스템 뒤로가기와 상단 저장, 별도 회고 편집 푸시 · 응답 선택 직후 캡처, 저장 후 결과와 재편집 선택 상태 검증 통과",
+      "orientation": "portrait"
+    },
+    {
+      "screenId": "T34",
+      "title": "체크인 알림 설정",
+      "path": "ipad-simulator/checkin-native-settings.png",
+      "sha256": "b75a0f71f160f7aeba307d13eded6d9e16135b80626e4cb4664f9ab75b81bca4",
+      "device": "iPad Pro 13-inch (M5) simulator",
+      "xcresult": "Test-DUNEUITests-2026.12.23_04-05-41-+0900.xcresult",
+      "appSourceRevision": "9b1d9e1d7",
+      "testSourceRevision": "9b1d9e1d7",
+      "test": "BriefingCheckInUITests/testCheckInNavigationDesignCapture",
+      "locale": "ko_KR",
+      "appearance": "dark",
+      "theme": "DUNE",
+      "syntheticData": true,
+      "notes": "Astra 후속 UX · 시스템 뒤로가기와 상단 저장, 별도 회고 편집 푸시",
+      "orientation": "portrait"
     }
   ],
   "simulatorVerification": {
@@ -335,5 +423,21 @@
       "Test-DUNEUITests-2026.12.23_03-01-49-+0900.xcresult",
       "Test-DUNEUITests-2026.12.23_03-18-19-+0900.xcresult"
     ]
+  },
+  "navigationFollowup": {
+    "iphone": {
+      "appSourceRevision": "9b1d9e1d7",
+      "captureRun": "Test-DUNEUITests-2026.12.23_03-50-49-+0900.xcresult",
+      "captureCount": 4,
+      "actualPhysicalDevice": false,
+      "passedCases": 6
+    },
+    "ipad-simulator": {
+      "appSourceRevision": "9b1d9e1d7",
+      "captureRun": "Test-DUNEUITests-2026.12.23_04-05-41-+0900.xcresult",
+      "captureCount": 4,
+      "actualPhysicalDevice": false,
+      "passedCases": 1
+    }
   }
 }
