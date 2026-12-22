@@ -1,7 +1,7 @@
 ---
 topic: competition-indoor-five-k
 date: 2026-12-23
-status: approved
+status: implemented
 confidence: high
 related_solutions: [2026-12-21-game-center-competition-publication]
 related_brainstorms: []
@@ -43,3 +43,9 @@ related_brainstorms: []
 - iOS UI에서 연결 안내와 5K 점수 및 설명 텍스트를 검증하고 실제 캡처를 갱신한다. 변경되지 않은 Watch UI는 직접 영향 없음.
 - `swift scripts/format-xcstrings.swift --check --check-manual`을 변경 전/후 및 빌드 후 수행한다.
 - 새 기능 공지 대상. 쉬운 시작 경로는 운동 리그 → 5K 타임, 실내 달리기를 완료한 뒤 기존 기록 자동 계산. 실제 화면 증거가 준비될 때 공지 소재에 반영한다.
+
+## Verification results
+
+- iOS 빌드 및 CompetitionEvidenceService·CompetitionScoreCalculator·CompetitionModel 단위 58/58 통과.
+- iPhone 4/4, iPad 3/3, Duo 접힘 4/4, 펼침 4/4. 한국어 실제 캡처 22장과 활성 패널 전후 상태는 [캡처 출처](../design/phone-design-map/actual/competition-indoor-five-k-2026-12-23/capture-index.json).
+- 실제 HealthKit·Game Center 계정과 일본어 UI는 미검증.

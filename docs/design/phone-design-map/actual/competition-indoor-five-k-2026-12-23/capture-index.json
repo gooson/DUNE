@@ -1,0 +1,600 @@
+{
+  "source_revision": "e504741781dc73fd37c9ffb8cb62cff44b4cb05e",
+  "source_worktree_dirty": false,
+  "fixture": "DUNEUITests competition fixture; Korean; light Desert Warm; 5K 23:40 synthetic time",
+  "unit": {
+    "passed": 58,
+    "result_bundle": ".xcodebuild/competition-indoor-five-k-unit.xcresult",
+    "log": ".xcodebuild/unit-test.log"
+  },
+  "passed_ui_count": 15,
+  "native_screenshots": 22,
+  "runs": [
+    {
+      "device": "iphone",
+      "udid": "70E54FCE-DCF7-4DE9-B925-8723F58094F9",
+      "xcresult": ".deriveddata/unit-tests/Logs/Test/Test-DUNEUITests-2026.12.23_04-44-23-+0900.xcresult",
+      "log": ".xcodebuild/competition-indoor-ui-iphone.log",
+      "device_name": "iPhone 17",
+      "result": {
+        "schema_version": 1,
+        "status": "passed",
+        "target": "DUNEUITests",
+        "run_exit_status": 0,
+        "requested_selectors": [
+          "DUNEUITests/CompetitionUITests/testCompetitionCopyDisconnected",
+          "DUNEUITests/CompetitionUITests/testCompetitionCopyFiveKScore",
+          "DUNEUITests/CompetitionUITests/testCompetitionCopyFiveKRanking",
+          "DUNEUITests/CompetitionUITests/testCompetitionCopyFiveKPreviousRanking"
+        ],
+        "skipped_selectors": [],
+        "evidence_scope": {
+          "kind": "selector_execution",
+          "complete_test_inventory": false
+        },
+        "counts": {
+          "executed": 4,
+          "passed": 4,
+          "skipped": 0,
+          "failed": 0
+        },
+        "passed_cases": 4,
+        "failures": [],
+        "required_selectors_missing": [],
+        "log_path": "/Users/gooson/.codex/worktrees/91d3/DUNE/.xcodebuild/competition-indoor-ui-iphone.log"
+      },
+      "captures": [
+        {
+          "screen_id": "A25",
+          "state": "disconnected",
+          "label": "연결 전 안내",
+          "file": "images/iphone-A25-disconnected.png",
+          "width": 1206,
+          "height": 2622,
+          "exif_orientation": 1,
+          "display_width": 1206,
+          "display_height": 2622,
+          "sha256": "953fd55a95a656e68aea564de1ff9a6704288e5917b12bf06db32baa763174cc",
+          "test": "CompetitionUITests/testCompetitionCopyDisconnected()",
+          "attachment": "A24-disconnected_0_86917F2C-9708-44A9-9F7E-978B6BB218C0.png",
+          "ax_attachment": "A24-disconnected-AX_0_0045F11A-DC3E-42AD-8FE3-0EBA825C62A5.txt",
+          "ax_sha256": "a38d7b50fb437db4d5caec4fc263287574a93e878ceae7e1aaf74529dfdb43a0",
+          "captured_at": 1797968903.26,
+          "asserted_copy": "Game Center에 연결해 주간 활동과 5km 기록을 비교해 보세요."
+        },
+        {
+          "screen_id": "A25",
+          "state": "five-k",
+          "label": "5K 타임",
+          "file": "images/iphone-A25-five-k.png",
+          "width": 1206,
+          "height": 2622,
+          "exif_orientation": 1,
+          "display_width": 1206,
+          "display_height": 2622,
+          "sha256": "df57905f9bc4289e92943e08361bce6364beb8c17a8cf910e573528fad568317",
+          "test": "CompetitionUITests/testCompetitionCopyFiveKScore()",
+          "attachment": "A24-five-k-indoor_0_BFCBB2FA-14F6-4B64-80E0-4CAA611641E9.png",
+          "ax_attachment": "A24-five-k-indoor-AX_0_140950B5-1F50-499B-8762-31C57A0F26AE.txt",
+          "ax_sha256": "dc6fd616fa82f02b667c88147ac993853af544a0304ef3cafb191463f3f0d76e",
+          "captured_at": 1797969028.864,
+          "asserted_copy": "가장 빠른 5km 기록"
+        },
+        {
+          "screen_id": "A26",
+          "state": "previous",
+          "label": "지난 회차 인정 기준",
+          "file": "images/iphone-A26-previous.png",
+          "width": 1206,
+          "height": 2622,
+          "exif_orientation": 1,
+          "display_width": 1206,
+          "display_height": 2622,
+          "sha256": "27b8a980a970af13b43a8537020d57d50886423a151cf90bed1d668280f763a9",
+          "test": "CompetitionUITests/testCompetitionCopyFiveKPreviousRanking()",
+          "attachment": "A28-five-k-indoor-previous_0_2288E139-5FEA-42BE-945F-C474205C7083.png",
+          "ax_attachment": "A28-five-k-indoor-previous-AX_0_D41DABC1-BFDB-4CF9-B06D-88963091695F.txt",
+          "ax_sha256": "23544512ad5625ea8dcf95a1d481fdf206d6d3bfb303bafaf921b87450b2c8dd",
+          "captured_at": 1797968942.884,
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+        },
+        {
+          "screen_id": "A26",
+          "state": "ranking",
+          "label": "친구 순위 인정 기준",
+          "file": "images/iphone-A26-ranking.png",
+          "width": 1206,
+          "height": 2622,
+          "exif_orientation": 1,
+          "display_width": 1206,
+          "display_height": 2622,
+          "sha256": "a7f55e950d268fbc04aa23506b4f063eecdd920dc6e3e91836ef79f55683a742",
+          "test": "CompetitionUITests/testCompetitionCopyFiveKRanking()",
+          "attachment": "A25-five-k-indoor-rules_0_8DEEC553-D3D4-4B4D-87C2-2D001B3F7D1D.png",
+          "ax_attachment": "A25-five-k-indoor-rules-AX_0_023376A7-814F-4F95-B5FD-F65E1AE00A55.txt",
+          "ax_sha256": "a16ed3b8bfcba2e1583a1003d1b9ade577eda8ea7a866b8da92835fb3304c40f",
+          "captured_at": 1797968985.366,
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+        },
+        {
+          "screen_id": "A27",
+          "state": "rank-detail",
+          "label": "순위 상세 인정 기준",
+          "file": "images/iphone-A27-rank-detail.png",
+          "width": 1206,
+          "height": 2622,
+          "exif_orientation": 1,
+          "display_width": 1206,
+          "display_height": 2622,
+          "sha256": "2ac8ff0017fe9f655a85676971e520e6dafe6b5d64af86a47a62b1066c24292b",
+          "test": "CompetitionUITests/testCompetitionCopyFiveKRanking()",
+          "attachment": "A25-five-k-indoor-rank-detail_0_93906E54-FD51-4B48-924C-8EDCA15265F5.png",
+          "ax_attachment": "A25-five-k-indoor-rank-detail-AX_0_841EBA5D-6006-4830-B7DA-34A3A2B3D2EB.txt",
+          "ax_sha256": "f6e67485e97f2fc15dadbb8fa4e4ffc225c1c1ec644e223e7f7ab8470c818142",
+          "captured_at": 1797968991.911,
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+        },
+        {
+          "screen_id": "A28",
+          "state": "score",
+          "label": "5K 점수 상세",
+          "file": "images/iphone-A28-score.png",
+          "width": 1206,
+          "height": 2622,
+          "exif_orientation": 1,
+          "display_width": 1206,
+          "display_height": 2622,
+          "sha256": "f433aec442d3410047eae44a8c24d900e87be7c01c76ad365fe1ce91d67a535e",
+          "test": "CompetitionUITests/testCompetitionCopyFiveKScore()",
+          "attachment": "A26-five-k-indoor_0_05F90274-D0EE-44CB-A0AE-D9492175EEF2.png",
+          "ax_attachment": "A26-five-k-indoor-AX_0_C158E705-7717-4BDE-88E0-807746BBA9DA.txt",
+          "ax_sha256": "8002de7ee219c85f17a181572ae4d8de86db51e3098e20bf6169e7f2d73e3822",
+          "captured_at": 1797969035.466,
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+        }
+      ]
+    },
+    {
+      "device": "ipad",
+      "udid": "E707183D-141C-40AA-BA13-E91819698343",
+      "xcresult": ".deriveddata/unit-tests/Logs/Test/Test-DUNEUITests-2026.12.23_04-51-01-+0900.xcresult",
+      "log": ".xcodebuild/competition-indoor-ui-ipad.log",
+      "device_name": "iPad Pro 13형 (M5)",
+      "result": {
+        "schema_version": 1,
+        "status": "passed",
+        "target": "DUNEUITests",
+        "run_exit_status": 0,
+        "requested_selectors": [
+          "DUNEUITests/CompetitionUITests/testCompetitionCopyDisconnected",
+          "DUNEUITests/CompetitionUITests/testCompetitionCopyFiveKRanking",
+          "DUNEUITests/CompetitionUITests/testCompetitionCopyFiveKPreviousRanking"
+        ],
+        "skipped_selectors": [],
+        "evidence_scope": {
+          "kind": "selector_execution",
+          "complete_test_inventory": false
+        },
+        "counts": {
+          "executed": 3,
+          "passed": 3,
+          "skipped": 0,
+          "failed": 0
+        },
+        "passed_cases": 3,
+        "failures": [],
+        "required_selectors_missing": [],
+        "log_path": "/Users/gooson/.codex/worktrees/91d3/DUNE/.xcodebuild/competition-indoor-ui-ipad.log"
+      },
+      "captures": [
+        {
+          "screen_id": "A25",
+          "state": "disconnected",
+          "label": "연결 전 안내",
+          "file": "images/ipad-A25-disconnected.png",
+          "width": 2064,
+          "height": 2752,
+          "exif_orientation": 1,
+          "display_width": 2064,
+          "display_height": 2752,
+          "sha256": "fa7e2dfbc7d3318cba522d1c4846bcd375f88826df9555b5b93af4cb82415209",
+          "test": "CompetitionUITests/testCompetitionCopyDisconnected()",
+          "attachment": "A24-disconnected_0_CD3430D7-59A2-4FBB-BBB6-B1A6EE6294B6.png",
+          "ax_attachment": "A24-disconnected-AX_0_CEF21738-7A74-4CF9-84E7-2F064803AE25.txt",
+          "ax_sha256": "28f5d66c218301de8777e17be4c378317ab5045a266bcde69012d9a805a3e7c7",
+          "captured_at": 1797969123.205,
+          "asserted_copy": "Game Center에 연결해 주간 활동과 5km 기록을 비교해 보세요."
+        },
+        {
+          "screen_id": "A26",
+          "state": "previous",
+          "label": "지난 회차 인정 기준",
+          "file": "images/ipad-A26-previous.png",
+          "width": 2064,
+          "height": 2752,
+          "exif_orientation": 1,
+          "display_width": 2064,
+          "display_height": 2752,
+          "sha256": "78f4e19b4ca914784892a776cd68116e6334e71bab559b6ba8128da9e414bb61",
+          "test": "CompetitionUITests/testCompetitionCopyFiveKPreviousRanking()",
+          "attachment": "A28-five-k-indoor-previous_0_6211D8BE-C9E5-4DF5-9101-8069C49622A2.png",
+          "ax_attachment": "A28-five-k-indoor-previous-AX_0_BAD22C0E-C135-4D5F-8F36-5AC9AF713188.txt",
+          "ax_sha256": "9f84928ba89fe10dbcee4087f3925b2d97552f28ecb504ea7cd4da1cdae83beb",
+          "captured_at": 1797969151.075,
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+        },
+        {
+          "screen_id": "A26",
+          "state": "ranking",
+          "label": "친구 순위 인정 기준",
+          "file": "images/ipad-A26-ranking.png",
+          "width": 2064,
+          "height": 2752,
+          "exif_orientation": 1,
+          "display_width": 2064,
+          "display_height": 2752,
+          "sha256": "e549864e274c6c308170af3c78cd747a23bafe9b4fcbb295e468f0eaea162b51",
+          "test": "CompetitionUITests/testCompetitionCopyFiveKRanking()",
+          "attachment": "A25-five-k-indoor-rules_0_CFA432A4-E462-4979-A626-4A39ADF25CA5.png",
+          "ax_attachment": "A25-five-k-indoor-rules-AX_0_B9F65EF2-BB74-4340-AB77-7A5F03D77EF9.txt",
+          "ax_sha256": "c7f835545464487faab7ea5abd7ab8a4dd00f0eb3ce5f54296e88af753fc6c07",
+          "captured_at": 1797969182.973,
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+        },
+        {
+          "screen_id": "A27",
+          "state": "rank-detail",
+          "label": "순위 상세 인정 기준",
+          "file": "images/ipad-A27-rank-detail.png",
+          "width": 2064,
+          "height": 2752,
+          "exif_orientation": 1,
+          "display_width": 2064,
+          "display_height": 2752,
+          "sha256": "85d20ca0c00fb57f5a048d4281697448b84ef7ea020e9c92f0e4177c2365d901",
+          "test": "CompetitionUITests/testCompetitionCopyFiveKRanking()",
+          "attachment": "A25-five-k-indoor-rank-detail_0_D4AEF84B-7453-4747-A1AA-7CCBEBC646DE.png",
+          "ax_attachment": "A25-five-k-indoor-rank-detail-AX_0_DBA51E61-F927-4E7A-ABE1-B14883D8D0C6.txt",
+          "ax_sha256": "6e8bfb4f6da8bad6898fac1e7c1eb055ee7630e8286b052ec038fd8ead945332",
+          "captured_at": 1797969189.726,
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+        }
+      ]
+    },
+    {
+      "device": "duo-closed",
+      "udid": "C54C7963-3028-4C72-89E4-26C1801AF922",
+      "xcresult": ".deriveddata/unit-tests/Logs/Test/Test-DUNEUITests-2026.12.23_04-53-38-+0900.xcresult",
+      "log": ".xcodebuild/competition-indoor-ui-duo-closed.log",
+      "device_name": "iPhone Duo 접힘",
+      "result": {
+        "schema_version": 1,
+        "status": "passed",
+        "target": "DUNEUITests",
+        "run_exit_status": 0,
+        "requested_selectors": [
+          "DUNEUITests/CompetitionUITests/testCompetitionCopyDisconnected",
+          "DUNEUITests/CompetitionUITests/testCompetitionCopyFiveKScore",
+          "DUNEUITests/CompetitionUITests/testCompetitionCopyFiveKRanking",
+          "DUNEUITests/CompetitionUITests/testCompetitionCopyFiveKPreviousRanking"
+        ],
+        "skipped_selectors": [],
+        "evidence_scope": {
+          "kind": "selector_execution",
+          "complete_test_inventory": false
+        },
+        "counts": {
+          "executed": 4,
+          "passed": 4,
+          "skipped": 0,
+          "failed": 0
+        },
+        "passed_cases": 4,
+        "failures": [],
+        "required_selectors_missing": [],
+        "log_path": "/Users/gooson/.codex/worktrees/91d3/DUNE/.xcodebuild/competition-indoor-ui-duo-closed.log"
+      },
+      "captures": [
+        {
+          "screen_id": "A25",
+          "state": "disconnected",
+          "label": "연결 전 안내",
+          "file": "images/duo-closed-A25-disconnected.png",
+          "width": 1398,
+          "height": 2034,
+          "exif_orientation": 1,
+          "display_width": 1398,
+          "display_height": 2034,
+          "sha256": "a15c45fa796bdbed8edf7c74b09c6aac90858792c869da9020e21ef26acdb8da",
+          "test": "CompetitionUITests/testCompetitionCopyDisconnected()",
+          "attachment": "A24-disconnected_0_28F8A04A-8BB4-402E-820B-367F8A18BDB8.png",
+          "ax_attachment": "A24-disconnected-AX_0_10BDF834-A0B8-4642-BA15-047E67D72ED1.txt",
+          "ax_sha256": "9173241e1b23654a76873ffd1f75cd409c2b91567ec0bc436bbbff36f1e5b786",
+          "captured_at": 1797969290.219,
+          "asserted_copy": "Game Center에 연결해 주간 활동과 5km 기록을 비교해 보세요."
+        },
+        {
+          "screen_id": "A25",
+          "state": "five-k",
+          "label": "5K 타임",
+          "file": "images/duo-closed-A25-five-k.png",
+          "width": 1398,
+          "height": 2034,
+          "exif_orientation": 1,
+          "display_width": 1398,
+          "display_height": 2034,
+          "sha256": "79541093c4e6eadb724a919fe29c02d1a1b200abc37d956048df28383f492a1f",
+          "test": "CompetitionUITests/testCompetitionCopyFiveKScore()",
+          "attachment": "A24-five-k-indoor_0_FE3DB873-529A-45CB-9F84-BDCC0630CB09.png",
+          "ax_attachment": "A24-five-k-indoor-AX_0_3603EE0A-7F82-4FC9-AB61-C24A25FF3534.txt",
+          "ax_sha256": "fab2242f604b663de85e607a2425306d6a33d579164df0c73e8155feb92ba3f5",
+          "captured_at": 1797969416.975,
+          "asserted_copy": "가장 빠른 5km 기록"
+        },
+        {
+          "screen_id": "A26",
+          "state": "previous",
+          "label": "지난 회차 인정 기준",
+          "file": "images/duo-closed-A26-previous.png",
+          "width": 1398,
+          "height": 2034,
+          "exif_orientation": 1,
+          "display_width": 1398,
+          "display_height": 2034,
+          "sha256": "77fa98e6e8504043d7130072c6619062f640fa0c55551006e5ab2cdb648a5a2c",
+          "test": "CompetitionUITests/testCompetitionCopyFiveKPreviousRanking()",
+          "attachment": "A28-five-k-indoor-previous_0_48ADAAAC-0240-4E8D-8D98-DE6F6BD24E16.png",
+          "ax_attachment": "A28-five-k-indoor-previous-AX_0_56C67548-1844-40D5-9DE8-1BD11E5AE712.txt",
+          "ax_sha256": "f612edd638840d4c955d559ce40ffdfa90387c861ee9a5052a58b8ba12797149",
+          "captured_at": 1797969330.756,
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+        },
+        {
+          "screen_id": "A26",
+          "state": "ranking",
+          "label": "친구 순위 인정 기준",
+          "file": "images/duo-closed-A26-ranking.png",
+          "width": 1398,
+          "height": 2034,
+          "exif_orientation": 1,
+          "display_width": 1398,
+          "display_height": 2034,
+          "sha256": "29e96140288ea41a1163b6c312649911517b4ddbffd4be3210c3fcff3ad8c5e5",
+          "test": "CompetitionUITests/testCompetitionCopyFiveKRanking()",
+          "attachment": "A25-five-k-indoor-rules_0_9359E915-A867-4D53-AC81-649940113803.png",
+          "ax_attachment": "A25-five-k-indoor-rules-AX_0_36A9F229-5ABE-4DA6-BBB7-B224C0CAB3AA.txt",
+          "ax_sha256": "06a46965f077b995cb0015dd64ac66550a2afa42a38c33f552bf03cd178bc09d",
+          "captured_at": 1797969373.922,
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+        },
+        {
+          "screen_id": "A27",
+          "state": "rank-detail",
+          "label": "순위 상세 인정 기준",
+          "file": "images/duo-closed-A27-rank-detail.png",
+          "width": 1398,
+          "height": 2034,
+          "exif_orientation": 1,
+          "display_width": 1398,
+          "display_height": 2034,
+          "sha256": "e473c3175782c30bbfd0a52d9e2577e4a6db6ce8de7d2943059d3926dbe6f6bc",
+          "test": "CompetitionUITests/testCompetitionCopyFiveKRanking()",
+          "attachment": "A25-five-k-indoor-rank-detail_0_AAA34537-B947-4B98-900E-9CBF36861B2C.png",
+          "ax_attachment": "A25-five-k-indoor-rank-detail-AX_0_49BE7EF6-0639-4432-BF68-3C3B3DAEB344.txt",
+          "ax_sha256": "5af7e3675c4499f539973c4a9db523d3bdf723ddb3c8e659fdd193018299983d",
+          "captured_at": 1797969380.87,
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+        },
+        {
+          "screen_id": "A28",
+          "state": "score",
+          "label": "5K 점수 상세",
+          "file": "images/duo-closed-A28-score.png",
+          "width": 1398,
+          "height": 2034,
+          "exif_orientation": 1,
+          "display_width": 1398,
+          "display_height": 2034,
+          "sha256": "dca5bf53b139ae957937675e0b7fc5bfb879c54389f4cf977dd5a1603b31af71",
+          "test": "CompetitionUITests/testCompetitionCopyFiveKScore()",
+          "attachment": "A26-five-k-indoor_0_7E2FD44B-22B8-4D06-A220-C055B460D0B7.png",
+          "ax_attachment": "A26-five-k-indoor-AX_0_93B3D1F8-233B-4508-AA4E-62A2F50F83E4.txt",
+          "ax_sha256": "f0006bbab2933cca8b2e3fcee60e902825473699a91c65111453db453338b01e",
+          "captured_at": 1797969423.913,
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+        }
+      ]
+    },
+    {
+      "device": "duo-open",
+      "udid": "C54C7963-3028-4C72-89E4-26C1801AF922",
+      "xcresult": ".deriveddata/unit-tests/Logs/Test/Test-DUNEUITests-2026.12.23_04-57-17-+0900.xcresult",
+      "log": ".xcodebuild/competition-indoor-ui-duo-open.log",
+      "device_name": "iPhone Duo 펼침",
+      "result": {
+        "schema_version": 1,
+        "status": "passed",
+        "target": "DUNEUITests",
+        "run_exit_status": 0,
+        "requested_selectors": [
+          "DUNEUITests/CompetitionUITests/testCompetitionCopyDisconnected",
+          "DUNEUITests/CompetitionUITests/testCompetitionCopyFiveKScore",
+          "DUNEUITests/CompetitionUITests/testCompetitionCopyFiveKRanking",
+          "DUNEUITests/CompetitionUITests/testCompetitionCopyFiveKPreviousRanking"
+        ],
+        "skipped_selectors": [],
+        "evidence_scope": {
+          "kind": "selector_execution",
+          "complete_test_inventory": false
+        },
+        "counts": {
+          "executed": 4,
+          "passed": 4,
+          "skipped": 0,
+          "failed": 0
+        },
+        "passed_cases": 4,
+        "failures": [],
+        "required_selectors_missing": [],
+        "log_path": "/Users/gooson/.codex/worktrees/91d3/DUNE/.xcodebuild/competition-indoor-ui-duo-open.log"
+      },
+      "captures": [
+        {
+          "screen_id": "A25",
+          "state": "disconnected",
+          "label": "연결 전 안내",
+          "file": "images/duo-open-A25-disconnected.png",
+          "width": 2006,
+          "height": 2852,
+          "exif_orientation": 6,
+          "display_width": 2852,
+          "display_height": 2006,
+          "sha256": "5486adb65185e25912ccd0621c88f39810a9e3184c00a2321c45d58a311fc64d",
+          "test": "CompetitionUITests/testCompetitionCopyDisconnected()",
+          "attachment": "A24-disconnected_0_75D86144-EE43-4EB3-B0E8-5739205563D2.png",
+          "ax_attachment": "A24-disconnected-AX_0_F143C866-73A6-48E6-965C-F2A46C29E22B.txt",
+          "ax_sha256": "7f093e947e11bc4e92ce801a702f2548919fda214a3f52d5dc3ee516cc4c0b24",
+          "captured_at": 1797969466.717,
+          "asserted_copy": "Game Center에 연결해 주간 활동과 5km 기록을 비교해 보세요."
+        },
+        {
+          "screen_id": "A25",
+          "state": "five-k",
+          "label": "5K 타임",
+          "file": "images/duo-open-A25-five-k.png",
+          "width": 2006,
+          "height": 2852,
+          "exif_orientation": 6,
+          "display_width": 2852,
+          "display_height": 2006,
+          "sha256": "17e7afdb61a573c86e20819bf099e8e8e42dfffc65b743a8d491aac4928ac576",
+          "test": "CompetitionUITests/testCompetitionCopyFiveKScore()",
+          "attachment": "A24-five-k-indoor_0_0F36A043-82D0-49BC-B92E-C41AE47A1B02.png",
+          "ax_attachment": "A24-five-k-indoor-AX_0_955B0CD2-83D0-45D9-907C-8CF41BB05F68.txt",
+          "ax_sha256": "b60a8e6ee7851e49c071d8fb872521532b9336d73b4322794119fac1b5a0fcb1",
+          "captured_at": 1797969572.079,
+          "asserted_copy": "가장 빠른 5km 기록"
+        },
+        {
+          "screen_id": "A26",
+          "state": "previous",
+          "label": "지난 회차 인정 기준",
+          "file": "images/duo-open-A26-previous.png",
+          "width": 2006,
+          "height": 2852,
+          "exif_orientation": 6,
+          "display_width": 2852,
+          "display_height": 2006,
+          "sha256": "dd87392cfe7b319a659d0cb8f42335b4b8f8cd5853a0d962d7827054c3629e83",
+          "test": "CompetitionUITests/testCompetitionCopyFiveKPreviousRanking()",
+          "attachment": "A28-five-k-indoor-previous_0_96E32016-B50C-40DE-9B01-BC4CE0863990.png",
+          "ax_attachment": "A28-five-k-indoor-previous-AX_0_03C22029-5545-477F-AF19-CB7E266A43EE.txt",
+          "ax_sha256": "7fb22a91d92bf228260b5182da7de94ae9939dd9fae29b9c5c7106ad85799cba",
+          "captured_at": 1797969499.966,
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+        },
+        {
+          "screen_id": "A26",
+          "state": "ranking",
+          "label": "친구 순위 인정 기준",
+          "file": "images/duo-open-A26-ranking.png",
+          "width": 2006,
+          "height": 2852,
+          "exif_orientation": 6,
+          "display_width": 2852,
+          "display_height": 2006,
+          "sha256": "a9397f16aea82f9b69b878692278882556cf78f8e143598b1a0f51d383c6594f",
+          "test": "CompetitionUITests/testCompetitionCopyFiveKRanking()",
+          "attachment": "A25-five-k-indoor-rules_0_88B8A527-DE5A-489F-BC72-6E836D44B3D3.png",
+          "ax_attachment": "A25-five-k-indoor-rules-AX_0_81ACB411-B017-4497-B1C2-42B64CE898FB.txt",
+          "ax_sha256": "bfce9e579f2b1472a48a3df45d3fd6d87f1d1f61aaf2ea0c373b16ecc92014dc",
+          "captured_at": 1797969535.758,
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+        },
+        {
+          "screen_id": "A27",
+          "state": "rank-detail",
+          "label": "순위 상세 인정 기준",
+          "file": "images/duo-open-A27-rank-detail.png",
+          "width": 2006,
+          "height": 2852,
+          "exif_orientation": 6,
+          "display_width": 2852,
+          "display_height": 2006,
+          "sha256": "0bb6e83973237fb8bc178d452f1b5def01c9f827bcdcc5471b0db82e6351169a",
+          "test": "CompetitionUITests/testCompetitionCopyFiveKRanking()",
+          "attachment": "A25-five-k-indoor-rank-detail_0_0C5D3C73-0900-4C03-B299-7BB48B29BBAC.png",
+          "ax_attachment": "A25-five-k-indoor-rank-detail-AX_0_193CE18F-BBBF-49BB-9166-E46205E7F75A.txt",
+          "ax_sha256": "7853d664ca3342041cc626e7898de07314ad31f9f84bd4cc41b48a09e2dbe5e8",
+          "captured_at": 1797969542.947,
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+        },
+        {
+          "screen_id": "A28",
+          "state": "score",
+          "label": "5K 점수 상세",
+          "file": "images/duo-open-A28-score.png",
+          "width": 2006,
+          "height": 2852,
+          "exif_orientation": 6,
+          "display_width": 2852,
+          "display_height": 2006,
+          "sha256": "ab66ad32d12ff62f0606c76231c204e40d556a02f727d50a01efb061980af1a9",
+          "test": "CompetitionUITests/testCompetitionCopyFiveKScore()",
+          "attachment": "A26-five-k-indoor_0_D268A360-D541-45FB-A280-0DA1F50A4E3A.png",
+          "ax_attachment": "A26-five-k-indoor-AX_0_D6F56E0E-CA5D-480C-A614-4FE7A24592B8.txt",
+          "ax_sha256": "8d1ef8d220657b36f2e26ebedb4a21411425044d3c79b6e0e071c1f3bab1876b",
+          "captured_at": 1797969579.028,
+          "asserted_copy": "완료한 실내·실외 달리기에서 연속 5km의 가장 짧은 경과 시간을 비교해요. 정지 시간도 포함해요. 평균 페이스나 총거리로 추산한 기록은 제외해요."
+        }
+      ]
+    }
+  ],
+  "duo_panel_evidence": {
+    "duo-closed": {
+      "before": {
+        "active_panel": "LCD",
+        "display_id": 1,
+        "native_size": [
+          1398,
+          2034
+        ],
+        "orientation": "rot0",
+        "source": ".xcodebuild/competition-indoor-duo-closed-before.json"
+      },
+      "after": {
+        "active_panel": "LCD",
+        "display_id": 1,
+        "native_size": [
+          1398,
+          2034
+        ],
+        "orientation": "rot0",
+        "source": ".xcodebuild/competition-indoor-duo-closed-after.json"
+      }
+    },
+    "duo-open": {
+      "before": {
+        "active_panel": "LCD-1",
+        "display_id": 3,
+        "native_size": [
+          2007,
+          2853
+        ],
+        "orientation": "rot90",
+        "source": ".xcodebuild/competition-indoor-duo-open-before.json"
+      },
+      "after": {
+        "active_panel": "LCD-1",
+        "display_id": 3,
+        "native_size": [
+          2007,
+          2853
+        ],
+        "orientation": "rot90",
+        "source": ".xcodebuild/competition-indoor-duo-open-after.json"
+      }
+    }
+  },
+  "scope_note": "실제 기기 운동 표본, Game Center 서버 계정, 일본어 화면은 미검증. 합성 기록 UI와 실제 Domain 계산을 검증했다."
+}
