@@ -3,8 +3,8 @@ import Foundation
 /// Template-based text generation for morning briefing sections.
 /// Produces localized text from MorningBriefingData without external dependencies.
 enum BriefingTemplateEngine {
-    struct Highlight: Sendable, Identifiable {
-        enum Kind: String, Sendable {
+    struct Highlight: Sendable, Identifiable, Codable, Equatable {
+        enum Kind: String, Sendable, Codable {
             case sleep, hrv, exercise, average
         }
 
@@ -13,7 +13,7 @@ enum BriefingTemplateEngine {
         let value: String
     }
 
-    struct Sections: Sendable {
+    struct Sections: Sendable, Codable, Equatable {
         let recoveryTitle: String
         let recoveryMessage: String
         let guideTitle: String

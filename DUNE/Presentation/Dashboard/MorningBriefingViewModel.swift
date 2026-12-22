@@ -38,8 +38,14 @@ final class MorningBriefingViewModel {
         set { UserDefaults.standard.set(!newValue, forKey: "morningBriefingDisabled") }
     }
 
-    func loadSections(from data: MorningBriefingData) {
-        sections = BriefingTemplateEngine.generate(from: data)
+    func loadSections(
+        from data: MorningBriefingData, canReadHealth: Bool,
+        archive: BriefingArchiveStore = .shared, now: Date = DashboardClock.now(), calendar: Calendar = .current
+    ) {
+        guard sections == nil else { return }
+        let generated = BriefingTemplateEngine.generate(from: data)
+        sections = generated
+        archive.capture(data: data, sections: generated, createdAt: now, calendar: calendar, canReadHealth: canReadHealth)
     }
 
     // MARK: - Private

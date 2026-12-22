@@ -35,6 +35,12 @@ GROUPS = {
         "CumulativeStressDayEvidence|누적 스트레스 기록 근거|누적 스트레스의 시간 선택|push|저장 구간/시간대 참고 기록/측정 시각/출처",
         "TodayEnergyView|에너지 잔량|오늘 에너지 카드|push|배터리/기록 시간축/구간 선택/원본",
         "TodayEnergyInputStatusView|에너지 입력 상태|에너지 잔량|push|수면/운동/HRV/출처",
+        "BriefingArchiveView|지난 브리핑|Today·아침 브리핑|push|날짜별 보관 목록/생성 시각/누락",
+        "BriefingArchiveDetail|작성 당시 브리핑|보관함·선택 날짜|push|날짜/생성 시각/원문/근거",
+        "BriefingMeasurementsView|브리핑 측정 근거 비교|작성 당시 브리핑·선택 날짜|push|당시 값/현재 원본/출처/변경 상태",
+        "CheckInScheduleView|체크인 일정|Today·보관함·알림|push|실제 다음 알림/오늘 체크인/수정",
+        "CheckInSettingsView|체크인 설정|체크인 일정·결과|push|반복/요일/시간/권한/상단 저장/뒤로가기",
+        "CheckInDayView|오늘 체크인|체크인 일정·결과|push|운동과 생활 기록/회고/상단 저장/최초 건너뜀",
     ],
     "활동 · 분석": [
         "ActivityView|활동|탭|root|준비도/회복 지도/운동 기록",
@@ -159,7 +165,7 @@ GROUPS = {
         "SeasonalMissionAwardView|기념일 배지 공개|획득한 미션 상세|sheet|배지/에디션/날짜/기록/완료",
         "WorkoutBadgeCollectionView|운동 배지 컬렉션|통합 배지 컬렉션 운동 탭|state|종목별 현재 최고 기록/누적 목표 진행도/획득·잠김 필터",
         "WorkoutCollectionBadgeDetailView|운동 배지 상세|운동 배지|push|현재 최고 기록·기록일/최초 획득 기록·날짜/계단 세부 수치/공유",
-        "ShareImageSheet|배지 이미지 공유|컬렉션 또는 획득 배지 상세|sheet|피드·스토리/테마/밝기/날짜/공유",
+        "ShareImageSheet|배지 이미지 공유|컬렉션 또는 획득 배지 상세|sheet|별의 왕관·명예의 전당·기본/피드·스토리/테마/밝기/날짜·QR/전체 이미지 공유·원본 크기",
         "MealEditorSheet|식사 추가·수정|Life 식사 카드·내역|sheet|음식/분량/섭취 시각/저장·삭제",
         "MealFoodSearchSheet|음식 찾기|식사 편집|sheet|검색/최근/즐겨찾기/식품 DB",
         "MealItemEditorSheet|음식과 분량|식사 편집·음식 검색|sheet|식품 출처/분량/기준량/영양표 확인",
@@ -187,6 +193,8 @@ GROUPS = {
 
 # Explicit inline properties preserve existing numbering and source identity.
 NAMED_INLINE = [
+    ("T36", "시작 · 오늘 · 알림", "체크인 결과", "Dashboard/CheckInView.swift",
+     "CheckInDayView", "result", "오늘 체크인 저장·건너뜀", "state", "회고 결과/다음 알림/회고 편집 push/뒤로가기"),
     ("L14", "라이프 · 습관", "섭취 추가·수정", "Life/LifeIntakeSection.swift",
      "LifeIntakeSection", "formPage", "Life 빠른 기록·이력", "sheet", "양/시각/저장"),
     ("L15", "라이프 · 습관", "섭취 이력", "Life/LifeIntakeSection.swift",

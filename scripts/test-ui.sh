@@ -123,6 +123,7 @@ if [[ "$DRY_RUN" -eq 0 ]]; then
     else
         exec python3 "$ROOT_DIR/scripts/lib/simulator-test-lock.py" "$ROOT_DIR" -- "$ROOT_DIR/scripts/test-ui.sh" ${ORIGINAL_ARGS[@]+"${ORIGINAL_ARGS[@]}"}
     fi
+    require_simulator_worktree
 fi
 
 if [[ "$CLEANUP_MODE" -eq 1 ]]; then
@@ -255,6 +256,9 @@ sys.exit(1)
         echo "Requested iOS simulator is unavailable: $SIMULATOR_UDID" >&2
         exit 2
     fi
+    if [[ "${DUNE_REQUIRE_OWNED_SIMULATOR:-0}" == "1" ]]; then
+        require_owned_simulator "$SIMULATOR_UDID" iOS
+    fi
 fi
 
 if [[ "$DRY_RUN" -eq 0 ]]; then
@@ -272,7 +276,7 @@ else
 echo "Ensuring simulator '$SIMULATOR_NAME' is booted..."
 DEVICE_INFO=$(_simctl_bounded 30 list devices available -j \
     | python3 -c "
-import json, re, sys
+import json, os, re, sys
 requested_name = '${SIMULATOR_NAME}'
 requested_os = '${SIMULATOR_OS}'
 data = json.load(sys.stdin)
@@ -290,6 +294,8 @@ for runtime, devices in data['devices'].items():
         continue
     for device in devices:
         if not device.get('isAvailable', True):
+            continue
+        if os.environ.get('DUNE_REQUIRE_OWNED_SIMULATOR') == '1' and '-wt-' in device['name']:
             continue
         candidates.append((device['name'], os_version, device['udid']))
 
@@ -326,6 +332,10 @@ if [[ -n "$DEVICE_INFO" ]]; then
     wait_for_simulator_boot "$DEVICE_UDID" "iOS"
     _simctl_bounded 30 terminate "$DEVICE_UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
 else
+    if [[ "${DUNE_REQUIRE_OWNED_SIMULATOR:-0}" == "1" ]]; then
+        echo "Error: No eligible simulator template '$SIMULATOR_NAME' (OS $SIMULATOR_OS); test execution stopped." >&2
+        exit 2
+    fi
     echo "Warning: Could not find simulator '$SIMULATOR_NAME' (OS $SIMULATOR_OS). xcodebuild will attempt to boot one."
 fi
 fi

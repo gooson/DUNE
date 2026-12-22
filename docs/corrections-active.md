@@ -94,6 +94,7 @@ status: approved
 
 ### 프로세스
 
+- **스킬 원문과 에이전트 결과의 중복 전달 방지 (2026-12-23)**: 같은 턴에서 공통 지침을 겹쳐 읽거나 하위 작업의 완료를 중간 메시지와 final로 두 번 보고하는 사례가 있었다. [Codex 공통 컨텍스트 정책](../.codex/skill-compat.md#공통-위임--컨텍스트-정책)의 원문 범위 조회·일괄 hash 확인·완료 메시지 규칙을 적용한다.
 - **UI seed와 운영 fallback을 분리해 확인**: 저장 항목 수·기본 선택을 검증할 때 test base가 호출하는 실제 seed 저장값을 먼저 읽는다. tap 뒤에는 selected/expanded 같은 실제 상태를 확인한 다음 저장·후속 배치를 검사한다. [Today 사례](solutions/general/2026-10-26-today-compact-density-and-pin-hit-area.md)
 - **같은 UI 실패는 관찰 후 재시도**: 기대값을 추정으로 바꾸기 전에 AX·실제 PNG·실패 전후 영상으로 상태가 바뀌지 않은 단계를 격리한다. plain Button label의 Spacer도 전체 hit area에 포함되는지 확인하고 재시도 한도를 phase/turn 전환으로 초기화하지 않는다.
 

@@ -1,5 +1,6 @@
 import Testing
 import UIKit
+import SwiftUI
 @testable import DUNE
 
 @Suite("BadgeCollectionShare")
@@ -187,5 +188,118 @@ struct BadgeCollectionShareTests {
     func emptyCollection() {
         let collection = BadgeCollectionShare(title: "Badges", items: [])
         #expect(collection.render(format: .feed, theme: .desertWarm, scheme: .light, showsDate: false) == nil)
+    }
+
+    @Test("A one-badge collection can show the snapshot date while the individual medal keeps its earned date")
+    func collectionIdentity() {
+        let capturedAt = Date(timeIntervalSince1970: 1_800_000_000)
+        let single = BadgeCollectionShare(title: "Badge", items: [.workout(badge)], capturedAt: capturedAt)
+        let album = BadgeCollectionShare(title: "Badges", items: [.workout(badge)], capturedAt: capturedAt, isCollection: true)
+        #expect(!single.supportsGrandPoster)
+        #expect(single.displayedDate == badge.earnedAt)
+        #expect(album.supportsGrandPoster)
+        #expect(album.displayedDate == capturedAt)
+    }
+
+    @Test("Decorated pages use every frozen earned item once, including the last partial page",
+          arguments: [0, 1, 8, 32, 96, 97, 192, 193])
+    func pageCoverage(count: Int) throws {
+        let items = Array(repeating: BadgeShareItem.workout(badge), count: count)
+        let collection = BadgeCollectionShare(title: "Badges", items: items)
+        #expect(collection.supportsGrandPoster == (count > 1))
+        #expect(collection.pageCount(style: .standard) == (count == 0 ? 0 : 1))
+        for style in [BadgeGrandPosterStyle.crown, .hall] {
+            let pages = collection.pageCount(style: style)
+            #expect(pages == (count + 95) / 96)
+            var indices = [Int]()
+            for page in 0..<pages {
+                let range = try #require(collection.pageRange(style: style, page: page))
+                #expect(range.count == min(96, count - page * 96))
+                indices.append(contentsOf: range)
+            }
+            #expect(indices == Array(collection.items.indices))
+            #expect(collection.render(format: .feed, theme: .desertWarm, scheme: .dark, showsDate: true,
+                                      style: style, page: -1) == nil)
+            #expect(collection.render(format: .story, theme: .desertWarm, scheme: .dark, showsDate: true,
+                                      style: style, page: pages) == nil)
+        }
+    }
+
+    @Test("Every page density stays within the artwork area and clears the date, QR and adjacent medals")
+    func medalPlacement() {
+        for format in HeroShareFormat.allCases {
+            for style in [BadgeGrandPosterStyle.crown, .hall] {
+                for count in 1...96 {
+                    let range = 96..<(96 + count)
+                    let layout = BadgeGrandPosterLayout(range: range, format: format, style: style)
+                    let frames = layout.medals.map(\.frame)
+                    let bounds = CGRect(x: 44, y: 130, width: 992, height: layout.height - (format == .story ? 435 : 306))
+                    #expect(layout.medals.map(\.id) == Array(range))
+                    #expect(frames.allSatisfy { bounds.contains($0) && $0.width >= 45 })
+                    let overlaps = frames.indices.contains { i in
+                        frames[..<i].contains { $0.intersects(frames[i]) }
+                    }
+                    #expect(!overlaps, "\(style) \(format) \(count)")
+                }
+            }
+        }
+    }
+
+    @Test("Both grand posters export exact pixels for sparse and dense pages", arguments: [1, 8, 32, 96, 97])
+    func grandPosterDimensions(count: Int) throws {
+        let items = Array(repeating: BadgeShareItem.workout(badge), count: count)
+        let album = BadgeCollectionShare(title: "Badges", items: items, isCollection: true)
+        let page = count > 96 ? 1 : 0
+        for (style, format) in [(BadgeGrandPosterStyle.crown, HeroShareFormat.feed), (.hall, .story)] {
+            let image = try #require(album.render(format: format, theme: .oceanCool, scheme: .dark,
+                                                  showsDate: true, showsQR: true, style: style, page: page))
+            #expect(image.cgImage?.width == 1080)
+            #expect(image.cgImage?.height == (format == .feed ? 1350 : 1920))
+        }
+    }
+
+    @Test("The selected style, theme, appearance, date and QR independently affect the exported pixels")
+    func grandPosterOptions() throws {
+        let items = Array(repeating: BadgeShareItem.workout(badge), count: 8)
+        let album = BadgeCollectionShare(title: "Badges", items: items)
+        func render(style: BadgeGrandPosterStyle = .crown, theme: AppTheme = .desertWarm,
+                    scheme: ColorScheme = .dark, date: Bool = true, qr: Bool = true) throws -> CGImage {
+            try #require(album.render(format: .feed, theme: theme, scheme: scheme,
+                                      showsDate: date, showsQR: qr, style: style)?.cgImage)
+        }
+        func pixels(_ image: CGImage, _ rect: CGRect) throws -> Data {
+            let region = try #require(image.cropping(to: rect))
+            return try #require(UIImage(cgImage: region).pngData())
+        }
+        let original = try render()
+        let sky = CGRect(x: 780, y: 100, width: 170, height: 120)
+        let center = CGRect(x: 420, y: 580, width: 240, height: 160)
+        let date = CGRect(x: 330, y: 1250, width: 420, height: 42)
+        let qr = CGRect(x: 814, y: 1183, width: 110, height: 110)
+        let noDate = try render(date: false)
+        let noQR = try render(qr: false)
+        #expect(try pixels(original, date) != pixels(noDate, date))
+        #expect(try pixels(original, qr) == pixels(noDate, qr))
+        #expect(try pixels(original, qr) != pixels(noQR, qr))
+        #expect(try pixels(original, date) == pixels(noQR, date))
+        #expect(try pixels(original, center) != pixels(render(style: .hall), center))
+        #expect(try pixels(original, sky) != pixels(render(theme: .oceanCool), sky))
+        #expect(try pixels(original, sky) != pixels(render(scheme: .light), sky))
+    }
+
+    @Test("Lazy system share requests export distinct PNGs for every page")
+    func grandPosterPageExports() throws {
+        let album = BadgeCollectionShare(title: "Badges", items: Array(repeating: .workout(badge), count: 97))
+        let pages = try (0..<album.pageCount(style: .crown)).map { page in
+            try BadgeSharePNG(collection: album, format: .feed, theme: .desertWarm, appearance: .dark,
+                              showsDate: true, showsQR: true, style: .crown, page: page).exportPNG()
+        }
+        #expect(pages.count == 2)
+        #expect(pages[0] != pages[1])
+        for data in pages {
+            let image = try #require(UIImage(data: data)?.cgImage)
+            #expect(image.width == 1080)
+            #expect(image.height == 1350)
+        }
     }
 }

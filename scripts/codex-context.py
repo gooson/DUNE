@@ -2,9 +2,11 @@
 """Inventory instructions, validate review context, or read a bounded log excerpt."""
 
 import argparse
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -23,6 +25,9 @@ MAX_HANDOFF_PHASE_BYTES = 128
 MAX_HANDOFF_NEXT_TASK_BYTES = 1024
 MAX_HANDOFF_EVIDENCE_IDS = 16
 MAX_HANDOFF_EVIDENCE_ID_BYTES = 128
+DEFAULT_INSTRUCTION_BYTES = 16 * 1024
+MARKDOWN_HEADING = re.compile(r"^ {0,3}(#{1,6})[ \t]+(.+?)\s*$")
+MARKDOWN_FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 
 
 def emit(value):
@@ -40,6 +45,77 @@ def inventory(root):
     emit({"files": len(rows), "total_bytes": sum(row["bytes"] for row in rows),
           "largest_10": rows[:10], "token_count": "unknown",
           "note": "File sizes only; this is not automatic context usage or a rule skip list."})
+
+
+def instruction_sections(lines):
+    headings = []
+    fence = None
+    for index, line in enumerate(lines):
+        marker = MARKDOWN_FENCE.match(line.rstrip("\r\n"))
+        if marker:
+            symbol = marker[1]
+            if fence is None:
+                fence = symbol
+            elif symbol[0] == fence[0] and len(symbol) >= len(fence) and not marker[2].strip():
+                fence = None
+            continue
+        if fence is not None:
+            continue
+        heading = MARKDOWN_HEADING.match(line)
+        if heading:
+            title = re.sub(r"\s+#+\s*$", "", heading[2]).strip()
+            headings.append((title, len(heading[1]), index))
+    return [(title, level, start, headings[i + 1][2] if i + 1 < len(headings) else len(lines))
+            for i, (title, level, start) in enumerate(headings)]
+
+
+def instructions(root, selectors, index_only, max_bytes):
+    if max_bytes <= 0:
+        raise ValueError("instruction byte budget must be positive")
+    requested = {}
+    for selector in selectors:
+        path_text, separator, title = selector.partition("::")
+        if not path_text or (separator and not title):
+            raise ValueError(f"invalid instruction selector: {selector}")
+        if index_only and separator:
+            raise ValueError("instruction index accepts document paths only")
+        path = (root / path_text).resolve()
+        if not path.is_relative_to(root) or path.suffix != ".md" or not path.is_file():
+            raise ValueError(f"instruction document must be a markdown file within worktree: {path_text}")
+        requested.setdefault(path, set()).add(title if separator else None)
+
+    blocks = []
+    for path, titles in requested.items():
+        raw = path.read_bytes()
+        lines = raw.decode("utf-8").splitlines(keepends=True)
+        sections = instruction_sections(lines)
+        relative = path.relative_to(root)
+        digest = hashlib.sha256(raw).hexdigest()
+        label = f"{relative} (sha256={digest}, {len(raw)} source bytes)"
+        if index_only:
+            blocks.append(label + "\n")
+            for title, level, start, end in sections:
+                size = len("".join(lines[start:end]).encode("utf-8"))
+                blocks.append(f"  {'#' * level} {title} | lines {start + 1}-{end} | {size} bytes\n")
+            continue
+        if None in titles:
+            blocks.append(f"--- {label}, full source ---\n" + "".join(lines) + "\n")
+            continue
+        for title in titles:
+            matches = [entry for entry in sections if entry[0] == title]
+            if len(matches) != 1:
+                raise ValueError(f"section must match exactly one heading in {relative}: {title}")
+        for title, _, start, end in sections:
+            if title in titles:
+                blocks.append(f"--- {label}, lines {start + 1}-{end} ---\n" +
+                              "".join(lines[start:end]) + "\n")
+
+    output = "".join(blocks)
+    size = len(output.encode("utf-8"))
+    if size > max_bytes:
+        raise ValueError(f"instruction output requires {size} bytes (budget {max_bytes}); "
+                         "select fewer sections or explicitly increase --max-bytes")
+    sys.stdout.write(output)
 
 
 def path_inventory(root, revisions):
@@ -190,6 +266,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("inventory")
+    read = commands.add_parser("instructions", help="read exact markdown documents or heading bodies")
+    read.add_argument("selectors", nargs="+", metavar="PATH[::HEADING]")
+    read.add_argument("--index", action="store_true", help="list heading titles, line ranges and sizes")
+    read.add_argument("--max-bytes", type=int, default=DEFAULT_INSTRUCTION_BYTES,
+                      help="maximum output bytes; no partial content is emitted if exceeded")
     create = commands.add_parser("snapshot")
     create.add_argument("--base", required=True)
     check = commands.add_parser("check")
@@ -216,6 +297,8 @@ def main():
         root = checks.repo_root()
         if args.action == "inventory":
             inventory(root)
+        elif args.action == "instructions":
+            instructions(root, args.selectors, args.index, args.max_bytes)
         elif args.action == "snapshot":
             snapshot(root, args.base)
         elif args.action == "check":

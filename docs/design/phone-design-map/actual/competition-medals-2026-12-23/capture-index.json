@@ -1,0 +1,625 @@
+{
+  "source_revision": "7be63b690d856f96a7b812f7f2664c0803376974",
+  "fixture": "합성 Game Center 및 운동 기록. 실제 XCTest 앱 스크린샷 원본.",
+  "runs": [
+    {
+      "device": "iphone",
+      "device_id": "CC5238E4-927D-4614-A64A-1C624C99825C",
+      "xcresult": ".deriveddata/competition/Logs/Test/Test-DUNEUITests-2026.12.23_03-30-33-+0900.xcresult",
+      "log": ".xcodebuild/competition-medals-ui-iphone.log",
+      "result": {
+        "schema_version": 1,
+        "status": "passed",
+        "target": "DUNEUITests",
+        "run_exit_status": 0,
+        "requested_selectors": [
+          "DUNEUITests/CompetitionEngagementUITests/testTodayInvitationOpensExistingLeague",
+          "DUNEUITests/CompetitionEngagementUITests/testTodayStandingOpensExistingLeague",
+          "DUNEUITests/CompetitionEngagementUITests/testWorkoutCompletionShowsCurrentLeagueStanding",
+          "DUNEUITests/CompetitionUITests/testWeeklyStandings",
+          "DUNEUITests/CompetitionUITests/testFiveKFriendsDark",
+          "DUNEUITests/CompetitionUITests/testJoinAndStopSharing"
+        ],
+        "skipped_selectors": [],
+        "evidence_scope": {
+          "kind": "selector_execution",
+          "complete_test_inventory": false
+        },
+        "counts": {
+          "executed": 6,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0
+        },
+        "passed_cases": 6,
+        "failures": [],
+        "required_selectors_missing": [],
+        "log_path": ".xcodebuild/competition-medals-ui-iphone.log"
+      },
+      "captures": [
+        {
+          "screen_id": "A25",
+          "label": "리그 연결 (116pt)",
+          "file": "images/iphone-A25-competition-engagement-today-to-league.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "43bda11d36f7d9bdc014e96a4ff01d66e8d938cce3327459f49cfc7093847b36",
+          "test": "CompetitionEngagementUITests/testTodayInvitationOpensExistingLeague()",
+          "attachment": "competition-engagement-today-to-league_0_5234B4B5-FDA8-4BEB-8D33-63B4B9D5DFAF.png",
+          "captured_at": 1797964437.014
+        },
+        {
+          "screen_id": "T03",
+          "label": "Today 주간 리그 초대",
+          "file": "images/iphone-T03-competition-engagement-today-invitation.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "5b292ecf44dd441f00668daf1aec3b6847abecc39b3533f76275382fec3475bf",
+          "test": "CompetitionEngagementUITests/testTodayInvitationOpensExistingLeague()",
+          "attachment": "competition-engagement-today-invitation_0_BB08097F-E5DE-49F4-B50C-B9840C71B837.png",
+          "captured_at": 1797964434.723
+        },
+        {
+          "screen_id": "T03",
+          "label": "Today 참가 순위",
+          "file": "images/iphone-T03-competition-engagement-today-standing.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "aa194ed465d25c3603e9a2f9d4858e0b7a6618f87b19c4067e205d254ce0a084",
+          "test": "CompetitionEngagementUITests/testTodayStandingOpensExistingLeague()",
+          "attachment": "competition-engagement-today-standing_0_461EC4F6-1A3D-46C8-88F4-548BCC295491.png",
+          "captured_at": 1797964455.516
+        },
+        {
+          "screen_id": "W10",
+          "label": "운동 완료 주간 순위",
+          "file": "images/iphone-W10-competition-engagement-workout-completion.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "b17899f44f73b68dee082bcd30b7cb0106622833496a8fd66d2d8360bf3b1f13",
+          "test": "CompetitionEngagementUITests/testWorkoutCompletionShowsCurrentLeagueStanding()",
+          "attachment": "competition-engagement-workout-completion_0_278A96B5-BB40-4F6D-B044-837E07944D5D.png",
+          "captured_at": 1797964500.507
+        },
+        {
+          "screen_id": "A28",
+          "label": "5K 타임 점수 상세 다크",
+          "file": "images/iphone-A28-A26-five-k-dark.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "0acd0254490f6e94d11c09eb569c3d4b9e9e51a5caca91ab0b4dad1f07b0d177",
+          "test": "CompetitionUITests/testFiveKFriendsDark()",
+          "attachment": "A26-five-k-dark_0_D707E1EC-55AA-4C32-B86C-26B21A79F039.png",
+          "captured_at": 1797964535.895
+        },
+        {
+          "screen_id": "A25",
+          "label": "5K 리그 다크",
+          "file": "images/iphone-A25-A24-five-k-dark.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "5ad41e1e6247e82f68ac8855005255ccab06ad9d91d74335bfadb497df7d8f5e",
+          "test": "CompetitionUITests/testFiveKFriendsDark()",
+          "attachment": "A24-five-k-dark_0_20170179-01EC-4AD1-9ADD-CE2312377EB9.png",
+          "captured_at": 1797964529.315
+        },
+        {
+          "screen_id": "A29",
+          "label": "공개 설정",
+          "file": "images/iphone-A29-A27-settings.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "87fa8517763e80b1db0eb31f99a314b5d33de12a3482f630c0aebf89b8f30bf0",
+          "test": "CompetitionUITests/testJoinAndStopSharing()",
+          "attachment": "A27-settings_0_0A9DD568-EC9B-4353-BAB8-DDC635BA7B7F.png",
+          "captured_at": 1797964613.02
+        },
+        {
+          "screen_id": "A30",
+          "label": "리그 참여 동의",
+          "file": "images/iphone-A30-A27-consent.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "508cc40743bb30af36fb5321e0741d902feb2708ea4c9279f6a9050d69a4f79b",
+          "test": "CompetitionUITests/testJoinAndStopSharing()",
+          "attachment": "A27-consent_0_F525F15E-D7F4-4EBD-B004-215EAE456102.png",
+          "captured_at": 1797964588.046
+        },
+        {
+          "screen_id": "A25",
+          "label": "리그 연결",
+          "file": "images/iphone-A25-A24-disconnected.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "3ae094beb929a3e2e8f1482a99320850dd98551c9c89d6105cd0d2491e27e98f",
+          "test": "CompetitionUITests/testJoinAndStopSharing()",
+          "attachment": "A24-disconnected_0_8EE02BE9-3C33-4078-B1FA-99215BC95991.png",
+          "captured_at": 1797964582.963
+        },
+        {
+          "screen_id": "A28",
+          "label": "주간 활동 점수 상세",
+          "file": "images/iphone-A28-A26-score.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "f4d46105bc392734e06dfe7955b12bc916ffe43c69607633c9246d14814398b6",
+          "test": "CompetitionUITests/testWeeklyStandings()",
+          "attachment": "A26-score_0_1EB6EA7F-D0A6-4731-BB01-AEB12F4228DA.png",
+          "captured_at": 1797964688.269
+        },
+        {
+          "screen_id": "A25",
+          "label": "주간 활동 리그",
+          "file": "images/iphone-A25-A24-hub.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "ffc9d13f63866766a4e5532d8a800e3d17c783d96bd340145bbb7d6b46a01fd8",
+          "test": "CompetitionUITests/testWeeklyStandings()",
+          "attachment": "A24-hub_0_10A4FBD7-2D38-4CB8-8877-95774ECE9307.png",
+          "captured_at": 1797964681.874
+        },
+        {
+          "screen_id": "A01",
+          "label": "Activity 리그 진입",
+          "file": "images/iphone-A01-A01-competition.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "75f4546d44839cafb6e316e4afe0abb17268b04dcfccd90d64eb77db31c49467",
+          "test": "CompetitionUITests/testWeeklyStandings()",
+          "attachment": "A01-competition_0_87EA6834-0DB6-4710-B636-1B59175067D6.png",
+          "captured_at": 1797964677.77
+        }
+      ]
+    },
+    {
+      "device": "ipad",
+      "device_id": "794AB990-7D9A-4185-B612-1B71045759C3",
+      "xcresult": ".deriveddata/competition/Logs/Test/Test-DUNEUITests-2026.12.23_03-40-04-+0900.xcresult",
+      "log": ".xcodebuild/competition-medals-ui-ipad.log",
+      "result": {
+        "schema_version": 1,
+        "status": "passed",
+        "target": "DUNEUITests",
+        "run_exit_status": 0,
+        "requested_selectors": [
+          "DUNEUITests/CompetitionEngagementUITests/testTodayInvitationOpensExistingLeague",
+          "DUNEUITests/CompetitionUITests/testWeeklyStandings",
+          "DUNEUITests/CompetitionUITests/testJoinAndStopSharing"
+        ],
+        "skipped_selectors": [],
+        "evidence_scope": {
+          "kind": "selector_execution",
+          "complete_test_inventory": false
+        },
+        "counts": {
+          "executed": 3,
+          "passed": 3,
+          "skipped": 0,
+          "failed": 0
+        },
+        "passed_cases": 3,
+        "failures": [],
+        "required_selectors_missing": [],
+        "log_path": ".xcodebuild/competition-medals-ui-ipad.log"
+      },
+      "captures": [
+        {
+          "screen_id": "A25",
+          "label": "리그 연결 (116pt)",
+          "file": "images/ipad-A25-competition-engagement-today-to-league.png",
+          "width": 2064,
+          "height": 2752,
+          "sha256": "c2aef8f0dc723cef5176506c8fad849bcf6b72260d8980ca23a012767eba3ed7",
+          "test": "CompetitionEngagementUITests/testTodayInvitationOpensExistingLeague()",
+          "attachment": "competition-engagement-today-to-league_0_9326D700-E202-4EA5-B33A-D2F72FE66E7F.png",
+          "captured_at": 1797964865.904
+        },
+        {
+          "screen_id": "T03",
+          "label": "Today 주간 리그 초대",
+          "file": "images/ipad-T03-competition-engagement-today-invitation.png",
+          "width": 2064,
+          "height": 2752,
+          "sha256": "6e862e72b1188ed843c422ce595b610b956928eb06d9584eaab0debdd1f39899",
+          "test": "CompetitionEngagementUITests/testTodayInvitationOpensExistingLeague()",
+          "attachment": "competition-engagement-today-invitation_0_D6A7C7DE-B34D-4016-BF82-5446C15F0354.png",
+          "captured_at": 1797964863.532
+        },
+        {
+          "screen_id": "A29",
+          "label": "공개 설정",
+          "file": "images/ipad-A29-A27-settings.png",
+          "width": 2064,
+          "height": 2752,
+          "sha256": "a950cea445b54a08b8d16c30fc82747765c454adec1e23be5e9cd887f3f6b960",
+          "test": "CompetitionUITests/testJoinAndStopSharing()",
+          "attachment": "A27-settings_0_CB66B22F-0C90-4056-BFD0-1562F60651A1.png",
+          "captured_at": 1797964905.21
+        },
+        {
+          "screen_id": "A25",
+          "label": "리그 연결",
+          "file": "images/ipad-A25-A24-disconnected.png",
+          "width": 2064,
+          "height": 2752,
+          "sha256": "1bf9d2995a73f6c46d2f096ff1023b447865a078f4c6aadd107563d9c0e0292d",
+          "test": "CompetitionUITests/testJoinAndStopSharing()",
+          "attachment": "A24-disconnected_0_7F08C477-6387-4F18-8B95-51891FE5F584.png",
+          "captured_at": 1797964898.175
+        },
+        {
+          "screen_id": "A25",
+          "label": "iPad 읽기 전용 리그",
+          "file": "images/ipad-A25-A24-hub.png",
+          "width": 2064,
+          "height": 2752,
+          "sha256": "50cdf812cd138940005ed5d8095c902b689fb0dee74efd144d87c6acb85d5afb",
+          "test": "CompetitionUITests/testWeeklyStandings()",
+          "attachment": "A24-hub_0_6D4202FF-E571-4B08-B203-9B344CB57E14.png",
+          "captured_at": 1797964934.244
+        },
+        {
+          "screen_id": "A01",
+          "label": "Activity 리그 진입",
+          "file": "images/ipad-A01-A01-competition.png",
+          "width": 2064,
+          "height": 2752,
+          "sha256": "2b7f1eca6f8304ad0c8a1d4c468e0a748a4883824b97b1424a0d165cc467c1de",
+          "test": "CompetitionUITests/testWeeklyStandings()",
+          "attachment": "A01-competition_0_C614F94E-6166-4AC4-9FF9-20B6CF07D64B.png",
+          "captured_at": 1797964930.179
+        }
+      ]
+    },
+    {
+      "device": "duo-closed",
+      "device_id": "64ADB8FE-E3F8-465B-A2C4-CDB2879B1418",
+      "xcresult": ".deriveddata/competition/Logs/Test/Test-DUNEUITests-2026.12.23_03-43-14-+0900.xcresult",
+      "log": ".xcodebuild/competition-medals-ui-duo-closed.log",
+      "result": {
+        "schema_version": 1,
+        "status": "passed",
+        "target": "DUNEUITests",
+        "run_exit_status": 0,
+        "requested_selectors": [
+          "DUNEUITests/CompetitionEngagementUITests/testTodayInvitationOpensExistingLeague",
+          "DUNEUITests/CompetitionEngagementUITests/testTodayStandingOpensExistingLeague",
+          "DUNEUITests/CompetitionEngagementUITests/testWorkoutCompletionShowsCurrentLeagueStanding",
+          "DUNEUITests/CompetitionUITests/testWeeklyStandings",
+          "DUNEUITests/CompetitionUITests/testFiveKFriendsDark",
+          "DUNEUITests/CompetitionUITests/testJoinAndStopSharing"
+        ],
+        "skipped_selectors": [],
+        "evidence_scope": {
+          "kind": "selector_execution",
+          "complete_test_inventory": false
+        },
+        "counts": {
+          "executed": 6,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0
+        },
+        "passed_cases": 6,
+        "failures": [],
+        "required_selectors_missing": [],
+        "log_path": ".xcodebuild/competition-medals-ui-duo-closed.log"
+      },
+      "captures": [
+        {
+          "screen_id": "A25",
+          "label": "리그 연결 (116pt)",
+          "file": "images/duo-closed-A25-competition-engagement-today-to-league.png",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "961d1f3f0965f29cde6ee608ab5b2c9f2fd4bd3650491868ff114e9aca213fde",
+          "test": "CompetitionEngagementUITests/testTodayInvitationOpensExistingLeague()",
+          "attachment": "competition-engagement-today-to-league_0_2A43915E-5306-4E67-B5AC-CD131FDEE8C2.png",
+          "captured_at": 1797965070.065
+        },
+        {
+          "screen_id": "T03",
+          "label": "Today 주간 리그 초대",
+          "file": "images/duo-closed-T03-competition-engagement-today-invitation.png",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "7551a37f7e6dd2df3f5add33b1e8a3293526948a762bbb4af5dfca412040b904",
+          "test": "CompetitionEngagementUITests/testTodayInvitationOpensExistingLeague()",
+          "attachment": "competition-engagement-today-invitation_0_C14AE8FA-55D5-4A08-807E-B3C31EBC33DA.png",
+          "captured_at": 1797965067.848
+        },
+        {
+          "screen_id": "T03",
+          "label": "Today 참가 순위",
+          "file": "images/duo-closed-T03-competition-engagement-today-standing.png",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "1e73de67faf89dbd0eb5664df833fa8419ae3e4d9c44ddc38c9ae989d98b9514",
+          "test": "CompetitionEngagementUITests/testTodayStandingOpensExistingLeague()",
+          "attachment": "competition-engagement-today-standing_0_C6339359-0293-4DAE-BB35-E108D3760126.png",
+          "captured_at": 1797965089.858
+        },
+        {
+          "screen_id": "W10",
+          "label": "운동 완료 주간 순위",
+          "file": "images/duo-closed-W10-competition-engagement-workout-completion.png",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "c1b7771bb651eace9010a40acd02304937c7c170a56294f1fd67fd37cc48015d",
+          "test": "CompetitionEngagementUITests/testWorkoutCompletionShowsCurrentLeagueStanding()",
+          "attachment": "competition-engagement-workout-completion_0_407CEEEB-BE26-4B12-BA12-CF04E5C2F8F3.png",
+          "captured_at": 1797965139.252
+        },
+        {
+          "screen_id": "A28",
+          "label": "5K 타임 점수 상세 다크",
+          "file": "images/duo-closed-A28-A26-five-k-dark.png",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "133abe6f74ec9ce821a0e24b9f5a316e3c7b8b019d320deaca6ecccec933a13e",
+          "test": "CompetitionUITests/testFiveKFriendsDark()",
+          "attachment": "A26-five-k-dark_0_6186EA71-5623-4244-AB84-4B90DF7E3EC5.png",
+          "captured_at": 1797965180.565
+        },
+        {
+          "screen_id": "A25",
+          "label": "5K 리그 다크",
+          "file": "images/duo-closed-A25-A24-five-k-dark.png",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "b6e85395df202a07e6e1d585a54f13c75a5d74840a97d52407f048e4ce2976c3",
+          "test": "CompetitionUITests/testFiveKFriendsDark()",
+          "attachment": "A24-five-k-dark_0_B67C9533-9ADC-42AD-A082-C966F0DA0A42.png",
+          "captured_at": 1797965173.712
+        },
+        {
+          "screen_id": "A29",
+          "label": "공개 설정",
+          "file": "images/duo-closed-A29-A27-settings.png",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "d096ad13721209fe465d30d17aea2387b742d6b1d7b49c1cacdda611e0b6c059",
+          "test": "CompetitionUITests/testJoinAndStopSharing()",
+          "attachment": "A27-settings_0_A3944E7B-AC0F-4EEA-A0FC-BAC011AC887C.png",
+          "captured_at": 1797965278.8
+        },
+        {
+          "screen_id": "A30",
+          "label": "리그 참여 동의",
+          "file": "images/duo-closed-A30-A27-consent.png",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "07bfd15963ef9a74bbc9d2ee56f839e7fb5ee06c4afac55a678a97a2818764c0",
+          "test": "CompetitionUITests/testJoinAndStopSharing()",
+          "attachment": "A27-consent_0_E28A5998-7728-48E5-9CA8-D1A63C181089.png",
+          "captured_at": 1797965245.754
+        },
+        {
+          "screen_id": "A25",
+          "label": "리그 연결",
+          "file": "images/duo-closed-A25-A24-disconnected.png",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "e87333d68e2ba32907872128bdd0f112fcc391c5405503d2f2c159ad869e7dc4",
+          "test": "CompetitionUITests/testJoinAndStopSharing()",
+          "attachment": "A24-disconnected_0_9294C71B-3F8B-4782-90A5-1DC9E7DC2473.png",
+          "captured_at": 1797965240.182
+        },
+        {
+          "screen_id": "A28",
+          "label": "주간 활동 점수 상세",
+          "file": "images/duo-closed-A28-A26-score.png",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "e79733ebfa93f183b7c3d53d6c6bb58fe2d96d5f9b21bc96be38a88b3c0300ed",
+          "test": "CompetitionUITests/testWeeklyStandings()",
+          "attachment": "A26-score_0_9AE262AF-3D7F-4336-A7DF-A3444D2C095C.png",
+          "captured_at": 1797965382.357
+        },
+        {
+          "screen_id": "A25",
+          "label": "주간 활동 리그",
+          "file": "images/duo-closed-A25-A24-hub.png",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "5323f403ac5f3018a43a750b3e752a8d2f9967ebe50112443ff7d86a4da01a5e",
+          "test": "CompetitionUITests/testWeeklyStandings()",
+          "attachment": "A24-hub_0_1F7494B2-B757-4B53-AF8B-D914A153D171.png",
+          "captured_at": 1797965376.533
+        },
+        {
+          "screen_id": "A01",
+          "label": "Activity 리그 진입",
+          "file": "images/duo-closed-A01-A01-competition.png",
+          "width": 1398,
+          "height": 2034,
+          "sha256": "390b987e7e99dfbdb0d98a7eae507fde976b60375759b4e648e3eb600e1f62a5",
+          "test": "CompetitionUITests/testWeeklyStandings()",
+          "attachment": "A01-competition_0_933E7605-7FCF-4CD0-B105-75BCB6870B9E.png",
+          "captured_at": 1797965371.945
+        }
+      ]
+    },
+    {
+      "device": "duo-open",
+      "device_id": "64ADB8FE-E3F8-465B-A2C4-CDB2879B1418",
+      "xcresult": ".deriveddata/competition/Logs/Test/Test-DUNEUITests-2026.12.23_03-52-19-+0900.xcresult",
+      "log": ".xcodebuild/competition-medals-ui-duo-open.log",
+      "result": {
+        "schema_version": 1,
+        "status": "passed",
+        "target": "DUNEUITests",
+        "run_exit_status": 0,
+        "requested_selectors": [
+          "DUNEUITests/CompetitionEngagementUITests/testTodayInvitationOpensExistingLeague",
+          "DUNEUITests/CompetitionEngagementUITests/testTodayStandingOpensExistingLeague",
+          "DUNEUITests/CompetitionEngagementUITests/testWorkoutCompletionShowsCurrentLeagueStanding",
+          "DUNEUITests/CompetitionUITests/testWeeklyStandings",
+          "DUNEUITests/CompetitionUITests/testFiveKFriendsDark",
+          "DUNEUITests/CompetitionUITests/testJoinAndStopSharing"
+        ],
+        "skipped_selectors": [],
+        "evidence_scope": {
+          "kind": "selector_execution",
+          "complete_test_inventory": false
+        },
+        "counts": {
+          "executed": 6,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0
+        },
+        "passed_cases": 6,
+        "failures": [],
+        "required_selectors_missing": [],
+        "log_path": ".xcodebuild/competition-medals-ui-duo-open.log"
+      },
+      "captures": [
+        {
+          "screen_id": "A25",
+          "label": "리그 연결 (116pt)",
+          "file": "images/duo-open-A25-competition-engagement-today-to-league.png",
+          "width": 2006,
+          "height": 2852,
+          "sha256": "4e78b1bbb47e9e755ee2876fefda43d4660fab7909f9e97a23cfbdbcfb4330e6",
+          "test": "CompetitionEngagementUITests/testTodayInvitationOpensExistingLeague()",
+          "attachment": "competition-engagement-today-to-league_0_B76B7C83-B3C2-4772-A6E7-E1B3BA40857B.png",
+          "captured_at": 1797965559.399
+        },
+        {
+          "screen_id": "T03",
+          "label": "Today 주간 리그 초대",
+          "file": "images/duo-open-T03-competition-engagement-today-invitation.png",
+          "width": 2006,
+          "height": 2852,
+          "sha256": "a5755651885870ef839aa2b6091a46350b55be00e5ebe1758c021f3cf3fec3d9",
+          "test": "CompetitionEngagementUITests/testTodayInvitationOpensExistingLeague()",
+          "attachment": "competition-engagement-today-invitation_0_F91C2820-968F-47F3-9206-766484BDB5DB.png",
+          "captured_at": 1797965557.229
+        },
+        {
+          "screen_id": "T03",
+          "label": "Today 참가 순위",
+          "file": "images/duo-open-T03-competition-engagement-today-standing.png",
+          "width": 2006,
+          "height": 2852,
+          "sha256": "57ad58411aeea830108d8ee3efef1ae521c1d9b4657ada957552a0b131d7b66b",
+          "test": "CompetitionEngagementUITests/testTodayStandingOpensExistingLeague()",
+          "attachment": "competition-engagement-today-standing_0_B51F325C-4366-44C5-919D-3906253B9591.png",
+          "captured_at": 1797965579.942
+        },
+        {
+          "screen_id": "W10",
+          "label": "운동 완료 주간 순위",
+          "file": "images/duo-open-W10-competition-engagement-workout-completion.png",
+          "width": 2006,
+          "height": 2852,
+          "sha256": "a99614ae2e0c0c50c6dd6227c03a18b974302a1e458a9c634872a5d28e9ed4c6",
+          "test": "CompetitionEngagementUITests/testWorkoutCompletionShowsCurrentLeagueStanding()",
+          "attachment": "competition-engagement-workout-completion_0_50BFA659-B028-46D4-98E7-7AB8D141BF86.png",
+          "captured_at": 1797965638.708
+        },
+        {
+          "screen_id": "A28",
+          "label": "5K 타임 점수 상세 다크",
+          "file": "images/duo-open-A28-A26-five-k-dark.png",
+          "width": 2006,
+          "height": 2852,
+          "sha256": "ff327ce59381629a6b80ea392facc01ad80250862dfa619469ba4525f979395e",
+          "test": "CompetitionUITests/testFiveKFriendsDark()",
+          "attachment": "A26-five-k-dark_0_92C7E272-61B2-4D45-AE65-2F736C503C93.png",
+          "captured_at": 1797965677.251
+        },
+        {
+          "screen_id": "A25",
+          "label": "5K 리그 다크",
+          "file": "images/duo-open-A25-A24-five-k-dark.png",
+          "width": 2006,
+          "height": 2852,
+          "sha256": "5b907bf9bc5a33ae0ce4684d35e9b34cadc9cdd1e7257127b9e5b505d74dd4b7",
+          "test": "CompetitionUITests/testFiveKFriendsDark()",
+          "attachment": "A24-five-k-dark_0_86A554F9-B1F5-4933-AFA6-AE8F9583E311.png",
+          "captured_at": 1797965669.877
+        },
+        {
+          "screen_id": "A29",
+          "label": "공개 설정",
+          "file": "images/duo-open-A29-A27-settings.png",
+          "width": 2006,
+          "height": 2852,
+          "sha256": "ed139265f140c7b79edc8dfe5a444be7bef7acf4fdc1f172c7fce212f7b18ed1",
+          "test": "CompetitionUITests/testJoinAndStopSharing()",
+          "attachment": "A27-settings_0_BDC676AE-C67E-49F1-A9A9-9C8FCC5AB4C3.png",
+          "captured_at": 1797965762.272
+        },
+        {
+          "screen_id": "A30",
+          "label": "리그 참여 동의",
+          "file": "images/duo-open-A30-A27-consent.png",
+          "width": 2006,
+          "height": 2852,
+          "sha256": "7965f3cbbab0637664b5746704481c6cf963438339811236c963fa47c6aecced",
+          "test": "CompetitionUITests/testJoinAndStopSharing()",
+          "attachment": "A27-consent_0_A5B6D474-DAA5-4195-B52B-6EEFBEF8B688.png",
+          "captured_at": 1797965740.543
+        },
+        {
+          "screen_id": "A25",
+          "label": "리그 연결",
+          "file": "images/duo-open-A25-A24-disconnected.png",
+          "width": 2006,
+          "height": 2852,
+          "sha256": "dd53d587c52c3fe95db4a926b327b0ad6e4cdbc31c1a3580824935719d9cf252",
+          "test": "CompetitionUITests/testJoinAndStopSharing()",
+          "attachment": "A24-disconnected_0_77FB273E-2CEE-4035-97B1-8AE8806B7AD2.png",
+          "captured_at": 1797965735.211
+        },
+        {
+          "screen_id": "A28",
+          "label": "주간 활동 점수 상세",
+          "file": "images/duo-open-A28-A26-score.png",
+          "width": 2006,
+          "height": 2852,
+          "sha256": "6ae23085113032464b302ecb51dbeefed63234eee9108272c534c3ecd744fcf5",
+          "test": "CompetitionUITests/testWeeklyStandings()",
+          "attachment": "A26-score_0_08084BCA-33AB-47A9-A05E-C5D8557E31A3.png",
+          "captured_at": 1797965839.128
+        },
+        {
+          "screen_id": "A25",
+          "label": "주간 활동 리그",
+          "file": "images/duo-open-A25-A24-hub.png",
+          "width": 2006,
+          "height": 2852,
+          "sha256": "ccc0d79bc8eb9d8f66f0653d311bd899cbdfbdd03ed0d58efaa80a98e80b962b",
+          "test": "CompetitionUITests/testWeeklyStandings()",
+          "attachment": "A24-hub_0_C1333C61-6DDB-4CF8-A619-359DD789F0C4.png",
+          "captured_at": 1797965833.283
+        },
+        {
+          "screen_id": "A01",
+          "label": "Activity 리그 진입",
+          "file": "images/duo-open-A01-A01-competition.png",
+          "width": 2006,
+          "height": 2852,
+          "sha256": "ee0b79c5474cf164e6650d0816d387e9a452c28a275fe86d1da4910bbb0d03d5",
+          "test": "CompetitionUITests/testWeeklyStandings()",
+          "attachment": "A01-competition_0_93392149-F42B-436C-B976-0234E6668486.png",
+          "captured_at": 1797965829.453
+        }
+      ]
+    }
+  ],
+  "source_worktree_dirty": false,
+  "platform": "iOS Simulator 27.3",
+  "passed_ui_count": 21,
+  "native_screenshots": 42,
+  "unit": "CompetitionMedalAssetTests: 1/1 passed",
+  "build": "scripts/build-ios.sh generic iOS Simulator: BUILD SUCCEEDED",
+  "duo_panel_evidence": "duo-panels.json",
+  "initial_attempts": [
+    "Unit test repository lock timeout before execution; user-approved isolated scope retry passed.",
+    "Duo open initial active-panel readback was LCD; delayed official readback showed LCD-1. Open selectors then passed 6/6; before and after LCD-1."
+  ],
+  "scope_note": "iPad uses read-only league without iPhone score-detail or workout completion league summary. Physical devices and live Apple account/server are outside the fixture verification."
+}

@@ -130,6 +130,12 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-23 [운동 리그 메달 실제 화면](actual/competition-medals-2026-12-23/index.html)에 T03·A01·A25·A28·A29·A30·W10의 원본 42장을 등록했다. iPhone 6/6, iPad 3/3, Duo 접힘·펼침 각각 6/6 합성 기록 UI를 통과했다. [촬영 출처와 검사](actual/competition-medals-2026-12-23/capture-index.json) 및 [Duo 활성 LCD/LCD-1 판독](actual/competition-medals-2026-12-23/duo-panels.json)을 확인한다. 물리 기기와 실제 Game Center 계정은 미검증이다.
+
+2026-12-23 [브리핑 보관과 체크인 실제 화면](actual/briefing-checkin-2026-12-23/index.html)의 물리 iPad Pro 13형(M4)에서 합성 기록으로 18개 기능과 1개 캡처 테스트를 통과했다. 실제 매일·매주 알림 예약 및 해제를 확인했으며 시스템 배너 전달·탭은 미검증이다. iPhone 18 Pro Max 전용 시뮬레이터에서 동일한 변경 범위의 8개 고유 UI 경로를 통과했고 한국어 다크 모드 및 영어 라이트 모드의 실제 앱 캡처를 보존했다. Duo는 현재 미검증이다.
+
+같은 날 Astra 후속 체크인 UX 검토로 T34·T35의 상단 뒤로가기·저장, T35 회고 카드 내 건너뛰기, T36의 별도 회고 편집 push를 구현했다. 하단 취소·저장·완료 버튼은 제거했다. iPhone 18 Pro Max 전용 시뮬레이터 6개, iPad Pro 13형(M5) 전용 시뮬레이터 1개 UI 테스트가 통과했다. [최신 실제 앱 캡처 8장](actual/briefing-checkin-2026-12-23/index.html)을 등록했으며 T34–T36의 이전 물리 iPad 캡처는 최초 검증 기록으로 표시한다. 후속 수정의 물리 기기 재검증과 Duo는 미실행이다.
+
 2026-12-23 [Game Center 연결 복원 실제 화면](actual/competition-authentication-2026-12-23/index.html)에 A25 연결 중·실패·취소·복원 및 A29 공개 설정의 원본 26장을 등록했다. iPhone 18 Pro Max 4개 통과 · iPad Pro 13형(M5) 2개 통과 · iPhone Duo 접힘 2개 통과 · iPhone Duo 펼침 2개 통과. 실제 Apple 계정 및 서버 인증은 미검증이다. [검증 출처](actual/competition-authentication-2026-12-23/capture-index.json).
 
 2026-12-22 [운동 리그 현재 탭 탐색 실제 화면](actual/competition-engagement-2026-12-22/navigation/index.html)에 Today 참가·순위 카드, 리그 내부 상세, 설정·알림함에서의 진입과 복귀를 갱신했다. iPhone 8개, iPad 4개, Duo 접힘·펼침 각각 2개 선택 UI 및 단위 56개를 통과했다. 새 네이티브 캡처 33장과 검증 결과, 초기 실패 보완 기록은 [출처](actual/competition-engagement-2026-12-22/navigation/manifest.json)에 기록한다. 합성 Game Center 기록을 사용했으며 실제 물리 기기는 미검증이다.
@@ -609,6 +615,8 @@ Duo에서는 전용 기기의 활성 디스플레이와 자세를 확인한 뒤 
 2026-12-20 [기념일 미션과 연도별 배지 실제 화면](actual/seasonal-missions-2026-12-20/index.html)을 등록했다. L18–L22 및 T03·A01·L01의 진입 카드를 일반 iPhone, iPad, Duo 접힘·펼침에서 각 4개 고유 UI 동작으로 검증했다. 변경된 카드 탭 영역은 iPhone 2개 핵심 동작으로 재확인했다. 합성 2027년 러닝 기록을 사용한 실제 화면 70장을 기기·테스트·source revision·SHA256과 함께 보존했다. Duo는 외부 LCD와 내부 LCD-1을 실행 전후 각각 확인했다. 설치된 devicectl은 숫자 힌지 각도 조회 명령을 제공하지 않아 실제 활성 디스플레이와 캡처 크기로 자세를 확인했다. Watch H08은 실행 가능한 현재 미션을 첫 카드에 배치한 뒤 실제 카드와 운동 선택 진입 1개 UI 동작을 통과했고 PNG 2장을 보존했다. 기존 스크롤 테스트 실패는 출처 기록에 남겼다. H06·H07은 기존 섭취 화면 ID다. [출처 기록](actual/seasonal-missions-2026-12-20/capture-index.json).
 
 2026-12-21 [운동·기념일 통합 배지 컬렉션과 이미지 공유 실제 화면](actual/unified-badge-collection-2026-12-21/index.html)을 추가했다. T03·A01·L01·A10 진입과 L18–L26의 변경 화면·배지 공유를 합성 기록으로 검증했다. 95장의 실제 XCTest 첨부와 기기·소스·검증 정보는 해당 캡처 인덱스에서 확인한다. [Astra 승인 시안](../layout-map/unified-badge-collection.md)과 실제 화면을 구분한다.
+
+2026-12-23 [L26 전체 획득 배지 기념 포스터](actual/grand-badge-collection-share-2026-12-23/index.html)는 별의 왕관·명예의 전당, 원본 크기, 날짜·QR 및 전체 이미지 공유의 실제 XCTest 화면을 보존한다. iPhone 4건, iPad 2건 및 Duo 접힘·펼침 각 1건의 UI 실행이 통과했고 32장의 실제 PNG를 기록했다. 합성 배지 278개를 세 장으로 공유하고 Duo 외부 LCD와 내부 LCD-1의 실제 활성 상태를 실행 전후에 확인했다. 화면별 기기와 소스 리비전, 원본 PNG 해시는 갤러리의 캡처 출처에 기록한다.
 
 2026-12-22 [Watch C17·C18·C22 러닝 음성 실제 설정](actual/watch/index.html)을 갱신했다. 40mm Watch에서 기존 거리·볼륨·목표 페이스 설정의 재실행 복원 검사가 통과했다. C22는 F5 기본값과 음량 0%의 미리 듣기 비활성화 및 AI 생성 음성 고지가 보이는 실제 캡처다. 양수 음량에서 네 음성 선택과 재실행 복원 검사는 저장소 시뮬레이터 잠금으로 재실행 대기 상태다.
 

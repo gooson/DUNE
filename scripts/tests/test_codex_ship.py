@@ -81,7 +81,7 @@ class ShipTests(unittest.TestCase):
         self.mark("attachment")
 
     def test_resume_from_push_pr_attachment_and_validation(self):
-        self.begin("--optional-ci", "local")
+        self.begin()
         self.assertEqual(self.observe(self.snapshot(pr=False, remote=False))["decision"], "push")
         self.assertEqual(self.observe(self.snapshot(pr=False))["decision"], "create_pr")
         self.assertEqual(self.observe(self.snapshot(required=[]))["decision"], "attach_pr")
@@ -231,7 +231,7 @@ class ShipTests(unittest.TestCase):
         self.assertEqual(self.command("report")["history_count"], 1)
 
     def test_selected_wait_policy_and_blocked_draft(self):
-        self.begin()
+        self.begin("--optional-ci", "wait")
         self.validate()
         self.attach()
         self.assertEqual(self.observe(self.snapshot(required=[], checks=[("Optional", "pending")]))["decision"], "wait_checks")

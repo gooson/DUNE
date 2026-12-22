@@ -3,6 +3,7 @@ import SwiftUI
 /// Full-screen morning briefing sheet with staggered section animations.
 struct MorningBriefingView: View {
     let data: MorningBriefingData
+    let canReadHealth: Bool
     @State private var viewModel = MorningBriefingViewModel()
     @State private var visibleSections: Set<Int> = []
     @State private var currentPeriod = LocalDayPeriod(date: DashboardClock.now())
@@ -17,55 +18,12 @@ struct MorningBriefingView: View {
                     MorningBriefingHero(title: briefingTitle)
                         .accessibilityIdentifier("dashboard-morning-briefing-hero")
                     if let sections = viewModel.sections {
-                        // Section 1: Recovery Summary
-                        briefingSection(index: 0) {
-                            BriefingSectionCard(
-                                iconName: "heart.text.clipboard",
-                                title: sections.recoveryTitle,
-                                message: sections.recoverySupportingMessage,
-                                accentColor: conditionColor,
-                                kind: .recovery,
-                                highlights: sections.recoveryHighlights
-                            )
-                        }
-
-                        // Section 2: Today's Guide
-                        briefingSection(index: 1) {
-                            BriefingSectionCard(
-                                iconName: "figure.run.circle",
-                                title: sections.guideTitle,
-                                message: sections.guideMessage,
-                                accentColor: DS.Color.activity,
-                                kind: .guide
-                            )
-                        }
-
-                        // Section 3: Weekly Context
-                        briefingSection(index: 2) {
-                            BriefingSectionCard(
-                                iconName: "chart.bar.fill",
-                                title: sections.weeklyTitle,
-                                message: sections.weeklySupportingMessage,
-                                accentColor: DS.Color.desertBronze,
-                                kind: .weekly,
-                                highlights: sections.weeklyHighlights,
-                                progress: sections.weeklyGoalProgress
-                            )
-                        }
-
-                        // Section 4: Weather (conditional)
-                        if let weatherTitle = sections.weatherTitle,
-                           let weatherMessage = sections.weatherMessage {
-                            briefingSection(index: 3) {
-                                BriefingSectionCard(
-                                    iconName: "cloud.sun.fill",
-                                    title: weatherTitle,
-                                    message: weatherMessage,
-                                    accentColor: DS.Color.weatherCloudy,
-                                    kind: .weather
-                                )
-                            }
-                        }
+                        BriefingCards(sections: sections, conditionColor: conditionColor, visibleSections: visibleSections)
+                    }
+                    if BriefingArchiveStore.shared.writeFailed || BriefingArchiveStore.shared.readFailed {
+                        Text("This briefing couldn’t be saved.")
+                            .font(.callout)
+                            .foregroundStyle(DS.Color.caution)
                     }
                 }
                 .frame(maxWidth: DS.Layout.rootContentMaxWidth)
@@ -77,6 +35,14 @@ struct MorningBriefingView: View {
             .navigationTitle(briefingTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    NavigationLink {
+                        BriefingArchiveView(canReadHealth: canReadHealth)
+                    } label: {
+                        Label("Past Briefings", systemImage: "archivebox")
+                    }
+                    .accessibilityIdentifier("briefing-archive-toolbar")
+                }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(String(localized: "Done")) { dismiss() }
                         .accessibilityIdentifier("dashboard-morning-briefing-dismiss")
@@ -94,7 +60,7 @@ struct MorningBriefingView: View {
             MorningBriefingViewModel.markBriefingShown()
         }
         .task {
-            viewModel.loadSections(from: data)
+            viewModel.loadSections(from: data, canReadHealth: canReadHealth)
             if reduceMotion {
                 visibleSections = [0, 1, 2, 3]
             } else {
@@ -121,6 +87,64 @@ struct MorningBriefingView: View {
         currentPeriod == .morning
             ? String(localized: "Good Morning")
             : String(localized: "Morning Briefing")
+    }
+}
+
+struct BriefingCards: View {
+    let sections: BriefingTemplateEngine.Sections
+    let conditionColor: Color
+    var visibleSections: Set<Int> = [0, 1, 2, 3]
+
+    var body: some View {
+        // Section 1: Recovery Summary
+        briefingSection(index: 0) {
+            BriefingSectionCard(
+                iconName: "heart.text.clipboard",
+                title: sections.recoveryTitle,
+                message: sections.recoverySupportingMessage,
+                accentColor: conditionColor,
+                kind: .recovery,
+                highlights: sections.recoveryHighlights
+            )
+        }
+
+        // Section 2: Today's Guide
+        briefingSection(index: 1) {
+            BriefingSectionCard(
+                iconName: "figure.run.circle",
+                title: sections.guideTitle,
+                message: sections.guideMessage,
+                accentColor: DS.Color.activity,
+                kind: .guide
+            )
+        }
+
+        // Section 3: Weekly Context
+        briefingSection(index: 2) {
+            BriefingSectionCard(
+                iconName: "chart.bar.fill",
+                title: sections.weeklyTitle,
+                message: sections.weeklySupportingMessage,
+                accentColor: DS.Color.desertBronze,
+                kind: .weekly,
+                highlights: sections.weeklyHighlights,
+                progress: sections.weeklyGoalProgress
+            )
+        }
+
+        // Section 4: Weather (conditional)
+        if let weatherTitle = sections.weatherTitle,
+           let weatherMessage = sections.weatherMessage {
+            briefingSection(index: 3) {
+                BriefingSectionCard(
+                    iconName: "cloud.sun.fill",
+                    title: weatherTitle,
+                    message: weatherMessage,
+                    accentColor: DS.Color.weatherCloudy,
+                    kind: .weather
+                )
+            }
+        }
     }
 
     @ViewBuilder
