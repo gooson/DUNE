@@ -76,7 +76,7 @@ struct CompetitionHubView: View {
                 case .connecting:
                     VStack(spacing: DS.Spacing.lg) {
                         ProgressView("Connecting to Game Center…")
-                        Button("Cancel") { model.disconnect() }
+                        Button("Cancel") { model.cancelConnection() }
                             .frame(minHeight: 44)
                             .accessibilityIdentifier("competition-cancel")
                     }
@@ -109,6 +109,9 @@ struct CompetitionHubView: View {
                     .accessibilityIdentifier("competition-settings")
                 }
             }
+        }
+        .task {
+            if model.connection != .connected { await model.restoreConnection() }
         }
         .task(id: model.connection == .connected) {
             guard model.connection == .connected else { return }

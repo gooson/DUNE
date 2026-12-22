@@ -28,6 +28,7 @@ final class CompetitionModel {
     @ObservationIgnored private var needsRefresh = false
     @ObservationIgnored private var needsAllEvents = false
     @ObservationIgnored private var requestIDs: [Key: UUID] = [:]
+    @ObservationIgnored private var backgroundRetryDeferred = false
     @ObservationIgnored var onSummaryChange: (@MainActor (CompetitionRank?, Date?) -> Void)?
 
     let canSubmit: Bool
@@ -62,7 +63,7 @@ final class CompetitionModel {
         self.remindersEnabled = store.state?.remindersEnabled == true
         self.hasSavedConsent = store.state?.events.isEmpty == false
         self.now = now
-        client.onPlayerChange = { [weak self] in self?.checkIdentity() }
+        client.onPlayerChange = { [weak self] in self?.playerDidChange() }
     }
 
     func connect() async {
@@ -72,13 +73,20 @@ final class CompetitionModel {
     /// Lifecycle notifications may resume a previously opted-in phone, never present a sign-in sheet.
     func refreshIfParticipating() async {
         checkIdentity()
-        guard hasSavedConsent, !Task.isCancelled else { return }
-        guard publicationAvailable else {
+        guard hasSavedConsent, !backgroundRetryDeferred else { return }
+        await restoreConnection()
+    }
+
+    /// Restore an existing connection on relaunch or foreground activation, including read-only devices.
+    func restoreConnection() async {
+        checkIdentity()
+        guard !Task.isCancelled, hasSavedConsent || store.rememberedAccount != nil else { return }
+        if hasSavedConsent && !publicationAvailable {
             disconnect()
             return
         }
         if connection == .connected {
-            await refresh(allEvents: false)
+            if hasSavedConsent { await refresh(allEvents: false) }
         } else {
             await connect(interactive: false)
         }
@@ -86,8 +94,7 @@ final class CompetitionModel {
 
     private func connect(interactive: Bool) async {
         guard !Task.isCancelled, connection != .connecting, connection != .connected else { return }
-        // An explicit sign-in is always a preview, never consent to resume publishing.
-        if interactive && hasSavedConsent { disconnect() }
+        backgroundRetryDeferred = false
         connection = .connecting
         let token = generation
         do {
@@ -95,40 +102,62 @@ final class CompetitionModel {
             guard token == generation else { return }
             try Task.checkCancellation()
             guard let player = client.player, !player.account.isEmpty else { throw CompetitionError.unavailable }
-            if let saved = store.state, saved.account != player.account {
-                disconnect()
-                return
+            if let previous = store.state?.account ?? store.rememberedAccount, previous != player.account {
+                // Only an explicit sign-in may start a new account's unpublished preview.
+                if !interactive {
+                    disconnect()
+                    return
+                }
+                hasSavedConsent = false
+                remindersEnabled = false
+                store.rememberedAccount = nil
+                try store.save(nil)
             }
             account = player.account
             nickname = player.nickname
-            enabledEvents = publicationAvailable && !interactive ? store.state?.events ?? [] : []
+            store.rememberedAccount = player.account
+            enabledEvents = publicationAvailable ? store.state?.events ?? [] : []
             challengeEnabled = enabledEvents.contains(.weeklyActivity) && store.state?.challengeEnabled == true
             connection = .connected
             await refreshReminders()
-            await refresh(allEvents: interactive)
+            await refresh(allEvents: interactive || enabledEvents.isEmpty)
         } catch {
             guard token == generation else { return }
-            disconnect()
-            if interactive && !Task.isCancelled { connection = .unavailable }
+            // Network errors, timeouts and deferred system sign-in do not withdraw consent.
+            backgroundRetryDeferred = true
+            clearSession(connection: Task.isCancelled ? .disconnected : .unavailable)
         }
     }
 
+    func cancelConnection() {
+        guard connection == .connecting else { return }
+        // Another HealthKit notification must not immediately restart the canceled connection.
+        backgroundRetryDeferred = true
+        clearSession(connection: .disconnected)
+        client.disconnect()
+    }
+
     func disconnect() {
+        clearSession(connection: .disconnected)
+        client.disconnect()
+        store.rememberedAccount = nil
+        hasSavedConsent = false
+        remindersEnabled = false
+        do { try store.save(nil) } catch { status = .unavailable }
+    }
+
+    private func clearSession(connection: CompetitionConnection) {
         cancelReminders()
         invalidate()
-        client.disconnect()
         account = nil
         nickname = nil
         localScores = nil
         enabledEvents = []
         challengeEnabled = false
-        hasSavedConsent = false
-        remindersEnabled = false
         reminderPermissionDenied = false
         rankings.removeAll()
         onSummaryChange?(nil, nil)
-        connection = .disconnected
-        do { try store.save(nil) } catch { status = .unavailable }
+        self.connection = connection
     }
 
 
@@ -183,7 +212,24 @@ final class CompetitionModel {
     }
 
     private func checkIdentity() {
-        if connection == .connected, account != client.player?.account { disconnect() }
+        guard connection == .connected else { return }
+        guard let player = client.player else {
+            clearSession(connection: .unavailable)
+            return
+        }
+        if account != player.account { disconnect() }
+    }
+
+    private func playerDidChange() {
+        checkIdentity()
+        guard connection != .connected, connection != .connecting, client.player != nil,
+              hasSavedConsent || store.rememberedAccount != nil else { return }
+        // GameKit can complete authentication after the initial wait expired.
+        let token = generation
+        Task { [weak self] in
+            guard let self, generation == token else { return }
+            await restoreConnection()
+        }
     }
 
     private func invalidate() {
@@ -485,7 +531,8 @@ final class CompetitionModel {
     func ranking(event: CompetitionEvent, scope: CompetitionScope, previous: Bool) -> CompetitionRanking? {
         let key = Key(event: event, scope: scope, previous: previous)
         let current = CompetitionWeek.containing(now())
-        guard let result = rankings[key], current == .containing(result.updatedAt),
+        guard connection == .connected, client.player?.account == account,
+              let result = rankings[key], current == .containing(result.updatedAt),
               previous ? result.week.end <= current.start : result.week == current else { return nil }
         return result
     }

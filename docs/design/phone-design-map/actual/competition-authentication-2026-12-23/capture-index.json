@@ -1,0 +1,120 @@
+{
+  "source_revision": "0a414d8afe8ad532bfcb36b19f75f6907c3edb5f",
+  "source_worktree_dirty": true,
+  "source_diff_sha256": "769463c9427c8b3e0747158f8a1fc142879d528014f31fe02a9691be95de6445",
+  "platform": "iOS Simulator 27.3",
+  "fixture": "DEBUG의 합성 Game Center 인증 응답 및 운동 리그 데이터. 한국어, DUNE 테마 라이트.",
+  "runs": [
+    {
+      "device": "iPhone 18 Pro Max",
+      "device_id": "A38D09C8-A452-4017-8CB2-7E359EFD1E13",
+      "xcresult": ".xcodebuild/competition-auth-ui-iphone.xcresult",
+      "passed": 3,
+      "failed": 0,
+      "requested_selectors": [
+        "DUNEUITests/CompetitionUITests/testCancelConnection",
+        "DUNEUITests/CompetitionUITests/testSavedSessionReconnect",
+        "DUNEUITests/CompetitionUITests/testUnavailable"
+      ],
+      "captures": [
+        {
+          "screen_id": "A25",
+          "label": "연결 중 · 취소",
+          "file": "images/iphone-A25-connecting.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "b6ec0b60d8dc369db049e235bea9eb4627355021f7a2d4c3ed52e15d6993737c",
+          "test": "CompetitionUITests/testCancelConnection()",
+          "attachment": "A24-connecting_0_B6230AAD-9E44-44D7-A0C0-2504E5E3FE1B.png",
+          "captured_at": "2026-12-22T16:57:17.014000+00:00"
+        },
+        {
+          "screen_id": "A25",
+          "label": "첫 연결 실패",
+          "file": "images/iphone-A25-unavailable.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "b7c8a5178b195d230465d29f785b1e0066816824f9dd98c9f208ba90b0f34eb3",
+          "test": "CompetitionUITests/testUnavailable()",
+          "attachment": "A24-unavailable_0_9621E8D0-91FB-48C5-ACC1-969B773B2BB2.png",
+          "captured_at": "2026-12-22T16:58:51.867000+00:00"
+        },
+        {
+          "screen_id": "A25",
+          "label": "기존 연결 복원 실패",
+          "file": "images/iphone-A25-saved-unavailable.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "c4fce43d8a81fa4296dbb68eb3a2d44cf4b32e672047f92506cf267e2c64289a",
+          "test": "CompetitionUITests/testSavedSessionReconnect()",
+          "attachment": "A24-saved-connection-unavailable_0_8D8BE74E-E9B5-4ABA-A317-7194D9D6118B.png",
+          "captured_at": "2026-12-22T16:57:53.275000+00:00"
+        },
+        {
+          "screen_id": "A25",
+          "label": "재연결 취소 후",
+          "file": "images/iphone-A25-saved-cancelled.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "f96e808dfeed77f51c141aad23ae55931dc3977bff0c89d03ce4f4bfc824266d",
+          "test": "CompetitionUITests/testSavedSessionReconnect()",
+          "attachment": "A24-saved-connection-cancelled_0_803D0B23-2165-40E6-BD77-9E8ACAAFC864.png",
+          "captured_at": "2026-12-22T16:58:00.873000+00:00"
+        },
+        {
+          "screen_id": "A25",
+          "label": "기존 계정 재연결",
+          "file": "images/iphone-A25-saved-restored.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "abce3dfc1d695b1a94e4d03a4ce468c3b0f7226f4e85a5710157d25b144ed69c",
+          "test": "CompetitionUITests/testSavedSessionReconnect()",
+          "attachment": "A24-saved-connection-restored_0_E559B8A6-C3A2-4225-A119-D3412E90F270.png",
+          "captured_at": "2026-12-22T16:58:04.914000+00:00"
+        },
+        {
+          "screen_id": "A29",
+          "label": "공개 설정 복원",
+          "file": "images/iphone-A29-sharing-restored.png",
+          "width": 1320,
+          "height": 2868,
+          "sha256": "e3b42244dbe0240251a53a337750e1531f2c39766664beaa4602c48802caaf83",
+          "test": "CompetitionUITests/testSavedSessionReconnect()",
+          "attachment": "A27-saved-connection-restored_0_DEBE37F2-4FC0-4376-BEC3-06ABBBA950A9.png",
+          "captured_at": "2026-12-22T16:58:12.756000+00:00"
+        }
+      ],
+      "visual_review": "캡처 원본에서 제목·상태·조작 대상·복원 설정의 가독성을 확인했다."
+    }
+  ],
+  "unverified": [
+    {
+      "device": "iPad Pro 13형(M5)",
+      "screen_ids": [
+        "A25",
+        "A29"
+      ],
+      "reason": "저장소 시뮬레이터 실행권 점유로 해당 기기 XCTest 미실행"
+    },
+    {
+      "device": "iPhone Duo 접힘",
+      "screen_ids": [
+        "A25",
+        "A29"
+      ],
+      "reason": "저장소 시뮬레이터 실행권 점유로 해당 기기 XCTest 미실행"
+    },
+    {
+      "device": "iPhone Duo 펼침",
+      "screen_ids": [
+        "A25",
+        "A29"
+      ],
+      "reason": "저장소 시뮬레이터 실행권 점유로 해당 기기 XCTest 미실행"
+    },
+    {
+      "scope": "실제 Apple Game Center 계정 및 서버 인증",
+      "reason": "시뮬레이터는 격리된 테스트 응답 사용"
+    }
+  ]
+}

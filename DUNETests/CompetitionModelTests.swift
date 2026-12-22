@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+import UIKit
 @testable import DUNE
 
 @Suite("CompetitionModel")
@@ -221,18 +222,110 @@ struct CompetitionModelTests {
         #expect(CompetitionPreseason.leaderboardID(for: .weeklyActivity) == "dune.test.activity.weekly.v1")
     }
 
-    @Test("An automatic sign-in failure revokes persisted consent before reconnecting")
+    @Test("A failed automatic sign-in preserves consent and receipts for the same account")
     func silentFailure() async throws {
         let client = Client()
-        try client.store.save(.init(account: client.account, events: [.weeklyActivity]))
+        let receipt = CompetitionParticipation.Receipt(start: CompetitionWeek.containing(client.date).start, score: 80)
+        try client.store.save(.init(account: client.account, events: [.weeklyActivity],
+                                   receipts: [CompetitionEvent.weeklyActivity.leaderboardID: receipt],
+                                   challengeEnabled: true, remindersEnabled: true))
+        client.published[.weeklyActivity] = 80
         let model = client.model()
         client.failAuthentication = true
         await model.refreshIfParticipating()
-        #expect(!model.hasSavedConsent)
-        #expect(client.store.state == nil)
+        #expect(model.connection == .unavailable)
+        #expect(model.hasSavedConsent)
+        #expect(model.enabledEvents.isEmpty)
+        #expect(client.store.state?.receipts[CompetitionEvent.weeklyActivity.leaderboardID] == receipt)
+        #expect(client.store.state?.remindersEnabled == true)
+        #expect(client.sent.isEmpty)
+        await model.refreshIfParticipating()
+        #expect(client.interactive == [false])
         client.failAuthentication = false
         await model.connect()
+        #expect(model.connection == .connected)
+        #expect(model.enabledEvents == [.weeklyActivity])
+        #expect(model.challengeEnabled)
+        #expect(model.remindersEnabled)
+        #expect(client.sent.isEmpty)
+    }
+
+    @Test("Authentication loss invalidates cached ranks and suspends publishing until the same account resumes")
+    func interruptedSession() async {
+        let client = Client()
+        let model = client.model()
+        await model.connect()
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores)
+        #expect(client.sent == [80])
+
+        client.authenticated = false
+        client.onPlayerChange?()
+        #expect(model.connection == .unavailable)
+        #expect(model.nickname == nil)
+        #expect(model.localScores == nil)
+        #expect(model.ranking(event: .weeklyActivity, scope: .world, previous: false) == nil)
+        #expect(model.hasSavedConsent)
+        client.points = 40
+        await model.refresh()
+        #expect(client.sent == [80])
+
+        client.authenticated = true
+        await model.restoreConnection()
+        #expect(model.connection == .connected)
+        #expect(model.enabledEvents == [.weeklyActivity])
+        #expect(client.sent == [80, 40])
+    }
+
+    @Test("Canceling sign-in keeps the saved league, while disconnecting withdraws it")
+    func cancelReconnect() async throws {
+        let client = Client()
+        try client.store.save(.init(account: client.account, events: [.weeklyActivity]))
+        let model = client.model()
+        client.beforeAuthentication = { model.cancelConnection() }
+        await model.connect()
+        #expect(model.connection == .disconnected)
+        #expect(model.hasSavedConsent)
+        #expect(client.store.state?.events == [.weeklyActivity])
+        #expect(client.sent.isEmpty)
+        await model.refreshIfParticipating()
+        #expect(client.interactive == [true])
+        await model.connect()
+        #expect(model.connection == .connected)
+        model.disconnect()
+        #expect(client.store.state == nil)
+        #expect(client.store.rememberedAccount == nil)
+        await model.restoreConnection()
+        #expect(model.connection == .disconnected)
+    }
+
+    @Test("A read-only connection resumes after relaunch without granting score consent")
+    func restoreReadOnlyConnection() async {
+        let client = Client()
+        let model = client.model(phone: false)
+        await model.connect()
+        #expect(client.store.state == nil)
+        #expect(client.store.rememberedAccount == client.account)
+        let restored = client.model(phone: false)
+        await restored.restoreConnection()
+        #expect(restored.connection == .connected)
+        #expect(restored.ranking(event: .weeklyActivity, scope: .world, previous: false) != nil)
+        #expect(client.interactive == [true, false])
+        #expect(client.sent.isEmpty)
+    }
+
+    @Test("An explicit different-account sign-in starts a fresh unpublished preview")
+    func reconnectDifferentAccount() async throws {
+        let client = Client()
+        try client.store.save(.init(account: client.account, events: [.weeklyActivity], remindersEnabled: true))
+        let model = client.model()
+        client.account = "second"
+        await model.connect()
+        #expect(model.connection == .connected)
+        #expect(!model.hasSavedConsent)
+        #expect(!model.remindersEnabled)
         #expect(model.enabledEvents.isEmpty)
+        #expect(client.store.state == nil)
+        #expect(client.store.rememberedAccount == "second")
         #expect(client.sent.isEmpty)
     }
 
@@ -543,6 +636,21 @@ struct CompetitionModelTests {
         #expect(CompetitionParticipationStore(directory: folder, defaults: defaults).state == nil)
     }
 
+    @Test("The remembered connection persists independently of the participation file")
+    func rememberedConnectionPersistence() throws {
+        let id = UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: id))
+        let folder = FileManager.default.temporaryDirectory.appending(path: id)
+        defer { defaults.removePersistentDomain(forName: id) }
+        let store = CompetitionParticipationStore(directory: folder, defaults: defaults)
+        store.rememberedAccount = "A"
+        let restored = CompetitionParticipationStore(directory: folder, defaults: defaults)
+        #expect(restored.rememberedAccount == "A")
+        #expect(restored.state == nil)
+        restored.rememberedAccount = nil
+        #expect(CompetitionParticipationStore(directory: folder, defaults: defaults).rememberedAccount == nil)
+    }
+
     @Test("Reminder permission is requested only after explicit participating opt-in")
     func reminderOptIn() async {
         let client = Client()
@@ -632,7 +740,8 @@ struct CompetitionModelTests {
     @MainActor
     private final class Client: CompetitionClient, CompetitionEvidenceFetching {
         var account = "first"
-        var player: CompetitionPlayer? { CompetitionPlayer(account: account, nickname: "DUNE") }
+        var authenticated = true
+        var player: CompetitionPlayer? { authenticated ? CompetitionPlayer(account: account, nickname: "DUNE") : nil }
         var onPlayerChange: (() -> Void)?
         var beforeReturn: (() async -> Void)?
         var date = Date(timeIntervalSinceReferenceDate: 100_000)
@@ -640,6 +749,7 @@ struct CompetitionModelTests {
         var returnOld = false
         var failEvidence = false
         var failAuthentication = false
+        var beforeAuthentication: (() -> Void)?
         var failRanking = false
         var published: [CompetitionEvent: Int] = [:]
         var requested: [Set<CompetitionEvent>] = []
@@ -682,6 +792,9 @@ struct CompetitionModelTests {
 
         func authenticate(interactive: Bool) async throws {
             self.interactive.append(interactive)
+            let action = beforeAuthentication
+            beforeAuthentication = nil
+            action?()
             if failAuthentication { throw CompetitionError.unavailable }
         }
         func disconnect() {}
@@ -750,6 +863,95 @@ struct CompetitionModelTests {
                 id: "local", nickname: "DUNE", score: score, rank: scope == .world ? 4 : 2, isLocalPlayer: true
             )
             return CompetitionRanking(entries: [row], localEntry: row, totalCount: 5, updatedAt: client.date, week: week)
+        }
+    }
+}
+
+@Suite("Game Center authentication lifecycle")
+@MainActor
+struct GameCenterAuthenticationTests {
+    @Test("An already authenticated player returns immediately and retains the handler")
+    func reusesAuthenticatedPlayer() async throws {
+        let driver = AuthenticationDriver()
+        driver.player = CompetitionPlayer(account: "A", nickname: "DUNE")
+        let service = driver.service()
+        try await service.authenticate(interactive: true)
+        try await service.authenticate(interactive: false)
+        #expect(driver.installs == 1)
+        #expect(driver.handler != nil)
+    }
+
+    @Test("A timed-out wait keeps observing GameKit and accepts a late authenticated player")
+    func lateAuthentication() async throws {
+        let driver = AuthenticationDriver()
+        let service = driver.service(timeout: .milliseconds(10))
+        var changes = 0
+        service.onPlayerChange = { changes += 1 }
+        await #expect(throws: CompetitionError.self) { try await service.authenticate(interactive: false) }
+        #expect(driver.handler != nil)
+        driver.player = CompetitionPlayer(account: "A", nickname: "DUNE")
+        driver.handler?(nil, nil)
+        #expect(changes == 1)
+        try await service.authenticate(interactive: true)
+        #expect(driver.installs == 1)
+        let stale = driver.handler
+        service.disconnect()
+        #expect(driver.handler == nil)
+        stale?(nil, nil)
+        #expect(changes == 1)
+    }
+
+    @Test("A silent sign-in defers the system controller for the next explicit connection")
+    func deferredController() async throws {
+        let driver = AuthenticationDriver()
+        let controller = UIViewController()
+        driver.onInstall = { driver.handler?(controller, nil) }
+        let service = driver.service()
+        await #expect(throws: CompetitionError.self) { try await service.authenticate(interactive: false) }
+        #expect(driver.presenter.presented == nil)
+        driver.presenter.onPresent = {
+            driver.player = CompetitionPlayer(account: "A", nickname: "DUNE")
+            driver.handler?(nil, nil)
+        }
+        try await service.authenticate(interactive: true)
+        #expect(driver.installs == 1)
+        #expect(driver.presenter.presented === controller)
+    }
+
+    @MainActor
+    private final class AuthenticationDriver {
+        var player: CompetitionPlayer?
+        var handler: GameCenterCompetitionService.AuthenticationHandler?
+        var installs = 0
+        var onInstall: (() -> Void)?
+        let presenter = RecordingPresenter()
+
+        func service(timeout: Duration = .seconds(1)) -> GameCenterCompetitionService {
+            GameCenterCompetitionService(
+                playerProvider: { self.player },
+                setAuthenticationHandler: { handler in
+                    self.handler = handler
+                    if handler != nil {
+                        self.installs += 1
+                        self.onInstall?()
+                    }
+                },
+                presenterProvider: { self.presenter },
+                canAuthenticate: { true },
+                initialTimeout: timeout
+            )
+        }
+    }
+
+    private final class RecordingPresenter: UIViewController {
+        var presented: UIViewController?
+        var onPresent: (() -> Void)?
+
+        override func present(_ viewControllerToPresent: UIViewController, animated flag: Bool,
+                              completion: (() -> Void)? = nil) {
+            presented = viewControllerToPresent
+            onPresent?()
+            completion?()
         }
     }
 }

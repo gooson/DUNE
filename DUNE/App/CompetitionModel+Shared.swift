@@ -29,8 +29,12 @@ extension CompetitionModel {
         let directory = fixtureDefaults != nil
             ? URL.applicationSupportDirectory.appending(path: "CompetitionFixtureReminders") : nil
         let store = CompetitionParticipationStore(directory: directory, defaults: fixtureDefaults ?? .standard)
-        if arguments.contains("--competition-reminders-reset") { try? store.save(nil) }
+        if arguments.contains("--competition-reminders-reset") {
+            store.rememberedAccount = nil
+            try? store.save(nil)
+        }
         let connected = arguments.contains("--competition-connected")
+        let reconnect = arguments.contains("--competition-reconnect")
         let available = !arguments.contains("--competition-publication-disabled")
         if connected, phone, available, store.state == nil, let account = client.player?.account {
             try? store.save(CompetitionParticipation(
@@ -38,11 +42,12 @@ extension CompetitionModel {
                 challengeEnabled: !arguments.contains("--competition-no-challenge")
             ))
         }
+        if connected, reconnect { store.rememberedAccount = client.player?.account }
         let model = CompetitionModel(
             client: client, evidence: client, store: store, canSubmit: phone, publicationAvailable: available,
             reminderScheduler: CompetitionReminderFixture(denied: arguments.contains("--competition-reminder-denied"))
         )
-        if connected {
+        if connected, !reconnect {
             Task {
                 if phone && available { await model.refreshIfParticipating() } else { await model.connect() }
             }
@@ -68,11 +73,19 @@ private final class CompetitionFixture: CompetitionClient, CompetitionEvidenceFe
     let player: CompetitionPlayer? = CompetitionPlayer(account: "fixture", nickname: "DUNE")
     var onPlayerChange: (() -> Void)?
     private var waiting: CheckedContinuation<Void, Error>?
+    private var waitedToReconnect = false
 
     init(arguments: [String]) { self.arguments = arguments }
 
     func authenticate(interactive: Bool) async throws {
         if arguments.contains("--competition-unavailable") { throw CompetitionError.unavailable }
+        if arguments.contains("--competition-reconnect") {
+            if !interactive { throw CompetitionError.unavailable }
+            if !waitedToReconnect {
+                waitedToReconnect = true
+                try await withCheckedThrowingContinuation { waiting = $0 }
+            }
+        }
         if arguments.contains("--competition-connecting") {
             try await withCheckedThrowingContinuation { waiting = $0 }
         }

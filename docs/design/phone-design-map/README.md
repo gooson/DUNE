@@ -128,6 +128,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-23 [Game Center 연결 복원 실제 화면](actual/competition-authentication-2026-12-23/index.html)에 A25 연결 중·실패·취소·복원 및 A29 공개 설정의 원본 6장을 등록했다. iPhone 18 Pro Max 3개 통과. iPad Pro 13형(M5), iPhone Duo 접힘, iPhone Duo 펼침의 A25·A29는 실행권 점유로 미갱신이다. 실제 Apple 계정 및 서버 인증은 미검증이다. [검증 출처](actual/competition-authentication-2026-12-23/capture-index.json).
+
 2026-12-22 [운동 배지 기록 갱신 안정화 실제 화면](actual/workout-badge-grid-stability-2026-12-22/index.html)에 L24 기록 복원 전·후 및 리그 재진입, 잠긴 목표와 L23 통합 진입 캡처 16장을 등록했다. iPhone 18 Pro Max 3개, iPad Pro 13형(M5) 2개, Duo 접힘·펼침 각각 1개 선택 UI가 통과했다. 메달 좌표를 복원 전후 1pt 이내로 확인하고, 이미 복원한 15km 기록이 재진입에도 표시되는지 검증했다. Duo는 외부 LCD와 내부 LCD-1을 전후 조회했다. [기기별 검사와 캡처 출처](actual/workout-badge-grid-stability-2026-12-22/capture-index.json). 물리 기기 기록은 미검증이다.
 같은 날 계단 최고 기록 위의 불필요한 여백을 수정했다. Pro Max의 15.0 km와 42:18 수치 상단 차이가 67px에서 0px로 줄었고 iPad와 Duo 두 자세에서도 OCR 정렬 및 복원 전후 타일 위치 검사가 통과했다. L24 네 기기의 최신 캡처 12장을 교체하고 이전 필터·통합 진입 캡처 4장은 출처를 유지했다. 물리 기기는 미검증이다.
 
