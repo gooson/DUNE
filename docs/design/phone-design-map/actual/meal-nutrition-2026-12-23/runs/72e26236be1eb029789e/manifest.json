@@ -1,0 +1,53 @@
+{
+  "schema": "meal-design-evidence-v1",
+  "run_id": "72e26236be1eb029789e",
+  "device": "iPhone 17 · iOS 27.3",
+  "device_sha256": "fdb51127a34891bfebf57c34360382ccdf27c149075e67327039a8e3c58da6a1",
+  "source_revision": "6d5581e00823d8e782636a45fef8262b9c93f648",
+  "xcresult": "Test-DUNEUITests-2026.12.23_04-00-57-+0900.xcresult",
+  "attachment_manifest_sha256": "e7eee1102ed59308bd5d39b603ca401adad3c18b200b10db2252ac2b8631e60f",
+  "captures": [
+    {
+      "screen_id": "L29",
+      "screen_title": "Food and amount / source review",
+      "label": "meal-unknown-portion-readback",
+      "device": "iPhone 17 · iOS 27.3",
+      "attachment_device_name": "iPhone 17-wt-dune-meal-nutrition-worktrees-09b1bc76349d",
+      "device_sha256": "fdb51127a34891bfebf57c34360382ccdf27c149075e67327039a8e3c58da6a1",
+      "source_revision": "6d5581e00823d8e782636a45fef8262b9c93f648",
+      "xcresult": "Test-DUNEUITests-2026.12.23_04-00-57-+0900.xcresult",
+      "test": "MealNutritionUITests/testAmountUnknownUnitAndMealKind()",
+      "test_status": "Passed",
+      "attachment": "meal-unknown-portion-readback_0_0AC51398-6629-49F6-B8EA-BDF3986A702E.png",
+      "exported_file": "4AE9920D-D4D0-4B9E-B82D-2283C7CF1658.png",
+      "timestamp": 1797966115.653,
+      "configuration": "PR Configuration",
+      "associated_with_failure": false,
+      "file": "images/L29-meal-unknown-portion-readback-268c75781422.png",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "56303b3b1216beec602f2e5191c59b0b09331d32c3e3b9ba80c20f23ec2f078b",
+      "ax": {
+        "file": "ax/L29-meal-unknown-portion-readback-268c75781422.txt",
+        "sha256": "a61e633cee31c613a3a85b6d647fcbd9ca2d7c66c7f1d8b4b22b9176d85b43c4",
+        "attachment": "meal-unknown-portion-readback-ax_0_1EF69322-A90E-46CD-B08F-5DE6E25CAEFA.txt",
+        "exported_file": "E2626B6B-7DEF-4481-867D-43691F5E62A7.txt",
+        "timestamp": 1797966116.778
+      },
+      "ax_status": "paired"
+    }
+  ],
+  "skipped": [],
+  "screen_ids_without_attachment": [
+    "H01",
+    "H25",
+    "L01",
+    "L27",
+    "L28",
+    "L30",
+    "L31",
+    "L32",
+    "L33"
+  ],
+  "note": "Named XCTest captures are actual PNGs, not a visual quality verdict. Test result and AX attachment coverage are recorded independently."
+}

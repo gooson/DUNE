@@ -1,9 +1,10 @@
 ---
 topic: Meal recording, nutrition and glucose
 date: 2026-12-23
-status: approved
+status: implemented
 confidence: medium
 related_solutions:
+  - docs/solutions/architecture/2026-12-23-meal-nutrition-catalog-and-source-integrity.md
   - docs/solutions/architecture/2026-12-13-intake-identity-and-offline-watch-delivery.md
   - docs/solutions/architecture/2026-12-19-inbody-report-import-unified-history.md
   - docs/solutions/architecture/2026-12-21-inbody-source-aware-metric-history.md
@@ -76,3 +77,9 @@ related_brainstorms: []
 - 영양 점수는 KHEI 산출 준비 상태를 보여 준다. 적용할 식품군 매핑과 평가에 필요한 완전성 계약을 별도로 검토하며, 임의 점수를 계산하지 않는다.
 - **새로운 기능 공지 대상**. 사용 경로는 Life → 식사 추가 → 음식·분량 확인 → 저장, Wellness → 영양으로 기록 확인이다. [공지 검수 가이드](../releases/whats-new-editorial-guide.md)에 따라 실제 화면과 검증 자료를 확보한 뒤 소식을 만들 수 있다.
 - 실제 사용자의 HealthKit 및 iPhone 카메라로 검증하는 단계는 사용자 기록 접근 권한 필요 여부를 별도 판단한다. 합성 사진·영양표·바코드 및 HealthKit 객체의 검증을 실제 건강 데이터나 기기 권한과 구분한다.
+
+## Verification results
+
+- iOS 단위 테스트 30개 통과. 전용 iPhone 17 iOS 27.3에서 식사·영양 경로 22개 통과. 실제 실패에서 확인한 SwiftUI AX ID, 화면 전환, 검색어 및 사진 검토 자료 전달을 수정했고 영향 경로를 재실행했다.
+- [실제 캡처와 결과 출처](../design/phone-design-map/actual/meal-nutrition-2026-12-23/index.html). 기기별 촬영 범위와 테스트 상태는 캡처 인덱스에 기록한다.
+- 리뷰의 미해결 P1/P2 없음. 음식 교체 검색의 선택 전 즉시 취소 조합은 P3 테스트 보완 항목이다.

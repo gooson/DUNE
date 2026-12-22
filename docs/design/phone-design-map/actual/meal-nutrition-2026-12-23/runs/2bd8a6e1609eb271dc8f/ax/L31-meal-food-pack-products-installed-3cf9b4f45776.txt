@@ -1,0 +1,549 @@
+Optional(Attributes: Application, 0x10f55ee40, pid: 32418, label: 'Dune'
+Element subtree:
+ →Application, 0x10f55ee40, pid: 32418, label: 'Dune'
+    Window (Main), 0x10f55ef80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10f55f0c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10f55f200, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10f55f340, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10f55f480, {{-402.0, -874.0}, {1206.0, 2622.0}}
+          Other, 0x10f55f5c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10f55f700, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10f55f840, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10f55f980, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10f55fac0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10f55fc00, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10f55fd40, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x10f55fe80, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10bac9680, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x10bacb0c0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10bac8500, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x10bacbc00, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x10bacb840, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x10baca940, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x10baca300, {{0.0, 0.0}, {402.0, 874.0}}
+                                        NavigationBar, 0x10bacae40, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Life'
+                                          StaticText, 0x10bacbe80, {{186.3, 73.7}, {29.3, 20.7}}, label: 'Life'
+                                          Other, 0x10bacb5c0, {{270.3, 66.0}, {58.0, 36.0}}
+                                            Other, 0x10bacaa80, {{270.3, 66.0}, {58.0, 36.0}}
+                                              Button, 0x10bacaf80, {{270.3, 66.0}, {58.0, 36.0}}, identifier: 'app-tab-toolbar-settings', label: 'Settings'
+                                          Other, 0x10bacabc0, {{344.3, 66.0}, {37.7, 36.0}}
+                                            Other, 0x10bac83c0, {{344.3, 66.0}, {37.7, 36.0}}
+                                              Button, 0x10baca440, {{344.3, 66.0}, {37.7, 36.0}}, identifier: 'life-toolbar-add', label: 'Add habit'
+                                                Button, 0x10bac8780, {{344.3, 66.0}, {37.7, 36.0}}
+                                                  Image, 0x10bacad00, {{354.0, 75.0}, {18.0, 18.0}}, identifier: 'plus', label: 'Add'
+                                        Other, 0x10bacb700, {{0.0, 0.0}, {402.0, 874.0}}
+                                          Other, 0x10bac9a40, {{0.0, 0.0}, {402.0, 874.0}}
+                                            Other, 0x10bacb200, {{0.0, 0.0}, {402.0, 874.0}}
+                                              Other, 0x10bac8b40, {{0.0, 0.0}, {402.0, 874.0}}
+                                                Image, 0x10bac9040, {{-35.3, 0.0}, {472.7, 189.0}}
+                                                Other, 0x10bac8f00, {{0.0, 0.0}, {402.0, 189.0}}
+                                                ScrollView, 0x10bac8c80, {{0.0, 0.0}, {402.0, 874.0}}
+                                                  Other, 0x10bac8dc0, {{0.0, -513.0}, {402.0, 2373.3}}
+                                                    Other, 0x10bac88c0, {{16.0, -520.0}, {370.0, 148.0}}, identifier: 'life-hero-progress', label: 'Life progress 0 of 0'
+                                                      Image, 0x10bac8640, {{16.0, -520.0}, {370.0, 148.0}}
+                                                      StaticText, 0x10bac8a00, {{32.0, -470.0}, {58.7, 14.3}}, identifier: 'life-hero-heading', label: 'HABITS'
+                                                      StaticText, 0x10bac8280, {{328.7, -473.0}, {41.3, 18.0}}, label: 'Today'
+                                                      StaticText, 0x10bac9900, {{32.0, -443.0}, {144.0, 24.0}}, label: 'No habits today'
+                                                    StaticText, 0x10bac9f40, {{16.0, -378.7}, {126.3, 24.0}}, identifier: 'life-journal-heading', label: 'Quick Journal'
+                                                    Button, 0x10bac9cc0, {{355.3, -374.0}, {30.7, 18.0}}, identifier: 'life-journal-pins', label: 'Pins'
+                                                    StaticText, 0x10baca080, {{16.0, -324.0}, {36.0, 20.3}}, label: 'Date'
+                                                    DatePicker, 0x10bac9e00, {{258.3, -331.0}, {127.7, 34.3}}, identifier: 'life-journal-date'
+                                                      Button, 0x10bac9540, {{258.3, -331.0}, {127.7, 34.3}}, label: 'Date Picker', value: Dec 23, 2026
+                                                    Other, 0x10bacb980, {{16.0, -284.7}, {370.0, 412.3}}, identifier: 'life-intake-summary'
+                                                      Button, 0x10bac8140, {{280.3, -272.7}, {89.7, 44.0}}, identifier: 'life-intake-goals', label: 'Goals & limit'
+                                                      StaticText, 0x10bac9400, {{32.0, -262.7}, {115.0, 24.0}}, label: 'Water intake'
+                                                      StaticText, 0x10baca1c0, {{32.0, -220.7}, {338.0, 156.0}}, identifier: 'life-intake-water', label: 'Water today, No water recorded'
+                                                        Other, 0x10bac92c0, {{265.3, -201.7}, {88.4, 114.8}}
+                                                        StaticText, 0x10bac9180, {{52.0, -168.8}, {86.7, 18.0}}, label: 'Water today'
+                                                        StaticText, 0x10bac9b80, {{52.0, -142.8}, {190.0, 26.3}}, label: 'No water recorded'
+                                                      Button, 0x10bacbac0, {{32.0, -52.7}, {164.0, 56.0}}, identifier: 'life-intake-water-250', label: 'Log 250 mL of water now'
+                                                        Image, 0x10bacbd40, {{74.3, -31.7}, {14.3, 14.3}}, identifier: 'plus', label: 'Add'
+                                                        StaticText, 0x10bacb340, {{94.7, -34.8}, {61.0, 20.3}}, label: '250 mL'
+                                                      Button, 0x10bacb480, {{206.0, -52.7}, {164.0, 56.0}}, identifier: 'life-intake-water-500', label: 'Log 500 mL of water now'
+                                                        Image, 0x10baca800, {{248.3, -31.7}, {14.3, 14.3}}, identifier: 'plus', label: 'Add'
+                                                        StaticText, 0x10baca6c0, {{268.7, -34.8}, {61.0, 20.3}}, label: '500 mL'
+                                                      Button, 0x10bac8000, {{32.0, 11.3}, {93.7, 44.0}}, identifier: 'life-intake-add', label: 'Manual entry'
+                                                      Button, 0x10baca580, {{281.3, 11.3}, {88.7, 44.0}}, identifier: 'life-intake-history', label: 'View history'
+                                                      StaticText, 0x10a5a57c0, {{32.0, 72.5}, {144.7, 42.3}}, identifier: 'life-intake-caffeine', label: 'Caffeine, No caffeine recorded'
+                                                        StaticText, 0x10a5a6300, {{34.0, 72.5}, {99.3, 20.3}}, label: 'Caffeine'
+                                                        Image, 0x10a5a5900, {{34.0, 74.3}, {22.3, 17.0}}, identifier: 'cup.and.saucer.fill', label: 'Cup On A Saucer, Filled'
+                                                        StaticText, 0x10a5a6800, {{32.0, 96.8}, {144.7, 18.0}}, label: 'No caffeine recorded'
+                                                      Button, 0x10a5a5680, {{258.0, 71.7}, {112.0, 44.0}}, identifier: 'life-intake-caffeine-add', label: 'Log caffeine'
+                                                    Other, 0x10a5a61c0, {{16.0, 139.7}, {370.0, 230.0}}, identifier: 'life-meal-section'
+                                                      Image, 0x10a5a6080, {{18.3, 145.0}, {14.3, 23.7}}, identifier: 'fork.knife', label: 'Food'
+                                                      StaticText, 0x10a5a4b40, {{18.3, 145.0}, {79.3, 24.7}}, label: 'Meals'
+                                                      Button, 0x10a5a4dc0, {{264.3, 139.7}, {121.7, 34.3}}, identifier: 'life-meal-add', label: 'Add meal'
+                                                        StaticText, 0x10a5a7c00, {{264.3, 139.7}, {121.7, 34.3}}, label: 'Add meal'
+                                                        Image, 0x10a5a5f40, {{278.3, 150.0}, {14.0, 14.0}}, identifier: 'plus', label: 'Add'
+                                                      StaticText, 0x10a5a4000, {{32.0, 202.0}, {34.7, 40.7}}, identifier: 'meal-summary-energy', label: '—'
+                                                      StaticText, 0x10a5a7d40, {{70.7, 218.0}, {30.3, 20.3}}, label: 'kcal'
+                                                      StaticText, 0x10a5a7ac0, {{278.0, 223.0}, {92.0, 14.3}}, label: 'Recorded intake'
+                                                      StaticText, 0x10a5a7980, {{32.0, 254.7}, {83.3, 14.3}}, label: 'Carbohydrates'
+                                                      StaticText, 0x10a5a75c0, {{147.3, 254.7}, {40.3, 14.3}}, label: 'Protein'
+                                                      StaticText, 0x10a5a7840, {{262.7, 254.7}, {17.7, 14.3}}, label: 'Fat'
+                                                      StaticText, 0x10a5a7700, {{32.0, 273.0}, {13.3, 18.0}}, label: '—'
+                                                      StaticText, 0x10a5a7200, {{147.3, 273.0}, {13.3, 18.0}}, label: '—'
+                                                      StaticText, 0x10a5a7480, {{262.7, 273.0}, {13.3, 18.0}}, label: '—'
+                                                      StaticText, 0x10a5a7340, {{32.0, 303.0}, {134.3, 18.0}}, identifier: 'life-meal-empty', label: 'No meals recorded.'
+                                                      Button, 0x10a5a6d00, {{16.0, 349.0}, {198.3, 20.7}}, identifier: 'life-meal-import', label: 'Import meals from Health'
+                                                        StaticText, 0x10a5a70c0, {{16.0, 349.0}, {198.3, 20.7}}, label: 'Import meals from Health'
+                                                        Image, 0x10a5a6f80, {{18.0, 350.3}, {12.3, 18.0}}, identifier: 'heart.text.clipboard', label: 'Heart On A Text Clipboard'
+                                                    StaticText, 0x10a5a6e40, {{16.0, 381.7}, {189.3, 18.0}}, identifier: 'life-journal-no-pins', label: 'Pin a habit to record it here.'
+                                                    Other, 0x10a5a6bc0, {{16.0, 411.7}, {235.3, 46.3}}, identifier: 'life-journal-auto'
+                                                      StaticText, 0x10a5a6a80, {{16.0, 411.7}, {146.7, 20.3}}, label: 'Automatic records'
+                                                      StaticText, 0x10a5a48c0, {{16.0, 440.0}, {235.3, 18.0}}, identifier: 'life-journal-no-workout', label: 'Apple Health workouts unavailable'
+                                                    StaticText, 0x10a5a4a00, {{16.0, 481.1}, {151.7, 24.0}}, identifier: 'life-section-habits', label: 'Today's Practice'
+                                                    Button, 0x10a5a4780, {{292.3, 474.0}, {93.7, 44.0}}, identifier: 'life-past-record-button', label: 'Past Record', Disabled
+                                                      StaticText, 0x10a5a4640, {{292.3, 474.0}, {93.7, 44.0}}, label: 'Past Record', Disabled
+                                                      Image, 0x10a5a4500, {{292.3, 489.7}, {13.7, 12.3}}, identifier: 'clock.arrow.circlepath', label: 'Clock With A Circular Arrow', Disabled
+                                                    ScrollView, 0x10a462f80, {{16.0, 534.0}, {370.0, 44.0}}
+                                                      Other, 0x10a461180, {{16.0, 534.0}, {308.0, 44.0}}
+                                                        Button, 0x10a460f00, {{17.5, 533.5}, {45.0, 45.0}}, identifier: 'life-filter-all', label: 'All', Selected
+                                                        Button, 0x10a462300, {{66.0, 534.0}, {60.3, 44.0}}, identifier: 'life-filter-health', label: 'Body'
+                                                          Image, 0x10a461400, {{75.3, 551.0}, {10.7, 10.0}}, identifier: 'heart.fill', label: 'Love'
+                                                          StaticText, 0x10a4626c0, {{89.3, 548.8}, {29.0, 14.3}}, label: 'Body'
+                                                        Button, 0x10a4621c0, {{130.3, 534.0}, {71.0, 44.0}}, identifier: 'life-filter-growth', label: 'Growth'
+                                                          Image, 0x10a461e00, {{139.7, 550.3}, {9.3, 11.7}}, identifier: 'book.closed.fill', label: 'Closed Book, Filled'
+                                                          StaticText, 0x10a462080, {{152.3, 548.8}, {41.0, 14.3}}, label: 'Growth'
+                                                        Button, 0x10a461f40, {{205.3, 534.0}, {58.0, 44.0}}, identifier: 'life-filter-mind', label: 'Mind'
+                                                          Image, 0x10a4608c0, {{214.3, 550.0}, {10.0, 12.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                                          StaticText, 0x10a462a80, {{227.3, 548.8}, {28.0, 14.3}}, label: 'Mind'
+                                                        Button, 0x10a462e40, {{267.3, 534.0}, {54.7, 44.0}}, identifier: 'life-filter-life', label: 'Life'
+                                                          Image, 0x10a462800, {{276.7, 550.3}, {13.0, 11.3}}, identifier: 'house.fill', label: 'Home'
+                                                          StaticText, 0x10a462580, {{293.0, 548.8}, {21.0, 14.3}}, label: 'Life'
+                                                    Other, 0x10a4603c0, {{16.0, 594.0}, {137.7, 18.0}}, identifier: 'life-habit-group-today'
+                                                      StaticText, 0x10a461540, {{16.0, 594.0}, {137.7, 18.0}}, label: 'No habits due today'
+                                                    StaticText, 0x10a461900, {{5.8, 640.0}, {390.3, 197.0}}, identifier: 'life-workout-summary', label: 'Weekly Workout Achievements, 0/9 done, Dec 21 – Dec 27, Workouts · Mon–Sun · DUNE + Apple Health'
+                                                      StaticText, 0x10a4617c0, {{38.3, 661.0}, {311.3, 24.0}}, label: 'Weekly Workout Achievements'
+                                                      Image, 0x10a462bc0, {{38.3, 661.7}, {17.3, 22.3}}, identifier: 'figure.run', label: 'Running'
+                                                      StaticText, 0x10a461cc0, {{36.0, 693.7}, {92.0, 14.3}}, identifier: 'life-workout-week-period', label: 'Dec 21 – Dec 27'
+                                                      StaticText, 0x10a462940, {{36.0, 720.2}, {39.7, 71.7}}, label: '0'
+                                                      Image, 0x10a4612c0, {{286.0, 716.0}, {80.0, 80.0}}, identifier: 'trophy', label: 'Trophy Cup'
+                                                      StaticText, 0x10a460a00, {{79.7, 756.2}, {25.3, 26.3}}, label: '/ 9'
+                                                      StaticText, 0x10a461a40, {{109.0, 765.8}, {29.7, 14.3}}, label: 'Done'
+                                                      Other, 0x10a461b80, {{5.8, 798.0}, {390.3, 24.6}}
+                                                      Other, 0x10f3426c0, {{36.0, 804.0}, {149.0, 13.0}}
+                                                    Button, 0x10f342800, {{36.0, 837.0}, {330.0, 65.0}}, identifier: 'life-workout-challenges-toggle', label: 'Workout Challenges, 0/9', value: Expanded
+                                                      StaticText, 0x10f342440, {{36.0, 860.5}, {143.7, 18.0}}, label: 'Workout Challenges'
+                                                      StaticText, 0x10f342580, {{325.7, 862.3}, {19.0, 14.3}}, label: '0/9'
+                                                      Image, 0x10f3421c0, {{354.0, 866.3}, {10.7, 6.3}}, identifier: 'chevron.down', label: 'Go Down'
+                                                    StaticText, 0x10f342300, {{60.7, 911.3}, {147.0, 18.0}}, identifier: 'life-workout-group-routine', label: 'Routine Consistency'
+                                                    StaticText, 0x10f342080, {{347.0, 913.2}, {19.0, 14.3}}, label: '0/2'
+                                                    StaticText, 0x10f341540, {{36.0, 942.7}, {22.0, 40.7}}, label: '0'
+                                                    StaticText, 0x10f341900, {{62.0, 963.7}, {51.7, 14.3}}, label: 'workouts'
+                                                    Other, 0x10f341a40, {{37.0, 1022.3}, {79.7, 14.3}}, identifier: 'life-workout-metric-weeklyWorkout5', label: 'Workout 5x / week, 0 / 5'
+                                                      Image, 0x10f341b80, {{37.0, 1023.7}, {12.0, 12.0}}, identifier: 'circle', label: 'Circle'
+                                                      StaticText, 0x10f341cc0, {{52.0, 1022.3}, {64.7, 14.3}}, label: 'Workout 5x'
+                                                    Other, 0x10f341f40, {{133.7, 1022.3}, {78.7, 14.3}}, identifier: 'life-workout-metric-weeklyWorkout7', label: 'Workout 7x / week, 0 / 7'
+                                                      Image, 0x10f341e00, {{133.7, 1023.7}, {12.0, 12.0}}, identifier: 'circle', label: 'Circle'
+                                                      StaticText, 0x10f341680, {{148.7, 1022.3}, {63.7, 14.3}}, label: 'Workout 7x'
+                                                    StaticText, 0x10f3417c0, {{65.3, 1064.7}, {99.0, 18.0}}, identifier: 'life-workout-group-strength', label: 'Strength Split'
+                                                    StaticText, 0x10f341400, {{347.0, 1066.5}, {19.0, 14.3}}, label: '0/6'
+                                                    StaticText, 0x10f3408c0, {{58.3, 1330.2}, {125.3, 18.0}}, identifier: 'life-workout-group-running', label: 'Running Distance'
+                                                    StaticText, 0x10f340c80, {{347.0, 1332.0}, {19.0, 14.3}}, label: '0/1'
+                                                    StaticText, 0x10f340dc0, {{36.0, 1361.7}, {330.0, 40.7}}, identifier: 'life-workout-metric-weeklyRunning15km', label: '0, / 15 km, 15 km remaining'
+                                                      StaticText, 0x10f340f00, {{36.0, 1361.7}, {22.0, 40.7}}, label: '0'
+                                                      StaticText, 0x10f341040, {{62.0, 1382.7}, {42.7, 14.3}}, label: '/ 15 km'
+                                                      StaticText, 0x10f3412c0, {{271.3, 1382.7}, {94.7, 14.3}}, label: '15 km remaining'
+                                                    StaticText, 0x10f341180, {{36.0, 1534.7}, {230.3, 13.3}}, identifier: 'life-workout-source', label: 'Workouts · Mon–Sun · DUNE + Apple Health'
+                                                    Other, 0x10f340a00, {{16.0, 1584.0}, {370.0, 168.3}}, identifier: 'seasonal-mission-entry'
+                                                      Button, 0x10f340b40, {{16.0, 1584.0}, {370.0, 108.0}}, identifier: 'life-seasonal-missions', label: 'Badge Collection, Badges 0 · Events 0'
+                                                        Image, 0x10f340280, {{44.0, 1607.7}, {61.0, 61.0}}, label: 'SeasonalMission-new-year'
+                                                        StaticText, 0x10f3403c0, {{136.0, 1616.8}, {135.0, 20.3}}, label: 'Badge Collection'
+                                                        Image, 0x10f340500, {{363.3, 1633.0}, {6.0, 10.3}}, identifier: 'chevron.right', label: 'Forward'
+                                                        StaticText, 0x10f340780, {{136.0, 1641.2}, {136.0, 18.0}}, label: 'Badges 0 · Events 0'
+                                                      Other, 0x10f340640, {{16.0, 1584.0}, {370.0, 168.3}}
+                                                      Button, 0x10f340000, {{16.0, 1692.3}, {370.0, 60.0}}, identifier: 'seasonal-mission-active-entry', label: 'Upcoming, New Year'
+                                                        StaticText, 0x10f340140, {{40.0, 1715.2}, {60.0, 14.3}}, label: 'Upcoming'
+                                                        StaticText, 0x10728a940, {{116.0, 1713.3}, {67.3, 18.0}}, label: 'New Year'
+                                                        Image, 0x10728a800, {{363.3, 1717.3}, {6.0, 10.3}}, identifier: 'chevron.right', label: 'Forward'
+                                                    Button, 0x10728aa80, {{16.0, 1768.3}, {370.0, 76.0}}, identifier: 'life-manage-habits', label: 'Manage Habits'
+                                                      StaticText, 0x10728abc0, {{32.0, 1784.3}, {338.0, 44.0}}, label: 'Manage Habits'
+                                                      Image, 0x10728af80, {{34.0, 1799.0}, {17.7, 15.0}}, identifier: 'slider.horizontal.3', label: 'Edit'
+                                                      Image, 0x10728b0c0, {{187.3, 1803.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                                    Other, 0x10728b700, {{0.0, 0.0}, {0.0, 0.0}}
+                                                  Other, 0x10728b340, {{0.0, 0.0}, {402.0, 874.0}}
+                                                    Other, 0x10728ad00, {{0.0, 0.0}, {402.0, 156.0}}
+                                                    Other, 0x10728ae40, {{0.0, 741.0}, {402.0, 133.0}}
+                                                  Other, 0x10728a6c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                                    Other, 0x10a005680, {{0.0, 0.0}, {402.0, 156.0}}
+                                                    Other, 0x10a006300, {{0.0, 741.0}, {402.0, 133.0}}
+                                                  Other, 0x10a005e00, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 4 pages', value: 37%
+                                                    Other, 0x10a005900, {{396.0, 282.7}, {3.0, 227.3}}
+                                                  Other, 0x10a005a40, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 4 pages', value: 37%
+                                                    Other, 0x10a007480, {{396.0, 282.7}, {3.0, 227.3}}
+                                                Button, 0x10a005b80, {{171.0, 232.0}, {60.0, 24.0}}, identifier: 'wave-refresh-test-trigger', label: 'Trigger Refresh', value: 0
+                                                Other, 0x10a007d40, {{201.0, 453.7}, {0.0, 0.0}}
+                                                Other, 0x10a006a80, {{201.0, 453.7}, {0.0, 0.0}}
+                                        Toolbar, 0x10a005540, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                          Other, 0x10a006d00, {{0.0, 0.0}, {402.0, 874.0}}
+                                Toolbar, 0x10a007340, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                  Other, 0x10a007e80, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x10a0066c0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10a006940, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10a007840, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10a005f40, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x10a0061c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x10a0070c0, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x10a007700, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x10a006e40, {{21.0, 791.0}, {95.0, 54.0}}
+                          Other, 0x10a006bc0, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x10a006800, {{25.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-today', label: 'Today'
+                              Image, 0x10a006440, {{60.0, 798.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                            Button, 0x10a006f80, {{110.7, 795.0}, {95.0, 54.0}}, identifier: 'tab-activity', label: 'Activity'
+                              Image, 0x10a006080, {{146.7, 799.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                            Button, 0x10a7b0000, {{196.3, 795.0}, {95.0, 54.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                              Image, 0x10a7b0140, {{229.7, 802.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                            Button, 0x10a7b0280, {{282.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-life', label: 'Life', Selected
+                              Image, 0x10a7b03c0, {{313.7, 801.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                          Other, 0x10a7b0500, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x10a7b0640, {{282.0, 795.0}, {95.0, 54.0}}
+                            Other, 0x10a7b0780, {{282.0, 795.0}, {95.0, 54.0}}
+                              Other, 0x10a7b08c0, {{282.0, 795.0}, {95.0, 54.0}}
+                              Other, 0x10a7b0a00, {{282.0, 795.0}, {95.0, 54.0}}
+                                Other, 0x10a7b0b40, {{282.0, 795.0}, {95.0, 54.0}}
+                                  Other, 0x10a7b0c80, {{282.0, 795.0}, {95.0, 54.0}}
+                                    Other, 0x10a7b0dc0, {{282.0, 795.0}, {95.0, 54.0}}
+                                  Other, 0x10a7b0f00, {{282.0, 795.0}, {95.0, 54.0}}
+                                Other, 0x10a7b1040, {{282.0, 795.0}, {95.0, 54.0}}
+                    Other, 0x10a7b1180, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x10a7b12c0, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x10a7b1400, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x10a7b1540, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x10a7b1680, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x10a7b17c0, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x10a7b1900, {{0.0, 62.0}, {402.0, 778.0}}
+              Other, 0x10a7b1a40, {{201.0, 451.0}, {0.0, 0.0}}
+      Other, 0x10a7b1b80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10a7b1cc0, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x10a7b1e00, {{16.0, 72.0}, {370.0, 747.4}}
+          Other, 0x10a7b1f40, {{16.0, 72.0}, {370.0, 747.4}}
+            Other, 0x10a7b2080, {{-354.0, -675.4}, {1110.0, 2242.1}}
+            Other, 0x10a7b21c0, {{16.0, 72.0}, {370.0, 747.4}}
+              Other, 0x10a7b2300, {{16.0, 72.0}, {370.0, 747.4}}
+                Other, 0x10a7b2440, {{16.0, 72.0}, {370.0, 747.4}}
+                  NavigationBar, 0x10a7b2580, {{16.0, 86.7}, {370.0, 49.7}}, identifier: 'Add meal'
+                    Other, 0x10a7b26c0, {{34.4, 90.4}, {71.8, 33.1}}
+                      Other, 0x10a7b2800, {{34.4, 90.4}, {71.8, 33.1}}
+                        Button, 0x10a7b2940, {{34.4, 90.4}, {71.8, 33.1}}, identifier: 'meal-editor-cancel', label: 'Cancel'
+                    StaticText, 0x10a7b2a80, {{166.6, 97.5}, {68.7, 19.0}}, label: 'Add meal'
+                    Other, 0x10a7b2bc0, {{310.2, 90.4}, {57.4, 33.1}}
+                      Other, 0x10a7b2d00, {{310.2, 90.4}, {57.4, 33.1}}
+                        Button, 0x10a7b2e40, {{310.2, 90.4}, {57.4, 33.1}}, identifier: 'meal-editor-save', label: 'Save', Disabled
+                  Other, 0x10a7b2f80, {{16.0, 72.0}, {370.0, 747.4}}
+                    Other, 0x10a7b30c0, {{16.0, 72.0}, {370.0, 747.4}}
+                      Other, 0x10a7b3200, {{16.0, 72.0}, {370.0, 747.4}}
+                        Other, 0x10a7b3340, {{16.0, 72.0}, {370.0, 747.4}}
+                          Image, 0x10a7b3480, {{16.0, 58.8}, {370.0, 760.6}}
+                          CollectionView, 0x10a7b35c0, {{16.0, 72.0}, {370.0, 747.4}}
+                            Other, 0x10a7b3700, {{1.3, -1358.3}, {399.5, 1652.7}}
+                            Other, 0x10a7b3840, {{16.0, 72.0}, {370.0, 747.4}}
+                              Other, 0x10a7b3980, {{16.0, 72.0}, {370.0, 101.2}}
+                            Other, 0x10a7b3ac0, {{16.0, 72.0}, {370.0, 747.4}}
+                            Cell, 0x10a7b3c00, {{30.7, 168.6}, {340.5, 109.5}}
+                              Other, 0x10a7b3d40, {{30.7, 168.6}, {340.5, 109.5}}
+                                Other, 0x10a7b3e80, {{30.7, 168.6}, {340.5, 109.5}}
+                              Other, 0x10b35c000, {{30.7, 168.6}, {340.5, 109.5}}
+                                Other, 0x10b35c140, {{30.7, 168.6}, {340.5, 109.5}}
+                                  Other, 0x10b35c280, {{30.7, 168.6}, {340.5, 109.5}}
+                                    StaticText, 0x10b35c3c0, {{49.1, 182.4}, {31.9, 37.4}}, identifier: 'meal-summary-energy', label: '—'
+                                    StaticText, 0x10b35c500, {{84.7, 197.2}, {27.9, 18.7}}, label: 'kcal'
+                                    StaticText, 0x10b35c640, {{268.2, 201.8}, {84.7, 13.2}}, label: 'Recorded intake'
+                                    StaticText, 0x10b35c780, {{49.1, 230.9}, {76.7, 13.2}}, label: 'Carbohydrates'
+                                    StaticText, 0x10b35c8c0, {{152.8, 230.9}, {37.1, 13.2}}, label: 'Protein'
+                                    StaticText, 0x10b35ca00, {{256.5, 230.9}, {16.3, 13.2}}, label: 'Fat'
+                                    StaticText, 0x10b35cb40, {{49.1, 247.8}, {12.3, 16.6}}, label: '—'
+                                    StaticText, 0x10b35cc80, {{152.8, 247.8}, {12.3, 16.6}}, label: '—'
+                                    StaticText, 0x10b35cdc0, {{256.5, 247.8}, {12.3, 16.6}}, label: '—'
+                            Other, 0x10b35cf00, {{1.3, 294.4}, {399.5, 292.7}}
+                            Cell, 0x10b35d040, {{30.7, 294.4}, {340.5, 37.1}}
+                              Other, 0x10b35d180, {{30.7, 294.4}, {340.5, 37.1}}
+                              Other, 0x10b35d2c0, {{30.7, 294.4}, {340.5, 37.1}}
+                                Other, 0x10b35d400, {{30.7, 294.4}, {340.5, 37.1}}
+                                  Other, 0x10b35d540, {{30.7, 294.4}, {340.5, 37.1}}
+                                    StaticText, 0x10b35d680, {{30.7, 294.4}, {340.5, 37.1}}, label: 'Foods'
+                            Cell, 0x10b35d7c0, {{30.7, 331.6}, {340.5, 47.9}}
+                              Other, 0x10b35d900, {{30.7, 331.6}, {340.5, 47.9}}
+                                Other, 0x10b35da40, {{30.7, 331.6}, {340.5, 47.9}}
+                              Other, 0x10b35db80, {{30.7, 331.6}, {340.5, 47.9}}
+                                Other, 0x10b35dcc0, {{30.7, 331.6}, {340.5, 47.9}}
+                                  Other, 0x10b35de00, {{30.7, 331.6}, {340.5, 47.9}}
+                                    Button, 0x10b35df40, {{30.7, 331.6}, {340.5, 47.9}}, identifier: 'meal-editor-search', label: 'Find food'
+                                      StaticText, 0x10b35e080, {{50.7, 346.0}, {101.2, 19.3}}, label: 'Find food'
+                                      Image, 0x10b35e1c0, {{50.7, 346.0}, {19.3, 19.3}}, identifier: 'magnifyingglass', label: 'Search'
+                            Cell, 0x10b35e300, {{30.7, 379.4}, {340.5, 47.9}}
+                              Other, 0x10b35e440, {{30.7, 379.4}, {340.5, 47.9}}
+                                Other, 0x10b35e580, {{30.7, 379.4}, {340.5, 47.9}}
+                              Other, 0x10b35e6c0, {{30.7, 379.4}, {340.5, 47.9}}
+                                Other, 0x10b35e800, {{30.7, 379.4}, {340.5, 47.9}}
+                                  Other, 0x10b35e940, {{30.7, 379.4}, {340.5, 47.9}}
+                                    Button, 0x10b35ea80, {{30.7, 379.4}, {340.5, 47.9}}, identifier: 'meal-editor-manual', label: 'Manual entry'
+                                      StaticText, 0x10b35ebc0, {{51.6, 392.9}, {125.5, 20.9}}, label: 'Manual entry'
+                                      Image, 0x10b35ed00, {{51.6, 392.9}, {20.9, 20.9}}, identifier: 'square.and.pencil', label: 'Compose'
+                            Other, 0x10b35ee40, {{86.0, 378.5}, {266.9, 0.9}}
+                            Cell, 0x10b35ef80, {{30.7, 427.3}, {340.5, 47.9}}
+                              Other, 0x10b35f0c0, {{30.7, 427.3}, {340.5, 47.9}}
+                                Other, 0x10b35f200, {{30.7, 427.3}, {340.5, 47.9}}
+                              Other, 0x10b35f340, {{30.7, 427.3}, {340.5, 47.9}}
+                                Other, 0x10b35f480, {{30.7, 427.3}, {340.5, 47.9}}
+                                  Other, 0x10b35f5c0, {{30.7, 427.3}, {340.5, 47.9}}
+                                    Button, 0x10b35f700, {{30.7, 427.3}, {340.5, 47.9}}, identifier: 'meal-editor-photo', label: 'Meal Photo'
+                                      Image, 0x10b35f840, {{48.2, 442.0}, {24.2, 18.7}}, identifier: 'camera', label: 'Camera'
+                                      StaticText, 0x10b35f980, {{48.2, 441.8}, {116.6, 18.9}}, label: 'Meal Photo'
+                            Other, 0x10b35fac0, {{86.0, 426.4}, {266.9, 0.9}}
+                            Cell, 0x10b35fc00, {{30.7, 475.1}, {340.5, 47.9}}
+                              Other, 0x10b35fd40, {{30.7, 475.1}, {340.5, 47.9}}
+                                Other, 0x10b35fe80, {{30.7, 475.1}, {340.5, 47.9}}
+                              Other, 0x10b364000, {{30.7, 475.1}, {340.5, 47.9}}
+                                Other, 0x10b364140, {{30.7, 475.1}, {340.5, 47.9}}
+                                  Other, 0x10b364280, {{30.7, 475.1}, {340.5, 47.9}}
+                                    Button, 0x10b3643c0, {{30.7, 475.1}, {340.5, 47.9}}, identifier: 'meal-editor-label', label: 'Nutrition Label'
+                                      StaticText, 0x10b364500, {{50.7, 489.6}, {138.1, 19.3}}, label: 'Nutrition Label'
+                                      Image, 0x10b364640, {{50.7, 489.6}, {19.3, 19.3}}, identifier: 'text.viewfinder', label: 'Text In A Viewfinder'
+                            Other, 0x10b364780, {{86.0, 474.2}, {266.9, 0.9}}
+                            Cell, 0x10b3648c0, {{30.7, 523.0}, {340.5, 47.9}}
+                              Other, 0x10b364a00, {{30.7, 523.0}, {340.5, 47.9}}
+                                Other, 0x10b364b40, {{30.7, 523.0}, {340.5, 47.9}}
+                              Other, 0x10b364c80, {{30.7, 523.0}, {340.5, 47.9}}
+                                Other, 0x10b364dc0, {{30.7, 523.0}, {340.5, 47.9}}
+                                  Other, 0x10b364f00, {{30.7, 523.0}, {340.5, 47.9}}
+                                    Button, 0x10b365040, {{30.7, 523.0}, {340.5, 47.9}}, identifier: 'meal-editor-barcode', label: 'Barcode'
+                                      StaticText, 0x10b365180, {{50.7, 537.4}, {93.9, 19.3}}, label: 'Barcode'
+                                      Image, 0x10b3652c0, {{50.7, 537.4}, {19.3, 19.3}}, identifier: 'barcode.viewfinder', label: 'Scan Barcode'
+                            Other, 0x10b365400, {{86.0, 522.1}, {266.9, 0.9}}
+                            Other, 0x10b365540, {{1.3, 586.8}, {399.5, 184.4}}
+                            Cell, 0x10b365680, {{30.7, 586.8}, {340.5, 37.1}}
+                              Other, 0x10b3657c0, {{30.7, 586.8}, {340.5, 37.1}}
+                              Other, 0x10b365900, {{30.7, 586.8}, {340.5, 37.1}}
+                                Other, 0x10b365a40, {{30.7, 586.8}, {340.5, 37.1}}
+                                  Other, 0x10b365b80, {{30.7, 586.8}, {340.5, 37.1}}
+                                    StaticText, 0x10b365cc0, {{30.7, 586.8}, {340.5, 37.1}}, label: 'Meal time'
+                            Cell, 0x10b365e00, {{30.7, 623.9}, {340.5, 47.9}}
+                              Other, 0x10b365f40, {{30.7, 623.9}, {340.5, 47.9}}
+                                Other, 0x10b366080, {{30.7, 623.9}, {340.5, 47.9}}
+                              Other, 0x10b3661c0, {{30.7, 623.9}, {340.5, 47.9}}
+                                Other, 0x10b366300, {{30.7, 623.9}, {340.5, 47.9}}
+                                  Other, 0x10b366440, {{30.7, 623.9}, {340.5, 47.9}}
+                                    Button, 0x10b366580, {{49.1, 632.2}, {303.7, 31.6}}, identifier: 'meal-editor-kind', label: 'Meal, Snack'
+                                      StaticText, 0x10b3666c0, {{294.6, 638.7}, {43.3, 18.7}}, label: 'Snack'
+                                    StaticText, 0x10b366800, {{49.1, 638.5}, {33.7, 18.7}}, label: 'Meal'
+                            Cell, 0x10b366940, {{30.7, 671.8}, {340.5, 83.1}}
+                              Other, 0x10b366a80, {{30.7, 671.8}, {340.5, 83.1}}
+                                Other, 0x10b366bc0, {{30.7, 671.8}, {340.5, 83.1}}
+                              Other, 0x10b366d00, {{30.7, 671.8}, {340.5, 83.1}}
+                                Other, 0x10b366e40, {{30.7, 671.8}, {340.5, 83.1}}
+                                  Other, 0x10b366f80, {{30.7, 671.8}, {340.5, 83.1}}
+                                    StaticText, 0x10b3670c0, {{49.1, 685.6}, {97.9, 18.7}}, label: 'Date and time'
+                                    DatePicker, 0x10b367200, {{49.1, 708.0}, {201.3, 33.1}}, identifier: 'meal-editor-date'
+                                      Button, 0x10b367340, {{49.1, 708.0}, {201.3, 33.1}}, label: 'Date and Time Picker', value: 4:11 AM, Dec 23, 2...
+                                        Button, 0x10b367480, {{49.1, 708.0}, {117.5, 33.1}}, label: 'Dec 23, 2026'
+                                        Button, 0x10b3675c0, {{170.3, 708.0}, {80.1, 33.1}}, label: '4:11 AM'
+                            Other, 0x10b367700, {{49.1, 670.9}, {303.7, 0.9}}
+                            Other, 0x10b367840, {{1.3, 771.2}, {399.5, 1577.3}}
+                            Cell, 0x10b367980, {{30.7, 787.1}, {340.5, 47.9}}
+                              Other, 0x10b367ac0, {{30.7, 787.1}, {340.5, 47.9}}
+                                Other, 0x10b367c00, {{30.7, 787.1}, {340.5, 47.9}}
+                              Other, 0x10b367d40, {{30.7, 787.1}, {340.5, 47.9}}
+                                Other, 0x10b367e80, {{30.7, 787.1}, {340.5, 47.9}}
+                                  Other, 0x10b36c000, {{30.7, 787.1}, {340.5, 47.9}}
+                                    Switch, 0x10b36c140, {{30.7, 787.1}, {340.5, 47.9}}, identifier: 'meal-editor-health-export', label: 'Export to Health', value: 0, Disabled
+                                      StaticText, 0x10b36c280, {{49.1, 801.7}, {113.5, 18.7}}, label: 'Export to Health', Disabled
+                                      Switch, 0x10b36c3c0, {{296.7, 798.2}, {58.0, 25.8}}, value: 0, Disabled
+                            Other, 0x10b36c500, {{355.6, 136.4}, {27.6, 625.9}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x10b36c640, {{380.5, 139.2}, {2.8, 570.3}}
+                            Other, 0x10b36c780, {{355.6, 136.4}, {27.6, 625.9}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x10b36c8c0, {{380.5, 139.2}, {2.8, 570.3}}
+                  Toolbar, 0x10b36ca00, {{16.0, 72.0}, {370.0, 747.4}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10b36cb40, {{16.0, 72.0}, {370.0, 747.4}}
+      Other, 0x10b36cc80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10b36cdc0, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x10b36cf00, {{16.0, 62.0}, {370.0, 738.2}}
+          Other, 0x10b36d040, {{16.0, 62.0}, {370.0, 738.2}}
+            Other, 0x10b36d180, {{-354.0, -676.2}, {1110.0, 2214.5}}
+            Other, 0x10b36d2c0, {{16.0, 62.0}, {370.0, 738.2}}
+              Other, 0x10b36d400, {{16.0, 62.0}, {370.0, 738.2}}
+                Other, 0x10b36d540, {{16.0, 62.0}, {370.0, 738.2}}
+                  NavigationBar, 0x10b36d680, {{16.0, 76.7}, {370.0, 49.7}}, identifier: 'Find food'
+                    Other, 0x10b36d7c0, {{34.4, 80.4}, {71.8, 33.1}}
+                      Other, 0x10b36d900, {{34.4, 80.4}, {71.8, 33.1}}
+                        Button, 0x10b36da40, {{34.4, 80.4}, {71.8, 33.1}}, label: 'Cancel'
+                    StaticText, 0x10b36db80, {{166.6, 87.5}, {68.7, 19.0}}, label: 'Find food'
+                    Button, 0x10b36dcc0, {{334.5, 80.4}, {33.1, 33.1}}, identifier: 'meal-search-packs', label: 'Food databases'
+                  Other, 0x10b36de00, {{16.0, 62.0}, {370.0, 738.2}}
+                    Other, 0x10b36df40, {{16.0, 62.0}, {370.0, 738.2}}
+                      Other, 0x10b36e080, {{16.0, 62.0}, {370.0, 738.2}}
+                        Other, 0x10b36e1c0, {{16.0, 62.0}, {370.0, 738.2}}
+                          Image, 0x10b36e300, {{16.0, 48.8}, {370.0, 751.4}}
+                          CollectionView, 0x10b36e440, {{16.0, 62.0}, {370.0, 738.2}}
+                            Other, 0x10b36e580, {{1.3, -1349.9}, {399.5, 3568.7}}
+                            Other, 0x10b36e6c0, {{16.0, 62.0}, {370.0, 738.2}}
+                              Other, 0x10b36e800, {{16.0, 62.0}, {370.0, 101.2}}
+                              Other, 0x10b36e940, {{16.0, 684.2}, {370.0, 116.0}}
+                            Other, 0x10b36ea80, {{16.0, 62.0}, {370.0, 738.2}}
+                              Other, 0x10b36ebc0, {{16.0, 684.2}, {370.0, 116.0}}
+                            Cell, 0x10b36ed00, {{30.7, 126.4}, {340.5, 37.1}}
+                              Other, 0x10b36ee40, {{30.7, 126.4}, {340.5, 37.1}}
+                              Other, 0x10b36ef80, {{30.7, 126.4}, {340.5, 37.1}}
+                                Other, 0x10b36f0c0, {{30.7, 126.4}, {340.5, 37.1}}
+                                  Other, 0x10b36f200, {{30.7, 126.4}, {340.5, 37.1}}
+                                    StaticText, 0x10b36f340, {{30.7, 126.4}, {340.5, 37.1}}, label: 'Food catalog'
+                            Cell, 0x10b36f480, {{30.7, 163.6}, {340.5, 80.1}}
+                              Other, 0x10b36f5c0, {{30.7, 163.6}, {340.5, 80.1}}
+                                Other, 0x10b36f700, {{30.7, 163.6}, {340.5, 80.1}}
+                              Other, 0x10b36f840, {{30.7, 163.6}, {340.5, 80.1}}
+                                Other, 0x10b36f980, {{30.7, 163.6}, {340.5, 80.1}}
+                                  Other, 0x10b36fac0, {{30.7, 163.6}, {340.5, 80.1}}
+                                    Button, 0x10b36fc00, {{30.7, 163.6}, {340.5, 80.1}}, identifier: 'meal-search-result', label: '현미밥, 가정식(분석 함량), 식품의약품안전처 · 100 g · 172 kcal'
+                                      StaticText, 0x10b36fd40, {{49.1, 177.4}, {40.8, 18.7}}, label: '현미밥'
+                                      StaticText, 0x10b36fe80, {{49.1, 199.8}, {78.5, 13.2}}, label: '가정식(분석 함량)'
+                                      StaticText, 0x10e5e8000, {{49.1, 216.6}, {166.3, 13.2}}, label: '식품의약품안전처 · 100 g · 172 kcal'
+                            Cell, 0x10e5e8140, {{30.7, 243.6}, {340.5, 80.1}}
+                              Other, 0x10e5e8280, {{30.7, 243.6}, {340.5, 80.1}}
+                                Other, 0x10e5e83c0, {{30.7, 243.6}, {340.5, 80.1}}
+                              Other, 0x10e5e8500, {{30.7, 243.6}, {340.5, 80.1}}
+                                Other, 0x10e5e8640, {{30.7, 243.6}, {340.5, 80.1}}
+                                  Other, 0x10e5e8780, {{30.7, 243.6}, {340.5, 80.1}}
+                                    Button, 0x10e5e88c0, {{30.7, 243.6}, {340.5, 80.1}}, identifier: 'meal-search-result', label: '쌀밥, 외식(분석함량), 식품의약품안전처 · 100 g · 166 kcal'
+                                      StaticText, 0x10e5e8a00, {{49.1, 257.4}, {27.3, 18.7}}, label: '쌀밥'
+                                      StaticText, 0x10e5e8b40, {{49.1, 279.8}, {66.0, 13.2}}, label: '외식(분석함량)'
+                                      StaticText, 0x10e5e8c80, {{49.1, 296.7}, {167.5, 13.2}}, label: '식품의약품안전처 · 100 g · 166 kcal'
+                            Other, 0x10e5e8dc0, {{49.1, 242.7}, {303.7, 0.9}}
+                            Cell, 0x10e5e8f00, {{30.7, 323.7}, {340.5, 80.1}}
+                              Other, 0x10e5e9040, {{30.7, 323.7}, {340.5, 80.1}}
+                                Other, 0x10e5e9180, {{30.7, 323.7}, {340.5, 80.1}}
+                              Other, 0x10e5e92c0, {{30.7, 323.7}, {340.5, 80.1}}
+                                Other, 0x10e5e9400, {{30.7, 323.7}, {340.5, 80.1}}
+                                  Other, 0x10e5e9540, {{30.7, 323.7}, {340.5, 80.1}}
+                                    Button, 0x10e5e9680, {{30.7, 323.7}, {340.5, 80.1}}, identifier: 'meal-search-result', label: '비빔밥, 가정식(분석 함량), 식품의약품안전처 · 100 g · 142 kcal'
+                                      StaticText, 0x10e5e97c0, {{49.1, 337.5}, {40.8, 18.7}}, label: '비빔밥'
+                                      StaticText, 0x10e5e9900, {{49.1, 359.9}, {78.5, 13.2}}, label: '가정식(분석 함량)'
+                                      StaticText, 0x10e5e9a40, {{49.1, 376.8}, {167.2, 13.2}}, label: '식품의약품안전처 · 100 g · 142 kcal'
+                            Other, 0x10e5e9b80, {{49.1, 322.8}, {303.7, 0.9}}
+                            Cell, 0x10e5e9cc0, {{30.7, 403.8}, {340.5, 80.1}}
+                              Other, 0x10e5e9e00, {{30.7, 403.8}, {340.5, 80.1}}
+                                Other, 0x10e5e9f40, {{30.7, 403.8}, {340.5, 80.1}}
+                              Other, 0x10e5ea080, {{30.7, 403.8}, {340.5, 80.1}}
+                                Other, 0x10e5ea1c0, {{30.7, 403.8}, {340.5, 80.1}}
+                                  Other, 0x10e5ea300, {{30.7, 403.8}, {340.5, 80.1}}
+                                    Button, 0x10e5ea440, {{30.7, 403.8}, {340.5, 80.1}}, identifier: 'meal-search-result', label: '소불고기, 가정식(분석 함량), 식품의약품안전처 · 100 g · 170 kcal'
+                                      StaticText, 0x10e5ea580, {{49.1, 417.6}, {54.3, 18.7}}, label: '소불고기'
+                                      StaticText, 0x10e5ea6c0, {{49.1, 440.0}, {78.5, 13.2}}, label: '가정식(분석 함량)'
+                                      StaticText, 0x10e5ea800, {{49.1, 456.9}, {166.6, 13.2}}, label: '식품의약품안전처 · 100 g · 170 kcal'
+                            Other, 0x10e5ea940, {{49.1, 402.9}, {303.7, 0.9}}
+                            Cell, 0x10e5eaa80, {{30.7, 483.8}, {340.5, 80.1}}
+                              Other, 0x10e5eabc0, {{30.7, 483.8}, {340.5, 80.1}}
+                                Other, 0x10e5ead00, {{30.7, 483.8}, {340.5, 80.1}}
+                              Other, 0x10e5eae40, {{30.7, 483.8}, {340.5, 80.1}}
+                                Other, 0x10e5eaf80, {{30.7, 483.8}, {340.5, 80.1}}
+                                  Other, 0x10e5eb0c0, {{30.7, 483.8}, {340.5, 80.1}}
+                                    Button, 0x10e5eb200, {{30.7, 483.8}, {340.5, 80.1}}, identifier: 'meal-search-result', label: '배추김치, 외식(분석함량), 농촌진흥청(국가표준식품성분표) · 100 g · 38 kcal'
+                                      StaticText, 0x10e5eb340, {{49.1, 497.7}, {54.3, 18.7}}, label: '배추김치'
+                                      StaticText, 0x10e5eb480, {{49.1, 520.1}, {66.0, 13.2}}, label: '외식(분석함량)'
+                                      StaticText, 0x10e5eb5c0, {{49.1, 536.9}, {228.0, 13.2}}, label: '농촌진흥청(국가표준식품성분표) · 100 g · 38 kcal'
+                            Other, 0x10e5eb700, {{49.1, 482.9}, {303.7, 0.9}}
+                            Cell, 0x10e5eb840, {{30.7, 563.9}, {340.5, 80.1}}
+                              Other, 0x10e5eb980, {{30.7, 563.9}, {340.5, 80.1}}
+                                Other, 0x10e5ebac0, {{30.7, 563.9}, {340.5, 80.1}}
+                              Other, 0x10e5ebc00, {{30.7, 563.9}, {340.5, 80.1}}
+                                Other, 0x10e5ebd40, {{30.7, 563.9}, {340.5, 80.1}}
+                                  Other, 0x10e5ebe80, {{30.7, 563.9}, {340.5, 80.1}}
+                                    Button, 0x10e5ec000, {{30.7, 563.9}, {340.5, 80.1}}, identifier: 'meal-search-result', label: '미역국, 가정식(분석 함량), 식품의약품안전처 · 100 g · 12 kcal'
+                                      StaticText, 0x10e5ec140, {{49.1, 577.7}, {40.8, 18.7}}, label: '미역국'
+                                      StaticText, 0x10e5ec280, {{49.1, 600.1}, {78.5, 13.2}}, label: '가정식(분석 함량)'
+                                      StaticText, 0x10e5ec3c0, {{49.1, 617.0}, {160.1, 13.2}}, label: '식품의약품안전처 · 100 g · 12 kcal'
+                            Other, 0x10e5ec500, {{49.1, 563.0}, {303.7, 0.9}}
+                            Cell, 0x10e5ec640, {{30.7, 644.0}, {340.5, 80.1}}
+                              Other, 0x10e5ec780, {{30.7, 644.0}, {340.5, 80.1}}
+                                Other, 0x10e5ec8c0, {{30.7, 644.0}, {340.5, 80.1}}
+                              Other, 0x10e5eca00, {{30.7, 644.0}, {340.5, 80.1}}
+                                Other, 0x10e5ecb40, {{30.7, 644.0}, {340.5, 80.1}}
+                                  Other, 0x10e5ecc80, {{30.7, 644.0}, {340.5, 80.1}}
+                                    Button, 0x10e5ecdc0, {{30.7, 644.0}, {340.5, 80.1}}, identifier: 'meal-search-result', label: '시금치나물, 가정식(분석 함량), 식품의약품안전처 · 100 g · 69 kcal'
+                                      StaticText, 0x10e5ecf00, {{49.1, 657.8}, {67.8, 18.7}}, label: '시금치나물'
+                                      StaticText, 0x10e5ed040, {{49.1, 680.2}, {78.5, 13.2}}, label: '가정식(분석 함량)'
+                                      StaticText, 0x10e5ed180, {{49.1, 697.1}, {162.3, 13.2}}, label: '식품의약품안전처 · 100 g · 69 kcal'
+                            Other, 0x10e5ed2c0, {{49.1, 643.1}, {303.7, 0.9}}
+                            Other, 0x10e5ed400, {{355.6, 126.4}, {27.6, 616.7}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x10e5ed540, {{380.5, 723.8}, {2.8, 20.6}}
+                            Other, 0x10e5ed680, {{355.6, 126.4}, {27.6, 616.7}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x10e5ed7c0, {{380.5, 723.8}, {2.8, 20.6}}
+                  Toolbar, 0x10e5ed900, {{16.0, 62.0}, {370.0, 738.2}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10e5eda40, {{16.0, 62.0}, {370.0, 738.2}}
+                      Other, 0x10e5edb80, {{16.0, 62.0}, {370.0, 738.2}}
+                        Other, 0x10e5edcc0, {{16.0, 62.0}, {370.0, 738.2}}
+                          Other, 0x10e5ede00, {{16.0, 62.0}, {0.0, 0.0}}
+                            Other, 0x10e5edf40, {{41.8, 730.2}, {318.5, 44.2}}
+                              Other, 0x10e5ee080, {{41.8, 730.2}, {318.5, 44.2}}
+                                Other, 0x10e5ee1c0, {{41.8, 739.4}, {318.5, 25.8}}
+                                  SearchField, 0x10e5ee300, {{41.8, 739.4}, {318.5, 25.8}}, label: 'Food name or barcode', placeholderValue: 'Food name or barcode'
+                                    Image, 0x10e5ee440, {{52.8, 743.1}, {19.0, 17.8}}, identifier: 'magnifyingglass', label: 'Search'
+      Other, 0x10e5ee580, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10e5ee6c0, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x10e5ee800, {{0.0, 72.0}, {402.0, 802.0}}
+          Other, 0x10e5ee940, {{0.0, 72.0}, {402.0, 802.0}}
+            Other, 0x10e5eea80, {{0.0, 72.0}, {402.0, 802.0}}
+              Other, 0x10e5eebc0, {{0.0, 72.0}, {402.0, 802.0}}
+                Other, 0x10e5eed00, {{0.0, 72.0}, {402.0, 802.0}}
+                  NavigationBar, 0x10e5eee40, {{0.0, 88.0}, {402.0, 106.0}}, identifier: 'Food databases'
+                    Other, 0x10e5eef80, {{316.3, 92.0}, {65.7, 36.0}}
+                      Other, 0x10e5ef0c0, {{316.3, 92.0}, {65.7, 36.0}}
+                        Button, 0x10e5ef200, {{316.3, 92.0}, {65.7, 36.0}}, label: 'Done'
+                    StaticText, 0x10e5ef340, {{16.0, 145.7}, {251.7, 40.7}}, label: 'Food databases'
+                  Other, 0x10e5ef480, {{0.0, 72.0}, {402.0, 802.0}}
+                    Other, 0x10e5ef5c0, {{0.0, 72.0}, {402.0, 802.0}}
+                      Other, 0x10e5ef700, {{0.0, 72.0}, {402.0, 802.0}}
+                        Other, 0x10e5ef840, {{0.0, 72.0}, {402.0, 802.0}}
+                          Image, 0x10e5ef980, {{0.0, 57.7}, {402.0, 816.3}}
+                          CollectionView, 0x10e5efac0, {{0.0, 72.0}, {402.0, 802.0}}
+                            Other, 0x10e5efc00, {{-16.0, -1410.0}, {434.0, 3424.3}}
+                            Other, 0x10e5efd40, {{0.0, 72.0}, {402.0, 802.0}}
+                              Other, 0x10e5efe80, {{0.0, 72.0}, {402.0, 110.0}}
+                            Other, 0x10e5f0000, {{0.0, 72.0}, {402.0, 802.0}}
+                            Cell, 0x10e5f0140, {{16.0, 194.0}, {370.0, 40.3}}
+                              Other, 0x10e5f0280, {{16.0, 194.0}, {370.0, 40.3}}
+                              Other, 0x10e5f03c0, {{16.0, 194.0}, {370.0, 40.3}}
+                                Other, 0x10e5f0500, {{16.0, 194.0}, {370.0, 40.3}}
+                                  Other, 0x10e5f0640, {{16.0, 194.0}, {370.0, 40.3}}
+                                    StaticText, 0x10e5f0780, {{16.0, 194.0}, {370.0, 40.3}}, label: 'Food databases'
+                            Cell, 0x10e5f08c0, {{16.0, 234.3}, {370.0, 52.0}}
+                              Other, 0x10e5f0a00, {{16.0, 234.3}, {370.0, 52.0}}
+                                Other, 0x10e5f0b40, {{16.0, 234.3}, {370.0, 52.0}}
+                              Other, 0x10e5f0c80, {{16.0, 234.3}, {370.0, 52.0}}
+                                Other, 0x10e5f0dc0, {{16.0, 234.3}, {370.0, 52.0}}
+                                  Other, 0x10e5f0f00, {{16.0, 234.3}, {370.0, 52.0}}
+                                    StaticText, 0x10e5f1040, {{16.0, 234.3}, {370.0, 52.0}}, label: 'Korean foods and ingredients, Included'
+                                    StaticText, 0x10e5f1180, {{36.0, 250.2}, {222.7, 20.3}}, label: 'Korean foods and ingredients'
+                            Cell, 0x10e5f12c0, {{16.0, 286.3}, {370.0, 52.0}}
+                              Other, 0x10e5f1400, {{16.0, 286.3}, {370.0, 52.0}}
+                                Other, 0x10e5f1540, {{16.0, 286.3}, {370.0, 52.0}}
+                              Other, 0x10e5f1680, {{16.0, 286.3}, {370.0, 52.0}}
+                                Other, 0x10e5f17c0, {{16.0, 286.3}, {370.0, 52.0}}
+                                  Other, 0x10e5f1900, {{16.0, 286.3}, {370.0, 52.0}}
+                                    Button, 0x10e5f1a40, {{16.0, 286.3}, {370.0, 52.0}}, identifier: 'meal-pack-food-products', label: 'Korean packaged foods, Remove'
+                                      StaticText, 0x10e5f1b80, {{36.0, 302.2}, {179.7, 20.3}}, label: 'Korean packaged foods'
+                                      StaticText, 0x10e5f1cc0, {{311.0, 303.3}, {55.0, 18.0}}, label: 'Remove'
+                            Other, 0x10e5f1e00, {{36.0, 285.3}, {330.0, 1.0}}
+                            Cell, 0x10e5f1f40, {{16.0, 338.3}, {370.0, 52.0}}
+                              Other, 0x10e5f2080, {{16.0, 338.3}, {370.0, 52.0}}
+                                Other, 0x10e5f21c0, {{16.0, 338.3}, {370.0, 52.0}}
+                              Other, 0x10e5f2300, {{16.0, 338.3}, {370.0, 52.0}}
+                                Other, 0x10e5f2440, {{16.0, 338.3}, {370.0, 52.0}}
+                                  Other, 0x10e5f2580, {{16.0, 338.3}, {370.0, 52.0}}
+                                    Button, 0x10e5f26c0, {{16.0, 338.3}, {370.0, 52.0}}, identifier: 'meal-pack-food-us', label: 'USDA foods, Remove'
+                                      StaticText, 0x10e5f2800, {{36.0, 354.2}, {92.3, 20.3}}, label: 'USDA foods'
+                                      StaticText, 0x10e5f2940, {{311.0, 355.3}, {55.0, 18.0}}, label: 'Remove'
+                            Other, 0x10e5f2a80, {{36.0, 337.3}, {330.0, 1.0}}
+                            Other, 0x10e5f2bc0, {{369.0, 142.0}, {30.0, 670.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                              Other, 0x10e5f2d00, {{396.0, 574.7}, {3.0, 234.3}}
+                            Other, 0x10e5f2e40, {{369.0, 142.0}, {30.0, 670.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                              Other, 0x10e5f2f80, {{396.0, 574.7}, {3.0, 234.3}}
+                  Toolbar, 0x10e5f30c0, {{0.0, 72.0}, {402.0, 802.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10e5f3200, {{0.0, 72.0}, {402.0, 802.0}}
+Path to element:
+ →Application, 0x10f55ee40, pid: 32418, label: 'Dune'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10e5f3340, pid: 32418, label: 'Dune'
+  }
+)
