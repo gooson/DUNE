@@ -7,10 +7,16 @@ final class MealNutritionUITests: UITestBaseCase {
         var arguments = [
             "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
             "-morningBriefingDisabled", "YES",
-            "--ui-test-meal-capture", "--ui-test-meal-glucose"
+            "--ui-test-meal-capture", "--ui-test-meal-glucose", "--ui-test-meal-health"
         ]
         if name.contains("testCaptureUnavailable") {
             arguments.append("--ui-test-meal-capture-unavailable")
+        }
+        if name.contains("testHealthExportAndPending") {
+            arguments.append("--ui-test-meal-health-fail")
+        }
+        if name.contains("testLabelUnknownBasisRequiresConfirmation") {
+            arguments.append("--ui-test-meal-capture-unknown-basis")
         }
         return arguments
     }
@@ -316,6 +322,136 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertTrue(app.staticTexts["Synthetic glucose sensor"].firstMatch.exists)
         XCTAssertTrue(app.staticTexts["Test sensor"].firstMatch.exists)
         addScreenshotAttachment(named: "meal-glucose-source")
+    }
+
+
+    func testHealthImportDuplicate() {
+        navigateToLife()
+        tap("life-meal-import")
+        tap("meal-health-load")
+        XCTAssertTrue(element("meal-health-duplicate").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["Fixture Kitchen"].exists)
+        XCTAssertTrue(app.staticTexts["Fixture Diary"].exists)
+        addScreenshotAttachment(named: "meal-health-import-duplicates")
+
+        tap("meal-health-duplicate")
+        XCTAssertTrue(app.buttons["Import as separate meal"].waitForExistence(timeout: 5))
+        addScreenshotAttachment(named: "meal-health-import-duplicate-review")
+        app.buttons["Cancel"].tap()
+        XCTAssertFalse(app.staticTexts["Already imported"].exists)
+        tap("meal-health-duplicate")
+        XCTAssertTrue(app.buttons["Import as separate meal"].waitForExistence(timeout: 5))
+        app.buttons["Import as separate meal"].tap()
+        XCTAssertTrue(app.staticTexts["Already imported"].waitForExistence(timeout: 5))
+
+        tap("meal-health-duplicate")
+        XCTAssertTrue(app.buttons["Import as separate meal"].waitForExistence(timeout: 5))
+        app.buttons["Import as separate meal"].tap()
+        let imported = NSPredicate(format: "count == 2")
+        let labels = app.staticTexts.matching(NSPredicate(format: "label == %@", "Already imported"))
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: imported, object: labels)], timeout: 5),
+                       .completed)
+        XCTAssertFalse(element("meal-health-duplicate").exists)
+        addScreenshotAttachment(named: "meal-health-imported-both")
+        app.buttons["Done"].tap()
+        let records = app.buttons.matching(identifier: "life-meal-record")
+        XCTAssertTrue(reveal("life-meal-record").label.contains("Fixture Oats"))
+        XCTAssertEqual(records.count, 2)
+        XCTAssertTrue(records.allElementsBoundByIndex.allSatisfy { $0.label.contains("180 kcal") })
+        addScreenshotAttachment(named: "meal-health-import-life-readback")
+    }
+
+    func testHealthExportSuccessful() {
+        addMeal()
+        enterManualFood()
+        tap("meal-item-confirm")
+        let toggle = reveal("meal-editor-health-export")
+        toggle.tap()
+        XCTAssertEqual(toggle.value as? String, "1")
+        addScreenshotAttachment(named: "meal-health-export-option")
+        saveMeal()
+        assertMeal("Synthetic oats", energy: "300 kcal")
+        XCTAssertFalse(element("life-meal-pending").exists)
+        addScreenshotAttachment(named: "meal-health-export-saved")
+    }
+
+    func testHealthExportAndPending() {
+        addMeal()
+        enterManualFood()
+        tap("meal-item-confirm")
+        let toggle = reveal("meal-editor-health-export")
+        toggle.tap()
+        XCTAssertEqual(toggle.value as? String, "1")
+        saveMeal()
+        assertMeal("Synthetic oats", energy: "300 kcal")
+        tap("life-meal-pending")
+        XCTAssertTrue(element("meal-health-sync").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Synthetic oats"].exists)
+        addScreenshotAttachment(named: "meal-health-sync-pending")
+        tap("meal-health-sync")
+        XCTAssertTrue(app.staticTexts["Health sync is incomplete. Check permissions and retry."].waitForExistence(timeout: 5))
+        XCTAssertTrue(element("meal-health-sync").isEnabled)
+        XCTAssertTrue(app.staticTexts["Synthetic oats"].exists)
+        addScreenshotAttachment(named: "meal-health-sync-failed")
+        app.buttons["Done"].tap()
+        XCTAssertTrue(element("life-meal-pending").waitForExistence(timeout: 5))
+        assertMeal("Synthetic oats", energy: "300 kcal")
+    }
+
+    func testAmountUnknownUnitAndMealKind() {
+        addMeal()
+        tap("meal-editor-manual")
+        enter("meal-item-name", "Unknown portion drink")
+        let unknown = reveal("meal-item-unknown")
+        XCTAssertEqual(unknown.value as? String, "1")
+        unknown.tap()
+        XCTAssertEqual(unknown.value as? String, "0")
+        XCTAssertEqual(element("meal-item-amount").value as? String, "100")
+        tap("meal-item-unit")
+        XCTAssertTrue(app.buttons["mL"].waitForExistence(timeout: 5))
+        app.buttons["mL"].tap()
+        XCTAssertTrue(element("meal-item-unit").label.contains("mL")
+                      || (element("meal-item-unit").value as? String)?.contains("mL") == true)
+        unknown.tap()
+        XCTAssertEqual(unknown.value as? String, "1")
+        tap("meal-item-confirm")
+        let kind = reveal("meal-editor-kind")
+        kind.tap()
+        XCTAssertTrue(app.buttons["Lunch"].waitForExistence(timeout: 5))
+        app.buttons["Lunch"].tap()
+        XCTAssertTrue(kind.label.contains("Lunch") || (kind.value as? String)?.contains("Lunch") == true)
+        saveMeal()
+        let row = reveal("life-meal-record")
+        XCTAssertTrue(row.label.contains("Lunch"))
+        XCTAssertTrue(row.label.contains("Unknown portion drink"))
+        row.tap()
+        tap("meal-editor-item")
+        XCTAssertEqual(reveal("meal-item-unknown").value as? String, "1")
+        let unit = reveal("meal-item-unit")
+        XCTAssertTrue(unit.label.contains("mL") || (unit.value as? String)?.contains("mL") == true)
+        addScreenshotAttachment(named: "meal-unknown-portion-readback")
+    }
+
+    func testLabelUnknownBasisRequiresConfirmation() {
+        addMeal()
+        tap("meal-editor-label")
+        tap("meal-capture-fixture")
+        XCTAssertTrue(element("meal-capture-review").waitForExistence(timeout: 5))
+        tap("meal-capture-review")
+        XCTAssertTrue(element("meal-item-name").waitForExistence(timeout: 5))
+        XCTAssertFalse(element("meal-item-confirm").isEnabled)
+        enter("meal-item-amount", "150")
+        enter("meal-item-basis", "150")
+        let basis = reveal("meal-item-confirm-basis")
+        XCTAssertEqual(basis.value as? String, "0")
+        XCTAssertFalse(element("meal-item-confirm").isEnabled)
+        addScreenshotAttachment(named: "meal-label-unknown-reference")
+        basis.tap()
+        XCTAssertEqual(basis.value as? String, "1")
+        XCTAssertTrue(element("meal-item-confirm").isEnabled)
+        tap("meal-item-confirm")
+        saveMeal()
+        assertMeal("Sample yogurt", energy: "120 kcal")
     }
 
     private func waitForLabel(_ element: XCUIElement, containing text: String, timeout: TimeInterval = 5) -> Bool {

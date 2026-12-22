@@ -15,6 +15,7 @@ struct MealEditorSheet: View {
     @State private var confirmDiscard = false
     @State private var errorMessage: String?
     @State private var exportRequested = false
+    @State private var barcodeChoices: [String] = []
     @State private var isSaving = false
     private let original: MealRecord
 
@@ -25,6 +26,9 @@ struct MealEditorSheet: View {
     }
 
     private var isExisting: Bool { !original.items.isEmpty }
+    private var isImported: Bool { record.importedHealthID != nil }
+    private var hasExport: Bool { (try? store.exportJob(for: record.id)) != nil }
+    private var canExport: Bool { record.items.contains { !$0.isEstimated && $0.consumedNutrients.hasKnownValue } }
     private var isDirty: Bool { record != original }
     private var canSave: Bool { record.isValid && record.items.allSatisfy { !$0.isEstimated } && record.consumedAt <= Date.now && !isSaving }
 
@@ -67,6 +71,7 @@ struct MealEditorSheet: View {
                             Button("Remove", role: .destructive) { remove(item.id) }
                         }
                     }
+                    if !isImported {
                     Button("Find food", systemImage: "magnifyingglass") { replacement = nil; barcodeQuery = ""; showSearch = true }
                         .accessibilityIdentifier("meal-editor-search")
                     Button("Manual entry", systemImage: "square.and.pencil") { itemEditor = .manual() }
@@ -77,6 +82,7 @@ struct MealEditorSheet: View {
                         .accessibilityIdentifier("meal-editor-label")
                     Button("Barcode", systemImage: "barcode.viewfinder") { captureMode = .barcode }
                         .accessibilityIdentifier("meal-editor-barcode")
+                    }
                 }
                 Section("Meal time") {
                     Picker("Meal", selection: $record.kind) {
@@ -88,12 +94,15 @@ struct MealEditorSheet: View {
                     DatePicker("Date and time", selection: $record.consumedAt, in: ...Date.now)
                         .accessibilityIdentifier("meal-editor-date")
                 }
+                .disabled(isImported)
                 if record.importedHealthID == nil {
                     Section {
-                        Toggle("Export to Health", isOn: $exportRequested)
-                            .accessibilityIdentifier("meal-editor-health-export")
-                        if (try? store.exportJob(for: record.id)) != nil {
+                        if hasExport {
                             Text("Changes to exported meals are queued for Health sync.").font(.caption).foregroundStyle(.secondary)
+                        } else {
+                            Toggle("Export to Health", isOn: $exportRequested)
+                                .disabled(!canExport)
+                                .accessibilityIdentifier("meal-editor-health-export")
                         }
                     }
                 }
@@ -107,6 +116,8 @@ struct MealEditorSheet: View {
                     }
                 }
             }
+            .disabled(isSaving)
+            .onChange(of: canExport) { _, allowed in if !allowed { exportRequested = false } }
             .navigationTitle(isExisting ? "Edit meal" : "Add meal")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -114,6 +125,7 @@ struct MealEditorSheet: View {
                     Button("Cancel") {
                         if isDirty { confirmDiscard = true } else { dismiss() }
                     }
+                    .disabled(isSaving)
                     .accessibilityIdentifier("meal-editor-cancel")
                 }
                 ToolbarItem(placement: .confirmationAction) {
@@ -129,9 +141,12 @@ struct MealEditorSheet: View {
                 Button("Delete meal", role: .destructive) { delete() }
             }
         }
-        .interactiveDismissDisabled(isDirty)
+        .interactiveDismissDisabled(isDirty || isSaving)
         .sheet(isPresented: $showSearch, onDismiss: {
-            if let pendingItem { itemEditor = pendingItem; self.pendingItem = nil }
+            if let pendingItem {
+                itemEditor = pendingItem; self.pendingItem = nil
+            } else if let replacement { itemEditor = replacement }
+            replacement = nil
         }) {
             MealFoodSearchSheet(store: store, initialQuery: replacement?.name ?? barcodeQuery) { item in
                 if let replacement {
@@ -139,11 +154,9 @@ struct MealEditorSheet: View {
                     item.id = replacement.id
                     if replacement.unit == item.unit { item.quantity = replacement.quantity }
                     item.isEstimated = true
-                    upsert(item)
                     pendingItem = item
                 } else {
                     let newItem = item.newItem()
-                    upsert(newItem)
                     pendingItem = newItem
                 }
             }
@@ -154,6 +167,10 @@ struct MealEditorSheet: View {
             MealItemEditorSheet(item: item, saved: record.items.contains { $0.id == item.id }, store: store,
                                 onSave: upsert, onRemove: { remove(item.id) },
                                 onChooseFood: { replacement = $0; chooseFoodAfterEdit = true })
+        }
+        .confirmationDialog("Choose barcode", isPresented: Binding(get: { !barcodeChoices.isEmpty }, set: { if !$0 { barcodeChoices = [] } })) {
+            ForEach(barcodeChoices, id: \.self) { code in Button(code) { lookupCode(code) } }
+            Button("Cancel", role: .cancel) {}
         }
         .sheet(item: $captureMode, onDismiss: {
             if let pendingResult { self.pendingResult = nil; consumeCapture(pendingResult) }
@@ -179,19 +196,19 @@ struct MealEditorSheet: View {
             let item = MealItem.fromLabel(label)
             itemEditor = item
         case .barcodes(let codes):
-            guard let code = codes.first else { return }
-            Task {
-                do {
-                    let matches = try await FoodCatalogStore.shared.lookup(barcode: code)
-                    if let first = matches.first, matches.count == 1 {
-                        itemEditor = .fromCatalog(first)
-                    } else {
-                        barcodeQuery = code
-                        replacement = nil
-                        showSearch = true
-                    }
-                } catch { errorMessage = String(localized: "Food search is unavailable.") }
-            }
+            if codes.count > 1 { barcodeChoices = codes }
+            else if let code = codes.first { lookupCode(code) }
+        }
+    }
+
+    private func lookupCode(_ code: String) {
+        barcodeChoices = []
+        Task {
+            do {
+                let matches = try await FoodCatalogStore.shared.lookup(barcode: code)
+                if let first = matches.first, matches.count == 1 { itemEditor = .fromCatalog(first) }
+                else { barcodeQuery = code; replacement = nil; showSearch = true }
+            } catch { errorMessage = String(localized: "Food search is unavailable.") }
         }
     }
 
@@ -207,7 +224,7 @@ struct MealEditorSheet: View {
                 try store.queueExport(record.id)
                 do {
                     try await MealHealthService.shared.requestWriteAccess()
-                    try await store.syncPendingExports { job in
+                    try await store.syncPendingExports(ids: [record.id]) { job in
                         try await MealHealthService.shared.sync(previous: job.previous, current: job.target, version: job.version)
                     }
                 } catch { /* The durable pending job is surfaced in Life for retry. */ }
@@ -236,7 +253,7 @@ struct MealItemEditorSheet: View {
     let onSave: (MealItem) -> Void
     let onRemove: () -> Void
     let onChooseFood: (MealItem) -> Void
-    @FocusState private var textFocused: Bool
+    @FocusState private var textFocused: String?
     @State private var isFavorite = false
     @State private var error = false
 
@@ -245,8 +262,10 @@ struct MealItemEditorSheet: View {
             Form {
                 Section("Food") {
                     TextField("Food name", text: $item.name)
-                        .focused($textFocused)
+                        .focused($textFocused, equals: "name")
+                        .disabled(item.hasAbsoluteNutrients == true)
                         .accessibilityIdentifier("meal-item-name")
+                    if item.hasAbsoluteNutrients != true {
                     Button("Choose food from catalog", systemImage: "magnifyingglass") {
                         dismiss()
                         onChooseFood(item)
@@ -257,6 +276,7 @@ struct MealItemEditorSheet: View {
                     }
                     .disabled(!item.isValid)
                     .accessibilityIdentifier("meal-item-favorite")
+                    }
                     Text(verbatim: item.source)
                         .foregroundStyle(.secondary)
                     if let release = item.sourceRelease { Text(verbatim: release).font(.caption).foregroundStyle(.secondary) }
@@ -267,7 +287,7 @@ struct MealItemEditorSheet: View {
                     } else {
                     TextField("Amount", value: $item.quantity, format: .number)
                         .keyboardType(.decimalPad)
-                        .focused($textFocused)
+                        .focused($textFocused, equals: "amount")
                         .accessibilityIdentifier("meal-item-amount")
                     Picker("Unit", selection: $item.unit) {
                         ForEach(MealQuantityUnit.allCases, id: \.self) {
@@ -284,9 +304,15 @@ struct MealItemEditorSheet: View {
                         }
                         .accessibilityIdentifier("meal-item-serving")
                     }
+                    if let package = item.packageAmount, package != item.servingAmount {
+                        Button { item.quantity = package } label: {
+                            Text("Package · \(MealDisplay.value(package)) \(item.unit.symbol)")
+                        }
+                        .accessibilityIdentifier("meal-item-package")
+                    }
                     Toggle("Amount unknown", isOn: Binding(
                         get: { item.quantity == nil },
-                        set: { unknown in item.quantity = unknown ? nil : item.servingAmount ?? item.basisAmount }
+                        set: { unknown in item.quantity = unknown ? nil : item.servingAmount ?? item.packageAmount ?? item.basisAmount }
                     ))
                     .accessibilityIdentifier("meal-item-unknown")
                     if item.isEstimated {
@@ -302,7 +328,7 @@ struct MealItemEditorSheet: View {
                         }
                         TextField("Reference amount", value: $item.basisAmount, format: .number)
                             .keyboardType(.decimalPad)
-                        .focused($textFocused)
+                        .focused($textFocused, equals: "basis")
                             .accessibilityIdentifier("meal-item-basis")
                         nutrientField("Energy (kcal)", value: $item.basisNutrients.energyKcal, id: "energy")
                         nutrientField("Carbohydrates (g)", value: $item.basisNutrients.carbohydratesG, id: "carbs")
@@ -313,8 +339,8 @@ struct MealItemEditorSheet: View {
                         nutrientField("Sodium (mg)", value: $item.basisNutrients.sodiumMG, id: "sodium")
                         nutrientField("Saturated fat (g)", value: $item.basisNutrients.saturatedFatG, id: "saturated")
                     } else {
-                        Text("Per \(MealDisplay.value(item.basisAmount)) \(item.unit.symbol)")
-                            .foregroundStyle(.secondary)
+                        if item.hasAbsoluteNutrients == true { Text("Recorded nutrition").foregroundStyle(.secondary) }
+                        else { Text("Per \(MealDisplay.value(item.basisAmount)) \(item.unit.symbol)").foregroundStyle(.secondary) }
                         LabeledContent("Energy", value: MealDisplay.energy(item.basisNutrients.energyKcal))
                         LabeledContent("Carbohydrates", value: MealDisplay.value(item.basisNutrients.carbohydratesG))
                         LabeledContent("Protein", value: MealDisplay.value(item.basisNutrients.proteinG))
@@ -337,10 +363,11 @@ struct MealItemEditorSheet: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() }.accessibilityIdentifier("meal-item-cancel") }
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
-                    Button("Done") { textFocused = false }.accessibilityIdentifier("meal-item-keyboard-done")
+                    Button("Done") { textFocused = nil }.accessibilityIdentifier("meal-item-keyboard-done")
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Confirm") {
+                        item.name = item.name.trimmingCharacters(in: .whitespacesAndNewlines)
                         item.isEstimated = false
                         onSave(item)
                         dismiss()
@@ -356,7 +383,7 @@ struct MealItemEditorSheet: View {
     private func nutrientField(_ title: LocalizedStringKey, value: Binding<Double?>, id: String) -> some View {
         TextField(title, value: value, format: .number)
             .keyboardType(.decimalPad)
-                        .focused($textFocused)
+                        .focused($textFocused, equals: id)
             .accessibilityIdentifier("meal-item-\(id)")
     }
 }

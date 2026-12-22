@@ -27,7 +27,7 @@ extension MealItem {
                  unit: entry.basisUnit, basisAmount: entry.basisAmount,
                  basisNutrients: entry.nutrients, source: entry.source,
                  sourceID: entry.id, sourceRelease: entry.release,
-                 servingAmount: entry.servingAmount ?? entry.packageAmount,
+                 servingAmount: entry.servingAmount, packageAmount: entry.packageAmount,
                  isEstimated: true)
     }
 
@@ -39,7 +39,9 @@ extension MealItem {
     static func fromLabel(_ label: MealLabelDraft) -> Self {
         MealItem(name: label.productName ?? "", quantity: nil, unit: label.basisUnit ?? .grams,
                  basisAmount: label.basisAmount ?? 100, basisNutrients: label.nutrients,
-                 source: String(localized: "Package label"), isEstimated: true,
+                 source: String(localized: "Package label"),
+                 servingAmount: label.basis == .serving ? label.basisAmount : nil,
+                 packageAmount: label.basis == .package ? label.basisAmount : nil, isEstimated: true,
                  requiresBasisConfirmation: label.basisAmount == nil ? true : nil)
     }
 

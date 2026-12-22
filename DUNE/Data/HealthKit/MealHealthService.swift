@@ -45,9 +45,18 @@ enum MealHealthField: String, CaseIterable, Sendable {
 struct MealHealthService: Sendable {
     static let shared = MealHealthService()
     static let writeTypes = Set<HKSampleType>(MealHealthField.allCases.map(\.type))
-    static let readTypes = Set<HKObjectType>(writeTypes).union([HKQuantityType(.bloodGlucose)])
+    static let readTypes = Set<HKObjectType>(writeTypes)
+    static let glucoseReadTypes: Set<HKObjectType> = [HKQuantityType(.bloodGlucose)]
 
-    private let manager = HealthKitManager.shared
+    private var manager: HealthKitManager { .shared }
+
+#if DEBUG
+    private let fixture: MealHealthFixture?
+
+    init(arguments: [String] = ProcessInfo.processInfo.arguments) {
+        fixture = MealHealthFixture(arguments: arguments)
+    }
+#endif
 
     private func availableStore() async throws -> HKHealthStore {
         guard manager.isAvailable, !ProcessInfo.processInfo.arguments.contains("--uitesting") else {
@@ -58,20 +67,42 @@ struct MealHealthService: Sendable {
 
     /// Only requested by an explicit action, independent of onboarding and workout access.
     func requestReadAccess() async throws {
+#if DEBUG
+        if fixture != nil { return }
+#endif
         try await availableStore().requestAuthorization(toShare: [], read: Self.readTypes)
     }
 
+    func requestGlucoseReadAccess() async throws {
+#if DEBUG
+        if fixture != nil { return }
+#endif
+        try await availableStore().requestAuthorization(toShare: [], read: Self.glucoseReadTypes)
+    }
+
     func requestWriteAccess() async throws {
+#if DEBUG
+        if fixture != nil { return }
+#endif
         try await availableStore().requestAuthorization(toShare: Self.writeTypes, read: [])
     }
 
     func sync(previous: MealRecord?, current: MealRecord?, version: Int64) async throws {
+#if DEBUG
+        if let fixture {
+            try await MealHealthWriter.sync(previous: previous, current: current, version: version, store: fixture)
+            return
+        }
+#endif
         let store = try await availableStore()
         try await MealHealthWriter.sync(previous: previous, current: current, version: version, store: store)
     }
 
     func nutrition(in interval: DateInterval, excludingMealIDs: Set<UUID>) async throws -> [MealHealthFood] {
         guard interval.duration > 0 else { return [] }
+#if DEBUG
+        if let fixture { return fixture.foods(at: interval.start) }
+#endif
         _ = try await availableStore()
         let date = HKQuery.predicateForSamples(withStart: interval.start, end: interval.end, options: .strictStartDate)
         async let foods = manager.execute(HKSampleQueryDescriptor(
@@ -148,6 +179,9 @@ struct MealHealthService: Sendable {
 
     func glucose(in interval: DateInterval) async throws -> [MealGlucoseReading] {
         guard interval.duration > 0 else { return [] }
+#if DEBUG
+        if fixture != nil { return [] }
+#endif
         let store = try await availableStore()
         let type = HKQuantityType(.bloodGlucose)
         let predicate = HKQuery.predicateForSamples(withStart: interval.start, end: interval.end, options: .strictStartDate)
@@ -200,4 +234,43 @@ struct MealHealthService: Sendable {
         )
     }
 }
+
+#if DEBUG
+/// The UI fixture exercises the production export planner with a local sink.
+/// A fixture-only flag must never override normal authorization in a debug app.
+struct MealHealthFixture: MealHealthWriting {
+    private let fail: Bool
+
+    init?(arguments: [String]) {
+        guard arguments.contains("--uitesting"), arguments.contains("--ui-test-meal-health") else { return nil }
+        fail = arguments.contains("--ui-test-meal-health-fail")
+    }
+
+    func foods(at date: Date) -> [MealHealthFood] {
+        let examples = [
+            ("10000000-0000-4000-8000-000000000001", "Fixture Kitchen", "fixture.kitchen"),
+            ("10000000-0000-4000-8000-000000000002", "Fixture Diary", "fixture.diary")
+        ]
+        return examples.compactMap { identifier, name, bundle in
+            guard let id = UUID(uuidString: identifier) else { return nil }
+            let source = MealHealthSource(id: id, name: name, bundleIdentifier: bundle)
+            return MealHealthFood(
+                id: id, name: "Fixture Oats", date: date,
+                nutrients: MealNutrients(energyKcal: 180, carbohydratesG: 30, proteinG: 6, fatG: 4),
+                source: source, samples: [source]
+            )
+        }
+    }
+
+    func allows(_ field: MealHealthField) -> Bool { true }
+
+    func saveFoods(_ foods: [HKCorrelation]) async throws {
+        if fail { throw MealHealthError.unavailable }
+    }
+
+    func deleteOwned(_ type: HKSampleType, syncIDs: [String], before version: Int64) async throws {
+        if fail { throw MealHealthError.unavailable }
+    }
+}
+#endif
 #endif

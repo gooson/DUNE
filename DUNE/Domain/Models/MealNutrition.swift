@@ -73,6 +73,7 @@ struct MealItem: Codable, Equatable, Identifiable, Sendable {
     var sourceID: String? = nil
     var sourceRelease: String? = nil
     var servingAmount: Double? = nil
+    var packageAmount: Double? = nil
     var isEstimated = false
     var hasAbsoluteNutrients: Bool? = nil
     var requiresBasisConfirmation: Bool? = nil
@@ -88,6 +89,7 @@ struct MealItem: Codable, Equatable, Identifiable, Sendable {
             name.count <= 160 && requiresBasisConfirmation != true && basisAmount.isFinite && basisAmount > 0 && basisAmount <= 100_000 &&
             (quantity.map { $0.isFinite && $0 > 0 && $0 <= 100_000 } ?? true) &&
             (servingAmount.map { $0.isFinite && $0 > 0 && $0 <= 100_000 } ?? true) &&
+            (packageAmount.map { $0.isFinite && $0 > 0 && $0 <= 100_000 } ?? true) &&
             basisNutrients.isValid && consumedNutrients.isValid
     }
 
@@ -152,6 +154,7 @@ struct MealExportJob: Codable, Equatable, Identifiable, Sendable {
                 for oldItem in old.items {
                     if let index = combined.items.firstIndex(where: { $0.id == oldItem.id }) {
                         let known = combined.items[index].consumedNutrients.retainingKnown(from: oldItem.consumedNutrients)
+                        combined.items[index].isEstimated = combined.items[index].isEstimated && oldItem.isEstimated
                         combined.items[index].hasAbsoluteNutrients = true
                         combined.items[index].basisNutrients = known
                     } else { combined.items.append(oldItem) }

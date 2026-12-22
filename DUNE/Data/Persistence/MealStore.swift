@@ -33,13 +33,21 @@ final class MealFavoriteEntity {
 
 @Model
 final class MealExportEntity {
+    #Index<MealExportEntity>([\.pending])
     @Attribute(.unique) var id: UUID
     var payload: Data
+    var pending: Bool
 
     init(job: MealExportJob) throws {
         id = job.id
         payload = try JSONEncoder().encode(job)
+        pending = job.pending
     }
+}
+
+private enum MealLocalSchema: VersionedSchema {
+    static let versionIdentifier = Schema.Version(1, 0, 0)
+    static var models: [any PersistentModel.Type] { [MealRecordEntity.self, MealFavoriteEntity.self, MealExportEntity.self] }
 }
 
 enum MealStoreError: Error {
@@ -73,7 +81,7 @@ final class MealStore {
     }
 
     private func open(inMemory: Bool) throws {
-        let schema = Schema([MealRecordEntity.self, MealFavoriteEntity.self, MealExportEntity.self])
+        let schema = Schema(versionedSchema: MealLocalSchema.self)
         let config: ModelConfiguration
         if inMemory {
             config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
@@ -91,6 +99,18 @@ final class MealStore {
         self.container = container
         context = ModelContext(container)
         context?.autosaveEnabled = false
+        isUnavailable = false
+    }
+
+    func retryOpen() throws {
+        guard context == nil else { return }
+        #if DEBUG
+        let inMemory = ProcessInfo.processInfo.arguments.contains("--uitesting")
+        #else
+        let inMemory = false
+        #endif
+        try open(inMemory: inMemory)
+        revision += 1
     }
 
     func records(in interval: DateInterval) throws -> [MealRecord] {
@@ -159,6 +179,7 @@ final class MealStore {
                 var job = try decode(export.payload, as: MealExportJob.self)
                 job.revise(to: record)
                 export.payload = try JSONEncoder().encode(job)
+                export.pending = job.pending
             }
         }
     }
@@ -172,6 +193,7 @@ final class MealStore {
                 var job = try decode(export.payload, as: MealExportJob.self)
                 job.revise(to: nil)
                 export.payload = try JSONEncoder().encode(job)
+                export.pending = job.pending
             }
             context.delete(entity)
         }
@@ -184,8 +206,15 @@ final class MealStore {
 
     func pendingExports() throws -> [MealExportJob] {
         _ = revision
-        return try requiredContext().fetch(FetchDescriptor<MealExportEntity>())
-            .map { try decode($0.payload, as: MealExportJob.self) }.filter(\.pending)
+        return try requiredContext().fetch(FetchDescriptor<MealExportEntity>(predicate: #Predicate { $0.pending }))
+            .map { try decode($0.payload, as: MealExportJob.self) }
+    }
+
+    func hasPendingExports() throws -> Bool {
+        _ = revision
+        var descriptor = FetchDescriptor<MealExportEntity>(predicate: #Predicate { $0.pending })
+        descriptor.fetchLimit = 1
+        return try !requiredContext().fetch(descriptor).isEmpty
     }
 
     func queueExport(_ id: UUID) throws {
@@ -194,37 +223,48 @@ final class MealStore {
         try perform(context) {
             guard let entity = try findRecord(id, in: context) else { throw MealStoreError.missingRecord }
             let record = try decode(entity.payload, as: MealRecord.self)
-            guard record.importedHealthID == nil else { throw MealStoreError.invalidRecord }
+            guard record.importedHealthID == nil, record.items.contains(where: { !$0.isEstimated && $0.consumedNutrients.hasKnownValue }) else { throw MealStoreError.invalidRecord }
             if let export = try findExport(id, in: context) {
                 var job = try decode(export.payload, as: MealExportJob.self)
                 if !job.pending { job.revise(to: record) }
                 export.payload = try JSONEncoder().encode(job)
+                export.pending = job.pending
             } else {
                 context.insert(try MealExportEntity(job: MealExportJob(id: id, target: record, version: 1)))
             }
         }
     }
 
-    func syncPendingExports(using operation: (MealExportJob) async throws -> Void) async throws {
+    func syncPendingExports(ids: Set<UUID>? = nil, using operation: (MealExportJob) async throws -> Void) async throws {
         guard !isExporting else { throw MealStoreError.busy }
         isExporting = true
         defer { isExporting = false }
         let context = try requiredContext()
-        for job in try pendingExports() {
-            try await operation(job)
-            try perform(context) {
-                guard let entity = try findExport(job.id, in: context) else { throw MealStoreError.missingRecord }
-                var current = try decode(entity.payload, as: MealExportJob.self)
-                guard current.version == job.version else { throw MealStoreError.busy }
-                if current.target == nil {
-                    context.delete(entity)
-                } else {
-                    current.previous = current.target
-                    current.pending = false
-                    entity.payload = try JSONEncoder().encode(current)
+        var firstError: Error?
+        for job in try pendingExports() where ids?.contains(job.id) ?? true {
+            try Task.checkCancellation()
+            do {
+                try await operation(job)
+                try perform(context) {
+                    guard let entity = try findExport(job.id, in: context) else { throw MealStoreError.missingRecord }
+                    var current = try decode(entity.payload, as: MealExportJob.self)
+                    guard current.version == job.version else { throw MealStoreError.busy }
+                    if current.target == nil {
+                        context.delete(entity)
+                    } else {
+                        current.previous = current.target
+                        current.pending = false
+                        entity.pending = false
+                        entity.payload = try JSONEncoder().encode(current)
+                    }
                 }
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch {
+                if firstError == nil { firstError = error }
             }
         }
+        if let firstError { throw firstError }
     }
 
     private func requiredContext() throws -> ModelContext {

@@ -19458,6 +19458,23 @@
         }
       }
     },
+    "Choose barcode" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バーコードを選択"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "바코드 선택"
+          }
+        }
+      }
+    },
     "Choose comparison group" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -64475,6 +64492,23 @@
         }
       }
     },
+    "Package · %@ %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "内容量 · %@ %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "총 내용량 · %@ %@"
+          }
+        }
+      }
+    },
     "Package label" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -70943,6 +70977,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록된 밤"
+          }
+        }
+      }
+    },
+    "Recorded nutrition" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録された栄養値"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록된 영양 값"
           }
         }
       }

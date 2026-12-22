@@ -37,7 +37,7 @@ struct MealFoodSearchSheet: View {
                             .foregroundStyle(.secondary)
                             .accessibilityIdentifier("meal-search-empty")
                     }
-                    ForEach(results) { entry in
+                    if !isSearching && !failed { ForEach(results) { entry in
                         Button {
                             onSelection(.fromCatalog(entry))
                             dismiss()
@@ -53,7 +53,7 @@ struct MealFoodSearchSheet: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("meal-search-result")
-                    }
+                    } }
                 }
             }
             .searchable(text: $query, prompt: "Food name or barcode")

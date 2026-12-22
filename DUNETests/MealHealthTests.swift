@@ -52,11 +52,43 @@ struct MealHealthTests {
     @Test("Only dietary components may be shared. Glucose is read-only.")
     func permissions() {
         #expect(MealHealthService.writeTypes.count == 8)
-        #expect(MealHealthService.readTypes.count == 9)
+        #expect(MealHealthService.readTypes == Set<HKObjectType>(MealHealthService.writeTypes))
+        #expect(MealHealthService.glucoseReadTypes == [HKQuantityType(.bloodGlucose)])
         #expect(!MealHealthService.writeTypes.contains(HKQuantityType(.bloodGlucose)))
-        #expect(MealHealthService.readTypes.contains(HKQuantityType(.bloodGlucose)))
+        #expect(!MealHealthService.readTypes.contains(HKQuantityType(.bloodGlucose)))
         #expect(!MealHealthService.readTypes.contains(HKCorrelationType(.food)))
     }
+
+#if DEBUG
+    @Test("UI nutrition fixtures require both flags, preserve identity and still validate export jobs")
+    func isolatedFixture() async throws {
+        #expect(MealHealthFixture(arguments: ["--ui-test-meal-health"]) == nil)
+        #expect(MealHealthFixture(arguments: ["--uitesting"]) == nil)
+        let flags = ["--uitesting", "--ui-test-meal-health"]
+        let service = MealHealthService(arguments: flags)
+        try await service.requestReadAccess()
+        try await service.requestGlucoseReadAccess()
+        try await service.requestWriteAccess()
+        let foods = try await service.nutrition(in: day, excludingMealIDs: [])
+        let again = try await service.nutrition(in: day, excludingMealIDs: [])
+        #expect(foods.map(\.id) == again.map(\.id))
+        try #require(foods.count == 2)
+        #expect(foods[0].id != foods[1].id)
+        #expect(foods[0].resembles(foods[1]))
+        #expect(foods[0].date == day.start)
+        #expect(try await service.glucose(in: day).isEmpty)
+        let meal = record()
+        try await service.sync(previous: nil, current: meal, version: 1)
+        try await service.sync(previous: meal, current: nil, version: 2)
+        await #expect(throws: MealHealthError.invalidRecord) {
+            try await service.sync(previous: nil, current: nil, version: 3)
+        }
+        let failing = MealHealthService(arguments: flags + ["--ui-test-meal-health-fail"])
+        await #expect(throws: MealHealthError.unavailable) {
+            try await failing.sync(previous: nil, current: meal, version: 1)
+        }
+    }
+#endif
 
     @Test("One correlation per confirmed food preserves zero, unknown energy and scaled sodium")
     func confirmedOnly() async throws {

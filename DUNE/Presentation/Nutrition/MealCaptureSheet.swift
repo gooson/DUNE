@@ -52,7 +52,10 @@ struct MealCaptureSheet: View {
         #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments
         self.recognizer = arguments.contains("--uitesting") && arguments.contains("--ui-test-meal-capture")
-            ? MealCaptureFixture(unavailable: arguments.contains("--ui-test-meal-capture-unavailable"))
+            ? MealCaptureFixture(
+                unavailable: arguments.contains("--ui-test-meal-capture-unavailable"),
+                unknownBasis: arguments.contains("--ui-test-meal-capture-unknown-basis")
+            )
             : recognizer
         #else
         self.recognizer = recognizer
@@ -308,6 +311,7 @@ private struct MealCameraPicker: UIViewControllerRepresentable {
 /// invocation is needed to exercise the production review and save controls.
 private struct MealCaptureFixture: MealRecognizing {
     let unavailable: Bool
+    let unknownBasis: Bool
 
     func recognizeFoods(imageData: Data) async throws -> [MealPhotoCandidate] {
         if unavailable { throw MealRecognitionError.unavailable }
@@ -315,7 +319,7 @@ private struct MealCaptureFixture: MealRecognizing {
     }
 
     func recognizeLabel(imageData: Data) async throws -> MealLabelDraft {
-        MealNutritionLabelParser().parse(text: Self.label)
+        MealNutritionLabelParser().parse(text: unknownBasis ? Self.labelWithoutBasis : Self.label)
     }
 
     func recognizeBarcodes(imageData: Data) async throws -> [String] {
@@ -331,6 +335,10 @@ private struct MealCaptureFixture: MealRecognizing {
     Fat 5 g
     """
 
+    private static var labelWithoutBasis: String {
+        label.replacingOccurrences(of: "Serving size 150 g\n", with: "")
+    }
+
     @MainActor
     static func image(for mode: MealCaptureMode) -> Data {
         let image = UIGraphicsImageRenderer(size: CGSize(width: 640, height: 420)).image { context in
@@ -339,7 +347,9 @@ private struct MealCaptureFixture: MealRecognizing {
             let title: String
             switch mode {
             case .food: title = "Synthetic meal photograph"
-            case .label: title = label
+            case .label:
+                title = ProcessInfo.processInfo.arguments.contains("--ui-test-meal-capture-unknown-basis")
+                    ? labelWithoutBasis : label
             case .barcode: title = "Synthetic EAN-13 test\n8801234567893"
             }
             (title as NSString).draw(in: CGRect(x: 32, y: 32, width: 576, height: 356),

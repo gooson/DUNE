@@ -5,6 +5,7 @@ struct LifeMealSection: View {
     @State private var store = MealStore.shared
     @State private var records: [MealRecord] = []
     @State private var failed = false
+    @State private var hasPending = false
     @State private var editor: MealRecord?
     @State private var showImports = false
     @State private var showPending = false
@@ -26,7 +27,9 @@ struct LifeMealSection: View {
             }
             if failed {
                 Text("Meal records are unavailable.").foregroundStyle(.secondary)
-                Button("Retry") { load() }
+                Button("Retry") {
+                    do { try store.retryOpen(); load() } catch { failed = true }
+                }
             } else {
                 VStack(alignment: .leading, spacing: DS.Spacing.md) {
                     MealMacroSummary(summary: MealNutritionSummary(records: records))
@@ -64,7 +67,7 @@ struct LifeMealSection: View {
                 Button("Import meals from Health", systemImage: "heart.text.clipboard") { showImports = true }
                     .font(.subheadline)
                     .accessibilityIdentifier("life-meal-import")
-                if (try? store.pendingExports().isEmpty) == false {
+                if hasPending {
                     Button("Health sync pending", systemImage: "arrow.trianglehead.clockwise.rotate.90") { showPending = true }
                         .font(.subheadline)
                         .accessibilityIdentifier("life-meal-pending")
@@ -92,6 +95,7 @@ struct LifeMealSection: View {
     private func load() {
         do {
             records = try store.records(on: selectedDate)
+            hasPending = try store.hasPendingExports()
             failed = false
         } catch {
             records = []

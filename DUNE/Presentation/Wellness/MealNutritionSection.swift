@@ -66,6 +66,7 @@ struct MealNutritionDetailSheet: View {
     @State private var recordError = false
     @State private var selectedReading: MealGlucoseReading?
     @State private var wantsGlucose = false
+    @State private var glucoseRequest = UUID()
 
     var body: some View {
         NavigationStack {
@@ -204,13 +205,15 @@ struct MealNutritionDetailSheet: View {
     }
 
     private func loadGlucose(requestAccess: Bool) async {
-        guard let interval, !glucoseLoading else { return }
+        guard let interval else { return }
+        let request = UUID()
+        glucoseRequest = request
         glucoseLoading = true
-        defer { glucoseLoading = false }
+        defer { if glucoseRequest == request { glucoseLoading = false } }
         #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments
         if arguments.contains("--uitesting"), arguments.contains("--ui-test-meal-glucose") {
-            measurements = [(8.0, 92.0), (12.0, 118.0)].map { hour, value in
+            measurements = [(1.0, 92.0), (2.0, 118.0)].map { hour, value in
                 let id = UUID()
                 return MealGlucoseReading(id: id, date: interval.start.addingTimeInterval(hour * 3600), value: value,
                                           unit: "mg/dL", source: MealHealthSource(id: id, name: "Synthetic glucose sensor",
@@ -223,14 +226,15 @@ struct MealNutritionDetailSheet: View {
         }
         #endif
         do {
-            if requestAccess { try await MealHealthService.shared.requestReadAccess() }
+            if requestAccess { try await MealHealthService.shared.requestGlucoseReadAccess() }
             wantsGlucose = true
             let readings = try await MealHealthService.shared.glucose(in: interval)
-            guard self.interval == interval else { return }
+            guard self.interval == interval, glucoseRequest == request, !Task.isCancelled else { return }
             measurements = readings
             loadedGlucose = true
             glucoseError = false
         } catch {
+            guard glucoseRequest == request, !Task.isCancelled else { return }
             measurements = []
             glucoseError = true
         }

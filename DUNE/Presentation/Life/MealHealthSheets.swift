@@ -53,9 +53,16 @@ struct MealHealthImportSheet: View {
                 Button("Import as separate meal") { importFood(food) }
                 Button("Cancel", role: .cancel) {}
             } message: { food in
-                Text(verbatim: "\(food.date.formatted(date: .omitted, time: .shortened)) · \(food.source.name) · \(MealDisplay.energy(food.nutrients.energyKcal))")
+                Text(verbatim: comparisonText(food))
             }
         }
+    }
+
+    private func comparisonText(_ food: MealHealthFood) -> String {
+        let newValue = "\(food.date.formatted(date: .omitted, time: .shortened)) · \(food.source.name) · \(MealDisplay.energy(food.nutrients.energyKcal))"
+        let local = localRecords.filter { food.resembles($0) }.map { "\($0.consumedAt.formatted(date: .omitted, time: .shortened)) · DUNE · \(MealDisplay.energy($0.nutrients.energyKcal))" }
+        let external = foods.filter { food.resembles($0) }.map { "\($0.date.formatted(date: .omitted, time: .shortened)) · \($0.source.name) · \(MealDisplay.energy($0.nutrients.energyKcal))" }
+        return ([newValue] + local + external).joined(separator: "\n")
     }
 
     private func isDuplicateCandidate(_ food: MealHealthFood) -> Bool {
