@@ -2,6 +2,8 @@
 
 기준: [기존 운동 리그 시안](game-center-competition-proposal.html), [테마 맵](../theme-map/index.html), [설정 허브](settings-hub/index.html).
 
+[리그 메달 Astra 재디자인 시안](competition-medals-proposal.html)에서 주간 활동과 5K의 공통 원화 및 실제 표시 크기를 검토한다.
+
 | 화면 | 배치·표현 | 동작 및 상태 |
 |---|---|---|
 | T03 Today | 기존 카드 스타일, 리그 메달·제목·현재 주 안내, 하단 참여 행동, 닫기 버튼 | 미참가자의 주 1회 제안. 닫은 주에는 카드가 숨겨짐. 참여하면 현재 주 점수/순위 및 종료 시각. 참여 버튼과 순위 카드에서 Today의 스택에 A25를 푸시하고 뒤로 가면 원래 카드로 복귀한다. 현재 기록 없음/갱신 중 구분. |
