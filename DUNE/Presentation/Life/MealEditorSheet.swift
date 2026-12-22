@@ -342,7 +342,7 @@ struct MealItemEditorSheet: View {
                     }
                     if let package = item.packageAmount, package != item.servingAmount {
                         Button { item.quantity = package } label: {
-                            Text("Package · \(MealDisplay.value(package)) \(item.unit.symbol)")
+                            Text("Listed amount · \(MealDisplay.value(package)) \(item.unit.symbol)")
                         }
                         .accessibilityIdentifier("meal-item-package")
                     }

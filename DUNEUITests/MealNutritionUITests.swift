@@ -4,11 +4,16 @@
 final class MealNutritionUITests: UITestBaseCase {
     override var initialTabSelectionArgument: String? { "life" }
     override var additionalLaunchArguments: [String] {
+        let koreanDark = name.contains("testKoreanDarkMealAndWellness")
         var arguments = [
-            "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+            "-AppleLanguages", koreanDark ? "(ko)" : "(en)",
+            "-AppleLocale", koreanDark ? "ko_KR" : "en_US",
             "-morningBriefingDisabled", "YES",
             "--ui-test-meal-capture", "--ui-test-meal-glucose", "--ui-test-meal-health"
         ]
+        if koreanDark {
+            arguments += ["--ui-test-style", "dark", "--ui-test-theme", "desertWarm"]
+        }
         if name.contains("testCaptureUnavailable") {
             arguments.append("--ui-test-meal-capture-unavailable")
         }
@@ -87,13 +92,13 @@ final class MealNutritionUITests: UITestBaseCase {
     func testManualMealCreateEditDelete() {
         addMeal()
         XCTAssertFalse(element("meal-editor-save").isEnabled)
-        addScreenshotAttachment(named: "meal-life-editor-empty")
+        captureMeal("meal-life-editor-empty")
         enterManualFood()
-        addScreenshotAttachment(named: "meal-life-manual-nutrition")
+        captureMeal("meal-life-manual-nutrition")
         tap("meal-item-confirm")
         saveMeal()
         assertMeal("Synthetic oats", energy: "300 kcal")
-        addScreenshotAttachment(named: "meal-life-saved")
+        captureMeal("meal-life-saved")
 
         tap("life-meal-record")
         tap("meal-editor-item")
@@ -103,7 +108,7 @@ final class MealNutritionUITests: UITestBaseCase {
         tap("meal-item-confirm")
         saveMeal()
         assertMeal("Synthetic oats", energy: "400 kcal")
-        addScreenshotAttachment(named: "meal-life-edited")
+        captureMeal("meal-life-edited")
 
         tap("life-meal-record")
         tap("meal-editor-delete")
@@ -112,7 +117,7 @@ final class MealNutritionUITests: UITestBaseCase {
         confirm?.tap()
         XCTAssertTrue(element("life-meal-empty").waitForExistence(timeout: 5))
         XCTAssertFalse(element("life-meal-record").exists)
-        addScreenshotAttachment(named: "meal-life-deleted")
+        captureMeal("meal-life-deleted")
     }
 
     func testCancelManualMeal() {
@@ -125,7 +130,7 @@ final class MealNutritionUITests: UITestBaseCase {
         app.buttons["Discard"].tap()
         XCTAssertTrue(element("life-meal-empty").waitForExistence(timeout: 5))
         XCTAssertFalse(element("life-meal-record").exists)
-        addScreenshotAttachment(named: "meal-life-discarded")
+        captureMeal("meal-life-discarded")
     }
 
     func testCatalogFoodFavoriteAndRecent() {
@@ -136,7 +141,7 @@ final class MealNutritionUITests: UITestBaseCase {
         search.tap()
         search.typeText("nonsensezz")
         XCTAssertTrue(element("meal-search-empty").waitForExistence(timeout: 8))
-        addScreenshotAttachment(named: "meal-search-empty")
+        captureMeal("meal-search-empty")
         if let clear = app.buttons.matching(NSPredicate(format: "label == %@", "Clear text")).allElementsBoundByIndex.first,
            clear.isHittable {
             clear.tap()
@@ -146,7 +151,7 @@ final class MealNutritionUITests: UITestBaseCase {
         }
         let match = element("meal-search-result")
         XCTAssertTrue(match.waitForExistence(timeout: 30))
-        addScreenshotAttachment(named: "meal-search-catalog")
+        captureMeal("meal-search-catalog")
         match.tap()
         XCTAssertTrue(element("meal-item-name").waitForExistence(timeout: 5))
         let selectedName = element("meal-item-name").value as? String ?? ""
@@ -154,11 +159,11 @@ final class MealNutritionUITests: UITestBaseCase {
         enter("meal-item-amount", "100")
         tap("meal-item-favorite")
         XCTAssertTrue(element("meal-item-favorite").label.contains("Remove favorite"))
-        addScreenshotAttachment(named: "meal-item-catalog-favorite")
+        captureMeal("meal-item-catalog-favorite")
         tap("meal-item-confirm")
         saveMeal()
         assertMeal(selectedName)
-        addScreenshotAttachment(named: "meal-life-catalog-saved")
+        captureMeal("meal-life-catalog-saved")
 
         addMeal()
         tap("meal-editor-search")
@@ -166,7 +171,7 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertTrue(element("meal-search-favorite").label.contains(selectedName))
         XCTAssertTrue(element("meal-search-recent").waitForExistence(timeout: 5))
         XCTAssertTrue(element("meal-search-recent").label.contains(selectedName))
-        addScreenshotAttachment(named: "meal-search-favorite-recents")
+        captureMeal("meal-search-favorite-recents")
         tap("meal-search-favorite")
         XCTAssertTrue(element("meal-item-name").waitForExistence(timeout: 5))
         XCTAssertEqual(element("meal-item-name").value as? String, selectedName)
@@ -194,10 +199,10 @@ final class MealNutritionUITests: UITestBaseCase {
             pack.tap()
             XCTAssertTrue(waitForLabel(pack, containing: "Install", timeout: 60))
         }
-        addScreenshotAttachment(named: "\(attachment)-available")
+        captureMeal("\(attachment)-available")
         pack.tap()
         XCTAssertTrue(waitForLabel(pack, containing: "Remove", timeout: 90))
-        addScreenshotAttachment(named: "\(attachment)-installed")
+        captureMeal("\(attachment)-installed")
         pack.tap()
         XCTAssertTrue(waitForLabel(pack, containing: "Install", timeout: 90))
         XCTAssertTrue(app.buttons["Done"].waitForExistence(timeout: 5))
@@ -211,15 +216,17 @@ final class MealNutritionUITests: UITestBaseCase {
         tap("meal-item-confirm")
         saveMeal()
         navigateToWellness()
-        tap("wellness-meal-summary")
+        let summary = reveal("wellness-meal-summary")
+        captureMeal("meal-wellness-summary")
+        summary.tap()
         XCTAssertTrue(element("meal-nutrition-score-pending").waitForExistence(timeout: 5))
         XCTAssertEqual(element("meal-summary-energy").label, "300")
-        addScreenshotAttachment(named: "meal-wellness-day")
+        captureMeal("meal-wellness-day")
         XCTAssertTrue(waitForLabel(element("meal-nutrition-recorded-days"), containing: "1/1"))
         app.buttons["7 days"].tap()
         XCTAssertTrue(waitForLabel(element("meal-nutrition-recorded-days"), containing: "1/7"))
         XCTAssertEqual(element("meal-summary-energy").label, "300")
-        addScreenshotAttachment(named: "meal-wellness-seven-days")
+        captureMeal("meal-wellness-seven-days")
         app.buttons["Day"].tap()
         XCTAssertTrue(waitForLabel(element("meal-nutrition-recorded-days"), containing: "1/1"))
         XCTAssertTrue(element("meal-nutrition-score-pending").exists)
@@ -233,11 +240,11 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertTrue(element("meal-capture-photo").waitForExistence(timeout: 5))
         tap("meal-capture-camera")
         XCTAssertTrue(element("meal-capture-error").waitForExistence(timeout: 5))
-        addScreenshotAttachment(named: "meal-capture-camera-unavailable")
+        captureMeal("meal-capture-camera-unavailable")
         tap("meal-capture-fixture")
         XCTAssertTrue(element("meal-capture-error").waitForExistence(timeout: 5))
         XCTAssertTrue(element("meal-capture-error").label.contains("unavailable on this device"))
-        addScreenshotAttachment(named: "meal-capture-model-unavailable")
+        captureMeal("meal-capture-model-unavailable")
         tap("meal-capture-return-search")
         XCTAssertTrue(element("meal-editor-search").waitForExistence(timeout: 5))
     }
@@ -246,7 +253,7 @@ final class MealNutritionUITests: UITestBaseCase {
         addMeal()
         tap("meal-editor-photo")
         XCTAssertTrue(element("meal-capture-photo").waitForExistence(timeout: 5))
-        addScreenshotAttachment(named: "meal-capture-source")
+        captureMeal("meal-capture-source")
         tap("meal-capture-photo")
         let cancel = app.buttons.matching(NSPredicate(format: "label == %@", "Cancel")).allElementsBoundByIndex.last
         XCTAssertTrue(cancel?.exists == true)
@@ -264,7 +271,7 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertTrue(element("meal-capture-review").waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Synthetic rice"].exists)
         XCTAssertTrue(app.staticTexts["Amount unknown"].exists)
-        addScreenshotAttachment(named: "meal-photo-candidate-review")
+        captureMeal("meal-photo-candidate-review")
         tap("meal-capture-review")
         XCTAssertTrue(element("meal-editor-item").waitForExistence(timeout: 5))
         XCTAssertFalse(element("meal-editor-save").isEnabled)
@@ -273,13 +280,13 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertEqual(reveal("meal-item-review-evidence").label, "Synthetic grain photo")
         tap("meal-item-review-photo")
         XCTAssertTrue(element("meal-item-review-photo-done").waitForExistence(timeout: 5))
-        addScreenshotAttachment(named: "meal-photo-correction-source")
+        captureMeal("meal-photo-correction-source")
         tap("meal-item-review-photo-done")
         enter("meal-item-amount", "120")
         tap("meal-item-confirm")
         saveMeal()
         assertMeal("Synthetic rice")
-        addScreenshotAttachment(named: "meal-photo-saved-partial")
+        captureMeal("meal-photo-saved-partial")
     }
 
     func testSyntheticNutritionLabelReview() {
@@ -287,24 +294,29 @@ final class MealNutritionUITests: UITestBaseCase {
         tap("meal-editor-label")
         tap("meal-capture-fixture")
         XCTAssertTrue(element("meal-capture-review").waitForExistence(timeout: 5))
-        addScreenshotAttachment(named: "meal-label-photo-review")
+        captureMeal("meal-label-photo-review")
         tap("meal-capture-review")
         XCTAssertTrue(element("meal-item-name").waitForExistence(timeout: 5))
         XCTAssertEqual(element("meal-item-name").value as? String, "Sample yogurt")
         tap("meal-item-review-label-toggle")
         XCTAssertTrue(reveal("meal-item-review-label-text").label.contains("Calories 120 kcal"))
-        addScreenshotAttachment(named: "meal-label-correction-source")
+        captureMeal("meal-label-correction-source")
         tap("meal-item-review-label-toggle")
-        enter("meal-item-amount", "150")
+        tap("meal-item-serving")
+        XCTAssertEqual(reveal("meal-item-amount").value as? String, "150")
+        tap("meal-item-review-photo")
+        XCTAssertTrue(element("meal-item-review-photo-done").waitForExistence(timeout: 5))
+        captureMeal("meal-label-photo-after-serving")
+        tap("meal-item-review-photo-done")
         let confirmBasis = app.switches["meal-item-confirm-basis"].firstMatch
         if confirmBasis.exists && confirmBasis.value as? String == "0" { confirmBasis.tap() }
         _ = reveal("meal-item-energy")
         XCTAssertEqual(element("meal-item-energy").value as? String, "120")
-        addScreenshotAttachment(named: "meal-label-transcription")
+        captureMeal("meal-label-transcription")
         tap("meal-item-confirm")
         saveMeal()
         assertMeal("Sample yogurt", energy: "120 kcal")
-        addScreenshotAttachment(named: "meal-label-saved")
+        captureMeal("meal-label-saved")
     }
 
     func testSyntheticBarcodeUnknownProduct() {
@@ -313,11 +325,11 @@ final class MealNutritionUITests: UITestBaseCase {
         tap("meal-capture-fixture")
         XCTAssertTrue(element("meal-capture-review").waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["8801234567893"].exists)
-        addScreenshotAttachment(named: "meal-barcode-photo-review")
+        captureMeal("meal-barcode-photo-review")
         tap("meal-capture-review")
         XCTAssertTrue(element("meal-search-empty").waitForExistence(timeout: 30))
         XCTAssertEqual(app.searchFields.firstMatch.value as? String, "8801234567893")
-        addScreenshotAttachment(named: "meal-barcode-unregistered")
+        captureMeal("meal-barcode-unregistered")
     }
 
     func testGlucoseFixtureReadback() {
@@ -325,12 +337,12 @@ final class MealNutritionUITests: UITestBaseCase {
         tap("wellness-meal-summary")
         tap("meal-glucose-load")
         XCTAssertTrue(element("meal-glucose-reading").waitForExistence(timeout: 5))
-        addScreenshotAttachment(named: "meal-glucose-measurements")
+        captureMeal("meal-glucose-measurements")
         tap("meal-glucose-reading")
         XCTAssertTrue(app.scrollToElementIfNeeded("meal-glucose-source", maxSwipes: 8))
         XCTAssertTrue(app.staticTexts["Synthetic glucose sensor"].firstMatch.exists)
         XCTAssertTrue(app.staticTexts["Test sensor"].firstMatch.exists)
-        addScreenshotAttachment(named: "meal-glucose-source")
+        captureMeal("meal-glucose-source")
     }
 
 
@@ -341,11 +353,11 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertTrue(element("meal-health-duplicate").waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["Fixture Kitchen"].exists)
         XCTAssertTrue(app.staticTexts["Fixture Diary"].exists)
-        addScreenshotAttachment(named: "meal-health-import-duplicates")
+        captureMeal("meal-health-import-duplicates")
 
         tap("meal-health-duplicate")
         XCTAssertTrue(app.buttons["Import as separate meal"].waitForExistence(timeout: 5))
-        addScreenshotAttachment(named: "meal-health-import-duplicate-review")
+        captureMeal("meal-health-import-duplicate-review")
         app.buttons["Cancel"].tap()
         XCTAssertFalse(app.staticTexts["Already imported"].exists)
         tap("meal-health-duplicate")
@@ -361,13 +373,13 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: imported, object: labels)], timeout: 5),
                        .completed)
         XCTAssertFalse(element("meal-health-duplicate").exists)
-        addScreenshotAttachment(named: "meal-health-imported-both")
+        captureMeal("meal-health-imported-both")
         app.buttons["Done"].tap()
         let records = app.buttons.matching(identifier: "life-meal-record")
         XCTAssertTrue(reveal("life-meal-record").label.contains("Fixture Oats"))
         XCTAssertEqual(records.count, 2)
         XCTAssertTrue(records.allElementsBoundByIndex.allSatisfy { $0.label.contains("180 kcal") })
-        addScreenshotAttachment(named: "meal-health-import-life-readback")
+        captureMeal("meal-health-import-life-readback")
     }
 
     func testHealthExportSuccessful() {
@@ -377,11 +389,11 @@ final class MealNutritionUITests: UITestBaseCase {
         let toggle = reveal("meal-editor-health-export")
         toggle.tap()
         XCTAssertEqual(toggle.value as? String, "1")
-        addScreenshotAttachment(named: "meal-health-export-option")
+        captureMeal("meal-health-export-option")
         saveMeal()
         assertMeal("Synthetic oats", energy: "300 kcal")
         XCTAssertFalse(element("life-meal-pending").exists)
-        addScreenshotAttachment(named: "meal-health-export-saved")
+        captureMeal("meal-health-export-saved")
     }
 
     func testHealthExportAndPending() {
@@ -396,12 +408,12 @@ final class MealNutritionUITests: UITestBaseCase {
         tap("life-meal-pending")
         XCTAssertTrue(element("meal-health-sync").waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Synthetic oats"].exists)
-        addScreenshotAttachment(named: "meal-health-sync-pending")
+        captureMeal("meal-health-sync-pending")
         tap("meal-health-sync")
         XCTAssertTrue(app.staticTexts["Health sync is incomplete. Check permissions and retry."].waitForExistence(timeout: 5))
         XCTAssertTrue(element("meal-health-sync").isEnabled)
         XCTAssertTrue(app.staticTexts["Synthetic oats"].exists)
-        addScreenshotAttachment(named: "meal-health-sync-failed")
+        captureMeal("meal-health-sync-failed")
         app.buttons["Done"].tap()
         XCTAssertTrue(element("life-meal-pending").waitForExistence(timeout: 5))
         assertMeal("Synthetic oats", energy: "300 kcal")
@@ -438,7 +450,7 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertEqual(reveal("meal-item-unknown").value as? String, "1")
         let unit = reveal("meal-item-unit")
         XCTAssertTrue(unit.label.contains("mL") || (unit.value as? String)?.contains("mL") == true)
-        addScreenshotAttachment(named: "meal-unknown-portion-readback")
+        captureMeal("meal-unknown-portion-readback")
     }
 
     func testLabelUnknownBasisRequiresConfirmation() {
@@ -454,13 +466,187 @@ final class MealNutritionUITests: UITestBaseCase {
         let basis = reveal("meal-item-confirm-basis")
         XCTAssertEqual(basis.value as? String, "0")
         XCTAssertFalse(element("meal-item-confirm").isEnabled)
-        addScreenshotAttachment(named: "meal-label-unknown-reference")
+        captureMeal("meal-label-unknown-reference")
         basis.tap()
         XCTAssertEqual(basis.value as? String, "1")
         XCTAssertTrue(element("meal-item-confirm").isEnabled)
         tap("meal-item-confirm")
         saveMeal()
         assertMeal("Sample yogurt", energy: "120 kcal")
+    }
+
+
+    func testFoodSearchCancellationPreservesConfirmedItem() {
+        addMeal()
+        enterManualFood()
+        tap("meal-item-confirm")
+        saveMeal()
+        assertMeal("Synthetic oats", energy: "300 kcal")
+
+        tap("life-meal-record")
+        tap("meal-editor-item")
+        tap("meal-item-catalog")
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        if let clear = app.buttons.matching(NSPredicate(format: "label == %@", "Clear text")).allElementsBoundByIndex.first,
+           clear.isHittable {
+            clear.tap()
+        } else {
+            search.typeKey("a", modifierFlags: .command)
+            search.typeText(XCUIKeyboardKey.delete.rawValue)
+        }
+        let match = element("meal-search-result")
+        XCTAssertTrue(match.waitForExistence(timeout: 30))
+        match.tap()
+        XCTAssertTrue(element("meal-item-name").waitForExistence(timeout: 5))
+        XCTAssertNotEqual(element("meal-item-name").value as? String, "Synthetic oats")
+        captureMeal("meal-replacement-unconfirmed")
+        tap("meal-item-cancel")
+
+        let originalRow = reveal("meal-editor-item")
+        XCTAssertTrue(originalRow.label.contains("Synthetic oats"))
+        XCTAssertTrue(originalRow.label.contains("300 kcal"))
+        XCTAssertEqual(app.buttons.matching(identifier: "meal-editor-item").count, 1)
+        captureMeal("meal-replacement-cancelled")
+        saveMeal()
+        assertMeal("Synthetic oats", energy: "300 kcal")
+    }
+
+    func testCatalogPackageAmountReadback() {
+        addMeal()
+        tap("meal-editor-search")
+        let rice = app.buttons.matching(NSPredicate(format: "identifier == %@ AND label CONTAINS %@",
+                                                    "meal-search-result", "현미밥")).firstMatch
+        XCTAssertTrue(rice.waitForExistence(timeout: 30))
+        rice.tap()
+        XCTAssertTrue(element("meal-item-name").waitForExistence(timeout: 5))
+        XCTAssertEqual(element("meal-item-name").value as? String, "현미밥")
+        tap("meal-item-package")
+        XCTAssertEqual(reveal("meal-item-amount").value as? String, "230")
+        captureMeal("meal-catalog-package-amount")
+        tap("meal-item-confirm")
+        saveMeal()
+        assertMeal("현미밥", energy: "395.6 kcal")
+    }
+
+    func testKnownBarcodeLookupFromSearch() {
+        addMeal()
+        tap("meal-editor-search")
+        tap("meal-search-packs")
+        let pack = reveal("meal-pack-food-us")
+        let originallyInstalled = pack.label.contains("Remove")
+        if !originallyInstalled {
+            pack.tap()
+            XCTAssertTrue(waitForLabel(pack, containing: "Remove", timeout: 90))
+        }
+        app.buttons["Done"].tap()
+        let field = app.searchFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("0852375003021")
+        let match = app.buttons.matching(NSPredicate(format: "identifier == %@ AND label CONTAINS %@",
+                                                     "meal-search-result", "Sinto Gourmet")).firstMatch
+        XCTAssertTrue(match.waitForExistence(timeout: 30))
+        XCTAssertTrue(match.label.contains("USDA FoodData Central"))
+        captureMeal("meal-barcode-registered-lookup")
+        match.tap()
+        XCTAssertTrue(element("meal-item-name").waitForExistence(timeout: 5))
+        let productName = element("meal-item-name").value as? String ?? ""
+        XCTAssertFalse(productName.isEmpty)
+        tap("meal-item-serving")
+        XCTAssertEqual(reveal("meal-item-amount").value as? String, "103")
+        XCTAssertTrue(app.staticTexts["USDA FoodData Central"].exists)
+        captureMeal("meal-barcode-registered-product")
+        tap("meal-item-confirm")
+        saveMeal()
+        assertMeal(productName)
+
+        if !originallyInstalled {
+            addMeal()
+            tap("meal-editor-search")
+            tap("meal-search-packs")
+            let installed = reveal("meal-pack-food-us")
+            XCTAssertTrue(waitForLabel(installed, containing: "Remove", timeout: 5))
+            installed.tap()
+            XCTAssertTrue(waitForLabel(installed, containing: "Install", timeout: 90))
+            app.buttons["Done"].tap()
+            XCTAssertTrue(element("meal-search-packs").waitForExistence(timeout: 5))
+            app.navigationBars.buttons["Cancel"].tap()
+            tap("meal-editor-cancel")
+            assertMeal(productName)
+        }
+    }
+
+    func testRemoveFoodPreservesOtherItems() {
+        addMeal()
+        enterManualFood()
+        tap("meal-item-confirm")
+        tap("meal-editor-manual")
+        enter("meal-item-name", "Temporary food")
+        tap("meal-item-confirm")
+        let temporary = app.buttons.matching(NSPredicate(format: "identifier == %@ AND label CONTAINS %@",
+                                                         "meal-editor-item", "Temporary food")).firstMatch
+        XCTAssertTrue(temporary.waitForExistence(timeout: 5))
+        temporary.tap()
+        tap("meal-item-remove")
+        XCTAssertTrue(temporary.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(reveal("meal-editor-item").label.contains("Synthetic oats"))
+        saveMeal()
+        assertMeal("Synthetic oats", energy: "300 kcal")
+        XCTAssertFalse(reveal("life-meal-record").label.contains("Temporary food"))
+        captureMeal("meal-food-removed")
+    }
+
+
+    func testKoreanDarkMealAndWellness() {
+        navigateToLife()
+        let add = reveal("life-meal-add")
+        XCTAssertTrue(add.label.contains("식사 추가"))
+        XCTAssertTrue(element("life-meal-empty").label.contains("아직 식사 기록이 없어요."))
+        captureMeal("meal-ko-dark-life-root-empty")
+        add.tap()
+        XCTAssertTrue(element("meal-editor-save").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["식사 추가"].exists)
+        captureMeal("meal-ko-dark-editor")
+
+        tap("meal-editor-search")
+        XCTAssertTrue(app.navigationBars["음식 찾기"].waitForExistence(timeout: 5))
+        XCTAssertTrue(element("meal-search-result").waitForExistence(timeout: 30))
+        captureMeal("meal-ko-dark-food-search")
+        app.navigationBars["음식 찾기"].buttons["취소"].tap()
+        XCTAssertTrue(element("meal-editor-manual").waitForExistence(timeout: 5))
+
+        // The Korean catalog above supplies native Korean food names; use
+        // ASCII for deterministic text entry regardless of the simulator IME.
+        enterManualFood()
+        XCTAssertTrue(app.navigationBars["음식과 분량"].exists)
+        captureMeal("meal-ko-dark-food-and-amount")
+        tap("meal-item-confirm")
+        saveMeal()
+        assertMeal("Synthetic oats", energy: "300 kcal")
+        captureMeal("meal-ko-dark-life-root-saved")
+
+        navigateToWellness()
+        let summary = reveal("wellness-meal-summary")
+        XCTAssertTrue(summary.label.contains("오늘 영양"))
+        captureMeal("meal-ko-dark-wellness-root")
+        summary.tap()
+        XCTAssertTrue(element("meal-nutrition-score-pending").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["영양"].exists)
+        XCTAssertEqual(element("meal-nutrition-score-pending").label, "산출 대기")
+        XCTAssertEqual(element("meal-summary-energy").label, "300")
+        captureMeal("meal-ko-dark-wellness-detail")
+        tap("meal-nutrition-done")
+        XCTAssertTrue(element("wellness-meal-summary").waitForExistence(timeout: 5))
+    }
+
+    private func captureMeal(_ name: String) {
+        addScreenshotAttachment(named: name)
+        let hierarchy = XCTAttachment(string: app.debugDescription)
+        hierarchy.name = name + "-ax"
+        hierarchy.lifetime = .keepAlways
+        add(hierarchy)
     }
 
     private func waitForLabel(_ element: XCUIElement, containing text: String, timeout: TimeInterval = 5) -> Bool {

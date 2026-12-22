@@ -25,7 +25,8 @@ extension MealItem {
         MealItem(id: item?.id ?? UUID(), name: entry.name,
                  quantity: item?.unit == entry.basisUnit ? item?.quantity : nil,
                  unit: entry.basisUnit, basisAmount: entry.basisAmount,
-                 basisNutrients: entry.nutrients, source: entry.source,
+                 basisNutrients: entry.nutrients,
+                 source: [entry.source, entry.brand ?? entry.preparation].compactMap { $0 }.joined(separator: " · "),
                  sourceID: entry.id, sourceRelease: entry.release,
                  servingAmount: entry.servingAmount, packageAmount: entry.packageAmount,
                  isEstimated: true)
