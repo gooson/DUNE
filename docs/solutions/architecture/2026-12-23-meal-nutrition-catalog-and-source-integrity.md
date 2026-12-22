@@ -71,6 +71,6 @@ related_solutions:
 
 - iOS 단위 테스트 30개를 통과했다. 전용 iPhone 17 iOS 27.3에서 변경 기능별 UI 경로 22개가 순차적인 실제 실패 수정 및 영향 경로 재검증을 거쳐 통과했다.
 - [실제 캡처 및 테스트 출처](../../design/phone-design-map/actual/meal-nutrition-2026-12-23/index.html)는 각 실행의 기기, 소스 리비전, 테스트 결과 및 AX를 기록한다. 실패 실행의 부분 캡처는 해당 상태로 표시했다.
-- 최종 main 통합 `af0f1c75d` generic iOS 빌드 통과. iPad 전용 UI 실행은 공용 저장소 잠금 대기 480초 타임아웃으로 시작하지 못했다. Duo 접힘·펼침도 같은 실행 잠금이 점유 중이어서 L01·H01·H25·L27–L33의 새 PNG는 없다.
+- 최종 main 통합 `af0f1c75d` generic iOS 빌드 통과. 공용 실행 잠금 해제 후 iPad UI 2/2, Duo 접힘 1/1·펼침 1/1을 통과했다. 펼침은 숫자 키보드의 완료 버튼이 시트 밖에 표시되어 AX frame의 실제 좌표를 터치하도록 테스트를 수정했다. 공식 display 조회에서 실행 전후 LCD·LCD-1 활성 상태 및 실제 화면과 AX를 확인했다. [기기별 대표 화면 범위](../../design/phone-design-map/actual/meal-nutrition-2026-12-23/device-coverage.json)를 보존했다.
 - 합성 OCR, 카탈로그, HealthKit 접근 모델과 실제 iPhone 카메라·HealthKit 사용자 권한 및 혈당 기기 전송 검증은 구분한다.
 - 미해결 P1/P2는 없다. P3는 음식 교체 검색의 초기 검색어와 선택 전 즉시 취소 조합을 별도 검증하는 항목이다. 검색 취소 버튼, 교체 후보 선택 후 취소 및 원본 재조회는 각각 통과했다.
