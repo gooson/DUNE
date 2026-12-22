@@ -1,0 +1,260 @@
+{
+  "schema": "meal-device-coverage-v1",
+  "test_runs": [
+    {
+      "device": "iPad Pro 13-inch (M5) · iPadOS 27.3",
+      "actual_capture_count": 12,
+      "capture_test_status_counts": {
+        "Passed": 12
+      },
+      "screen_ids_with_passing_capture": [
+        "H01",
+        "H25",
+        "L01",
+        "L27",
+        "L28",
+        "L29",
+        "L30"
+      ],
+      "screen_ids_without_passing_capture": [
+        "L31",
+        "L32",
+        "L33"
+      ],
+      "test_selectors": [
+        "MealNutritionUITests/testKoreanDarkMealAndWellness()",
+        "MealNutritionUITests/testSyntheticNutritionLabelReview()"
+      ],
+      "png_container_sizes": [
+        [
+          2064,
+          2752
+        ]
+      ],
+      "ax_attachments": 12
+    },
+    {
+      "device": "iPhone 17 · iOS 27.3",
+      "actual_capture_count": 80,
+      "capture_test_status_counts": {
+        "Passed": 72,
+        "Failed": 8
+      },
+      "screen_ids_with_passing_capture": [
+        "H01",
+        "H25",
+        "L01",
+        "L27",
+        "L28",
+        "L29",
+        "L30",
+        "L31",
+        "L32",
+        "L33"
+      ],
+      "screen_ids_without_passing_capture": [],
+      "test_selectors": [
+        "MealNutritionUITests/testAmountUnknownUnitAndMealKind()",
+        "MealNutritionUITests/testCancelManualMeal()",
+        "MealNutritionUITests/testCaptureEntryAndCancel()",
+        "MealNutritionUITests/testCaptureUnavailableAndCameraFallback()",
+        "MealNutritionUITests/testCatalogFoodFavoriteAndRecent()",
+        "MealNutritionUITests/testCatalogPackageAmountReadback()",
+        "MealNutritionUITests/testFoodSearchCancellationPreservesConfirmedItem()",
+        "MealNutritionUITests/testGlucoseFixtureReadback()",
+        "MealNutritionUITests/testHealthExportAndPending()",
+        "MealNutritionUITests/testHealthExportSuccessful()",
+        "MealNutritionUITests/testHealthImportDuplicate()",
+        "MealNutritionUITests/testKnownBarcodeLookupFromSearch()",
+        "MealNutritionUITests/testKoreanDarkMealAndWellness()",
+        "MealNutritionUITests/testKoreanProductPackInstallRemove()",
+        "MealNutritionUITests/testLabelUnknownBasisRequiresConfirmation()",
+        "MealNutritionUITests/testManualMealCreateEditDelete()",
+        "MealNutritionUITests/testRemoveFoodPreservesOtherItems()",
+        "MealNutritionUITests/testSyntheticBarcodeUnknownProduct()",
+        "MealNutritionUITests/testSyntheticNutritionLabelReview()",
+        "MealNutritionUITests/testSyntheticPhotoCandidateReview()",
+        "MealNutritionUITests/testUSDAPackInstallRemove()",
+        "MealNutritionUITests/testWellnessSummaryDayAndWeek()"
+      ],
+      "png_container_sizes": [
+        [
+          1206,
+          2622
+        ]
+      ],
+      "ax_attachments": 80
+    },
+    {
+      "device": "iPhone Duo · iOS 27.3 · unfolded LCD-1 landscapeRight",
+      "actual_capture_count": 7,
+      "capture_test_status_counts": {
+        "Passed": 7
+      },
+      "screen_ids_with_passing_capture": [
+        "H01",
+        "H25",
+        "L01",
+        "L27",
+        "L28",
+        "L29"
+      ],
+      "screen_ids_without_passing_capture": [
+        "L30",
+        "L31",
+        "L32",
+        "L33"
+      ],
+      "test_selectors": [
+        "MealNutritionUITests/testKoreanDarkMealAndWellness()"
+      ],
+      "png_container_sizes": [
+        [
+          2006,
+          2852
+        ]
+      ],
+      "ax_attachments": 7,
+      "display_before": [
+        {
+          "displayId": 1,
+          "name": "LCD",
+          "active": false,
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "currentOrientation": "rot0",
+          "backlightState": "off"
+        },
+        {
+          "displayId": 3,
+          "name": "LCD-1",
+          "active": true,
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "currentOrientation": "rot90",
+          "backlightState": "activeOn"
+        }
+      ],
+      "display_after": [
+        {
+          "displayId": 1,
+          "name": "LCD",
+          "active": false,
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "currentOrientation": "rot0",
+          "backlightState": "off"
+        },
+        {
+          "displayId": 3,
+          "name": "LCD-1",
+          "active": true,
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "currentOrientation": "rot90",
+          "backlightState": "activeOn"
+        }
+      ],
+      "requested_posture_degrees": 180,
+      "numeric_hinge_angle_measured": false,
+      "ax_viewport": [
+        951,
+        669
+      ]
+    },
+    {
+      "device": "iPhone Duo · iOS 27.3 · folded LCD",
+      "actual_capture_count": 7,
+      "capture_test_status_counts": {
+        "Passed": 7
+      },
+      "screen_ids_with_passing_capture": [
+        "H01",
+        "H25",
+        "L01",
+        "L27",
+        "L28",
+        "L29"
+      ],
+      "screen_ids_without_passing_capture": [
+        "L30",
+        "L31",
+        "L32",
+        "L33"
+      ],
+      "test_selectors": [
+        "MealNutritionUITests/testKoreanDarkMealAndWellness()"
+      ],
+      "png_container_sizes": [
+        [
+          1398,
+          2034
+        ]
+      ],
+      "ax_attachments": 7,
+      "display_before": [
+        {
+          "displayId": 1,
+          "name": "LCD",
+          "active": true,
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "currentOrientation": "rot0",
+          "backlightState": "activeOn"
+        },
+        {
+          "displayId": 3,
+          "name": "LCD-1",
+          "active": false,
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "currentOrientation": "rot90",
+          "backlightState": "activeOn"
+        }
+      ],
+      "display_after": [
+        {
+          "displayId": 1,
+          "name": "LCD",
+          "active": true,
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "currentOrientation": "rot0",
+          "backlightState": "activeOn"
+        },
+        {
+          "displayId": 3,
+          "name": "LCD-1",
+          "active": false,
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "currentOrientation": "rot90",
+          "backlightState": "off"
+        }
+      ],
+      "requested_posture_degrees": 0,
+      "numeric_hinge_angle_measured": false,
+      "ax_viewport": [
+        466,
+        678
+      ]
+    }
+  ],
+  "note": "Dedicated simulated device captures. The current SDK provided active-display readback for Duo, without a numeric hinge-angle readback. The unfolded screenshot is visually landscape and AX viewport is 951×669. Previous iPad lock timeout was recovered."
+}

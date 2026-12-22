@@ -1,0 +1,362 @@
+Optional(Attributes: Application, 0x108ba4c80, pid: 58562, label: '듄'
+Element subtree:
+ →Application, 0x108ba4c80, pid: 58562, label: '듄'
+    Window (Main), 0x108ba4140, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x108ba4280, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x108ba4500, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x108ba4b40, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x108ba4640, {{-466.0, -678.0}, {1398.0, 2034.0}}, identifier: 'PopoverDismissRegion', label: '팝업 닫기'
+          Other, 0x108ba4a00, {{0.0, 0.0}, {466.0, 678.0}}
+            Other, 0x108ba4780, {{0.0, 0.0}, {466.0, 678.0}}
+              Other, 0x108ba48c0, {{0.0, 0.0}, {382.0, 644.0}}
+              Other, 0x108ba43c0, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x108ba4000, {{0.0, 0.0}, {466.0, 678.0}}
+                  Other, 0x108ba7d40, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x108ba7c00, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x108ba7ac0, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x108ba7980, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x108ba7480, {{0.0, 0.0}, {466.0, 678.0}}
+                            Other, 0x108ba7340, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x108ba6d00, {{0.0, 0.0}, {466.0, 678.0}}
+                                Toolbar, 0x108ba6a80, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: '도구 막대'
+                                  Other, 0x108ba6bc0, {{0.0, 0.0}, {466.0, 678.0}}
+                                Other, 0x108ba6300, {{0.0, 0.0}, {466.0, 678.0}}
+                                  Other, 0x108ba6440, {{0.0, 0.0}, {466.0, 678.0}}
+                                    Other, 0x108ba5680, {{0.0, 0.0}, {466.0, 678.0}}
+                                      Other, 0x108ba5040, {{0.0, 0.0}, {466.0, 678.0}}
+                                        Toolbar, 0x108918140, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: '도구 막대'
+                                          Other, 0x108918280, {{0.0, 0.0}, {466.0, 678.0}}
+                                        NavigationBar, 0x108918500, {{0.0, 24.0}, {466.0, 58.0}}, identifier: 'Life'
+                                        Other, 0x108918640, {{0.0, 0.0}, {466.0, 678.0}}
+                                          Other, 0x108918780, {{0.0, 0.0}, {466.0, 678.0}}
+                                            Other, 0x1089188c0, {{0.0, 0.0}, {466.0, 678.0}}
+                                              Other, 0x108918b40, {{0.0, 0.0}, {466.0, 678.0}}
+                                                Image, 0x108918c80, {{-40.7, 0.0}, {547.3, 219.0}}
+                                                Other, 0x108918dc0, {{0.0, 0.0}, {466.0, 219.0}}
+                                                ScrollView, 0x108918f00, {{0.0, 0.0}, {466.0, 678.0}}
+                                                  Other, 0x108919040, {{0.0, -599.0}, {382.0, 2373.3}}
+                                                    Other, 0x108919180, {{16.0, -602.0}, {350.0, 140.0}}, identifier: 'life-hero-progress', label: '라이프 진행 0 / 0'
+                                                      Image, 0x108919400, {{16.0, -602.0}, {350.0, 140.0}}
+                                                      StaticText, 0x108919540, {{32.0, -556.0}, {58.7, 14.3}}, identifier: 'life-hero-heading', label: 'HABITS'
+                                                      StaticText, 0x108919680, {{324.0, -559.0}, {26.0, 18.0}}, label: '오늘'
+                                                      StaticText, 0x108919a40, {{32.0, -529.0}, {113.0, 24.0}}, label: '오늘 일정 없음'
+                                                    StaticText, 0x108919b80, {{16.0, -464.7}, {74.0, 24.0}}, identifier: 'life-journal-heading', label: '빠른 기록'
+                                                    Button, 0x108919cc0, {{310.3, -460.0}, {55.7, 18.0}}, identifier: 'life-journal-pins', label: '고정 편집'
+                                                    StaticText, 0x108919e00, {{16.0, -410.0}, {29.7, 20.3}}, label: '날짜'
+                                                    DatePicker, 0x10891a300, {{243.0, -417.0}, {123.0, 34.3}}, identifier: 'life-journal-date'
+                                                      Button, 0x10891a440, {{243.0, -417.0}, {123.0, 34.3}}, label: '날짜 선택기', value: 2026. 12. 23.
+                                                    Other, 0x10891a580, {{16.0, -370.7}, {350.0, 412.3}}, identifier: 'life-intake-summary'
+                                                      Button, 0x10891a6c0, {{293.3, -358.7}, {56.7, 44.0}}, identifier: 'life-intake-goals', label: '목표·상한'
+                                                      StaticText, 0x10891aa80, {{32.0, -348.7}, {74.0, 24.0}}, label: '수분 섭취'
+                                                      StaticText, 0x10891b5c0, {{32.0, -306.7}, {318.0, 156.0}}, identifier: 'life-intake-water', label: '오늘 마신 물, 아직 물 기록이 없어요'
+                                                        Other, 0x10891b840, {{245.3, -287.7}, {88.4, 114.8}}
+                                                        StaticText, 0x10891b700, {{52.0, -254.8}, {72.7, 18.0}}, label: '오늘 마신 물'
+                                                        StaticText, 0x10891a940, {{52.0, -228.8}, {185.7, 26.3}}, label: '아직 물 기록이 없어요'
+                                                      Button, 0x10891a800, {{32.0, -138.7}, {154.0, 56.0}}, identifier: 'life-intake-water-250', label: '지금 물 250 mL 기록'
+                                                        Image, 0x10891a1c0, {{69.3, -117.7}, {14.3, 14.3}}, identifier: 'plus', label: '추가'
+                                                        StaticText, 0x108919f40, {{89.7, -120.8}, {61.0, 20.3}}, label: '250 mL'
+                                                      Button, 0x10891a080, {{196.0, -138.7}, {154.0, 56.0}}, identifier: 'life-intake-water-500', label: '지금 물 500 mL 기록'
+                                                        Image, 0x1089197c0, {{233.3, -117.7}, {14.3, 14.3}}, identifier: 'plus', label: '추가'
+                                                        StaticText, 0x108919900, {{253.7, -120.8}, {61.0, 20.3}}, label: '500 mL'
+                                                      Button, 0x108918a00, {{32.0, -74.7}, {55.7, 44.0}}, identifier: 'life-intake-add', label: '직접 기록'
+                                                      Button, 0x1089183c0, {{294.3, -74.7}, {55.7, 44.0}}, identifier: 'life-intake-history', label: '기록 보기'
+                                                      StaticText, 0x1057c7340, {{32.0, -13.5}, {129.0, 42.3}}, identifier: 'life-intake-caffeine', label: '카페인, 카페인 섭취 기록 없음'
+                                                        StaticText, 0x1057c70c0, {{34.0, -13.5}, {76.7, 20.3}}, label: '카페인'
+                                                        Image, 0x1057c6f80, {{34.0, -11.7}, {22.3, 17.0}}, identifier: 'cup.and.saucer.fill', label: '채워진 받침 접시 위에 있는 컵'
+                                                        StaticText, 0x1057c7200, {{32.0, 10.8}, {129.0, 18.0}}, label: '카페인 섭취 기록 없음'
+                                                      Button, 0x1057c6d00, {{257.3, -14.3}, {92.7, 44.0}}, identifier: 'life-intake-caffeine-add', label: '카페인 기록'
+                                                    Other, 0x1057c6e40, {{16.0, 53.7}, {350.0, 230.0}}, identifier: 'life-meal-section'
+                                                      Image, 0x1057c6a80, {{18.3, 59.0}, {14.3, 23.7}}, identifier: 'fork.knife', label: '음식'
+                                                      StaticText, 0x1057c66c0, {{18.3, 59.0}, {59.3, 24.7}}, label: '식사'
+                                                      Button, 0x1057c6bc0, {{252.7, 53.7}, {113.3, 34.3}}, identifier: 'life-meal-add', label: '식사 추가'
+                                                        StaticText, 0x1057c6940, {{252.7, 53.7}, {113.3, 34.3}}, label: '식사 추가'
+                                                        Image, 0x1057c6440, {{266.7, 64.0}, {14.0, 14.0}}, identifier: 'plus', label: '추가'
+                                                      StaticText, 0x1057c5540, {{32.0, 116.0}, {34.7, 40.7}}, identifier: 'meal-summary-energy', label: '—'
+                                                      StaticText, 0x1057c5b80, {{70.7, 132.0}, {30.3, 20.3}}, label: 'kcal'
+                                                      StaticText, 0x1057c5e00, {{284.3, 137.0}, {65.7, 14.3}}, label: '기록한 섭취량'
+                                                      StaticText, 0x1057c5cc0, {{32.0, 168.7}, {41.7, 14.3}}, label: '탄수화물'
+                                                      StaticText, 0x1057c6080, {{140.7, 168.7}, {31.3, 14.3}}, label: '단백질'
+                                                      StaticText, 0x1057c5f40, {{249.3, 168.7}, {21.0, 14.3}}, label: '지방'
+                                                      StaticText, 0x1057c61c0, {{32.0, 187.0}, {13.3, 18.0}}, label: '—'
+                                                      StaticText, 0x1057c6580, {{140.7, 187.0}, {13.3, 18.0}}, label: '—'
+                                                      StaticText, 0x1057c6300, {{249.3, 187.0}, {13.3, 18.0}}, label: '—'
+                                                      StaticText, 0x1057c5040, {{32.0, 217.0}, {146.0, 18.0}}, identifier: 'life-meal-empty', label: '아직 식사 기록이 없어요.'
+                                                      Button, 0x1057c5680, {{16.0, 263.0}, {179.3, 20.7}}, identifier: 'life-meal-import', label: '건강 앱에서 식사 가져오기'
+                                                        StaticText, 0x1057c5400, {{16.0, 263.0}, {179.3, 20.7}}, label: '건강 앱에서 식사 가져오기'
+                                                        Image, 0x1057c57c0, {{18.0, 264.3}, {12.3, 18.0}}, identifier: 'heart.text.clipboard', label: '텍스트 클립보드에 있는 하트'
+                                                    StaticText, 0x1057c5900, {{16.0, 295.7}, {215.0, 18.0}}, identifier: 'life-journal-no-pins', label: '자주 기록하는 습관을 고정해 보세요.'
+                                                    Other, 0x1089a30c0, {{16.0, 325.7}, {232.7, 46.3}}, identifier: 'life-journal-auto'
+                                                      StaticText, 0x1089a3e80, {{16.0, 325.7}, {63.0, 20.3}}, label: '자동 기록'
+                                                      StaticText, 0x1089a3200, {{16.0, 354.0}, {232.7, 18.0}}, identifier: 'life-journal-no-workout', label: 'Apple 건강의 운동을 불러올 수 없어요.'
+                                                    StaticText, 0x1089a2e40, {{16.0, 395.1}, {91.3, 24.0}}, identifier: 'life-section-habits', label: '오늘의 실천'
+                                                    Button, 0x1089a2f80, {{298.3, 388.0}, {67.7, 44.0}}, identifier: 'life-past-record-button', label: '지난 기록', Disabled
+                                                      StaticText, 0x1089a2d00, {{298.3, 388.0}, {67.7, 44.0}}, label: '지난 기록', Disabled
+                                                      Image, 0x1089a2bc0, {{298.3, 403.7}, {13.7, 12.3}}, identifier: 'clock.arrow.circlepath', label: '원형 화살표가 있는 시계', Disabled
+                                                    ScrollView, 0x1089a2a80, {{16.0, 448.0}, {350.0, 44.0}}
+                                                      Other, 0x1089a2940, {{16.0, 448.0}, {283.3, 44.0}}
+                                                        Button, 0x1089a2800, {{17.5, 447.5}, {45.0, 45.0}}, identifier: 'life-filter-all', label: '전체', Selected
+                                                        Button, 0x1089a26c0, {{66.0, 448.0}, {52.3, 44.0}}, identifier: 'life-filter-health', label: '신체'
+                                                          Image, 0x1089a2580, {{75.3, 465.0}, {10.7, 10.0}}, identifier: 'heart.fill', label: '좋아요'
+                                                          StaticText, 0x1089a3340, {{89.3, 462.8}, {21.0, 14.3}}, label: '신체'
+                                                        Button, 0x1089a17c0, {{122.3, 448.0}, {51.0, 44.0}}, identifier: 'life-filter-growth', label: '성장'
+                                                          Image, 0x1089a1900, {{131.7, 464.3}, {9.3, 11.7}}, identifier: 'book.closed.fill', label: '닫힌 책, 채워짐'
+                                                          StaticText, 0x1089a1a40, {{144.3, 462.8}, {21.0, 14.3}}, label: '성장'
+                                                        Button, 0x1089a1b80, {{177.3, 448.0}, {51.0, 44.0}}, identifier: 'life-filter-mind', label: '마음'
+                                                          Image, 0x1089a1cc0, {{186.3, 464.0}, {10.0, 12.3}}, identifier: 'sparkles', label: '반짝반짝'
+                                                          StaticText, 0x1089a1e00, {{199.3, 462.8}, {21.0, 14.3}}, label: '마음'
+                                                        Button, 0x1089a1f40, {{232.3, 448.0}, {65.0, 44.0}}, identifier: 'life-filter-life', label: '라이프'
+                                                          Image, 0x1089a2080, {{241.7, 464.3}, {13.0, 11.3}}, identifier: 'house.fill', label: '집'
+                                                          StaticText, 0x1089a21c0, {{258.0, 462.8}, {31.3, 14.3}}, label: '라이프'
+                                                    Other, 0x1089a2300, {{16.0, 508.0}, {155.0, 18.0}}, identifier: 'life-habit-group-today'
+                                                      StaticText, 0x1089a2440, {{16.0, 508.0}, {155.0, 18.0}}, label: '오늘 예정된 습관이 없어요'
+                                                    StaticText, 0x108b7c000, {{5.8, 554.0}, {370.3, 197.0}}, identifier: 'life-workout-summary', label: '이번 주 운동 업적, 0/9 완료, 12월 21일 – 12월 27일, 운동 기록 · 월–일 · DUNE + Apple 건강'
+                                                      StaticText, 0x108b7c140, {{38.3, 575.0}, {162.7, 24.0}}, label: '이번 주 운동 업적'
+                                                      Image, 0x108b7c280, {{38.3, 575.7}, {17.3, 22.3}}, identifier: 'figure.run', label: '달리기'
+                                                      StaticText, 0x108b7c3c0, {{36.0, 607.7}, {114.7, 14.3}}, identifier: 'life-workout-week-period', label: '12월 21일 – 12월 27일'
+                                                      StaticText, 0x108b7c500, {{36.0, 634.2}, {39.7, 71.7}}, label: '0'
+                                                      Image, 0x108b7c640, {{266.0, 630.0}, {80.0, 80.0}}, identifier: 'trophy', label: 'Trophy Cup'
+                                                      StaticText, 0x108b7c780, {{79.7, 670.2}, {25.3, 26.3}}, label: '/ 9'
+                                                      StaticText, 0x108b7c8c0, {{109.0, 679.8}, {21.0, 14.3}}, label: '완료'
+                                                      Other, 0x108b7ca00, {{5.8, 712.0}, {370.3, 24.6}}
+                                                      Other, 0x108b7cb40, {{36.0, 718.0}, {149.0, 13.0}}
+                                                    Button, 0x108b7cc80, {{36.0, 751.0}, {310.0, 65.0}}, identifier: 'life-workout-challenges-toggle', label: '운동 도전, 0/9', value: 펼쳐짐
+                                                      StaticText, 0x108b7cdc0, {{36.0, 774.5}, {55.7, 18.0}}, label: '운동 도전'
+                                                      StaticText, 0x108b7cf00, {{305.7, 776.3}, {19.0, 14.3}}, label: '0/9'
+                                                      Image, 0x108b7d040, {{334.0, 780.3}, {10.7, 6.3}}, identifier: 'chevron.down', label: '아래로 이동'
+                                                    StaticText, 0x108b7d180, {{60.7, 825.3}, {68.7, 18.0}}, identifier: 'life-workout-group-routine', label: '루틴 일관성'
+                                                    StaticText, 0x108b7d2c0, {{327.0, 827.2}, {19.0, 14.3}}, label: '0/2'
+                                                    StaticText, 0x108b7d400, {{36.0, 856.7}, {22.0, 40.7}}, label: '0'
+                                                    StaticText, 0x108b7d540, {{62.0, 877.7}, {10.7, 14.3}}, label: '회'
+                                                    Other, 0x108b7d680, {{37.0, 936.3}, {57.0, 14.3}}, identifier: 'life-workout-metric-weeklyWorkout5', label: '주 5회 운동, 0 / 5'
+                                                      Image, 0x108b7d7c0, {{37.0, 937.7}, {12.0, 12.0}}, identifier: 'circle', label: '원'
+                                                      StaticText, 0x108b7d900, {{52.0, 936.3}, {42.0, 14.3}}, label: '운동 5회'
+                                                    Other, 0x108b7da40, {{111.0, 936.3}, {56.7, 14.3}}, identifier: 'life-workout-metric-weeklyWorkout7', label: '주 7회 운동, 0 / 7'
+                                                      Image, 0x108b7db80, {{111.0, 937.7}, {12.0, 12.0}}, identifier: 'circle', label: '원'
+                                                      StaticText, 0x108b7dcc0, {{126.0, 936.3}, {41.7, 14.3}}, label: '운동 7회'
+                                                    StaticText, 0x108b7de00, {{65.3, 978.7}, {55.7, 18.0}}, identifier: 'life-workout-group-strength', label: '근력 분할'
+                                                    StaticText, 0x108b7df40, {{327.0, 980.5}, {19.0, 14.3}}, label: '0/6'
+                                                    StaticText, 0x108b7e080, {{58.3, 1244.2}, {55.7, 18.0}}, identifier: 'life-workout-group-running', label: '러닝 거리'
+                                                    StaticText, 0x108b7e1c0, {{327.0, 1246.0}, {19.0, 14.3}}, label: '0/1'
+                                                    StaticText, 0x108b7e300, {{36.0, 1275.7}, {310.0, 40.7}}, identifier: 'life-workout-metric-weeklyRunning15km', label: '0, / 15 km, 15 km 남음'
+                                                      StaticText, 0x108b7e440, {{36.0, 1275.7}, {22.0, 40.7}}, label: '0'
+                                                      StaticText, 0x108b7e580, {{62.0, 1296.7}, {42.7, 14.3}}, label: '/ 15 km'
+                                                      StaticText, 0x108b7e6c0, {{286.3, 1296.7}, {59.7, 14.3}}, label: '15 km 남음'
+                                                    StaticText, 0x108b7e800, {{36.0, 1448.7}, {183.0, 13.3}}, identifier: 'life-workout-source', label: '운동 기록 · 월–일 · DUNE + Apple 건강'
+                                                    Other, 0x108b7e940, {{16.0, 1498.0}, {350.0, 168.3}}, identifier: 'seasonal-mission-entry'
+                                                      Button, 0x108b7ea80, {{16.0, 1498.0}, {350.0, 108.0}}, identifier: 'life-seasonal-missions', label: '배지 컬렉션, 배지 0개 · 기념일 0개'
+                                                        Image, 0x108b7ebc0, {{44.0, 1521.7}, {61.0, 61.0}}, label: 'SeasonalMission-new-year'
+                                                        StaticText, 0x108b7ed00, {{136.0, 1530.8}, {77.7, 20.3}}, label: '배지 컬렉션'
+                                                        Image, 0x108b7ee40, {{343.3, 1547.0}, {6.0, 10.3}}, identifier: 'chevron.right', label: '앞으로'
+                                                        StaticText, 0x108b7ef80, {{136.0, 1555.2}, {129.7, 18.0}}, label: '배지 0개 · 기념일 0개'
+                                                      Other, 0x108b7f0c0, {{16.0, 1498.0}, {350.0, 168.3}}
+                                                      Button, 0x108b7f200, {{16.0, 1606.3}, {350.0, 60.0}}, identifier: 'seasonal-mission-active-entry', label: '예정, 새해'
+                                                        StaticText, 0x108b7f340, {{40.0, 1629.2}, {21.0, 14.3}}, label: '예정'
+                                                        StaticText, 0x108b7f480, {{77.0, 1627.3}, {26.0, 18.0}}, label: '새해'
+                                                        Image, 0x108b7f5c0, {{343.3, 1631.3}, {6.0, 10.3}}, identifier: 'chevron.right', label: '앞으로'
+                                                    Button, 0x108b7f700, {{16.0, 1682.3}, {350.0, 76.0}}, identifier: 'life-manage-habits', label: '습관 관리'
+                                                      StaticText, 0x108b7f840, {{32.0, 1698.3}, {318.0, 44.0}}, label: '습관 관리'
+                                                      Image, 0x108b7f980, {{34.0, 1713.0}, {17.7, 15.0}}, identifier: 'slider.horizontal.3', label: '편집'
+                                                      Image, 0x108b7fac0, {{131.0, 1717.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: '앞으로'
+                                                    Other, 0x108b7fc00, {{0.0, 0.0}, {0.0, 0.0}}
+                                                  Other, 0x108b7fd40, {{433.0, 82.0}, {30.0, 537.0}}, label: '수직 스크롤 막대, 4페이지', value: 36%
+                                                    Other, 0x108b7fe80, {{460.0, 221.0}, {3.0, 148.0}}
+                                                  Other, 0x108b90000, {{433.0, 82.0}, {30.0, 537.0}}, label: '수직 스크롤 막대, 4페이지', value: 36%
+                                                    Other, 0x108b90140, {{460.0, 221.0}, {3.0, 148.0}}
+                                                Button, 0x108b90280, {{161.0, 140.0}, {60.0, 24.0}}, identifier: 'wave-refresh-test-trigger', label: 'Trigger Refresh', value: 0
+                                                Other, 0x108b903c0, {{191.0, 334.0}, {0.0, 0.0}}
+                                                Other, 0x108b90500, {{191.0, 334.0}, {0.0, 0.0}}
+                            Other, 0x108b90640, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x108b90780, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x108b908c0, {{0.0, 0.0}, {466.0, 678.0}}
+                  Toolbar, 0x108b90a00, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: '도구 막대'
+                    Other, 0x108b90b40, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x108b90c80, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x108b90dc0, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x108b90f00, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x108b91040, {{394.0, 174.0}, {48.0, 100.0}}
+                              Other, 0x108b91180, {{394.0, 174.0}, {48.0, 48.0}}
+                                Other, 0x108b912c0, {{395.0, 180.0}, {46.0, 36.0}}
+                                  Other, 0x108b91400, {{395.0, 180.0}, {46.0, 36.0}}
+                                    Other, 0x108b91540, {{395.0, 180.0}, {46.0, 36.0}}
+                                      Other, 0x108b91680, {{395.0, 180.0}, {46.0, 36.0}}
+                                        Button, 0x108b917c0, {{395.0, 180.0}, {46.0, 36.0}}, identifier: 'app-tab-toolbar-settings', label: '설정'
+                              Other, 0x108b91900, {{394.0, 226.0}, {48.0, 48.0}}
+                                Other, 0x108b91a40, {{399.0, 232.0}, {38.0, 36.0}}
+                                  Other, 0x108b91b80, {{399.0, 232.0}, {38.0, 36.0}}
+                                    Other, 0x108b91cc0, {{399.0, 232.0}, {38.0, 36.0}}
+                                      Other, 0x108b91e00, {{399.0, 232.0}, {38.0, 36.0}}
+                                        Button, 0x108b91f40, {{405.3, 232.0}, {25.3, 36.0}}, identifier: 'life-toolbar-add', label: '습관 추가'
+                                          Button, 0x108b92080, {{405.3, 232.0}, {25.3, 36.0}}
+                                            Image, 0x108b921c0, {{409.0, 241.0}, {18.0, 18.0}}, identifier: 'plus', label: '추가'
+                        Other, 0x108b92300, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x108b92440, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x108b92580, {{394.0, 442.0}, {48.0, 212.0}}
+                              Other, 0x108b926c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                Other, 0x108b92800, {{394.0, 442.0}, {48.0, 212.0}}
+                                  Other, 0x108b92940, {{394.0, 442.0}, {48.0, 212.0}}
+                                    Other, 0x108b92a80, {{394.0, 442.0}, {48.0, 212.0}}
+                                      Other, 0x108b92bc0, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x108b92d00, {{394.0, 442.0}, {44.0, 58.0}}
+                                        Other, 0x108b92e40, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Button, 0x108b92f80, {{396.0, 444.0}, {44.0, 58.0}}, identifier: 'tab-today', label: 'Today'
+                                            Image, 0x108b930c0, {{405.3, 456.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: '채워진 텍스트 클립보드에 있는 하트'
+                                          Button, 0x108b93200, {{396.0, 494.0}, {44.0, 58.0}}, identifier: 'tab-activity', label: 'Activity'
+                                            Image, 0x108b93340, {{406.3, 507.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: '불꽃'
+                                          Button, 0x108b93480, {{396.0, 544.0}, {44.0, 58.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                                            Image, 0x108b935c0, {{403.7, 560.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: '나뭇잎'
+                                          Button, 0x108b93700, {{396.0, 594.0}, {44.0, 58.0}}, identifier: 'tab-life', label: 'Life', Selected
+                                            Image, 0x108b93840, {{402.0, 609.3}, {32.0, 27.3}}, identifier: 'checklist', label: '체크 표시가 있는 체크리스트'
+                                        Other, 0x108b93980, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x108b93ac0, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Other, 0x108b93c00, {{394.0, 442.0}, {48.0, 212.0}}
+                                            Other, 0x108b93d40, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x108b93e80, {{394.0, 442.0}, {48.0, 212.0}}
+                                                Other, 0x108b98000, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x108b98140, {{396.0, 594.0}, {44.0, 58.0}}
+                                          Other, 0x108b98280, {{396.0, 594.0}, {44.0, 58.0}}
+                                            Other, 0x108b983c0, {{396.0, 594.0}, {44.0, 58.0}}
+                                            Other, 0x108b98500, {{396.0, 594.0}, {44.0, 58.0}}
+                                              Other, 0x108b98640, {{396.0, 594.0}, {44.0, 58.0}}
+                                                Other, 0x108b98780, {{396.0, 594.0}, {44.0, 58.0}}
+                                                  Other, 0x108b988c0, {{396.0, 594.0}, {44.0, 58.0}}
+                                                Other, 0x108b98a00, {{396.0, 594.0}, {44.0, 58.0}}
+                                              Other, 0x108b98b40, {{396.0, 594.0}, {44.0, 58.0}}
+              Other, 0x108b98c80, {{191.0, 322.0}, {0.0, 0.0}}
+      Other, 0x108b98dc0, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x108b98f00, {{-466.0, -678.0}, {1398.0, 2034.0}}, identifier: 'PopoverDismissRegion', label: '팝업 닫기'
+        Other, 0x108b99040, {{8.0, 8.0}, {450.0, 670.0}}
+          Other, 0x108b99180, {{8.0, 8.0}, {450.0, 670.0}}
+            Other, 0x108b992c0, {{8.0, 8.0}, {450.0, 670.0}}
+              Other, 0x108b99400, {{8.0, 8.0}, {450.0, 670.0}}
+                Other, 0x108b99540, {{8.0, 8.0}, {450.0, 670.0}}
+                  Toolbar, 0x108b99680, {{8.0, 8.0}, {450.0, 670.0}}, identifier: 'Toolbar', label: '도구 막대'
+                    Other, 0x108b997c0, {{8.0, 8.0}, {450.0, 670.0}}
+                  NavigationBar, 0x108b99900, {{8.0, 24.0}, {450.0, 58.0}}, identifier: '식사 추가'
+                    Other, 0x108b99a40, {{28.0, 30.0}, {53.7, 36.0}}
+                      Other, 0x108b99b80, {{28.0, 30.0}, {53.7, 36.0}}
+                        Button, 0x108b99cc0, {{28.0, 30.0}, {53.7, 36.0}}, identifier: 'meal-editor-cancel', label: '취소'
+                    StaticText, 0x108b99e00, {{97.7, 37.7}, {63.0, 20.7}}, label: '식사 추가'
+                    Other, 0x108b99f40, {{324.3, 30.0}, {53.7, 36.0}}
+                      Other, 0x108b9a080, {{324.3, 30.0}, {53.7, 36.0}}
+                        Button, 0x108b9a1c0, {{324.3, 30.0}, {53.7, 36.0}}, identifier: 'meal-editor-save', label: '저장', Disabled
+                  Other, 0x108b9a300, {{8.0, 8.0}, {450.0, 670.0}}
+                    Other, 0x108b9a440, {{8.0, 8.0}, {450.0, 670.0}}
+                      Other, 0x108b9a580, {{8.0, 8.0}, {450.0, 670.0}}
+                        Other, 0x108b9a6c0, {{8.0, 8.0}, {450.0, 670.0}}
+                          Image, 0x108b9a800, {{8.0, -16.0}, {450.0, 694.0}}
+                          CollectionView, 0x108b9a940, {{8.0, 8.0}, {450.0, 670.0}}
+                            Other, 0x108b9aa80, {{-8.0, -1258.0}, {542.0, 1476.7}}
+                            Other, 0x108b9abc0, {{8.0, 8.0}, {450.0, 670.0}}
+                              Other, 0x108b9ad00, {{8.0, 8.0}, {450.0, 114.0}}
+                            Other, 0x108b9ae40, {{8.0, 8.0}, {450.0, 670.0}}
+                            Cell, 0x108b9af80, {{24.0, 82.0}, {358.0, 119.0}}
+                              Other, 0x108b9b0c0, {{24.0, 82.0}, {358.0, 119.0}}
+                                Other, 0x108b9b200, {{24.0, 82.0}, {358.0, 119.0}}
+                              Other, 0x108b9b340, {{24.0, 82.0}, {358.0, 119.0}}
+                                Other, 0x108b9b480, {{24.0, 82.0}, {358.0, 119.0}}
+                                  Other, 0x108b9b5c0, {{24.0, 82.0}, {358.0, 119.0}}
+                                    StaticText, 0x108b9b700, {{44.0, 97.0}, {34.7, 40.7}}, identifier: 'meal-summary-energy', label: '—'
+                                    StaticText, 0x108b9b840, {{82.7, 113.0}, {30.3, 20.3}}, label: 'kcal'
+                                    StaticText, 0x108b9b980, {{296.3, 118.0}, {65.7, 14.3}}, label: '기록한 섭취량'
+                                    StaticText, 0x108b9bac0, {{44.0, 149.7}, {41.7, 14.3}}, label: '탄수화물'
+                                    StaticText, 0x108b9bc00, {{152.7, 149.7}, {31.3, 14.3}}, label: '단백질'
+                                    StaticText, 0x108b9bd40, {{261.3, 149.7}, {21.0, 14.3}}, label: '지방'
+                                    StaticText, 0x108b9be80, {{44.0, 168.0}, {13.3, 18.0}}, label: '—'
+                                    StaticText, 0x10bed0000, {{152.7, 168.0}, {13.3, 18.0}}, label: '—'
+                                    StaticText, 0x10bed0140, {{261.3, 168.0}, {13.3, 18.0}}, label: '—'
+                            Other, 0x10bed0280, {{-8.0, 218.7}, {542.0, 319.7}}
+                            Cell, 0x10bed03c0, {{24.0, 218.7}, {358.0, 40.3}}
+                              Other, 0x10bed0500, {{24.0, 218.7}, {358.0, 40.3}}
+                              Other, 0x10bed0640, {{24.0, 218.7}, {358.0, 40.3}}
+                                Other, 0x10bed0780, {{24.0, 218.7}, {358.0, 40.3}}
+                                  Other, 0x10bed08c0, {{24.0, 218.7}, {358.0, 40.3}}
+                                    StaticText, 0x10bed0a00, {{24.0, 218.7}, {358.0, 40.3}}, label: '음식'
+                            Cell, 0x10bed0b40, {{24.0, 259.0}, {358.0, 52.3}}
+                              Other, 0x10bed0c80, {{24.0, 259.0}, {358.0, 52.3}}
+                                Other, 0x10bed0dc0, {{24.0, 259.0}, {358.0, 52.3}}
+                              Other, 0x10bed0f00, {{24.0, 259.0}, {358.0, 52.3}}
+                                Other, 0x10bed1040, {{24.0, 259.0}, {358.0, 52.3}}
+                                  Other, 0x10bed1180, {{24.0, 259.0}, {358.0, 52.3}}
+                                    Button, 0x10bed12c0, {{24.0, 259.0}, {358.0, 52.3}}, identifier: 'meal-editor-search', label: '음식 찾기'
+                                      Image, 0x10bed1400, {{45.7, 274.7}, {21.0, 21.0}}, identifier: 'magnifyingglass', label: '검색'
+                                      StaticText, 0x10bed1540, {{45.7, 274.7}, {101.7, 21.0}}, label: '음식 찾기'
+                            Cell, 0x10bed1680, {{24.0, 311.3}, {358.0, 52.3}}
+                              Other, 0x10bed17c0, {{24.0, 311.3}, {358.0, 52.3}}
+                                Other, 0x10bed1900, {{24.0, 311.3}, {358.0, 52.3}}
+                              Other, 0x10bed1a40, {{24.0, 311.3}, {358.0, 52.3}}
+                                Other, 0x10bed1b80, {{24.0, 311.3}, {358.0, 52.3}}
+                                  Other, 0x10bed1cc0, {{24.0, 311.3}, {358.0, 52.3}}
+                                    Button, 0x10bed1e00, {{24.0, 311.3}, {358.0, 52.3}}, identifier: 'meal-editor-manual', label: '직접 기록'
+                                      Image, 0x10bed1f40, {{46.7, 326.3}, {22.7, 22.7}}, identifier: 'square.and.pencil', label: '작성'
+                                      StaticText, 0x10bed2080, {{46.7, 326.3}, {100.7, 22.7}}, label: '직접 기록'
+                            Other, 0x10bed21c0, {{84.0, 310.3}, {278.0, 1.0}}
+                            Cell, 0x10bed2300, {{24.0, 363.7}, {358.0, 52.3}}
+                              Other, 0x10bed2440, {{24.0, 363.7}, {358.0, 52.3}}
+                                Other, 0x10bed2580, {{24.0, 363.7}, {358.0, 52.3}}
+                              Other, 0x10bed26c0, {{24.0, 363.7}, {358.0, 52.3}}
+                                Other, 0x10bed2800, {{24.0, 363.7}, {358.0, 52.3}}
+                                  Other, 0x10bed2940, {{24.0, 363.7}, {358.0, 52.3}}
+                                    Button, 0x10bed2a80, {{24.0, 363.7}, {358.0, 52.3}}, identifier: 'meal-editor-photo', label: '식사 사진'
+                                      StaticText, 0x10bed2bc0, {{43.0, 379.7}, {104.3, 20.3}}, label: '식사 사진'
+                                      Image, 0x10bed2d00, {{43.0, 379.7}, {26.3, 20.3}}, identifier: 'camera', label: '카메라'
+                            Other, 0x10bed2e40, {{84.0, 362.7}, {278.0, 1.0}}
+                            Cell, 0x10bed2f80, {{24.0, 416.0}, {358.0, 52.3}}
+                              Other, 0x10bed30c0, {{24.0, 416.0}, {358.0, 52.3}}
+                                Other, 0x10bed3200, {{24.0, 416.0}, {358.0, 52.3}}
+                              Other, 0x10bed3340, {{24.0, 416.0}, {358.0, 52.3}}
+                                Other, 0x10bed3480, {{24.0, 416.0}, {358.0, 52.3}}
+                                  Other, 0x10bed35c0, {{24.0, 416.0}, {358.0, 52.3}}
+                                    Button, 0x10bed3700, {{24.0, 416.0}, {358.0, 52.3}}, identifier: 'meal-editor-label', label: '영양표'
+                                      Image, 0x10bed3840, {{45.7, 431.7}, {21.0, 21.0}}, identifier: 'text.viewfinder', label: '뷰파인더 안에 있는 텍스트'
+                                      StaticText, 0x10bed3980, {{45.7, 431.7}, {82.7, 21.0}}, label: '영양표'
+                            Other, 0x10bed3ac0, {{84.0, 415.0}, {278.0, 1.0}}
+                            Cell, 0x10bed3c00, {{24.0, 468.3}, {358.0, 52.3}}
+                              Other, 0x10bed3d40, {{24.0, 468.3}, {358.0, 52.3}}
+                                Other, 0x10bed3e80, {{24.0, 468.3}, {358.0, 52.3}}
+                              Other, 0x10bed4000, {{24.0, 468.3}, {358.0, 52.3}}
+                                Other, 0x10bed4140, {{24.0, 468.3}, {358.0, 52.3}}
+                                  Other, 0x10bed4280, {{24.0, 468.3}, {358.0, 52.3}}
+                                    Button, 0x10bed43c0, {{24.0, 468.3}, {358.0, 52.3}}, identifier: 'meal-editor-barcode', label: '바코드'
+                                      Image, 0x10bed4500, {{45.7, 484.0}, {21.0, 21.0}}, identifier: 'barcode.viewfinder', label: '바코드 스캔'
+                                      StaticText, 0x10bed4640, {{45.7, 484.0}, {82.7, 21.0}}, label: '바코드'
+                            Other, 0x10bed4780, {{84.0, 467.3}, {278.0, 1.0}}
+                            Other, 0x10bed48c0, {{-8.0, 538.0}, {542.0, 201.3}}
+                            Cell, 0x10bed4a00, {{24.0, 538.0}, {358.0, 40.3}}
+                              Other, 0x10bed4b40, {{24.0, 538.0}, {358.0, 40.3}}
+                              Other, 0x10bed4c80, {{24.0, 538.0}, {358.0, 40.3}}
+                                Other, 0x10bed4dc0, {{24.0, 538.0}, {358.0, 40.3}}
+                                  Other, 0x10bed4f00, {{24.0, 538.0}, {358.0, 40.3}}
+                                    StaticText, 0x10bed5040, {{24.0, 538.0}, {358.0, 40.3}}, label: '식사 시각'
+                            Cell, 0x10bed5180, {{24.0, 578.3}, {358.0, 52.3}}
+                              Other, 0x10bed52c0, {{24.0, 578.3}, {358.0, 52.3}}
+                                Other, 0x10bed5400, {{24.0, 578.3}, {358.0, 52.3}}
+                              Other, 0x10bed5540, {{24.0, 578.3}, {358.0, 52.3}}
+                                Other, 0x10bed5680, {{24.0, 578.3}, {358.0, 52.3}}
+                                  Other, 0x10bed57c0, {{24.0, 578.3}, {358.0, 52.3}}
+                                    Button, 0x10bed5900, {{44.0, 587.3}, {318.0, 34.3}}, identifier: 'meal-editor-kind', label: '식사, 아침'
+                                      StaticText, 0x10bed5a40, {{316.0, 594.3}, {29.7, 20.3}}, label: '아침'
+                                    StaticText, 0x10bed5b80, {{44.0, 594.3}, {29.7, 20.3}}, label: '식사'
+                            Cell, 0x10bed5cc0, {{24.0, 630.7}, {358.0, 91.0}}
+                              Other, 0x10bed5e00, {{24.0, 630.7}, {358.0, 91.0}}
+                                Other, 0x10bed5f40, {{24.0, 630.7}, {358.0, 91.0}}
+                              Other, 0x10bed6080, {{24.0, 630.7}, {358.0, 91.0}}
+                                Other, 0x10bed61c0, {{24.0, 630.7}, {358.0, 91.0}}
+                                  Other, 0x10bed6300, {{24.0, 630.7}, {358.0, 91.0}}
+                                    StaticText, 0x10bed6440, {{44.0, 645.8}, {111.7, 20.3}}, label: '섭취 날짜와 시각'
+                                    DatePicker, 0x10bed6580, {{44.0, 670.3}, {220.3, 36.3}}, identifier: 'meal-editor-date'
+                                      Button, 0x10bed66c0, {{44.0, 670.3}, {220.3, 36.3}}, label: '날짜 및 시간 선택기', value: 오전 5:09, 2026. 12....
+                                        Button, 0x10bed6800, {{44.0, 670.3}, {123.0, 36.3}}, label: '2026. 12. 23.'
+                                        Button, 0x10bed6940, {{171.0, 670.3}, {93.3, 36.3}}, label: '오전 5:09'
+                            Other, 0x10bed6a80, {{44.0, 629.7}, {318.0, 1.0}}
+                            Other, 0x10bed6bc0, {{349.0, 82.0}, {30.0, 570.0}}, label: '수직 스크롤 막대, 2페이지', value: 0%
+                              Other, 0x10bed6d00, {{376.0, 625.0}, {3.0, 7.0}}
+                            Other, 0x10bed6e40, {{349.0, 82.0}, {30.0, 570.0}}, label: '수직 스크롤 막대, 2페이지', value: 0%
+                              Other, 0x10bed6f80, {{376.0, 625.0}, {3.0, 7.0}}
+Path to element:
+ →Application, 0x108ba4c80, pid: 58562, label: '듄'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10bed70c0, pid: 58562, label: '듄'
+  }
+)

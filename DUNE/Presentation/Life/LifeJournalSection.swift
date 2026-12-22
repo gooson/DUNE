@@ -74,6 +74,7 @@ struct LifeJournalSection: View {
                 .accessibilityIdentifier("life-journal-date")
 
             LifeIntakeSection(selectedDate: $selectedDate)
+            LifeMealSection(selectedDate: $selectedDate)
 
             if pinnedHabits.isEmpty {
                 Text("Pin a habit to record it here.")

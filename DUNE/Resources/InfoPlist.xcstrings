@@ -262,19 +262,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DUNE uses the camera to capture posture assessment photos and scan body composition reports."
+            "value" : "DUNE uses the camera to capture posture assessment photos, scan body composition reports, and recognize meals, food labels, and barcodes."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DUNEは姿勢評価の写真撮影と体組成の結果用紙のスキャンにカメラを使用します。"
+            "value" : "DUNEは姿勢評価の写真撮影、体組成の結果用紙、食事写真、栄養成分表示、バーコードの読み取りにカメラを使用します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DUNE는 자세 평가 사진을 촬영하고 신체 구성 결과지를 스캔하기 위해 카메라를 사용합니다."
+            "value" : "DUNE는 자세 평가 사진을 촬영하고 신체 구성 결과지, 식사 사진, 영양표와 바코드를 읽기 위해 카메라를 사용합니다."
           }
         }
       }
@@ -285,19 +285,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DUNE needs access to your health data to calculate condition scores, track your fitness progress, and calculate optional competition scores."
+            "value" : "DUNE needs access to your health data to calculate condition scores, track your fitness progress, calculate optional competition scores, and display nutrition and blood glucose records."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DUNEはコンディションスコアの計算、運動の進捗確認、任意参加の競技スコアの計算にヘルスケアデータへのアクセスを使用します。"
+            "value" : "DUNEはコンディションスコアの計算、運動の進捗確認、任意参加の競技スコアの計算、栄養と血糖値の記録表示にヘルスケアデータを使用します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DUNE은 컨디션 점수 계산, 운동 기록 확인, 선택한 운동 리그 점수 계산을 위해 건강 데이터 접근 권한이 필요합니다."
+            "value" : "DUNE은 컨디션 점수 계산, 운동 기록 확인, 선택한 운동 리그 점수 계산과 영양 및 혈당 기록 표시를 위해 건강 데이터 접근 권한이 필요합니다."
           }
         }
       }
@@ -308,7 +308,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DUNE may write workout and body composition data to Health."
+            "value" : "DUNE may write workout, body composition, and confirmed nutrition data to Health."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DUNEはワークアウト、体組成、確認済みの栄養データをヘルスケアに保存できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DUNE은 운동, 신체 구성, 확인한 영양 기록을 건강 앱에 저장할 수 있습니다."
           }
         }
       }

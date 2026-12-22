@@ -145,6 +145,8 @@ struct WellnessView: View {
                             measurementCoverageLink
                         }
 
+                        MealNutritionSection()
+
                         if let bodyAgeResearch {
                             bodyAgeLink(bodyAgeResearch)
                         }

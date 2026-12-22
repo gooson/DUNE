@@ -1,0 +1,204 @@
+Optional(Attributes: Application, 0x10bad5400, pid: 31702, label: '듄'
+Element subtree:
+ →Application, 0x10bad5400, pid: 31702, label: '듄'
+    Window (Main), 0x10bad5540, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10bad4000, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10bad4140, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10bad4280, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10bad43c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10bad52c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10bad5180, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10bad5040, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10bad4f00, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10bad4dc0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10bad4c80, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x10bad4b40, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10bad4a00, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x10bad48c0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Wellness'
+                              StaticText, 0x10bad4780, {{16.0, 73.7}, {71.3, 20.7}}, label: 'Wellness'
+                              Other, 0x10bad4640, {{211.7, 66.0}, {58.0, 36.0}}
+                                Other, 0x10bad4500, {{211.7, 66.0}, {58.0, 36.0}}
+                                  Button, 0x10bad7700, {{211.7, 66.0}, {58.0, 36.0}}, identifier: 'app-tab-toolbar-settings', label: '설정'
+                              Button, 0x10bad6080, {{285.7, 66.0}, {42.7, 36.0}}, identifier: 'wellness-compare-metrics', label: '지표 비교', Disabled
+                              Other, 0x10bad61c0, {{344.3, 66.0}, {37.7, 36.0}}
+                                Other, 0x10bad6300, {{344.3, 66.0}, {37.7, 36.0}}
+                                  Button, 0x10bad6440, {{344.3, 66.0}, {37.7, 36.0}}, identifier: 'wellness-toolbar-add', label: '기록 추가'
+                                    Button, 0x10bad7980, {{344.3, 66.0}, {37.7, 36.0}}
+                                      Image, 0x10bad6800, {{354.0, 75.0}, {18.0, 18.0}}, identifier: 'plus', label: '추가'
+                            Other, 0x10bad7d40, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10bad7480, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x10bad7200, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x10bad7c00, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Image, 0x10bad7e80, {{-35.3, 0.0}, {472.7, 189.0}}
+                                    Other, 0x10bad70c0, {{0.0, 0.0}, {402.0, 189.0}}
+                                    ScrollView, 0x10bad6f80, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x10bad6940, {{0.0, -513.0}, {402.0, 2384.3}}
+                                        Image, 0x10bad6e40, {{29.7, -475.7}, {17.7, 16.0}}, identifier: 'exclamationmark.triangle.fill', label: '경고'
+                                        StaticText, 0x10bad6d00, {{57.0, -474.8}, {249.0, 14.3}}, label: '일부 데이터를 불러올 수 없습니다 (4개 소스 중 4개)'
+                                        Button, 0x10bad6bc0, {{342.7, -475.0}, {31.3, 14.7}}, label: '재시도'
+                                        Image, 0x10bad6a80, {{175.7, -390.0}, {50.7, 43.7}}, identifier: 'leaf.fill', label: '나뭇잎'
+                                        StaticText, 0x10bad66c0, {{127.2, -318.0}, {147.7, 24.0}}, label: '웰니스 데이터 없음'
+                                        StaticText, 0x10bad6580, {{69.7, -278.0}, {262.7, 38.0}}, label: '수면 추적을 위해 Apple Watch를 착용하고 주무시거나, 체성분 기록을 추가해 보세요.'
+                                        Other, 0x10bad7340, {{16.0, -188.0}, {370.0, 168.3}}, identifier: 'seasonal-mission-entry'
+                                          Button, 0x10bad57c0, {{16.0, -188.0}, {370.0, 108.0}}, identifier: 'wellness-badge-universe-entry', label: '배지 컬렉션, 배지 0개 · 기념일 0개'
+                                            Image, 0x10bad5900, {{44.0, -164.3}, {61.0, 61.0}}, label: 'SeasonalMission-new-year'
+                                            StaticText, 0x10bad5b80, {{136.0, -155.2}, {77.7, 20.3}}, label: '배지 컬렉션'
+                                            Image, 0x10bad5cc0, {{363.3, -139.0}, {6.0, 10.3}}, identifier: 'chevron.right', label: '앞으로'
+                                            StaticText, 0x10bad5f40, {{136.0, -130.8}, {129.7, 18.0}}, label: '배지 0개 · 기념일 0개'
+                                          Other, 0x10bad5a40, {{16.0, -188.0}, {370.0, 168.3}}
+                                          Button, 0x10bad7840, {{16.0, -79.7}, {370.0, 60.0}}, identifier: 'seasonal-mission-active-entry', label: '예정, 새해'
+                                            StaticText, 0x10bad7ac0, {{40.0, -56.8}, {21.0, 14.3}}, label: '예정'
+                                            StaticText, 0x10bad5e00, {{77.0, -58.7}, {26.0, 18.0}}, label: '새해'
+                                            Image, 0x10bad5680, {{363.3, -54.7}, {6.0, 10.3}}, identifier: 'chevron.right', label: '앞으로'
+                                        Image, 0x10a7b8a00, {{43.3, 17.7}, {14.7, 15.3}}, identifier: 'waveform.path.ecg', label: '심전도 파형 경로'
+                                        StaticText, 0x10a7b88c0, {{63.3, 16.3}, {55.7, 18.0}}, identifier: 'wellness-vital-source-summary', label: '측정 기록'
+                                        Other, 0x10a7baf80, {{32.0, 46.3}, {338.0, 256.0}}
+                                          Button, 0x10a7bb340, {{32.0, 46.3}, {165.0, 124.0}}, identifier: 'wellness-vital-source-row-hrv', label: 'HRV, 아직 받은 측정값이 없어요'
+                                            Image, 0x10a7bb200, {{45.7, 59.7}, {16.7, 17.7}}, identifier: 'waveform.path.ecg', label: '심전도 파형 경로'
+                                            StaticText, 0x10a7b9180, {{72.0, 59.5}, {31.3, 18.0}}, label: 'HRV'
+                                            Image, 0x10a7b92c0, {{179.0, 63.7}, {5.3, 9.3}}, identifier: 'chevron.right', label: '앞으로'
+                                            StaticText, 0x10a7b8c80, {{44.0, 86.7}, {116.0, 38.0}}, label: '아직 받은 측정값이 없어요'
+                                          Button, 0x10a7b97c0, {{205.0, 46.3}, {165.0, 124.0}}, identifier: 'wellness-vital-source-row-rhr', label: '안정시 심박수, 아직 받은 측정값이 없어요'
+                                            Image, 0x10a7b9900, {{219.0, 59.7}, {16.7, 15.3}}, identifier: 'heart', label: '좋아요'
+                                            StaticText, 0x10a7babc0, {{245.7, 58.3}, {81.7, 18.0}}, label: '안정시 심박수'
+                                            Image, 0x10a7ba580, {{352.0, 62.7}, {5.3, 9.3}}, identifier: 'chevron.right', label: '앞으로'
+                                            StaticText, 0x10a7ba6c0, {{217.0, 84.3}, {116.0, 38.0}}, label: '아직 받은 측정값이 없어요'
+                                          Button, 0x10a7b9040, {{32.0, 178.3}, {165.0, 124.0}}, identifier: 'wellness-vital-source-row-sleep', label: '수면, 아직 받은 측정값이 없어요'
+                                            Image, 0x10a7ba1c0, {{46.0, 191.7}, {16.0, 19.0}}, identifier: 'moon.zzz', label: '다시 알림'
+                                            StaticText, 0x10a7bb840, {{71.3, 192.2}, {26.0, 18.0}}, label: '수면'
+                                            Image, 0x10a7ba300, {{179.0, 196.3}, {5.3, 9.3}}, identifier: 'chevron.right', label: '앞으로'
+                                            StaticText, 0x10a7bb700, {{44.0, 220.0}, {116.0, 38.0}}, label: '아직 받은 측정값이 없어요'
+                                        Button, 0x10a7bb480, {{32.0, 314.3}, {338.0, 44.0}}, identifier: 'wellness-measurement-record-coverage-link', label: '28일 기록 범위'
+                                          StaticText, 0x10a7ba940, {{32.0, 314.3}, {338.0, 44.0}}, label: '28일 기록 범위'
+                                          Image, 0x10a7b9a40, {{46.0, 328.7}, {16.7, 15.3}}, identifier: 'calendar', label: '캘린더'
+                                          Image, 0x10a7ba440, {{350.7, 330.3}, {6.7, 11.7}}, identifier: 'chevron.right', label: '앞으로'
+                                        StaticText, 0x10a7b9540, {{16.0, 394.3}, {34.7, 24.0}}, label: '영양'
+                                        Button, 0x10a7b9e00, {{16.0, 430.3}, {370.0, 246.7}}, identifier: 'wellness-meal-summary', label: '오늘 영양, 300, kcal, 기록한 섭취량, 탄수화물, 45 g, 단백질, 9 g, 지방, 7.5 g, 영양 점수, 산출 대기, 식사와 혈당'
+                                          StaticText, 0x10a7ba080, {{32.0, 446.3}, {63.0, 20.3}}, label: '오늘 영양'
+                                          Image, 0x10a7b9b80, {{363.3, 451.3}, {6.0, 10.3}}, identifier: 'chevron.right', label: '앞으로'
+                                          StaticText, 0x10a7b9cc0, {{32.0, 478.7}, {67.3, 40.7}}, identifier: 'meal-summary-energy', label: '300'
+                                          StaticText, 0x10a7b9f40, {{103.3, 494.7}, {30.3, 20.3}}, label: 'kcal'
+                                          StaticText, 0x10a7b9680, {{304.3, 499.7}, {65.7, 14.3}}, label: '기록한 섭취량'
+                                          Other, 0x10a7b9400, {{32.0, 531.3}, {338.0, 9.0}}
+                                          StaticText, 0x10a7ba800, {{32.0, 552.3}, {41.7, 14.3}}, label: '탄수화물'
+                                          StaticText, 0x10a7b8640, {{147.3, 552.3}, {31.3, 14.3}}, label: '단백질'
+                                          StaticText, 0x10a7b8000, {{262.7, 552.3}, {21.0, 14.3}}, label: '지방'
+                                          StaticText, 0x10a7b8b40, {{32.0, 570.7}, {32.3, 18.0}}, label: '45 g'
+                                          StaticText, 0x10a7bad00, {{147.3, 570.7}, {22.7, 18.0}}, label: '9 g'
+                                          StaticText, 0x10a7baa80, {{262.7, 570.7}, {37.0, 18.0}}, label: '7.5 g'
+                                          StaticText, 0x10a7b8500, {{32.0, 613.0}, {56.0, 18.0}}, label: '영양 점수'
+                                          StaticText, 0x10a7b8140, {{314.0, 613.0}, {56.0, 18.0}}, label: '산출 대기'
+                                          StaticText, 0x10a7bae40, {{32.0, 643.0}, {69.0, 18.0}}, label: '식사와 혈당'
+                                          Image, 0x10a7bb0c0, {{363.3, 646.7}, {6.0, 10.3}}, identifier: 'chevron.right', label: '앞으로'
+                                        Button, 0x10a7b83c0, {{40.0, 721.0}, {322.0, 62.7}}, identifier: 'wellness-record-coverage-link', label: '신체 나이, Beta, 일부 기록을 확인할 수 없어요, 만 나이, 사용 불가'
+                                          StaticText, 0x10a7b8dc0, {{40.0, 721.0}, {114.7, 20.3}}, identifier: 'wellness-body-age-entry-beta', label: '신체 나이, Beta'
+                                            StaticText, 0x10a7b8f00, {{40.0, 721.0}, {63.0, 20.3}}, label: '신체 나이'
+                                            StaticText, 0x10a7b8280, {{119.0, 724.0}, {27.7, 14.3}}, label: 'Beta'
+                                          StaticText, 0x10a7bb5c0, {{223.0, 749.3}, {64.0, 34.3}}, identifier: 'wellness-body-age-entry-chronological', label: '만 나이, 사용 불가'
+                                            Other, 0x10a7b8780, {{223.0, 749.3}, {0.3, 34.3}}
+                                            StaticText, 0x10a006e40, {{231.0, 749.3}, {34.7, 14.3}}, label: '만 나이'
+                                            StaticText, 0x10a005f40, {{231.0, 765.7}, {56.0, 18.0}}, label: '사용 불가'
+                                          Image, 0x10a006300, {{354.7, 746.7}, {6.7, 11.7}}, identifier: 'chevron.right', label: '앞으로'
+                                          StaticText, 0x10a005e00, {{40.0, 757.5}, {171.0, 18.0}}, identifier: 'wellness-body-age-entry-pending', label: '일부 기록을 확인할 수 없어요'
+                                        StaticText, 0x10a005680, {{32.0, 843.7}, {338.0, 44.0}}, identifier: 'card-navigation-header', label: '최근 수면'
+                                        StaticText, 0x10a005900, {{32.0, 899.7}, {125.0, 18.0}}, identifier: 'wellness-sleep-empty-state', label: '데이터가 더 필요해요'
+                                        StaticText, 0x10a005a40, {{32.0, 929.7}, {100.7, 14.3}}, identifier: 'wellness-sleep-observation-count', label: '최근 7일 중 0일 기록'
+                                        Button, 0x10a007d40, {{32.0, 968.3}, {338.0, 44.0}}, identifier: 'wellness-night-sleep-link', label: '지난밤 수면'
+                                          StaticText, 0x10a007480, {{32.0, 968.3}, {338.0, 44.0}}, label: '지난밤 수면'
+                                          Image, 0x10a007840, {{33.3, 981.3}, {18.7, 18.0}}, identifier: 'waveform.path', label: '파형'
+                                          Image, 0x10a005b80, {{362.7, 984.3}, {6.7, 11.7}}, identifier: 'chevron.right', label: '앞으로'
+                                        Button, 0x10a005400, {{32.0, 1024.3}, {338.0, 44.0}}, identifier: 'wellness-nightly-plan-link', label: '오늘 밤 계획'
+                                          StaticText, 0x10a005540, {{32.0, 1024.3}, {338.0, 44.0}}, label: '오늘 밤 계획'
+                                          Image, 0x10a007340, {{34.0, 1038.0}, {15.3, 16.3}}, identifier: 'moon.stars', label: '청명한 밤'
+                                          Image, 0x10a007e80, {{362.7, 1041.0}, {6.7, 11.7}}, identifier: 'chevron.right', label: '앞으로'
+                                        Button, 0x10a0075c0, {{32.0, 1120.3}, {338.0, 44.0}}, identifier: 'wellness-link-bodyhistory', label: '신체 변화'
+                                          StaticText, 0x10a007ac0, {{32.0, 1120.3}, {338.0, 44.0}}, label: '신체 변화'
+                                          Image, 0x10a004640, {{34.3, 1131.0}, {10.0, 22.7}}, identifier: 'figure.stand', label: '똑바로 서 있는 사람'
+                                          Image, 0x10a007980, {{135.0, 1140.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: '앞으로'
+                                        StaticText, 0x10a007200, {{32.0, 1180.3}, {325.7, 38.0}}, label: '아직 신체 기록이 없어요. 기록을 남기면 변화를 함께 볼 수 있어요.'
+                                        Button, 0x10a006580, {{32.0, 1250.7}, {165.0, 58.0}}, identifier: 'wellness-add-body-record', label: '신체 기록 추가'
+                                          StaticText, 0x10a004280, {{32.0, 1250.7}, {165.0, 58.0}}, label: '신체 기록 추가'
+                                          Image, 0x10a006d00, {{61.3, 1273.3}, {12.7, 12.7}}, identifier: 'plus', label: '추가'
+                                        Button, 0x10a006bc0, {{205.0, 1250.7}, {165.0, 58.0}}, identifier: 'wellness-import-inbody', label: '인바디 결과 가져오기'
+                                          StaticText, 0x10a0066c0, {{205.0, 1250.7}, {165.0, 58.0}}, label: '인바디 결과 가져오기'
+                                          Image, 0x10a006940, {{240.0, 1262.3}, {14.7, 14.7}}, identifier: 'doc.viewfinder', label: '뷰파인더 프레임 안에 있는 문서'
+                                        Image, 0x10a006800, {{34.0, 1361.7}, {8.7, 12.7}}, identifier: 'applewatch', label: 'Apple Watch'
+                                        StaticText, 0x10a006440, {{48.0, 1360.8}, {105.7, 14.3}}, label: 'Watch 자세 모니터링'
+                                        Image, 0x10a006f80, {{32.3, 1394.7}, {19.3, 21.0}}, identifier: 'applewatch.slash', label: '슬래시가 있는 Apple Watch'
+                                        StaticText, 0x10a006a80, {{60.0, 1387.3}, {181.7, 19.3}}, label: 'Apple Watch가 필요합니다'
+                                        StaticText, 0x10a006080, {{60.0, 1408.7}, {289.7, 14.3}}, label: 'Apple Watch를 연결하여 하루 종일 자세를 모니터링하세요.'
+                                        StaticText, 0x10a0061c0, {{34.0, 1475.0}, {80.3, 18.0}}, label: '자세 평가'
+                                        StaticText, 0x10a0070c0, {{160.0, 1540.3}, {140.7, 20.3}}, label: '자세를 기록해 볼까요'
+                                        StaticText, 0x10a460b40, {{160.0, 1568.7}, {193.7, 30.3}}, label: '사진 촬영이나 실시간 자세 확인으로 시작해요.'
+                                        StaticText, 0x10a461680, {{33.3, 1646.3}, {236.3, 14.3}}, label: '사진 평가와 Watch의 일상 기록을 따로 봐요.'
+                                        Button, 0x10a460140, {{32.0, 1672.7}, {165.0, 44.0}}, identifier: 'wellness-button-posture-capture', label: '촬영'
+                                          Image, 0x10a460280, {{94.7, 1689.0}, {14.7, 11.3}}, identifier: 'camera.fill', label: '카메라'
+                                          StaticText, 0x10a460500, {{114.7, 1687.5}, {21.0, 14.3}}, label: '촬영'
+                                        Button, 0x10a460dc0, {{205.0, 1672.7}, {165.0, 44.0}}, identifier: 'wellness-button-posture-realtime', label: '실시간'
+                                          Image, 0x10a460c80, {{262.7, 1687.7}, {14.3, 14.0}}, identifier: 'figure.walk.motion', label: '속도선이 있는 걷는 사람'
+                                          StaticText, 0x10a460640, {{282.3, 1687.5}, {31.3, 14.3}}, label: '실시간'
+                                        StaticText, 0x10a461040, {{33.3, 1769.3}, {51.7, 18.0}}, label: '부상'
+                                        Image, 0x10a462d00, {{45.3, 1809.0}, {17.0, 17.0}}, identifier: 'checkmark.circle', label: '선택됨', Selected
+                                        StaticText, 0x10a460780, {{71.7, 1810.3}, {69.3, 14.3}}, label: '활성 부상 없음'
+                                        Button, 0x10a460f00, {{337.0, 1810.3}, {21.0, 14.3}}, label: '추가'
+                                      Other, 0x10a4612c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x10a461540, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x10a461b80, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x10a461900, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x10a461180, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x10a461a40, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x10a462bc0, {{369.0, 116.0}, {30.0, 675.0}}, label: '수직 스크롤 막대, 4페이지', value: 37%
+                                        Other, 0x10a4617c0, {{396.0, 282.0}, {3.0, 226.3}}
+                                      Other, 0x10a462940, {{369.0, 116.0}, {30.0, 675.0}}, label: '수직 스크롤 막대, 4페이지', value: 37%
+                                        Other, 0x10a460a00, {{396.0, 282.0}, {3.0, 226.3}}
+                                    Button, 0x10a462300, {{171.0, 232.0}, {60.0, 24.0}}, identifier: 'wave-refresh-test-trigger', label: 'Trigger Refresh', value: 0
+                                    Other, 0x10a461400, {{201.0, 453.7}, {0.0, 0.0}}
+                            Toolbar, 0x10a461cc0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: '도구 막대'
+                              Other, 0x10a4626c0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10a462440, {{201.0, 426.7}, {0.0, 0.0}}
+                Other, 0x10a462e40, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10a462800, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x10a462580, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x10a461f40, {{0.0, 791.0}, {402.0, 83.0}}, label: '탭 막대'
+                        Other, 0x10a462080, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x10a4621c0, {{21.0, 791.0}, {95.0, 54.0}}
+                          Other, 0x10a461e00, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x10a4603c0, {{25.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-today', label: 'Today'
+                              Image, 0x10a5a5400, {{60.0, 798.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: '채워진 텍스트 클립보드에 있는 하트'
+                            Button, 0x10a5a4c80, {{110.7, 795.0}, {95.0, 54.0}}, identifier: 'tab-activity', label: 'Activity'
+                              Image, 0x10a5a5040, {{146.7, 799.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: '불꽃'
+                            Button, 0x10a5a6940, {{196.3, 795.0}, {95.0, 54.0}}, identifier: 'tab-wellness', label: 'Wellness', Selected
+                              Image, 0x10a5a52c0, {{229.7, 802.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: '나뭇잎'
+                            Button, 0x10a5a4f00, {{282.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-life', label: 'Life'
+                              Image, 0x10a5a5180, {{313.7, 801.3}, {32.0, 27.3}}, identifier: 'checklist', label: '체크 표시가 있는 체크리스트'
+                          Other, 0x10a5a5a40, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x10a5a57c0, {{196.3, 795.0}, {95.0, 54.0}}
+                            Other, 0x10a5a6080, {{196.3, 795.0}, {95.0, 54.0}}
+                              Other, 0x10a5a5540, {{196.3, 795.0}, {95.0, 54.0}}
+                              Other, 0x10a5a5e00, {{196.3, 795.0}, {95.0, 54.0}}
+                                Other, 0x10a5a61c0, {{196.3, 795.0}, {95.0, 54.0}}
+                                  Other, 0x10a5a5b80, {{196.3, 795.0}, {95.0, 54.0}}
+                                    Other, 0x10a5a6440, {{196.3, 795.0}, {95.0, 54.0}}
+                                  Other, 0x10a5a6800, {{196.3, 795.0}, {95.0, 54.0}}
+                                Other, 0x10a5a66c0, {{196.3, 795.0}, {95.0, 54.0}}
+                    Other, 0x10a5a7e80, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x10a5a6580, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x10a5a6300, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x10a5a5cc0, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x10a5a5f40, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x10a5a4dc0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x10a5a5680, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x10a5a5900, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x10728b480, {{0.0, 62.0}, {402.0, 778.0}}
+              Other, 0x10bacdb80, {{201.0, 451.0}, {0.0, 0.0}}
+    Window, 0x10bacdf40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10bacda40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10bacd900, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10bad5400, pid: 31702, label: '듄'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10bace1c0, pid: 31702, label: '듄'
+  }
+)
