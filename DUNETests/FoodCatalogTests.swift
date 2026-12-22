@@ -1,0 +1,74 @@
+import Foundation
+import Testing
+@testable import DUNE
+
+@Suite("Food catalog", .serialized)
+struct FoodCatalogTests {
+    @Test("Search folds Korean spacing, punctuation, canonical Unicode and common aliases")
+    func searchKeys() {
+        #expect(FoodCatalogEntry.searchKey(" 현 미-밥".decomposedStringWithCanonicalMapping) == "현미밥")
+        #expect(FoodCatalogEntry.searchKey("계란 프라이") == "달걀후라이")
+        #expect(FoodCatalogEntry.searchKey("Sinto Gourmet") == "sintogourmet")
+    }
+
+    @Test("Public Korean foods preserve units, source collisions, unknowns and zeroes")
+    func koreanFoods() async throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = makeStore(directory)
+        let suggestions = try await store.search("", limit: 2)
+        #expect(suggestions.map(\.name) == ["현미밥", "쌀밥"])
+        #expect(try await store.search("밥", limit: -1).isEmpty)
+        #expect(try await store.search("...").isEmpty)
+        let results = try await store.search("현 미 밥")
+        let rice = try #require(results.first)
+        #expect(rice.sourceID == "D101-050000000-0001")
+        #expect(rice.source == "식품의약품안전처")
+        #expect(rice.basisAmount == 100 && rice.basisUnit == .grams)
+        #expect(rice.packageAmount == 230 && rice.servingAmount == nil)
+        #expect(rice.nutrients.energyKcal == 172 && rice.nutrients.sugarG == 0)
+        #expect(results.contains { $0.basisUnit == .milliliters && $0.nutrients.energyKcal == 120 })
+        let shrimp = try await store.search("새우류 젓새우 전체 젓갈")
+            .filter { $0.sourceID == "R211-717273971-0000" }
+        #expect(Set(shrimp.map(\.id)).count == 2)
+        #expect(Set(shrimp.compactMap(\.nutrients.energyKcal)) == [60, 70])
+        #expect(shrimp.allSatisfy { $0.nutrients.sugarG == nil })
+    }
+
+    @Test("USDA products use canonical GTIN and are available only in an enabled pack")
+    func barcode() async throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = makeStore(directory)
+        #expect(try await store.lookup(barcode: "852375003021").isEmpty)
+        try await store.setInstalled(true, pack: .foundationUS)
+        let reloaded = makeStore(directory)
+        #expect(try await reloaded.installedPacks() == [.foundationUS])
+        let product = try #require(try await reloaded.lookup(barcode: "0852375003021").first)
+        #expect(product.sourceID == "516913")
+        #expect(product.brand == "Sinto Gourmet" && product.gtin == "852375003021")
+        #expect(product.nutrients.sodiumMG == 485 && product.servingAmount == 103)
+        #expect(try await reloaded.lookup(barcode: "852375003022").isEmpty)
+        #expect(try await reloaded.lookup(barcode: "12345670").isEmpty)
+        try await reloaded.setInstalled(false, pack: .foundationUS)
+        #expect(try await reloaded.lookup(barcode: "852375003021").isEmpty)
+        #expect(try await makeStore(directory).installedPacks().isEmpty)
+    }
+
+    @Test("Manufacturing report numbers do not create barcodes")
+    func processedFoods() async throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = makeStore(directory)
+        try await store.setInstalled(true, pack: .processedKR)
+        let product = try #require(try await store.search("반시고구마").first)
+        #expect(product.reportNumber == "201405230103")
+        #expect(product.gtin == nil && product.packageAmount == 60)
+        try await store.setInstalled(false, pack: .processedKR)
+        #expect(try await store.search("반시고구마").isEmpty)
+    }
+
+    private func makeStore(_ directory: URL) -> FoodCatalogStore {
+        FoodCatalogStore(directory: directory, selectionURL: directory.appending(path: "selection.json"))
+    }
+}
