@@ -4,6 +4,7 @@ import SwiftUI
 struct WatchIntakeView: View {
     private enum Page {
         case quick
+        case more
         case custom
         case coffee
         case coffeeChoose
@@ -41,7 +42,7 @@ struct WatchIntakeView: View {
 
     private var title: LocalizedStringKey {
         switch page {
-        case .quick, .confirmation: "Intake"
+        case .quick, .more, .confirmation: "Intake"
         case .custom: "Custom Intake"
         default: "Coffee"
         }
@@ -64,6 +65,8 @@ struct WatchIntakeView: View {
                 switch page {
                 case .quick:
                     quickContent
+                case .more:
+                    moreContent
                 case .custom:
                     customContent
                 case .coffee:
@@ -91,44 +94,32 @@ struct WatchIntakeView: View {
         let summary = store.summary(on: today)
         let recentWater = store.recentRecord(kind: .water)
         let recentCaffeine = store.recentRecord(kind: .caffeine)
+        let hasRecent = recentWater != nil || recentCaffeine != nil
         return VStack(alignment: .leading, spacing: 8) {
             if let recentWater {
                 repeatIntakeButton(recentWater)
+            } else {
+                waterPresets
             }
             if let recentCaffeine {
                 repeatIntakeButton(recentCaffeine)
+            } else {
+                coffeeButton
             }
-            HStack(spacing: 8) {
-                preset(.water, amount: 250, title: "250 mL", id: "watch-intake-water-250")
-                preset(.water, amount: 500, title: "500 mL", id: "watch-intake-water-500")
+            if hasRecent {
+                Button {
+                    page = .more
+                } label: {
+                    Label("Other intake options", systemImage: "slider.horizontal.3")
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .accessibilityIdentifier("watch-intake-more")
             }
-            Button {
-                resetCoffee()
-                page = .coffee
-            } label: {
-                Label("Coffee", systemImage: "cup.and.saucer.fill")
-                    .frame(maxWidth: .infinity, minHeight: 44)
-            }
-            .buttonStyle(.plain)
-            .foregroundStyle(.primary)
-            .background(DS.Color.desertBronze.opacity(0.20), in: Capsule())
-            .accessibilityIdentifier("watch-intake-coffee-open")
 
             totals(summary)
             summaryDetails(summary)
 
-            Button {
-                selectedKind = .water
-                amount = 250
-                consumedAt = Date()
-                usesPastTime = false
-                errorMessage = nil
-                page = .custom
-            } label: {
-                Label("Custom Amount & Time", systemImage: "slider.horizontal.3")
-                    .frame(maxWidth: .infinity, minHeight: 44)
-            }
-            .accessibilityIdentifier("watch-intake-custom")
+            if !hasRecent { customButton }
 
             if store.failedCount > 0 {
                 Text("iPhone transfer failed")
@@ -139,9 +130,63 @@ struct WatchIntakeView: View {
                 Text("Waiting for iPhone")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+            } else if store.hasSnapshot(on: today) {
+                Text("iPhone totals received")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
             }
             if let errorMessage { errorLabel(errorMessage) }
         }
+    }
+
+    private var moreContent: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Button { page = .quick } label: {
+                Label("Quick Options", systemImage: "chevron.left")
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .accessibilityIdentifier("watch-intake-more-back")
+            waterPresets
+            coffeeButton
+            customButton
+            if let errorMessage { errorLabel(errorMessage) }
+        }
+    }
+
+    private var waterPresets: some View {
+        HStack(spacing: 8) {
+            preset(.water, amount: 250, title: "250 mL", id: "watch-intake-water-250")
+            preset(.water, amount: 500, title: "500 mL", id: "watch-intake-water-500")
+        }
+    }
+
+    private var coffeeButton: some View {
+        Button {
+            resetCoffee()
+            page = .coffee
+        } label: {
+            Label("Coffee", systemImage: "cup.and.saucer.fill")
+                .frame(maxWidth: .infinity, minHeight: 44)
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(.primary)
+        .background(DS.Color.desertBronze.opacity(0.20), in: Capsule())
+        .accessibilityIdentifier("watch-intake-coffee-open")
+    }
+
+    private var customButton: some View {
+        Button {
+            selectedKind = .water
+            amount = 250
+            consumedAt = Date()
+            usesPastTime = false
+            errorMessage = nil
+            page = .custom
+        } label: {
+            Label("Custom Amount & Time", systemImage: "slider.horizontal.3")
+                .frame(maxWidth: .infinity, minHeight: 44)
+        }
+        .accessibilityIdentifier("watch-intake-custom")
     }
 
     private func repeatIntakeButton(_ record: IntakeRecord) -> some View {
@@ -218,10 +263,16 @@ struct WatchIntakeView: View {
         if let water = summary.water {
             Label("\(water.formatted()) mL", systemImage: "drop.fill")
                 .foregroundStyle(.cyan)
+        } else if store.hasSnapshot(on: today) {
+            Label("Water not recorded", systemImage: "drop")
+                .foregroundStyle(.secondary)
         }
         if let caffeine = summary.caffeine {
             Label("\(caffeine.formatted()) mg", systemImage: "cup.and.saucer.fill")
                 .foregroundStyle(.white)
+        } else if store.hasSnapshot(on: today) {
+            Label("Caffeine not recorded", systemImage: "cup.and.saucer")
+                .foregroundStyle(.secondary)
         }
     }
 
