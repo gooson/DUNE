@@ -30,19 +30,70 @@ final class MealNutritionUITests: UITestBaseCase {
         app.descendants(matching: .any)[identifier].firstMatch
     }
 
+    /// Identify the active native form using its own descendants. Behind a
+    /// presented item sheet, the previous meal form may still be in XCTest's
+    /// hierarchy and a generic scroll-container search can scroll that form.
+    private func activeForm(containing identifier: String) -> XCUIElement? {
+        let forms = app.collectionViews.allElementsBoundByIndex.reversed()
+        if let form = forms.first(where: {
+            $0.descendants(matching: .any)[identifier].exists && !$0.frame.isEmpty
+        }) {
+            return form
+        }
+        let anchor: String
+        if identifier.hasPrefix("meal-item-") {
+            anchor = "meal-item-name"
+        } else if identifier.hasPrefix("meal-editor-") {
+            anchor = "meal-editor-manual"
+        } else if identifier.hasPrefix("meal-health-") {
+            anchor = identifier == "meal-health-sync" ? "meal-health-sync" : "meal-health-load"
+        } else {
+            return nil
+        }
+        return forms.first { $0.descendants(matching: .any)[anchor].exists && !$0.frame.isEmpty }
+    }
+
     private func reveal(_ identifier: String) -> XCUIElement {
-        let reachable = app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 8, timeoutPerCheck: 0.5)
-            || app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 8, direction: .down, timeoutPerCheck: 0.5)
+        let target = element(identifier)
+        if target.exists && target.isHittable { return target }
+
+        var reachable = false
+        if let form = activeForm(containing: identifier) {
+            reachable = app.revealFullyVisible(identifier, in: form, maxMoves: 8, avoidingKeyboard: true)
+        }
         if !reachable {
-            let artifactName = "meal-reveal-\(identifier)-failure"
-            addScreenshotAttachment(named: artifactName)
-            let hierarchy = XCTAttachment(string: app.debugDescription)
-            hierarchy.name = "\(artifactName)-ax"
-            hierarchy.lifetime = .keepAlways
-            add(hierarchy)
+            reachable = app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 8, timeoutPerCheck: 0.5)
+                || app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 8, direction: .down, timeoutPerCheck: 0.5)
+        }
+        if !reachable {
+            captureMeal("meal-reveal-\(identifier)-failure")
             XCTFail("\(identifier) must be reachable")
         }
-        return element(identifier)
+        return target
+    }
+
+    /// Native SwiftUI Form toggles expose the whole row as a Switch. Their
+    /// actionable track is at the trailing end, outside the row center.
+    private func setMealSwitch(_ identifier: String, to expected: Bool) {
+        let row = reveal(identifier)
+        if let form = activeForm(containing: identifier),
+           !app.revealFullyVisible(identifier, in: form, maxMoves: 6, avoidingKeyboard: true) {
+            captureMeal("meal-switch-\(identifier)-not-visible")
+            XCTFail("\(identifier) switch row should be fully visible")
+            return
+        }
+        let expectedValue = expected ? "1" : "0"
+        let native = row.switches.firstMatch
+        let control = native.exists && native.isHittable ? native : row
+        if (row.value as? String) != expectedValue {
+            let offset: CGFloat = control.frame.width > 100 ? 0.92 : 0.5
+            control.coordinate(withNormalizedOffset: CGVector(dx: offset, dy: 0.5)).tap()
+        }
+        let changed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", expectedValue), object: row)
+        if XCTWaiter.wait(for: [changed], timeout: 4) != .completed {
+            captureMeal("meal-switch-\(identifier)-failure")
+            XCTFail("\(identifier) should read back \(expectedValue), got \(String(describing: row.value))")
+        }
     }
 
     private func tap(_ identifier: String) {
@@ -316,7 +367,9 @@ final class MealNutritionUITests: UITestBaseCase {
         captureMeal("meal-label-photo-after-serving")
         tap("meal-item-review-photo-done")
         let confirmBasis = app.switches["meal-item-confirm-basis"].firstMatch
-        if confirmBasis.exists && confirmBasis.value as? String == "0" { confirmBasis.tap() }
+        if confirmBasis.exists && confirmBasis.value as? String == "0" {
+            setMealSwitch("meal-item-confirm-basis", to: true)
+        }
         _ = reveal("meal-item-energy")
         XCTAssertEqual(element("meal-item-energy").value as? String, "120")
         captureMeal("meal-label-transcription")
@@ -393,9 +446,8 @@ final class MealNutritionUITests: UITestBaseCase {
         addMeal()
         enterManualFood()
         tap("meal-item-confirm")
-        let toggle = reveal("meal-editor-health-export")
-        toggle.tap()
-        XCTAssertEqual(toggle.value as? String, "1")
+        setMealSwitch("meal-editor-health-export", to: true)
+        XCTAssertEqual(element("meal-editor-health-export").value as? String, "1")
         captureMeal("meal-health-export-option")
         saveMeal()
         assertMeal("Synthetic oats", energy: "300 kcal")
@@ -407,9 +459,8 @@ final class MealNutritionUITests: UITestBaseCase {
         addMeal()
         enterManualFood()
         tap("meal-item-confirm")
-        let toggle = reveal("meal-editor-health-export")
-        toggle.tap()
-        XCTAssertEqual(toggle.value as? String, "1")
+        setMealSwitch("meal-editor-health-export", to: true)
+        XCTAssertEqual(element("meal-editor-health-export").value as? String, "1")
         saveMeal()
         assertMeal("Synthetic oats", energy: "300 kcal")
         tap("life-meal-pending")
@@ -432,7 +483,7 @@ final class MealNutritionUITests: UITestBaseCase {
         enter("meal-item-name", "Unknown portion drink")
         let unknown = reveal("meal-item-unknown")
         XCTAssertEqual(unknown.value as? String, "1")
-        unknown.tap()
+        setMealSwitch("meal-item-unknown", to: false)
         XCTAssertEqual(unknown.value as? String, "0")
         XCTAssertEqual(element("meal-item-amount").value as? String, "100")
         tap("meal-item-unit")
@@ -440,7 +491,7 @@ final class MealNutritionUITests: UITestBaseCase {
         app.buttons["mL"].tap()
         XCTAssertTrue(element("meal-item-unit").label.contains("mL")
                       || (element("meal-item-unit").value as? String)?.contains("mL") == true)
-        unknown.tap()
+        setMealSwitch("meal-item-unknown", to: true)
         XCTAssertEqual(unknown.value as? String, "1")
         tap("meal-item-confirm")
         let kind = reveal("meal-editor-kind")
@@ -474,7 +525,7 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertEqual(basis.value as? String, "0")
         XCTAssertFalse(element("meal-item-confirm").isEnabled)
         captureMeal("meal-label-unknown-reference")
-        basis.tap()
+        setMealSwitch("meal-item-confirm-basis", to: true)
         XCTAssertEqual(basis.value as? String, "1")
         XCTAssertTrue(element("meal-item-confirm").isEnabled)
         tap("meal-item-confirm")
