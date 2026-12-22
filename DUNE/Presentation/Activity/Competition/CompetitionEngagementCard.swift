@@ -12,7 +12,7 @@ struct TodayCompetitionCard: View {
         Group {
             if model.hasSavedConsent {
                 StandardCard {
-                    Button(action: openLeague) {
+                    NavigationLink(value: CompetitionDestination.hub) {
                         CompetitionEngagementSummary(model: model, week: week, showsChevron: true)
                     }
                     .buttonStyle(.plain)
@@ -46,7 +46,7 @@ struct TodayCompetitionCard: View {
                             .accessibilityLabel(Text("Dismiss"))
                             .accessibilityIdentifier("today-competition-dismiss")
                         }
-                        Button(action: openLeague) {
+                        NavigationLink(value: CompetitionDestination.hub) {
                             Text("View Workout League")
                                 .font(.subheadline.weight(.semibold))
                                 .frame(maxWidth: .infinity, minHeight: 32)
@@ -69,10 +69,6 @@ struct TodayCompetitionCard: View {
 
     private func dismissInvitation() {
         dismissedWeek = week.start.timeIntervalSinceReferenceDate
-    }
-
-    private func openLeague() {
-        NotificationInboxManager.shared.requestNavigation(itemID: UUID().uuidString, route: .competition)
     }
 }
 

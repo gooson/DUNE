@@ -33,9 +33,9 @@ struct NotificationPresentationPlannerStandaloneTests {
         #expect(route == nil)
     }
 
-    @Test("competition opens Activity's existing destination")
+    @Test("competition opens the league in the current tab")
     func competitionRoute() {
-        #expect(NotificationPresentationPlanner.plan(for: .competition, requestID: 3) == .openCompetitionInActivity)
+        #expect(NotificationPresentationPlanner.plan(for: .competition, requestID: 3) == .openCompetition)
     }
 
     @Test("notificationHub route produces openNotificationHub plan")
@@ -126,19 +126,29 @@ struct NotificationPresentationPathsStandaloneTests {
 @Suite("NotificationPresentationState reducer")
 struct NotificationPresentationStateReducerTests {
 
-    @Test("competition selects Activity and replaces its path")
-    func competitionRouteAppliesState() {
-        var state = makeState(selectedSection: .today)
+    @Test("competition appends to the current tab and preserves every existing path", arguments: AppSection.allCases)
+    func competitionRouteAppliesState(section: AppSection) {
+        var state = makeState(selectedSection: section)
         state.paths.today = makePath(count: 1)
-        state.paths.train = makePath(count: 1)
+        state.paths.train = makePath(count: 2)
+        state.paths.wellness = makePath(count: 3)
+        state.paths.life = makePath(count: 4)
+        var expected = state.paths
+        switch section {
+        case .today: expected.today.append(CompetitionDestination.hub)
+        case .train: expected.train.append(CompetitionDestination.hub)
+        case .wellness: expected.wellness.append(CompetitionDestination.hub)
+        case .life: expected.life.append(CompetitionDestination.hub)
+        }
+
         state.apply(NotificationNavigationRequest(itemID: "competition", route: .competition))
 
-        #expect(state.selectedSection == .train)
-        #expect(state.paths.today.isEmpty)
-        #expect(state.paths.train.count == 1)
-        var expected = NavigationPath()
-        expected.append(ActivityDetailDestination.competition)
-        #expect(state.paths.train == expected)
+        #expect(state.selectedSection == section)
+        #expect(state.paths.today == expected.today)
+        #expect(state.paths.train == expected.train)
+        #expect(state.paths.wellness == expected.wellness)
+        #expect(state.paths.life == expected.life)
+        #expect(state.notificationPresentationRequestID == 1)
     }
 
     @Test("notificationHub route selects Today, clears paths, and increments hub signal")

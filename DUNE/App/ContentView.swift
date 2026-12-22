@@ -30,7 +30,7 @@ struct WidgetPreparePlanRoute: Hashable {
 enum NotificationPresentationPlan: Equatable {
     case push(NotificationPresentationDestination)
     case openWorkoutInActivity(workoutID: String)
-    case openCompetitionInActivity
+    case openCompetition
     case openNotificationHub
     case openSleepDetailInWellness(requestID: Int)
     case openDailyDigestInToday(requestID: Int)
@@ -49,7 +49,7 @@ enum NotificationPresentationPlanner {
             }
             return .push(.personalRecords(requestID: requestID))
         case .competition:
-            return .openCompetitionInActivity
+            return .openCompetition
         case .notificationHub:
             return .openNotificationHub
         case .sleepDetail:
@@ -70,7 +70,7 @@ enum NotificationPresentationPlanner {
         switch plan {
         case .push(let destination):
             [destination]
-        case .openWorkoutInActivity, .openCompetitionInActivity, .openNotificationHub, .openSleepDetailInWellness,
+        case .openWorkoutInActivity, .openCompetition, .openNotificationHub, .openSleepDetailInWellness,
              .openDailyDigestInToday, .openLifeChecklist:
             []
         }
@@ -103,10 +103,13 @@ struct NotificationPresentationPaths {
         }
     }
 
-    mutating func openCompetitionInActivity() {
-        clearAll()
-        train = NavigationPath()
-        train.append(ActivityDetailDestination.competition)
+    mutating func openCompetition(in section: AppSection) {
+        switch section {
+        case .today: today.append(CompetitionDestination.hub)
+        case .train: train.append(CompetitionDestination.hub)
+        case .wellness: wellness.append(CompetitionDestination.hub)
+        case .life: life.append(CompetitionDestination.hub)
+        }
     }
 
     mutating func clearAll(except excluded: AppSection? = nil) {
@@ -154,9 +157,8 @@ struct NotificationPresentationState {
             selectedSection = .train
             notificationOpenWorkoutID = workoutID
             notificationRouteSignal += 1
-        case .openCompetitionInActivity:
-            paths.openCompetitionInActivity()
-            selectedSection = .train
+        case .openCompetition:
+            paths.openCompetition(in: selectedSection)
         case .openNotificationHub:
             paths.setPath([
                 .notificationHub(itemID: request.itemID, requestID: notificationPresentationRequestID)
@@ -501,6 +503,9 @@ struct ContentView: View {
                 .navigationDestination(for: NotificationPresentationDestination.self) { destination in
                     notificationDestinationView(for: destination)
                 }
+                .navigationDestination(for: CompetitionDestination.self) { destination in
+                    CompetitionDestinationView(destination: destination, canLoadHealthKitData: canLoadHealthKitData)
+                }
                 .navigationDestination(for: SeasonalMissionRoute.self) { route in
                     seasonalMissionDestination(route)
                 }
@@ -531,6 +536,9 @@ struct ContentView: View {
             .modifier(SettingsTabDestination(section: .train, selection: $settingsSection) { settingsView })
             .navigationDestination(for: NotificationPresentationDestination.self) { destination in
                 notificationDestinationView(for: destination)
+            }
+            .navigationDestination(for: CompetitionDestination.self) { destination in
+                CompetitionDestinationView(destination: destination, canLoadHealthKitData: canLoadHealthKitData)
             }
             .navigationDestination(for: SeasonalMissionRoute.self) { route in
                 seasonalMissionDestination(route)
@@ -571,6 +579,9 @@ struct ContentView: View {
             .navigationDestination(for: NotificationPresentationDestination.self) { destination in
                 notificationDestinationView(for: destination)
             }
+            .navigationDestination(for: CompetitionDestination.self) { destination in
+                CompetitionDestinationView(destination: destination, canLoadHealthKitData: canLoadHealthKitData)
+            }
             .navigationDestination(for: SeasonalMissionRoute.self) { route in
                 seasonalMissionDestination(route)
             }
@@ -596,6 +607,9 @@ struct ContentView: View {
             .modifier(SettingsTabDestination(section: .life, selection: $settingsSection) { settingsView })
             .navigationDestination(for: NotificationPresentationDestination.self) { destination in
                 notificationDestinationView(for: destination)
+            }
+            .navigationDestination(for: CompetitionDestination.self) { destination in
+                CompetitionDestinationView(destination: destination, canLoadHealthKitData: canLoadHealthKitData)
             }
             .navigationDestination(for: SeasonalMissionRoute.self) { route in
                 seasonalMissionDestination(route)
@@ -1006,7 +1020,6 @@ struct ContentView: View {
     @MainActor
     private func handleNotificationNavigationRequest(_ request: NotificationNavigationRequest) {
         if request.route.destination == .competition {
-            settingsSection = nil
             isShowingDashboardHealthDataQA = false
         }
         var state = currentNotificationPresentationState
