@@ -164,15 +164,28 @@ final class WatchIntakeRecentUITests: WatchUITestBaseCase {
     private func reveal(_ id: String) -> XCUIElement {
         let target = element(id)
         XCTAssertTrue(target.waitForExistence(timeout: 5), "Missing \(id)")
-        for _ in 0..<6 {
-            if target.isHittable && app.frame.contains(target.frame) { return target }
-            if target.frame.midY < app.frame.midY {
-                app.swipeDown()
-            } else {
-                app.swipeUp()
+        let viewport = app.frame.insetBy(dx: 0, dy: 18)
+        func isVisible() -> Bool {
+            target.isHittable && viewport.contains(CGPoint(x: target.frame.midX, y: target.frame.midY))
+        }
+        if isVisible() { return target }
+
+        // A full swipe can pass a small Watch control entirely. Scan in both
+        // directions in short, settled steps without relying on stale AX frames.
+        let towardBottomFirst = target.frame.midY >= viewport.midY
+            || id == "watch-intake-summary" || id == "watch-intake-more"
+        let upper = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
+        let lower = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.72))
+        for towardBottom in [towardBottomFirst, !towardBottomFirst] {
+            let start = towardBottom ? lower : upper
+            let end = towardBottom ? upper : lower
+            for _ in 0..<10 {
+                start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow,
+                            thenHoldForDuration: 0.1)
+                if isVisible() { return target }
             }
         }
-        XCTAssertTrue(target.isHittable, "\(id) should be reachable")
+        XCTAssertTrue(isVisible(), "\(id) should be reachable")
         return target
     }
 
