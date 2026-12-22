@@ -127,6 +127,7 @@ struct CheckInScheduleView: View {
     let canReadHealth: Bool
     var showsArchiveLink = true
     @State private var store = CheckInStore.shared
+    @State private var referenceDate = Date.now
     @State private var evidence: CheckInEvidence?
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
@@ -145,15 +146,15 @@ struct CheckInScheduleView: View {
                 .disabled(store.readUnavailable)
             }
 
-            Text(Date.now, format: .dateTime.month(.wide).day().weekday(.wide))
+            Text(referenceDate, format: .dateTime.month(.wide).day().weekday(.wide))
                 .font(DS.Typography.sectionTitle)
             InlineCard {
                 NavigationLink {
-                    CheckInDayView(day: .now, canReadHealth: canReadHealth, store: store,
-                                   showsArchiveLink: showsArchiveLink, initialEvidence: evidence)
+                    CheckInDayView(day: referenceDate, canReadHealth: canReadHealth, store: store,
+                                   showsArchiveLink: showsArchiveLink)
                 } label: {
-                    CheckInLinkLabel(title: store.record(on: .now) == nil ? "Check in Now" : "Check-in Record",
-                                     icon: "checklist", subtitle: store.record(on: .now) == nil ? evidence?.summary : store.statusSummary())
+                    CheckInLinkLabel(title: store.record(on: referenceDate) == nil ? "Check in Now" : "Check-in Record",
+                                     icon: "checklist", subtitle: store.record(on: referenceDate) == nil ? evidence?.summary : store.statusSummary(on: referenceDate))
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("checkin-start")
@@ -190,11 +191,22 @@ struct CheckInScheduleView: View {
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("checkin-schedule-screen")
-        .task(id: scenePhase) {
-            if scenePhase == .active {
-                await store.refreshSchedule()
-                evidence = await CheckInEvidence.load(day: .now, context: context, canReadHealth: canReadHealth)
-            }
+        .task(id: referenceDate) {
+            let day = referenceDate
+            evidence = nil
+            await store.refreshSchedule()
+            let loaded = await CheckInEvidence.load(day: day, context: context, canReadHealth: canReadHealth)
+            guard !Task.isCancelled, day == referenceDate else { return }
+            evidence = loaded
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { referenceDate = .now }
+        }
+        .onReceive(NotificationCenter.default.mainThreadPublisher(for: .NSCalendarDayChanged)) { _ in
+            referenceDate = .now
+        }
+        .onReceive(NotificationCenter.default.mainThreadPublisher(for: .NSSystemTimeZoneDidChange)) { _ in
+            referenceDate = .now
         }
     }
 }
@@ -481,7 +493,6 @@ private struct CheckInDayView: View {
     let canReadHealth: Bool
     let store: CheckInStore
     let showsArchiveLink: Bool
-    let initialEvidence: CheckInEvidence?
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @State private var evidence: CheckInEvidence?
@@ -504,10 +515,11 @@ private struct CheckInDayView: View {
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(showsResult ? "checkin-result-screen" : "checkin-screen")
-        .task {
-            if initialEvidence == nil {
-                evidence = await CheckInEvidence.load(day: day, context: context, canReadHealth: canReadHealth)
-            }
+        .task(id: day) {
+            evidence = nil
+            let loaded = await CheckInEvidence.load(day: day, context: context, canReadHealth: canReadHealth)
+            guard !Task.isCancelled else { return }
+            evidence = loaded
         }
         .alert("Could not save check-in", isPresented: $saveError) {
             Button("OK", role: .cancel) {}
@@ -522,14 +534,14 @@ private struct CheckInDayView: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                     Text("Workouts and Habits").font(.title2.bold())
-                    if let checkedAt = (evidence ?? initialEvidence)?.checkedAt {
+                    if let checkedAt = evidence?.checkedAt {
                         let time = checkedAt.formatted(date: .omitted, time: .shortened)
                         Text("Checked at \(time)").font(.caption).foregroundStyle(.secondary)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            if let evidence = evidence ?? initialEvidence {
+            if let evidence {
                 evidenceCards(evidence)
             } else {
                 ProgressView().frame(maxWidth: .infinity)

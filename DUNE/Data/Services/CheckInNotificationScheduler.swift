@@ -1,3 +1,4 @@
+#if !os(visionOS)
 import Foundation
 import UserNotifications
 
@@ -138,4 +139,5 @@ final class CheckInTestNotificationCenter: CheckInNotificationScheduling {
         requests.removeAll { $0.identifier == identifier }
     }
 }
+#endif
 #endif
