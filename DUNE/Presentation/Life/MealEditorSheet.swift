@@ -24,7 +24,13 @@ struct MealEditorSheet: View {
     /// Pair each nested sheet presentation with the exact data to display.
     private struct SearchRequest: Identifiable {
         let query: String
+        let replacement: MealItem?
         let id = UUID()
+
+        init(query: String, replacement: MealItem? = nil) {
+            self.query = query
+            self.replacement = replacement
+        }
     }
 
     private struct ItemEditorRequest: Identifiable {
@@ -165,7 +171,7 @@ struct MealEditorSheet: View {
             replacement = nil
         }) { request in
             MealFoodSearchSheet(store: store, initialQuery: request.query) { item in
-                if let replacement {
+                if let replacement = request.replacement {
                     var item = item
                     item.id = replacement.id
                     if replacement.unit == item.unit { item.quantity = replacement.quantity }
@@ -180,7 +186,7 @@ struct MealEditorSheet: View {
         .sheet(item: $itemEditor, onDismiss: {
             if chooseFoodAfterEdit {
                 chooseFoodAfterEdit = false
-                searchRequest = SearchRequest(query: replacement?.name ?? "")
+                searchRequest = SearchRequest(query: replacement?.name ?? "", replacement: replacement)
             }
             discardUnusedCaptureContexts()
         }) { request in
