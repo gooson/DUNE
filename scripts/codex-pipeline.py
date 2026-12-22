@@ -197,7 +197,10 @@ LOCK_SOURCES = (
     "scripts/lib/simulator-worktree.sh", "scripts/lib/xcodebuild-resources.sh",
     "scripts/lib/command-deadline.py", "scripts/lib/simulator-test-lock.py",
 )
-PARALLEL_LOCK_SOURCE_PROFILE = "546636ba4a6dcddba123a69a066b19e685145d6f2962816953daa328ccee831b"
+PARALLEL_LOCK_SOURCE_PROFILES = {
+    "546636ba4a6dcddba123a69a066b19e685145d6f2962816953daa328ccee831b",
+    "9b3af5d3f838cde508b3b1a553709c71310565f222506254fd90ea7af48e1f68",  # simulator inventory validation before clone
+}
 LOCK_SOURCE_PROFILES = {
     "90cbfa3a0ddf8cbd59be62a6f6483251e6f0a2830df5d27ca76563a0b98552dd",  # a9d4cecc
     "9fd7c67ef0bee58702eb920ee49621730fc6fda7a7a65f7c13dc792260b8ea21",  # 9a21f364
@@ -207,7 +210,7 @@ LOCK_SOURCE_PROFILES = {
     "3b469a90c1f102b5463d55d6fa9508e4e9d48a76a61f813dbb611b0e5afb784e",  # iOS UI runner option values
     "24f80ed5489daa89bb7abd8b0a7c4f2f67aacaf259b89cbe32a4462f815784c7",  # simulator boot confirmation
     "278af38d045b16bbd1185ec6ca4459c02f318c2a353ef2ef90c1718af39aab17",  # reviewed UI runner at 2b046fcc3 and deadline diagnostics at ba9cf213e
-    PARALLEL_LOCK_SOURCE_PROFILE,
+    *PARALLEL_LOCK_SOURCE_PROFILES,
 }
 
 
@@ -318,7 +321,7 @@ def validate_lock_deferral(root, store, record, entry):
     if not isinstance(audit.get("source_revision"), str):
         raise ValueError("lock audit source commit missing")
     source_profile = lock_source_profile(root, audit["source_revision"])
-    if busy[1] == b"parallel slot" and source_profile != PARALLEL_LOCK_SOURCE_PROFILE:
+    if busy[1] == b"parallel slot" and source_profile not in PARALLEL_LOCK_SOURCE_PROFILES:
         raise ValueError("lock source predates the parallel slot pool")
     lock_source_profile(root)
     return attempt
