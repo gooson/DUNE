@@ -926,7 +926,7 @@ final class LifeFlowUITests: SeededUITestBaseCase {
                 reveal("habit-heatmap").auditTap()
                 XCTAssertTrue(app.navigationBars["Activity Detail"].waitForExistence(timeout: 8))
                 capture("L07-Habit-history-summary-light")
-                reveal("habit-completion-chart-title")
+                _ = reveal("habit-completion-chart-title")
                 capture("L07-Habit-history-rates-light")
                 launchApp(with: configuration)
                 navigateToLife()

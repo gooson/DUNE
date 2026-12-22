@@ -617,7 +617,7 @@ struct DUNEApp: App {
             widgetLinkSignal: widgetLinkSignal,
             hasFailedHealthKitAuthorization: hasFailedHealthKitAuthorizationThisLaunch
         )
-        .environment(\.requestWorkoutHealthAccess, workoutHealthAccessRequest)
+        .environment(\.requestWorkoutHealthAccess, workoutHealthAccessRequest(for: appRuntime))
         .id(appRuntime.revision)
         .sheet(isPresented: $showConsentSheet) {
             CloudSyncConsentView(isPresented: $showConsentSheet)
@@ -738,12 +738,12 @@ struct DUNEApp: App {
         }
     }
 
-    private var workoutHealthAccessRequest: (@MainActor () async -> WorkoutHealthAccessResult)? {
+    private func workoutHealthAccessRequest(for runtime: AppRuntime) -> WorkoutHealthAccessAction? {
 #if DEBUG
         if Self.isRunningUITests,
            ProcessInfo.processInfo.arguments.contains("--ui-workout-health-offer") {
             guard !hasRequestedHealthKitAuthorization else { return nil }
-            return {
+            return WorkoutHealthAccessAction(runtimeID: runtime.revision, scenePhase: scenePhase) {
                 hasRequestedHealthKitAuthorization = true
                 return .completed(canSaveWorkouts: !ProcessInfo.processInfo.arguments.contains("--ui-deny-workout-write"))
             }
@@ -754,7 +754,9 @@ struct DUNEApp: App {
               !hasRequestedHealthKitAuthorization || hasPendingHealthKitRequest else {
             return nil
         }
-        return { await requestWorkoutHealthAccess() }
+        return WorkoutHealthAccessAction(runtimeID: runtime.revision, scenePhase: scenePhase) {
+            await requestWorkoutHealthAccess()
+        }
     }
 
     private var shouldRequestNotificationAuthorizationAutomatically: Bool {

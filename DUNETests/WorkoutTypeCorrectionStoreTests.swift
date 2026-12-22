@@ -46,6 +46,7 @@ final class ImportedStairFloorCorrectionStoreTests: XCTestCase {
 }
 
 final class GymKitGuideLookupTests: XCTestCase {
+    @MainActor
     func testOnlyConfirmedRecentGymKitWorkoutsAreShown() {
         let now = Date.now
         let start = now.addingTimeInterval(-7 * 24 * 60 * 60)

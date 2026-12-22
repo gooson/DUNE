@@ -7,8 +7,9 @@ final class LimitedHealthHistoryUITests: SeededUITestBaseCase {
         ["--uitest-limited-health-history", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
     }
 
-    override func setUpWithError() throws {
-        try super.setUpWithError()
+    @MainActor
+    override func setUp() async throws {
+        try await super.setUp()
         navigateToDashboard()
     }
 

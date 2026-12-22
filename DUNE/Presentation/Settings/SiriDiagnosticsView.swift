@@ -691,8 +691,7 @@ struct RunningVoiceSelectionSection: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(
-                Text(isPlaying ? LocalizedStringKey("Stop Preview") : LocalizedStringKey("Preview Voice"))
-                + Text(verbatim: " \(style.displayName)")
+                Text("\(Text(isPlaying ? LocalizedStringKey("Stop Preview") : LocalizedStringKey("Preview Voice"))) \(style.displayName)")
             )
             .accessibilityValue(Text(previewedStyle == style ? playbackState.title : PlaybackState.ready.title))
             .accessibilityIdentifier("\(identifier)-preview-\(style.rawValue)")

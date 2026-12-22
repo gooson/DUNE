@@ -109,13 +109,10 @@ struct SeasonalMissionDetailView: View {
                 Text(occurrence.definition.missionText.localized)
                     .font(.headline)
                     .fixedSize(horizontal: false, vertical: true)
-                (
-                    Text(occurrence.start, format: .dateTime.year().month(.abbreviated).day())
-                    + Text(verbatim: " – ")
-                    + Text(displayEnd, format: .dateTime.year().month(.abbreviated).day())
-                )
-                .font(.subheadline).foregroundStyle(.secondary)
-                .accessibilityIdentifier("seasonal-mission-period")
+                let dateFormat = Date.FormatStyle.dateTime.year().month(.abbreviated).day()
+                Text("\(occurrence.start, format: dateFormat) – \(displayEnd, format: dateFormat)")
+                    .font(.subheadline).foregroundStyle(.secondary)
+                    .accessibilityIdentifier("seasonal-mission-period")
                 progressContent
             }
             .frame(maxWidth: .infinity, alignment: .leading)

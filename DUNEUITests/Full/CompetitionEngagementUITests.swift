@@ -85,7 +85,7 @@ final class CompetitionEngagementUITests: SeededUITestBaseCase {
     }
 
     func testTodayInvitationOpensExistingLeague() {
-        reveal("today-competition-invitation")
+        _ = reveal("today-competition-invitation")
         let join = target("today-competition-join")
         XCTAssertTrue(app.revealFullyVisible("today-competition-join", in: app.scrollViews["dashboard-root-scroll"].firstMatch, maxMoves: 8))
         capture("competition-engagement-today-invitation")
@@ -97,7 +97,7 @@ final class CompetitionEngagementUITests: SeededUITestBaseCase {
         relaunch.shouldSeedMockData = false
         relaunch.scenario = .empty
         launchApp(with: relaunch)
-        reveal("today-competition-invitation")
+        _ = reveal("today-competition-invitation")
     }
 
     func testTodayStandingOpensExistingLeague() throws {

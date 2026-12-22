@@ -1,8 +1,32 @@
+import Foundation
 import Testing
 @testable import DUNE
 
 @Suite("LaunchExperiencePlanner")
 struct LaunchExperiencePlannerTests {
+    @Test("Workout health access action changes with the runtime and scene phase")
+    @MainActor
+    func workoutHealthAccessActionIdentity() async {
+        let runtimeID = UUID()
+        let action = WorkoutHealthAccessAction(runtimeID: runtimeID, scenePhase: .active) {
+            .completed(canSaveWorkouts: true)
+        }
+        let recreated = WorkoutHealthAccessAction(runtimeID: runtimeID, scenePhase: .active) {
+            .completed(canSaveWorkouts: true)
+        }
+        let inactive = WorkoutHealthAccessAction(runtimeID: runtimeID, scenePhase: .inactive) { .failed }
+        let newRuntime = WorkoutHealthAccessAction(runtimeID: UUID(), scenePhase: .active) { .failed }
+
+        #expect(action == recreated)
+        #expect(action != inactive)
+        #expect(action != newRuntime)
+        guard case .completed(let canSaveWorkouts) = await action() else {
+            Issue.record("Expected the injected authorization result")
+            return
+        }
+        #expect(canSaveWorkouts)
+    }
+
     @Test("Returning installs restore observers without this-launch authorization or an active scene")
     func returningInstallRestoresObservers() {
         #expect(LaunchExperiencePlanner.shouldRestoreHealthKitObservers(
