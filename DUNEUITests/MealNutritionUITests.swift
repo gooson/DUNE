@@ -103,16 +103,31 @@ final class MealNutritionUITests: UITestBaseCase {
     private func finishInput() {
         guard app.keyboards.firstMatch.exists else { return }
         let done = app.buttons["meal-item-keyboard-done"].firstMatch
-        if done.exists && done.isHittable {
-            done.tap()
-        } else {
-            _ = app.dismissKeyboardIfPresent()
+        if done.exists {
+            if done.isHittable {
+                done.tap()
+                return
+            }
+            // In Duo landscape the keyboard toolbar is outside the form's
+            // sheet. XCTest can report the visible Done button as unhittable.
+            let window = app.windows.firstMatch
+            let frame = done.frame
+            if !frame.isEmpty, window.frame.contains(frame) {
+                window.coordinate(withNormalizedOffset: .zero)
+                    .withOffset(CGVector(dx: frame.midX - window.frame.minX,
+                                         dy: frame.midY - window.frame.minY)).tap()
+                return
+            }
         }
+        _ = app.dismissKeyboardIfPresent()
     }
 
     private func enter(_ identifier: String, _ value: String) {
-        _ = reveal(identifier)
-        XCTAssertTrue(app.fillTextInput(identifier, with: value), "\(identifier) should accept \(value)")
+        let field = reveal(identifier)
+        let existingValue = field.value as? String ?? ""
+        let clearExisting = !existingValue.isEmpty && existingValue != field.placeholderValue
+        XCTAssertTrue(app.fillTextInput(identifier, with: value, clearExisting: clearExisting),
+                      "\(identifier) should accept \(value)")
         finishInput()
     }
 
