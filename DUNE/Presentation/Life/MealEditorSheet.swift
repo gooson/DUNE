@@ -5,8 +5,8 @@ struct MealEditorSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var record: MealRecord
     let store: MealStore
-    @State private var showSearch = false
-    @State private var itemEditor: MealItem?
+    @State private var searchRequest: SearchRequest?
+    @State private var itemEditor: ItemEditorRequest?
     @State private var replacement: MealItem?
     @State private var pendingResult: MealCaptureReview?
     @State private var captureContexts: [UUID: MealItemCaptureContext] = [:]
@@ -20,6 +20,18 @@ struct MealEditorSheet: View {
     @State private var barcodeChoices: [String] = []
     @State private var isSaving = false
     private let original: MealRecord
+
+    /// Pair each nested sheet presentation with the exact data to display.
+    private struct SearchRequest: Identifiable {
+        let query: String
+        let id = UUID()
+    }
+
+    private struct ItemEditorRequest: Identifiable {
+        let item: MealItem
+        let captureContext: MealItemCaptureContext?
+        var id: UUID { item.id }
+    }
 
     init(record: MealRecord, store: MealStore) {
         original = record
@@ -43,7 +55,7 @@ struct MealEditorSheet: View {
                 Section("Foods") {
                     ForEach(record.items) { item in
                         Button {
-                            itemEditor = item
+                            editItem(item)
                         } label: {
                             HStack {
                                 VStack(alignment: .leading, spacing: DS.Spacing.xs) {
@@ -74,9 +86,9 @@ struct MealEditorSheet: View {
                         }
                     }
                     if !isImported {
-                    Button("Find food", systemImage: "magnifyingglass") { replacement = nil; barcodeQuery = ""; showSearch = true }
+                    Button("Find food", systemImage: "magnifyingglass") { replacement = nil; searchRequest = SearchRequest(query: "") }
                         .accessibilityIdentifier("meal-editor-search")
-                    Button("Manual entry", systemImage: "square.and.pencil") { itemEditor = .manual() }
+                    Button("Manual entry", systemImage: "square.and.pencil") { editItem(.manual()) }
                         .accessibilityIdentifier("meal-editor-manual")
                     Button("Meal Photo", systemImage: "camera") { captureMode = .food }
                         .accessibilityIdentifier("meal-editor-photo")
@@ -146,13 +158,13 @@ struct MealEditorSheet: View {
             }
         }
         .interactiveDismissDisabled(isDirty || isSaving)
-        .sheet(isPresented: $showSearch, onDismiss: {
+        .sheet(item: $searchRequest, onDismiss: {
             if let pendingItem {
-                itemEditor = pendingItem; self.pendingItem = nil
-            } else if let replacement { itemEditor = replacement }
+                editItem(pendingItem); self.pendingItem = nil
+            } else if let replacement { editItem(replacement) }
             replacement = nil
-        }) {
-            MealFoodSearchSheet(store: store, initialQuery: replacement?.name ?? barcodeQuery) { item in
+        }) { request in
+            MealFoodSearchSheet(store: store, initialQuery: request.query) { item in
                 if let replacement {
                     var item = item
                     item.id = replacement.id
@@ -166,11 +178,14 @@ struct MealEditorSheet: View {
             }
         }
         .sheet(item: $itemEditor, onDismiss: {
-            if chooseFoodAfterEdit { chooseFoodAfterEdit = false; showSearch = true }
+            if chooseFoodAfterEdit {
+                chooseFoodAfterEdit = false
+                searchRequest = SearchRequest(query: replacement?.name ?? "")
+            }
             discardUnusedCaptureContexts()
-        }) { item in
-            MealItemEditorSheet(item: item, saved: record.items.contains { $0.id == item.id }, store: store,
-                                captureContext: captureContexts[item.id], onSave: upsert, onRemove: { remove(item.id) },
+        }) { request in
+            MealItemEditorSheet(item: request.item, saved: record.items.contains { $0.id == request.item.id }, store: store,
+                                captureContext: request.captureContext, onSave: upsert, onRemove: { remove(request.item.id) },
                                 onChooseFood: { replacement = $0; chooseFoodAfterEdit = true })
         }
         .confirmationDialog("Choose barcode", isPresented: Binding(get: { !barcodeChoices.isEmpty }, set: { if !$0 { barcodeChoices = [] } })) {
@@ -182,6 +197,10 @@ struct MealEditorSheet: View {
         }) { mode in
             MealCaptureSheet(mode: mode, onResult: { pendingResult = $0 })
         }
+    }
+
+    private func editItem(_ item: MealItem, captureContext: MealItemCaptureContext? = nil) {
+        itemEditor = ItemEditorRequest(item: item, captureContext: captureContext ?? captureContexts[item.id])
     }
 
     private func upsert(_ item: MealItem) {
@@ -211,10 +230,11 @@ struct MealEditorSheet: View {
             }
         case .label(let label):
             let item = MealItem.fromLabel(label)
-            captureContexts[item.id] = MealItemCaptureContext(
+            let context = MealItemCaptureContext(
                 previewData: review.previewData, content: .label(label.recognizedText)
             )
-            itemEditor = item
+            captureContexts[item.id] = context
+            editItem(item, captureContext: context)
         case .barcodes(let codes):
             if codes.count > 1 { barcodeChoices = codes }
             else if let code = codes.first { lookupCode(code) }
@@ -226,13 +246,11 @@ struct MealEditorSheet: View {
         Task {
             do {
                 let matches = try await FoodCatalogStore.shared.lookup(barcode: code)
-                if let first = matches.first, matches.count == 1 { itemEditor = .fromCatalog(first) }
-                else { barcodeQuery = code; replacement = nil; showSearch = true }
+                if let first = matches.first, matches.count == 1 { editItem(.fromCatalog(first)) }
+                else { replacement = nil; searchRequest = SearchRequest(query: code) }
             } catch { errorMessage = String(localized: "Food search is unavailable.") }
         }
     }
-
-    @State private var barcodeQuery = ""
 
     private func save() async {
         guard canSave else { return }

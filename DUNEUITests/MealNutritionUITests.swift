@@ -360,6 +360,7 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertTrue(reveal("meal-item-review-label-text").label.contains("Calories 120 kcal"))
         captureMeal("meal-label-correction-source")
         tap("meal-item-review-label-toggle")
+        XCTAssertTrue(element("meal-item-review-label-text").waitForNonExistence(timeout: 5))
         tap("meal-item-serving")
         XCTAssertEqual(reveal("meal-item-amount").value as? String, "150")
         tap("meal-item-review-photo")
@@ -387,8 +388,15 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertTrue(app.staticTexts["8801234567893"].exists)
         captureMeal("meal-barcode-photo-review")
         tap("meal-capture-review")
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        let seededQuery = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", "8801234567893"), object: search)
+        if XCTWaiter.wait(for: [seededQuery], timeout: 5) != .completed {
+            captureMeal("meal-barcode-query-failure")
+            XCTFail("The captured GTIN should initialize the search query")
+        }
         XCTAssertTrue(element("meal-search-empty").waitForExistence(timeout: 30))
-        XCTAssertEqual(app.searchFields.firstMatch.value as? String, "8801234567893")
+        XCTAssertEqual(search.value as? String, "8801234567893")
         captureMeal("meal-barcode-unregistered")
     }
 
@@ -418,8 +426,26 @@ final class MealNutritionUITests: UITestBaseCase {
         tap("meal-health-duplicate")
         XCTAssertTrue(app.buttons["Import as separate meal"].waitForExistence(timeout: 5))
         captureMeal("meal-health-import-duplicate-review")
-        app.buttons["Cancel"].tap()
+        let separate = app.buttons["Import as separate meal"].firstMatch
+        let cancel = app.buttons["Cancel"].firstMatch
+        if cancel.exists && cancel.isHittable {
+            cancel.tap()
+        } else {
+            // The compact confirmation exposes an outside-dismiss region.
+            let region = app.descendants(matching: .any)["PopoverDismissRegion"].firstMatch
+            let popover = app.popovers.firstMatch
+            XCTAssertTrue(region.exists && popover.exists)
+            let title = app.navigationBars["Health nutrition"].firstMatch
+            let outside = CGPoint(x: title.frame.midX, y: title.frame.midY)
+            XCTAssertTrue(region.frame.contains(outside) && !popover.frame.contains(outside))
+            region.coordinate(withNormalizedOffset: .zero)
+                .withOffset(CGVector(dx: outside.x - region.frame.minX, dy: outside.y - region.frame.minY)).tap()
+        }
+        XCTAssertTrue(separate.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["Health nutrition"].exists)
         XCTAssertFalse(app.staticTexts["Already imported"].exists)
+        XCTAssertEqual(app.buttons.matching(identifier: "meal-health-duplicate").count, 2)
+        captureMeal("meal-health-import-duplicate-cancelled")
         tap("meal-health-duplicate")
         XCTAssertTrue(app.buttons["Import as separate meal"].waitForExistence(timeout: 5))
         app.buttons["Import as separate meal"].tap()
@@ -614,11 +640,22 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertFalse(productName.isEmpty)
         tap("meal-item-serving")
         XCTAssertEqual(reveal("meal-item-amount").value as? String, "103")
-        XCTAssertTrue(app.staticTexts["USDA FoodData Central"].exists)
+        let source = "USDA FoodData Central · Sinto Gourmet"
+        _ = reveal("meal-item-name")
         captureMeal("meal-barcode-registered-product")
+        XCTAssertTrue(app.staticTexts[source].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["2019-04-01"].exists)
         tap("meal-item-confirm")
+        XCTAssertTrue(reveal("meal-editor-item").label.contains(source))
         saveMeal()
         assertMeal(productName)
+        tap("life-meal-record")
+        XCTAssertTrue(reveal("meal-editor-item").label.contains(source))
+        tap("meal-editor-item")
+        XCTAssertTrue(app.staticTexts[source].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["2019-04-01"].exists)
+        tap("meal-item-cancel")
+        tap("meal-editor-cancel")
 
         if !originallyInstalled {
             addMeal()
