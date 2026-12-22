@@ -38,8 +38,10 @@ actor FoodCatalogStore {
     private let directory: URL
     private let selectionURL: URL
     private let resources: Bundle
-    private var containers: [String: ModelContainer] = [:]
-    private var pending: [String: Task<ModelContainer, Error>] = [:]
+    // Keep the completed task as the cache. An old loader cannot republish
+    // its container after a concurrent removal has dropped the task.
+    private var stores: [String: Task<ModelContainer, Error>] = [:]
+    private var changing: Set<FoodCatalogPack> = []
 
     init(
         directory: URL = URL.cachesDirectory.appending(path: "PublicFoodCatalog"),
@@ -57,20 +59,31 @@ actor FoodCatalogStore {
     }
 
     func setInstalled(_ installed: Bool, pack: FoodCatalogPack) async throws {
-        // Continue serving the current selection until the new store is complete.
-        guard try installedPacks().contains(pack) != installed else { return }
-        let store = try await container(for: pack.rawValue)
-        try Task.checkCancellation()
-        var selected = try installedPacks()
+        guard changing.insert(pack).inserted else { throw FoodPackLoader.Failure.busy }
+        defer { changing.remove(pack) }
+        let name = pack.rawValue
         if installed {
+            guard try !installedPacks().contains(pack) else { return }
+            _ = try await container(for: name)
+            try Task.checkCancellation()
+            var selected = try installedPacks()
             selected.insert(pack)
+            try saveSelection(selected)
         } else {
-            // Only this optional public pack lives in this container. The
-            // bundled release is retained so a later reinstall works offline.
-            try store.erase()
-            containers[pack.rawValue] = nil
-            selected.remove(pack)
+            // Removal must also work when Caches was purged or the bundle is
+            // unreadable. Never materialize a database merely to remove it.
+            var selected = try installedPacks()
+            if selected.remove(pack) != nil { try saveSelection(selected) }
+            if let task = stores.removeValue(forKey: name),
+               case .success(let store) = await task.result {
+                try store.erase()
+            } else {
+                FoodPackLoader.prune(name, in: directory, keeping: nil)
+            }
         }
+    }
+
+    private func saveSelection(_ selected: Set<FoodCatalogPack>) throws {
         try FileManager.default.createDirectory(at: selectionURL.deletingLastPathComponent(),
                                                 withIntermediateDirectories: true)
         try JSONEncoder().encode(selected).write(to: selectionURL, options: .atomic)
@@ -86,17 +99,31 @@ actor FoodCatalogStore {
             try Task.checkCancellation()
             let context = ModelContext(basic)
             return try Self.suggestions.prefix(maximum).compactMap { name in
-                try matches(name, in: context, limit: 1, exact: true).first
+                try matches(name, in: context, limit: 1, kind: .exact).first
             }
         }
+        let basic = try await container(for: Self.basic)
+        try Task.checkCancellation()
+        var optional: [FoodCatalogPack: (task: Task<ModelContainer, Error>, store: ModelContainer)] = [:]
+        for pack in FoodCatalogPack.allCases where try installedPacks().contains(pack) {
+            if let store = try await enabledContainer(for: pack), let task = stores[pack.rawValue] {
+                optional[pack] = (task, store)
+            }
+        }
+        // Other packs can be removed during any suspension. Only create
+        // contexts after checking the final selection, with no more awaits.
+        let current = try installedPacks()
+        let active = [basic] + optional.compactMap { pack, loaded in
+            current.contains(pack) && stores[pack.rawValue] == loaded.task ? loaded.store : nil
+        }
+        let contexts = active.map { ModelContext($0) }
         var results: [FoodCatalogEntry] = []
-        let installed = try installedPacks()
-        for name in [Self.basic] + installed.map(\.rawValue).sorted() {
-            let store = try await container(for: name)
-            try Task.checkCancellation()
-            let context = ModelContext(store)
-            results += try matches(key, in: context, limit: maximum, exact: true)
-            results += try matches(key, in: context, limit: maximum * 2, exact: false)
+        for kind in [Match.exact, .prefix, .partial] {
+            for context in contexts {
+                try Task.checkCancellation()
+                results += try matches(key, in: context, limit: maximum, kind: kind)
+            }
+            if results.count >= maximum { break }
         }
         let ranked = results.map { food -> (FoodCatalogEntry, Int) in
             let name = FoodCatalogEntry.searchKey(food.name)
@@ -110,14 +137,19 @@ actor FoodCatalogStore {
         }.prefix(maximum).map(\.0)
     }
 
+    private enum Match { case exact, prefix, partial }
+
     private func matches(
-        _ key: String, in context: ModelContext, limit: Int, exact: Bool
+        _ key: String, in context: ModelContext, limit: Int, kind: Match
     ) throws -> [FoodCatalogEntry] {
         let predicate: Predicate<CatalogFood>
-        if exact {
+        switch kind {
+        case .exact:
             predicate = #Predicate<CatalogFood> { $0.nameKey == key }
-        } else {
-            predicate = #Predicate<CatalogFood> { $0.nameKey != key && $0.keywords.contains(key) }
+        case .prefix:
+            predicate = #Predicate<CatalogFood> { $0.nameKey != key && $0.nameKey.starts(with: key) }
+        case .partial:
+            predicate = #Predicate<CatalogFood> { !$0.nameKey.starts(with: key) && $0.keywords.contains(key) }
         }
         var fetch = FetchDescriptor(predicate: predicate, sortBy: [SortDescriptor(\CatalogFood.foodID)])
         fetch.fetchLimit = limit
@@ -129,23 +161,41 @@ actor FoodCatalogStore {
         guard let code = MealGTIN.normalized(barcode) else { return [] }
         // The Korean files have manufacturing report numbers, not GTINs.
         guard try installedPacks().contains(.foundationUS) else { return [] }
-        let store = try await container(for: FoodCatalogPack.foundationUS.rawValue)
+        guard let store = try await enabledContainer(for: .foundationUS) else { return [] }
         let fetch = FetchDescriptor<CatalogFood>(predicate: #Predicate { $0.barcode == code })
         let decoder = JSONDecoder()
         return try ModelContext(store).fetch(fetch).map { try decoder.decode(FoodCatalogEntry.self, from: $0.payload) }
     }
 
+    private func enabledContainer(for pack: FoodCatalogPack) async throws -> ModelContainer? {
+        do {
+            let result = try await container(for: pack.rawValue)
+            try Task.checkCancellation()
+            return try installedPacks().contains(pack) ? result : nil
+        } catch is CancellationError where !Task.isCancelled {
+            // The pack was removed while it was loading. Keep the caller's
+            // search alive so it can still show the remaining catalogs.
+            return nil
+        } catch {
+            try Task.checkCancellation()
+            if try !installedPacks().contains(pack) { return nil }
+            throw error
+        }
+    }
+
     private func container(for name: String) async throws -> ModelContainer {
-        if let ready = containers[name] { return ready }
-        if let task = pending[name] { return try await task.value }
-        let task = Task.detached(priority: .userInitiated) { [directory, resources] in
+        let task = stores[name] ?? Task.detached(priority: .userInitiated) { [directory, resources] in
             try FoodPackLoader.open(name, directory: directory, resources: resources)
         }
-        pending[name] = task
-        defer { pending[name] = nil }
-        let store = try await task.value
-        containers[name] = store
-        return store
+        stores[name] = task
+        do {
+            let store = try await task.value
+            guard stores[name] == task else { throw CancellationError() }
+            return store
+        } catch {
+            if stores[name] == task { stores[name] = nil }
+            throw error
+        }
     }
 }
 
@@ -158,7 +208,7 @@ private enum FoodPackLoader {
     }
 
     enum Failure: Error {
-        case invalidPack
+        case invalidPack, busy
     }
 
     static func open(_ name: String, directory: URL, resources: Bundle) throws -> ModelContainer {
@@ -177,7 +227,10 @@ private enum FoodPackLoader {
         let container = try ModelContainer(for: schema, configurations: config)
         var context = ModelContext(container)
         let count = try context.fetchCount(FetchDescriptor<CatalogFood>())
-        if count == info.count { return container }
+        if count == info.count {
+            prune(name, in: directory, keeping: database)
+            return container
+        }
         let packed = try Data(contentsOf: url)
         let digest = SHA256.hash(data: packed).map { String(format: "%02x", $0) }.joined()
         guard digest == info.sha256 else { throw Failure.invalidPack }
@@ -200,7 +253,29 @@ private enum FoodPackLoader {
         }
         guard inserted == info.count else { throw Failure.invalidPack }
         try context.save()
+        prune(name, in: directory, keeping: database)
         return container
+    }
+
+    /// Cache eviction is best effort. Never recurse or follow links, and only
+    /// remove this pack's versioned SHA-256 databases and SQLite sidecars.
+    static func prune(_ name: String, in directory: URL, keeping current: URL?) {
+        let keys: Set<URLResourceKey> = [.isRegularFileKey, .isSymbolicLinkKey]
+        guard (try? directory.resourceValues(forKeys: [.isSymbolicLinkKey]))?.isSymbolicLink == false,
+              let files = try? FileManager.default.contentsOfDirectory(
+                at: directory, includingPropertiesForKeys: Array(keys)
+              ) else { return }
+        let prefix = name + "-v1-"
+        for file in files where file.lastPathComponent.hasPrefix(prefix) {
+            let suffix = file.lastPathComponent.dropFirst(prefix.count)
+            let digest = suffix.prefix(64)
+            guard digest.count == 64, digest.allSatisfy({ "0123456789abcdef".contains($0) }),
+                  [".sqlite", ".sqlite-shm", ".sqlite-wal", ".sqlite-journal"].contains(String(suffix.dropFirst(64))),
+                  current?.lastPathComponent != prefix + digest + ".sqlite",
+                  let metadata = try? file.resourceValues(forKeys: keys),
+                  metadata.isRegularFile == true, metadata.isSymbolicLink == false else { continue }
+            try? FileManager.default.removeItem(at: file)
+        }
     }
 
     private static func unpack(_ input: Data, size: Int) throws -> Data {

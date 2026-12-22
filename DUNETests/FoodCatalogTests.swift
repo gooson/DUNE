@@ -20,6 +20,10 @@ struct FoodCatalogTests {
         #expect(suggestions.map(\.name) == ["현미밥", "쌀밥"])
         #expect(try await store.search("밥", limit: -1).isEmpty)
         #expect(try await store.search("...").isEmpty)
+        // Hundreds of meat-containing entries sort before the first prefix
+        // by source ID. The fetch limit must apply after choosing match kind.
+        let meat = try await store.search("고기", limit: 1)
+        #expect(meat.first?.name.hasPrefix("고기") == true)
         let results = try await store.search("현 미 밥")
         let rice = try #require(results.first)
         #expect(rice.sourceID == "D101-050000000-0001")
@@ -66,6 +70,42 @@ struct FoodCatalogTests {
         #expect(product.gtin == nil && product.packageAmount == 60)
         try await store.setInstalled(false, pack: .processedKR)
         #expect(try await store.search("반시고구마").isEmpty)
+    }
+
+    @Test("Disabling a purged pack skips import and preserves other files")
+    func removePurgedPack() async throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let selection = directory.appending(path: "selection.json")
+        try JSONEncoder().encode([FoodCatalogPack.processedKR]).write(to: selection)
+        let digest = String(repeating: "a", count: 64)
+        let stale = "food-products-v1-\(digest).sqlite"
+        let keep = ["food-products-not-a-database", "food-us-v1-\(digest).sqlite", "meals.store"]
+        for file in [stale, stale + "-wal"] + keep {
+            try Data().write(to: directory.appending(path: file))
+        }
+        let store = makeStore(directory)
+        try await store.setInstalled(false, pack: .processedKR)
+        #expect(try await store.installedPacks().isEmpty)
+        let files = try FileManager.default.contentsOfDirectory(atPath: directory.path)
+        #expect(Set(files) == Set(keep + ["selection.json"]))
+    }
+
+    @Test("Removing an optional pack cannot cancel an in-flight search or republish stale food")
+    func concurrentRemoval() async throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try JSONEncoder().encode([FoodCatalogPack.foundationUS])
+            .write(to: directory.appending(path: "selection.json"))
+        let store = makeStore(directory)
+        async let lookup = store.lookup(barcode: "852375003021")
+        try await store.setInstalled(false, pack: .foundationUS)
+        _ = try await lookup
+        #expect(try await store.lookup(barcode: "852375003021").isEmpty)
+        try await store.setInstalled(true, pack: .foundationUS)
+        #expect(try await store.lookup(barcode: "852375003021").first?.sourceID == "516913")
     }
 
     private func makeStore(_ directory: URL) -> FoodCatalogStore {
