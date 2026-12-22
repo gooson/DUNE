@@ -126,8 +126,14 @@ def us(root, fetch, hashes):
     for row in foundation + branded:
         product = row['dataType'] == 'Branded'
         gtin = row.get('gtinUpc')
-        if product and (not valid_gtin(gtin or '') or row.get('servingSizeUnit') not in ('g', 'GRM')):
-            continue
+        # USDA GBFPD publishes values per 100 of the supplier's unit. Never
+        # convert a volume to weight or infer a unit for an unknown label.
+        basis = 'grams'
+        if product:
+            unit_code = (row.get('servingSizeUnit') or '').strip().upper()
+            basis = {'G': 'grams', 'GRM': 'grams', 'ML': 'milliliters', 'MLT': 'milliliters'}.get(unit_code)
+            if not basis or not valid_gtin(gtin or ''):
+                continue
         raw = {n['nutrientId'] if product else n['nutrient']['id']: n for n in row['foodNutrients']}
         nutrients = {}
         energy_id = None
@@ -149,7 +155,7 @@ def us(root, fetch, hashes):
         yield dict(id=f'USDA:{code}:{release}', sourceID=code, name=row['description'],
                    source='USDA FoodData Central', brand=row.get('brandOwner'), release=release,
                    preparation=row['dataType'], method=f'FDC {energy_id}' if energy_id else None,
-                   basisAmount=100, basisUnit='grams', nutrients=nutrients, gtin=gtin,
+                   basisAmount=100, basisUnit=basis, nutrients=nutrients, gtin=gtin,
                    servingAmount=number(row.get('servingSize')) or None)
 
 

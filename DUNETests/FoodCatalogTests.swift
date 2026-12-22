@@ -59,6 +59,22 @@ struct FoodCatalogTests {
         #expect(try await makeStore(directory).installedPacks().isEmpty)
     }
 
+    @Test("USDA branded ml and MLT products keep the volume basis and serving")
+    func brandedVolumes() async throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = makeStore(directory)
+        try await store.setInstalled(true, pack: .foundationUS)
+        let liquid = try #require(try await store.lookup(barcode: "0804551196935").first)
+        #expect(liquid.sourceID == "1091725" && liquid.source == "USDA FoodData Central")
+        #expect(liquid.basisUnit == .milliliters && liquid.basisAmount == 100)
+        #expect(liquid.servingAmount == 30 && liquid.nutrients.energyKcal == 33)
+        let sauce = try #require(try await store.lookup(barcode: "0684191858024").first)
+        #expect(sauce.sourceID == "2622729" && sauce.release == "2023-08-31")
+        #expect(sauce.basisUnit == .milliliters && sauce.basisAmount == 100)
+        #expect(sauce.servingAmount == 5 && sauce.nutrients.sodiumMG == 500)
+    }
+
     @Test("Manufacturing report numbers do not create barcodes")
     func processedFoods() async throws {
         let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
