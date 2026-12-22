@@ -252,9 +252,14 @@ private struct CheckInSettingsView: View {
                             .frame(minHeight: 44)
                             .accessibilityIdentifier("checkin-weekday")
                         }
-                        DatePicker("Reminder Time", selection: $time, displayedComponents: .hourAndMinute)
-                            .datePickerStyle(.wheel)
-                            .accessibilityIdentifier("checkin-time")
+                        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                            Text("Reminder Time").font(.subheadline.weight(.medium))
+                            DatePicker("Reminder Time", selection: $time, displayedComponents: .hourAndMinute)
+                                .datePickerStyle(.wheel)
+                                .labelsHidden()
+                                .frame(maxWidth: .infinity)
+                                .accessibilityIdentifier("checkin-time")
+                        }
                     }
                 }
                 if store.notificationsDenied {
@@ -281,22 +286,26 @@ private struct CheckInSettingsView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            Button {
-                save()
-            } label: {
-                if isSaving { ProgressView().frame(maxWidth: .infinity, minHeight: 44) }
-                else { Text("Save").frame(maxWidth: .infinity, minHeight: 44) }
-            }
-            .buttonStyle(.borderedProminent)
-            .accessibilityIdentifier("checkin-settings-save")
-            Button("Cancel") { dismiss() }
-                .frame(maxWidth: .infinity, minHeight: 44)
-                .accessibilityIdentifier("checkin-settings-cancel")
         }
         .disabled(isSaving)
-        .navigationBarBackButtonHidden(isSaving)
+        .navigationBarBackButtonHidden(true)
         .englishNavigationTitle("Check-in Settings")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Cancel") { dismiss() }
+                    .disabled(isSaving)
+                    .accessibilityIdentifier("checkin-settings-cancel")
+            }
+            ToolbarItem(placement: .confirmationAction) {
+                Button { save() } label: {
+                    if isSaving { ProgressView() }
+                    else { Text("Save") }
+                }
+                .disabled(isSaving)
+                .accessibilityIdentifier("checkin-settings-save")
+            }
+        }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("checkin-settings-screen")
         .alert("Could not save check-in settings", isPresented: $saveError) {
