@@ -118,6 +118,8 @@ Life의 링 옆에는 현재 진행 상태를 설명하는 문장을 둔다. 히
 
 2026-12-21 [Game Center 운동 경쟁 조작형 시안](game-center-competition-proposal.html)과 [경쟁 규칙·데이터 설계](../../plans/2026-12-21-game-center-competition.md)를 추가했다. Activity의 경쟁 진입, 종목별 순위, 친구 대결, 공개 동의와 갱신 상태를 연결하는 승인 검토용 Astra 제안이다. 실서비스 연동 및 실제 앱 화면 캡처는 구현 이후 검증한다.
 
+[주간 운동 리그·5K 메달 Astra 재디자인 시안](competition-medals-proposal.html)은 실제 앱의 종목별 엠블럼을 기본 배지 컬렉션과 어울리는 입체 금세공·법랑 원화로 발전시키는 제안이다. 현행 화면과 새 원화를 비교하며 실제 표시 크기 및 밝음·어두움 배경을 검토한다. [실제 앱 적용 화면](../phone-design-map/actual/competition-medals-2026-12-23/index.html)과 검증 출처를 함께 확인할 수 있다.
+
 iPhone의 [1대1 대결 공유 설정](game-center-competition-proposal.html?scene=settings)에서는 주간 활동을 선택한 경우에만 대결 점수 공유를 별도로 켤 수 있다. 시작할 때는 꺼져 있다. A24의 친구 대결을 누르면 동의 전에는 A27 공개 설정으로, 동의 후에는 Game Center로 이동한다. 운동을 수정해도 이번 주 대결 최고 점수는 낮아지지 않으며 공개를 꺼도 이미 보낸 점수는 남는다. 일반 순위 탭은 주간 활동과 5K 타임 두 가지로 유지한다.
 
 2026-12-21 [통합 배지 컬렉션 승인 시안](unified-badge-collection.md)을 추가했다. 운동 메달 및 누적 목표, 기념일 컬렉션과 진입을 연결한다.
