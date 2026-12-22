@@ -97,7 +97,8 @@ extension CompetitionParticipation {
 }
 
 @MainActor
-protocol CompetitionParticipationStoring {
+protocol CompetitionParticipationStoring: AnyObject {
     var state: CompetitionParticipation? { get }
+    var rememberedAccount: String? { get set }
     func save(_ value: CompetitionParticipation?) throws
 }

@@ -580,7 +580,7 @@ struct DUNEApp: App {
                 await requestDeferredNotificationAuthorizationIfNeeded()
                 await recheckNightlyHRVIfReady()
                 if hasStartedRuntimeServices, canLoadHealthKitData {
-                    await CompetitionModel.shared.refreshIfParticipating()
+                    await CompetitionModel.shared.restoreConnection()
                 }
                 await CompetitionModel.shared.refreshReminders()
             }
@@ -904,7 +904,7 @@ struct DUNEApp: App {
             WatchSessionManager.shared.publishCompetitionSnapshot(.init(generatedAt: now, record: record))
         }
         if canLoadHealthKitData {
-            Task { await CompetitionModel.shared.refreshIfParticipating() }
+            Task { await CompetitionModel.shared.restoreConnection() }
         }
 
         // Request bulk sync of recent Watch workouts that may not have synced via CloudKit

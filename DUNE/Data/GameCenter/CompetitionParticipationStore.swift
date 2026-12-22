@@ -10,13 +10,25 @@ final class CompetitionParticipationStore: CompetitionParticipationStoring {
     }
 
     private static let key = "competition.participationRevision.v1"
+    private static let connectionKey = "competition.connectedAccount.v1"
     private let directory: URL?
     private let defaults: UserDefaults
     private(set) var state: CompetitionParticipation?
+    private var sessionAccount: String?
+
+    // Connecting for rankings is independent of consenting to score publication.
+    var rememberedAccount: String? {
+        get { sessionAccount }
+        set {
+            sessionAccount = newValue
+            if directory != nil { defaults.set(newValue, forKey: Self.connectionKey) }
+        }
+    }
 
     init(directory: URL? = nil, defaults: UserDefaults = .standard) {
         self.directory = directory
         self.defaults = defaults
+        sessionAccount = directory == nil ? nil : defaults.string(forKey: Self.connectionKey)
         if let url, let revision = defaults.string(forKey: Self.key),
            let data = try? Data(contentsOf: url),
            let saved = try? JSONDecoder().decode(Saved.self, from: data),
