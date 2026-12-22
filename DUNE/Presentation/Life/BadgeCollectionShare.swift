@@ -1,7 +1,11 @@
 import SwiftUI
 
+enum BadgeGrandPosterStyle: String, CaseIterable, Hashable, Sendable {
+    case standard, crown, hall
+}
+
 /// Frozen, earned-only image input. The poster never includes workout IDs or raw workout metrics.
-enum BadgeShareItem {
+enum BadgeShareItem: Sendable {
     case workout(WorkoutCollectionBadge)
     case seasonal(SeasonalMissionOccurrence, SeasonalMissionAward)
     case universe(BadgeUniverseDefinition, BadgeUniverseAward, BadgeUniverseEvidence?, Bool)
@@ -39,10 +43,21 @@ enum BadgeShareItem {
         if case .workout(let badge) = self { return badge.isReconstructed }
         return false
     }
+
+    @MainActor @ViewBuilder
+    var artwork: some View {
+        switch self {
+        case .workout(let badge): WorkoutCollectionBadgeArtwork(badge: badge)
+        case .seasonal(let occurrence, let award):
+            SeasonalMissionArtworkView(occurrence: occurrence, artworkVersion: award.artworkVersion)
+        case .universe(let definition, let award, _, _):
+            BadgeUniverseArtwork(model: .shared, definition: definition, year: award.year, unlocked: true)
+        }
+    }
 }
 
 /// Display-only evidence frozen when the sheet opens. No raw measurement or workout identity enters the poster.
-struct BadgeShareMetric {
+struct BadgeShareMetric: Sendable {
     let currentValue: String?
     let firstValue: String?
     let currentDate: Date?
@@ -70,14 +85,15 @@ struct BadgeShareMetric {
     }
 }
 
-struct BadgeCollectionShare: Identifiable {
+struct BadgeCollectionShare: Identifiable, Sendable {
     let id = UUID()
     let title: String
     let items: [BadgeShareItem]
     let metrics: [BadgeShareMetric?]
     let capturedAt: Date
+    let supportsGrandPoster: Bool
 
-    init(title: String, items: [BadgeShareItem], capturedAt: Date = .now) {
+    init(title: String, items: [BadgeShareItem], capturedAt: Date = .now, isCollection: Bool = false) {
         self.title = title
         self.capturedAt = capturedAt
         // Strip internal workout identity before handing data to the image sheet.
@@ -106,17 +122,46 @@ struct BadgeCollectionShare: Identifiable {
         }.map(\.element)
         self.items = sorted.map(\.0)
         self.metrics = sorted.map(\.1)
+        supportsGrandPoster = isCollection || sorted.count > 1
     }
 
     var displayedDate: Date? {
-        guard items.count == 1 else { return capturedAt }
+        guard !supportsGrandPoster, items.count == 1 else { return capturedAt }
         return items.first?.earnedAt ?? metrics.first.flatMap { $0?.currentDate }
     }
     static func displayLimit(for format: HeroShareFormat) -> Int { format == .story ? 9 : 6 }
 
+    static let grandPageCapacity = 96
+
+    func pageCount(style: BadgeGrandPosterStyle) -> Int {
+        guard !items.isEmpty else { return 0 }
+        return style == .standard ? 1 : (items.count - 1) / Self.grandPageCapacity + 1
+    }
+
+    func pageRange(style: BadgeGrandPosterStyle, page: Int) -> Range<Int>? {
+        guard (0..<pageCount(style: style)).contains(page) else { return nil }
+        if style == .standard { return items.indices }
+        let start = page * Self.grandPageCapacity
+        return start..<min(items.count, start + Self.grandPageCapacity)
+    }
+
     @MainActor
-    func render(format: HeroShareFormat, theme: AppTheme, scheme: ColorScheme, showsDate: Bool, showsQR: Bool = false) -> UIImage? {
-        guard !items.isEmpty else { return nil }
+    func render(
+        format: HeroShareFormat, theme: AppTheme, scheme: ColorScheme, showsDate: Bool, showsQR: Bool = false,
+        style: BadgeGrandPosterStyle = .standard, page: Int = 0
+    ) -> UIImage? {
+        guard let range = pageRange(style: style, page: page) else { return nil }
+        if style != .standard {
+            let poster = BadgeGrandCollectionPoster(
+                collection: self, format: format, theme: theme, scheme: scheme,
+                showsDate: showsDate, showsQR: showsQR, style: style, page: page, range: range
+            )
+            let renderer = ImageRenderer(content: poster)
+            renderer.proposedSize = ProposedViewSize(format.size)
+            renderer.scale = 3
+            renderer.isOpaque = true
+            return renderer.uiImage
+        }
         let poster = BadgeCollectionSharePoster(collection: self, format: format,
                                                 theme: theme, scheme: scheme, showsDate: showsDate, showsQR: showsQR)
         let renderer = ImageRenderer(content: poster)
@@ -147,7 +192,7 @@ private struct BadgeCollectionSharePoster: View {
             }
             .foregroundStyle(style.accent)
             Spacer(minLength: 0)
-            if collection.items.count == 1, let item = collection.items.first {
+            if !collection.supportsGrandPoster, collection.items.count == 1, let item = collection.items.first {
                 singleBadge(item, metric: collection.metrics.first ?? nil)
             } else {
                 badgeGrid
@@ -163,7 +208,7 @@ private struct BadgeCollectionSharePoster: View {
                 }
                 .foregroundStyle(style.ink)
             }
-            if showsDate, collection.items.count > 1, let date = collection.displayedDate {
+            if showsDate, collection.supportsGrandPoster, let date = collection.displayedDate {
                 VStack(spacing: 2) {
                     Text(date, format: .dateTime.year().month(.abbreviated).day())
                 }
@@ -192,7 +237,7 @@ private struct BadgeCollectionSharePoster: View {
         return VStack(spacing: isStory ? (showsQR ? 10 : 18) : (metric == nil ? 12 : 6)) {
             Text(verbatim: item.subtitle).font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(style.accent).multilineTextAlignment(.center).lineLimit(2)
-            artwork(item)
+            item.artwork
                 .frame(width: artworkSize, height: artworkSize)
             Text(verbatim: item.title).font(.system(size: 30, weight: .bold))
                 .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.7)
@@ -275,7 +320,7 @@ private struct BadgeCollectionSharePoster: View {
     private func badgeTile(_ item: BadgeShareItem, metric: BadgeShareMetric?) -> some View {
         let artworkSize: CGFloat = showsQR ? (isStory ? 75 : 65) : (isStory ? 83 : 74)
         return VStack(spacing: 4) {
-            artwork(item).frame(width: artworkSize, height: artworkSize)
+            item.artwork.frame(width: artworkSize, height: artworkSize)
             if let value = metric?.currentValue {
                 Text(verbatim: (metric?.recentStairLabel.map { $0 + " · " } ?? "") + value).font(.system(size: 11, weight: .bold, design: .rounded))
                     .foregroundStyle(style.accent).lineLimit(1).minimumScaleFactor(0.65)
@@ -288,14 +333,500 @@ private struct BadgeCollectionSharePoster: View {
         .frame(width: 92)
     }
 
-    @ViewBuilder
-    private func artwork(_ item: BadgeShareItem) -> some View {
-        switch item {
-        case .workout(let badge): WorkoutCollectionBadgeArtwork(badge: badge)
-        case .seasonal(let occurrence, let award):
-            SeasonalMissionArtworkView(occurrence: occurrence, artworkVersion: award.artworkVersion)
-        case .universe(let definition, let award, _, _):
-            BadgeUniverseArtwork(model: .shared, definition: definition, year: award.year, unlocked: true)
+}
+
+/// Geometry is in export pixels, including each original medal's transparent margin.
+struct BadgeGrandPosterLayout {
+    struct Medal: Identifiable {
+        let id: Int
+        let center: CGPoint
+        var size: CGFloat
+        let glints: Bool
+        var frame: CGRect { CGRect(x: center.x - size / 2, y: center.y - size / 2, width: size, height: size) }
+    }
+
+    struct Rail {
+        let y: CGFloat
+        let halfWidth: CGFloat
+        let medals: Range<Int>
+    }
+
+    let story: Bool
+    let height: CGFloat
+    let center: CGPoint
+    let crest: CGPoint
+    let heart: CGFloat
+    private(set) var medals: [Medal] = []
+    private(set) var rails: [Rail] = []
+
+    init(range: Range<Int>, format: HeroShareFormat, style: BadgeGrandPosterStyle) {
+        story = format == .story
+        height = format.size.height * 3
+        center = CGPoint(x: 540, y: story ? 904 : 663)
+        let count = range.count
+        if style == .hall {
+            crest = CGPoint(x: 540, y: story ? 363 : 197)
+            heart = 0
+            hang(range)
+        } else {
+            crest = CGPoint(x: 540, y: center.y + (count == 1 ? 203 : 0))
+            heart = count == 1 ? 132 : count <= 12 ? 183 : count <= 32 ? 151 : count <= 60 ? 112 : 93
+            surround(range)
         }
+    }
+
+    /// Allocate partial rings in proportion to their circumferences.
+    private mutating func surround(_ range: Range<Int>) {
+        if range.count == 1 {
+            medals = [Medal(id: range.lowerBound, center: CGPoint(x: 540, y: center.y - 140), size: 380, glints: true)]
+            return
+        }
+        let radii: [CGFloat]
+        switch range.count {
+        case ...12: radii = [320]
+        case ...32: radii = [234, 399]
+        case ...60: radii = [180, 301, 422]
+        default: radii = [144, 239, 334, 429]
+        }
+        var fraction: CGFloat = 0
+        let total = radii.reduce(0, +)
+        for (ring, radius) in radii.enumerated() {
+            fraction += radius
+            let end = Int((CGFloat(range.count) * fraction / total).rounded())
+            let count = end - medals.count
+            let size: CGFloat = switch radii.count {
+            case 1: range.count <= 8 ? 214 : 165
+            case 2: ring == 0 ? 120 : 124
+            case 3: 91
+            default: 70
+            }
+            let phase: CGFloat = count == 2 ? 0.5 : ring == 0 ? 0 : 0.5
+            for i in 0..<count {
+                let angle = 2 * CGFloat.pi * (CGFloat(i) + phase) / CGFloat(count)
+                let point = CGPoint(x: 540 + radius * sin(angle), y: center.y - radius * cos(angle))
+                medals.append(Medal(id: range.lowerBound + medals.count, center: point, size: size, glints: i % 5 == 0))
+            }
+        }
+        // A square plaque can extend beyond the circular enamel on diagonal neighbours.
+        for i in medals.indices {
+            for j in 0..<i where medals[i].frame.intersects(medals[j].frame) {
+                let a = medals[i].center, b = medals[j].center
+                let limit = max(abs(a.x - b.x), abs(a.y - b.y)) - 1
+                medals[i].size = min(medals[i].size, limit)
+                medals[j].size = min(medals[j].size, limit)
+            }
+        }
+    }
+
+    private mutating func hang(_ range: Range<Int>) {
+        let weights: [Int] = switch range.count {
+        case ...2: [1]
+        case ...6: [2, 3]
+        case ...11: [1, 3, 4]
+        case ...20: [2, 4, 6, 8]
+        case ...32: [3, 5, 7, 8, 9]
+        case ...48: [4, 6, 8, 10, 10, 10]
+        case ...64: [4, 6, 8, 10, 12, 12, 12]
+        case ...80: [6, 8, 10, 10, 10, 12, 12, 12]
+        default: [6, 8, 10, 12, 12, 12, 12, 12, 12]
+        }
+        let top: CGFloat = story ? 504 : 300
+        let available = height - top - (story ? 333 : 206)
+        let step = min(540, available / CGFloat(weights.count))
+        let start = top + (available - step * CGFloat(weights.count)) / 2
+        var accumulated = 0
+        let total = weights.reduce(0, +)
+        for (row, weight) in weights.enumerated() {
+            accumulated += weight
+            let end = (range.count * accumulated + total / 2) / total
+            let count = end - medals.count
+            let y = start + (CGFloat(row) + 0.5) * step
+            let pitch = min(818 / CGFloat(count), step * 1.15)
+            let size = min(step * 0.83, pitch * 0.96)
+            rails.append(Rail(y: y - step * 0.49, halfWidth: max(205, CGFloat(count) * pitch / 2), medals: medals.count..<end))
+            for i in 0..<count {
+                let x = 540 + pitch * (CGFloat(i) - CGFloat(count - 1) / 2)
+                let point = CGPoint(x: x, y: y + size * 0.08)
+                medals.append(Medal(id: range.lowerBound + medals.count, center: point, size: size, glints: i == row % count))
+            }
+        }
+    }
+}
+
+struct BadgeGrandCollectionPoster: View {
+    let collection: BadgeCollectionShare
+    let format: HeroShareFormat
+    let theme: AppTheme
+    let scheme: ColorScheme
+    let showsDate: Bool
+    let showsQR: Bool
+    let style: BadgeGrandPosterStyle
+    let page: Int
+    let range: Range<Int>
+
+    private var story: Bool { format == .story }
+    private var foot: CGFloat { story ? 1700 : 1248 }
+    private var ink: Color { scheme == .dark ? BadgeRevealPalette.gold : BadgeRevealPalette.bronze.mix(with: .black, by: 0.5) }
+    private var label: String {
+        var parts = [String]()
+        let pages = collection.pageCount(style: style)
+        if pages > 1 { parts.append("\(page + 1) / \(pages)") }
+        if showsDate { parts.append(collection.capturedAt.formatted(date: .abbreviated, time: .omitted)) }
+        return parts.joined(separator: "   ·   ")
+    }
+
+    var body: some View {
+        let layout = BadgeGrandPosterLayout(range: range, format: format, style: style)
+        let palette = SocialShareCardStyle(theme: theme, scheme: scheme)
+        ZStack {
+            Canvas { context, _ in
+                GrandEngraving(layout: layout, dark: scheme == .dark, accent: palette.accent, ink: ink)
+                    .draw(in: &context)
+            }
+            ForEach(layout.medals) { medal in
+                collection.items[medal.id].artwork
+                    .frame(width: medal.size, height: medal.size)
+                    .shadow(color: .black.opacity(0.55), radius: medal.size * 0.055, y: medal.size * 0.03)
+                    .position(medal.center)
+            }
+            Canvas { context, _ in
+                for medal in layout.medals where medal.glints {
+                    let point = CGPoint(x: medal.center.x + medal.size * 0.24, y: medal.center.y - medal.size * 0.34)
+                    context.gleam(at: point, size: max(7, medal.size * 0.1))
+                }
+            }
+            heading
+            tally(layout)
+            footer
+        }
+        .foregroundStyle(ink)
+        .lineLimit(1)
+        .minimumScaleFactor(0.5)
+        .frame(width: 1080, height: layout.height)
+        .scaleEffect(1.0 / 3.0)
+        .frame(width: format.size.width, height: format.size.height)
+        .environment(\.appTheme, theme)
+        .environment(\.colorScheme, scheme)
+    }
+
+    @ViewBuilder private var heading: some View {
+        Text(verbatim: "DUNE")
+            .font(.custom("TimesNewRomanPS-BoldMT", fixedSize: story ? 65 : 54))
+            .tracking(18).position(x: 540, y: story ? 155 : 90)
+        if story {
+            Text(verbatim: collection.title).textCase(.uppercase)
+                .font(.system(size: 24, weight: .medium)).tracking(9)
+                .frame(width: 780).position(x: 540, y: 232)
+        }
+    }
+
+    private func tally(_ layout: BadgeGrandPosterLayout) -> some View {
+        let crown = style == .crown
+        let scale = crown ? layout.heart / 151 : 1
+        let number = collection.items.count.formatted()
+        let countLabel: LocalizedStringKey = collection.items.count == 1 ? "Badge" : "Badges"
+        let size: CGFloat = crown ? 134 : 92
+        let fill = LinearGradient(colors: [ink, .white, BadgeRevealPalette.gold, ink], startPoint: .top, endPoint: .bottom)
+        return ZStack {
+            Text(verbatim: number)
+                .font(.custom("TimesNewRomanPS-BoldMT", fixedSize: size * scale))
+                .tracking(-2 * scale)
+                .foregroundStyle(scheme == .dark ? AnyShapeStyle(fill) : AnyShapeStyle(ink))
+                .frame(width: (crown ? 222 : 168) * scale)
+                .offset(y: crown ? 0 : -7)
+            Text(countLabel).textCase(.uppercase)
+                .font(.system(size: 23 * scale, weight: .bold)).tracking(5 * scale)
+                .frame(width: 194 * scale)
+                .offset(y: (crown ? 82 : 52) * scale)
+        }
+        .position(layout.crest)
+    }
+
+    @ViewBuilder private var footer: some View {
+        let caption = label
+        let width: CGFloat = showsQR ? 496 : 780
+        Group {
+            if story {
+                Text("Badges Earned")
+            } else {
+                Text(verbatim: collection.title)
+            }
+        }
+            .textCase(.uppercase)
+            .font(.system(size: 29, weight: .bold)).tracking(6)
+            .frame(width: width)
+            .position(x: 540, y: foot + (story ? 8 : caption.isEmpty ? -10 : -24))
+        if !caption.isEmpty {
+            Text(verbatim: caption)
+                .font(.system(size: 26, weight: .semibold)).tracking(2)
+                .frame(width: width)
+                .position(x: 540, y: foot + (story ? 54 : 23))
+        }
+        if showsQR, let qr = UIImage(named: "HeroShareStoreQR") {
+            Image(uiImage: qr).resizable().interpolation(.none)
+                .frame(width: 100, height: 100)
+                .padding(5).background(.white)
+                .position(x: 869, y: foot - 10)
+        }
+    }
+}
+
+/// Batch the engraved linework in a Canvas so the SwiftUI hierarchy only grows with the awards.
+private struct GrandEngraving {
+    typealias Metal = BadgeRevealPalette
+    let layout: BadgeGrandPosterLayout
+    let dark: Bool
+    let accent: Color
+    let ink: Color
+    private var height: CGFloat { layout.height }
+    private var gold: GraphicsContext.Shading {
+        let high = dark ? Metal.gold : Metal.gold.mix(with: Metal.bronze, by: 0.5)
+        let low = dark ? Metal.bronze : ink
+        return .linearGradient(Gradient(colors: [low, high, low, high, high, low, high, low]),
+                               startPoint: CGPoint(x: 20, y: 352), endPoint: CGPoint(x: 1040, y: 738))
+    }
+
+    func draw(in context: inout GraphicsContext) {
+        sky(&context)
+        frame(&context)
+        if layout.rails.isEmpty { crown(&context) } else { hall(&context) }
+        let y: CGFloat = layout.story ? 157 : 90
+        for side: CGFloat in [-1, 1] {
+            let left: CGFloat = layout.story ? 176 : 153
+            context.stroke(.line(540 + side * left, y, 540 + side * 361, y), with: gold, lineWidth: 2)
+            context.stroke(.line(540 + side * (left + 40), y + 7, 540 + side * 320, y + 7), with: gold)
+            context.fill(.spark(540 + side * 365, y, 10), with: gold)
+        }
+        if layout.story {
+            context.fill(.spark(540, 295, 12), with: gold)
+            let sun = CGPoint(x: 540, y: 1655)
+            context.glow(sun, 138, Metal.gold.opacity(0.36))
+            var rays = Path()
+            for i in 0...24 {
+                let angle = CGFloat(i) * .pi / 24
+                let length: CGFloat = i.isMultiple(of: 2) ? 61 : 51
+                rays.move(to: CGPoint(x: 540 + 42 * cos(angle), y: sun.y - 42 * sin(angle)))
+                rays.addLine(to: CGPoint(x: 540 + length * cos(angle), y: sun.y - length * sin(angle)))
+            }
+            for i: CGFloat in [0, 1, 2] {
+                rays.addPath(.line(455 + i * 17, sun.y + i * 7, 625 - i * 17, sun.y + i * 7))
+            }
+            context.stroke(rays, with: .color(ink), lineWidth: 2)
+            var disc = Path()
+            disc.addArc(center: sun, radius: 32, startAngle: .degrees(180), endAngle: .degrees(360), clockwise: false)
+            context.fill(disc, with: .color(ink))
+        }
+    }
+
+    private func sky(_ context: inout GraphicsContext) {
+        let ground = Metal.ground
+        let honey = Metal.gold.mix(with: Metal.bronze, by: 0.22)
+        let cream = Metal.gold.mix(with: .white, by: 0.68)
+        let dusk = ground.mix(with: Metal.bronze, by: 0.35)
+        let blue = ground.mix(with: Metal.enamel, by: 0.35)
+        let colors = dark ? [ground.mix(with: .black, by: 0.45), blue, ground, blue, dusk]
+                          : [honey, cream, cream, Metal.gold, honey]
+        context.fill(Path(CGRect(x: 0, y: 0, width: 1080, height: height)),
+                     with: .linearGradient(Gradient(colors: colors), startPoint: .zero, endPoint: CGPoint(x: 0, y: height)))
+        context.glow(layout.center, 725, dark ? Metal.enamel.opacity(0.55) : .white.opacity(0.72))
+        context.glow(CGPoint(x: 840, y: height * 0.33), 790, accent.opacity(dark ? 0.18 : 0.22))
+        var seed = 603652
+        func random() -> CGFloat {
+            seed = seed * 16807 % 2147483647
+            return CGFloat(seed) / 2147483647
+        }
+        // Deterministic sky keeps option changes and consecutive pages visually aligned.
+        for opacity in [0.14, 0.22, 0.38, 0.7] {
+            var stars = Path()
+            for index in 0..<950 {
+                let x = random() * 1080, y = random() * height
+                if index.isMultiple(of: 63) {
+                    stars.addPath(.spark(x, y, 1 + random() * 6))
+                } else {
+                    stars.addPath(.circleAt(CGPoint(x: x, y: y), 0.22 + 1.6 * random()))
+                }
+            }
+            context.fill(stars, with: .color(ink.opacity(opacity)))
+        }
+        let rise: CGFloat = layout.story ? 408 : 184
+        context.glow(CGPoint(x: 540, y: height - rise * 0.57), rise * 1.55, Metal.gold.opacity(0.35))
+        let ridges = dark ? [Metal.bronze, dusk, accent.mix(with: ground, by: 0.8), ground, ground.mix(with: .black, by: 0.5)]
+                          : [honey, accent.mix(with: honey, by: 0.7), honey, Metal.gold, cream]
+        for (index, tint) in ridges.enumerated() {
+            let j = CGFloat(index)
+            let y = height - rise * (0.8 - 0.142 * j)
+            var ridge = Path(), contours = Path()
+            for x in stride(from: CGFloat(-10), through: 1090, by: 5) {
+                let crest = y + rise * (0.17 * sin(x / 280 + 2.45 * j - 0.85) + 0.08 * sin(x / 127 + j * 0.75))
+                if x == -10 { ridge.move(to: CGPoint(x: x, y: crest)) }
+                ridge.addLine(to: CGPoint(x: x, y: crest))
+            }
+            var slope = ridge
+            slope.addLine(to: CGPoint(x: 1090, y: height))
+            slope.addLine(to: CGPoint(x: -10, y: height))
+            context.fill(slope, with: .linearGradient(Gradient(colors: [tint, dark ? ground : cream]),
+                                                      startPoint: CGPoint(x: 0, y: y - rise * 0.2), endPoint: CGPoint(x: 0, y: height)))
+            for line in 1...14 {
+                contours.addPath(ridge, transform: CGAffineTransform(translationX: 0, y: CGFloat(line) * 2.8))
+            }
+            context.stroke(ridge, with: gold, lineWidth: 2)
+            context.stroke(contours, with: .color(ink.opacity(0.22)), lineWidth: 0.85)
+        }
+        let foot = CGPoint(x: 540, y: layout.story ? 1700 : 1248)
+        context.glow(foot, 325, dark ? ground.opacity(0.85) : cream.opacity(0.86))
+    }
+
+    private func frame(_ context: inout GraphicsContext) {
+        for k: CGFloat in [24, 31, 44] {
+            let far = 1080 - k, base = height - k
+            let outline = Path.polygon([(k, 102), (102, k), (978, k), (far, 102), (far, height - 102),
+                                        (978, base), (102, base), (k, height - 102)])
+            context.stroke(outline, with: gold, lineWidth: k == 31 ? 3 : 1.2)
+        }
+        var corner = Path()
+        for k: CGFloat in [24, 36] {
+            corner.addPath(.line(k, 210, k, k))
+            corner.addPath(.line(k, k, 210, k))
+        }
+        for i in 0..<7 {
+            let d = 49 + CGFloat(i) * 8
+            corner.addPath(.line(d, 37, 37, d))
+        }
+        for r: CGFloat in [16, 24] { corner.addPath(.circleAt(CGPoint(x: 98, y: 98), r)) }
+        for x: CGFloat in [0, 1080] {
+            for y: CGFloat in [0, height] {
+                let transform = CGAffineTransform(translationX: x, y: y).scaledBy(x: x == 0 ? 1 : -1, y: y == 0 ? 1 : -1)
+                context.stroke(corner.applying(transform), with: gold, lineWidth: 1.5)
+                context.fill(Path.spark(98, 98, 26).applying(transform), with: gold)
+                for d: CGFloat in [133, 156, 205] {
+                    context.fill(Path.spark(d, 32, 6).applying(transform), with: gold)
+                    context.fill(Path.spark(32, d, 6).applying(transform), with: gold)
+                }
+            }
+        }
+    }
+
+    private func crown(_ context: inout GraphicsContext) {
+        let center = layout.center, heart = layout.heart
+        context.glow(center, 562, dark ? Metal.ground.opacity(0.85) : .white.opacity(0.65))
+        var spokes = Path(), ticks = Path(), petals = Path(), points = Path()
+        for i in 0..<360 {
+            let transform = CGAffineTransform(translationX: center.x, y: center.y).rotated(by: CGFloat(i) * .pi / 180)
+            ticks.addPath(.line(0, 474, 0, i.isMultiple(of: 5) ? 487 : 480), transform: transform)
+            if i.isMultiple(of: 2) {
+                spokes.addPath(.line(0, heart + 5, 0, i.isMultiple(of: 10) ? 491 : 470), transform: transform)
+            }
+            if i.isMultiple(of: 10) {
+                petals.addPath(.polygon([(0, 493), (-55, 415), (0, 256), (55, 415)]), transform: transform)
+                petals.addPath(.polygon([(0, 473), (-76, 408), (0, heart), (76, 408)]), transform: transform)
+            }
+            if i.isMultiple(of: 90) {
+                points.addPath(.polygon([(0, 524), (-14, 487), (0, 459), (14, 487)]), transform: transform)
+                context.fill(Path.spark(0, 490, 20).applying(transform), with: .color(ink))
+            }
+        }
+        var subtle = context
+        subtle.opacity = 0.33
+        subtle.stroke(spokes, with: gold)
+        subtle.opacity = 0.64
+        subtle.stroke(petals, with: gold, lineWidth: 1.35)
+        context.stroke(ticks, with: gold, lineWidth: 1.5)
+        context.stroke(points, with: gold, lineWidth: 2)
+        for radius: CGFloat in [311, 320, 459, 470, 488] {
+            context.stroke(.circleAt(center, radius), with: gold, lineWidth: radius == 470 ? 3 : 1.6)
+        }
+        let crest = layout.crest
+        let base = dark ? Metal.ground.mix(with: .black, by: 0.52) : Metal.gold.mix(with: .white, by: 0.64)
+        context.fill(.circleAt(crest, heart + 2), with: .color(base))
+        context.glow(crest, heart, Metal.bronze.opacity(dark ? 0.5 : 0.24))
+        for r in [heart - 14, heart - 7, heart, heart + 4, heart + 17] {
+            context.stroke(.circleAt(crest, r), with: gold, lineWidth: r == heart ? 4 : 1.5)
+        }
+        for i: CGFloat in [-1, 0, 1] {
+            let scale = heart / 151
+            context.fill(.spark(540 + 42 * i * scale, crest.y - (85 - abs(i) * 8) * scale,
+                                (i == 0 ? 14 : 7) * scale), with: .color(ink))
+        }
+        for i in 0..<12 {
+            let angle = (CGFloat(i) + 0.5) * .pi / 6
+            let point = CGPoint(x: 540 + 473 * sin(angle), y: center.y + 473 * cos(angle))
+            context.gleam(at: point, size: i.isMultiple(of: 3) ? 21 : 9)
+        }
+    }
+
+    private func hall(_ context: inout GraphicsContext) {
+        let top: CGFloat = layout.story ? 504 : 300
+        for i: CGFloat in [0, 1, 2, 3] {
+            var arch = Path()
+            for side: CGFloat in [-1, 1] {
+                let x = 540 + side * (457 - i * 7)
+                arch.move(to: CGPoint(x: x, y: height - (layout.story ? 333 : 202)))
+                arch.addLine(to: CGPoint(x: x, y: top + 133))
+                arch.addCurve(to: CGPoint(x: 540 + side * 119, y: top - 111 + i * 8),
+                              control1: CGPoint(x: x, y: top - 72),
+                              control2: CGPoint(x: 540 + side * 198, y: top - 122 + i * 8))
+            }
+            context.stroke(arch, with: gold, lineWidth: i == 1 ? 4 : 1.5)
+        }
+        context.glow(layout.crest, 180, dark ? Metal.bronze.opacity(0.64) : .white.opacity(0.75))
+        for x: CGFloat in [439, 641] { context.fill(.spark(x, layout.crest.y + 4, 17), with: gold) }
+        let fabrics = [DS.Color.weatherNight, DS.Color.activityCombat, DS.Color.activityWater, DS.Color.sleep]
+        for (row, rail) in layout.rails.enumerated() {
+            let left = 540 - rail.halfWidth, right = 540 + rail.halfWidth
+            context.stroke(.line(left, rail.y, right, rail.y), with: gold, lineWidth: 3)
+            context.stroke(.line(left, rail.y + 5, right, rail.y + 5), with: gold)
+            for x in [left - 4, right + 4] { context.fill(.spark(x, rail.y, 10), with: gold) }
+            let silk = fabrics[row % fabrics.count].mix(with: Metal.ground, by: 0.57)
+            let ribbon = Gradient(colors: [silk, Metal.bronze, silk, silk, silk, Metal.bronze, silk])
+            for index in rail.medals {
+                let medal = layout.medals[index]
+                let w = medal.size * 0.24, x = medal.center.x, y = medal.center.y
+                let rect = CGRect(x: x - w, y: rail.y + 5, width: w * 2, height: y - rail.y - 5)
+                context.fill(Path(rect), with: .linearGradient(ribbon, startPoint: CGPoint(x: x - w, y: y),
+                                                                endPoint: CGPoint(x: x + w, y: y)))
+                context.stroke(Path(rect), with: gold, lineWidth: 1.5)
+            }
+        }
+    }
+}
+
+private extension Path {
+    static func line(_ x: CGFloat, _ y: CGFloat, _ endX: CGFloat, _ endY: CGFloat) -> Path {
+        Path { path in
+            path.move(to: CGPoint(x: x, y: y))
+            path.addLine(to: CGPoint(x: endX, y: endY))
+        }
+    }
+
+    static func polygon(_ points: [(CGFloat, CGFloat)]) -> Path {
+        Path { path in
+            path.addLines(points.map { CGPoint(x: $0.0, y: $0.1) })
+            path.closeSubpath()
+        }
+    }
+
+    static func circleAt(_ p: CGPoint, _ r: CGFloat) -> Path {
+        Path(ellipseIn: CGRect(x: p.x - r, y: p.y - r, width: r * 2, height: r * 2))
+    }
+
+    static func spark(_ x: CGFloat, _ y: CGFloat, _ r: CGFloat) -> Path {
+        let tip = 1.45 * r, waist = 0.15 * r
+        return .polygon([(x, y - tip), (x + waist, y - waist), (x + r, y), (x + waist, y + waist),
+                         (x, y + tip), (x - waist, y + waist), (x - r, y), (x - waist, y - waist)])
+    }
+}
+
+private extension GraphicsContext {
+    func glow(_ center: CGPoint, _ radius: CGFloat, _ color: Color) {
+        fill(.circleAt(center, radius), with: .radialGradient(Gradient(colors: [color, color.opacity(0)]),
+                                                             center: center, startRadius: 0, endRadius: radius))
+    }
+
+    func gleam(at point: CGPoint, size: CGFloat) {
+        glow(point, size * 2.3, BadgeRevealPalette.gold.opacity(0.52))
+        glow(point, size * 0.6, .white.opacity(0.9))
+        fill(.spark(point.x, point.y, size), with: .color(.white))
+        let transform = CGAffineTransform(translationX: point.x, y: point.y).rotated(by: .pi / 4)
+        fill(Path.spark(0, 0, size * 0.65).applying(transform), with: .color(.white.opacity(0.8)))
     }
 }

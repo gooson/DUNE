@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>배지 컬렉션 전체 공유 시안 · DUNE</title>
+<style>
+:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;background:#0d1016;color:#fff7ea;--muted:#b3b5be;--gold:#f5d398;--line:#ffffff1c}
+*{box-sizing:border-box}
+body{margin:0;min-width:300px;background:radial-gradient(ellipse at 22% 37%,#233745,transparent 48%),radial-gradient(ellipse at 62% 4%,#2f231d,transparent 36%)}
+main{max-width:1190px;margin:auto;padding:24px 4vw 48px}
+header,nav,.row,label,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:0 0 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header b{color:var(--gold);letter-spacing:5px;font:600 25px Georgia,serif}
+small,p,footer,figcaption{font-size:14px;line-height:1.6;color:var(--muted);word-break:keep-all}
+h1{font-size:clamp(24px,3vw,34px);margin:9px 0 10px;letter-spacing:-1px}
+p{margin:4px 0}
+a{color:var(--gold);text-underline-offset:4px}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(337px,40%);align-items:start;gap:5%;padding:26px 0}
+figure{margin:0;position:sticky;top:12px;min-width:0;text-align:center}
+.preview{display:block;background:transparent;width:fit-content;max-width:100%;margin:0 auto;padding:0;overflow:auto;box-shadow:0 16px 48px #0008;cursor:zoom-in;border-radius:3px}
+.preview canvas,.preview img{display:block;max-width:100%;width:auto;max-height:calc(100svh - 176px)}
+.preview.long{max-height:calc(100svh - 176px)}
+.preview.long canvas{width:100%;max-height:none}
+figcaption{margin-top:13px}
+button{font:inherit;cursor:pointer;background:#ffffff10;border:0;border-radius:14px;color:inherit;min-height:44px;padding:0 12px}
+button:hover{background:#ffffff24}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+nav{padding:4px;background:#0004;gap:4px;border-radius:14px}
+nav button{flex:1;background:none;font-weight:600;font-size:14px;padding:0 4px;border-radius:10px}
+nav button[aria-pressed=true]{background:#3c3b3e;box-shadow:0 1px 4px #0003}
+nav.art{background:transparent;padding:0;gap:10px;margin-top:22px}
+.art button{border:1px solid var(--line);border-radius:16px;overflow:hidden;line-height:44px;padding:0;background:#090b10}
+.art img{display:block;width:100%;height:108px;object-fit:cover;object-position:center 41%}
+.art button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#362c24;box-shadow:0 0 0 1px var(--gold)}
+aside>nav,aside>.row,aside>.sample{margin:14px 0}
+.row>nav{flex:1}
+label,.row{font-size:15px;min-height:48px}
+label{border-bottom:1px solid var(--line)}
+input{appearance:none;width:48px;height:28px;border-radius:30px;background:#ffffff36;padding:3px}
+input:checked{background:#c9956b}
+input:before{content:"";display:block;width:22px;height:22px;background:white;border-radius:50%}
+input:checked:before{margin-left:auto}
+.primary{display:block;width:100%;background:var(--gold);color:#39220d;font-weight:700;margin:18px 0 10px;min-height:52px}
+.primary:hover{background:#ffe8c2}
+.sample{border-top:1px solid var(--line);padding-top:12px}
+footer{flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+dialog{padding:0;background:#0b0d12;border:0;width:min(100%,1080px);max-width:100vw;max-height:100dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#06090de8}
+dialog .bar{position:sticky;top:0;padding:8px 14px;background:#191b20f5;z-index:1}
+dialog .bar{flex-wrap:wrap}
+dialog .bar button{font-size:14px}
+dialog .bar span{font-size:13px;color:var(--muted)}
+#save{background:var(--gold);color:#39220d;font-weight:600}
+#notice{padding:12px 16px;background:#211f1d}
+dialog canvas{display:block;width:100%;margin:auto}
+dialog canvas.full{width:1080px}
+[hidden]{display:none!important}
+@media(max-width:760px){
+  main{padding:14px 4vw 28px}header{padding-bottom:10px}header b{font-size:20px}header small{font-size:12px}
+  section{display:flex;flex-direction:column;gap:14px;padding-top:12px}
+  figure{position:static;width:100%}aside{width:100%}h1{margin:2px 0;font-size:24px}
+  .preview canvas,.preview img,.preview.long{max-height:53svh}
+  .preview.long{max-width:80%}
+  .art img{height:76px}nav.art{margin-top:12px}figcaption{margin-top:8px;font-size:12px}
+}
+</style>
+<main>
+  <header><b>DUNE</b><small>배지 컬렉션 공유 시안 · 예시 기록</small></header>
+  <section>
+    <figure>
+      <button class="preview" id="preview" aria-label="포스터 크게 보기">
+        <img id="fallback" src="assets/badge-grand-collection-share/crown.png" alt="별의 왕관 · 배지 32개">
+        <canvas id="artwork" hidden></canvas>
+      </button>
+      <figcaption id="status" aria-live="polite">배지 32개 · 피드 4:5</figcaption>
+    </figure>
+    <aside>
+      <small>배지 컬렉션　›　전체　›　공유</small>
+      <h1>내 배지 모두 담기</h1>
+      <p id="description">모은 배지를 별자리처럼 둘러놓고 가운데에 개수를 새겨요.</p>
+      <nav class="art" data-setting="design" aria-label="장식">
+        <button data-value="sun"><img src="assets/badge-grand-collection-share/crown.png" alt="">별의 왕관</button>
+        <button data-value="hall"><img src="assets/badge-grand-collection-share/hall.png" alt="">명예의 전당</button>
+      </nav>
+      <nav data-setting="format" aria-label="이미지 형식">
+        <button data-value="feed">피드 4:5</button><button data-value="story">스토리 9:16</button>
+        <button data-value="long" id="long" hidden>긴 이미지</button>
+      </nav>
+      <div id="paging" hidden>
+        <nav data-setting="page" aria-label="96개 배지 배치">
+          <button data-value="0">한 장에</button><button data-value="1">1–32</button>
+          <button data-value="2">33–64</button><button data-value="3">65–96</button>
+        </nav>
+        <p>한 장에 모두 담거나 32개씩 세 장으로 나눠 볼 수 있어요.</p>
+      </div>
+      <div class="row">배경
+        <nav data-setting="light" aria-label="배경 밝기">
+          <button data-value="false">다크</button><button data-value="true">라이트</button>
+        </nav>
+      </div>
+      <label>만든 날짜 표시<input type="checkbox" id="dated" role="switch" checked></label>
+      <label>App Store QR 코드 표시<input type="checkbox" id="qr" role="switch" checked></label>
+      <button class="primary" id="open">공유 이미지 크게 보기</button>
+      <p>배지에 새긴 달성 기준은 보여요. 개인 최고 기록과 획득일은 넣지 않아요.</p>
+      <div class="sample">
+        <div class="row">예시 배지 수
+          <nav data-setting="count" aria-label="시안에 사용할 예시 배지 수">
+            <button data-value="8">8개</button><button data-value="32">32개</button><button data-value="96">96개</button>
+          </nav>
+        </div>
+        <p>96개를 선택하면 긴 이미지와 세 장으로 나눈 구성을 비교할 수 있어요. 날짜와 QR 코드는 기본으로 켜져 있어요.</p>
+      </div>
+    </aside>
+  </section>
+  <footer>
+    <span>시안에는 DUNE 배지 원화와 가상 획득 내역을 사용했습니다.</span>
+    <a href="../phone-design-map/actual/badge-filter-redesign-2026-12-22/images/badge-filter-initial.png">현재 배지 컬렉션 화면</a>
+    <a href="../phone-design-map/actual/unified-badge-collection-2026-12-21/images/iphone-badge-collection-share-feed-date-preview.png">기존 공유 화면</a>
+  </footer>
+</main>
+<dialog id="viewer" aria-label="공유 이미지 미리보기">
+  <div class="bar"><button id="close">닫기</button><span id="size"></span><button id="zoom">원본 크기</button><button id="save">PNG 저장</button></div>
+  <p id="notice" role="status" hidden>이 브라우저에서는 로컬 파일로 연 시안을 새 이미지로 저장할 수 없어요. 아래 원본 예시를 저장하거나 로컬 웹 서버에서 시안을 열어 주세요.<br>
+    <a download href="assets/badge-grand-collection-share/crown.png">별의 왕관 32개</a> ·
+    <a download href="assets/badge-grand-collection-share/hall.png">명예의 전당 32개</a> ·
+    <a download href="assets/badge-grand-collection-share/crown-story-96.png">스토리 96개</a>
+  </p>
+  <canvas id="large"></canvas>
+</dialog>
+<script src="assets/badge-grand-collection-share/poster.js"></script>
+<script>
+const get = id => document.getElementById(id)
+const state = { design:'sun', format:'feed', light:false, count:32, page:0, dated:true, qr:true }
+const canvas = get('artwork'), images = {}, pending = {}
+const root = '../../../DUNE/Resources/Assets.xcassets/'
+function asset(key) {
+  if (!pending[key]) pending[key] = new Promise((resolve,reject)=>{
+    const img = new Image()
+    img.onload = ()=>{images[key]=img;resolve()}
+    img.onerror = reject
+    img.src = root + (key==='qr'?'HeroShareStoreQR.imageset/QRCode.png':'BadgeUniverse/BadgeUniverse-'+key+'.imageset/'+key+'.png')
+  })
+  return pending[key]
+}
+let version=0
+async function draw() {
+  const v=++version
+  if(state.count!==96 && state.format==='long')state.format='feed'
+  if(state.count!==96 || state.format==='long')state.page=0
+  get('long').hidden=state.count!==96
+  get('paging').hidden=state.count!==96 || state.format==='long'
+  document.querySelectorAll('[data-value]').forEach(b=>{
+    const active=String(state[b.parentElement.dataset.setting])===b.dataset.value
+    b.setAttribute('aria-pressed',String(active))
+  })
+  get('description').textContent=state.design==='sun'?
+    '모은 배지를 별자리처럼 둘러놓고 가운데에 개수를 새겨요.':
+    '금빛 아치 아래에 획득한 배지를 리본으로 걸어요.'
+  get('open').disabled=get('preview').disabled=true
+  get('status').textContent='배지를 모으고 있어요…'
+  try {
+    await Promise.all(badgeKeys.slice(0,state.count).concat(state.qr?['qr']:[]).map(asset))
+    if(v!==version)return
+    poster(canvas,images,state)
+    const part=state.page?' · '+state.page+' / 3장':' · 전체'
+    const format={long:'긴 이미지',feed:'피드 4:5',story:'스토리 9:16'}[state.format]
+    get('status').textContent='배지 '+state.count+'개'+part+' · '+format+' · '+canvas.width+' × '+canvas.height
+    get('preview').classList.toggle('long',state.format==='long')
+    get('preview').scrollTop=0
+    get('fallback').hidden=true
+    canvas.hidden=false
+    get('open').disabled=get('preview').disabled=false
+  } catch {
+    if(v===version)get('status').textContent='배지 원화를 불러올 수 없어요. 저장소 안에서 시안을 열어 주세요.'
+  }
+}
+document.querySelectorAll('[data-value]').forEach(b=>b.onclick=()=>{
+  const key=b.parentElement.dataset.setting, value=b.dataset.value
+  state[key]=typeof state[key]==='string'?value:JSON.parse(value)
+  draw()
+})
+for(const option of ['qr','dated'])get(option).onchange=e=>{state[option]=e.target.checked;draw()}
+const viewer=get('viewer'), large=get('large')
+get('open').onclick=get('preview').onclick=()=>{
+  large.width=canvas.width
+  large.height=canvas.height
+  large.getContext('2d').drawImage(canvas,0,0)
+  large.classList.remove('full')
+  get('zoom').textContent='원본 크기'
+  get('size').textContent=canvas.width+' × '+canvas.height
+  get('notice').hidden=true
+  viewer.showModal()
+  viewer.scrollTo(0,0)
+}
+get('zoom').onclick=()=>{
+  get('zoom').textContent=large.classList.toggle('full')?'화면에 맞추기':'원본 크기'
+}
+function downloadPNG(url,filename) {
+  const link=document.createElement('a')
+  link.download=filename
+  link.href=url
+  viewer.append(link)
+  link.click()
+  link.remove()
+}
+get('save').onclick=()=>{
+  const {design,format,count,page,light,dated,qr}=state
+  const filename='DUNE-'+design+'-'+format+'-'+count+(page?'-'+page:'')+'.png'
+  function fallbackPNG(){
+    let file
+    if(!dated && !qr && !page) {
+      if(format==='feed' && count===32 && design==='sun' && !light)file='crown.png'
+      if(format==='feed' && count===32 && design==='hall' && light)file='hall.png'
+      if(format==='story' && count===96 && design==='sun' && !light)file='crown-story-96.png'
+    }
+    if(file)downloadPNG('assets/badge-grand-collection-share/'+file,filename)
+    else get('notice').hidden=false
+  }
+  try {
+    large.toBlob(blob=>{
+      if(!blob){fallbackPNG();return}
+      const url=URL.createObjectURL(blob)
+      downloadPNG(url,filename)
+      setTimeout(()=>URL.revokeObjectURL(url),30000)
+    },'image/png')
+  } catch {fallbackPNG()}
+}
+get('close').onclick=()=>viewer.close()
+draw()
+</script>
+</html>

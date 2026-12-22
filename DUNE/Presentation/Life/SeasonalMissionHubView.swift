@@ -215,7 +215,7 @@ struct SeasonalMissionHubView: View {
             let name = scope == .world ? String(localized: "World Collection") : String(localized: "Country Collection")
             title = name + " · " + selectedYear.formatted(.number.grouping(.never))
         }
-        return items.isEmpty ? nil : BadgeCollectionShare(title: title, items: items)
+        return items.isEmpty ? nil : BadgeCollectionShare(title: title, items: items, isCollection: true)
     }
 
     private func ensureSelectedYearAvailable() {
@@ -1174,7 +1174,7 @@ private struct SeasonalMissionCountryView: View {
                 return .seasonal(occurrence, award)
             }
         let title = SeasonalMissionRegionRow.name(for: regionCode) + " · " + selectedYear.formatted(.number.grouping(.never))
-        return items.isEmpty ? nil : BadgeCollectionShare(title: title, items: items)
+        return items.isEmpty ? nil : BadgeCollectionShare(title: title, items: items, isCollection: true)
     }
 
     private func rebuild() {
