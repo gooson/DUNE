@@ -53,6 +53,7 @@ struct TodayHistoryView: View {
                     }
                 }
                 TodayDailyBriefView(day: day, canReadHealth: canReadHealth, historicalSleep: historicalSleep(in: history))
+                TodayBriefingCheckInCard(day: day, canReadHealth: canReadHealth)
                 StandardCard {
                     VStack(alignment: .leading, spacing: DS.Spacing.md) {
                         Text("Workouts").font(.headline)
