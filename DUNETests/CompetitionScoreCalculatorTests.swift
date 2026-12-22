@@ -170,17 +170,22 @@ struct CompetitionScoreCalculatorTests {
         #expect(scores([run(gap: 0.25)]).fiveKSeconds == 1_501)
     }
 
-    @Test("A measured 15 km run counts its fastest 5 km and includes tiny sample gaps")
-    func longRunWithTimestampGaps() {
-        let sampleCount = 75
-        let gap = 0.001
-        let total = Double(sampleCount) * 60 + Double(sampleCount - 1) * gap
-        var entry = workout(0, total)
-        entry.runningDistances = (0..<sampleCount).map { index in
-            let start = Double(index) * (60 + gap)
-            return Sample(interval: interval(start, 60), meters: 200)
+    @Test("A measured 15 km run counts up to 10ms of timestamp gaps", arguments: [0.001, 0.01, 0.011, 1.0])
+    func longRunWithTimestampGaps(gap: Double) throws {
+        let opening = CompetitionPreseason.week
+        let start = opening.start.addingTimeInterval(3_600.004)
+        var cursor = start
+        let samples = (0..<75).map { index in
+            let duration: TimeInterval = (25..<50).contains(index) ? 48 : 60
+            let range = DateInterval(start: cursor, duration: duration)
+            cursor = range.end.addingTimeInterval(gap)
+            return Sample(interval: range, meters: 200)
         }
-        #expect(scores([entry]).fiveKSeconds == 1_501)
+        let last = try #require(samples.last)
+        let bounds = DateInterval(start: start, end: last.interval.end)
+        let entry = Workout(id: UUID(), interval: bounds, activeSeconds: bounds.duration, runningDistances: samples)
+        let score = CompetitionScoreCalculator.scores(week: opening, now: opening.end, workouts: [entry]).fiveKSeconds
+        #expect(score == (gap <= 0.01 ? 1_201 : nil))
     }
 
     @Test("Either 5 km endpoint can fall inside an individual distance sample")

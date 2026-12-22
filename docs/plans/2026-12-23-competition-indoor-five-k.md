@@ -26,7 +26,7 @@ related_brainstorms: []
 |---|---|---|
 | 1 | CompetitionEvidenceService.swift, CompetitionScoreCalculator.swift | 달리기 자격, 15km 최단 5km, 1ms 차이, 1초 공백, 거리 총합, 기간 경계 테스트 |
 | 2 | CompetitionComponents.swift, CompetitionHubView.swift, CompetitionScoreView.swift, Shared/Resources/Localizable.xcstrings | 번역 포맷·manual 검사, 5K 리그 및 연결 화면 확인 |
-| 3 | CompetitionUITests.swift, docs/design/layout-map/competition-engagement.md, 실제 디자인맵 | A25 연결/기록, A28 상세의 변경 문구 및 현재 점수 경로. iPhone·iPad·Duo 접힘/펼침 중 실제 확인 가능한 전용 기기 |
+| 3 | CompetitionUITests.swift, docs/design/layout-map/competition-engagement.md, 실제 디자인맵 | A25 연결/기록, A26 순위·지난 결과, A27 순위 상세, A28 점수 근거의 변경 문구 및 현재 점수 경로. iPhone·iPad·Duo 접힘/펼침 중 실제 확인 가능한 전용 기기 |
 | 4 | docs/solutions 및 이 계획 | 변경 검토, 검증 증거, 공지 여부 |
 
 ## Edge cases and risks
@@ -34,6 +34,7 @@ related_brainstorms: []
 - 실내 거리 총합만 저장한 운동은 5km 경계를 증명할 수 없다. 운동별 시간·거리 표본이 필요하다.
 - 미확인 긴 표본 공백, 중복, 비정상 속도, 수동 기록은 배제한다. 미세 공백에는 거리값을 추가하지 않는다.
 - 주차를 넘긴 운동은 해당 회차에 포함되는 표본만 사용한다. 실내 기록을 새로 읽으므로 이전에 제출한 시간보다 빠른 기록이 있으면 기존 갱신 경로를 탄다.
+- 같은 설치에서 이전 버전으로 돌아가면 이전 앱의 실외 전용 기준으로 다시 점수를 정정할 수 있다. 현재 버전이 기존 점수 기록을 다시 계산하는 업그레이드 경로를 지원하며 이전 앱의 계산 변경은 새 배포본의 범위를 벗어난다.
 - 실제 HealthKit·Game Center 계정은 합성 데이터 검증으로 입증할 수 없다. 현재 기기에서 물리 데이터 확인 가능성을 조사한다.
 
 ## Testing strategy

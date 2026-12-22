@@ -146,6 +146,19 @@ final class CompetitionUITests: SeededUITestBaseCase {
         back(to: "my-rank")
     }
 
+    func testCompetitionCopyFiveKPreviousRanking() {
+        openLeague()
+        tap("event-five-k")
+        tap("previous")
+        let ruleText = "Your fastest continuous 5 km from a completed indoor or outdoor run counts, including stops. Estimates from average pace or total distance are excluded."
+        let rules = app.staticTexts[ruleText]
+        XCTAssertTrue(rules.waitForExistence(timeout: 5))
+        let scroll = app.scrollViews.containing(.staticText, identifier: ruleText).firstMatch
+        XCTAssertTrue(app.revealFullyVisible(ruleText, in: scroll))
+        capture("A28-five-k-indoor-previous")
+        back(to: "event-five-k")
+    }
+
     func testJoinAndStopSharing() {
         openLeague(connected: false)
         capture("A24-disconnected")

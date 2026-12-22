@@ -155,7 +155,10 @@ enum CompetitionScoreCalculator {
                 guard previousEnd <= interval.start else { return nil }
                 let bridgedPause = index == previousIndex + 1
                     && previousEnd == active[previousIndex].end && interval.start == active[index].start
-                if interval.start.timeIntervalSince(previousEnd) > 0.01 && !bridgedPause {
+                let timestampPrecision = max(previousEnd.timeIntervalSinceReferenceDate.ulp,
+                                             interval.start.timeIntervalSinceReferenceDate.ulp)
+                let gap = interval.start.timeIntervalSince(previousEnd)
+                if gap > 0.01 + timestampPrecision && !bridgedPause {
                     best = fastestWindow(in: continuous, best: best)
                     continuous.removeAll(keepingCapacity: true)
                 }
