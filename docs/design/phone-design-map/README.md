@@ -128,6 +128,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-23 [브리핑 보관과 체크인 실제 화면](actual/briefing-checkin-2026-12-23/index.html)의 물리 iPad Pro 13형(M4)에서 합성 기록으로 18개 기능과 1개 캡처 테스트를 통과했다. 실제 매일·매주 알림 예약 및 해제를 확인했으며 시스템 배너 전달·탭은 미검증이다. iPhone 검증은 진행 중이며 Duo는 현재 미검증이다.
+
 2026-12-22 [운동 리그 현재 탭 탐색 실제 화면](actual/competition-engagement-2026-12-22/navigation/index.html)에 Today 참가·순위 카드, 리그 내부 상세, 설정·알림함에서의 진입과 복귀를 갱신했다. iPhone 8개, iPad 4개, Duo 접힘·펼침 각각 2개 선택 UI 및 단위 56개를 통과했다. 새 네이티브 캡처 33장과 검증 결과, 초기 실패 보완 기록은 [출처](actual/competition-engagement-2026-12-22/navigation/manifest.json)에 기록한다. 합성 Game Center 기록을 사용했으며 실제 물리 기기는 미검증이다.
 
 2026-12-22 [운동 배지 기록 갱신 안정화 실제 화면](actual/workout-badge-grid-stability-2026-12-22/index.html)에 L24 기록 복원 전·후 및 리그 재진입, 잠긴 목표와 L23 통합 진입 캡처 16장을 등록했다. iPhone 18 Pro Max 3개, iPad Pro 13형(M5) 2개, Duo 접힘·펼침 각각 1개 선택 UI가 통과했다. 메달 좌표를 복원 전후 1pt 이내로 확인하고, 이미 복원한 15km 기록이 재진입에도 표시되는지 검증했다. Duo는 외부 LCD와 내부 LCD-1을 전후 조회했다. [기기별 검사와 캡처 출처](actual/workout-badge-grid-stability-2026-12-22/capture-index.json). 물리 기기 기록은 미검증이다.
