@@ -55,7 +55,8 @@ def catalog(index):
         pattern = (rf"(?m)^[ \t]*private[ \t]+(?:var[ \t]+{name}[ \t]*:[ \t]*"
                    rf"|func[ \t]+{name}\([^\n]*\)[ \t]*->[ \t]*)some[ \t]+View[ \t]*\{{")
         matches = list(re.finditer(pattern, body))
-        if len(matches) != 1 or f"struct {owner}: View" not in body:
+        owner_pattern = rf"\bstruct\s+{re.escape(owner)}(?:<[^>\n]+>)?\s*:\s*View\b"
+        if len(matches) != 1 or not re.search(owner_pattern, body):
             raise ValueError(f"inline presentation owner/property not unique: {relative}:{property_name}")
         row = dict(id=identifier, group=group, title=title, parent=parent,
                    kind=kind, anatomy=anatomy, type=f"{owner}.{property_name}",

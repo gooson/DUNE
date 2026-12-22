@@ -128,6 +128,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-23 [Life 빠른 기록·수분·카페인 추이 승인 시안](../layout-map/life-intake-trends-proposal.html)의 네이티브 구현을 완료하고 검증 중이다. 변경 화면 L01·L14·L15·L27·L28 및 Watch H06·H07의 새 캡처는 시뮬레이터 저장소 실행권 대기로 아직 등록하지 않았다. 일반 iOS·Watch 빌드와 섭취 도메인 검사는 통과했다. 물리 Apple Watch는 개발용 연결 목록에 없어 실제 전송 검증을 기다린다.
+
 2026-12-23 [운동 리그 메달 실제 화면](actual/competition-medals-2026-12-23/index.html)에 T03·A01·A25·A28·A29·A30·W10의 원본 42장을 등록했다. iPhone 6/6, iPad 3/3, Duo 접힘·펼침 각각 6/6 합성 기록 UI를 통과했다. [촬영 출처와 검사](actual/competition-medals-2026-12-23/capture-index.json) 및 [Duo 활성 LCD/LCD-1 판독](actual/competition-medals-2026-12-23/duo-panels.json)을 확인한다. 물리 기기와 실제 Game Center 계정은 미검증이다.
 
 2026-12-23 [브리핑 보관과 체크인 실제 화면](actual/briefing-checkin-2026-12-23/index.html)의 물리 iPad Pro 13형(M4)에서 합성 기록으로 18개 기능과 1개 캡처 테스트를 통과했다. 실제 매일·매주 알림 예약 및 해제를 확인했으며 시스템 배너 전달·탭은 미검증이다. iPhone 18 Pro Max 전용 시뮬레이터에서 동일한 변경 범위의 8개 고유 UI 경로를 통과했고 한국어 다크 모드 및 영어 라이트 모드의 실제 앱 캡처를 보존했다. Duo는 현재 미검증이다.

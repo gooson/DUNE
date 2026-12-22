@@ -7,7 +7,7 @@ status: draft
 
 # 폰 계열 전체 화면 인벤토리
 
-SwiftUI View와 인라인 프레젠테이션 **173개**를 화면 단위로 대조한다. A04·W17·W18은 현재 iOS 앱의 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
+SwiftUI View와 인라인 프레젠테이션 **175개**를 화면 단위로 대조한다. A04·W17·W18은 현재 iOS 앱의 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
 
 ## 시작 · 오늘 · 알림 (36)
 
@@ -171,7 +171,7 @@ SwiftUI View와 인라인 프레젠테이션 **173개**를 화면 단위로 대�
 | P12 | 운동 폼 분석 저장 | 운동 세트 분석 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Posture/ExerciseFormReportView.swift:513` |
 | P13 | 바벨 측정 보정 | 운동 세트 분석·바벨 경로 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Posture/FormRepReplayView.swift:376` |
 
-## 라이프 · 습관 (26)
+## 라이프 · 습관 (28)
 
 | ID | 화면 | 진입 | 표시 방식 | 일반 iPhone | iPad | Duo | 코드 |
 |---|---|---|---|---|---|---|---|
@@ -201,6 +201,8 @@ SwiftUI View와 인라인 프레젠테이션 **173개**를 화면 단위로 대�
 | L24 | 운동 배지 컬렉션 | L23 운동 탭·A10 개인 기록 | state | 종목 메달·누적 목표 원화, 최신 기록·기록일·진행도·획득/잠김 필터 | 넓은 격자·목표 순서 | 외부·내부 스크롤 유지 | `DUNE/Presentation/Life/SeasonalMissionHubView.swift` |
 | L25 | 운동 배지 상세 | L23/L24 운동 배지 | push | 원화·현재 최고 기록·최초 획득 기록·운동 상세·계단 시간과 층수·조건·공유 | 메달·기록 2열 | 외부·내부 스크롤 유지 | `DUNE/Presentation/Life/SeasonalMissionHubView.swift` |
 | L26 | 배지 이미지 공유 | L18/L20/L21/L23/L24/L25 공유 | sheet | 별의 왕관·명예의 전당·기본 포스터, 피드/스토리, 테마, 날짜·QR, 전체 이미지 공유·원본 크기 | 중앙 시트 | 외부·내부 시트 | `DUNE/Presentation/Exercise/Components/ShareImageSheet.swift` |
+| L27 | 수분 섭취 추이 | L01 수분 카드 | sheet | 7·30·90일, 선택일, 목표·평균·최근량·내역 | 넓은 그래프·내역 병렬 | 접힘 한 열·펼침 병렬 | `DUNE/Presentation/Life/LifeIntakeSection.swift:490` |
+| L28 | 카페인 섭취 추이 | L01 카페인 카드 | sheet | 7·30·90일, 선택일, 상한·평균·최근 시각·내역 | 넓은 그래프·내역 병렬 | 접힘 한 열·펼침 병렬 | `DUNE/Presentation/Life/LifeIntakeSection.swift:490` |
 
 ## 설정 · 기타 (12)
 
