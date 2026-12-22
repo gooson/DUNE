@@ -570,6 +570,7 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         let next = app.buttons["share-image-next-page"].firstMatch
         XCTAssertFalse(previous.isEnabled)
         XCTAssertTrue(next.isEnabled)
+        selectGrandShareSegment("Dark appearance", in: "share-image-appearance")
         let first = captureGrandPoster(named: "L26-grand-multiple-first", enlarged: true)
         tap("share-image-next-page", maxSwipes: 6)
         XCTAssertTrue(page.waitForExistence(timeout: 15))
@@ -585,6 +586,7 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         selectGrandShareSegment("Hall of Honor", in: "share-image-badge-style")
         XCTAssertTrue(page.waitForExistence(timeout: 15))
         XCTAssertTrue(page.label.hasPrefix("Page 1 of"))
+        selectGrandShareSegment("Light appearance", in: "share-image-appearance")
         _ = captureGrandPoster(named: "L26-grand-multiple-hall-first", enlarged: true)
         tap("share-image-next-page", maxSwipes: 6)
         XCTAssertTrue(page.waitForExistence(timeout: 15))

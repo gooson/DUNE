@@ -128,8 +128,11 @@ struct ShareImageSheet: View {
                     Toggle("Show app QR code", isOn: $showsQR)
                         .accessibilityIdentifier("share-image-qr")
                     if let result, result.request == request {
-                        if result.pages.count > 1 {
-                            ShareLink(items: result.pages, preview: { _ in SharePreview(title) }) {
+                        if result.pages.count > 1, let rendered = result.image {
+                            // The currently selected poster represents the complete collection in the share sheet.
+                            ShareLink(items: result.pages, preview: { _ in
+                                SharePreview(title, image: Image(uiImage: rendered))
+                            }) {
                                 Label("Share All Images", systemImage: "square.and.arrow.up")
                                     .frame(maxWidth: .infinity, minHeight: 44)
                             }
