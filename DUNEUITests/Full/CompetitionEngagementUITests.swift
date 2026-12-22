@@ -3,7 +3,13 @@ import UIKit
 
 @MainActor
 final class CompetitionEngagementUITests: SeededUITestBaseCase {
-    override var initialTabSelectionArgument: String? { "today" }
+    override var initialTabSelectionArgument: String? {
+        name.contains("SystemNotification") ? "wellness" : "today"
+    }
+
+    override var uiScenario: LaunchScenario? {
+        name.contains("Notification") ? .notificationRoutingSeeded : super.uiScenario
+    }
 
     override var additionalLaunchArguments: [String] {
         var arguments = [
@@ -12,6 +18,10 @@ final class CompetitionEngagementUITests: SeededUITestBaseCase {
         ]
         if name.contains("Connected") || name.contains("Standing") || name.contains("WorkoutCompletion") || name.contains("LeagueSettings") || name.contains("Denied") {
             arguments.append("--competition-connected")
+        }
+        if name.contains("Notification") { arguments.append("--ui-competition-notification") }
+        if name.contains("SystemNotification") {
+            arguments += ["--ui-open-notification-title", "Workout League Route Fixture"]
         }
         if name.contains("Denied") { arguments.append("--competition-reminder-denied") }
         if name.contains("Reminder") {
@@ -37,8 +47,23 @@ final class CompetitionEngagementUITests: SeededUITestBaseCase {
         addScreenshotAttachment(named: name)
     }
 
-    private func openSettingsGameCenter() {
-        let settings = target(AXID.dashboardToolbarSettings)
+    private func back(to identifier: String) {
+        let rail = app.buttons["BackButton"].firstMatch
+        let back = rail.exists && rail.isHittable ? rail : app.navigationBars.buttons.firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5) && back.isHittable)
+        back.tap()
+        XCTAssertTrue(target(identifier).waitForExistence(timeout: 12), "Back should return to \(identifier)")
+    }
+
+    private func assertSelectedTab(_ title: String) {
+        let tab = app.tabBars.buttons[title].firstMatch
+        if tab.exists && tab.isHittable {
+            XCTAssertTrue(tab.isSelected, "Expected \(title) to remain selected")
+        }
+    }
+
+    private func openSettingsGameCenter(fromToday: Bool = true) {
+        let settings = target(fromToday ? AXID.dashboardToolbarSettings : "app-tab-toolbar-settings")
         XCTAssertTrue(settings.waitForExistence(timeout: 8))
         settings.tap()
         openSettingsCategory("settings-hub-game-center")
@@ -91,7 +116,11 @@ final class CompetitionEngagementUITests: SeededUITestBaseCase {
         capture("competition-engagement-today-invitation")
         join.tap()
         XCTAssertTrue(target("competition-connect").waitForExistence(timeout: 12))
+        assertSelectedTab("Today")
         capture("competition-engagement-today-to-league")
+        back(to: "today-competition-join")
+        assertSelectedTab("Today")
+        capture("competition-navigation-today-invitation-back")
         var relaunch = launchConfiguration
         relaunch.resetState = false
         relaunch.shouldSeedMockData = false
@@ -107,6 +136,45 @@ final class CompetitionEngagementUITests: SeededUITestBaseCase {
         capture("competition-engagement-today-standing")
         standing.tap()
         XCTAssertTrue(target("competition-event-weekly").waitForExistence(timeout: 12))
+        assertSelectedTab("Today")
+        capture("competition-navigation-today-standing-league")
+        back(to: "today-competition-standing")
+        assertSelectedTab("Today")
+        capture("competition-navigation-today-standing-back")
+    }
+
+    func testTodayConnectedLeagueDetailStack() throws {
+        try XCTSkipIf(UIDevice.current.userInterfaceIdiom == .pad, "Saved participation fixture is iPhone-only")
+        reveal("today-competition-standing").tap()
+        XCTAssertTrue(target("competition-event-weekly").waitForExistence(timeout: 12))
+        let world = target("competition-world")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("competition-world", maxSwipes: 8))
+        world.tap()
+        XCTAssertTrue(target("competition-scope-world").waitForExistence(timeout: 8))
+        assertSelectedTab("Today")
+        capture("competition-navigation-today-world")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("competition-rank-1", maxSwipes: 8))
+        target("competition-rank-1").tap()
+        XCTAssertTrue(target("competition-rank-detail").waitForExistence(timeout: 8))
+        capture("competition-navigation-today-rank")
+        back(to: "competition-scope-world")
+        back(to: "competition-event-weekly")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("competition-score", maxSwipes: 8))
+        target("competition-score").tap()
+        XCTAssertTrue(target("competition-score-summary").waitForExistence(timeout: 8))
+        capture("competition-navigation-today-score")
+        back(to: "competition-event-weekly")
+        target("competition-settings").tap()
+        XCTAssertTrue(target("competition-disconnect").waitForExistence(timeout: 8))
+        capture("competition-navigation-today-settings")
+        back(to: "competition-event-weekly")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("competition-badges", maxSwipes: 8))
+        target("competition-badges").tap()
+        XCTAssertTrue(target("seasonal-mission-hub").waitForExistence(timeout: 8))
+        capture("competition-navigation-today-badges")
+        back(to: "competition-event-weekly")
+        back(to: "today-competition-standing")
+        assertSelectedTab("Today")
     }
 
     func testSettingsDisconnectedOpensLeague() {
@@ -117,6 +185,58 @@ final class CompetitionEngagementUITests: SeededUITestBaseCase {
         capture("competition-engagement-settings-disconnected")
         target("settings-game-center-open-league").tap()
         XCTAssertTrue(target("competition-connect").waitForExistence(timeout: 12))
+        capture("competition-navigation-today-settings-league")
+        back(to: "settings-game-center-connection")
+        capture("competition-navigation-today-settings-back")
+    }
+
+    func testWellnessSettingsOpensLeagueAndReturns() {
+        navigateToWellness()
+        openSettingsGameCenter(fromToday: false)
+        target("settings-game-center-open-league").tap()
+        XCTAssertTrue(target("competition-connect").waitForExistence(timeout: 12))
+        assertSelectedTab("Wellness")
+        capture("competition-navigation-wellness-settings-league")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("competition-badges", maxSwipes: 8))
+        target("competition-badges").tap()
+        XCTAssertTrue(target("seasonal-mission-hub").waitForExistence(timeout: 8))
+        back(to: "competition-connect")
+        back(to: "settings-game-center-connection")
+        capture("competition-navigation-wellness-settings-back")
+    }
+
+    func testNotificationHubOpensLeagueAndReturns() {
+        target(AXID.dashboardToolbarNotifications).tap()
+        XCTAssertTrue(target(AXID.notificationHubScreen).waitForExistence(timeout: 8))
+        let title = app.staticTexts["Workout League Route Fixture"].firstMatch
+        let inbox = target(AXID.notificationHubScreen)
+        for _ in 0..<12 where !title.exists || !title.isHittable {
+            inbox.swipeUp()
+        }
+        XCTAssertTrue(title.exists && title.isHittable)
+        title.tap()
+        XCTAssertTrue(target("competition-connect").waitForExistence(timeout: 12))
+        assertSelectedTab("Today")
+        capture("competition-navigation-inbox-league")
+        back(to: AXID.notificationHubScreen)
+        for _ in 0..<12 where !title.exists || !title.isHittable {
+            inbox.swipeUp()
+        }
+        XCTAssertTrue(title.exists && title.isHittable)
+        let row = app.buttons.containing(.staticText, identifier: "Workout League Route Fixture").firstMatch
+        XCTAssertTrue(row.exists)
+        XCTAssertFalse(row.label.contains("Unread"))
+        capture("competition-navigation-inbox-back")
+        back(to: "dashboard-root-scroll")
+    }
+
+    func testSystemNotificationOpensLeagueInActiveTab() {
+        XCTAssertTrue(target("competition-connect").waitForExistence(timeout: 15))
+        assertSelectedTab("Wellness")
+        capture("competition-navigation-notification-wellness")
+        back(to: AXID.wellnessHeroScore)
+        assertSelectedTab("Wellness")
+        capture("competition-navigation-notification-wellness-back")
     }
 
     func testSettingsConnectedReminderTogglePersists() throws {

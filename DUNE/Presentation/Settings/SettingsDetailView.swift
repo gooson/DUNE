@@ -149,8 +149,8 @@ struct SettingsDetailView: View {
                     }
                 }
                 .accessibilityIdentifier("settings-game-center-connection")
-                Button {
-                    NotificationInboxManager.shared.requestNavigation(itemID: UUID().uuidString, route: .competition)
+                NavigationLink {
+                    CompetitionHubView(canLoadHealthKitData: canLoadHealthKitData)
                 } label: {
                     Label("Open Workout League", systemImage: "trophy")
                 }
