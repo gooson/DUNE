@@ -1,7 +1,7 @@
 ---
 topic: briefing-archive-checkin
 date: 2026-12-23
-status: approved
+status: implemented
 confidence: medium
 related_solutions: [2026-12-06-today-brief-selected-day-evidence, 2026-11-02-morning-briefing-native-layout-and-compact-toolbar, 2026-09-27-habit-reminder-delivery]
 related_brainstorms: [2026-03-14-morning-briefing]

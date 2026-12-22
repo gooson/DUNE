@@ -2,7 +2,7 @@
 tags: [today, briefing, check-in, layout-map]
 date: 2026-12-23
 category: plan
-status: approved
+status: implemented
 ---
 
 # 브리핑 보관과 체크인
