@@ -2,7 +2,7 @@
 
 기준: [기존 운동 리그 시안](game-center-competition-proposal.html), [테마 맵](../theme-map/index.html), [설정 허브](settings-hub/index.html).
 
-[리그 메달 Astra 재디자인 시안](competition-medals-proposal.html)에서 주간 활동과 5K의 공통 원화 및 실제 표시 크기를 검토한다.
+[리그 메달 Astra 재디자인 시안](competition-medals-proposal.html)에서 주간 활동과 5K의 공통 원화 및 실제 표시 크기를 검토한다. [실제 앱 적용 화면 42장](../phone-design-map/actual/competition-medals-2026-12-23/index.html)에 네 기기 상태의 검증 결과를 보존한다.
 
 | 화면 | 배치·표현 | 동작 및 상태 |
 |---|---|---|

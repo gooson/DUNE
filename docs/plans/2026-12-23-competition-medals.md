@@ -1,14 +1,18 @@
 ---
-title: 운동 리그 메달 원화 적용
+topic: 운동 리그 메달 원화 적용
 date: 2026-12-23
-status: in-progress
+status: implemented
+confidence: high
+related_solutions:
+  - docs/solutions/architecture/2026-12-22-competition-engagement-reminders.md
+related_brainstorms: []
 ---
 
 # 운동 리그 메달 원화 적용
 
 ## 목표와 범위
 
-승인된 [Astra 시안](../design/layout-map/competition-medals-proposal.html)의 주간 활동·5K 원화를 공통 `CompetitionMedal`에 사용한다. 공통 메달을 소비하는 T03 Today, A01 Activity, A25 연결, A28 점수 근거, A29 공개 설정, W10 운동 완료에 같은 원화를 적용한다. 종목과 표시 크기 및 기존 동작을 보존한다.
+승인된 [Astra 시안](../design/layout-map/competition-medals-proposal.html)의 주간 활동·5K 원화를 공통 `CompetitionMedal`에 사용한다. 공통 메달을 소비하는 T03 Today, A01 Activity, A25 연결, A28 점수 근거, A29 공개 설정, A30 참여 동의, W10 운동 완료에 같은 원화를 적용한다. 종목과 표시 크기 및 기존 동작을 보존한다.
 
 ## 계획
 
@@ -30,3 +34,9 @@ status: in-progress
 
 - [운동 리그 참여 및 주간 알림](../solutions/architecture/2026-12-22-competition-engagement-reminders.md)
 - [Game Center 공개 점수 설계](../solutions/architecture/2026-12-21-game-center-competition-publication.md)
+
+## 실행 결과
+
+- iOS Simulator 빌드 성공, `CompetitionMedalAssetTests` 1/1 통과.
+- iPhone 6/6, iPad 3/3, Duo 접힘 6/6, Duo 펼침 6/6의 선택 UI를 통과했다. 합성 기록의 [실제 PNG 42장과 검사 출처](../design/phone-design-map/actual/competition-medals-2026-12-23/index.html)를 보존했다.
+- 보안·성능·아키텍처·데이터 정합성·단순성 및 SwiftUI·Apple UX 검토에서 P1/P2는 0건이었다. P3 비교 보드 링크 누락은 추가했다.
