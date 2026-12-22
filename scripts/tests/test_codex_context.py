@@ -42,6 +42,42 @@ class ContextTests(unittest.TestCase):
         return subprocess.run([sys.executable, str(HELPER), *args], cwd=self.root,
                               capture_output=True, text=True)
 
+    def test_instruction_sections_emit_original_text_once(self):
+        document = self.root / "skill.md"
+        document.write_text("# Skill\nIntro\n## Common\n공통 규칙\n```md\n## Example\n```\n"
+                            "### Child\nChild rule\n## Ship\nShip rule\n", encoding="utf-8")
+        result = self.run_helper("instructions", "skill.md::Common", "skill.md::Common",
+                                 "skill.md::Ship")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.count("공통 규칙"), 1)
+        self.assertIn("```md\n## Example\n```\n", result.stdout)
+        self.assertIn("## Ship\nShip rule", result.stdout)
+        self.assertNotIn("Child rule", result.stdout)
+
+        index = self.run_helper("instructions", "--index", "skill.md")
+        self.assertEqual(index.returncode, 0, index.stderr)
+        self.assertIn("## Common | lines 3-7", index.stdout)
+        self.assertIn("### Child | lines 8-9", index.stdout)
+        self.assertNotIn("Example | lines", index.stdout)
+        whole = self.run_helper("instructions", "skill.md::Ship", "skill.md")
+        self.assertEqual(whole.stdout.count("Ship rule"), 1)
+        self.assertIn(document.read_text(encoding="utf-8"), whole.stdout)
+
+    def test_instruction_output_budget_never_returns_partial_rules(self):
+        (self.root / "skill.md").write_text("# Skill\n규칙\n", encoding="utf-8")
+        result = self.run_helper("instructions", "skill.md", "--max-bytes", "20")
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("instruction output requires", result.stderr)
+
+    def test_instruction_rejects_ambiguous_missing_or_external_sections(self):
+        (self.root / "skill.md").write_text("# Common\nA\n# Common\nB\n")
+        for selector in ("skill.md::Common", "skill.md::Missing", "../outside.md", "original.txt"):
+            with self.subTest(selector=selector):
+                result = self.run_helper("instructions", selector)
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(result.stdout, "")
+
     def snapshot(self, base=None):
         result = self.run_helper("snapshot", "--base", base or self.base)
         self.assertEqual(result.returncode, 0, result.stderr)

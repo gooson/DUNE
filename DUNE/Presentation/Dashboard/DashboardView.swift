@@ -271,7 +271,7 @@ struct DashboardView: View {
         }
         .sheet(isPresented: $isShowingBriefing) {
             if let briefingData = viewModel.briefingData {
-                MorningBriefingView(data: briefingData)
+                MorningBriefingView(data: briefingData, canReadHealth: canLoadHealthKitData)
             }
         }
         .modifier(DashboardCacheSync(viewModel: viewModel, cachedWeatherAtmosphere: $cachedWeatherAtmosphere, cachedFocusInsight: $cachedFocusInsight, cachedCoachingMessage: $cachedCoachingMessage, cachedWeatherSnapshot: $cachedWeatherSnapshot, cachedWeatherCardInsight: $cachedWeatherCardInsight, isShowingBriefing: $isShowingBriefing))
@@ -379,6 +379,7 @@ struct DashboardView: View {
                            showsEnergy: !showsEmptyDashboardState || showsEnergyOnEmptyDashboardForUITest) { workouts, activityPartial, activityLoading in
             if includesBriefing {
                 todayDailyBrief(workouts: workouts, activityPartial: activityPartial, activityLoading: activityLoading)
+                TodayBriefingCheckInCard(canReadHealth: canLoadHealthKitData)
             }
             if showsEmptyDashboardState {
                 emptyDashboardState

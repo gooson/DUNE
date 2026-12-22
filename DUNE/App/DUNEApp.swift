@@ -583,6 +583,9 @@ struct DUNEApp: App {
                     await CompetitionModel.shared.restoreConnection()
                 }
                 await CompetitionModel.shared.refreshReminders()
+                if !Self.isRunningXCTest || CheckInStore.isUITestFixture {
+                    await CheckInStore.shared.refreshSchedule()
+                }
             }
         }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: NSUbiquitousKeyValueStore.didChangeExternallyNotification)) { notification in
@@ -922,6 +925,7 @@ struct DUNEApp: App {
             await AppleWatchBedtimeReminderScheduler.shared.refreshSchedule()
             await PostureReminderScheduler.shared.refreshSchedule()
             await DailyDigestScheduler.shared.refreshSchedule()
+            await CheckInStore.shared.refreshSchedule()
         }
         scheduleWorkoutTitleBackfill()
         backfillHealthKitWorkoutIDs()
@@ -1050,6 +1054,7 @@ struct DUNEApp: App {
                 await AppleWatchBedtimeReminderScheduler.shared.refreshSchedule(force: true)
                 await PostureReminderScheduler.shared.refreshSchedule()
                 await DailyDigestScheduler.shared.refreshSchedule()
+                await CheckInStore.shared.refreshSchedule()
             }
         } catch {
             AppLogger.notification.error("Deferred notification authorization failed: \(error.localizedDescription)")

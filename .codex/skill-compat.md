@@ -18,6 +18,7 @@ Claude skill 문서를 그대로 유지하면서 Codex에서 실행 semantics를
 
 - `.claude/**` 는 source of truth이고, Codex 문서는 delta-only adapter다.
 - **모든 스킬의 브랜치 검증은 아래 핵심 검증·점유 예산을 우선 적용한다.** `/run` 전용 예외가 아니다. 원본 skill/agent/rule의 무조건 전체 테스트·별도 재빌드·기계적 반복 요구와 충돌하면 이 명시적 사용자 예외를 따른다. `.claude/**`는 수정하지 않는다.
+- 모든 Ship 경로에는 [CI 대기 없는 Ship](#ci-대기-없는-ship)을, 모든 로컬 시뮬레이터 실행에는 [전용 시뮬레이터 사용](#전용-시뮬레이터-사용)을 적용한다. 원본 skill의 선택 CI 대기 예시와 이름 기반 simulator 실행 예시는 공통 정책을 따른다.
 - review 단계에서는 **findings-first, read-only** 를 기본값으로 한다.
 - Resolve/Work 단계에서만 수정/테스트 추가를 수행한다.
 - sub-agent spawning은 Codex 런타임 정책을 따른다. 이 정책은 독립적으로 실행 가능한 구현/테스트/리뷰 하위 작업의 모델 분담을 요청한다. 단순 셸 실행이나 한 줄 수정은 별도 agent를 만들지 않는다.
@@ -29,6 +30,9 @@ Claude skill 문서를 그대로 유지하면서 Codex에서 실행 semantics를
 - parent가 해야 할 독립 작업이 없으면 agent 생성 비용을 피하고 inline으로 처리한다. 이 경우 실제 parent 모델 사용임을 구분하며 모델이 전환됐다고 보고하지 않는다.
 - 여러 agent가 같은 파일을 수정하지 않게 소유 범위를 나눈다. 출력은 변경 파일, 검증 결과, P1/P2/P3 findings, 남은 불확실성만 반환한다. 전체 diff/로그를 재출력하지 않는다. 하위 작업의 종료 결과는 parent가 받는 실제 완료 응답을 사용하고, 같은 결과를 별도의 중간 메시지로 다시 전달하지 않는다. 즉시 조치가 필요한 blocker, 소유 범위 충돌 또는 다른 작업의 실행 결정을 바꾸는 근거만 도중에 공유한다.
 - 해당 phase의 skill은 처음 진입할 때 한 번 읽고, 내용이 바뀌었거나 컨텍스트에서 사라졌을 때만 다시 읽는다. source의 필수 절차는 유지하되 동일 절차를 parent/child가 반복 서술하지 않는다.
+- 같은 턴에서 여러 스킬을 사용하는 경우 이미 적용한 공통 adapter 절을 재출력하지 않는다. `scripts/codex-context.py instructions --index <문서>`로 필요한 heading을 찾고 `instructions '<문서>::<제목>' ...`로 현재 원문을 한 번에 읽는다. 각 heading의 직속 본문만 출력하며 필요한 하위 heading도 명시한다. 필수 skill 원문 전체는 파일 경로만 지정해 읽고, 출력 한도 부족 시 필요한 전체 원문이 보이도록 예산을 명시한다. 예산 초과는 부분 읽기로 간주하지 않는다. 실제로 전체 읽은 문서는 `codex-pipeline.py doc remember <경로>...`로 한꺼번에 기록하고, 같은 컨텍스트에서 재사용할 때 `doc check <경로>...`로 변경만 확인한다. 변경되었거나 이해가 소실된 문서는 다시 읽는다.
+- 하위 에이전트가 완료할 수 있으면 별도 `send_message` 없이 final 한 번으로 결과를 전달한다. 중간 메시지를 보내기 전 parent가 지금 행동을 바꿔야 하는 구체적 결정·차단·소유권 변경이 있는지 확인한다. parent의 확인 응답, 완료 예고, 같은 결론의 재전송도 생략한다. 이 규칙은 agent 역할 변경·종료·follow-up에도 동일 적용한다.
+- 로컬 실행 및 사용자가 명시적으로 대기를 요청한 원격 실행에서 상태가 연속 두 번 동일하면 기존 담당자/핸들에서 다음 조회 간격을 늘린다. 선택 CI 대기 없는 Ship 정책을 우선 적용하고 선택 CI의 상태 반복 조회를 생략한다. 실패·종료·사용자 요청·새 head 또는 명시적 deadline에 필요한 확인은 기존 게이트를 따른다.
 - 필수 프로젝트 문서/규칙은 유지한다. 선택적 reference, memory, 과거 solution은 검색으로 관련 부분만 읽으며 모든 skill/agent 문서를 일괄 로드하지 않는다.
 - 테스트 실행, 결과 재사용, 비용 측정이 필요할 때만 `.codex/token-efficiency.md`를 읽는다.
 - 세션 비용 감사는 원문을 모델에 일괄 로드하지 않고 `scripts/audit-agent-sessions.py`로 기간별 usage를 집계한 뒤 상위 세션의 필요한 구간만 확인한다. 캐시·reasoning·중복 기록 해석은 `.codex/token-efficiency.md`를 따른다.
@@ -74,7 +78,7 @@ Claude skill 문서를 그대로 유지하면서 Codex에서 실행 semantics를
 | work, debug | 관련 unit → 필요한 UI 순서로 확인한다. 실패는 해당 경로부터 수정·검증하고 최종 영향 범위만 확인한다. |
 | testing-patterns, ui-testing, xcode-project | 원본의 전체 target/raw xcodebuild 예시는 그대로 실행하지 않고 표준 실행기와 정확한 selector로 변환한다. |
 | review, triage | 검증 receipt와 diff를 읽어 검토한다. 관점마다 실행기를 띄우지 않는다. 부족한 검사는 한 담당자가 한 번 수행한다. |
-| ship | 최신 diff·검증·미해결 finding을 확인한다. Ship 진입 자체는 전체 테스트/재빌드 사유가 아니다. |
+| ship, review-ship | 최신 diff·기존 검증·미해결 finding을 대조한다. 유효한 통과 증거를 재사용하고 변경·누락·실패 항목만 검증한다. 단계 진입 자체는 테스트/재빌드 사유가 아니다. |
 | compound, retrospective, changelog, onboard, cleanup | 문서·정리 작업에 앱 테스트를 추가하지 않는다. 실제 실행 도구를 변경한 경우에만 해당 계약을 검증한다. |
 | code-style, copy-voice, design-system, agent-architecture | 변경한 코드/문구/디자인/지침의 영향 범위를 따른다. 화면 변경의 실제 디자인맵 의무는 유지하되 무관한 화면·기기는 실행하지 않는다. |
 
@@ -194,10 +198,16 @@ Codex가 iOS·iPadOS·Duo·watchOS의 보이는 화면 배치, 글자, 상태, �
 - 원격 인증/네트워크가 막히면 local merge로 우회하지 않는다.
 - PR 생성 또는 merge 실패 시 복사용 title/body/manual command를 남긴다.
 
+#### CI 대기 없는 Ship
+
+- `/ship`, `/run`·`/work`의 Ship, `review-ship`과 이어서 실행하는 기존 PR에도 적용한다. `codex-ship.py begin`의 기본값은 `--optional-ci local`이다. 선택 CI가 queued, pending, in-progress이면 로컬 필수 검증과 실제 GitHub 필수 검사, 최종 리뷰, 정확한 head 및 보호 규칙을 확인한 뒤 기존 SHA 고정 일반 머지 절차를 진행한다.
+- 선택 CI만 기다리기 위한 `gh pr checks --watch`, `gh run watch`, 반복 polling, sleep, CI 재실행은 생략한다. 관측된 실제 실패나 원인 불명 취소, GitHub 필수 검사, 사용자가 지정한 원격 검사, 필수 UI/실물 증거는 기존 판정에 따른다. 실제 필수 검사가 미완료여서 `wait_checks`가 반환되거나 GitHub가 머지를 거절하면 구체적인 차단 조건과 현재 상태를 보고한다. 사용자 명시 대기 요구가 없는 경우 반복 대기하지 않는다. 사용자 명시 요구가 있는 검사에만 `--optional-ci wait` 또는 `--require-check`/`--require-all-checks`를 지정한다.
+- 기존 `wait` 계약을 재개하는 경우 선택 CI 완료가 사용자 요구인지 먼저 확인한다. 기본값 때문에 기록되었던 `wait`만 기존 필수 조건을 보존하며 `--optional-ci local --reason '사용자 기본 CI 대기 없음 적용'`으로 갱신한다. 머지 시점의 실제 CI 상태와 로컬 검증 결과를 보고한다.
+
 #### 종료 단계 기록과 재개
 
 - Phase 1에서 local 핵심 검증, 실제 UI/기기·실물 필요 여부, 사용자 지정 원격 검사 조건을 확정한다. 요청이 일반 화면 확인이면 영향받는 전용 simulator로 검증한다. 실제 기기 동기화 등 사용자가 명시한 조건을 별도 실물 검증으로 유지한다. 예약된 시뮬레이터/잠금 실행은 기존 소유권·4슬롯 정책과 동일 runner ID로 이어간다. 대기가 예상되면 해당 검증의 전체 deadline 안에서 충분한 잠금 대기 예산을 먼저 정한다. 계속 실행 중이면 새 runner를 만들지 않고 독립 리뷰·문서 작업 또는 원래 실행의 `follow`를 사용한다.
-- `/run`, `/ship`, `review-ship`의 첫 원격 작업 전과 head 변경 후 `scripts/codex-ship.py begin`으로 예정된 local phase와 사용자 원격 검사 조건을 실제 branch/head에 기록한다. `--optional-ci wait`는 해당 계획의 선택 CI 종료 요구가 있을 때 사용한다. 이미 확정한 로컬 검증으로 충분하고 사용자나 저장소가 선택 CI 완료를 요구하지 않을 때는 `--optional-ci local`을 지정한다. 사용자가 특정 remote 검사 또는 전체 remote CI 성공을 요구하면 `--require-check` 또는 `--require-all-checks`를 적용한다. 원래 요구 조건을 완화하려면 실제 조건 변경과 이유를 기록한다.
+- `/run`, `/work`의 Ship, `/ship`, `review-ship`의 첫 원격 작업 전과 head 변경 후 `scripts/codex-ship.py begin`으로 예정된 local phase와 사용자 원격 검사 조건을 실제 branch/head에 기록한다. 기본값 `--optional-ci local`을 사용한다. 사용자가 선택 CI 완료를 명시적으로 요구하면 `--optional-ci wait`, 특정 remote 검사 또는 전체 remote CI 성공을 요구하면 `--require-check` 또는 `--require-all-checks`를 적용한다. 원래 요구 조건을 완화하려면 실제 조건 변경과 이유를 기록한다.
 - `observe`는 최신 원격 ref, 같은 PR의 head/base, branch protection 및 해당 SHA의 완전한 check 조회를 바탕으로 상태를 기록한다. `gh` 또는 사용 가능한 GitHub 도구의 읽기 결과를 정규화하는 방법은 [Ship 실행 기록](token-efficiency.md#ship-실행-기록과-재개)을 따른다. 필요한 원격 조회를 할 수 없으면 미확인으로 남긴다. `merge_candidate`는 확인한 로컬 receipt와 검사 조건의 판정 결과이며 실제 GitHub 보호 규칙, 최종 PR 리뷰, 원격 승인 및 SHA 고정 일반 머지의 의무는 계속 적용된다.
 - 실행 중이나 재개 시 `report`로 이전 기록을 확인하고 새 원격 관측을 만든다. 이미 확인된 원격 쓰기, 유효한 local receipt, CI job은 다시 실행하지 않는다. 실제 CI 실패·원인 불명 취소·필수 체크 누락은 해결 전까지 머지 후보가 아니다. 명확한 인프라 미배정/시간 제한을 관측하고 계획의 선택 CI 처리가 허용하는 경우에만 확인된 local 근거로 진행할 수 있다. 선택 CI의 pending/취소를 성공한 테스트로 보고하지 않는다.
 - PR 첨부를 확인한 후 `finalize --step attachment`를 기록한다. 원격 머지 직후 PR 상태를 다시 확인해 `observe`에 merged와 merge SHA를 남긴다. 이후 `main-sync`, `project-regen`, `owned-resources`, `worktree`, `local-branch`, `remote-branch`의 실제 결과를 각각 `finalize`로 기록한다. `Ship` 성공 증거는 실제 PR과 정리 결과이며 마지막 빌드 로그만으로 전체 완료를 기록하지 않는다. `report`는 과거 이력이며 쓰기 전 원격 재조회와 실제 권한 검토는 유지한다.
@@ -217,7 +227,7 @@ Codex가 iOS·iPadOS·Duo·watchOS의 보이는 화면 배치, 글자, 상태, �
 
 ### /cleanup
 
-- **한 번에 조사한다.** `git fetch --prune origin`, `git worktree list --porcelain`, local/remote refs와 Codex 채팅 상태를 조회한다. 최신 `origin/main`의 조상인 브랜치만 확인 대상으로 좁힌다. GitHub의 같은 저장소·main 대상 PR이 실제 머지됐고 삭제할 ref가 머지된 PR head에 포함되며 merge commit이 최신 main에 포함됨을 확인한다. 원격 ref는 PR head와 정확히 일치해야 한다. PR 조회는 병렬 또는 일괄 처리하며 `gh`가 없으면 GitHub connector로 바로 확인한다.
+- **한 번에 조사한다.** 기본 브랜치 fetch, `git ls-remote --heads origin`, `git worktree list --porcelain`, local/remote refs와 Codex 채팅 상태를 조회한다. 최신 `origin/main`의 조상인 브랜치만 확인 대상으로 좁힌다. GitHub의 같은 저장소·main 대상 PR이 실제 머지됐고 삭제할 ref가 머지된 PR head에 포함되며 merge commit이 최신 main에 포함됨을 확인한다. 원격 ref는 PR head와 정확히 일치해야 한다. PR 조회는 병렬 또는 일괄 처리하며 `gh`가 없으면 GitHub connector로 바로 확인한다.
 - **활성 세션을 보호한다.** 현재·primary checkout과 다른 활성/미종료 채팅 소유 worktree 및 연결 브랜치, 미커밋·미추적 파일, PR 증명 없는 ref, 머지 이후 진행된 ref를 보존한다. Codex 채팅 목록의 종료·archived 상태와 checkout 경로를 확인한다. 프로세스·Git 잠금·소유 자원도 확인하고 다른 세션이 살아 있어도 대상과 무관하면 진행한다. 같은 커밋이나 프로세스 부재만으로 삭제하지 않는다.
 - **승인 범위를 한 번에 확정한다.** 사용자의 현재 요청에서 명시적으로 승인한 삭제 범위를 재확인하지 않는다. 워크트리·로컬·원격 정리를 함께 승인했다면 한 번에 실행한다. 추가 승인이 필요한 경우에는 워크트리·로컬·원격 후보를 한 번에 제시하고 실제 삭제 범위를 확인한다. 원격 삭제가 요청·승인되지 않은 경우 해당 ref는 보존한다. 런타임 자동 권한 검토에는 실제 사용자 승인 범위와 후보의 근거를 전달한다.
 - **한 번에 실행한다.** worktree가 이미 삭제된 브랜치는 로컬 ref만 정리한다. Worktree 제거는 아래 종료 절차를 적용하되 `/cleanup`에서는 대상 worktree 전용 teardown 잠금만 사용한다. 다른 worktree의 공용 simulator/test 잠금 때문에 대기하거나 반복 조회하지 않는다. 대상 자체의 잠금·활성 사용·복구 오류가 있으면 그 대상만 보존하고 나머지는 계속 처리한다. 외부 캐시 조회는 필요한 대상에만 실행하고 내부 빌드 산출물은 worktree와 함께 제거한다.
@@ -289,11 +299,16 @@ Codex 앱에서 바로 worktree를 삭제하거나 Git 명령만 실행하면 �
 - `agent: ui-test-expert`는 agent-map의 실제 모델 배정을 사용한다. 테스트 실행 자체에는 agent가 필요 없으며, 여러 화면 조작·증거 수집은 위 **실행 검증 수집 위임**의 조건과 역할 제한을 따른다. 테스트 설계·구현과 시각적 품질 판단은 실행 수집 모드로 내리지 않는다.
 - Unit/UI/watch 테스트는 기존 `scripts/test-unit.sh`, `scripts/test-ui.sh`, `scripts/test-watch-ui.sh`를 표준 경로로 사용한다. 기본 파일 로그/요약을 유지하고 필요한 때만 streaming한다.
 - **UI 실행 점유 제한**: Codex 로컬 UI 테스트는 raw `xcodebuild test` 대신 표준 UI 실행기를 사용한다. 실행기에는 시뮬레이터 잠금 대기 60초, 로그 무갱신 15분, 전체 실행 deadline이 있다. 실행기 자체의 fallback은 focused/smoke 30분·full 3시간이지만 Codex는 위 점유 예산에 따라 targeted 실행에 `DUNE_UI_TEST_WALL_TIMEOUT=1200`을 전달한다. 더 긴 검증은 범위와 이유를 정한 뒤 `DUNE_UI_TEST_WALL_TIMEOUT`과 필요한 `DUNE_UI_TEST_IDLE_TIMEOUT`을 실행 전에 명시한다. deadline 124, 잠금 대기 실패, 테스트 결과 정체는 실패 증거다. 별도 PID를 임의 종료하거나 같은 명령을 이름만 바꿔 재시도하지 않는다.
-- **전용 시뮬레이터 사용**: 사용자가 특정 기기를 직접 지정한 경우 외에는 현재 worktree 소유로 등록된 clone을 단독 사용한다. iPhone·iPad·Duo·Watch의 UI 테스트, 앱 설치·초기화, 수동 캡처, 자세·회전 전환에 모두 적용한다. 명시적 UDID를 넘기기 전에도 `.codex-checks/worktree-simulators.json`의 worktree·UDID·이름과 실제 기기를 대조한다. `booted` 선택이나 공용 원본·다른 worktree 기기로의 fallback은 사용하지 않는다. 전용 기기 조회·생성·소유권 확인이 실패하면 해당 실행을 중단하고 원인과 재개 조건을 기록한다. 전용 기기도 저장소 잠금과 실행 deadline을 유지한다.
 - UI 명령 시작 전 변경 범위와 정확한 selector/기기/plan을 정한다. 일반 기능 수정은 영향받는 단일 기기와 테스트부터 실행하고, 추가 기기·full·전체 디자인맵은 실제 영향 또는 명시적 사용자 요청이 있을 때만 연다. 한 저장소에서 한 번에 한 UI runner만 진행하고 테스트 완료 전에 새 runner를 만들지 않는다.
 - **사용자가 별도 기기로 병행 검증을 요청한 경우**: 연결된 worktree의 전용 기기·DerivedData·로그 격리와 현재 worktree의 실행 부재를 확인하고 `DUNE_SIM_TEST_LOCK_SCOPE=worktree`를 해당 명령에 지정한다. 같은 저장소에서 최대 4개, 각 worktree에서 1개가 실행된다. 기본 `repository` 모드와 저장소 전체를 잠그는 정리 작업은 다른 실행이 모두 끝난 뒤 시작할 수 있다. 슬롯 도입 전 병행 runner는 종료한 뒤 전환하고, 프로세스의 작업 경로와 대상 UDID도 대조한다. 공용 기기나 공유 경로, 전역 Simulator/GUI 조작에는 기본 저장소 잠금을 사용한다.
 - iPhone 검증 후 watchOS 검증으로 넘어갈 때 iPhone runner 종료와 결과 receipt를 먼저 확인한다. watch runner는 잠금을 얻은 뒤 이 worktree가 소유한 동일 이름의 Watch clone을 삭제 확인하고 새로 생성한다. 삭제·소유권 확인에 실패하면 Watch 검증을 시작하지 않는다. 공용 원본·다른 worktree 기기는 삭제하지 않는다.
 - 실행기 계약 테스트도 같은 호스트에서는 순차 실행한다. 동시 fixture·시뮬레이터 조회가 대기 시간을 늘린 경우 실행을 중지하고 소유 자식이 정리됐는지 확인한 뒤 해당 실패만 다시 진단한다. 프로세스 수를 줄이기 위한 진단 중에 새 백그라운드 runner를 시작하지 않는다.
+
+#### 전용 시뮬레이터 사용
+
+- 모든 Codex 스킬·agent·수동 검증에서 적용한다. iPhone·iPad·Duo·Watch·Vision의 unit/UI/AI 평가, 앱 설치·초기화·실행, 캡처·자세·회전, 디자인맵 수집은 현재 linked worktree 소유로 등록된 전용 UDID를 사용한다. primary에서 작업 중이면 검증에 사용할 linked worktree를 준비한다. 빌드만 필요하면 기기를 조작하지 않는 generic destination을 사용한다.
+- 표준 실행기(`scripts/test-unit.sh`, `scripts/test-ui.sh`, `scripts/test-watch-ui.sh`, `scripts/evaluate-ai-features.sh`, `scripts/vision-window-placement-smoke.sh`)에는 `DUNE_REQUIRE_OWNED_SIMULATOR=1`을 전달한다. 현재 worktree 내부 DerivedData·로그·결과 경로와 기존 실행권·deadline을 사용한다. 이름/OS는 전용 기기 준비를 위한 템플릿 선택에만 사용한다. 명시적 UDID도 실제 기기와 `.codex-checks/worktree-simulators.json`의 경로·UDID·이름을 대조한다.
+- 수동 실행에서도 `DUNE_REQUIRE_OWNED_SIMULATOR=1`을 export한다. 저장소 실행 잠금 안에서 `scripts/lib/simulator-worktree.sh`의 `ensure_worktree_simulator`로 전용 기기를 준비하고 `require_owned_simulator <UDID>`로 등록과 현재 기기를 확인한 뒤 해당 UDID로만 조작한다. 템플릿이나 다른 worktree 기기를 부팅·종료·설치·초기화하지 않는다. `booted`, 이름만으로 실행, 등록 없는 동명 기기 및 공유 기기로의 fallback을 금지한다. 전용 기기 확보/소유권 확인 오류는 해당 실행의 미검증 상태로 기록한다.
 - `xcodebuild`의 개별 testcase allowance는 빌드, CoreSimulator 부팅, 테스트 발견, `.xcresult` 정리 시간을 제한하지 않는다. 실행기가 timeout이면 마지막 testcase·로그 상태를 분류하고, 앱 실패와 SDK/host 정체를 구분한다. 정상 종료와 정확한 selector 결과 receipt가 확인되기 전에는 통과로 보고하지 않는다.
 - 개발 중과 최종 검증 모두 위 변경 범위 기반 UI 게이트를 적용한다. `/run` 밖에서도 동일하다. 동일 검증의 재사용 조건은 `.codex/token-efficiency.md`를 따른다.
 - UI 변경에서는 `swift-ui-expert`, `apple-ux-expert`, `ui-test-expert` 3개 관점을 분리해 판단한다.

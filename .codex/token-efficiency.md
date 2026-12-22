@@ -35,13 +35,14 @@ python3 scripts/compare-session-windows.py --before .codex-checks/session-audit/
 ## 실행과 출력
 
 - 지침 크기 진단: `python3 scripts/codex-context.py inventory`. 본문 없이 파일 수·총 bytes·상위 10개만 출력한다. 필수 문서를 생략하는 도구가 아니며, bytes를 토큰 절감률로 환산하지 않는다.
+- 지침 원문 조회: `python3 scripts/codex-context.py instructions --index .codex/skill-compat.md`로 heading별 범위·크기를 확인한다. `python3 scripts/codex-context.py instructions '.codex/skill-compat.md::Core Rules' '.codex/skill-compat.md::/ship'`처럼 필요한 직속 heading 본문을 함께 읽는다. 하위 heading은 별도 선택하고 필수 skill 전체는 경로만 지정한다. 기본 출력은 16 KiB로 제한하며 필요하면 `--max-bytes`를 명시한다. 초과하면 원문을 부분 출력하지 않는다. 동일한 selector는 한 호출에서 병합한다.
 - 리뷰 입력 수집: `python3 scripts/codex-context.py snapshot --base main`. 실제 PR base를 사용한다. 시스템 임시 디렉터리의 manifest와 branch/staged/unstaged patch를 공유하고 본문 전체를 채팅에 재출력하지 않는다. `check <디렉터리>`가 실패하면 기존 snapshot으로 리뷰 완료를 선언하지 않는다. untracked 내용은 manifest의 경로에서 별도로 읽는다. 더 이상 사용하지 않는 snapshot 디렉터리는 작업 종료 시 정리할 수 있다.
 
 - 단계 인계: `python3 scripts/codex-context.py handoff <snapshot-directory> --phase <phase> --next-task <task> --evidence <검증 ID>`. 저장된 snapshot의 현재 상태를 다시 확인해 경로·fingerprint·증거 참조만 전달한다. 참조한 검증 ID의 성공과 범위는 기존 `codex-pipeline.py check`/phase 검증에서 별도로 확인한다.
 - 오류 조사: 표준 실행기의 오류 요약을 먼저 읽고 필요하면 `python3 scripts/codex-context.py log-excerpt <log> --start-line <first> --end-line <last> --max-bytes 8192`로 실제 주요 구간만 조회한다. 결과의 잘린 범위와 원본 경로는 보존하며 추가 근거가 필요한 부분을 선택한다. 서로 독립적인 오류 위치·최종 요약·관련 줄 구간은 한 tool call로 묶고 모델 호출 수를 줄인다. 짧은 로그의 모든 관련 내용이 정해진 출력 한도 내에 있으면 한 번에 확인한다. 출력 bytes 감소만으로 효과를 판단하지 않는다.
 
 - 명령 실행/대기는 셸 도구에 맡긴다. 실행만을 위한 모델이나 별도 agent를 생성하지 않는다. 언어 판단이 필요한 여러 화면 조작·캡처 수집은 `skill-compat.md`의 실행 검증 수집 위임 조건을 따른다.
-- 표준 실행기: `scripts/test-unit.sh`, `scripts/test-ui.sh`, `scripts/test-watch-ui.sh`. 기본 파일 로그와 요약을 사용하고, 로그 전체를 `cat`하지 않는다. CI streaming 기본 동작은 유지한다.
+- 표준 실행기: `scripts/test-unit.sh`, `scripts/test-ui.sh`, `scripts/test-watch-ui.sh`. 모든 Codex 로컬 실행 명령 앞에 `DUNE_REQUIRE_OWNED_SIMULATOR=1`을 지정한다. 기본 파일 로그와 요약을 사용하고, 로그 전체를 `cat`하지 않는다. CI streaming 기본 동작은 유지한다.
 - UI runner의 전체 deadline에는 잠금·부팅·빌드·테스트·결과 정리가 포함되고 로그 무갱신 15분에도 종료된다. 같은 테스트를 raw `xcodebuild`, wrapper, 다른 로그 이름으로 중복 실행하지 않는다. `DUNE_UI_TEST_WALL_TIMEOUT`/`DUNE_UI_TEST_IDLE_TIMEOUT` 조정은 실행 전 예상 검증 범위와 근거가 있을 때만 한다.
 - 정상 결과는 종료 상태·로그 경로·보고된 테스트 수만 확인한다. 실패 시 제한된 오류 요약 → 해당 로그 구간 → 관련 소스 순서로 읽는다. 요약에서 수를 알 수 없으면 unknown이며 0건 성공으로 간주하지 않는다.
 - iOS/watch UI 실행은 `<log>.result.json`에 target, 실제 종료 코드, executed/passed/skipped/failed 수, 누락 selector, 실패 요약을 기록한다. 최초 오류와 최근의 서로 다른 오류를 제한된 길이로 보존한다. JSON의 `status`와 실행기 종료 상태를 함께 확인한다. unknown/0건/식별 가능한 passed case 없음/필수 selector 누락은 실패다. 이 결과는 명시한 선택 범위의 실행 증거이며 full 커버리지·시각적 레이아웃 인증은 아니다.
@@ -105,13 +106,13 @@ python3 scripts/codex-pipeline.py report
 - 전문가 결과는 `phase <관점> passed --review-file <파일> --source agent --context <기준-diff> --scope <관점> --content-only`로 보존한다. 실제 검토 후 findings/미해결 항목이 있는 파일만 등록한다. 도구는 파일 무결성과 소스 최신성을 검사하며 내용의 승인 여부를 판단하지 않는다. open P1/P2가 있으면 passed로 등록하지 않는다.
 - `phase <이름> skipped --reason <근거>`는 정당한 면제 기록에만 사용한다. `report`/`status`에서 stale 증거는 재사용 불가다. 외부 상태·ignored 파일은 context와 별도 확인이 필요하다.
 - fingerprint는 안전을 위해 worktree 전체를 포함한다. `--scope`는 설명/일치 조건이며 의존성 추론이나 부분 hash 옵션이 아니다. 문서만 추가해도 기존 증거는 stale이 된다. 리뷰의 영향 밖 변경이라면 기존 findings와 이후 diff를 사람이/agent가 재확인한 근거 파일을 작성하고 해당 관점의 review 기록을 새로 등록한다. 이 절차는 기존 검토를 다시 전부 수행하라는 뜻이 아니며, 오래된 자동 테스트 receipt를 임의로 갱신하는 데 사용하지 않는다.
-- 문서를 실제 읽은 뒤 `doc remember`로 hash를 기록한다. `doc check`는 변경 유무만 확인하며 원문 이해를 증명하지 않는다. 내용이 컨텍스트에서 사라졌다면 다시 읽는다. 별도의 원문 복제본이나 자동 축약본을 source of truth로 만들지 않는다.
+- 문서 전체를 실제 읽은 뒤 `doc remember <경로>...`로 hash를 한 번에 기록한다. 같은 담당자의 컨텍스트에 내용이 남아 있을 때 `doc check <경로>...`로 재사용하며 변경·미등록 경로만 다시 읽는다. hash는 원문 이해를 증명하지 않는다. 다른 담당자나 compaction으로 내용이 사라졌다면 다시 읽는다. 별도의 원문 복제본이나 자동 축약본을 source of truth로 만들지 않는다.
 
 ## 병행 PR의 통합과 원격 조회
 
 - 동시에 통합할 PR은 동일한 실제 원격 base와 각 PR의 head SHA를 고정한다. 담당자가 변경 파일을 조회하고 실제 로컬 커밋임을 확인한 뒤 각 PR 쌍에 `git merge-tree --write-tree --name-only --no-messages <head-a> <head-b>`를 실행한다. 경로 목록이 달라도 파일·디렉터리와 이름 변경이 충돌할 수 있다. 출력 첫 줄에 트리 OID가 있고 종료 0이면 충돌 없음, 종료 1이며 충돌 경로가 있으면 실제 충돌이다. 진단 오류나 트리 OID가 없는 결과는 판정 불가다. Git은 계산한 객체를 저장할 수 있으며, 가상 병합은 브랜치와 작업 트리를 갱신하지 않는다.
 - 충돌이 재현된 PR은 먼저 들어갈 PR이 머지된 뒤 최신 base와 다음 PR head를 다시 대조한다. 최종 커밋에 필요한 검사만 실행하고, 이전 증거는 현재 소스와 환경에서 유효한 경우 재사용한다. 로컬 가상 병합 결과는 원격 머지 가능 상태나 CI 통과를 증명하지 않는다.
-- 같은 단계의 원격 ref·PR 상태·검사 조회는 도구 권한 범위가 같은 경우에 묶는다. 대기 중에는 최종 head의 CI를 한 담당자가 이어서 관찰한다. 원격 base/head의 변경, 실제 쓰기 직전 검증, 권한 범위 차이는 새 조회의 근거다. 쓰기 승인과 거절 사유를 그대로 보존한다.
+- 같은 단계의 원격 ref·PR 상태·검사 조회는 도구 권한 범위가 같은 경우에 묶는다. 기본 Ship에서는 선택 CI 완료를 기다리지 않으며 [CI 대기 없는 Ship](skill-compat.md#ci-대기-없는-ship)을 적용한다. 사용자 지정 원격 검사 대기 중에는 최종 head의 CI를 한 담당자가 이어서 관찰한다. 원격 base/head의 변경, 실제 쓰기 직전 검증, 권한 범위 차이는 새 조회의 근거다. 쓰기 승인과 거절 사유를 그대로 보존한다.
 
 ## 실행 전 lock 대기의 명시적 감사
 
@@ -192,7 +193,7 @@ python3 scripts/codex-pipeline.py status existing-ui-check
 
 `codex-ship.py`는 원격 변경을 실행하지 않는다. 검증 계약과 원격 관측·후처리 결과의 최소 JSON을 Git 공용 디렉터리 `dune-ship/<branch hash>/`에 잠금 및 순번별 append 방식으로 남긴다. 작업트리를 제거한 뒤 같은 저장소의 다른 checkout에서도 조회할 수 있다. 원본 API 응답, 자격 증명, 로그 전체는 기록하지 않는다.
 
-계획의 검증 phase 이름과 정책을 지정한다. 필요한 local phase는 기존 `codex-pipeline.py phase ... passed`의 유효한 실제 검증 증빙이어야 한다. head가 바뀌면 새 계약을 기록한다. 아래 예시는 사용자 요구가 지정 local 검증으로 충분한 tooling 변경이다.
+계획의 검증 phase 이름과 정책을 지정한다. 필요한 local phase는 기존 `codex-pipeline.py phase ... passed`의 유효한 실제 검증 증빙이어야 한다. head가 바뀌면 새 계약을 기록한다. `--optional-ci local`이 기본값이며 선택 CI 완료를 사용자가 명시적으로 요구할 때 `--optional-ci wait`를 사용한다. GitHub 필수 검사·사용자 지정 검사·관측된 실패 판정은 유지한다.
 
 ```bash
 python3 -B scripts/codex-ship.py begin --branch codex/example \

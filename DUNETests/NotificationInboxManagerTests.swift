@@ -19,6 +19,19 @@ struct NotificationInboxManagerTests {
         #expect(store.items().isEmpty)
     }
 
+    @Test("Check-in reminder routes without creating an unrelated health inbox item")
+    func checkInReminderRouteOnly() {
+        let store = makeStore()
+        let manager = NotificationInboxManager(store: store, badgeUpdater: { _ in })
+        manager.handleNotificationResponse(
+            userInfo: NotificationResponsePayload(routeKind: NotificationRoute.checkIn.destination.rawValue).userInfo,
+            fallbackTitle: "Check-in",
+            fallbackBody: "Review your day"
+        )
+        #expect(manager.consumePendingNavigationRequest()?.route == .checkIn)
+        #expect(store.items().isEmpty)
+    }
+
     @Test("markAllRead synchronizes badge count to zero")
     func markAllReadSynchronizesBadgeCount() async {
         let store = makeStore()
