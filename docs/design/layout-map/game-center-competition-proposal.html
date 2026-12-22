@@ -380,7 +380,7 @@ function consent(s){
   return group([
     first?`<div class="flex hero">${crest('cup',70)}${textPair('Game Center','모래별 · 로그인됨')}</div>`:note('Game Center · 모래별'),
     '<h3>공개할 종목과 이번 주 기록</h3>',
-    card(['주간 활동','5K 타임'].map((t,i)=>btn('opt'+i,icon(i?'flag':'fire')+textPair(t,i?'실외 5km 경과 시간 · 24:18':'운동 시간으로 계산한 점수 · 420점')+tick(s.draft[i]),'row',`role="checkbox" aria-checked="${s.draft[i]}"`)).join('')+challenge),
+    card(['주간 활동','5K 타임'].map((t,i)=>btn('opt'+i,icon(i?'flag':'fire')+textPair(t,i?'5km 경과 시간 · 24:18':'운동 시간으로 계산한 점수 · 420점')+tick(s.draft[i]),'row',`role="checkbox" aria-checked="${s.draft[i]}"`)).join('')+challenge),
     card(`<h3>누가 볼 수 있나요?</h3><p>${privacy}</p><p class="subtle">이번 주에 이미 마친 운동도 집계해요. 매주 월요일 자정(한국 시간)에 새로 시작해요.</p><p class="subtle">선택한 종목의 점수나 시간만 Game Center에 보내요. 원본 운동 기록, 심박수, 심박 변이도, 수면은 보내지 않아요.</p>${note('공개를 꺼도 이미 제출한 기록은 남을 수 있어요.')}`,'pad stack'),
     adding?checkbox('agree','선택한 종목의 기록을 매주 Game Center에 공개하는 데 동의해요.',s.checked):first?note('참여하려면 공개할 종목을 선택해 주세요.'):'',
     btn('save',first?'동의하고 참여':selected?'공개 설정 저장':'모든 종목 공개 중지','primary',!changed||(adding&&!s.checked)?'disabled':''),

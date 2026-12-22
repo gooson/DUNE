@@ -8,7 +8,7 @@ enum CompetitionScoreCalculator {
         let interval: DateInterval
         let activeSeconds: TimeInterval
         var pauses: [DateInterval] = []
-        var outdoorRun: [CardioWorkoutDetail.DistanceSample] = []
+        var runningDistances: [CardioWorkoutDetail.DistanceSample] = []
         var distanceUnavailable = false
     }
 
@@ -59,7 +59,7 @@ enum CompetitionScoreCalculator {
                 windows = [Window(interval: bounds, missingTime: bounds.duration - workout.activeSeconds)]
             }
             let seconds = includeRuns && abs(known - workout.activeSeconds) <= 1
-                ? fastestRun(workout.outdoorRun, active: active, week: week) : nil
+                ? fastestRun(workout.runningDistances, active: active, week: week) : nil
             candidates.append(Candidate(workout: workout, windows: windows, seconds: seconds))
         }
 
@@ -133,8 +133,8 @@ enum CompetitionScoreCalculator {
 
     private typealias Sample = CardioWorkoutDetail.DistanceSample
 
-    /// Only bridge gaps fully accounted for by recorded pauses. Elapsed time
-    /// still includes the pause between the first and last distance samples.
+    /// Allow timestamp precision differences of up to 10ms and recorded pauses.
+    /// Elapsed time includes the gaps without crediting any unmeasured distance.
     private static func fastestRun(_ samples: [Sample], active: [DateInterval], week: CompetitionWeek) -> Double? {
         guard samples.count > 1 else { return nil }
         var index = 0
@@ -155,7 +155,7 @@ enum CompetitionScoreCalculator {
                 guard previousEnd <= interval.start else { return nil }
                 let bridgedPause = index == previousIndex + 1
                     && previousEnd == active[previousIndex].end && interval.start == active[index].start
-                if previousEnd != interval.start && !bridgedPause {
+                if interval.start.timeIntervalSince(previousEnd) > 0.01 && !bridgedPause {
                     best = fastestWindow(in: continuous, best: best)
                     continuous.removeAll(keepingCapacity: true)
                 }

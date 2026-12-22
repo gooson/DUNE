@@ -11,9 +11,11 @@ final class CompetitionUITests: SeededUITestBaseCase {
         var arguments = [
             "--competition-fixture", "--ui-disable-animations", "-morningBriefingDisabled", "YES",
             "--ui-test-theme", "desertWarm", "--ui-test-style", dark ? "dark" : "light",
-            "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"
+            "-AppleLanguages", name.contains("testCompetitionCopy") ? "(en)" : "(ko)",
+            "-AppleLocale", name.contains("testCompetitionCopy") ? "en_US" : "ko_KR"
         ]
-        if !name.contains("testJoin") && !name.contains("testUnavailable") && !name.contains("testCancelConnection") {
+        if !name.contains("testJoin") && !name.contains("testUnavailable") && !name.contains("testCancelConnection")
+            && !name.contains("testCompetitionCopyDisconnected") {
             arguments.append("--competition-connected")
         }
         if name.contains("testEmpty") { arguments.append("--competition-empty") }
@@ -98,6 +100,26 @@ final class CompetitionUITests: SeededUITestBaseCase {
         hierarchy.name = name + "-AX"
         hierarchy.lifetime = .keepAlways
         add(hierarchy)
+    }
+
+    func testCompetitionCopyDisconnected() {
+        openLeague(connected: false)
+        let description = app.staticTexts["Connect to Game Center to compare weekly activity and 5K times."]
+        XCTAssertTrue(description.waitForExistence(timeout: 5))
+        capture("A24-disconnected")
+    }
+
+    func testCompetitionCopyFiveKScore() throws {
+        try XCTSkipIf(isPad, "Score details are available on iPhone.")
+        openLeague()
+        tap("event-five-k")
+        tap("score")
+        let subtitle = app.staticTexts["Fastest 5K"]
+        XCTAssertTrue(subtitle.waitForExistence(timeout: 5))
+        let rules = visible("score-rules")
+        XCTAssertTrue(rules.label.contains("Your fastest continuous 5 km from a completed indoor or outdoor run counts, including stops. Estimates from average pace or total distance are excluded."))
+        capture("A26-score")
+        back(to: "friends")
     }
 
     func testJoinAndStopSharing() {

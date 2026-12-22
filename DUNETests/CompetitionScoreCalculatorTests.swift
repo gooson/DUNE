@@ -93,7 +93,7 @@ struct CompetitionScoreCalculatorTests {
 
     private func run(offset: Double = 0, seconds: Double = 60, gap: Double = 0) -> Workout {
         var result = workout(offset, seconds * 25 + gap, active: seconds * 25)
-        result.outdoorRun = (0..<25).map { index in
+        result.runningDistances = (0..<25).map { index in
             let start = offset + seconds * Double(index) + (index >= 10 ? gap : 0)
             return Sample(interval: interval(start, seconds), meters: 200)
         }
@@ -109,18 +109,18 @@ struct CompetitionScoreCalculatorTests {
         let bounds = interval(0, 1_500)
         let imported = Workout(
             id: summaryID, externalID: sharedID, interval: bounds, activeSeconds: 600,
-            outdoorRun: [Sample(interval: bounds, meters: 5_000)]
+            runningDistances: [Sample(interval: bounds, meters: 5_000)]
         )
         var measured = Workout(
             id: runID, externalID: sharedID, interval: bounds, activeSeconds: 1_500,
-            outdoorRun: run().outdoorRun
+            runningDistances: run().runningDistances
         )
         let result = scores([imported, measured])
         #expect(result == scores([measured, imported]))
         #expect(result.fiveKSeconds == 1_500)
         #expect(result.days.first?.activeMinutes == 10)
         #expect(result.activityPoints == 33)
-        measured.outdoorRun = []
+        measured.runningDistances = []
         let weekly = CompetitionScoreCalculator.scores(
             week: week, now: week.end, workouts: [measured, imported], events: [.weeklyActivity]
         )
@@ -170,40 +170,53 @@ struct CompetitionScoreCalculatorTests {
         #expect(scores([run(gap: 0.25)]).fiveKSeconds == 1_501)
     }
 
+    @Test("A measured 15 km run counts its fastest 5 km and includes tiny sample gaps")
+    func longRunWithTimestampGaps() {
+        let sampleCount = 75
+        let gap = 0.001
+        let total = Double(sampleCount) * 60 + Double(sampleCount - 1) * gap
+        var entry = workout(0, total)
+        entry.runningDistances = (0..<sampleCount).map { index in
+            let start = Double(index) * (60 + gap)
+            return Sample(interval: interval(start, 60), meters: 200)
+        }
+        #expect(scores([entry]).fiveKSeconds == 1_501)
+    }
+
     @Test("Either 5 km endpoint can fall inside an individual distance sample")
     func interpolatedEndpoints() {
         var first = workout(0, 1_560)
-        first.outdoorRun = [Sample(interval: interval(0, 60), meters: 100)]
-        first.outdoorRun += run(offset: 60).outdoorRun.dropLast()
-        first.outdoorRun.append(Sample(interval: interval(1_500, 60), meters: 150))
+        first.runningDistances = [Sample(interval: interval(0, 60), meters: 100)]
+        first.runningDistances += run(offset: 60).runningDistances.dropLast()
+        first.runningDistances.append(Sample(interval: interval(1_500, 60), meters: 150))
         #expect(scores([first]).fiveKSeconds == 1_530)
         var last = first
-        last.outdoorRun[0] = Sample(interval: interval(0, 60), meters: 150)
-        last.outdoorRun[25] = Sample(interval: interval(1_500, 60), meters: 100)
+        last.runningDistances[0] = Sample(interval: interval(0, 60), meters: 150)
+        last.runningDistances[25] = Sample(interval: interval(1_500, 60), meters: 100)
         #expect(scores([last]).fiveKSeconds == 1_530)
     }
 
     @Test("Reject totals, spikes, overlaps, missing evidence, and attempts assembled from separate workouts")
     func invalidDistance() {
         var entry = run()
-        entry.outdoorRun = [Sample(interval: entry.interval, meters: 5_000)]
+        entry.runningDistances = [Sample(interval: entry.interval, meters: 5_000)]
         #expect(scores([entry]).fiveKSeconds == nil)
         for meters in [Double.nan, .infinity, -1, 1_000, 199] {
             entry = run()
-            entry.outdoorRun[10] = Sample(interval: interval(600, 60), meters: meters)
+            entry.runningDistances[10] = Sample(interval: interval(600, 60), meters: meters)
             #expect(scores([entry]).fiveKSeconds == nil)
         }
         entry = run()
-        entry.outdoorRun.insert(entry.outdoorRun[10], at: 10)
+        entry.runningDistances.insert(entry.runningDistances[10], at: 10)
         #expect(scores([entry]).fiveKSeconds == nil)
         entry = run()
-        entry.outdoorRun[10] = Sample(interval: interval(601, 59), meters: 200)
+        entry.runningDistances[10] = Sample(interval: interval(601, 59), meters: 200)
         #expect(scores([entry]).fiveKSeconds == nil)
         #expect(scores([run(offset: -10)]).fiveKSeconds == nil)
         var left = run()
         var right = run(offset: 1_500)
-        left.outdoorRun.removeLast()
-        right.outdoorRun.removeFirst()
+        left.runningDistances.removeLast()
+        right.runningDistances.removeFirst()
         #expect(scores([left, right]).fiveKSeconds == nil)
     }
 }
