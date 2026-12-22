@@ -511,3 +511,354 @@ final class LifeCoffeeComparisonUITests: UITestBaseCase {
         addScreenshotAttachment(named: "life-coffee-ko-summary")
     }
 }
+
+/// The trend fixture includes three recorded days in an isolated ledger.
+@MainActor
+final class LifeIntakeTrendsUITests: SeededUITestBaseCase {
+    private let persistenceID = UUID().uuidString
+    override var initialTabSelectionArgument: String? { "life" }
+    override var additionalLaunchArguments: [String] {
+        var arguments = ["--ui-test-intake", "--ui-test-intake-recent", "--ui-life-journal-fixture",
+                         "--ui-life-journal-reset-pins", "-morningBriefingDisabled", "YES",
+                         "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        if name.contains("testRepeatedIntakePersistsAcrossRelaunchAndUndo") {
+            arguments += ["--ui-test-intake-persistent-id", persistenceID]
+        }
+        return arguments
+    }
+
+    private func element(_ id: String) -> XCUIElement {
+        app.descendants(matching: .any)[id].firstMatch
+    }
+
+    private func reveal(_ id: String) -> XCUIElement {
+        let target = element(id)
+        if !target.exists || !target.isHittable {
+            let reached = app.scrollToHittableElementIfNeeded(id, maxSwipes: 6)
+                || app.scrollToHittableElementIfNeeded(id, maxSwipes: 8, direction: .down)
+            XCTAssertTrue(reached, "Could not reach \(id)")
+        }
+        return target
+    }
+
+    private func tap(_ id: String) {
+        let button = reveal(id)
+        XCTAssertTrue(button.isEnabled, "\(id) should be enabled")
+        button.tap()
+    }
+
+    private func assertLabel(_ id: String, contains expected: String) {
+        let target = element(id)
+        XCTAssertTrue(target.waitForExistence(timeout: 5), "Missing \(id)")
+        let predicate = NSPredicate(format: "label CONTAINS %@", expected)
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: predicate, object: target)],
+                                     timeout: 5), .completed,
+                       "\(id) should show \(expected), found \(target.label)")
+    }
+
+    private func capture(_ name: String) {
+        let hierarchy = XCTAttachment(string: app.debugDescription)
+        hierarchy.name = "AX-" + name
+        hierarchy.lifetime = .keepAlways
+        add(hierarchy)
+        addScreenshotAttachment(named: name)
+    }
+
+    private func selectThreeDaysAgo(in kind: String) {
+        tap("life-intake-\(kind)")
+        XCTAssertTrue(element("life-intake-trend").waitForExistence(timeout: 5))
+        for _ in 0..<3 { tap("life-intake-trend-previous") }
+    }
+
+    func testBalancedCardsAndDurationManualEntry() {
+        navigateToLife()
+        tap("life-journal-pins")
+        let pins = app.switches.matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-journal-pin-"))
+        let read = pins.matching(NSPredicate(format: "label CONTAINS %@", "Read")).firstMatch
+        XCTAssertTrue(read.waitForExistence(timeout: 5))
+        XCTAssertEqual(read.value as? String, "0")
+        let control = read.switches.firstMatch
+        (control.exists ? control : read).tap()
+        let quickID = read.identifier.replacingOccurrences(of: "life-journal-pin-", with: "life-journal-quick-")
+        tap("life-journal-pins-save")
+
+        let duration = reveal(quickID)
+        let water = reveal("life-intake-water")
+        let caffeine = reveal("life-intake-caffeine")
+        XCTAssertTrue(duration.label.contains("Read"))
+        for card in [duration, water, caffeine] {
+            XCTAssertGreaterThanOrEqual(card.frame.height, 44)
+        }
+        let widths = [duration.frame.width, water.frame.width, caffeine.frame.width]
+        XCTAssertLessThanOrEqual((widths.max() ?? 0) / max(widths.min() ?? 0, 1), 1.25,
+                                "The three cards should have comparable width")
+        XCTAssertFalse(water.frame.intersects(caffeine.frame))
+        capture("life-design-map-intake-balanced-cards-water")
+        _ = reveal(quickID)
+        capture("life-design-map-intake-balanced-cards-duration")
+
+        tap("life-intake-duration-add")
+        XCTAssertTrue(element("life-quick-record-hero").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Read"].firstMatch.exists)
+        let result = app.segmentedControls["life-quick-record-result"].firstMatch
+        let recordAmount = result.buttons["Record amount"].firstMatch
+        XCTAssertTrue(recordAmount.waitForExistence(timeout: 5))
+        if !recordAmount.isSelected { recordAmount.tap() }
+        XCTAssertTrue(element("life-quick-record-entry-mode").exists)
+        let input = app.textFields["life-quick-record-amount"].firstMatch
+        XCTAssertTrue(input.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.fillTextInput("life-quick-record-amount", with: "17", clearExisting: false))
+        capture("life-design-map-intake-duration-entry")
+        _ = app.dismissKeyboardIfPresent()
+        tap("life-quick-record-save")
+        XCTAssertTrue(element("life-quick-record-hero").waitForNonExistence(timeout: 5))
+        assertLabel(quickID, contains: "17")
+        assertLabel("life-intake-duration-edit", contains: "17")
+        _ = reveal("life-intake-duration-edit")
+        capture("life-design-map-intake-duration-repeat-ready")
+
+        tap("life-intake-duration-edit")
+        XCTAssertTrue(element("life-quick-record-hero").waitForExistence(timeout: 5))
+        XCTAssertTrue(input.waitForExistence(timeout: 5))
+        XCTAssertEqual(input.value as? String, "17", "Only the explicitly saved increment should be prefilled")
+        XCTAssertTrue(app.segmentedControls["life-quick-record-entry-mode"].firstMatch.buttons["Add amount"].firstMatch.isSelected)
+        capture("life-design-map-intake-duration-repeat-confirmation")
+        tap("life-quick-record-save")
+        XCTAssertTrue(element("life-quick-record-hero").waitForNonExistence(timeout: 5))
+        assertLabel(quickID, contains: "34")
+        tap(quickID)
+        assertLabel("life-quick-record-current-total", contains: "34")
+        tap("life-quick-record-cancel")
+    }
+
+    func testWaterTrendPeriodsSelectedDayAndMissingDay() {
+        navigateToLife()
+        tap("life-intake-water")
+        XCTAssertTrue(element("life-intake-trend").waitForExistence(timeout: 5))
+        XCTAssertTrue(element("life-intake-trend-chart").exists)
+        tap("life-intake-period-7")
+        XCTAssertTrue(element("life-intake-period-7").isSelected)
+        assertLabel("life-intake-trend-statistics", contains: "600")
+        assertLabel("life-intake-trend-statistics", contains: "1 / 7")
+        capture("life-design-map-water-trend-7-days")
+        tap("life-intake-period-30")
+        XCTAssertTrue(element("life-intake-period-30").isSelected)
+        assertLabel("life-intake-trend-statistics", contains: "550")
+        assertLabel("life-intake-trend-statistics", contains: "2 / 30")
+        capture("life-design-map-water-trend-30-days")
+        tap("life-intake-period-90")
+        XCTAssertTrue(element("life-intake-period-90").isSelected)
+        assertLabel("life-intake-trend-statistics", contains: "450")
+        assertLabel("life-intake-trend-statistics", contains: "3 / 90")
+        capture("life-design-map-water-trend-90-days")
+        tap("life-intake-period-7")
+
+        for _ in 0..<3 { tap("life-intake-trend-previous") }
+        assertLabel("life-intake-trend-selected", contains: "600")
+        assertLabel("life-intake-trend-selected", contains: "2,000")
+        capture("life-design-map-water-trend-recorded-day")
+        let records = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-intake-record-"))
+        let entry = records.matching(NSPredicate(format: "label CONTAINS %@", "325")).firstMatch
+        XCTAssertTrue(entry.waitForExistence(timeout: 5))
+        XCTAssertTrue(entry.label.contains("iPhone"))
+        _ = reveal(entry.identifier)
+        capture("life-design-map-water-trend-recorded-history")
+        tap("life-intake-trend-next")
+        XCTAssertTrue(records.firstMatch.waitForNonExistence(timeout: 5), "A day without records should remain a gap")
+        assertLabel("life-intake-trend-selected", contains: "No water recorded")
+        capture("life-design-map-water-trend-missing-day")
+        tap("life-intake-sheet-close")
+        assertLabel("life-intake-water", contains: "No water recorded")
+    }
+
+    func testChartTapSelectsDayAndTrendAddReturnsToSelection() {
+        navigateToLife()
+        tap("life-intake-water")
+        let chart = reveal("life-intake-trend-chart")
+        let initial = chart.value as? String
+        XCTAssertNotNil(initial, "The chart should expose its selected date")
+        chart.tap()
+        let changed = NSPredicate(format: "value != %@", initial ?? "")
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: changed, object: chart)],
+                                     timeout: 5), .completed,
+                       "A chart tap should select another day")
+        let selectedDate = chart.value as? String
+        XCTAssertNotNil(selectedDate)
+        capture("life-design-map-water-trend-direct-selection")
+
+        tap("life-intake-trend-add")
+        XCTAssertTrue(element("life-intake-datetime").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.textFields["life-intake-amount"].firstMatch.exists)
+        XCTAssertFalse(element("life-intake-save").isEnabled, "An empty amount cannot be saved")
+        tap("life-intake-sheet-back")
+        XCTAssertTrue(chart.waitForExistence(timeout: 5))
+        XCTAssertEqual(chart.value as? String, selectedDate)
+        tap("life-intake-sheet-close")
+        XCTAssertTrue(element("life-journal-date").waitForExistence(timeout: 5))
+    }
+
+    func testCaffeineTrendPeriodsAndSelectedServing() {
+        navigateToLife()
+        tap("life-intake-caffeine")
+        XCTAssertTrue(element("life-intake-trend").waitForExistence(timeout: 5))
+        tap("life-intake-period-30")
+        XCTAssertTrue(element("life-intake-period-30").isSelected)
+        capture("life-design-map-caffeine-trend-30-days")
+        tap("life-intake-period-90")
+        tap("life-intake-period-7")
+        for _ in 0..<3 { tap("life-intake-trend-previous") }
+        assertLabel("life-intake-trend-selected", contains: "85")
+        assertLabel("life-intake-trend-selected", contains: "Last at")
+        assertLabel("life-intake-trend-selected", contains: "400")
+        capture("life-design-map-caffeine-trend-recorded-day")
+        let records = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-intake-record-"))
+        let coffee = records.matching(NSPredicate(format: "label CONTAINS %@", "Test latte")).firstMatch
+        XCTAssertTrue(coffee.waitForExistence(timeout: 5))
+        XCTAssertTrue(coffee.label.contains("275"))
+        XCTAssertTrue(coffee.label.contains("Included in water"))
+        _ = reveal(coffee.identifier)
+        capture("life-design-map-caffeine-trend-recorded-history")
+        tap("life-intake-sheet-close")
+        assertLabel("life-intake-caffeine", contains: "85")
+    }
+
+    func testRepeatWaterCreatesFreshEntryAndUndoRestoresReadback() {
+        navigateToLife()
+        assertLabel("life-intake-repeat-water", contains: "325")
+        tap("life-intake-repeat-water")
+        assertLabel("life-intake-water", contains: "325 mL")
+        _ = reveal("life-intake-undo")
+        capture("life-design-map-water-repeat-confirmation")
+        tap("life-intake-history")
+        let records = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-intake-record-"))
+        let row = records.firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        XCTAssertEqual(records.count, 1)
+        XCTAssertTrue(row.label.contains("325"))
+        capture("life-design-map-water-repeat-history")
+        tap("life-intake-undo")
+        XCTAssertTrue(row.waitForNonExistence(timeout: 5))
+        tap("life-intake-sheet-close")
+        assertLabel("life-intake-water", contains: "No water recorded")
+        tap("life-intake-history")
+        XCTAssertTrue(element("life-intake-history-list").waitForExistence(timeout: 5))
+        XCTAssertFalse(records.firstMatch.exists)
+        capture("life-design-map-water-repeat-undone")
+    }
+
+    func testRepeatCoffeeKeepsServingAndIncludedWaterAndUndoRestoresReadback() {
+        navigateToLife()
+        assertLabel("life-intake-repeat-caffeine", contains: "85")
+        assertLabel("life-intake-repeat-caffeine", contains: "Test latte")
+        tap("life-intake-repeat-caffeine")
+        assertLabel("life-intake-caffeine", contains: "85")
+        assertLabel("life-intake-water", contains: "275")
+        tap("life-intake-history")
+        let records = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-intake-record-"))
+        let row = records.firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        XCTAssertEqual(records.count, 1)
+        XCTAssertTrue(row.label.contains("Test latte"))
+        XCTAssertTrue(row.label.contains("85"))
+        XCTAssertTrue(row.label.contains("275"))
+        XCTAssertTrue(row.label.contains("Included in water"))
+        capture("life-design-map-coffee-repeat-history")
+        tap("life-intake-undo")
+        XCTAssertTrue(row.waitForNonExistence(timeout: 5))
+        tap("life-intake-sheet-close")
+        assertLabel("life-intake-water", contains: "No water recorded")
+        tap("life-intake-history")
+        XCTAssertTrue(element("life-intake-history-list").waitForExistence(timeout: 5))
+        XCTAssertFalse(records.firstMatch.exists)
+    }
+
+    func testRepeatedIntakePersistsAcrossRelaunchAndUndo() {
+        navigateToLife()
+        tap("life-intake-repeat-water")
+        tap("life-intake-repeat-caffeine")
+        assertLabel("life-intake-water", contains: "600 mL")
+        assertLabel("life-intake-caffeine", contains: "85 mg")
+        tap("life-intake-history")
+        let records = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-intake-record-"))
+        XCTAssertTrue(records.firstMatch.waitForExistence(timeout: 5))
+        let originalIDs = Set(records.allElementsBoundByIndex.map(\.identifier))
+        XCTAssertEqual(originalIDs.count, 2)
+        capture("life-design-map-intake-persistent-first-save")
+
+        // Relaunch the same private fixture file without retaining the process's in-memory ledger.
+        launchApp()
+        navigateToLife()
+        assertLabel("life-intake-water", contains: "600 mL")
+        assertLabel("life-intake-caffeine", contains: "85 mg")
+        tap("life-intake-history")
+        let reloadedRecords = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-intake-record-"))
+        XCTAssertTrue(reloadedRecords.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertEqual(Set(reloadedRecords.allElementsBoundByIndex.map(\.identifier)), originalIDs)
+        let water = reloadedRecords.matching(NSPredicate(format: "label CONTAINS %@", "325")).firstMatch
+        XCTAssertTrue(water.exists)
+        let coffee = reloadedRecords.matching(NSPredicate(format: "label CONTAINS %@", "Test latte")).firstMatch
+        XCTAssertTrue(coffee.exists)
+        XCTAssertTrue(coffee.label.contains("85"))
+        XCTAssertTrue(coffee.label.contains("275"))
+        XCTAssertTrue(coffee.label.contains("Included in water"))
+        capture("life-design-map-intake-persistent-first-relaunch")
+        tap("life-intake-sheet-close")
+
+        tap("life-intake-repeat-caffeine")
+        assertLabel("life-intake-water", contains: "875 mL")
+        assertLabel("life-intake-caffeine", contains: "170 mg")
+        tap("life-intake-undo")
+        assertLabel("life-intake-water", contains: "600 mL")
+        assertLabel("life-intake-caffeine", contains: "85 mg")
+
+        launchApp()
+        navigateToLife()
+        assertLabel("life-intake-water", contains: "600 mL")
+        assertLabel("life-intake-caffeine", contains: "85 mg")
+        tap("life-intake-history")
+        let finalRecords = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-intake-record-"))
+        XCTAssertTrue(finalRecords.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertEqual(Set(finalRecords.allElementsBoundByIndex.map(\.identifier)), originalIDs,
+                       "Undo must be persisted without changing the original records")
+        capture("life-design-map-intake-persistent-undo-relaunch")
+    }
+
+    func testPastWaterRepeatRequiresTimeConfirmationAndAllowsCancel() {
+        navigateToLife()
+        selectThreeDaysAgo(in: "water")
+        tap("life-intake-sheet-close")
+        tap("life-intake-repeat-water")
+        let input = app.textFields["life-intake-amount"].firstMatch
+        XCTAssertTrue(input.waitForExistence(timeout: 5))
+        XCTAssertEqual(input.value as? String, "325")
+        XCTAssertTrue(element("life-intake-datetime").exists)
+        XCTAssertTrue(element("life-intake-save").isEnabled)
+        capture("life-design-map-water-repeat-past-confirmation")
+        tap("life-intake-sheet-close")
+        assertLabel("life-intake-water", contains: "600")
+
+        tap("life-intake-repeat-water")
+        tap("life-intake-save")
+        assertLabel("life-intake-water", contains: "925")
+        tap("life-intake-undo")
+        assertLabel("life-intake-water", contains: "600")
+    }
+
+    func testPastCoffeeRepeatRequiresTimeConfirmationAndKeepsServing() {
+        navigateToLife()
+        selectThreeDaysAgo(in: "caffeine")
+        tap("life-intake-sheet-close")
+        tap("life-intake-repeat-caffeine")
+        let input = app.textFields["life-intake-amount"].firstMatch
+        XCTAssertTrue(input.waitForExistence(timeout: 5))
+        XCTAssertEqual(input.value as? String, "85")
+        XCTAssertEqual(app.textFields["life-intake-coffee-volume"].firstMatch.value as? String, "275")
+        XCTAssertEqual(app.textFields["life-intake-coffee-name"].firstMatch.value as? String, "Test latte")
+        XCTAssertEqual(app.switches["life-intake-coffee-include-water"].firstMatch.value as? String, "1")
+        XCTAssertTrue(element("life-intake-datetime").exists)
+        capture("life-design-map-coffee-repeat-past-confirmation")
+        tap("life-intake-sheet-close")
+        assertLabel("life-intake-caffeine", contains: "85")
+        assertLabel("life-intake-water", contains: "600")
+    }
+}
