@@ -46,12 +46,12 @@ enum BriefingEvidenceLoader {
         func reading(_ value: Double, _ hour: Int, _ minute: Int) -> BriefingEvidence.Reading {
             guard let time = calendar.date(bySettingHour: hour, minute: minute, second: 0, of: day),
                   time <= asOf else { return .missing }
-            return .recorded(value, .init(measuredAt: time, names: ["Apple Watch"]))
+            return .recorded(value, .init(measuredAt: time, names: ["Apple Watch"], receivedAt: time))
         }
         return BriefingEvidence(
             sleep: original ? reading(425, 6, 51) : reading(444, 7, 10),
             rhr: original ? .missing : reading(56, 5, 54),
-            hrv: reading(48, 6, 24)
+            hrv: reading(48, 6, 24), hrvBasis: .sameDayRecord, rhrBasis: .sameDayRecord
         )
     }
     #endif

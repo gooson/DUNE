@@ -74,17 +74,17 @@ struct BriefingArchiveTests {
         let store = BriefingArchiveStore(file: file)
         let entry = snapshot(at: created)
         try store.insert(entry)
-        let source = BriefingEvidence.Source(measuredAt: created, names: ["Test"])
-        let observations = BriefingEvidence(sleep: .recorded(444, source), rhr: .recorded(56, source),
+        let source = BriefingEvidence.Source(measuredAt: created, names: ["Test"], receivedAt: created)
+        let observations = BriefingEvidence(sleep: .recorded(425, source), rhr: .recorded(56, source),
                                             hrv: .recorded(48, source))
         try store.addSources(observations, to: entry)
         try store.addSources(.unavailable, to: entry)
         let saved = try #require(BriefingArchiveStore(file: file).latest)
         #expect(saved.sections == entry.sections)
         #expect(saved.createdAt == entry.createdAt)
-        #expect(saved.evidence.sleep == .recorded(425, nil))
+        #expect(saved.evidence.sleep == .recorded(425, source))
         #expect(saved.evidence.rhr == .missing)
-        #expect(saved.evidence.hrv == .recorded(48, source))
+        #expect(saved.evidence.hrv == .recorded(48, nil))
     }
 
     @Test
@@ -142,8 +142,9 @@ struct BriefingArchiveTests {
 
     @Test
     func onlyMatchingValuesRetainAttributionAndInvalidInputIsUnavailable() {
-        let source = BriefingEvidence.Source(measuredAt: created, names: ["Test"])
-        let observed = BriefingEvidence(sleep: .recorded(444, source), rhr: .recorded(56, source), hrv: .recorded(48, source))
+        let source = BriefingEvidence.Source(measuredAt: created, names: ["Test"], receivedAt: created)
+        let observed = BriefingEvidence(sleep: .recorded(444, source), rhr: .recorded(56, source),
+                                        hrv: .recorded(48, source), hrvBasis: .sameDayRecord)
         let saved = observed.preserving(data)
         #expect(saved.sleep == .recorded(425, nil))
         #expect(saved.rhr == .missing)
@@ -156,6 +157,29 @@ struct BriefingArchiveTests {
         #expect(saved.rhr.preserving(10, metric: .rhr) == .unavailable)
         #expect(saved.sleep.preserving(.infinity, metric: .sleep) == .unavailable)
         #expect(saved.hrv.preserving(.nan, metric: .hrv) == .unavailable)
+    }
+
+    @Test
+    func unknownReceiptCanOnlyLabelTheCurrentRecord() {
+        let sample = VitalSourceRecord(source: "Test", device: nil, value: 425, start: created, end: created, receivedAt: nil)
+        let day = VitalSourceDay(day: created, value: 425, measuredAt: created, adopted: [sample], overlaps: [])
+        let live = BriefingEvidence.reading(.sleep, days: [day], asOf: created, receivedThrough: created, calendar: calendar)
+        #expect(live == .recorded(425, .init(measuredAt: created, names: ["Test"])))
+        let observed = BriefingEvidence(sleep: live, rhr: .missing, hrv: .missing)
+        let original = snapshot(at: created).evidence
+        #expect(original.addingSources(from: observed, asOf: created) == original)
+    }
+
+    @Test
+    func averageAndUndatedRestingRateAreNotComparedWithSingleSamples() {
+        let original = BriefingEvidence(sleep: .recorded(425, nil), rhr: .recorded(55, nil), hrv: .recorded(48, nil))
+        let source = BriefingEvidence.Source(measuredAt: created, names: ["Test"], receivedAt: created)
+        let observed = BriefingEvidence(sleep: .missing, rhr: .recorded(55, source), hrv: .recorded(48, source))
+        #expect(original.addingSources(from: observed, asOf: created) == original)
+        #expect(original.change(for: .hrv, current: .recorded(49, source)) == .unavailable)
+        #expect(original.change(for: .rhr, current: .recorded(56, source)) == .unavailable)
+        #expect(original.change(for: .sleep, current: .recorded(444, source)) == .changed)
+        #expect(original.change(for: .hrv, current: .recorded(48, source)) == .unavailable)
     }
 
     @Test
@@ -173,6 +197,6 @@ struct BriefingArchiveTests {
         #expect(BriefingEvidence.reading(.hrv, days: delayed, asOf: created,
                                          receivedThrough: created, calendar: calendar) == .recorded(48, nil))
         #expect(BriefingEvidence.reading(.hrv, days: delayed, asOf: created, receivedThrough: later, calendar: calendar)
-                == .recorded(48, .init(measuredAt: created, names: ["Test"])))
+                == .recorded(48, .init(measuredAt: created, names: ["Test"], receivedAt: later)))
     }
 }

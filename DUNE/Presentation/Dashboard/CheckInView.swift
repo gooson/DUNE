@@ -27,8 +27,8 @@ private extension CheckInNotificationStatus {
     var nextTitle: String {
         if case .scheduled(let date) = self {
             date.formatted(date: .abbreviated, time: .shortened)
-        } else if self == .unavailable {
-            String(localized: "Could not verify notification schedule")
+        } else if self == .unavailable || self == .unknown {
+            title
         } else {
             String(localized: "No notification scheduled")
         }
@@ -71,17 +71,23 @@ private struct CheckInNextNotificationCard: View {
                 Label("Next Notification", systemImage: "bell")
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(.secondary)
-                Text(store.notificationStatus.nextTitle)
-                    .font(.title2.bold())
-                    .accessibilityIdentifier("checkin-next-notification")
-                if store.schedule.enabled {
-                    Text(store.schedule.recurrenceTitle)
+                if store.notificationStatus.nextTitle != store.notificationStatus.title {
+                    Text(store.notificationStatus.nextTitle)
+                        .font(.title2.bold())
+                        .accessibilityIdentifier("checkin-next-notification")
+                    if store.schedule.enabled {
+                        Text(store.schedule.recurrenceTitle)
+                            .font(.subheadline)
+                    }
+                    Text(store.notificationStatus.title)
                         .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("checkin-notification-status")
+                } else {
+                    Text(store.notificationStatus.title)
+                        .font(.title2.bold())
+                        .accessibilityIdentifier("checkin-notification-status")
                 }
-                Text(store.notificationStatus.title)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .accessibilityIdentifier("checkin-notification-status")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -121,6 +127,8 @@ struct CheckInScheduleView: View {
     let canReadHealth: Bool
     var showsArchiveLink = true
     @State private var store = CheckInStore.shared
+    @State private var evidence: CheckInEvidence?
+    @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
@@ -141,10 +149,11 @@ struct CheckInScheduleView: View {
                 .font(DS.Typography.sectionTitle)
             InlineCard {
                 NavigationLink {
-                    CheckInDayView(day: .now, canReadHealth: canReadHealth, store: store)
+                    CheckInDayView(day: .now, canReadHealth: canReadHealth, store: store,
+                                   showsArchiveLink: showsArchiveLink, initialEvidence: evidence)
                 } label: {
                     CheckInLinkLabel(title: store.record(on: .now) == nil ? "Check in Now" : "Check-in Record",
-                                     icon: "checklist", subtitle: store.record(on: .now) == nil ? nil : store.statusSummary())
+                                     icon: "checklist", subtitle: store.record(on: .now) == nil ? evidence?.summary : store.statusSummary())
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("checkin-start")
@@ -152,6 +161,11 @@ struct CheckInScheduleView: View {
             }
             if store.readUnavailable {
                 Text("Check-ins unavailable").foregroundStyle(.secondary)
+                Button("Retry") {
+                    Task { await store.retryRead() }
+                }
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("checkin-retry-storage")
                 if store.notificationStatus != .off {
                     Button("Turn Off Reminder") {
                         Task { await store.cancelReminderWhenStorageUnavailable() }
@@ -177,7 +191,10 @@ struct CheckInScheduleView: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("checkin-schedule-screen")
         .task(id: scenePhase) {
-            if scenePhase == .active { await store.refreshSchedule() }
+            if scenePhase == .active {
+                await store.refreshSchedule()
+                evidence = await CheckInEvidence.load(day: .now, context: context, canReadHealth: canReadHealth)
+            }
         }
     }
 }
@@ -198,9 +215,17 @@ private struct CheckInSettingsView: View {
         _time = State(initialValue: Calendar.current.date(from: DateComponents(hour: schedule.hour, minute: schedule.minute)) ?? .now)
     }
 
+    private var currentDraft: CheckInSchedule {
+        let components = Calendar.current.dateComponents([.hour, .minute], from: time)
+        var schedule = draft
+        schedule.hour = components.hour ?? schedule.hour
+        schedule.minute = components.minute ?? schedule.minute
+        return schedule
+    }
+
     var body: some View {
         CheckInColumn {
-            CheckInNextNotificationCard(store: store)
+            draftPreview
             StandardCard {
                 Toggle("Check-in Reminder", isOn: $draft.enabled)
                     .frame(minHeight: 44)
@@ -232,7 +257,7 @@ private struct CheckInSettingsView: View {
                             .accessibilityIdentifier("checkin-time")
                     }
                 }
-                if store.notificationStatus == .denied {
+                if store.notificationsDenied {
                     VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                         Text("Notifications are disabled in Settings")
                             .font(.subheadline)
@@ -279,6 +304,32 @@ private struct CheckInSettingsView: View {
         }
     }
 
+    private var draftPreview: some View {
+        StandardCard {
+            VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                Label("Reminder Preview", systemImage: "bell")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.secondary)
+                if currentDraft.enabled {
+                    Text(store.notificationsDenied ? String(localized: "No notification scheduled")
+                         : currentDraft.expectedNextDate()?.formatted(date: .abbreviated, time: .shortened) ?? "—")
+                        .font(.title2.bold())
+                    Text(currentDraft.recurrenceTitle).font(.subheadline)
+                    Text(store.notificationsDenied ? String(localized: "Notifications are disabled in Settings")
+                         : String(localized: "Expected after saving"))
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                } else {
+                    Text("Reminders off").font(.title2.bold())
+                    Text("Expected after saving").font(.subheadline).foregroundStyle(.secondary)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("checkin-reminder-preview")
+        }
+    }
+
     private func repeatButton(_ title: LocalizedStringKey, repetition: CheckInSchedule.Repetition, id: String) -> some View {
         Button {
             draft.repetition = repetition
@@ -294,11 +345,8 @@ private struct CheckInSettingsView: View {
     }
 
     private func save() {
-        let components = Calendar.current.dateComponents([.hour, .minute], from: time)
-        draft.hour = components.hour ?? draft.hour
-        draft.minute = components.minute ?? draft.minute
         do {
-            try store.save(draft)
+            try store.save(currentDraft)
             isSaving = true
             Task {
                 await store.refreshSchedule(requestPermission: draft.enabled)
@@ -311,11 +359,13 @@ private struct CheckInSettingsView: View {
     }
 }
 
-private struct CheckInEvidence {
+@MainActor
+struct CheckInEvidence {
     struct Habit: Identifiable {
         let id: UUID
         let title: String
         let status: String
+        let completed: Bool
     }
 
     var workouts: [LifeJournalWorkout] = []
@@ -323,12 +373,106 @@ private struct CheckInEvidence {
     var workoutsUnavailable = false
     var healthUnavailable = false
     var habitsUnavailable = false
+    let checkedAt = Date()
+
+    var summary: String {
+        if workoutsUnavailable || healthUnavailable || habitsUnavailable {
+            return String(localized: "Some records could not be loaded.")
+        }
+        if workouts.isEmpty && habits.isEmpty {
+            return String(localized: "No workout or habit records")
+        }
+        let workoutCount = workouts.count
+        let completedCount = habits.filter(\.completed).count
+        let workoutLabel = String(localized: "Workouts")
+        let habitLabel = String(localized: "Habits")
+        return "\(workoutLabel) \(workoutCount.formatted()) · \(habitLabel) \(completedCount.formatted())/\(habits.count.formatted())"
+    }
+
+    static func formattedDuration(_ seconds: TimeInterval) -> String {
+        guard seconds.isFinite, (0...31_622_400).contains(seconds) else { return "—" }
+        return Duration.seconds(seconds).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))
+    }
+
+    static func habitRows(
+        definitions: [HabitDefinition], logs: [HabitLog], workouts: [LifeJournalWorkout], day: Date
+    ) -> [Habit] {
+        let knownLogs = Dictionary(grouping: logs, by: { $0.habitDefinition?.id })
+        let relevantHabits = definitions.filter {
+            !$0.isArchived && (knownLogs[$0.id] != nil || ($0.isAutoLinked && $0.autoLinkSourceRaw == "exercise" && !workouts.isEmpty))
+        }
+        let model = LifeViewModel()
+        model.setWorkoutDates(workouts.map(\.date))
+        model.calculateProgresses(habits: relevantHabits, todayExerciseExists: !workouts.isEmpty,
+                                  referenceDate: day, additionalLogs: logs)
+
+        return model.habitProgresses.map { progress in
+            let dailyLogs = HabitLogResolution.resolve(knownLogs[progress.id, default: []], habitID: progress.id)
+            let status: String
+            if progress.isCompleted {
+                status = String(localized: "Done")
+            } else if dailyLogs.contains(where: HabitLogResolution.isExplicitlyNotDone) {
+                status = String(localized: "Did not do")
+            } else if progress.isCycleBased, dailyLogs.contains(where: { HabitLogResolution.action(for: $0) == .skip }) {
+                status = String(localized: "Skipped")
+            } else if progress.isCycleBased, dailyLogs.contains(where: { HabitLogResolution.action(for: $0) == .snooze }) {
+                status = String(localized: "Snoozed")
+            } else if progress.todayValue.isFinite, progress.todayValue > 0, progress.goalValue.isFinite, progress.goalValue > 0 {
+                let format = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(0...2))
+                status = "\(progress.todayValue.formatted(format)) / \(progress.goalValue.formatted(format))"
+            } else {
+                status = String(localized: "Not recorded")
+            }
+            return .init(id: progress.id, title: progress.name, status: status, completed: progress.isCompleted)
+        }.sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
+    }
+
+    static func load(day: Date, context: ModelContext, canReadHealth: Bool) async -> Self? {
+#if DEBUG
+        if CheckInStore.isUITestFixture {
+            let empty = ProcessInfo.processInfo.arguments.contains("--ui-briefing-checkin-empty")
+            if empty { return Self() }
+            return Self(
+                workouts: [.init(id: "fixture", title: String(localized: "Walking"), date: day, duration: 1800, fromHealth: true)],
+                habits: [.init(id: UUID(), title: String(localized: "Reading"), status: String(localized: "Done"), completed: true)]
+            )
+        }
+#endif
+        let calendar = Calendar.current
+        guard let interval = calendar.dateInterval(of: .day, for: day) else { return nil }
+        let history = await TodayHistory.load(interval: interval, calendar: calendar, context: context, canReadHealth: canReadHealth)
+        guard !Task.isCancelled else { return nil }
+
+        let key = calendar.startOfDay(for: day)
+        let local = history.localWorkouts[key, default: []].map {
+            LifeJournalWorkout(id: $0.id.uuidString,
+                               title: WorkoutActivityType.localizedDisplayName(forStoredTitle: $0.exerciseType) ?? $0.exerciseType,
+                               date: $0.date, duration: $0.duration, fromHealth: false)
+        }
+        let external = history.healthWorkouts[key, default: []].map {
+            LifeJournalWorkout(id: $0.id, title: $0.activityType.displayName, date: $0.date, duration: $0.duration, fromHealth: true)
+        }
+        var result = Self(workouts: (local + external).sorted { $0.date > $1.date },
+                          workoutsUnavailable: history.workoutsUnavailable, healthUnavailable: history.healthUnavailable)
+        do {
+            let start = interval.start
+            let end = interval.end
+            let logs = try context.fetch(FetchDescriptor<HabitLog>(predicate: #Predicate { $0.date >= start && $0.date < end }))
+            let definitions = try context.fetch(FetchDescriptor<HabitDefinition>(predicate: #Predicate { !$0.isArchived && $0.createdAt < end }))
+            result.habits = habitRows(definitions: definitions, logs: logs, workouts: result.workouts, day: day)
+        } catch {
+            result.habitsUnavailable = true
+        }
+        return result
+    }
 }
 
 private struct CheckInDayView: View {
     let day: Date
     let canReadHealth: Bool
     let store: CheckInStore
+    let showsArchiveLink: Bool
+    let initialEvidence: CheckInEvidence?
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @State private var evidence: CheckInEvidence?
@@ -351,7 +495,11 @@ private struct CheckInDayView: View {
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(showsResult ? "checkin-result-screen" : "checkin-screen")
-        .task { await loadEvidence() }
+        .task {
+            if initialEvidence == nil {
+                evidence = await CheckInEvidence.load(day: day, context: context, canReadHealth: canReadHealth)
+            }
+        }
         .alert("Could not save check-in", isPresented: $saveError) {
             Button("OK", role: .cancel) {}
         }
@@ -365,10 +513,14 @@ private struct CheckInDayView: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                     Text("Workouts and Habits").font(.title2.bold())
+                    if let checkedAt = (evidence ?? initialEvidence)?.checkedAt {
+                        let time = checkedAt.formatted(date: .omitted, time: .shortened)
+                        Text("Checked at \(time)").font(.caption).foregroundStyle(.secondary)
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            if let evidence {
+            if let evidence = evidence ?? initialEvidence {
                 evidenceCards(evidence)
             } else {
                 ProgressView().frame(maxWidth: .infinity)
@@ -425,10 +577,10 @@ private struct CheckInDayView: View {
                         LabeledContent(workout.title) {
                             VStack(alignment: .trailing) {
                                 Text(workout.date, format: .dateTime.hour().minute())
-                                Text(workout.fromHealth ? "Apple Health" : "DUNE").font(.caption)
+                                Text(workout.fromHealth ? String(localized: "Apple Health") : "DUNE").font(.caption)
                             }
                         }
-                        Text(Duration.seconds(max(0, workout.duration)), format: .units(allowed: [.hours, .minutes], width: .abbreviated))
+                        Text(CheckInEvidence.formattedDuration(workout.duration))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -474,7 +626,7 @@ private struct CheckInDayView: View {
                         .font(.system(size: 52))
                         .foregroundStyle(Color.accentColor)
                         .accessibilityHidden(true)
-                    Text(record.status == .completed ? "Check-in completed" : "Skipped today")
+                    Text(record.status == .completed ? String(localized: "Check-in completed") : String(localized: "Skipped today"))
                         .font(.title.bold())
                         .accessibilityIdentifier("checkin-result-status")
                     Text(record.answer?.title ?? String(localized: "No reflection"))
@@ -497,6 +649,12 @@ private struct CheckInDayView: View {
                 .accessibilityIdentifier("checkin-edit")
             }
             CheckInNextNotificationCard(store: store)
+            if case .scheduled(let next) = store.notificationStatus,
+               Calendar.current.isDate(next, inSameDayAs: day) {
+                Text("Today's reminder may still arrive.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
             InlineCard {
                 NavigationLink {
                     CheckInSettingsView(store: store)
@@ -505,6 +663,17 @@ private struct CheckInDayView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("checkin-result-settings-link")
+            }
+            if showsArchiveLink {
+                InlineCard {
+                    NavigationLink {
+                        BriefingArchiveView(canReadHealth: canReadHealth, showsCheckInLink: false)
+                    } label: {
+                        CheckInLinkLabel(title: "Past Briefings", icon: "archivebox")
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("checkin-result-archive-link")
+                }
             }
             Button("Done") { dismiss() }
                 .frame(maxWidth: .infinity, minHeight: 44)
@@ -521,60 +690,4 @@ private struct CheckInDayView: View {
         }
     }
 
-    private func loadEvidence() async {
-#if DEBUG
-        if CheckInStore.isUITestFixture {
-            let empty = ProcessInfo.processInfo.arguments.contains("--ui-briefing-checkin-empty")
-            if empty {
-                evidence = CheckInEvidence()
-            } else {
-                evidence = CheckInEvidence(
-                    workouts: [.init(id: "fixture", title: String(localized: "Walking"), date: day, duration: 1800, fromHealth: true)],
-                    habits: [.init(id: UUID(), title: String(localized: "Reading"), status: String(localized: "Done"))]
-                )
-            }
-            return
-        }
-#endif
-        let calendar = Calendar.current
-        guard let interval = calendar.dateInterval(of: .day, for: day) else { return }
-        let history = await TodayHistory.load(interval: interval, calendar: calendar, context: context, canReadHealth: canReadHealth)
-        guard !Task.isCancelled else { return }
-
-        let key = calendar.startOfDay(for: day)
-        let local = history.localWorkouts[key, default: []].map {
-            LifeJournalWorkout(id: $0.id.uuidString,
-                               title: WorkoutActivityType.localizedDisplayName(forStoredTitle: $0.exerciseType) ?? $0.exerciseType,
-                               date: $0.date, duration: $0.duration, fromHealth: false)
-        }
-        let external = history.healthWorkouts[key, default: []].map {
-            LifeJournalWorkout(id: $0.id, title: $0.activityType.displayName, date: $0.date, duration: $0.duration, fromHealth: true)
-        }
-        var result = CheckInEvidence(workouts: (local + external).sorted { $0.date > $1.date },
-                                     workoutsUnavailable: history.workoutsUnavailable,
-                                     healthUnavailable: history.healthUnavailable)
-        do {
-            let start = interval.start
-            let end = interval.end
-            let logs = try context.fetch(FetchDescriptor<HabitLog>(predicate: #Predicate { $0.date >= start && $0.date < end }))
-            let grouped = Dictionary(grouping: HabitLogResolution.resolve(logs).filter { !HabitLogResolution.isZeroTombstone($0) }) {
-                $0.habitDefinition?.id ?? $0.id
-            }
-            result.habits = grouped.compactMap { id, logs in
-                guard let habit = logs.first?.habitDefinition else { return nil }
-                let status: String
-                if logs.contains(where: HabitLogResolution.isExplicitlyNotDone) {
-                    status = String(localized: "Did not do")
-                } else if logs.contains(where: { $0.value.isFinite && $0.value > 0 && HabitLogResolution.action(for: $0) == .complete }) {
-                    status = String(localized: "Done")
-                } else {
-                    status = String(localized: "Not recorded")
-                }
-                return .init(id: id, title: habit.name, status: status)
-            }.sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
-        } catch {
-            result.habitsUnavailable = true
-        }
-        evidence = result
-    }
 }

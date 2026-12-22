@@ -49,6 +49,10 @@ final class CheckInNotificationScheduler {
         self.notifications = notifications
     }
 
+    func authorizationDenied() async -> Bool {
+        await notifications.authorizationStatus() == .denied
+    }
+
     func cancel() async -> CheckInNotificationStatus {
         notifications.remove(identifier: Self.identifier)
         return await pending() == nil ? .off : .unavailable

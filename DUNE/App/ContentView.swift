@@ -176,6 +176,7 @@ struct NotificationPresentationState {
         case .openCheckInInToday(let requestID):
             paths.setPath([.checkIn(requestID: requestID)], for: .today)
             selectedSection = .today
+            notificationHubSignal += 1
         case .openDailyDigestInToday(let requestID):
             paths.setPath([.dailyDigest(requestID: requestID)], for: .today)
             selectedSection = .today

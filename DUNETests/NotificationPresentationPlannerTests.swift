@@ -191,6 +191,7 @@ struct NotificationPresentationStateReducerTests {
         #expect(state.selectedSection == .today)
         #expect(state.paths.today.count == 1)
         #expect(state.paths.life.isEmpty)
+        #expect(state.notificationHubSignal == 1)
         #expect(NotificationPresentationPlanner.plan(for: .checkIn, requestID: 4) == .openCheckInInToday(requestID: 4))
     }
 

@@ -4,6 +4,30 @@
 final class BriefingCheckInUITests: SeededUITestBaseCase {
     override var initialTabSelectionArgument: String? { "today" }
 
+    override func setUpWithError() throws {
+#if !targetEnvironment(simulator)
+        guard ProcessInfo.processInfo.environment["DUNE_BRIEFING_PHYSICAL_QA"] == "1" else {
+            throw XCTSkip("Physical tests require the isolated briefing QA application.")
+        }
+#endif
+        try super.setUpWithError()
+    }
+
+    override func launchApp(with configuration: LaunchConfiguration? = nil) {
+#if targetEnvironment(simulator)
+        super.launchApp(with: configuration)
+#else
+        // The real device must never launch/reset the production bundle.
+        app = XCUIApplication(bundleIdentifier: "com.raftel.dailve.briefingcheckinqa")
+        let resolved = configuration ?? launchConfiguration
+        app.launchArguments = resolved.launchArguments
+        app.launchEnvironment.merge(resolved.additionalEnvironment) { _, new in new }
+        addSystemPermissionMonitor()
+        if app.state != .notRunning { app.terminate() }
+        app.launch()
+#endif
+    }
+
     override var additionalLaunchArguments: [String] {
         [
             "--ui-briefing-checkin", "--ui-briefing-reset", "--ui-briefing-checkin-reset",
@@ -62,6 +86,10 @@ final class BriefingCheckInUITests: SeededUITestBaseCase {
         waitForScreen("briefing-archive-current")
         XCTAssertTrue(element("briefing-archive-missing").waitForExistence(timeout: 8))
         capture("briefing-archive-missing-history")
+        tap("briefing-archive-list-link")
+        waitForScreen("briefing-archive-screen")
+        nativeBack()
+        waitForScreen("briefing-archive-current")
         nativeBack()
         waitForScreen("today-date-history")
 
@@ -245,6 +273,8 @@ final class BriefingCheckInUITests: SeededUITestBaseCase {
         tap("checkin-weekday-4")
         XCTAssertTrue(visibleText("checkin-weekday").contains("Wednesday"))
         let savedHour = changeReminderHour()
+        XCTAssertTrue(element("checkin-reminder-preview").waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "Every Wednesday")).firstMatch.waitForExistence(timeout: 8))
         capture("checkin-settings-weekly")
         tap("checkin-settings-save")
         assertStatus("Notification scheduled")
@@ -391,6 +421,10 @@ final class BriefingCheckInUITests: SeededUITestBaseCase {
         tap("checkin-save")
         assertResult(status: "Check-in completed", answer: "I followed my plan")
         capture("checkin-completed")
+        tap("checkin-result-archive-link")
+        waitForScreen("briefing-archive-screen")
+        nativeBack()
+        assertResult(status: "Check-in completed", answer: "I followed my plan")
         tap("checkin-result-settings-link")
         waitForScreen("checkin-settings-screen")
         tap("checkin-settings-cancel")

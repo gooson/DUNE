@@ -5,6 +5,7 @@ struct BriefingEvidence: Codable, Equatable, Sendable {
     struct Source: Codable, Equatable, Sendable {
         let measuredAt: Date
         let names: [String]
+        var receivedAt: Date? = nil
     }
 
     enum Reading: Codable, Equatable, Sendable {
@@ -22,23 +23,51 @@ struct BriefingEvidence: Codable, Equatable, Sendable {
             case (_, .missing): .missing
             case (.missing, .recorded): .added
             case let (.recorded(original, oldSource), .recorded(value, source)):
-                original != value || (oldSource != nil && source != nil && oldSource != source) ? .changed : .unchanged
+                if original != value {
+                    .changed
+                } else if let oldSource, let source,
+                          oldSource.measuredAt != source.measuredAt || oldSource.names != source.names {
+                    .changed
+                } else {
+                    .unchanged
+                }
             }
         }
 
         func preserving(_ original: Double?, metric: VitalSourceMetric) -> Reading {
             guard let original else { return self == .unavailable ? .unavailable : .missing }
             guard BriefingEvidence.isValid(original, metric: metric) else { return .unavailable }
-            if case let .recorded(value, source) = self, value == original {
+            if case let .recorded(value, source?) = self, value == original, source.receivedAt != nil {
                 return .recorded(original, source)
             }
             return .recorded(original, nil)
         }
     }
 
+    enum Basis: String, Codable, Sendable {
+        case sameDayRecord, dailyAverage, unknownDay
+    }
+
     let sleep: Reading
     let rhr: Reading
     let hrv: Reading
+    var hrvBasis: Basis? = nil
+    var rhrBasis: Basis? = nil
+
+    // The dashboard supplies an HRV average and a potentially older resting rate.
+    // A selected-day single sample is not equivalent to either of these.
+    func basis(for metric: VitalSourceMetric) -> Basis {
+        switch metric {
+        case .sleep: .sameDayRecord
+        case .hrv: hrvBasis ?? .dailyAverage
+        case .rhr: rhrBasis ?? .unknownDay
+        }
+    }
+
+    func change(for metric: VitalSourceMetric, current: Reading) -> Reading.Change {
+        if case .recorded = self[metric], basis(for: metric) != .sameDayRecord { return .unavailable }
+        return self[metric].compared(to: current)
+    }
 
     subscript(metric: VitalSourceMetric) -> Reading {
         switch metric {
@@ -53,18 +82,22 @@ struct BriefingEvidence: Codable, Equatable, Sendable {
     func preserving(_ data: MorningBriefingData) -> Self {
         Self(sleep: sleep.preserving(data.sleepDurationMinutes, metric: .sleep),
              rhr: rhr.preserving(data.rhrValue, metric: .rhr),
-             hrv: hrv.preserving(data.hrvValue, metric: .hrv))
+             hrv: hrv.preserving(data.hrvValue, metric: .hrv),
+             hrvBasis: basis(for: .hrv), rhrBasis: basis(for: .rhr))
     }
 
     /// Source enrichment cannot replace a value or reinterpret a missing measurement.
     func addingSources(from observations: Self, asOf: Date) -> Self {
         func enriched(_ metric: VitalSourceMetric) -> Reading {
-            guard case let .recorded(original, nil) = self[metric],
+            guard basis(for: metric) == .sameDayRecord,
+                  case let .recorded(original, nil) = self[metric],
                   case let .recorded(value, source?) = observations[metric],
+                  let receivedAt = source.receivedAt, receivedAt <= asOf,
                   value == original, source.measuredAt <= asOf, !source.names.isEmpty else { return self[metric] }
             return .recorded(original, source)
         }
-        return Self(sleep: enriched(.sleep), rhr: enriched(.rhr), hrv: enriched(.hrv))
+        return Self(sleep: enriched(.sleep), rhr: enriched(.rhr), hrv: enriched(.hrv),
+                    hrvBasis: hrvBasis, rhrBasis: rhrBasis)
     }
 
     static func reading(
@@ -75,11 +108,14 @@ struct BriefingEvidence: Codable, Equatable, Sendable {
         }).max(by: { $0.measuredAt < $1.measuredAt }) else { return .missing }
         guard isValid(selected.value, metric: metric) else { return .unavailable }
         // A backdated measurement can reach Health after this briefing was opened.
-        guard selected.adopted.allSatisfy({ ($0.receivedAt ?? .distantPast) <= receivedThrough }) else {
+        let receipts = selected.adopted.compactMap(\.receivedAt)
+        guard receipts.allSatisfy({ $0 <= receivedThrough }) else {
             return .recorded(selected.value, nil)
         }
         let names = Set(selected.adopted.map(\.source).filter { !$0.isEmpty }).sorted()
-        let source = names.isEmpty ? nil : Source(measuredAt: selected.measuredAt, names: names)
+        // A live read can display a source with no receipt. Only verified receipts can enrich an archive.
+        let lastReceipt = receipts.count == selected.adopted.count ? receipts.max() : nil
+        let source = names.isEmpty ? nil : Source(measuredAt: selected.measuredAt, names: names, receivedAt: lastReceipt)
         return .recorded(selected.value, source)
     }
 

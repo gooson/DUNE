@@ -18,6 +18,13 @@ struct CheckInSchedule: Codable, Equatable, Sendable {
     var matchingComponents: DateComponents {
         DateComponents(hour: hour, minute: minute, weekday: repetition == .weekly ? weekday : nil)
     }
+
+    /// A draft's local-calendar estimate. Saved reminders use the system's pending trigger.
+    func expectedNextDate(after date: Date = .now, calendar: Calendar = .current) -> Date? {
+        guard enabled, isValid else { return nil }
+        return calendar.nextDate(after: date, matching: matchingComponents,
+                                 matchingPolicy: .nextTime, repeatedTimePolicy: .first, direction: .forward)
+    }
 }
 
 enum CheckInAnswer: Int, CaseIterable, Codable, Sendable {

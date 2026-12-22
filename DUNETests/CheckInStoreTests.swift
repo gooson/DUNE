@@ -61,11 +61,49 @@ struct CheckInStoreTests {
         _ = await scheduler.refresh(CheckInSchedule(enabled: true), requestPermission: false)
         let store = CheckInStore(url: url, notifications: notifications)
         #expect(store.readUnavailable)
+        await store.retryRead()
+        #expect(store.readUnavailable)
         #expect(throws: (any Error).self) { try store.save(CheckInSchedule(enabled: true)) }
         await store.cancelReminderWhenStorageUnavailable()
         #expect(notifications.requests.isEmpty)
         #expect(store.notificationStatus == .off)
         #expect(try Data(contentsOf: url) == oldData)
+    }
+
+    @Test("Draft estimate changes with recurrence while disabled drafts have no date")
+    func draftEstimate() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
+        let now = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 23, hour: 18)))
+        var schedule = CheckInSchedule(enabled: true, hour: 20, minute: 30)
+        let daily = try #require(schedule.expectedNextDate(after: now, calendar: calendar))
+        #expect(calendar.isDate(daily, inSameDayAs: now))
+        #expect(calendar.component(.hour, from: daily) == 20)
+        schedule.repetition = .weekly
+        schedule.weekday = 2
+        let weekly = try #require(schedule.expectedNextDate(after: now, calendar: calendar))
+        #expect(calendar.component(.weekday, from: weekly) == 2)
+        #expect(weekly > daily)
+        schedule.enabled = false
+        #expect(schedule.expectedNextDate(after: now, calendar: calendar) == nil)
+    }
+
+    @Test("Habit progress reflects actual goals and exercise-backed auto-link")
+    func habitEvidence() {
+        let day = Date()
+        let partial = HabitDefinition(name: "Reading", iconCategory: .health, habitType: .duration,
+                                      goalValue: 30, goalUnit: nil, frequency: .daily)
+        let log = HabitLog(date: day, value: 10)
+        log.habitDefinition = partial
+        let exercise = HabitDefinition(name: "Exercise", iconCategory: .health, habitType: .check,
+                                       goalValue: 1, goalUnit: nil, frequency: .daily,
+                                       isAutoLinked: true, autoLinkSource: "exercise")
+        let workout = LifeJournalWorkout(id: "workout", title: "Walking", date: day, duration: 600, fromHealth: true)
+        let evidence = CheckInEvidence.habitRows(definitions: [partial, exercise], logs: [log], workouts: [workout], day: day)
+        #expect(evidence.first { $0.id == partial.id }?.completed == false)
+        #expect(evidence.first { $0.id == exercise.id }?.completed == true)
+        #expect(CheckInEvidence.formattedDuration(.infinity) == "—")
+        #expect(CheckInEvidence.formattedDuration(1e100) == "—")
     }
 
     @Test("Daily and weekly schedule changes are verified by the pending request")
@@ -97,6 +135,15 @@ struct CheckInStoreTests {
         #expect(NotificationResponsePayload(userInfo: request.content.userInfo).routeKind == NotificationRoute.checkIn.destination.rawValue)
         #expect(await scheduler.refresh(CheckInSchedule(), requestPermission: false) == .off)
         #expect(notifications.requests.map(\.identifier) == ["daily-digest"])
+    }
+
+    @Test("Disabled schedule still reports denied authorization for the draft editor")
+    func deniedWhenDisabled() async {
+        let url = testFile()
+        let store = CheckInStore(url: url, notifications: CheckInTestNotificationCenter(authorization: .denied))
+        await store.refreshSchedule()
+        #expect(store.notificationStatus == .off)
+        #expect(store.notificationsDenied)
     }
 
     @Test("Denied authorization and failed pending readback never claim an alert is scheduled")

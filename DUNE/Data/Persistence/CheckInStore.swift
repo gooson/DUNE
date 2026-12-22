@@ -48,6 +48,7 @@ final class CheckInStore {
     private(set) var state = CheckInState()
     private(set) var readUnavailable = false
     private(set) var notificationStatus: CheckInNotificationStatus = .unknown
+    private(set) var notificationsDenied = false
     @ObservationIgnored private var refreshTask: Task<Void, Never>?
     @ObservationIgnored private var refreshRequested = false
     @ObservationIgnored private var permissionRequested = false
@@ -57,15 +58,31 @@ final class CheckInStore {
     init(url: URL, notifications: any CheckInNotificationScheduling) {
         self.url = url
         self.scheduler = CheckInNotificationScheduler(notifications: notifications)
+        read()
+    }
+
+    private func read() {
         do {
             let loaded = try JSONDecoder().decode(CheckInState.self, from: Data(contentsOf: url))
             guard loaded.version == 1, loaded.schedule.isValid else { throw CheckInStorageError.unsupportedVersion }
             state = loaded
+            readUnavailable = false
         } catch CocoaError.fileReadNoSuchFile {
-            // First launch has no check-in state.
+            // A new store has no check-in state.
+            state = CheckInState()
+            readUnavailable = false
         } catch {
             readUnavailable = true
             notificationStatus = .unavailable
+        }
+    }
+
+    func retryRead() async {
+        guard readUnavailable else { return }
+        read()
+        if !readUnavailable {
+            notificationStatus = .unknown
+            await refreshSchedule()
         }
     }
 
@@ -114,7 +131,11 @@ final class CheckInStore {
                 permissionRequested = false
                 let current = schedule
                 let result = await scheduler.refresh(current, requestPermission: request)
-                if current == schedule && !refreshRequested { notificationStatus = result }
+                let denied = await scheduler.authorizationDenied()
+                if current == schedule && !refreshRequested {
+                    notificationStatus = result
+                    notificationsDenied = denied
+                }
             }
             refreshTask = nil
         }
@@ -134,8 +155,8 @@ final class CheckInStore {
         case .scheduled(let next):
             return next.formatted(date: .abbreviated, time: .shortened)
         case .off: return String(localized: "Reminders off")
-        case .unknown where !schedule.enabled: return String(localized: "Reminders off")
-        case .denied, .notAuthorized, .unavailable: return String(localized: "No notification scheduled")
+        case .denied, .notAuthorized: return String(localized: "No notification scheduled")
+        case .unavailable: return String(localized: "Could not verify notification schedule")
         case .unknown: return String(localized: "Checking notification schedule…")
         }
     }

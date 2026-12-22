@@ -107,9 +107,11 @@ struct BriefingArchiveView: View {
     @ViewBuilder
     private func destination(for day: Date, snapshot: BriefingSnapshot?) -> some View {
         if let snapshot {
-            BriefingArchiveDetail(snapshot: snapshot, canReadHealth: canReadHealth, showsCheckInLink: showsCheckInLink)
+            BriefingArchiveDetail(snapshot: snapshot, canReadHealth: canReadHealth, showsCheckInLink: showsCheckInLink,
+                                  showsArchiveLink: initialDay != nil)
         } else {
-            BriefingMeasurementsView(day: day, calendar: calendar, canReadHealth: canReadHealth, isMissing: true)
+            BriefingMeasurementsView(day: day, calendar: calendar, canReadHealth: canReadHealth,
+                                     isMissing: true, showsArchiveLink: initialDay != nil)
         }
     }
 
@@ -130,6 +132,11 @@ struct BriefingArchiveView: View {
                     VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                         if let snapshot {
                             Text(snapshot.sections.recoveryTitle).font(.headline)
+                            ViewThatFits(in: .horizontal) {
+                                HStack(spacing: DS.Spacing.md) { savedMetrics(snapshot.evidence) }
+                                VStack(alignment: .leading, spacing: DS.Spacing.xs) { savedMetrics(snapshot.evidence) }
+                            }
+                            .font(.subheadline)
                             Text("Created at \(snapshot.creationTime)").font(.caption).foregroundStyle(.secondary)
                         } else {
                             Text("No saved briefing").font(.headline)
@@ -148,6 +155,27 @@ struct BriefingArchiveView: View {
         .accessibilityIdentifier("briefing-archive-entry-\(key)")
     }
 
+    private func savedMetrics(_ evidence: BriefingEvidence) -> some View {
+        ForEach([VitalSourceMetric.sleep, .rhr], id: \.self) { metric in
+            Label {
+                savedValue(evidence[metric], metric: metric)
+            } icon: {
+                Image(systemName: metric.symbolName).foregroundStyle(metric.tint)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel(metric.title)
+            .accessibilityValue(savedValue(evidence[metric], metric: metric))
+        }
+    }
+
+    private func savedValue(_ reading: BriefingEvidence.Reading, metric: VitalSourceMetric) -> Text {
+        switch reading {
+        case let .recorded(value, _): Text(metric.formatted(value))
+        case .missing: Text("No record")
+        case .unavailable: Text("Unavailable")
+        }
+    }
+
     private func currentLink(_ day: Date) -> some View {
         NavigationLink {
             BriefingMeasurementsView(day: day, calendar: calendar, canReadHealth: canReadHealth, isMissing: true)
@@ -163,6 +191,7 @@ private struct BriefingArchiveDetail: View {
     let snapshot: BriefingSnapshot
     let canReadHealth: Bool
     let showsCheckInLink: Bool
+    let showsArchiveLink: Bool
 
     var body: some View {
         ScrollView {
@@ -180,7 +209,7 @@ private struct BriefingArchiveDetail: View {
                 NavigationLink {
                     BriefingMeasurementsView(
                         day: snapshot.day, calendar: snapshot.calendar, canReadHealth: canReadHealth,
-                        snapshot: snapshot, showsCheckInLink: showsCheckInLink
+                        snapshot: snapshot, showsCheckInLink: showsCheckInLink, showsArchiveLink: showsArchiveLink
                     )
                 } label: {
                     ArchiveLinkLabel(title: "Measurements at creation", icon: "waveform.path.ecg")
@@ -253,6 +282,15 @@ private struct BriefingMeasurementsView: View {
     var snapshot: BriefingSnapshot? = nil
     var isMissing = false
     var showsCheckInLink = false
+    var showsArchiveLink = false
+
+    @State private var archive = BriefingArchiveStore.shared
+    private var savedEvidence: BriefingEvidence? {
+        guard let snapshot else { return nil }
+        guard let latest = archive.snapshot(on: day, calendar: calendar),
+              latest.createdAt == snapshot.createdAt else { return snapshot.evidence }
+        return snapshot.evidence.addingSources(from: latest.evidence, asOf: snapshot.createdAt)
+    }
 
     @State private var evidence: BriefingEvidence?
     @State private var checkedAt: Date?
@@ -264,6 +302,12 @@ private struct BriefingMeasurementsView: View {
                 Text(day, format: .dateTime.year().month(.wide).day().weekday())
                     .environment(\.timeZone, calendar.timeZone)
                     .font(.title2.bold())
+                if let snapshot {
+                    Text("Created at \(snapshot.creationTime)")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("briefing-archive-comparison-created")
+                }
                 if let checkedAt, let evidence {
                     Text("Checked \(checkedAt.formatted(date: .abbreviated, time: .shortened))")
                         .font(.subheadline)
@@ -279,12 +323,22 @@ private struct BriefingMeasurementsView: View {
                         .foregroundStyle(.secondary)
                         .accessibilityIdentifier("briefing-archive-missing")
                 }
+                if showsArchiveLink && snapshot == nil {
+                    NavigationLink {
+                        BriefingArchiveView(canReadHealth: canReadHealth)
+                    } label: {
+                        ArchiveLinkLabel(title: "Past Briefings", icon: "archivebox")
+                    }
+                    .buttonStyle(CardNavigationButtonStyle())
+                    .accessibilityIdentifier("briefing-archive-list-link")
+                }
                 if snapshot != nil {
                     Text("The saved briefing stays the same when health records change.")
                         .font(.callout)
                         .foregroundStyle(.secondary)
                     NavigationLink {
-                        BriefingMeasurementsView(day: day, calendar: calendar, canReadHealth: canReadHealth)
+                        BriefingMeasurementsView(day: day, calendar: calendar, canReadHealth: canReadHealth,
+                                                 showsArchiveLink: showsArchiveLink)
                     } label: {
                         ArchiveLinkLabel(title: "Current measurements", icon: "waveform.path.ecg")
                     }
@@ -311,7 +365,8 @@ private struct BriefingMeasurementsView: View {
     }
 
     private func measurement(_ metric: VitalSourceMetric, current: BriefingEvidence.Reading) -> some View {
-        let original = snapshot?.evidence[metric]
+        let saved = savedEvidence
+        let original = saved?[metric]
         let layout = dynamicTypeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.md))
             : AnyLayout(HStackLayout(alignment: .top, spacing: DS.Spacing.md))
@@ -322,7 +377,7 @@ private struct BriefingMeasurementsView: View {
                         .font(.headline)
                         .foregroundStyle(metric.tint)
                         .accessibilityAddTraits(.isHeader)
-                    if let change = original?.compared(to: current) {
+                    if let change = saved?.change(for: metric, current: current) {
                         Text(change.title)
                             .font(.subheadline.weight(.medium))
                             .foregroundStyle(.secondary)
@@ -356,13 +411,22 @@ private struct BriefingMeasurementsView: View {
                 Text(metric.formatted(value))
                     .font(.title3.bold().monospacedDigit())
                     .accessibilityIdentifier(id)
-                if let source {
+                if original && snapshot?.evidence.basis(for: metric) == .dailyAverage {
+                    Text("Daily Average").font(.caption).foregroundStyle(.secondary)
+                } else if original && snapshot?.evidence.basis(for: metric) == .unknownDay {
+                    Text("Record date unavailable").font(.caption).foregroundStyle(.secondary)
+                } else if let source {
                     Text(source.measuredAt, format: .dateTime.hour().minute())
                         .environment(\.timeZone, calendar.timeZone)
                         .font(.subheadline)
                     Text(source.names.joined(separator: " · "))
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                } else if original && archive.isSaving(on: day, calendar: calendar) {
+                    ProgressView("Reading measurements")
+                        .controlSize(.small)
+                        .font(.caption)
+                        .accessibilityIdentifier("briefing-archive-checking-source")
                 } else {
                     Text("Source unavailable").font(.caption).foregroundStyle(.secondary)
                 }
