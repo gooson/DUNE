@@ -9,8 +9,11 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+ORIGINAL_ARGS=("$@")
 cd "$ROOT_DIR"
 source "$ROOT_DIR/scripts/lib/regen-project.sh"
+source "$ROOT_DIR/scripts/lib/simulator-worktree.sh"
+source "$ROOT_DIR/scripts/lib/simulator-boot.sh"
 
 PROJECT_SPEC="DUNE/project.yml"
 PROJECT_FILE="DUNE/DUNE.xcodeproj"
@@ -78,6 +81,16 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
+if [[ "${DUNE_REQUIRE_OWNED_SIMULATOR:-0}" == "1" ]]; then
+    if [[ -n "${DUNE_SIM_TEST_LOCK_FD:-}" ]]; then
+        python3 "$ROOT_DIR/scripts/lib/simulator-test-lock.py" "$ROOT_DIR" --verify
+    else
+        exec python3 "$ROOT_DIR/scripts/lib/simulator-test-lock.py" "$ROOT_DIR" -- \
+            "$ROOT_DIR/scripts/vision-window-placement-smoke.sh" "${ORIGINAL_ARGS[@]}"
+    fi
+    require_simulator_worktree
+fi
+
 mkdir -p "$DERIVED_DATA_DIR" "$ARTIFACT_DIR" "$LOG_DIR"
 regen_project
 
@@ -118,7 +131,7 @@ fi
 echo "Resolving an available visionOS simulator..."
 DEVICE_INFO="$(
     SIMULATOR_NAME="$SIMULATOR_NAME" SIMULATOR_OS="$SIMULATOR_OS" \
-    xcrun simctl list devices available -j | python3 -c '
+    _simctl_bounded 30 list devices available -j | python3 -c '
 import json
 import os
 import re
@@ -140,6 +153,8 @@ for runtime, devices in data["devices"].items():
     os_version = parse_os(runtime)
     for device in devices:
         if not device.get("isAvailable", True):
+            continue
+        if os.environ.get("DUNE_REQUIRE_OWNED_SIMULATOR") == "1" and "-wt-" in device["name"]:
             continue
         candidates.append((device["name"], os_version, device["udid"]))
 
@@ -174,10 +189,18 @@ if [[ -z "$DEVICE_INFO" ]]; then
 fi
 
 IFS=$'\t' read -r DEVICE_UDID RESOLVED_SIMULATOR_NAME RESOLVED_SIMULATOR_OS <<< "$DEVICE_INFO"
+if [[ "${DUNE_REQUIRE_OWNED_SIMULATOR:-0}" == "1" ]]; then
+    DEVICE_UDID=$(ensure_worktree_simulator "$DEVICE_UDID" "$RESOLVED_SIMULATOR_NAME")
+    require_owned_simulator "$DEVICE_UDID"
+fi
 echo "Using simulator: $RESOLVED_SIMULATOR_NAME (${RESOLVED_SIMULATOR_OS:-unknown}) [$DEVICE_UDID]"
 
-xcrun simctl boot "$DEVICE_UDID" 2>/dev/null || true
-xcrun simctl bootstatus "$DEVICE_UDID" -b
+if [[ "${DUNE_REQUIRE_OWNED_SIMULATOR:-0}" == "1" ]]; then
+    wait_for_simulator_boot "$DEVICE_UDID" "visionOS"
+else
+    xcrun simctl boot "$DEVICE_UDID" 2>/dev/null || true
+    xcrun simctl bootstatus "$DEVICE_UDID" -b
+fi
 xcrun simctl terminate "$DEVICE_UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
 xcrun simctl install "$DEVICE_UDID" "$APP_PATH"
 

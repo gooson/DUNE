@@ -422,7 +422,8 @@ def main():
             item.add_argument("--local-phase", action="append", required=True)
             item.add_argument("--require-check", action="append", default=[])
             item.add_argument("--require-all-checks", action="store_true")
-            item.add_argument("--optional-ci", choices=("wait", "local"), default="wait")
+            item.add_argument("--optional-ci", choices=("wait", "local"), default="local",
+                              help="default: ship on verified local and required checks; wait only when requested")
             item.add_argument("--reason")
         elif action == "observe":
             item.add_argument("--input", default="-")

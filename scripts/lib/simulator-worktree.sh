@@ -69,6 +69,46 @@ _is_git_worktree() {
     [[ "$_WT_IS_WORKTREE" == "yes" ]]
 }
 
+# Skills require a registered simulator in a linked worktree. The hosted CI
+# runners and explicitly managed standalone invocations retain their defaults.
+require_simulator_worktree() {
+    if [[ "${DUNE_REQUIRE_OWNED_SIMULATOR:-0}" == "1" ]] && ! _is_git_worktree; then
+        echo >&2 "Error: Dedicated simulator execution requires a linked Git worktree."
+        return 1
+    fi
+}
+
+_simulator_identity() {
+    local devices_json
+    devices_json=$(_simctl_bounded 30 list devices available -j) || return 1
+    python3 -c '
+import json, sys
+requested = sys.argv[1].upper()
+for runtime, devices in json.load(sys.stdin)["devices"].items():
+    for device in devices:
+        if device["udid"].upper() == requested and device.get("isAvailable", True):
+            print("\t".join((device["udid"], device["name"], runtime, device.get("deviceTypeIdentifier", ""))))
+            sys.exit(0)
+sys.exit(1)
+' "$1" <<< "$devices_json"
+}
+
+# Verify the registry against the actual available simulator before any use.
+require_owned_simulator() {
+    local identity udid name runtime device_type registry
+    if ! _is_git_worktree || ! identity=$(_simulator_identity "$1"); then
+        echo >&2 "Error: Cannot verify dedicated simulator [$1] in this worktree."
+        return 1
+    fi
+    IFS=$'\t' read -r udid name runtime device_type <<< "$identity"
+    registry="$_WT_TOPLEVEL/scripts/lib/worktree-simulator-registry.py"
+    if ! python3 "$registry" is-recorded "$_WT_TOPLEVEL" "$udid" "$name" ||
+        python3 "$registry" is-orphan "$_WT_TOPLEVEL" "$udid"; then
+        echo >&2 "Error: Simulator '$name' [$udid] is not verified as owned by this worktree."
+        return 1
+    fi
+}
+
 # Get the path-qualified worktree key (e.g., "Health-8d4b-a1b2c3d4e5f6").
 _worktree_basename() {
     _ensure_worktree_cache || return 1
@@ -142,9 +182,15 @@ for runtime, devices in data.get('devices', {}).items():
 ensure_worktree_simulator() {
     local source_udid="$1"
     local sim_name="$2"
+    local source_identity source_name source_runtime source_type
+    require_simulator_worktree || return 1
 
     # Guard: reject empty UDID
     if [[ -z "$source_udid" || ! "$source_udid" =~ ^[0-9A-Fa-f-]+$ ]]; then
+        if [[ "${DUNE_REQUIRE_OWNED_SIMULATOR:-0}" == "1" ]]; then
+            echo >&2 "Error: Invalid simulator template UDID '$source_udid'."
+            return 1
+        fi
         echo >&2 "Warning: Invalid source UDID '$source_udid'. Returning as-is."
         echo "$source_udid"
         return 0
@@ -159,6 +205,17 @@ ensure_worktree_simulator() {
     local wt_name
     wt_name="$(_worktree_basename)"
     local clone_name="${sim_name}-wt-${wt_name}"
+    if [[ "${DUNE_REQUIRE_OWNED_SIMULATOR:-0}" == "1" ]]; then
+        if ! source_identity=$(_simulator_identity "$source_udid"); then
+            echo >&2 "Error: Cannot resolve simulator template [$source_udid]."
+            return 1
+        fi
+        IFS=$'\t' read -r source_udid source_name source_runtime source_type <<< "$source_identity"
+        if [[ -z "$source_type" ]]; then
+            echo >&2 "Error: Simulator template lacks a device type [$source_udid]."
+            return 1
+        fi
+    fi
 
     # Check if clone already exists
     local existing_udid
@@ -175,7 +232,17 @@ ensure_worktree_simulator() {
         fi
         if ! python3 "$_WT_TOPLEVEL/scripts/lib/worktree-simulator-registry.py" is-recorded \
             "$_WT_TOPLEVEL" "$existing_udid" "$clone_name"; then
-            echo >&2 "Warning: Reusing unrecorded simulator '$clone_name' [$existing_udid]; Ship will preserve it."
+            echo >&2 "Error: Refusing unrecorded simulator '$clone_name' [$existing_udid]."
+            return 1
+        fi
+        if [[ "${DUNE_REQUIRE_OWNED_SIMULATOR:-0}" == "1" ]]; then
+            local existing_identity existing_name existing_runtime existing_type
+            existing_identity=$(_simulator_identity "$existing_udid") || return 1
+            IFS=$'\t' read -r existing_udid existing_name existing_runtime existing_type <<< "$existing_identity"
+            if [[ "$existing_runtime" != "$source_runtime" || "$existing_type" != "$source_type" ]]; then
+                echo >&2 "Error: Dedicated simulator does not match the template runtime and device type."
+                return 1
+            fi
         fi
         echo >&2 "Reusing worktree simulator '$clone_name' [$existing_udid]"
         echo "$existing_udid"
@@ -191,12 +258,20 @@ ensure_worktree_simulator() {
         return 1
     fi
     echo >&2 "Creating worktree simulator '$clone_name' from [$source_udid]..."
-    _simctl_bounded 30 shutdown "$source_udid" 2>/dev/null || true
-    _wait_for_shutdown "$source_udid" 15
+    local create_args
+    if [[ "${DUNE_REQUIRE_OWNED_SIMULATOR:-0}" == "1" ]]; then
+        # A fresh device of the same type/runtime avoids shutting down or
+        # copying data from a user's running template simulator.
+        create_args=(create "$clone_name" "$source_type" "$source_runtime")
+    else
+        _simctl_bounded 30 shutdown "$source_udid" 2>/dev/null || true
+        _wait_for_shutdown "$source_udid" 15
+        create_args=(clone "$source_udid" "$clone_name")
+    fi
 
     local new_udid clone_err_file clone_exit
     clone_err_file=$(mktemp)
-    if new_udid=$(_simctl_bounded 180 clone "$source_udid" "$clone_name" 2>"$clone_err_file"); then
+    if new_udid=$(_simctl_bounded 180 "${create_args[@]}" 2>"$clone_err_file"); then
         clone_exit=0
     else
         clone_exit=$?
@@ -278,6 +353,7 @@ apply_worktree_destination() {
     local sim_name="$2"
     local platform="$3"
 
+    require_simulator_worktree || return 1
     _ensure_worktree_cache || return 1
     if ! _is_git_worktree; then
         echo "$destination"
@@ -288,7 +364,16 @@ apply_worktree_destination() {
     if [[ "$destination" =~ id=([0-9A-Fa-f-]+) ]]; then
         udid="${BASH_REMATCH[1]}"
     else
+        if [[ "${DUNE_REQUIRE_OWNED_SIMULATOR:-0}" == "1" ]]; then
+            echo >&2 "Error: Dedicated simulator destination requires a resolved UDID."
+            return 1
+        fi
         echo "$destination"
+        return 0
+    fi
+
+    if [[ "${DUNE_REQUIRE_OWNED_SIMULATOR:-0}" == "1" ]] && require_owned_simulator "$udid" 2>/dev/null; then
+        echo "platform=${platform} Simulator,id=${udid}"
         return 0
     fi
 

@@ -111,7 +111,7 @@ python3 scripts/codex-pipeline.py report
 
 - 동시에 통합할 PR은 동일한 실제 원격 base와 각 PR의 head SHA를 고정한다. 담당자가 변경 파일을 조회하고 실제 로컬 커밋임을 확인한 뒤 각 PR 쌍에 `git merge-tree --write-tree --name-only --no-messages <head-a> <head-b>`를 실행한다. 경로 목록이 달라도 파일·디렉터리와 이름 변경이 충돌할 수 있다. 출력 첫 줄에 트리 OID가 있고 종료 0이면 충돌 없음, 종료 1이며 충돌 경로가 있으면 실제 충돌이다. 진단 오류나 트리 OID가 없는 결과는 판정 불가다. Git은 계산한 객체를 저장할 수 있으며, 가상 병합은 브랜치와 작업 트리를 갱신하지 않는다.
 - 충돌이 재현된 PR은 먼저 들어갈 PR이 머지된 뒤 최신 base와 다음 PR head를 다시 대조한다. 최종 커밋에 필요한 검사만 실행하고, 이전 증거는 현재 소스와 환경에서 유효한 경우 재사용한다. 로컬 가상 병합 결과는 원격 머지 가능 상태나 CI 통과를 증명하지 않는다.
-- 같은 단계의 원격 ref·PR 상태·검사 조회는 도구 권한 범위가 같은 경우에 묶는다. 대기 중에는 최종 head의 CI를 한 담당자가 이어서 관찰한다. 원격 base/head의 변경, 실제 쓰기 직전 검증, 권한 범위 차이는 새 조회의 근거다. 쓰기 승인과 거절 사유를 그대로 보존한다.
+- 같은 단계의 원격 ref·PR 상태·검사 조회는 도구 권한 범위가 같은 경우에 묶는다. 기본 Ship에서는 선택 CI 완료를 기다리지 않으며 [CI 대기 없는 Ship](skill-compat.md#ci-대기-없는-ship)을 적용한다. 사용자 지정 원격 검사 대기 중에는 최종 head의 CI를 한 담당자가 이어서 관찰한다. 원격 base/head의 변경, 실제 쓰기 직전 검증, 권한 범위 차이는 새 조회의 근거다. 쓰기 승인과 거절 사유를 그대로 보존한다.
 
 ## 실행 전 lock 대기의 명시적 감사
 
@@ -192,7 +192,7 @@ python3 scripts/codex-pipeline.py status existing-ui-check
 
 `codex-ship.py`는 원격 변경을 실행하지 않는다. 검증 계약과 원격 관측·후처리 결과의 최소 JSON을 Git 공용 디렉터리 `dune-ship/<branch hash>/`에 잠금 및 순번별 append 방식으로 남긴다. 작업트리를 제거한 뒤 같은 저장소의 다른 checkout에서도 조회할 수 있다. 원본 API 응답, 자격 증명, 로그 전체는 기록하지 않는다.
 
-계획의 검증 phase 이름과 정책을 지정한다. 필요한 local phase는 기존 `codex-pipeline.py phase ... passed`의 유효한 실제 검증 증빙이어야 한다. head가 바뀌면 새 계약을 기록한다. 아래 예시는 사용자 요구가 지정 local 검증으로 충분한 tooling 변경이다.
+계획의 검증 phase 이름과 정책을 지정한다. 필요한 local phase는 기존 `codex-pipeline.py phase ... passed`의 유효한 실제 검증 증빙이어야 한다. head가 바뀌면 새 계약을 기록한다. `--optional-ci local`이 기본값이며 선택 CI 완료를 사용자가 명시적으로 요구할 때 `--optional-ci wait`를 사용한다. GitHub 필수 검사·사용자 지정 검사·관측된 실패 판정은 유지한다.
 
 ```bash
 python3 -B scripts/codex-ship.py begin --branch codex/example \

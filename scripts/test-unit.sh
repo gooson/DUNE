@@ -186,6 +186,7 @@ if [[ "$DRY_RUN" -eq 0 ]]; then
     else
         exec python3 "$ROOT_DIR/scripts/lib/simulator-test-lock.py" "$ROOT_DIR" -- "$ROOT_DIR/scripts/test-unit.sh" ${ORIGINAL_ARGS[@]+"${ORIGINAL_ARGS[@]}"}
     fi
+    require_simulator_worktree
     if [[ "${CLEANUP_MODE:-0}" -eq 1 ]]; then
         cleanup_worktree_simulators --owned
         exit 0
@@ -243,6 +244,8 @@ for runtime, devices in data.get('devices', {}).items():
         continue
     for device in devices:
         if not device.get('isAvailable', True):
+            continue
+        if os.environ.get('DUNE_REQUIRE_OWNED_SIMULATOR') == '1' and '-wt-' in (device.get('name') or ''):
             continue
         candidates.append({
             'runtime': runtime,
