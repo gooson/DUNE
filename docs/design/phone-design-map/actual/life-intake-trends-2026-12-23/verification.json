@@ -1,0 +1,160 @@
+{
+  "unit": {
+    "passed": 22,
+    "run": "life-intake-unit.log"
+  },
+  "iphone": {
+    "passed_unique_cases": 19,
+    "cases": [
+      "DUNEUITests.LifeCoffeeComparisonUITests/testCoffeeComparisonShowsBothVolumesAndCountsOnlyOneEntry",
+      "DUNEUITests.LifeIntakeKoreanUITests/testKoreanHistoryBackIsNavigationRatherThanBodyPart",
+      "DUNEUITests.LifeIntakeKoreanUITests/testKoreanWaterAndCaffeinePresentation",
+      "DUNEUITests.LifeIntakeTrendsUITests/testBalancedCardsAndDurationManualEntry",
+      "DUNEUITests.LifeIntakeTrendsUITests/testCaffeineTrendPeriodsAndSelectedServing",
+      "DUNEUITests.LifeIntakeTrendsUITests/testChartTapSelectsDayAndTrendAddReturnsToSelection",
+      "DUNEUITests.LifeIntakeTrendsUITests/testPastCoffeeRepeatRequiresTimeConfirmationAndKeepsServing",
+      "DUNEUITests.LifeIntakeTrendsUITests/testPastWaterRepeatRequiresTimeConfirmationAndAllowsCancel",
+      "DUNEUITests.LifeIntakeTrendsUITests/testRepeatCoffeeKeepsServingAndIncludedWaterAndUndoRestoresReadback",
+      "DUNEUITests.LifeIntakeTrendsUITests/testRepeatWaterCreatesFreshEntryAndUndoRestoresReadback",
+      "DUNEUITests.LifeIntakeTrendsUITests/testRepeatedIntakePersistsAcrossRelaunchAndUndo",
+      "DUNEUITests.LifeIntakeTrendsUITests/testWaterTrendPeriodsSelectedDayAndMissingDay",
+      "DUNEUITests.LifeIntakeUITests/testAddWaterHistorySourceAndUndo",
+      "DUNEUITests.LifeIntakeUITests/testCaffeineTimeSelectionAndDailyCard",
+      "DUNEUITests.LifeIntakeUITests/testCancelDeletionThenConfirmAndRestoreIntake",
+      "DUNEUITests.LifeIntakeUITests/testCoffeeDetailsFavoriteHistoryEditAndUndo",
+      "DUNEUITests.LifeIntakeUITests/testHistoryBackDiscardsEditedCoffeeWithoutClosingSheet",
+      "DUNEUITests.LifeIntakeUITests/testQuickWaterProgressAndUndo",
+      "DUNEUITests.LifeIntakeUITests/testSelectedDateSummaryAndEmptyGoalAreVisible"
+    ],
+    "runs": [
+      "life-intake-ui-iphone.log",
+      "life-intake-ui-iphone-repair.log",
+      "life-intake-ui-iphone-gesture.log",
+      "life-intake-iphone-final.log"
+    ]
+  },
+  "watch46": {
+    "passed_unique_cases": 7,
+    "cases": [
+      "DUNEWatchUITests.WatchIntakeRecentUITests/testNoRecentRecordKeepsManualAndPresetEntry",
+      "DUNEWatchUITests.WatchIntakeRecentUITests/testRecentOptionsOpenPresetsCustomEntryAndFavorites",
+      "DUNEWatchUITests.WatchIntakeRecentUITests/testRepeatCoffeeWithIncludedWaterAndUndo",
+      "DUNEWatchUITests.WatchIntakeRecentUITests/testRepeatWaterLocallyAndUndo",
+      "DUNEWatchUITests.WatchIntakeRecentUITests/testRepeatedIntakeQueuePersistsAcrossRelaunchAndUndo",
+      "DUNEWatchUITests.WatchIntakeUITests/testCoffeeEditsBothAmountsAndUndoesOneEntry",
+      "DUNEWatchUITests.WatchIntakeUITests/testHomeRecordsWaterAndUndoesIt"
+    ],
+    "runs": [
+      "life-intake-watch-46.log",
+      "life-intake-watch-46-repair.log",
+      "life-intake-watch-46-final.log"
+    ]
+  },
+  "watch40": {
+    "passed_unique_cases": 7,
+    "cases": [
+      "DUNEWatchUITests.WatchIntakeRecentUITests/testNoRecentRecordKeepsManualAndPresetEntry",
+      "DUNEWatchUITests.WatchIntakeRecentUITests/testRecentOptionsOpenPresetsCustomEntryAndFavorites",
+      "DUNEWatchUITests.WatchIntakeRecentUITests/testRepeatCoffeeWithIncludedWaterAndUndo",
+      "DUNEWatchUITests.WatchIntakeRecentUITests/testRepeatWaterLocallyAndUndo",
+      "DUNEWatchUITests.WatchIntakeRecentUITests/testRepeatedIntakeQueuePersistsAcrossRelaunchAndUndo",
+      "DUNEWatchUITests.WatchIntakeUITests/testCoffeeEditsBothAmountsAndUndoesOneEntry",
+      "DUNEWatchUITests.WatchIntakeUITests/testHomeRecordsWaterAndUndoesIt"
+    ],
+    "runs": [
+      "life-intake-watch-40.log",
+      "life-intake-watch-40-repair.log"
+    ]
+  },
+  "ipad": {
+    "passed_unique_cases": 3,
+    "cases": [
+      "DUNEUITests.LifeIntakeTrendsUITests/testBalancedCardsAndDurationManualEntry",
+      "DUNEUITests.LifeIntakeTrendsUITests/testCaffeineTrendPeriodsAndSelectedServing",
+      "DUNEUITests.LifeIntakeTrendsUITests/testWaterTrendPeriodsSelectedDayAndMissingDay"
+    ],
+    "runs": [
+      "life-intake-ipad.log"
+    ]
+  },
+  "duo": {
+    "passed_unique_cases": 3,
+    "cases": [
+      "DUNEUITests.LifeIntakeTrendsUITests/testBalancedCardsAndDurationManualEntry",
+      "DUNEUITests.LifeIntakeTrendsUITests/testCaffeineTrendPeriodsAndSelectedServing",
+      "DUNEUITests.LifeIntakeTrendsUITests/testWaterTrendPeriodsSelectedDayAndMissingDay"
+    ],
+    "runs": [
+      "life-intake-duo.log"
+    ],
+    "display_readbacks": {
+      "before": {
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "active": true,
+        "backlightState": "activeOn"
+      },
+      "after": {
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "active": true,
+        "backlightState": "activeOn"
+      }
+    },
+    "xcui_png_size": [
+      1398,
+      2034
+    ]
+  },
+  "duo-open": {
+    "passed_unique_cases": 3,
+    "cases": [
+      "DUNEUITests.LifeIntakeTrendsUITests/testBalancedCardsAndDurationManualEntry",
+      "DUNEUITests.LifeIntakeTrendsUITests/testCaffeineTrendPeriodsAndSelectedServing",
+      "DUNEUITests.LifeIntakeTrendsUITests/testWaterTrendPeriodsSelectedDayAndMissingDay"
+    ],
+    "runs": [
+      "life-intake-duo-open.log"
+    ],
+    "display_readbacks": {
+      "before": {
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "active": true,
+        "backlightState": "activeOn"
+      },
+      "after": {
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "active": true,
+        "backlightState": "activeOn"
+      }
+    },
+    "xcui_png_size": [
+      2006,
+      2852
+    ]
+  },
+  "paired_transport": {
+    "pairing": "active, connected",
+    "watch_companion": "reachable, paired, installed",
+    "phone_activation": "requested but not completed",
+    "phone_to_watch_actual_readback": "not observed before deadline, including after reboot",
+    "watch_to_phone_background_receipt": "unverified; Apple documents transferUserInfo unsupported by Simulator",
+    "fixture_local_tests": "passed separately"
+  },
+  "actual_captures": 52,
+  "total_native_cases": 42
+}

@@ -1,7 +1,7 @@
 ---
 topic: Life intake trends and recent amount replay
 date: 2026-12-23
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - docs/solutions/architecture/2026-12-13-intake-identity-and-offline-watch-delivery.md
@@ -31,14 +31,14 @@ The user approved the [interactive design](../design/layout-map/life-intake-tren
 | Tests | `DUNETests/IntakeLedgerTests.swift`, `DUNEUITests/LifeIntakeUITests.swift`, `DUNEWatchUITests/WatchIntakeUITests.swift` and existing design capture helpers |
 | Design/announcement | Approved HTML and layout map, actual design-map captures, release announcement eligibility and solution |
 
-Keep the existing ledger and transport rather than adding another persistence database. The existing background `transferUserInfo` command/receipt remains authoritative. Apple documents that this transport needs a real paired device and is unavailable in Simulator. Use a paired physical Watch and iPhone for successful actual transfer/read-back if available. The connected device probe currently found the physical iPhone but no Watch. Sources: [Apple WCSession transferUserInfo](https://developer.apple.com/documentation/watchconnectivity/wcsession/transferuserinfo%28_%3A%29).
+Keep the existing ledger and transport rather than adding another persistence database. The existing background `transferUserInfo` command/receipt remains authoritative. Apple documents that this transport needs a real paired device and is unavailable in Simulator. The user subsequently authorized merge after all supported simulator checks pass. Pair a dedicated Watch and iPhone simulator and exercise production connectivity where available. Physical delivery and receiving-device read-back remain a separate unverified condition if the simulator cannot activate or deliver the message. Sources: [Apple WCSession transferUserInfo](https://developer.apple.com/documentation/watchconnectivity/wcsession/transferuserinfo%28_%3A%29).
 
 ## Implementation steps
 
 1. Extend ledger queries and Watch snapshot using optional backward-compatible recent records. Add tests for historical gaps, nil values, inclusion, ordering, coffee, legacy decode, and repeated receipt/undo. No transport redesign.
 2. Implement the iOS balanced journal cards and metric details via existing SwiftUI theme and charts. Wire the selected-date history and manual/repeat actions. Add localized labels and identifiers.
 3. Implement Watch quick-repeat from last confirmed input and preserve custom entry/favorites and original local persistence path. Add iOS/Watch UI tests and compare actual captures with the approved layout.
-4. Build/test using the worktree simulator registry and standard runners one at a time. Verify paired-device transfer and read back persisted quantity/result on both endpoints, including undo. Only real device transport is evidence of actual background delivery.
+4. Build/test using the worktree simulator registry and standard runners one at a time. Verify paired-device transfer and read back persisted quantity/result on both endpoints, including undo. A paired transport is proved only by receiving-device read-back. Apple Simulator does not support background transferUserInfo.
 
 ## Edge cases and risks
 
@@ -51,16 +51,16 @@ Keep the existing ledger and transport rather than adding another persistence da
 | Old Watch snapshot or no snapshot | Decode old payload, use available included entries or presets; no unconfirmed phone totals |
 | Offline Watch, retry, receipt ordering | Local queue committed before confirmation; no latest recommendation from queue until phone acknowledgement |
 | Duration habit has no recent increment metadata | Use the existing accurate daily total editor; do not silently repeat the whole day |
-| Physical Watch not visible | Check connection/availability while proceeding with native simulator flows and deterministic domain tests. Keep explicit real-transfer and merge gates pending until verified |
+| Physical Watch not visible | Check connection/availability while proceeding with native simulator flows and deterministic domain tests. Use the revised simulator gate; record unavailable real transport with its observed evidence |
 
 ## Testing strategy
 
 - Target unit `DUNETests/IntakeLedgerTests` and existing tests for impacted duration record semantics. Cover 7/30/90 grouping and historical goals, nil, repeated intake and replay metadata, old snapshot compatibility, stale/duplicate delivery and undo.
 - Target iOS UI `LifeIntakeUITests`: card taps, periods and day selection, water/caffeine repeat, form cancel for past day, undo/read-back, previous forms/history/goals; iPad/Duo affected arrangements and captures when available.
 - Target Watch UI `WatchIntakeUITests`: recent water and coffee identity/amount, direct tap, local saved state and undo, preset fallback/custom/coffee favorites. Capture both impacted sizes if supported.
-- Actual two-way physical verification: on iPhone enter a unique synthetic test serving without disturbing personal data, observe it on Watch, repeat via Watch, verify phone ledger and totals, undo and verify both. Use isolated app data or an authorized reversible test environment; preserve existing records/settings.
-- Pre-ship requires local targeted receipts, updated actual map for captured states, final review, and the requested actual paired delivery. If the Watch is unavailable, report exact limitation and keep the branch/PR open.
+- Actual pairing verification: use owned iPhone and Watch simulators on a connected pair, synthetic intake, normal application launch and read-back on the receiver. Apply the real transport limitation if session activation or background delivery is unavailable. Use isolated app data and preserve existing records/settings.
+- Pre-ship requires local targeted receipts, updated actual map for captured states, final review, and the revised user gate of all supported simulator checks. Record the actual paired transport result and its technical limitation.
 
 ## Confidence
 
-High for shared data model and UI, contingent on physical pairing for actual transport and on native layout test results. No new medical limits or estimations are introduced. The new feature is an announcement candidate after verification.
+High for shared data model and UI. Actual background delivery requires supported paired hardware. No new medical limits or estimations are introduced. The new feature is an announcement candidate after verification.
