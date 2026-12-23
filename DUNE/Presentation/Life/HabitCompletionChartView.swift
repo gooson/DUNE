@@ -103,11 +103,20 @@ struct HabitCompletionChartView: View {
         let title = String(localized: "Completion Rate")
         let range = first.date.formatted(date: .abbreviated, time: .omitted) + " – " +
             end.addingTimeInterval(-1).formatted(date: .abbreviated, time: .omitted)
+        let values = points.map(\.value)
+        func percentage(_ value: Double) -> String {
+            (value / 100).formatted(.percent.precision(.fractionLength(0)))
+        }
+        let facts: [HeroShareSnapshot.Fact] = [
+            .init(title: String(localized: "Avg"), value: percentage(values.reduce(0, +) / Double(values.count))),
+            .init(title: String(localized: "Min"), value: percentage(values.min() ?? 0)),
+            .init(title: String(localized: "Max"), value: percentage(values.max() ?? 0))
+        ]
         return PeriodShareSnapshot(title: title, rangeLabel: range, basis: selectedPeriod.displayName,
             primaryLabel: String(localized: "Latest"),
             primaryValue: (last.value / 100).formatted(.percent.precision(.fractionLength(0))),
             unit: "", start: first.date, end: end,
-            series: [.init(label: title, kind: .bar, points: points)], preset: .life)
+            series: [.init(label: title, kind: .bar, points: points)], facts: facts, preset: .life)
     }
 
     private var periodPicker: some View {

@@ -178,7 +178,6 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
     func testWeeklyStatsSharesSelectedMetric() {
         launchSurface(tab: "train")
         navigateToActivity()
-        dismissMorningBriefingIfNeeded()
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.activitySectionWeeklyStats, maxSwipes: 12))
         element(AXID.activitySectionWeeklyStats).auditTap()
         XCTAssertTrue(element(AXID.activityWeeklyStatsDetailScreen).waitForExistence(timeout: 15))
@@ -202,7 +201,6 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
     func testTrainingReadinessSharesVisiblePeriod() {
         launchSurface(tab: "train", scenario: .activityExerciseSeeded)
         navigateToActivity()
-        dismissMorningBriefingIfNeeded()
         let hero = element(AXID.activityHeroReadiness)
         XCTAssertTrue(hero.waitForExistence(timeout: 15))
         hero.auditTap()

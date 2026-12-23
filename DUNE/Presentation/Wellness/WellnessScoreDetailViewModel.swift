@@ -198,6 +198,7 @@ final class WellnessScoreDetailViewModel {
             snap.wellnessScore.map { ChartDataPoint(date: snap.date, value: $0) }
         }
         hourlyCoverageStart = now.addingTimeInterval(-48 * 3600)
+        scrollPosition = currentStart
         chartData = summarySourceData
         let values = currentSnapshots.compactMap(\.wellnessScore)
         let previousValues = previousSnapshots.compactMap(\.wellnessScore)

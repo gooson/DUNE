@@ -225,11 +225,19 @@ struct MealNutritionDetailSheet: View {
             return ChartDataPoint(date: date, value: value)
         }.sorted { $0.date < $1.date }
         let title = String(localized: "Recorded intake")
+        let macros: [(String, Double?)] = [
+            (String(localized: "Protein"), summary.nutrients.proteinG),
+            (String(localized: "Carbohydrates"), summary.nutrients.carbohydratesG),
+            (String(localized: "Fat"), summary.nutrients.fatG)
+        ]
+        let facts = macros.compactMap { label, value in
+            value.map { HeroShareSnapshot.Fact(title: label, value: MealDisplay.value($0) + " g") }
+        } + [.init(title: String(localized: "Recorded days"), value: "\(summary.recordedDays) / \(days)")]
         return PeriodShareSnapshot(title: title, rangeLabel: shareRange(interval),
             basis: String(localized: "Daily totals"), primaryLabel: title,
             primaryValue: MealDisplay.value(energy), unit: "kcal", start: interval.start, end: interval.end,
             series: [.init(label: title, kind: .bar, points: points)],
-            facts: [.init(title: String(localized: "Recorded days"), value: "\(summary.recordedDays) / \(days)")],
+            facts: facts, notice: summary.incompleteItems > 0 ? String(localized: "Partial records") : nil,
             preset: .wellness)
     }
 
@@ -239,10 +247,17 @@ struct MealNutritionDetailSheet: View {
               let latest = measurements.max(by: { $0.date < $1.date }) else { return nil }
         let points = measurements.map { ChartDataPoint(date: $0.date, value: $0.value) }
         let title = String(localized: "Meals and blood glucose")
+        let values = points.map(\.value).filter(\.isFinite)
+        guard !values.isEmpty else { return nil }
+        let facts: [HeroShareSnapshot.Fact] = [
+            .init(title: String(localized: "Avg"), value: MealDisplay.value(values.reduce(0, +) / Double(values.count))),
+            .init(title: String(localized: "Min"), value: MealDisplay.value(values.min() ?? 0)),
+            .init(title: String(localized: "Max"), value: MealDisplay.value(values.max() ?? 0))
+        ]
         return PeriodShareSnapshot(title: title, rangeLabel: shareRange(interval),
             basis: String(localized: "Measurements"), primaryLabel: String(localized: "Latest"),
             primaryValue: MealDisplay.value(latest.value), unit: unit, start: interval.start, end: interval.end,
-            series: [.init(label: String(localized: "Glucose"), kind: .point, points: points)], preset: .wellness,
+            series: [.init(label: String(localized: "Glucose"), kind: .point, points: points)], facts: facts, preset: .wellness,
             markers: records.map(\.consumedAt))
     }
 

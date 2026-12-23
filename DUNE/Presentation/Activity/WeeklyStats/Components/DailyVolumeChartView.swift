@@ -364,11 +364,13 @@ enum ActivityDailyHistoryShare {
         let current = summarizesTotal ? total : total / Double(values.count)
         guard current.isFinite else { return nil }
         let primary = summarizesTotal ? String(localized: "Total") : String(localized: "Average")
-        let previousStart = Calendar.current.date(byAdding: .day, value: -period.days, to: window.lowerBound) ?? window.lowerBound
+        let calendar = Calendar.current
+        let spanDays = max(1, calendar.dateComponents([.day], from: window.lowerBound, to: window.upperBound).day ?? period.days)
+        let previousStart = calendar.date(byAdding: .day, value: -spanDays, to: window.lowerBound) ?? window.lowerBound
         let previous = points.filter { $0.date >= previousStart && $0.date < window.lowerBound && $0.value.isFinite }
         let previousTotal = previous.reduce(0) { $0 + $1.value }
         let comparison: String?
-        if isComplete, !previous.isEmpty, !summarizesTotal || (visible.count == period.days && previous.count == period.days) {
+        if isComplete, !previous.isEmpty, !summarizesTotal || (visible.count == spanDays && previous.count == spanDays) {
             comparison = changeLabel(current: current, previous: summarizesTotal ? previousTotal : previousTotal / Double(previous.count))
         } else {
             comparison = nil

@@ -119,10 +119,16 @@ struct TrainingLoadChartView: View {
     private var shareSnapshot: PeriodShareSnapshot? {
         guard let window = shareWindow else { return nil }
         let points = data.filter(isShareObservation).map { ChartDataPoint(date: $0.date, value: $0.load) }
-        let complete = isTrainingLoadHistoryComplete && data.allSatisfy(\.isObserved)
-        // A rolling line using unknown inputs would report fabricated load values.
-        let average = complete ? cachedMovingAverage : []
-        let notice = complete ? nil : String(localized: "Some workout data could not be loaded.")
+        let previousStart = Calendar.current.date(byAdding: .day, value: -period.days, to: window.lowerBound) ?? window.lowerBound
+        let comparisonData = data.filter { $0.date >= previousStart && $0.date < window.upperBound }
+        let complete = isTrainingLoadHistoryComplete && comparisonData.allSatisfy(\.isObserved)
+        // Retain the plotted rolling average wherever all seven inputs were observed.
+        let availableAverageDates = Set(data.indices.dropFirst(6).compactMap { index -> Date? in
+            data[(index - 6)...index].allSatisfy(isShareObservation) ? data[index].date : nil
+        })
+        let average = cachedMovingAverage.filter { availableAverageDates.contains($0.date) }
+        let visibleComplete = isTrainingLoadHistoryComplete && data.filter { window.contains($0.date) }.allSatisfy(\.isObserved)
+        let notice = visibleComplete ? nil : String(localized: "Some workout data could not be loaded.")
         let title = String(localized: "Training Load")
         return ActivityDailyHistoryShare.makeTrend(title: title, metric: title, basis: String(localized: "Daily totals"),
             window: window, period: period, points: points, movingAverage: average,

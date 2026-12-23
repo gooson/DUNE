@@ -388,7 +388,7 @@ final class MetricDetailViewModel {
                 .init(title: String(localized: "Recent average"), value: trendComparison.recentAverage.map { formatter.string(from: $0) } ?? "—")
             ]
             if let delta = trendComparison.delta, delta.isFinite {
-                comparison = String(localized: "Average difference") + " · " + formatter.string(from: delta)
+                comparison = String(localized: "Average difference") + " · " + formatter.string(from: abs(delta))
             }
         } else if !showTrendComparison, let change = stats.changePercentage, change.isFinite {
             comparison = PeriodShareSnapshot.averageChangeText(change)
@@ -400,11 +400,17 @@ final class MetricDetailViewModel {
         else { displayUnit = unit }
         let sourceLabel: String? = [.weight, .bmi, .bodyFat, .leanBodyMass].contains(category)
             ? nil : String(localized: "Apple Health")
+        let notice: String?
+        if let limitedHistoryStartDate, start < limitedHistoryStartDate {
+            notice = String(localized: "Earlier health data is outside this app's access. Trends use only available data.")
+        } else if showTrendComparison, activeComparison?.isReady != true {
+            notice = String(localized: "Collecting records")
+        } else { notice = nil }
         let preset: WavePreset = category == .exercise ? .train : .today
         return PeriodShareSnapshot(title: title, rangeLabel: visibleRangeLabel, basis: summary.basis.displayName,
                                    primaryLabel: mainLabel, primaryValue: mainValue, unit: displayUnit,
                                    start: start, end: end, series: series, facts: facts, comparison: comparison,
-                                   source: sourceLabel, preset: preset)
+                                   source: sourceLabel, notice: notice, preset: preset)
     }
 
     /// Invalidates cached values that depend on scrollPosition or chartData.

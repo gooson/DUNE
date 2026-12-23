@@ -1013,11 +1013,20 @@ private struct BodyHistoryMetricDetailView: View {
         let lastDay = end.addingTimeInterval(-1)
         let range = start.formatted(date: .abbreviated, time: .omitted) + " – " +
             lastDay.formatted(date: .abbreviated, time: .omitted)
+        let values = points.map(\.value).filter(\.isFinite)
+        guard !values.isEmpty else { return nil }
+        let facts: [HeroShareSnapshot.Fact] = [
+            .init(title: String(localized: "Avg"), value: BodyHistoryNumber.formatted(value: values.reduce(0, +) / Double(values.count), metric: metric)),
+            .init(title: String(localized: "Min"), value: BodyHistoryNumber.formatted(value: values.min() ?? 0, metric: metric)),
+            .init(title: String(localized: "Max"), value: BodyHistoryNumber.formatted(value: values.max() ?? 0, metric: metric))
+        ]
+        let notice = healthKitReadFailed && metric.isShared && (source == .all || source == .healthkit)
+            ? String(localized: "Partial records") : nil
         return PeriodShareSnapshot(title: metric.label, rangeLabel: range,
             basis: String(localized: "Measurements"), primaryLabel: String(localized: "Latest Measurement"),
             primaryValue: BodyHistoryNumber.formatted(value: latest.value, metric: metric), unit: metric.unit,
-            start: start, end: end, series: series,
-            source: series.map(\.label).joined(separator: " · "), preset: .wellness, seriesAreSources: true)
+            start: start, end: end, series: series, facts: facts,
+            source: series.map(\.label).joined(separator: " · "), notice: notice, preset: .wellness, seriesAreSources: true)
     }
 
     private var periodPicker: some View {

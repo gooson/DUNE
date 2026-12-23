@@ -190,6 +190,7 @@ final class TrainingReadinessDetailViewModel {
             snap.readinessScore.map { ChartDataPoint(date: snap.date, value: $0) }
         }
         hourlyCoverageStart = now.addingTimeInterval(-48 * 3600)
+        scrollPosition = currentStart
         chartData = summarySourceData
         let values = currentSnapshots.compactMap(\.readinessScore)
         let previousValues = previousSnapshots.compactMap(\.readinessScore)
