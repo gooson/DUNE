@@ -15,6 +15,8 @@ on:
       - 'scripts/test-unit.sh'
       - 'scripts/lib/xcodebuild-resources.sh'
       - 'scripts/lib/regen-project.sh'
+      - 'scripts/lib/xcscheme-clean-filter.sh'
+      - 'scripts/tests/test-watch-scheme-normalization.py'
       - 'scripts/lib/simulator-boot.sh'
       - 'scripts/lib/verify-simulator-ready.py'
       - 'scripts/lib/watch-simulator-preflight.py'
@@ -66,6 +68,10 @@ jobs:
 
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Validate Watch scheme normalization
+        if: matrix.platform == 'watch'
+        run: python3 -B scripts/tests/test-watch-scheme-normalization.py
 
       - name: Report selected Xcode
         run: xcodebuild -version

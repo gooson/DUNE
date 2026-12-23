@@ -33,7 +33,12 @@ with tempfile.TemporaryDirectory() as directory:
         path = Path(directory) / source.name
         canonical = source.read_text()
         assert ET.fromstring(canonical).get("version") == version
+        assert ET.fromstring(canonical).find("BuildAction").get("buildArchitectures") == "Automatic"
         assert normalize(canonical, path) == canonical, f"{name}: Xcode layout changed"
+        omitted = canonical.replace('\n      buildArchitectures = "Automatic"', '')
+        assert normalize(omitted, path) == canonical, f"{name}: omitted default architecture changed"
+        explicit = canonical.replace('buildArchitectures = "Automatic"', 'buildArchitectures = "Universal"')
+        assert normalize(explicit, path) == explicit, f"{name}: explicit architecture changed"
         other_version = "1.3" if version == "1.7" else "1.7"
         alternate = canonical.replace(f'version = "{version}"', f'version = "{other_version}"')
         assert normalize(alternate, path) == canonical, f"{name}: version did not follow the test plan"
@@ -46,8 +51,8 @@ with tempfile.TemporaryDirectory() as directory:
     path = Path(directory) / source.name
     custom = source.read_text().replace('version = "1.7"', 'version = "2.1"')
     custom = custom.replace(
-        'buildImplicitDependencies = "YES">',
-        'buildImplicitDependencies = "YES"\n      buildArchitectures = "Universal"'
+        'buildArchitectures = "Automatic">',
+        'buildArchitectures = "Universal"'
         '\n      runPostActionsOnFailure = "YES">',
     )
     custom = custom.replace(
@@ -62,5 +67,13 @@ with tempfile.TemporaryDirectory() as directory:
         ' isEnabled = "YES"/>\n      </CommandLineArguments>\n   </TestAction>',
     )
     assert normalize(custom, path) == custom, "Non-default options or newer scheme version changed"
+
+    # A tracked project can be built on a machine without XcodeGen when regeneration is disabled.
+    subprocess.run(
+        ["/bin/bash", "-c", 'source "$1"; ensure_tooling_path() { :; }; '
+         'PATH=/nonexistent; PROJECT_FILE="$2"; REGENERATE=0; regen_project',
+         "test", str(NORMALIZER), directory],
+        check=True,
+    )
 
 print("Passed: 3 Watch scheme round trips, iOS preservation, and explicit options.")
