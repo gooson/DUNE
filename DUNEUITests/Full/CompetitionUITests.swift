@@ -8,10 +8,22 @@ final class CompetitionUITests: SeededUITestBaseCase {
 
     override var additionalLaunchArguments: [String] {
         let dark = name.contains("FiveKFriendsDark")
+        let language: String
+        let locale: String
+        if name.contains("testIronTotalEnglishTitle") {
+            language = "en"
+            locale = "en_US"
+        } else if name.contains("testIronTotalJapaneseTitle") {
+            language = "ja"
+            locale = "ja_JP"
+        } else {
+            language = "ko"
+            locale = "ko_KR"
+        }
         var arguments = [
             "--competition-fixture", "--ui-disable-animations", "-morningBriefingDisabled", "YES",
             "--ui-test-theme", "desertWarm", "--ui-test-style", dark ? "dark" : "light",
-            "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"
+            "-AppleLanguages", "(\(language))", "-AppleLocale", locale
         ]
         if !name.contains("testJoin") && !name.contains("testUnavailable") && !name.contains("testCancelConnection")
             && !name.contains("testCompetitionCopyDisconnected") {
@@ -202,6 +214,28 @@ final class CompetitionUITests: SeededUITestBaseCase {
         visible("score-rules")
         back(to: "event-iron-total")
         XCTAssertTrue(element("event-iron-total").isSelected)
+    }
+
+    func testIronTotalEnglishTitle() throws {
+        try XCTSkipIf(isPad, "Local score details are available on iPhone.")
+        openLeague()
+        tap("event-iron-total")
+        let event = visible("event-iron-total")
+        XCTAssertTrue(event.isSelected)
+        XCTAssertEqual(event.label, "Iron Total")
+        XCTAssertTrue(visible("score").label.contains("5,600 kg"))
+        capture("A25-iron-total-en")
+    }
+
+    func testIronTotalJapaneseTitle() throws {
+        try XCTSkipIf(isPad, "Local score details are available on iPhone.")
+        openLeague()
+        tap("event-iron-total")
+        let event = visible("event-iron-total")
+        XCTAssertTrue(event.isSelected)
+        XCTAssertEqual(event.label, "累計重量")
+        XCTAssertTrue(visible("score").label.contains("5,600 kg"))
+        capture("A25-iron-total-ja")
     }
 
     func testIronTotalWorldAndFriends() {

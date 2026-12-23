@@ -55,12 +55,13 @@ struct CompetitionModelTests {
     func partialStrengthEvidence() async throws {
         let client = Client()
         client.strength = .init(contributions: [], kilograms: 5600)
-        try client.store.save(.init(account: client.account, events: [.weeklyActivity, .ironTotal]))
+        try client.store.save(.init(account: client.account, events: [.weeklyActivity, .ironTotal], challengeEnabled: true))
         client.previewedEvents = [.ironTotal]
         let model = client.model()
         await model.restoreConnection()
         #expect(client.published[.ironTotal] == 5600)
         #expect(client.published[.weeklyActivity] == nil)
+        #expect(client.challengeSent.isEmpty)
         #expect(model.status == .evidenceUnavailable)
         client.previewedEvents = [.weeklyActivity, .ironTotal]
         client.strength = .init(contributions: [], kilograms: nil)

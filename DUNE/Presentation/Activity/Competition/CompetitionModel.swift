@@ -550,6 +550,7 @@ final class CompetitionModel {
         // Its errors must not discard the ordinary Most Recent Score results above.
         guard (try? validate(token, week)) != nil else { return }
         if publicationAvailable, challengeEnabled, enabledEvents.contains(.weeklyActivity),
+           localScores?.canPreview(.weeklyActivity) == true,
            let points = localScores?.activityPoints, (1...700).contains(points) {
             do {
                 let board = try await client.challengeBoard { try validate(token, week) }
@@ -701,7 +702,7 @@ final class CompetitionModel {
         let week = CompetitionWeek.containing(now())
         guard publicationAvailable, connection == .connected, let account, client.player?.account == account,
               challengeEnabled, enabledEvents.contains(.weeklyActivity), !isRefreshing,
-              syncedChallengeWeek == week, localScores?.week == week,
+              syncedChallengeWeek == week, localScores?.week == week, localScores?.canPreview(.weeklyActivity) == true,
               let points = localScores?.activityPoints else { return false }
         return hasChallengeReceipt(for: week, points: points)
     }

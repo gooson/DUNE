@@ -126,10 +126,11 @@ enum CompetitionScoreCalculator {
             )
         }
         let total = days.reduce(0) { $0 + ($1.points ?? 0) }
+        let observed = events.subtracting([.ironTotal])
         return CompetitionScores(
             week: week, days: days, activityPoints: total > 0 ? total : nil,
             fiveKSeconds: bestRun.map { Int(ceil($0)) }, updatedAt: now,
-            previewedEvents: includeRuns || !events.contains(.fiveK) ? events : events.subtracting([.fiveK])
+            previewedEvents: includeRuns ? observed : observed.subtracting([.fiveK])
         )
     }
 

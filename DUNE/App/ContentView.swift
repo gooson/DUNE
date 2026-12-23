@@ -750,7 +750,8 @@ struct ContentView: View {
         }
         .task(id: competitionStrengthRefreshSignal) {
             let competition = CompetitionModel.shared
-            guard scenePhase == .active, competition.hasSavedConsent, competition.canSubmit else { return }
+            guard competitionStrengthRefreshSignal > 0, scenePhase == .active,
+                  competition.hasSavedConsent, competition.canSubmit else { return }
             do { try await Task.sleep(for: .seconds(5)) } catch { return }
             Task { await competition.refreshIfParticipating() }
         }
