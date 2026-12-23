@@ -60,6 +60,7 @@ status: approved
 - **launch permission 완료 플래그는 요청 전에 영구 저장 금지**: cross-launch persisted state와 same-launch attempt state를 분리하고, system request가 정상 반환된 뒤에만 completion 저장 (#201)
 - **secondary CloudKit consumer도 `isCloudSyncEnabled` 우회 금지**: watch/vision/mac mirror reader가 별도 `ModelContainer`를 만들더라도 iOS sync opt-in 계약을 그대로 재사용 (#205)
 - **XCTest host app init에서 iCloud KVS 조회 금지**: `App.init`/container bootstrap이 `NSUbiquitousKeyValueStore` 같은 외부 sync 상태를 만지면 CI에서 test start 전 launch가 멈출 수 있으므로 `isRunningXCTest`로 우회하고 local-only bootstrap으로 시작 (#206)
+- **iOS hosted unit test는 production App 초기화 전에 분기**: root view를 비워도 App.init, 외부 서비스 등록, 상위 modifier가 실행된다. unit host는 실제 UIWindowScene만 제공하며 UI test와 일반 실행은 기존 `DUNEApp`으로 들어간다. [CI 사례](solutions/testing/2026-12-23-unit-ci-failure-hardening.md)
 
 ### UI 표시 규칙
 
