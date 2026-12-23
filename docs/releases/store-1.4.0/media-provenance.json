@@ -1,0 +1,348 @@
+{
+  "version": "1.4.0",
+  "sourceHead": "30971f56a",
+  "media": [
+    {
+      "asset": "WhatsNew/Release140/MealSearch",
+      "source": "docs/design/phone-design-map/actual/meal-nutrition-2026-12-23/runs/f07679c632d4bb8ab7d2/images/L28-meal-ko-dark-food-search-e0e5a4607f81.png",
+      "sha256": "27f975f4a1276e16dd3f17bc433bb1289dbe4365aabb8de3a5e8590b4d30622c",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "imageSha256": "dc12198e25335aa64bf63857e9cab9b8074fea5eeb67d821e9e2b360e6cc3baf",
+      "crop": "full frame",
+      "sourceRevision": "1fb194b7fec14bf6ab8f00be4891ad2c9d748b1e",
+      "screenID": "L28",
+      "device": "iPhone Duo · iOS 27.3 · folded LCD",
+      "test": "MealNutritionUITests/testKoreanDarkMealAndWellness()",
+      "locale": "ko",
+      "appearance": "dark",
+      "sourceEvidence": "docs/design/phone-design-map/actual/meal-nutrition-2026-12-23/runs/f07679c632d4bb8ab7d2/manifest.json",
+      "syntheticData": true
+    },
+    {
+      "asset": "WhatsNew/Release140/MealReview",
+      "source": "docs/design/phone-design-map/actual/meal-nutrition-2026-12-23/runs/5f66d84191931b80905c/images/L29-meal-label-correction-source-5020013b2d10.png",
+      "sha256": "9548be8de44f875ca33abd6567f122fa92395c180dda3ad7a0c210ad7ae6a2db",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "imageSha256": "1d86eb54efbafbc02a6ab24d69cabc854cb1c40a2333214ee64241d0058043bb",
+      "crop": "full frame",
+      "sourceRevision": "50fa07f990a1ca7b64c7c1baa08252925f810485",
+      "screenID": "L29",
+      "device": "iPhone 17 · iOS 27.3",
+      "test": "MealNutritionUITests/testSyntheticNutritionLabelReview()",
+      "locale": "en",
+      "appearance": "light",
+      "sourceEvidence": "docs/design/phone-design-map/actual/meal-nutrition-2026-12-23/runs/5f66d84191931b80905c/manifest.json",
+      "syntheticData": true
+    },
+    {
+      "asset": "WhatsNew/Release140/NutritionDetail",
+      "source": "docs/design/phone-design-map/actual/meal-nutrition-2026-12-23/runs/f07679c632d4bb8ab7d2/images/H25-meal-ko-dark-wellness-detail-4c537b671e07.png",
+      "sha256": "83fd07f4af222e99992c8a800a8dd2edbf9a2596d93ea845e47b1c31de348d6a",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "imageSha256": "33cf144f99a45517da7171ec4b57ef455877b5b529790b9c4a01aa037fb4d9f5",
+      "crop": "full frame",
+      "sourceRevision": "1fb194b7fec14bf6ab8f00be4891ad2c9d748b1e",
+      "screenID": "H25",
+      "device": "iPhone Duo · iOS 27.3 · folded LCD",
+      "test": "MealNutritionUITests/testKoreanDarkMealAndWellness()",
+      "locale": "ko",
+      "appearance": "dark",
+      "sourceEvidence": "docs/design/phone-design-map/actual/meal-nutrition-2026-12-23/runs/f07679c632d4bb8ab7d2/manifest.json",
+      "syntheticData": true
+    },
+    {
+      "asset": "WhatsNew/Release140/CheckInSchedule",
+      "source": "docs/design/phone-design-map/actual/briefing-checkin-2026-12-23/iphone/checkin-native-settings.png",
+      "sha256": "122f014fae35684a994baea046bd126a479ddf1f8f1bfcd9dc41ec9b9b899a6f",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "imageSha256": "9a20fc78629759bb73852796642d05fa15624e949c4906f04607ab295aed0ac1",
+      "crop": "full frame",
+      "sourceRevision": "9b1d9e1d7",
+      "screenID": "T34",
+      "device": "iPhone 18 Pro Max simulator",
+      "test": "BriefingCheckInUITests/testCheckInNavigationDesignCapture",
+      "locale": "ko_KR",
+      "appearance": "dark",
+      "sourceEvidence": "docs/design/phone-design-map/actual/briefing-checkin-2026-12-23/manifest.json",
+      "syntheticData": true
+    },
+    {
+      "asset": "WhatsNew/Release140/CheckInReflection",
+      "source": "docs/design/phone-design-map/actual/briefing-checkin-2026-12-23/iphone/checkin-native-reflection.png",
+      "sha256": "ad57cfe0b47d101e88f0306818c4d277122390e7fb35f3b7ef64de39616d8621",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "imageSha256": "c9ae181e77c1daab48af7ce2444d1eb9b7dc11f1aa2e647b592684d436ce7b85",
+      "crop": "full frame",
+      "sourceRevision": "9b1d9e1d7",
+      "screenID": "T35",
+      "device": "iPhone 18 Pro Max simulator",
+      "test": "BriefingCheckInUITests/testCheckInNavigationDesignCapture",
+      "locale": "ko_KR",
+      "appearance": "dark",
+      "sourceEvidence": "docs/design/phone-design-map/actual/briefing-checkin-2026-12-23/manifest.json",
+      "syntheticData": true
+    },
+    {
+      "asset": "WhatsNew/Release140/BriefingList",
+      "source": "docs/design/phone-design-map/actual/briefing-checkin-2026-12-23/iphone/briefing-archive-native-list.png",
+      "sha256": "36a0ddf38e666f16002854e7d41799f3d7f08c67359792692992811a8068e54d",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "imageSha256": "8ddc9137bb4f30c79b20798b93ede98efe2d014b4eb94d7a128f3e9623db5b64",
+      "crop": "full frame",
+      "sourceRevision": "855ea0b8f",
+      "screenID": "T30",
+      "device": "iPhone 18 Pro Max simulator",
+      "test": "BriefingCheckInUITests/testDesignCaptureNativeFlow",
+      "locale": "ko_KR",
+      "appearance": "dark",
+      "sourceEvidence": "docs/design/phone-design-map/actual/briefing-checkin-2026-12-23/manifest.json",
+      "syntheticData": true
+    },
+    {
+      "asset": "WhatsNew/Release140/BriefingCompare",
+      "source": "docs/design/phone-design-map/actual/briefing-checkin-2026-12-23/iphone/briefing-archive-native-compare.png",
+      "sha256": "28632c462a8df3b6cf8348fe8ba50e99f6007aee6ddb403e2d36dee420254e09",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "imageSha256": "df416d9b3895c2fffea2b08797a805939ef4fd62c589b7d9016298f919501192",
+      "crop": "full frame",
+      "sourceRevision": "855ea0b8f",
+      "screenID": "T32",
+      "device": "iPhone 18 Pro Max simulator",
+      "test": "BriefingCheckInUITests/testDesignCaptureNativeFlow",
+      "locale": "ko_KR",
+      "appearance": "dark",
+      "sourceEvidence": "docs/design/phone-design-map/actual/briefing-checkin-2026-12-23/manifest.json",
+      "syntheticData": true
+    },
+    {
+      "asset": "WhatsNew/Release140/WaterTrend",
+      "source": "docs/design/phone-design-map/actual/life-intake-trends-2026-12-23/iphone-gesture-water-trend-7-days.png",
+      "sha256": "b420d797559879e98133285b9f274f3c6367f00afe19bd87b73e9b7cd75cf81d",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "imageSha256": "f072eb39c8123cc193e147af2c835732fb11909694cd706802b3729df1307eef",
+      "crop": "full frame",
+      "sourceRevision": "2a28ca1bc",
+      "screenID": "L34",
+      "device": "iPhone 18 Pro",
+      "test": "LifeIntakeTrendsUITests/testWaterTrendPeriodsSelectedDayAndMissingDay()",
+      "locale": "en",
+      "appearance": "light",
+      "sourceEvidence": "docs/design/phone-design-map/actual/life-intake-trends-2026-12-23/manifest.json",
+      "syntheticData": true
+    },
+    {
+      "asset": "WhatsNew/Release140/CaffeineTrend",
+      "source": "docs/design/phone-design-map/actual/life-intake-trends-2026-12-23/iphone-gesture-caffeine-trend-recorded-day.png",
+      "sha256": "275825d198e25ea44067b841a1acbd2b5213979b460e81c0b7349d50ee08fb0a",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "imageSha256": "ecbfa2aa7dec7f634a033a5516fdada2b44979ac57225682c1cbe15ea5e1518a",
+      "crop": "full frame",
+      "sourceRevision": "2a28ca1bc",
+      "screenID": "L35",
+      "device": "iPhone 18 Pro",
+      "test": "LifeIntakeTrendsUITests/testCaffeineTrendPeriodsAndSelectedServing()",
+      "locale": "en",
+      "appearance": "light",
+      "sourceEvidence": "docs/design/phone-design-map/actual/life-intake-trends-2026-12-23/manifest.json",
+      "syntheticData": true
+    },
+    {
+      "asset": "WhatsNew/Release140/RepeatDrinkStart",
+      "source": "docs/design/phone-design-map/actual/life-intake-trends-2026-12-23/iphone-final-intake-balanced-cards-water.png",
+      "sha256": "dca4c74ff1b430f0a8d3ada3451cc5f79380955d76f6044aab7ca15b0643492c",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "imageSha256": "6ce4f1fb788bb989f7bdb96c16f3f95aa8539c77deca1adae03bb0592e8103bb",
+      "crop": "full frame",
+      "sourceRevision": "55cf1c9e4",
+      "screenID": "L01",
+      "device": "iPhone 18 Pro · 통합본",
+      "test": "LifeIntakeTrendsUITests/testBalancedCardsAndDurationManualEntry()",
+      "locale": "en",
+      "appearance": "light",
+      "sourceEvidence": "docs/design/phone-design-map/actual/life-intake-trends-2026-12-23/manifest.json",
+      "syntheticData": true
+    },
+    {
+      "asset": "WhatsNew/Release140/RepeatDrink",
+      "source": "docs/design/phone-design-map/actual/life-intake-trends-2026-12-23/iphone-first-coffee-repeat-history.png",
+      "sha256": "8062b6c78c8ab96f24baeef55fd70c5ee4662e70a243d4f25853d8a5046688e5",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "imageSha256": "d26857f4a215865cd188b6f75d594f869c91d48dbbbe074ec6e7274a514b1de2",
+      "crop": "full frame",
+      "sourceRevision": "3b937165e",
+      "screenID": "L15",
+      "device": "iPhone 18 Pro",
+      "test": "LifeIntakeTrendsUITests/testRepeatCoffeeKeepsServingAndIncludedWaterAndUndoRestoresReadback()",
+      "locale": "en",
+      "appearance": "light",
+      "sourceEvidence": "docs/design/phone-design-map/actual/life-intake-trends-2026-12-23/manifest.json",
+      "syntheticData": true
+    },
+    {
+      "asset": "WhatsNew/Release140/WatchRepeat",
+      "source": "docs/design/phone-design-map/actual/life-intake-trends-2026-12-23/watch46-final-intake-recent-options.png",
+      "sha256": "31f012d65d5a0f18dc4b95bace8b1a279db7ea6fe50d37a69386b1a078c0b527",
+      "pixels": [
+        416,
+        496
+      ],
+      "imageSha256": "5cc7b73961d38960dff32d68798caa995c835b9ba49d4421bc7de40a87ee7306",
+      "crop": "full frame",
+      "sourceRevision": "55cf1c9e4",
+      "screenID": "H06",
+      "device": "Watch Series 12 46mm · 최종",
+      "test": "WatchIntakeRecentUITests/testRepeatWaterLocallyAndUndo()",
+      "locale": "en",
+      "appearance": "dark",
+      "sourceEvidence": "docs/design/phone-design-map/actual/life-intake-trends-2026-12-23/manifest.json",
+      "syntheticData": true
+    },
+    {
+      "asset": "WhatsNew/Release140/HabitPinEditor",
+      "source": "docs/design/phone-design-map/actual/life-habit-pins-2026-12-23/iphone-life-design-map-habit-pins-editor.png",
+      "sha256": "47135b63458bf4a072254ad6a3743e65b43195beca92422fe5676ba06a26c11e",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "imageSha256": "a5a5bfc808b230060289494ba4e7cdc16f69b550d1ea008be54d984780b24d57",
+      "crop": "full frame",
+      "sourceRevision": "29a100697731744b19e37ccfcfda275595aab9d6",
+      "screenID": "L01",
+      "device": "iPhone 18 Pro",
+      "test": "LifeIntakeTrendsUITests/testPinnedHabitsAboveIntakeAndPinEditor()",
+      "locale": "ko",
+      "appearance": "dark",
+      "sourceEvidence": "docs/design/phone-design-map/actual/life-habit-pins-2026-12-23/manifest.json",
+      "syntheticData": true
+    },
+    {
+      "asset": "WhatsNew/Release140/HabitPinned",
+      "source": "docs/design/phone-design-map/actual/life-habit-pins-2026-12-23/iphone-life-design-map-habit-pins-multiple.png",
+      "sha256": "c4d00972e7d2d550c69a8e8714671837ef9af6f95702554d5722e83e2b1b573f",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "imageSha256": "0dc0581d8fa13e0f56b99c911d34931e12be6657d6724d4ed9d57c51698a1b21",
+      "crop": "full frame",
+      "sourceRevision": "29a100697731744b19e37ccfcfda275595aab9d6",
+      "screenID": "L01",
+      "device": "iPhone 18 Pro",
+      "test": "LifeIntakeTrendsUITests/testPinnedHabitsAboveIntakeAndPinEditor()",
+      "locale": "ko",
+      "appearance": "dark",
+      "sourceEvidence": "docs/design/phone-design-map/actual/life-habit-pins-2026-12-23/manifest.json",
+      "syntheticData": true
+    },
+    {
+      "asset": "WhatsNew/Release140/BadgeCrown",
+      "source": "docs/design/phone-design-map/actual/badge-collection-theme-2026-12-23/images/phone-crown-sakura-light-enlarged.png",
+      "sha256": "a6a2e6aeebd472f3be691d56946a7129edc9e47558116eabb34b4cad95549b8c",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "imageSha256": "51315bcf3147ec3ebd5dc3146f53a193722a1a99829f38aff570ee9990162bac",
+      "crop": "full frame",
+      "sourceRevision": "508d0058bad72ea5ee27cabb6f6acd5a021b7a21",
+      "screenID": "L26",
+      "device": "iPhone 18 Pro Max · iOS 27.3",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionThemeChanges()",
+      "locale": "en",
+      "appearance": "light",
+      "sourceEvidence": "docs/design/phone-design-map/actual/badge-collection-theme-2026-12-23/capture-index.json",
+      "syntheticData": true
+    },
+    {
+      "asset": "WhatsNew/Release140/BadgeHall",
+      "source": "docs/design/phone-design-map/actual/badge-collection-theme-2026-12-23/images/phone-hall-red-dark-enlarged.png",
+      "sha256": "9241fb1e3152dabfbf56395098a60526862e021dea6b00beadd7e178bdfbff68",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "imageSha256": "4467863ee33b70e8aaf85e46ab5c8ab5b537016f5b845e56c905305e31e177f5",
+      "crop": "full frame",
+      "sourceRevision": "508d0058bad72ea5ee27cabb6f6acd5a021b7a21",
+      "screenID": "L26",
+      "device": "iPhone 18 Pro Max · iOS 27.3",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionThemeChanges()",
+      "locale": "en",
+      "appearance": "dark",
+      "sourceEvidence": "docs/design/phone-design-map/actual/badge-collection-theme-2026-12-23/capture-index.json",
+      "syntheticData": true
+    },
+    {
+      "asset": "WhatsNew/Release140/LeagueGlobal",
+      "source": "docs/design/phone-design-map/actual/competition-ranking-recovery-2026-12-23/images/global.png",
+      "sha256": "11a66d5024a4850a4ebefce3900dc16dc859eb8285c82e687d98b8b8f8807096",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "imageSha256": "a8056d5a90f0780ee2a25e485b47a115767e33021cf6cd23433999d23b08f76b",
+      "crop": "full frame",
+      "sourceRevision": "14f394c419c59dcf10030a99344845f49c217b81",
+      "screenID": "A26",
+      "device": "iPhone 17 · iOS 27.3",
+      "test": "CompetitionUITests/testFriendsScopeFailureKeepsWorldRanking()",
+      "locale": "ko",
+      "appearance": "light",
+      "sourceEvidence": "docs/design/phone-design-map/actual/competition-ranking-recovery-2026-12-23/capture-index.json",
+      "syntheticData": true
+    },
+    {
+      "asset": "WhatsNew/Release140/LeagueFriends",
+      "source": "docs/design/phone-design-map/actual/competition-ranking-recovery-2026-12-23/images/friends.png",
+      "sha256": "4d9444ed48ff224bf73d497e353ce7a342dc827e9ebedcb668e9b328f9bd73ec",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "imageSha256": "0af3439f533a81b7ef465ac26c519e52326e21b3c4ef533bb0b3d67b99ecadce",
+      "crop": "full frame",
+      "sourceRevision": "14f394c419c59dcf10030a99344845f49c217b81",
+      "screenID": "A26",
+      "device": "iPhone 17 · iOS 27.3",
+      "test": "CompetitionUITests/testFiveKFriendsDark()",
+      "locale": "ko",
+      "appearance": "dark",
+      "sourceEvidence": "docs/design/phone-design-map/actual/competition-ranking-recovery-2026-12-23/capture-index.json",
+      "syntheticData": true
+    }
+  ]
+}
