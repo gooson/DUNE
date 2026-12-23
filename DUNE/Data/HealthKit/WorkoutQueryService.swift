@@ -106,6 +106,25 @@ struct WorkoutQueryService: WorkoutQuerying, Sendable {
         try await fetchWorkouts(start: start, end: end, includeDailyLoadDetails: false)
     }
 
+    /// All running workouts, including history older than the paged exercise list.
+    func fetchRunningWorkouts() async throws -> [WorkoutSummary] {
+        let end = Date().addingTimeInterval(1)
+        if let mockData = SimulatorAdvancedMockDataProvider.current() {
+            return mockData.workoutSummaries(start: .distantPast, end: end)
+                .filter { $0.activityType == .running }
+        }
+        guard manager.isAvailable else {
+            return try await macWorkoutHistory(start: .distantPast, end: end)
+                .filter { $0.activityType == .running }
+        }
+        try await manager.ensureNotDenied(for: HKObjectType.workoutType())
+        let descriptor = HKSampleQueryDescriptor(
+            predicates: [.workout(HKQuery.predicateForWorkouts(with: .running))],
+            sortDescriptors: [SortDescriptor(\.startDate, order: .reverse)]
+        )
+        return try await manager.execute(descriptor).map(toSummary)
+    }
+
     func fetchActivityWorkouts(start: Date, end: Date) async throws -> [WorkoutSummary] {
         try await fetchWorkouts(start: start, end: end, includeDailyLoadDetails: true)
     }

@@ -172,6 +172,17 @@ enum TestDataSeeder {
                 )
                 if stairFloorFixture { record.stairFloorEstimate = 80 }
                 context.insert(record)
+                if arguments.contains("--ui-running-history-fixture") {
+                    let local = ExerciseRecord(date: Date().addingTimeInterval(-120 * 86_400),
+                                               exerciseType: "running", duration: 1_800, distance: 5)
+                    local.id = UUID(uuidString: "A2700000-0000-4000-8000-000000000001")!
+                    context.insert(local)
+                    let duplicate = ExerciseRecord(date: Date().addingTimeInterval(-86_400),
+                                                   exerciseType: "running", duration: 2_880, distance: 10.2,
+                                                   healthKitWorkoutID: "mock-workout-running-tempo")
+                    duplicate.id = UUID(uuidString: "A2700000-0000-4000-8000-000000000002")!
+                    context.insert(duplicate)
+                }
                 do {
                     try context.save()
                 } catch {

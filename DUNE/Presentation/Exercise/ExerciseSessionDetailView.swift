@@ -54,21 +54,14 @@ struct ExerciseSessionDetailView: View {
         }
         // Keep presentation ownership stable when an inspector changes width.
         .sheet(isPresented: $isCompactHistoryPresented) {
-            if let defID = record.exerciseDefinitionID, !defID.isEmpty {
-                NavigationStack {
-                    ExerciseHistoryView(
-                        exerciseDefinitionID: defID,
-                        exerciseName: record.exerciseType,
-                        navigationName: resolvedTitle,
-                        isPresentedInSheet: true
-                    )
-                        .toolbar {
-                            ToolbarItem(placement: .confirmationAction) {
-                                Button("Done") { isCompactHistoryPresented = false }
-                                    .accessibilityIdentifier("exercise-history-close")
-                            }
+            NavigationStack {
+                historyDestination(isPresentedInSheet: true)
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button("Done") { isCompactHistoryPresented = false }
+                                .accessibilityIdentifier("exercise-history-close")
                         }
-                }
+                    }
             }
         }
     }
@@ -150,6 +143,7 @@ struct ExerciseSessionDetailView: View {
                 viewHistoryLink
             }
             .padding(.horizontal, DS.Spacing.lg)
+            .padding(.bottom, DS.Spacing.xxl)
             .frame(width: width, alignment: .leading)
         }
         .frame(width: width, alignment: .leading)
@@ -451,37 +445,33 @@ struct ExerciseSessionDetailView: View {
 
     @ViewBuilder
     private var viewHistoryLink: some View {
-        if showHistoryLink, let defID = record.exerciseDefinitionID, !defID.isEmpty {
+        if showHistoryLink && (resolvedActivityType == .running || record.exerciseDefinitionID?.isEmpty == false) {
             if presentsHistoryFromInspector && horizontalSizeClass == .compact {
-                Button { isCompactHistoryPresented = true } label: { historyLinkLabel }
+                Button { isCompactHistoryPresented = true } label: { AllSessionsLinkLabel() }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("exercise-session-view-history")
-
             } else {
                 NavigationLink {
-                    ExerciseHistoryView(
-                        exerciseDefinitionID: defID,
-                        exerciseName: record.exerciseType,
-                        navigationName: resolvedTitle
-                    )
-                } label: { historyLinkLabel }
+                    historyDestination()
+                } label: { AllSessionsLinkLabel() }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("exercise-session-view-history")
             }
         }
     }
 
-    private var historyLinkLabel: some View {
-        HStack {
-            Label("View All Sessions", systemImage: "clock.arrow.circlepath")
-                .font(.subheadline)
-            Spacer()
-            Image(systemName: "chevron.right")
-                .font(.caption)
-                .foregroundStyle(.tertiary)
+    @ViewBuilder
+    private func historyDestination(isPresentedInSheet: Bool = false) -> some View {
+        if resolvedActivityType == .running {
+            RunningHistoryView()
+        } else if let defID = record.exerciseDefinitionID, !defID.isEmpty {
+            ExerciseHistoryView(
+                exerciseDefinitionID: defID,
+                exerciseName: record.exerciseType,
+                navigationName: resolvedTitle,
+                isPresentedInSheet: isPresentedInSheet
+            )
         }
-        .padding(DS.Spacing.md)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.sm))
     }
 
     // MARK: - Data Loading
