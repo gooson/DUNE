@@ -404,6 +404,44 @@ final class WatchPostureMonitor {
 
     // MARK: - Scheduled Stretch Notifications
 
+    static func stretchNotificationContent(
+        thresholdMinutes: Int,
+        interval: Int,
+        deliveryDate: Date,
+        calendar: Calendar = .current
+    ) -> UNMutableNotificationContent {
+        let content = UNMutableNotificationContent()
+        if interval == 1 {
+            content.title = AdaptiveNotificationCopy.choose(
+                String(localized: "🌿 A moment to move"),
+                alternatives: [
+                    String(localized: "Take a movement break"),
+                    String(localized: "Time to stretch!")
+                ],
+                on: deliveryDate,
+                calendar: calendar
+            )
+            // The configured interval is known at scheduling time. Motion at delivery is not.
+            content.body = String(localized: "Your \(thresholdMinutes) min stretch reminder is due.")
+        } else if interval == 2 {
+            let copy = AdaptiveNotificationCopy.choose(
+                (String(localized: "A little movement"), String(localized: "If you're still seated, take a short walk.")),
+                alternatives: [
+                    (String(localized: "🌿 A short pause"), String(localized: "If you can, get up and move for a moment."))
+                ],
+                on: deliveryDate,
+                calendar: calendar
+            )
+            content.title = copy.0
+            content.body = copy.1
+        } else {
+            content.title = String(localized: "Relax your shoulders")
+            content.body = String(localized: "Take a moment to stand and stretch.")
+        }
+        content.sound = .default
+        return content
+    }
+
     /// Schedules future stretch-reminder notifications at 1x, 2x, 3x threshold intervals.
     /// Uses `UNTimeIntervalNotificationTrigger` so the OS delivers even when the app is suspended.
     /// Skips individual notifications whose delivery time falls in the night window (22:00–06:00).
@@ -433,10 +471,12 @@ final class WatchPostureMonitor {
                 continue
             }
 
-            let content = UNMutableNotificationContent()
-            content.title = String(localized: "Time to stretch!")
-            content.body = String(localized: "You've been sitting for a while. Take a moment to stand and stretch.")
-            content.sound = .default
+            let content = Self.stretchNotificationContent(
+                thresholdMinutes: sedentaryThresholdMinutes,
+                interval: index + 1,
+                deliveryDate: deliveryDate,
+                calendar: calendar
+            )
 
             let trigger = UNTimeIntervalNotificationTrigger(timeInterval: delay, repeats: false)
 

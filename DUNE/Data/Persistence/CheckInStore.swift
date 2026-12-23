@@ -113,16 +113,21 @@ final class CheckInStore {
         next.records[key] = CheckInRecord(dayKey: key, status: status,
                                          answer: status == .completed ? answer : nil, savedAt: now)
         try commit(next)
+        if schedule.enabled, calendar.isDate(day, inSameDayAs: now) {
+            enqueueRefresh(requestPermission: false)
+        }
     }
 
     func refreshSchedule(requestPermission: Bool = false) async {
         guard !readUnavailable else { return }
+        await enqueueRefresh(requestPermission: requestPermission).value
+    }
+
+    @discardableResult
+    private func enqueueRefresh(requestPermission: Bool) -> Task<Void, Never> {
         refreshRequested = true
         permissionRequested = permissionRequested || requestPermission
-        if let refreshTask {
-            await refreshTask.value
-            return
-        }
+        if let refreshTask { return refreshTask }
 
         let task = Task { @MainActor in
             while refreshRequested {
@@ -130,7 +135,10 @@ final class CheckInStore {
                 let request = permissionRequested
                 permissionRequested = false
                 let current = schedule
-                let result = await scheduler.refresh(current, requestPermission: request)
+                let today = Date.now
+                let result = await scheduler.refresh(
+                    current, requestPermission: request, recordedDay: record(on: today) == nil ? nil : today
+                )
                 let denied = await scheduler.authorizationDenied()
                 if current == schedule && !refreshRequested {
                     notificationStatus = result
@@ -140,7 +148,7 @@ final class CheckInStore {
             refreshTask = nil
         }
         refreshTask = task
-        await task.value
+        return task
     }
 
     func statusSummary(on day: Date = .now) -> String {

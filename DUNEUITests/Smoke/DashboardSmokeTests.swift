@@ -201,7 +201,7 @@ final class DashboardSmokeTests: UITestBaseCase {
         news.tap()
         XCTAssertTrue(news.isSelected, "News should become the selected filter")
         let release = app.buttons[AXID.notificationsNewsRelease].firstMatch
-        let releaseTitle = app.staticTexts["What's New"].firstMatch
+        let releaseTitle = app.staticTexts["notifications-news-title"].firstMatch
         let releaseIntro = app.staticTexts["notifications-news-intro"].firstMatch
         XCTAssertTrue(release.waitForExistence(timeout: 5))
         XCTAssertTrue(releaseTitle.waitForExistence(timeout: 5) && releaseIntro.waitForExistence(timeout: 5))

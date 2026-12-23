@@ -53,14 +53,54 @@ final class NotificationInboxManager: @unchecked Sendable {
         store.unreadCount()
     }
 
-    /// Synchronizes the system app-icon badge with the current unread count
-    /// and removes delivered notifications when the inbox is fully read.
+    /// The app may become active before the delivered list has been reconciled.
+    /// Do not clear the system list here or we could lose an unopened digest.
     func syncBadge() {
-        let unreadCount = store.unreadCount()
-        badgeUpdater(unreadCount)
-        if unreadCount == 0 {
-            UNUserNotificationCenter.current().removeAllDeliveredNotifications()
+        badgeUpdater(store.unreadCount())
+    }
+
+    @MainActor
+    func reconcileDeliveredDigests() async {
+        let center = UNUserNotificationCenter.current()
+        let delivered = await center.deliveredNotifications()
+        for notification in delivered where DailyDigestScheduler.owns(notification.request.identifier) {
+            _ = payloadForDelivery(notification)
         }
+        if store.unreadCount() == 0, !delivered.isEmpty {
+            // An alert arriving while the snapshot was being fetched is not part of this cleanup.
+            center.removeDeliveredNotifications(withIdentifiers: delivered.map { $0.request.identifier })
+        }
+    }
+
+    func payloadForDelivery(_ notification: UNNotification) -> NotificationResponsePayload {
+        let request = notification.request
+        return retainDeliveredDigest(
+            requestIdentifier: request.identifier,
+            payload: NotificationResponsePayload(userInfo: request.content.userInfo, title: request.content.title,
+                                                 body: request.content.body, date: notification.date)
+        )
+    }
+
+    func retainDeliveredDigest(
+        requestIdentifier: String, payload: NotificationResponsePayload
+    ) -> NotificationResponsePayload {
+        guard DailyDigestScheduler.owns(requestIdentifier), payload.itemID == nil,
+              payload.insightType == HealthInsight.InsightType.dailyDigest.rawValue,
+              let date = payload.date, (0...32_503_680_000).contains(date.timeIntervalSince1970),
+              let title = payload.title, let body = payload.body else { return payload }
+        // Repeating requests reuse their identifier. The actual delivery instant
+        // distinguishes occurrences and remains stable after time zone changes.
+        let id = "\(requestIdentifier).delivered.\(Int64(date.timeIntervalSince1970))"
+        let item = NotificationInboxItem(
+            id: id, insightType: .dailyDigest, title: title, body: body, createdAt: date,
+            isRead: false, openedAt: nil, route: .dailyDigest, source: .localNotification,
+            previewMetric: payload.previewMetric
+        )
+        if store.insertDeliveredDigest(item) {
+            postInboxDidChange()
+        }
+        // Deleted items still route on tap without recreating history.
+        return payload.referencingInboxItem(id)
     }
 
     @discardableResult
@@ -166,7 +206,8 @@ final class NotificationInboxManager: @unchecked Sendable {
                 severity: .informational,
                 date: fallbackDate,
                 route: route,
-                celebration: CelebrationSnapshot.decode(userInfo: userInfo)
+                celebration: CelebrationSnapshot.decode(userInfo: userInfo),
+                previewMetric: NotificationPreviewMetric.decode(userInfo)
             )
             let item = recordSentInsight(insight)
             _ = open(itemID: item.id)
@@ -195,6 +236,9 @@ final class NotificationInboxManager: @unchecked Sendable {
         ]
         if let data = item.celebration?.encoded() {
             userInfo[CelebrationSnapshot.userInfoKey] = data.base64EncodedString()
+        }
+        if let metric = item.previewMetric?.encoded() {
+            userInfo[NotificationPreviewMetric.userInfoKey] = metric
         }
         guard let route = item.route else { return userInfo }
 

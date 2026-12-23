@@ -50,19 +50,45 @@ final class DailyGoalNotificationCoordinator: Sendable {
 
         let hasSteps = claimed.contains(.stepGoal)
         let hasWater = claimed.contains(.waterGoal)
+        let calendar = throttle.calendar
         let title: String
-        if hasSteps && hasWater { title = String(localized: "Daily Goals Reached") }
-        else if hasSteps { title = String(localized: "Step Goal Reached") }
-        else { title = String(localized: "Water Goal Reached") }
+        if hasSteps && hasWater {
+            let bothExceeded = stepMetric.map { $0.value > ($0.reference ?? $0.value) } == true
+                && water.map { $0.value > $0.goal } == true
+            title = AdaptiveNotificationCopy.choose(
+                bothExceeded ? String(localized: "✨ Both daily goals exceeded") : String(localized: "✨ Two daily goals complete"),
+                alternatives: [String(localized: "Steps and water goals reached")],
+                on: now, calendar: calendar
+            )
+        } else if hasSteps, let stepMetric, let goal = stepMetric.reference {
+            title = EvaluateHealthInsightUseCase.stepGoalTitle(total: stepMetric.value, goal: goal, now: now)
+        } else {
+            let exceeded = water.map { $0.value > $0.goal } == true
+            title = AdaptiveNotificationCopy.choose(
+                exceeded ? String(localized: "💧 Beyond your water goal") : String(localized: "💧 Today's water goal is complete"),
+                alternatives: [String(localized: "Your water goal is checked off")],
+                on: now, calendar: calendar
+            )
+        }
 
         var details: [String] = []
         var metrics: [CelebrationSnapshot.Metric] = []
         if hasSteps, let stepMetric, let goal = stepMetric.reference {
-            details.append(String(localized: "\(Int(stepMetric.value)) of \(Int(goal)) steps"))
+            let total = Int(stepMetric.value)
+            let target = Int(goal)
+            details.append(AdaptiveNotificationCopy.choose(
+                String(localized: "\(total) of \(target) steps"),
+                alternatives: [String(localized: "\(total) steps · goal \(target)")],
+                on: now, calendar: calendar
+            ))
             metrics.append(stepMetric)
         }
         if hasWater, let water {
-            details.append(String(localized: "\(water.value) mL of \(water.goal) mL"))
+            details.append(AdaptiveNotificationCopy.choose(
+                String(localized: "\(water.value) mL of \(water.goal) mL"),
+                alternatives: [String(localized: "\(water.value) mL water · goal \(water.goal) mL")],
+                on: now, calendar: calendar
+            ))
             metrics.append(.init(label: String(localized: "Hydration"), value: Double(water.value),
                                  unit: .milliliters, reference: Double(water.goal), referenceKind: .goal))
         }

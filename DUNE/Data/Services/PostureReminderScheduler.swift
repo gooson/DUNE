@@ -44,9 +44,11 @@ final class PostureReminderScheduler {
         triggerComponents.hour = Constants.defaultHour
         triggerComponents.minute = Constants.defaultMinute
 
+        let trigger = UNCalendarNotificationTrigger(dateMatching: triggerComponents, repeats: true)
+        let copy = Self.reminderCopy(on: trigger.nextTriggerDate() ?? .now)
         let content = UNMutableNotificationContent()
-        content.title = String(localized: "Time for a posture check-up")
-        content.body = String(localized: "Regular posture assessments help you track improvements and catch issues early.")
+        content.title = copy.title
+        content.body = copy.body
         content.sound = .default
         content.userInfo = NotificationResponsePayload(
             routeKind: NotificationRoute.postureAssessment.destination.rawValue,
@@ -56,7 +58,7 @@ final class PostureReminderScheduler {
         let request = UNNotificationRequest(
             identifier: Constants.notificationIdentifier,
             content: content,
-            trigger: UNCalendarNotificationTrigger(dateMatching: triggerComponents, repeats: true)
+            trigger: trigger
         )
 
         removePendingReminder()
@@ -71,6 +73,17 @@ final class PostureReminderScheduler {
 
     func removePendingReminder() {
         notificationScheduler.removePendingReminder(identifier: Constants.notificationIdentifier)
+    }
+
+    static func reminderCopy(on date: Date) -> (title: String, body: String) {
+        AdaptiveNotificationCopy.choose(
+            (String(localized: "🌿 A Sunday posture check"), String(localized: "How does your posture look today?")),
+            alternatives: [
+                (String(localized: "📷 A snapshot of your posture"), String(localized: "Save today's assessment to compare it later.")),
+                (String(localized: "Your weekly posture check"), String(localized: "Take a photo to record your posture."))
+            ],
+            on: date, cadence: .week
+        )
     }
 }
 #endif

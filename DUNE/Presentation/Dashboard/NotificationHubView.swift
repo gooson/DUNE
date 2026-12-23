@@ -479,6 +479,7 @@ struct NotificationHubView: View {
     private var releaseSection: some View {
         Section {
             if let release {
+                let feature = release.release.features.first(where: \.isFeatured) ?? release.release.features.first
                 NavigationLink {
                     WhatsNewView(release: release.release, mode: .manual) {
                         whatsNewStore.markOpened(version: release.release.version, build: release.build)
@@ -494,11 +495,30 @@ struct NotificationHubView: View {
                                     .background(DS.Color.warmGlow.opacity(0.12), in: RoundedRectangle(cornerRadius: DS.Radius.md))
                                     .accessibilityHidden(true)
                                 VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                                    Text("What's New")
-                                        .font(.headline.weight(.semibold))
+                                    if let feature {
+                                        Text(feature.title)
+                                            .font(.headline.weight(.semibold))
+                                            .accessibilityIdentifier("notifications-news-title")
+                                    } else {
+                                        Text("What's New")
+                                            .font(.headline.weight(.semibold))
+                                            .accessibilityIdentifier("notifications-news-title")
+                                    }
                                     Text(verbatim: release.release.version)
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
+                                }
+                                Spacer(minLength: 0)
+                                if !dynamicTypeSize.isAccessibilitySize,
+                                   let feature,
+                                   let image = WhatsNewArtwork.thumbnail(for: feature)
+                                      ?? feature.screenshotAsset.flatMap({ WhatsNewArtwork.image(named: $0) }) {
+                                    Image(uiImage: image)
+                                        .resizable()
+                                        .scaledToFit()
+                                        .frame(width: 62, height: 62)
+                                        .clipShape(.rect(cornerRadius: DS.Radius.md))
+                                        .accessibilityHidden(true)
                                 }
                             }
                             Text(release.release.intro)
@@ -564,6 +584,7 @@ struct NotificationHubView: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityElement(children: .contain)
                 .accessibilityIdentifier(notificationRowAccessibilityIdentifier(for: item))
                 .swipeActions(edge: .leading, allowsFullSwipe: true) {
                     Button(item.isRead ? "Unread" : "Read") {
@@ -674,7 +695,7 @@ struct NotificationHubView: View {
                     .accessibilityHidden(true)
 
                     VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                        if dynamicTypeSize.isAccessibilitySize {
+                        if dynamicTypeSize.isAccessibilitySize || NotificationPreviewContent.resolve(for: item) != nil {
                             Text(item.title)
                                 .font(.headline.weight(.semibold))
                                 .foregroundStyle(.primary)
@@ -700,6 +721,9 @@ struct NotificationHubView: View {
                                 .foregroundStyle(.primary)
                         }
                     }
+                    if !dynamicTypeSize.isAccessibilitySize {
+                        notificationPreview(for: item)
+                    }
                 }
 
                 Text(item.body)
@@ -707,9 +731,14 @@ struct NotificationHubView: View {
                     .foregroundStyle(.secondary)
                     .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
 
-                Label(hint.title, systemImage: hint.symbol)
-                    .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                if dynamicTypeSize.isAccessibilitySize {
+                    notificationPreview(for: item)
+                }
+                if hint.title != item.title {
+                    Label(hint.title, systemImage: hint.symbol)
+                        .font(.caption2)
+                        .foregroundStyle(.tertiary)
+                }
             }
         }
         .overlay {
@@ -734,6 +763,43 @@ struct NotificationHubView: View {
         DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
             withAnimation(DS.Animation.standard) {
                 _ = animatedIDs.insert(itemID)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func notificationPreview(for item: NotificationInboxItem) -> some View {
+        if let preview = NotificationPreviewContent.resolve(for: item) {
+            switch preview {
+            case .badge(let artwork):
+                WorkoutBadgeMedalArtwork(artwork: artwork, isUnlocked: true, diameter: 64)
+                    .padding(DS.Spacing.xs)
+                    .background(DS.Color.warmGlow.opacity(0.10), in: .rect(cornerRadius: DS.Radius.md))
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text(verbatim: item.title))
+                    .accessibilityIdentifier("notification-preview-badge")
+            case .metric(let metric):
+                VStack(spacing: DS.Spacing.xxs) {
+                    Text(metric.value)
+                        .font(.subheadline.weight(.bold))
+                        .monospacedDigit()
+                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                        .minimumScaleFactor(dynamicTypeSize.isAccessibilitySize ? 1 : 0.55)
+                    Text(metric.label)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
+                        .minimumScaleFactor(dynamicTypeSize.isAccessibilitySize ? 1 : 0.8)
+                }
+                .multilineTextAlignment(.center)
+                .padding(DS.Spacing.xs)
+                .frame(width: dynamicTypeSize.isAccessibilitySize ? nil : 64, height: dynamicTypeSize.isAccessibilitySize ? nil : 64)
+                .frame(maxWidth: dynamicTypeSize.isAccessibilitySize ? .infinity : nil)
+                .foregroundStyle(.primary)
+                .background(iconTint(for: item.insightType).opacity(0.12), in: .rect(cornerRadius: DS.Radius.md))
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(verbatim: "\(metric.value) \(metric.label)"))
+                .accessibilityIdentifier("notification-preview-metric")
             }
         }
     }

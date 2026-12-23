@@ -8,6 +8,8 @@ final class NotificationInboxStore: @unchecked Sendable {
 
     private enum Keys {
         static let inbox = (Bundle.main.bundleIdentifier ?? "com.dailve") + ".notificationInbox.items"
+        static let deletedDigests = inbox + ".deletedDigests"
+        static let clearedAt = inbox + ".clearedAt"
     }
 
     private let defaults: UserDefaults
@@ -15,6 +17,8 @@ final class NotificationInboxStore: @unchecked Sendable {
     private let encoder = JSONEncoder()
     private let persistenceQueue: DispatchQueue
     private var cachedItems: [NotificationInboxItem]
+    private var deletedDigests: [String]
+    private var clearedAt: Date
 
     init(
         defaults: UserDefaults = .standard,
@@ -24,6 +28,8 @@ final class NotificationInboxStore: @unchecked Sendable {
         self.defaults = defaults
         self.queue = queue
         self.persistenceQueue = persistenceQueue
+        deletedDigests = defaults.stringArray(forKey: Keys.deletedDigests) ?? []
+        clearedAt = defaults.object(forKey: Keys.clearedAt) as? Date ?? .distantPast
         if let data = defaults.data(forKey: Keys.inbox),
            let items = try? JSONDecoder().decode([NotificationInboxItem].self, from: data) {
             cachedItems = items
@@ -61,7 +67,8 @@ final class NotificationInboxStore: @unchecked Sendable {
                 openedAt: nil,
                 route: insight.route,
                 source: source,
-                celebration: insight.celebration
+                celebration: insight.celebration,
+                previewMetric: insight.previewMetric
             )
             items.append(item)
             saveItemsLocked(items)
@@ -72,6 +79,18 @@ final class NotificationInboxStore: @unchecked Sendable {
     func item(withID id: String) -> NotificationInboxItem? {
         queue.sync {
             loadItemsLocked().first { $0.id == id }
+        }
+    }
+
+    /// Foreground delivery, startup reconciliation and a tap may race. Preserve the
+    /// first delivered snapshot as well as the user's subsequent read/delete actions.
+    func insertDeliveredDigest(_ item: NotificationInboxItem) -> Bool {
+        queue.sync {
+            guard item.insightType == .dailyDigest, item.createdAt > clearedAt,
+                  !deletedDigests.contains(item.id),
+                  !cachedItems.contains(where: { $0.id == item.id }) else { return false }
+            saveItemsLocked(cachedItems + [item])
+            return true
         }
     }
 
@@ -124,6 +143,14 @@ final class NotificationInboxStore: @unchecked Sendable {
             var items = loadItemsLocked()
             guard let index = items.firstIndex(where: { $0.id == id }) else { return nil }
             let removed = items.remove(at: index)
+            if removed.insightType == .dailyDigest {
+                // Keep only identifiers, never deleted titles, health values or images.
+                deletedDigests = Array((deletedDigests + [id]).suffix(128))
+                let deleted = deletedDigests
+                persistenceQueue.async { [self] in
+                    defaults.set(deleted, forKey: Keys.deletedDigests)
+                }
+            }
             saveItemsLocked(items)
             return removed
         }
@@ -131,10 +158,13 @@ final class NotificationInboxStore: @unchecked Sendable {
 
     func deleteAll() {
         queue.sync {
-            let items = loadItemsLocked()
-            guard !items.isEmpty else { return }
+            let now = Date()
+            clearedAt = now
+            deletedDigests = []
             cachedItems = []
             persistenceQueue.async { [self] in
+                defaults.set(now, forKey: Keys.clearedAt)
+                defaults.removeObject(forKey: Keys.deletedDigests)
                 defaults.removeObject(forKey: Keys.inbox)
             }
         }

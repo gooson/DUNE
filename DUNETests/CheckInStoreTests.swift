@@ -146,6 +146,70 @@ struct CheckInStoreTests {
         #expect(store.notificationsDenied)
     }
 
+    @Test("Saving a completed or skipped check-in suppresses a pending same-day alert",
+          arguments: [CheckInRecord.Status.completed, .skipped])
+    func suppressesRecordedDay(status: CheckInRecord.Status) async throws {
+        let url = testFile()
+        defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
+        let notifications = CheckInTestNotificationCenter()
+        let store = CheckInStore(url: url, notifications: notifications)
+        try store.save(CheckInSchedule(enabled: true, hour: 23, minute: 59))
+        await store.refreshSchedule()
+        try store.saveRecord(on: .now, status: status, answer: nil)
+        await store.refreshSchedule()
+        guard case .scheduled(let next) = store.notificationStatus else {
+            Issue.record("Expected a verified future check-in")
+            return
+        }
+        #expect(!Calendar.current.isDateInToday(next))
+        for request in notifications.requests {
+            let trigger = try #require(request.trigger as? UNCalendarNotificationTrigger)
+            let date = try #require(trigger.nextTriggerDate())
+            #expect(!Calendar.current.isDateInToday(date))
+        }
+    }
+
+    @Test("Only the recorded occurrence is skipped and refresh restores one repeating request",
+          arguments: [CheckInSchedule.Repetition.daily, .weekly])
+    func rollingSchedule(repetition: CheckInSchedule.Repetition) async throws {
+        let notifications = CheckInTestNotificationCenter()
+        let scheduler = CheckInNotificationScheduler(notifications: notifications)
+        let schedule = CheckInSchedule(enabled: true, repetition: repetition, weekday: 4, hour: 18, minute: 30)
+        guard case .scheduled(let first) = await scheduler.refresh(schedule, requestPermission: false) else {
+            Issue.record("Missing original repeating request")
+            return
+        }
+        let skipped = await scheduler.refresh(schedule, requestPermission: false, recordedDay: first)
+        let next = try #require(schedule.expectedNextDate(after: first))
+        #expect(skipped == .scheduled(next))
+        let originals = notifications.requests.map { $0.content.title }
+        #expect(originals.count == 7)
+        #expect(Set(originals).count > 1)
+        #expect(notifications.requests.allSatisfy { $0.trigger?.repeats == false })
+        #expect(Set(notifications.requests.map(\.identifier)).count == originals.count)
+        #expect(await scheduler.refresh(schedule, requestPermission: false, recordedDay: first) == skipped)
+        #expect(notifications.requests.map { $0.content.title } == originals)
+
+        _ = await scheduler.refresh(schedule, requestPermission: false)
+        #expect(notifications.requests.count == 1)
+        #expect(notifications.requests.first?.trigger?.repeats == true)
+    }
+
+    @Test("One-off check-ins respect shared pending capacity and all are cancelled when denied")
+    func pendingCapacity() async throws {
+        let notifications = CheckInTestNotificationCenter()
+        let scheduler = CheckInNotificationScheduler(notifications: notifications)
+        let schedule = CheckInSchedule(enabled: true)
+        let first = try #require(schedule.expectedNextDate())
+        let others = (0..<62).map { UNNotificationRequest(identifier: "other.\($0)", content: UNMutableNotificationContent(), trigger: nil) }
+        notifications.requests = others
+        _ = await scheduler.refresh(schedule, requestPermission: false, recordedDay: first)
+        #expect(notifications.requests.count == 64)
+        notifications.authorization = .denied
+        #expect(await scheduler.refresh(schedule, requestPermission: false) == .denied)
+        #expect(notifications.requests.map(\.identifier) == others.map(\.identifier))
+    }
+
     @Test("Denied authorization and failed pending readback never claim an alert is scheduled")
     func deniedOrUnverified() async {
         let notifications = CheckInTestNotificationCenter(authorization: .denied)

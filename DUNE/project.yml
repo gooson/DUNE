@@ -173,6 +173,8 @@ targets:
         group: Shared
       - path: ../Shared/CelebrationSnapshot.swift
         group: Shared
+      - path: ../Shared/AdaptiveNotificationCopy.swift
+        group: Shared
       - path: ../Shared/SeasonalMissionWatchSnapshot.swift
         group: Shared
       - path: ../Shared/WatchCompetitionSnapshot.swift
@@ -304,6 +306,8 @@ targets:
       - path: ../Shared/WatchWorkoutSnapshot.swift
         group: Shared
       - path: ../Shared/CelebrationSnapshot.swift
+        group: Shared
+      - path: ../Shared/AdaptiveNotificationCopy.swift
         group: Shared
       - path: ../Shared/SeasonalMissionWatchSnapshot.swift
         group: Shared
@@ -518,6 +522,8 @@ targets:
       - path: ../Shared/WidgetSurfaceAccessibility.swift
         group: Shared
       - path: ../Shared/CelebrationSnapshot.swift
+        group: Shared
+      - path: ../Shared/AdaptiveNotificationCopy.swift
         group: Shared
       - path: ../DUNEVision
       - path: App/AppLogger.swift

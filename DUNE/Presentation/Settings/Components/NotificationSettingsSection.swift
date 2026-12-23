@@ -25,6 +25,7 @@ struct NotificationSettingsSection: View {
     private var appleWatchBedtimeReminderLeadTime: BedtimeReminderLeadTime = BedtimeReminderLeadTime.watchDefaultValue
     @AppStorage(PostureReminderScheduler.settingsKey) private var isPostureReminderEnabled = false
     @AppStorage(DailyDigestScheduler.settingsKey) private var isDailyDigestEnabled = true
+    @AppStorage(DailyDigestScheduler.showsValuesKey) private var showsDailyDigestValues = false
 
     /// Grouped insight types for display.
     private static let healthTypes: [HealthInsight.InsightType] = [
@@ -65,6 +66,9 @@ struct NotificationSettingsSection: View {
             reschedulePostureReminder()
         }
         .onChange(of: isDailyDigestEnabled) { _, _ in
+            rescheduleDailyDigest()
+        }
+        .onChange(of: showsDailyDigestValues) { _, _ in
             rescheduleDailyDigest()
         }
     }
@@ -110,6 +114,16 @@ struct NotificationSettingsSection: View {
                   systemImage: HealthInsight.InsightType.dailyDigest.settingsIcon)
         }
         .accessibilityIdentifier("settings-row-daily-digest")
+        Toggle(isOn: $showsDailyDigestValues) {
+            VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                Label("Show Daily Digest Values", systemImage: "eye")
+                Text("Include recorded values and a summary image in notifications.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityIdentifier("settings-row-daily-digest-values")
+        .disabled(!isDailyDigestEnabled)
     }
 
     private var bedtimeReminderSection: some View {

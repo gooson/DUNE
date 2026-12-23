@@ -339,11 +339,7 @@ struct NightlyBedtimePlanView: View {
                     reminderStatus = permission == .denied ? .permissionDenied : .permissionRequired
                     return
                 }
-                switch await reminder.schedule(
-                    plan: attemptedPlan,
-                    title: String(localized: "Prepare for bed"),
-                    body: String(localized: "Your bedtime plan starts soon.")
-                ) {
+                switch await reminder.schedule(plan: attemptedPlan) {
                 case .scheduled(let date):
                     reminderStatus = .pending(date)
                 case .permissionRequired:

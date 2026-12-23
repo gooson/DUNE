@@ -87,16 +87,21 @@ private enum BedtimeReminderSupport {
         from referenceDate: Date,
         calendar: Calendar
     ) -> Date? {
-        let startOfDay = calendar.startOfDay(for: referenceDate)
-        guard let todayTrigger = calendar.date(byAdding: .minute, value: triggerMinutes, to: startOfDay) else {
-            return nil
-        }
+        calendar.nextDate(
+            after: referenceDate,
+            matching: DateComponents(hour: triggerMinutes / 60, minute: triggerMinutes % 60),
+            matchingPolicy: .nextTime
+        )
+    }
 
-        if todayTrigger > referenceDate {
-            return todayTrigger
-        }
-
-        return calendar.date(byAdding: .day, value: 1, to: todayTrigger)
+    static func leadDescription(
+        _ leadTime: BedtimeReminderLeadTime, from trigger: Date, bedtime: DateComponents, calendar: Calendar
+    ) -> String? {
+        // Don't quote a countdown across a clock change that alters the elapsed interval.
+        let target = trigger.addingTimeInterval(TimeInterval(leadTime.minutes * 60))
+        guard calendar.component(.hour, from: target) == bedtime.hour,
+              calendar.component(.minute, from: target) == bedtime.minute else { return nil }
+        return Duration.seconds(leadTime.minutes * 60).formatted(.units(allowed: [.hours, .minutes], width: .wide))
     }
 }
 
@@ -187,8 +192,20 @@ final class BedtimeReminderScheduler {
         )
 
         let content = UNMutableNotificationContent()
-        content.title = String(localized: "Start winding down now for better recovery tomorrow.")
-        content.body = String(localized: "Heading to bed around your usual time can improve sleep quality, recovery, and workout consistency.")
+        content.title = AdaptiveNotificationCopy.choose(
+            String(localized: "🌙 Time to wind down"),
+            alternatives: [String(localized: "🌙 A pause before bed"), String(localized: "🌙 Your bedtime routine")],
+            on: triggerDate, calendar: calendar
+        )
+        if let lead = BedtimeReminderSupport.leadDescription(leadTime, from: triggerDate, bedtime: bedtime, calendar: calendar) {
+            content.body = AdaptiveNotificationCopy.choose(
+                String(localized: "Your usual bedtime is about \(lead) away."),
+                alternatives: [String(localized: "About \(lead) until you usually go to sleep.")],
+                on: triggerDate, calendar: calendar
+            )
+        } else {
+            content.body = String(localized: "Take a moment to relax before sleep.")
+        }
         content.sound = .default
         content.userInfo = NotificationResponsePayload(
             routeKind: NotificationRoute.sleepDetail.destination.rawValue,
@@ -343,8 +360,20 @@ final class AppleWatchBedtimeReminderScheduler: WatchBedtimeReminderRechecking {
         )
 
         let content = UNMutableNotificationContent()
-        content.title = String(localized: "Check your Apple Watch before bed.")
-        content.body = String(localized: "To track sleep, make sure your Apple Watch is on your wrist.")
+        content.title = AdaptiveNotificationCopy.choose(
+            String(localized: "⌚ Is your Apple Watch ready for bed?"),
+            alternatives: [String(localized: "⌚ Apple Watch sleep tracking"), String(localized: "⌚ A quick Apple Watch check")],
+            on: triggerDate, calendar: calendar
+        )
+        if let lead = BedtimeReminderSupport.leadDescription(leadTime, from: triggerDate, bedtime: bedtime, calendar: calendar) {
+            content.body = AdaptiveNotificationCopy.choose(
+                String(localized: "About \(lead) until your usual bedtime. Check that your watch is on your wrist."),
+                alternatives: [String(localized: "Your usual bedtime is about \(lead) away. Wear your watch to track sleep.")],
+                on: triggerDate, calendar: calendar
+            )
+        } else {
+            content.body = String(localized: "To track sleep, make sure your Apple Watch is on your wrist.")
+        }
         content.sound = .default
         content.userInfo = NotificationResponsePayload(
             routeKind: NotificationRoute.sleepDetail.destination.rawValue,

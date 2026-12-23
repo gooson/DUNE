@@ -1196,7 +1196,7 @@ final class HabitReminderScheduler {
                     components.minute = minute
                     return UNNotificationRequest(
                         identifier: "dune.life.habit.\(habitID.uuidString).next\(day)d",
-                        content: reminderContent(habitName: habitName, offset: 0),
+                        content: reminderContent(habitName: habitName, on: date, calendar: calendar),
                         trigger: UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
                     )
                 }
@@ -1204,7 +1204,8 @@ final class HabitReminderScheduler {
             var components = DateComponents()
             components.hour = hour
             components.minute = minute
-            let content = reminderContent(habitName: habitName, offset: 0)
+            let next = calendar.nextDate(after: now, matching: components, matchingPolicy: .nextTime) ?? now
+            let content = reminderContent(habitName: habitName, on: next, calendar: calendar)
             return [UNNotificationRequest(
                 identifier: notificationID(for: habitID, offsetInDays: 0),
                 content: content,
@@ -1225,22 +1226,49 @@ final class HabitReminderScheduler {
 
                 return UNNotificationRequest(
                     identifier: notificationID(for: habitID, offsetInDays: offset),
-                    content: reminderContent(habitName: habitName, offset: offset),
+                    content: reminderContent(habitName: habitName, on: triggerDate, calendar: calendar,
+                                             dueDate: nextDueDate, offset: offset),
                     trigger: UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
                 )
             }
         }
     }
 
-    private static func reminderContent(habitName: String, offset: Int) -> UNMutableNotificationContent {
+    private static func reminderContent(
+        habitName: String, on date: Date, calendar: Calendar, dueDate: Date? = nil, offset: Int = 0
+    ) -> UNMutableNotificationContent {
         let content = UNMutableNotificationContent()
-        content.title = String(localized: "Life Checklist")
-        if offset == 0 {
-            content.body = String(localized: "\(habitName) is due today")
-        } else if offset == 1 {
-            content.body = String(localized: "\(habitName) is due in 1 day")
+        if let dueDate, offset > 0 {
+            let due = dueDate.formatted(
+                Date.FormatStyle(calendar: calendar, timeZone: calendar.timeZone).month(.abbreviated).day()
+            )
+            content.title = offset == 1
+                ? String(localized: "Due tomorrow")
+                : String(localized: "Due in \(offset) days")
+            content.body = AdaptiveNotificationCopy.choose(
+                String(localized: "\(habitName) is scheduled for \(due)."),
+                alternatives: [String(localized: "Coming up on \(due) · \(habitName)")],
+                on: date, calendar: calendar
+            )
+        } else if dueDate != nil {
+            content.title = String(localized: "Due today")
+            content.body = AdaptiveNotificationCopy.choose(
+                String(localized: "\(habitName) is on today's checklist."),
+                alternatives: [String(localized: "Today's scheduled habit · \(habitName)")],
+                on: date, calendar: calendar
+            )
         } else {
-            content.body = String(localized: "\(habitName) is due in \(offset) days")
+            // Weekly goals also use a daily reminder. Its next delivery need not be a due date.
+            let (title, body) = AdaptiveNotificationCopy.choose(
+                (String(localized: "Today's routine"), String(localized: "How is \(habitName) going today?")),
+                alternatives: [
+                    (String(localized: "Habit check-in"), String(localized: "Track your progress on \(habitName).")),
+                    (String(localized: "Life Checklist"), String(localized: "Time to check in on \(habitName)."))
+                ],
+                on: date, calendar: calendar
+            )
+            content.title = title
+            content.body = body
         }
         content.sound = .default
         content.userInfo = NotificationResponsePayload(
@@ -1258,6 +1286,8 @@ final class HabitReminderScheduler {
         latestOperationID = operationID
         pendingOperation = Task { [client] in
             await previous?.value
+            await NotificationScheduleCapacityGate.shared.acquire()
+            defer { NotificationScheduleCapacityGate.shared.release() }
             let pending = await Self.removeAllReminders(habitID: habitID, client: client)
             // Share the system's pending-request budget with other notification features.
             // Preserve baseline schedules before filling spare slots with a rolling week.

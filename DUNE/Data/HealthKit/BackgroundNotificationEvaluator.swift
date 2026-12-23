@@ -54,11 +54,17 @@ struct SleepNotificationResolver {
                     recentDurations: durations.filter { $0.date >= cutoff },
                     longTermDurations: durations
                 ))
-                if let debt = EvaluateHealthInsightUseCase.evaluateSleepDebt(analysis: analysis) {
+                if let debt = EvaluateHealthInsightUseCase.evaluateSleepDebt(analysis: analysis, now: now, calendar: calendar) {
                     return debt
                 }
             }
-            return EvaluateHealthInsightUseCase.evaluateSleepComplete(totalMinutes: summary.totalSleepMinutes)
+            let calendar = Calendar.current
+            let previousNight = calendar.date(byAdding: .day, value: -1, to: now).flatMap { date in
+                cachedDurations.last(where: { calendar.isDate($0.date, inSameDayAs: date) })?.totalMinutes
+            }
+            return EvaluateHealthInsightUseCase.evaluateSleepComplete(
+                totalMinutes: summary.totalSleepMinutes, previousNightMinutes: previousNight, now: now
+            )
         } catch {
             AppLogger.notification.error("[BGEvaluator] Failed to resolve last night's sleep: \(error.localizedDescription)")
             return nil
@@ -181,11 +187,11 @@ final class BackgroundNotificationEvaluator: Sendable {
         if sampleType == HKCategoryType(.sleepAnalysis) {
             // A sleep night spans midnight and may arrive in several batches.
             // Re-query even when the anchored delta is empty (e.g. deletion/correction).
-            insight = await sleepResolver.evaluate(cachedDurations: loadCachedSleepDurations())
+            insight = await sleepResolver.evaluate(now: now, cachedDurations: loadCachedSleepDurations())
         } else {
             let samples = await fetchNewSamples(for: sampleType)
             guard !samples.isEmpty else { return }
-            insight = await evaluate(samples: samples, sampleType: sampleType, insightType: insightType)
+            insight = await evaluate(samples: samples, sampleType: sampleType, insightType: insightType, now: now)
         }
         guard let insight else { return }
 
@@ -210,7 +216,8 @@ final class BackgroundNotificationEvaluator: Sendable {
         // Buffer the value immediately
         throttleStore.bufferBodyCompositionValue(
             type: latestInsight.type,
-            formattedValue: latestInsight.body
+            formattedValue: latestInsight.body,
+            title: latestInsight.title
         )
 
         // Debounce: wait for sibling body composition values (weight/bodyFat/BMI)
@@ -223,9 +230,22 @@ final class BackgroundNotificationEvaluator: Sendable {
         // Only one concurrent caller wins; others get nil.
         guard let merged = throttleStore.claimMergedBodyComposition() else { return }
 
+        let title: String
+        if let individualTitle = merged.title {
+            title = individualTitle
+        } else if merged.count > 1 {
+            title = AdaptiveNotificationCopy.choose(
+                String(localized: "Today's body composition"),
+                alternatives: [String(localized: "\(merged.count) new body measurements")],
+                on: latestInsight.date,
+                calendar: throttleStore.calendar
+            )
+        } else {
+            title = String(localized: "Body Composition Update")
+        }
         let mergedInsight = HealthInsight(
             type: merged.insightType,
-            title: String(localized: "Body Composition Update"),
+            title: title,
             body: merged.body,
             severity: latestInsight.severity,
             date: latestInsight.date,
@@ -274,21 +294,22 @@ final class BackgroundNotificationEvaluator: Sendable {
     private func evaluate(
         samples: [HKSample],
         sampleType: HKSampleType,
-        insightType: HealthInsight.InsightType
+        insightType: HealthInsight.InsightType,
+        now: Date
     ) async -> HealthInsight? {
         switch insightType {
         case .rhrAnomaly:
-            return evaluateRHRSamples(samples)
+            return evaluateRHRSamples(samples, now: now)
         case .sleepComplete, .sleepDebt:
-            return await sleepResolver.evaluate(cachedDurations: loadCachedSleepDurations())
+            return await sleepResolver.evaluate(now: now, cachedDurations: loadCachedSleepDurations())
         case .stepGoal:
-            return await stepGoalResolver.evaluate(from: samples)
+            return await stepGoalResolver.evaluate(from: samples, now: now)
         case .weightUpdate:
-            return evaluateWeightSamples(samples)
+            return evaluateWeightSamples(samples, now: now)
         case .bodyFatUpdate:
-            return evaluateBodyFatSamples(samples)
+            return evaluateBodyFatSamples(samples, now: now)
         case .bmiUpdate:
-            return evaluateBMISamples(samples)
+            return evaluateBMISamples(samples, now: now)
         case .workoutPR:
             return evaluateWorkoutSamples(samples)
         case .hrvAnomaly, .lifeChecklistReminder, .postureReminder, .dailyDigest, .healthTrend, .waterGoal:
@@ -298,7 +319,7 @@ final class BackgroundNotificationEvaluator: Sendable {
 
     // MARK: - Type-specific Evaluation
 
-    private func evaluateRHRSamples(_ samples: [HKSample]) -> HealthInsight? {
+    private func evaluateRHRSamples(_ samples: [HKSample], now: Date) -> HealthInsight? {
         guard let latest = samples.compactMap({ $0 as? HKQuantitySample }).last else { return nil }
         let value = latest.quantity.doubleValue(for: .count().unitDivided(by: .minute()))
         guard value >= 20, value <= 300 else { return nil }
@@ -308,11 +329,12 @@ final class BackgroundNotificationEvaluator: Sendable {
 
         return EvaluateHealthInsightUseCase.evaluateRHR(
             todayValue: value,
-            recentDailyAverages: baseline
+            recentDailyAverages: baseline,
+            now: now
         )
     }
 
-    private func evaluateWeightSamples(_ samples: [HKSample]) -> HealthInsight? {
+    private func evaluateWeightSamples(_ samples: [HKSample], now: Date) -> HealthInsight? {
         guard let latest = samples.compactMap({ $0 as? HKQuantitySample }).last else { return nil }
         let value = latest.quantity.doubleValue(for: .gramUnit(with: .kilo))
         let previous = loadCachedPreviousWeight()
@@ -320,19 +342,19 @@ final class BackgroundNotificationEvaluator: Sendable {
         // Cache current weight for next delta comparison
         Self.cachePreviousWeight(value)
 
-        return EvaluateHealthInsightUseCase.evaluateWeight(newValue: value, previousValue: previous)
+        return EvaluateHealthInsightUseCase.evaluateWeight(newValue: value, previousValue: previous, now: now)
     }
 
-    private func evaluateBodyFatSamples(_ samples: [HKSample]) -> HealthInsight? {
+    private func evaluateBodyFatSamples(_ samples: [HKSample], now: Date) -> HealthInsight? {
         guard let latest = samples.compactMap({ $0 as? HKQuantitySample }).last else { return nil }
         let value = latest.quantity.doubleValue(for: .percent()) * 100.0
-        return EvaluateHealthInsightUseCase.evaluateBodyFat(newValue: value)
+        return EvaluateHealthInsightUseCase.evaluateBodyFat(newValue: value, now: now)
     }
 
-    private func evaluateBMISamples(_ samples: [HKSample]) -> HealthInsight? {
+    private func evaluateBMISamples(_ samples: [HKSample], now: Date) -> HealthInsight? {
         guard let latest = samples.compactMap({ $0 as? HKQuantitySample }).last else { return nil }
         let value = latest.quantity.doubleValue(for: .count())
-        return EvaluateHealthInsightUseCase.evaluateBMI(newValue: value)
+        return EvaluateHealthInsightUseCase.evaluateBMI(newValue: value, now: now)
     }
 
     private func evaluateWorkoutSamples(_ samples: [HKSample]) -> HealthInsight? {

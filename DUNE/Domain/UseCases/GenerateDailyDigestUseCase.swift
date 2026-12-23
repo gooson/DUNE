@@ -33,10 +33,6 @@ struct GenerateDailyDigestUseCase: Sendable {
             parts.append(
                 String(localized: "You completed \(workout).")
             )
-        } else {
-            parts.append(
-                String(localized: "Today was a rest day.")
-            )
         }
 
         // Sleep
@@ -98,6 +94,6 @@ struct GenerateDailyDigestUseCase: Sendable {
             }
         }
 
-        return parts.joined(separator: " ")
+        return parts.isEmpty ? String(localized: "Today's records are still being collected.") : parts.joined(separator: " ")
     }
 }
