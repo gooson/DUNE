@@ -135,6 +135,105 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
         closePreview()
     }
 
+    private func checkWorkoutPeriodHistory(detailID: String, captureName: String) {
+        let detail = app.scrollViews[detailID].firstMatch
+        XCTAssertTrue(detail.waitForExistence(timeout: 15))
+        let card = element("workout-period-history")
+        let picker = card.segmentedControls["workout-period-picker"].firstMatch
+        XCTAssertTrue(picker.waitForExistence(timeout: 15))
+        for _ in 0..<8 where !picker.isHittable { detail.swipeUp() }
+        XCTAssertTrue(picker.isHittable)
+        let range = card.staticTexts["workout-period-range"].firstMatch
+        let weekRange = range.label
+        let periods = captureName == "all-workouts" ? ["D", "W", "6M", "Y", "M"] : ["D", "W", "M"]
+        for period in periods {
+            let option = picker.buttons[period].firstMatch
+            XCTAssertTrue(option.exists && option.isHittable)
+            option.auditTap()
+            XCTAssertTrue(option.isSelected)
+            XCTAssertTrue(card.staticTexts["workout-period-total"].firstMatch.waitForExistence(timeout: 15))
+            if period == "D" || period == "W" {
+                capture("workout-period-\(captureName)-history-\(period.lowercased())")
+            }
+        }
+        XCTAssertNotEqual(range.label, weekRange)
+        if captureName == "all-workouts" {
+            let selected = range.label
+            card.buttons["workout-period-previous"].firstMatch.auditTap()
+            XCTAssertNotEqual(range.label, selected)
+            card.buttons["workout-period-next"].firstMatch.auditTap()
+            XCTAssertEqual(range.label, selected)
+            XCTAssertTrue(card.staticTexts["workout-period-total"].firstMatch.waitForExistence(timeout: 15))
+            let metric = card.buttons["workout-period-metric"].firstMatch
+            XCTAssertTrue(metric.waitForExistence(timeout: 5))
+            metric.auditTap()
+            app.buttons["Sessions"].firstMatch.auditTap()
+            XCTAssertTrue(card.staticTexts["workout-period-total"].firstMatch.waitForExistence(timeout: 5))
+            XCTAssertFalse(card.staticTexts["workout-period-total"].firstMatch.label.contains("min"))
+            metric.auditTap()
+            app.buttons["Duration"].firstMatch.auditTap()
+            XCTAssertTrue(card.staticTexts["workout-period-total"].firstMatch.label.contains("min"))
+        }
+        capture("workout-period-\(captureName)-history")
+        let share = card.buttons["period-share-button"].firstMatch
+        for _ in 0..<6 where !share.isHittable { detail.swipeUp() }
+        XCTAssertTrue(share.exists && share.isHittable)
+        let selectedRange = range.label
+        share.auditTap()
+        XCTAssertTrue(element("hero-share-image").waitForExistence(timeout: 15))
+        waitForValue("hero-share-image", containing: selectedRange)
+        assertLayouts(metric: captureName)
+        closePreview()
+        XCTAssertTrue(card.segmentedControls["workout-period-picker"].firstMatch.buttons["M"].isSelected)
+    }
+
+    func testActivityManualWorkoutShowsPeriodHistory() {
+        launchSurface(tab: "train", scenario: .activityExerciseSeeded)
+        navigateToActivity()
+        let row = app.buttons.matching(NSPredicate(format: "identifier MATCHES %@",
+            "activity-recent-workout-[0-9A-Fa-f-]{36}")).firstMatch
+        let root = app.scrollViews[AXID.activityRootScroll].firstMatch
+        for _ in 0..<24 where !row.isHittable { root.swipeUp(velocity: .slow) }
+        XCTAssertTrue(row.exists && row.isHittable)
+        row.auditTap()
+        checkWorkoutPeriodHistory(detailID: "exercise-session-detail-scroll", captureName: "manual-workout")
+    }
+
+    func testActivityAllWorkoutsShowsPeriodHistory() {
+        launchSurface(tab: "train", scenario: .activityExerciseSeeded)
+        navigateToActivity()
+        let seeAll = app.buttons[AXID.activityRecentSeeAll].firstMatch
+        let root = app.scrollViews[AXID.activityRootScroll].firstMatch
+        for _ in 0..<24 where !seeAll.isHittable { root.swipeUp(velocity: .slow) }
+        XCTAssertTrue(seeAll.isHittable)
+        seeAll.auditTap()
+        XCTAssertTrue(element(AXID.exerciseViewScreen).waitForExistence(timeout: 10))
+        let row = AXID.exerciseRow("barbell-bench-press")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(row, maxSwipes: 12))
+        element(row).auditTap()
+        checkWorkoutPeriodHistory(detailID: "exercise-session-detail-scroll", captureName: "all-workouts")
+    }
+
+    func testActivityHealthKitWorkoutShowsPeriodHistory() {
+        // This fixture is used by both the Activity list and WorkoutQueryService.
+        launchSurface(tab: "train", arguments: ["--ui-workout-name-audit"], scenario: .activityExerciseSeeded)
+        navigateToActivity()
+        let row = "activity-recent-workout-ui-name-audit-running"
+        let target = element(row)
+        let root = app.scrollViews[AXID.activityRootScroll].firstMatch
+        if !target.exists {
+            XCTAssertTrue(app.scrollToHittableElementIfNeeded("activity-recent-earlier", maxSwipes: 24))
+            element("activity-recent-earlier").auditTap()
+        }
+        for _ in 0..<10 where !target.isHittable {
+            if target.exists && target.frame.midY < root.frame.midY { root.swipeDown(velocity: .slow) }
+            else { root.swipeUp(velocity: .slow) }
+        }
+        XCTAssertTrue(target.exists && target.isHittable)
+        target.auditTap()
+        checkWorkoutPeriodHistory(detailID: "healthkit-workout-detail-screen", captureName: "healthkit-workout")
+    }
+
     func testTodayStepsCardSharesSelectedWeek() {
         launchSurface(tab: "today")
         navigateToDashboard()
