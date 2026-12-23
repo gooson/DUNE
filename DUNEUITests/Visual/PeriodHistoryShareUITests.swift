@@ -152,6 +152,9 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
             option.auditTap()
             XCTAssertTrue(option.isSelected)
             XCTAssertTrue(card.staticTexts["workout-period-total"].firstMatch.waitForExistence(timeout: 15))
+            if period == "D" || period == "W" {
+                capture("workout-period-\(captureName)-history-\(period.lowercased())")
+            }
         }
         XCTAssertNotEqual(range.label, weekRange)
         if captureName == "all-workouts" {
@@ -161,6 +164,15 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
             card.buttons["workout-period-next"].firstMatch.auditTap()
             XCTAssertEqual(range.label, selected)
             XCTAssertTrue(card.staticTexts["workout-period-total"].firstMatch.waitForExistence(timeout: 15))
+            let metric = card.buttons["workout-period-metric"].firstMatch
+            XCTAssertTrue(metric.waitForExistence(timeout: 5))
+            metric.auditTap()
+            app.buttons["Sessions"].firstMatch.auditTap()
+            XCTAssertTrue(card.staticTexts["workout-period-total"].firstMatch.waitForExistence(timeout: 5))
+            XCTAssertFalse(card.staticTexts["workout-period-total"].firstMatch.label.contains("min"))
+            metric.auditTap()
+            app.buttons["Duration"].firstMatch.auditTap()
+            XCTAssertTrue(card.staticTexts["workout-period-total"].firstMatch.label.contains("min"))
         }
         capture("workout-period-\(captureName)-history")
         let share = card.buttons["period-share-button"].firstMatch
