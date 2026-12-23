@@ -828,6 +828,7 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         let release110 = app.buttons["whatsnew-history-release-1.1.0"].firstMatch
         let release100 = app.buttons["whatsnew-history-release-1.0.0"].firstMatch
         VisualAudit.capture("S10 Release history 1.4.0")
+        if !VisualAudit.isEnabled { addScreenshotAttachment(named: "S10 Release history 1.4.0") }
         XCTAssertTrue(release130.waitForExistence(timeout: 5))
         XCTAssertEqual(release130.label, "1.3.0, 7 release notes")
         XCTAssertTrue(app.scrollToElementIfNeeded("whatsnew-history-release-1.2.0"))
@@ -843,6 +844,7 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         XCTAssertEqual(release130.value as? String, "Collapsed")
         release130.auditTap()
         VisualAudit.capture("S10 Expanded release 1.3.0")
+        if !VisualAudit.isEnabled { addScreenshotAttachment(named: "S10 Expanded release 1.3.0") }
         let badgeFeature = AXID.whatsNewRow("badgeUniverse")
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(badgeFeature, maxSwipes: 8))
         app.buttons[badgeFeature].firstMatch.auditTap()
