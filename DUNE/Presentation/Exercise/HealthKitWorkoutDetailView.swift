@@ -17,6 +17,7 @@ enum LinkedWorkoutDetail {
 
 struct HealthKitWorkoutDetailView: View {
     let workout: WorkoutSummary
+    var showHistoryLink: Bool
 
     @Environment(\.appTheme) private var theme
     @Environment(\.workoutRecordIsReadOnly) private var isReadOnly
@@ -29,8 +30,9 @@ struct HealthKitWorkoutDetailView: View {
 
     @Query private var linkedRecords: [ExerciseRecord]
 
-    init(workout: WorkoutSummary) {
+    init(workout: WorkoutSummary, showHistoryLink: Bool = true) {
         self.workout = workout
+        self.showHistoryLink = showHistoryLink
         let workoutID = workout.id
         if let archiveID = workout.strengthArchive?.recordID {
             _linkedRecords = Query(filter: #Predicate<ExerciseRecord> { $0.id == archiveID || $0.healthKitWorkoutID == workoutID })
@@ -139,6 +141,15 @@ struct HealthKitWorkoutDetailView: View {
                     WorkoutZoneDistributionView(distribution: distribution)
                 }
                 weatherSection
+                if showHistoryLink && workout.activityType == .running {
+                    NavigationLink {
+                        RunningHistoryView(initialWorkout: workout)
+                    } label: {
+                        AllSessionsLinkLabel()
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("healthkit-workout-view-history")
+                }
             }
             .padding(.horizontal, DS.Spacing.lg)
             .padding(.bottom, DS.Spacing.xxl)

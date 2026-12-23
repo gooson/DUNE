@@ -172,6 +172,31 @@ enum TestDataSeeder {
                 )
                 if stairFloorFixture { record.stairFloorEstimate = 80 }
                 context.insert(record)
+                if arguments.contains("--ui-running-history-fixture") {
+                    let local = ExerciseRecord(date: Date().addingTimeInterval(-120 * 86_400),
+                                               exerciseType: "running", duration: 1_800, distance: 5)
+                    local.id = UUID(uuidString: "A2700000-0000-4000-8000-000000000001")!
+                    context.insert(local)
+                    let duplicate = ExerciseRecord(date: Date().addingTimeInterval(-86_400),
+                                                   exerciseType: "running", duration: 2_880, distance: 10.2,
+                                                   healthKitWorkoutID: "mock-workout-running-tempo")
+                    duplicate.id = UUID(uuidString: "A2700000-0000-4000-8000-000000000002")!
+                    if arguments.contains("--ui-running-history-edge-fixture") {
+                        let intervals = ExerciseRecord(date: Date().addingTimeInterval(-60 * 86_400),
+                                                       exerciseType: "Long Tempo", duration: 0,
+                                                       exerciseDefinitionID: "legacy-running")
+                        intervals.id = UUID(uuidString: "A2700000-0000-4000-8000-000000000003")!
+                        intervals.sets = [WorkoutSet(setNumber: 1, duration: 600, distance: 2, isCompleted: true),
+                                          WorkoutSet(setNumber: 2, duration: 900, distance: 3, isCompleted: true)]
+                        context.insert(intervals)
+                        let olderLinked = ExerciseRecord(date: Date().addingTimeInterval(-90 * 86_400),
+                                                         exerciseType: "running", duration: 2_400, distance: 8,
+                                                         healthKitWorkoutID: "mock-workout-running-older")
+                        context.insert(olderLinked)
+                    } else {
+                        context.insert(duplicate)
+                    }
+                }
                 do {
                     try context.save()
                 } catch {

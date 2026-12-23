@@ -98,9 +98,17 @@ struct SimulatorAdvancedMockDataSet: Sendable {
                 .filter { $0.date >= start && $0.date < end }
         }
         #endif
-        return workouts
-            .map(\.summary)
-            .filter { $0.date >= start && $0.date < end }
+        var summaries = workouts.map(\.summary)
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--ui-running-history-fixture") {
+            summaries.append(WorkoutSummary(
+                id: "mock-workout-running-older", type: "Running", activityType: .running,
+                duration: 2_400, calories: 370, distance: 8_000,
+                date: referenceDate.addingTimeInterval(-90 * 86_400), isFromThisApp: false
+            ))
+        }
+        #endif
+        return summaries.filter { $0.date >= start && $0.date < end }
             .sorted { $0.date > $1.date }
     }
 
