@@ -1,0 +1,15 @@
+---
+title: Keep in-app competition rankings available when publication or a scope fails
+category: general
+date: 2026-12-23
+---
+
+# Competition ranking recovery
+
+All six configured Game Center leaderboard versions were LIVE when checked, while the reporting participant had enabled both events and the device had no saved submission receipt. The user's in-app world ranking reported unavailable. The Apple Games application additionally excluded DUNE's Health & Fitness/Lifestyle listing. The actual GameKit error code from the installed development build was unavailable because collecting the device service logs required administrator access.
+
+The GameKit adapter now queries a player's own score before the first submission, maps the explicit `scoreNotSet` condition to a missing personal score, and verifies the active recurring board's start/end interval independently of the next occurrence. Unknown or other GameKit errors still block potentially destructive score replacement. The ranked-list query preserves an existing result if a request fails; an unset personal score never becomes an invented global participant count.
+
+Rank browsing is independent of publication. World and friend requests maintain separate failures by event, scope and occurrence. The screen uses the selected scope's result/error, while publication failures remain visible in the league status. Developer builds retain only error domain/code, stage, timestamp and public scheduling metadata for future readback; scores and participant identifiers are excluded.
+
+Core tests exercise the first submission, unset score vs other errors, prior confirmed receipt, both scope failures, and successful ranks during a publication failure. The actual account's score submission remains a separate device verification.

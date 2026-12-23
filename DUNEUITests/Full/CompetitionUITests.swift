@@ -26,6 +26,7 @@ final class CompetitionUITests: SeededUITestBaseCase {
             arguments += ["--competition-reconnect", "--competition-session-persist", "--competition-session-reset"]
         }
         if name.contains("testFriendChallengeSharing") { arguments.append("--competition-no-challenge") }
+        if name.contains("testFriendsScopeFailure") { arguments.append("--competition-friends-unavailable") }
         return arguments
     }
 
@@ -392,6 +393,23 @@ final class CompetitionUITests: SeededUITestBaseCase {
         back(to: "event-weekly")
         tap("event-weekly")
         XCTAssertTrue(element("event-weekly").isSelected)
+    }
+
+    func testFriendsScopeFailureKeepsWorldRanking() {
+        openLeague()
+        tap("event-five-k")
+        tap("world")
+        visible("my-rank")
+        visible("ranking-updated")
+        XCTAssertFalse(element("error").exists)
+        capture("A26-five-k-world-friends-unavailable")
+        tap("scope-friends")
+        visible("error")
+        XCTAssertFalse(element("my-rank").exists)
+        capture("A26-five-k-friends-unavailable")
+        tap("scope-world")
+        visible("my-rank")
+        XCTAssertFalse(element("error").exists)
     }
 
     func testPreviousResults() {

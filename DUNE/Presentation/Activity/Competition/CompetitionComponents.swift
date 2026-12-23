@@ -169,9 +169,10 @@ struct CompetitionTabs<Value: Equatable>: View {
 
 struct CompetitionStatusView: View {
     let model: CompetitionModel
+    var statusOverride: CompetitionStatus? = nil
 
     var body: some View {
-        switch model.status {
+        switch statusOverride ?? model.status {
         case .idle, .loaded:
             EmptyView()
         case .refreshing:

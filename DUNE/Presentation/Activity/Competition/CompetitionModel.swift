@@ -15,6 +15,11 @@ final class CompetitionModel {
         let previous: Bool
     }
 
+    private struct RankingFailure {
+        let week: CompetitionWeek
+        let status: CompetitionStatus
+    }
+
     private let client: any CompetitionClient
     private let evidence: any CompetitionEvidenceFetching
     private let store: any CompetitionParticipationStoring
@@ -24,6 +29,7 @@ final class CompetitionModel {
     private var reminderRevision = UUID()
     private(set) var generation = UUID()
     private var rankings: [Key: CompetitionRanking] = [:]
+    private var rankingFailures: [Key: RankingFailure] = [:]
     @ObservationIgnored private var refreshTask: Task<Void, Never>?
     @ObservationIgnored private var needsRefresh = false
     @ObservationIgnored private var needsAllEvents = false
@@ -257,6 +263,7 @@ final class CompetitionModel {
         generation = UUID()
         syncedChallengeWeek = nil
         requestIDs.removeAll()
+        rankingFailures.removeAll()
         needsAllEvents = false
         needsRefresh = false
         refreshTask?.cancel()
@@ -334,6 +341,7 @@ final class CompetitionModel {
 
     private func saveConsent(_ events: Set<CompetitionEvent>, account: String, challenge: Bool) throws {
         rankings = rankings.filter { events.contains($0.key.event) }
+        rankingFailures = rankingFailures.filter { events.contains($0.key.event) }
         if !events.contains(.weeklyActivity) { onSummaryChange?(nil, nil) }
         var state = store.state ?? CompetitionParticipation(account: account, events: [])
         state.events = events
@@ -425,6 +433,8 @@ final class CompetitionModel {
             rankings.removeAll()
         }
         var failure: CompetitionStatus?
+        var rankingFailure: CompetitionStatus?
+        var loadedRanking = false
         let initialRequest = UUID()
         let events = CompetitionEvent.allCases.filter { !publicationAvailable || enabledEvents.contains($0) }
         for event in events {
@@ -453,12 +463,30 @@ final class CompetitionModel {
 
         for event in events {
             var request = initialRequest
+            let board: any CompetitionBoard
             do {
                 try validate(token, week)
-                let board = try await client.board(event: event, previous: false) { try validate(token, week) }
+                board = try await client.board(event: event, previous: false) { try validate(token, week) }
                 try validate(token, week)
                 guard board.week == week else { throw CompetitionError.unavailable }
-                if publicationAvailable, let score = localScores?.score(for: event) {
+            } catch {
+                guard (try? validate(token, week)) != nil else { return }
+                let status = client.isOffline(error) ? CompetitionStatus.offline : .unavailable
+                for scope in [CompetitionScope.world, .friends] {
+                    let key = Key(event: event, scope: scope, previous: false)
+                    if requestIDs[key] == request {
+                        rankingFailures[key] = RankingFailure(week: week, status: status)
+                        rankingFailure = status
+                    }
+                }
+                if publicationAvailable, localScores?.score(for: event) != nil, failure != .publishingConflict {
+                    failure = status
+                }
+                continue
+            }
+
+            if publicationAvailable, let score = localScores?.score(for: event) {
+                do {
                     let result = try await submitIfNeeded(score, event: event, board: board, token: token)
                     try validate(token, week)
                     switch result {
@@ -473,17 +501,31 @@ final class CompetitionModel {
                     case .unchanged:
                         break
                     }
+                } catch {
+                    guard (try? validate(token, week)) != nil else { return }
+                    if failure != .publishingConflict {
+                        failure = client.isOffline(error) ? .offline : .unavailable
+                    }
                 }
-                for scope in [CompetitionScope.world, .friends] {
-                    let key = Key(event: event, scope: scope, previous: false)
-                    guard requestIDs[key] == request else { continue }
-                    _ = try await read(board, key: key, token: token, week: week, request: request)
+            }
+
+            // A publication failure cannot prevent browsing the leaderboard.
+            // Likewise, restricted or failed friends data cannot erase global standings.
+            for scope in [CompetitionScope.world, .friends] {
+                let key = Key(event: event, scope: scope, previous: false)
+                guard requestIDs[key] == request else { continue }
+                do {
+                    if try await read(board, key: key, token: token, week: week, request: request) != nil {
+                        loadedRanking = true
+                    }
                     try validate(token, week)
-                }
-            } catch {
-                guard (try? validate(token, week)) != nil else { return }
-                if failure != .publishingConflict, requestIDs[Key(event: event, scope: .world, previous: false)] == request {
-                    failure = client.isOffline(error) ? .offline : .unavailable
+                } catch {
+                    guard (try? validate(token, week)) != nil else { return }
+                    if requestIDs[key] == request {
+                        let status = client.isOffline(error) ? CompetitionStatus.offline : .unavailable
+                        rankingFailures[key] = RankingFailure(week: week, status: status)
+                        rankingFailure = status
+                    }
                 }
             }
         }
@@ -518,7 +560,7 @@ final class CompetitionModel {
         guard (try? validate(token, week)) != nil else { return }
         let preview = events.isEmpty ? CompetitionEvent.allCases : events
         let noEvidence = canSubmit && !preview.contains { localScores?.score(for: $0) != nil }
-        status = failure ?? (noEvidence ? .noEvidence : .loaded)
+        status = failure ?? (loadedRanking ? nil : rankingFailure) ?? (noEvidence ? .noEvidence : .loaded)
     }
 
     private enum SubmissionResult { case unchanged, submitted, conflict }
@@ -570,6 +612,13 @@ final class CompetitionModel {
         return result
     }
 
+    func rankingFailure(event: CompetitionEvent, scope: CompetitionScope, previous: Bool) -> CompetitionStatus? {
+        let key = Key(event: event, scope: scope, previous: previous)
+        guard connection == .connected, client.player?.account == account,
+              let failure = rankingFailures[key], failure.week == .containing(now()) else { return nil }
+        return failure.status
+    }
+
     @discardableResult
     func loadRanking(
         event: CompetitionEvent, scope: CompetitionScope, previous: Bool
@@ -591,11 +640,10 @@ final class CompetitionModel {
             let result = try await read(board, key: key, token: token, week: week, request: request)
             try validate(token, week)
             guard requestIDs[key] == request else { return nil }
-            if status == .offline || status == .unavailable { status = .loaded }
             return result
         } catch {
             if requestIDs[key] == request, (try? validate(token, week)) != nil {
-                status = client.isOffline(error) ? .offline : .unavailable
+                rankingFailures[key] = RankingFailure(week: week, status: client.isOffline(error) ? .offline : .unavailable)
             }
             return nil
         }
@@ -609,6 +657,7 @@ final class CompetitionModel {
         guard result.week == board.week else { throw CompetitionError.unavailable }
         guard requestIDs[key] == request else { return nil }
         rankings[key] = result
+        rankingFailures.removeValue(forKey: key)
         if publicationAvailable, enabledEvents.contains(.weeklyActivity), key.event == .weeklyActivity, key.scope == .world, !key.previous {
             onSummaryChange?(result.localEntry, result.localEntry == nil ? nil : result.updatedAt)
         }
@@ -631,13 +680,20 @@ final class CompetitionModel {
         return hasChallengeReceipt(for: week, points: points)
     }
 
-    func showGameCenter(event: CompetitionEvent, challenge: Bool) {
+    @discardableResult
+    func showGameCenter(event: CompetitionEvent, challenge: Bool, reportFailure: Bool = true) -> Bool {
         checkIdentity()
-        guard connection == .connected, !publicationAvailable || enabledEvents.contains(event) else { return }
+        guard connection == .connected, !publicationAvailable || enabledEvents.contains(event) else { return false }
         if challenge {
-            guard event == .weeklyActivity, canOpenChallenge else { return }
+            guard event == .weeklyActivity, canOpenChallenge else { return false }
         }
-        do { try client.show(event: event, challenge: challenge) } catch { status = .unavailable }
+        do {
+            try client.show(event: event, challenge: challenge)
+            return true
+        } catch {
+            if reportFailure { status = .unavailable }
+            return false
+        }
     }
 
     private func validate(_ token: UUID, _ week: CompetitionWeek) throws {
