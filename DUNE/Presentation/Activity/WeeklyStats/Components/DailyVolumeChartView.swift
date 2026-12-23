@@ -356,7 +356,8 @@ enum ActivityDailyHistoryShare {
 
     static func makeTrend(title: String, metric: String, basis: String, window: Range<Date>,
                           period: VolumePeriod, points: [ChartDataPoint], movingAverage: [ChartDataPoint],
-                          summarizesTotal: Bool, isComplete: Bool = true, notice: String? = nil) -> PeriodShareSnapshot? {
+                          summarizesTotal: Bool, isComplete: Bool = true, notice: String? = nil,
+                          movingAverageGapThreshold: TimeInterval? = nil) -> PeriodShareSnapshot? {
         let visible = points.filter { window.contains($0.date) && $0.value.isFinite }
         guard !visible.isEmpty else { return nil }
         let values = visible.map(\.value)
@@ -377,7 +378,8 @@ enum ActivityDailyHistoryShare {
         }
         var series = [PeriodShareSnapshot.Series(label: metric, kind: .bar, points: visible)]
         if movingAverage.count >= 2 {
-            series.append(.init(label: String(localized: "Trend"), kind: .line, points: movingAverage, isOverlay: true))
+            series.append(.init(label: String(localized: "Trend"), kind: .line, points: movingAverage,
+                                isOverlay: true, gapThreshold: movingAverageGapThreshold))
         }
         let facts = [
             HeroShareSnapshot.Fact(title: String(localized: "Average"), value: (total / Double(values.count)).formattedWithSeparator(fractionDigits: 1)),

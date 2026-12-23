@@ -30,19 +30,13 @@ final class TrainingReadinessDetailViewModel {
     var sleepTrend: [ChartDataPoint] = []
     var summaryStats: MetricSummary?
     private var summarySourceData: [ChartDataPoint] = []
-    private var hourlyCoverageStart: Date?
+    private var summaryCoverageStart: Date?
 
     var visibleSummaryStats: MetricSummary? {
         guard !isLoading else { return nil }
         let duration = selectedPeriod.visibleDomainSeconds
-        guard let summary = ScoreDetailHistory.summary(from: summarySourceData, start: scrollPosition,
-                                                       duration: duration) else { return nil }
-        if selectedPeriod == .day, let hourlyCoverageStart,
-           scrollPosition.addingTimeInterval(-duration) < hourlyCoverageStart {
-            return MetricSummary(average: summary.average, min: summary.min, max: summary.max,
-                                 sum: summary.sum, count: summary.count, previousPeriodAverage: nil)
-        }
-        return summary
+        return ScoreDetailHistory.summary(from: summarySourceData, start: scrollPosition,
+                                          duration: duration, coverageStart: summaryCoverageStart)
     }
     var highlights: [Highlight] = []
     var isLoading = false
@@ -142,6 +136,7 @@ final class TrainingReadinessDetailViewModel {
 
     private func triggerReload() {
         summarySourceData = []
+        summaryCoverageStart = nil
         reloadRequestID += 1
         reloadTask?.cancel()
         isLoading = false
@@ -170,6 +165,7 @@ final class TrainingReadinessDetailViewModel {
         guard let service = scoreRefreshService else {
             chartData = []
             summarySourceData = []
+            summaryCoverageStart = nil
             summaryStats = nil
             hrvTrend = []
             rhrTrend = []
@@ -189,7 +185,7 @@ final class TrainingReadinessDetailViewModel {
         summarySourceData = snapshots.compactMap { snap in
             snap.readinessScore.map { ChartDataPoint(date: snap.date, value: $0) }
         }
-        hourlyCoverageStart = now.addingTimeInterval(-48 * 3600)
+        summaryCoverageStart = now.addingTimeInterval(-48 * 3600)
         scrollPosition = currentStart
         chartData = summarySourceData
         let values = currentSnapshots.compactMap(\.readinessScore)
@@ -276,6 +272,7 @@ final class TrainingReadinessDetailViewModel {
         let scoresByDate = Dictionary((allScores + previousScores).map { ($0.date, $0) },
                                       uniquingKeysWith: { current, _ in current })
         summarySourceData = Array(scoresByDate.values)
+        summaryCoverageStart = min(range.start, prevRange.start)
 
         let currentPeriodScores = allScores.filter {
             $0.date >= currentPeriodRange.start && $0.date <= currentPeriodRange.end

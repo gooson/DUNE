@@ -18,13 +18,15 @@ enum ScoreDetailHistory {
     }
 
     static func summary(
-        from points: [ChartDataPoint], start: Date, duration: TimeInterval
+        from points: [ChartDataPoint], start: Date, duration: TimeInterval, coverageStart: Date? = nil
     ) -> MetricSummary? {
         guard duration.isFinite, duration > 0 else { return nil }
         let end = start.addingTimeInterval(duration)
         let previousStart = start.addingTimeInterval(-duration)
         let values = points.filter { $0.date >= start && $0.date < end }.map(\.value)
-        let previous = points.filter { $0.date >= previousStart && $0.date < start }.map(\.value)
+        let hasFullPreviousCoverage = coverageStart.map { previousStart >= $0 } ?? true
+        let previous = hasFullPreviousCoverage
+            ? points.filter { $0.date >= previousStart && $0.date < start }.map(\.value) : []
         return HealthDataAggregator.computeSummary(
             from: values, previousPeriodValues: previous.isEmpty ? nil : previous
         )

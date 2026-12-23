@@ -132,7 +132,7 @@ struct TrainingLoadChartView: View {
         let title = String(localized: "Training Load")
         return ActivityDailyHistoryShare.makeTrend(title: title, metric: title, basis: String(localized: "Daily totals"),
             window: window, period: period, points: points, movingAverage: average,
-            summarizesTotal: true, isComplete: complete, notice: notice)
+            summarizesTotal: true, isComplete: complete, notice: notice, movingAverageGapThreshold: 36 * 3600)
     }
 
     private func recalculateChartData() {

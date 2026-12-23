@@ -114,6 +114,17 @@ struct PeriodShareTests {
         #expect(value.markers == [day])
     }
 
+    @Test("Training load moving averages preserve missing observation gaps")
+    func trainingLoadAverageGaps() throws {
+        let window = day..<day.addingTimeInterval(7 * 86_400)
+        let model = try #require(ActivityDailyHistoryShare.makeTrend(title: "Training Load", metric: "Load",
+            basis: "Daily totals", window: window, period: .week, points: observations,
+            movingAverage: observations, summarizesTotal: true, isComplete: false,
+            movingAverageGapThreshold: 36 * 3600))
+        #expect(model.series.last?.isOverlay == true)
+        #expect(model.series.last?.segments.map(\.count) == [2, 1])
+    }
+
     @Test("A partial-records notice survives source removal in both layouts", arguments: PeriodShareLayout.allCases)
     func visibleNotice(_ layout: PeriodShareLayout) throws {
         let series = [PeriodShareSnapshot.Series(label: "Run", kind: .stackedBar, points: observations),

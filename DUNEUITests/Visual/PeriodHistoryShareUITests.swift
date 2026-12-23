@@ -224,7 +224,15 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(row, maxSwipes: 12))
         element(row).auditTap()
         XCTAssertTrue(element(AXID.activityExerciseTypeDetailScreen).waitForExistence(timeout: 15))
-        checkSurfaceShare(title: "strength", summary: "Sessions")
+        XCTAssertTrue(element(AXID.activityExerciseTypeTrendChart).waitForExistence(timeout: 15))
+        XCTAssertTrue(element("activity-exercise-type-primary-value").waitForExistence(timeout: 15))
+        let detailScroll = app.scrollViews[AXID.activityExerciseTypeDetailScreen].firstMatch
+        let button = detailScroll.buttons["period-share-button"].firstMatch
+        for _ in 0..<12 where !button.isHittable {
+            if button.exists && button.frame.midY < detailScroll.frame.midY { detailScroll.swipeDown() }
+            else { detailScroll.swipeUp() }
+        }
+        checkSurfaceShare(title: "strength", summary: "Sessions", shareButton: button)
     }
 
     func testMuscleVolumeSharesSelectedMuscle() {

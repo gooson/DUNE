@@ -304,6 +304,7 @@ struct ExerciseTypeDetailView: View {
         }
         .padding(DS.Spacing.md)
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.md))
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("activity-exercise-type-trend-chart")
     }
 
