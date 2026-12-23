@@ -105,6 +105,118 @@ struct PeriodShareTests {
         #expect(line != range)
     }
 
+    @Test("Workout day, week and month are adjacent calendar windows containing the chosen session")
+    func workoutHistoryWindows() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "America/Los_Angeles"))
+        let date = try #require(calendar.date(from: DateComponents(year: 2026, month: 3, day: 8, hour: 14)))
+        for period in [TimePeriod.day, .week, .month] {
+            let window = try #require(WorkoutPeriodHistoryWindow(period: period, anchor: date, page: 0, calendar: calendar))
+            let earlier = try #require(WorkoutPeriodHistoryWindow(period: period, anchor: date, page: -1, calendar: calendar))
+            #expect(window.current.contains(date))
+            #expect(window.previous == earlier.current)
+            #expect(earlier.current.upperBound == window.current.lowerBound)
+        }
+    }
+
+    @Test("Period export uses only the selected exercise and suppresses incomplete comparison")
+    func workoutPeriodScopeAndSnapshot() throws {
+        let window = try #require(WorkoutPeriodHistoryWindow(period: .week, anchor: day, page: 0))
+        let record = ExerciseRecord(date: day, exerciseType: "Bench Press", duration: 1_800,
+                                    exerciseDefinitionID: "barbell-bench-press")
+        let other = ExerciseRecord(date: day, exerciseType: "Squat", duration: 2_400,
+                                   exerciseDefinitionID: "barbell-squat")
+        let scope = WorkoutPeriodHistoryScope.definition("barbell-bench-press")
+        let observations = WorkoutPeriodHistoryData.observations(scope: scope, records: [record, other], workouts: [], tombstones: [])
+        #expect(observations.count == 1)
+        let snapshot = try #require(WorkoutPeriodHistoryData.snapshot(title: "Bench Press", window: window,
+            observations: observations, metric: .duration, weightUnit: .kg, incomplete: true))
+        #expect(snapshot.series.first?.points.map(\.value) == [30])
+        #expect(snapshot.comparison == nil)
+        #expect(snapshot.notice != nil)
+    }
+
+    @Test("Workout period history preserves richer cardio and exact archive precedence")
+    func workoutHistorySourceDeduplication() throws {
+        let record = ExerciseRecord(date: day, exerciseType: "running", duration: 1_200, exerciseDefinitionID: "running")
+        let workout = WorkoutSummary(id: "running-hk", type: "Running", activityType: .running,
+                                     duration: 1_200, calories: 100, distance: 2_000, date: day,
+                                     isFromThisApp: true)
+        let cardio = WorkoutPeriodHistoryData.observations(
+            scope: .activity(.running), records: [record], workouts: [workout], tombstones: []
+        )
+        #expect(cardio.count == 1)
+        #expect(cardio.first?.isLocal == false)
+        #expect(cardio.first?.distance == 2)
+
+        let bench = ExerciseRecord(date: day, exerciseType: "strength", duration: 1_800,
+                                   exerciseDefinitionID: "barbell-bench-press")
+        let archive = WorkoutStrengthArchive(recordID: bench.id, exerciseDefinitionID: "barbell-bench-press", sets: [
+            .init(id: UUID(), number: 1, type: "working", weight: 60, reps: 10, duration: nil,
+                  distance: nil, intensity: nil, restDuration: nil, rpe: nil, plannedReps: nil, rpeSource: nil)
+        ])
+        let imported = WorkoutSummary(id: "bench-hk", type: "Bench Press", activityType: .traditionalStrengthTraining,
+                                      duration: 1_800, calories: 100, distance: nil, date: day,
+                                      strengthArchive: archive)
+        let strength = WorkoutPeriodHistoryData.observations(
+            scope: .definition("barbell-bench-press"), records: [bench], workouts: [imported], tombstones: []
+        )
+        #expect(strength.count == 1)
+        #expect(strength.first?.isLocal == false)
+        #expect(strength.first?.volume == 600)
+        bench.sets = [WorkoutSet(setNumber: 1, weight: 65, reps: 10, isCompleted: true)]
+        let completed = WorkoutPeriodHistoryData.observations(
+            scope: .definition("barbell-bench-press"), records: [bench], workouts: [imported], tombstones: []
+        )
+        #expect(completed.count == 1)
+        #expect(completed.first?.isLocal == true)
+        #expect(completed.first?.volume == 650)
+
+        let duplicateImport = WorkoutSummary(id: "bench-hk-duplicate", type: "Bench Press",
+                                             activityType: .traditionalStrengthTraining, duration: 1_800,
+                                             calories: 100, distance: nil, date: day, strengthArchive: archive)
+        let restored = WorkoutPeriodHistoryData.observations(
+            scope: .definition("barbell-bench-press"), records: [], workouts: [imported, duplicateImport], tombstones: []
+        )
+        #expect(restored.count == 1)
+        let deleted = WorkoutPeriodHistoryData.observations(
+            scope: .definition("barbell-bench-press"), records: [bench], workouts: [imported, duplicateImport],
+            tombstones: ["record-\(bench.id.uuidString)"]
+        )
+        #expect(deleted.isEmpty)
+    }
+
+    @Test("Named workout histories include exact HealthKit links without archive metadata")
+    func workoutHistoryLinkedRecordWithoutArchive() {
+        let workout = WorkoutSummary(id: "linked", type: "Strength", activityType: .traditionalStrengthTraining,
+                                     duration: 1_800, calories: 100, distance: nil, date: day)
+        let unrelated = WorkoutSummary(id: "other", type: "Strength", activityType: .traditionalStrengthTraining,
+                                        duration: 900, calories: 20, distance: nil, date: day)
+        let record = ExerciseRecord(date: day, exerciseType: "Bench Press", duration: 0,
+                                    healthKitWorkoutID: workout.id, exerciseDefinitionID: "barbell-bench-press")
+        for scope in [WorkoutPeriodHistoryScope.definition("barbell-bench-press"), .manualType("Bench Press")] {
+            let observations = WorkoutPeriodHistoryData.observations(
+                scope: scope, records: [record], workouts: [workout, unrelated], tombstones: []
+            )
+            #expect(observations.count == 1)
+            #expect(observations.first?.duration == 30)
+            #expect(observations.first?.calories == 100)
+            let deleted = WorkoutPeriodHistoryData.observations(
+                scope: scope, records: [record], workouts: [workout, unrelated], tombstones: [workout.id]
+            )
+            #expect(deleted.isEmpty)
+        }
+    }
+
+    @Test("Navigating forward from an older session does not display future workout dates")
+    func workoutHistoryClampsNewestPage() throws {
+        let calendar = Calendar(identifier: .gregorian)
+        let now = day.addingTimeInterval(3 * 86_400)
+        let window = try #require(WorkoutPeriodHistoryWindow(period: .week, anchor: day, page: 1, calendar: calendar, now: now))
+        let tomorrow = try #require(calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now)))
+        #expect(window.current.upperBound == tomorrow)
+    }
+
     @Test("Gaps split connected points and meal markers stay inside the displayed window")
     func segmentsAndMarkers() throws {
         let value = try #require(snapshot([.init(label: "Water", kind: .area, points: observations,
