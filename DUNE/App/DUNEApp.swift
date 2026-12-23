@@ -5,6 +5,34 @@ import UserNotifications
 import AppIntents
 
 @main
+enum DUNEAppEntryPoint {
+    @MainActor
+    static func main() {
+        let process = ProcessInfo.processInfo
+        if usesUnitTestHost(environment: process.environment, arguments: process.arguments) {
+            DUNEUnitTestHostApp.main()
+        } else {
+            DUNEApp.main()
+        }
+    }
+
+    static func isUITestLaunch(arguments: [String]) -> Bool {
+        arguments.contains("--uitesting") || arguments.contains("--healthkit-permission-uitest")
+    }
+
+    static func usesUnitTestHost(environment: [String: String], arguments: [String]) -> Bool {
+        environment["XCTestConfigurationFilePath"] != nil && !isUITestLaunch(arguments: arguments)
+    }
+}
+
+// Hosted presentation tests need a real UIWindowScene. Starting DUNEApp would
+// also open its persistent store and activate external services before XCTest connects.
+private struct DUNEUnitTestHostApp: App {
+    var body: some Scene {
+        WindowGroup(id: AppWindowRouter.primaryWindowID) { Color.clear }
+    }
+}
+
 struct DUNEApp: App {
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage(AppTheme.storageKey) private var selectedTheme: AppTheme = .desertWarm
@@ -81,8 +109,7 @@ struct DUNEApp: App {
     }
 
     private static var isRunningUITests: Bool {
-        let arguments = ProcessInfo.processInfo.arguments
-        return arguments.contains("--uitesting") || arguments.contains("--healthkit-permission-uitest")
+        DUNEAppEntryPoint.isUITestLaunch(arguments: ProcessInfo.processInfo.arguments)
     }
 
 #if DEBUG
@@ -166,10 +193,6 @@ struct DUNEApp: App {
         default:
             return nil
         }
-    }
-
-    private static var isRunningUnitTests: Bool {
-        isRunningXCTest && !isRunningUITests
     }
 
     private static let uiTestLaunchConfiguration = UITestLaunchConfiguration.current(
@@ -484,9 +507,7 @@ struct DUNEApp: App {
 
     private var windowContent: some View {
         Group {
-            if Self.isRunningUnitTests {
-                Color.clear
-            } else if Self.shouldShowLaunchBrandForUITests {
+            if Self.shouldShowLaunchBrandForUITests {
                 LaunchSplashView(style: selectedIconStyle, theme: selectedTheme, isResolving: false)
             } else if Self.shouldSeedMockData {
                 // UI test with mock data — seed and skip splash
@@ -527,7 +548,6 @@ struct DUNEApp: App {
         .preferredColorScheme(Self.forcedUITestColorScheme)
         .onAppear { WidgetDataWriter.writeTheme(selectedTheme) }
         .task(id: selectedIconStyle) {
-            guard !Self.isRunningUnitTests else { return }
             await AppIconService.shared.synchronize(selectedIconStyle)
         }
 #if DEBUG
@@ -572,9 +592,7 @@ struct DUNEApp: App {
             }
             guard newPhase == .active else { return }
             Task {
-                if !Self.isRunningUnitTests {
-                    await AppIconService.shared.synchronize(selectedIconStyle)
-                }
+                await AppIconService.shared.synchronize(selectedIconStyle)
                 await refreshAppRuntimeIfNeeded()
                 await refreshLimitedReadAccessIfNeeded()
                 await requestDeferredNotificationAuthorizationIfNeeded()

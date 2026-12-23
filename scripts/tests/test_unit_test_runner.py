@@ -353,11 +353,14 @@ class UnitRunnerTests(unittest.TestCase):
     def test_failed_watch_build_never_boots_or_executes_tests(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)
+            compiler_error = "CompetitionComponents.swift:83: error: incorrect argument labels in call"
             result, commands = self.fake_run(path, "--watch-only", "--build-before-boot", with_boot=True,
+                                             log_text=compiler_error + "\n" + "Compiling other files\n" * 100,
                                              extra_env={"FAKE_BUILD_EXIT": "65"})
             self.assertEqual(result.returncode, 65)
             self.assertEqual(len(commands), 1)
             self.assertEqual((path / "events.log").read_text().splitlines(), ["build:DUNEWatchTests"])
+            self.assertIn(compiler_error, result.stdout)
 
     def test_bootstatus_success_with_shutdown_readback_never_executes_tests(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
