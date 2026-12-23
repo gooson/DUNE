@@ -114,9 +114,16 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
         launchApp(with: configuration)
     }
 
-    private func checkSurfaceShare(title: String, range: String? = nil, summary: String) {
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("period-share-button", maxSwipes: 12))
-        app.buttons["period-share-button"].firstMatch.auditTap()
+    private func checkSurfaceShare(title: String, range: String? = nil, summary: String,
+                                   shareButton: XCUIElement? = nil) {
+        let button = shareButton ?? app.buttons["period-share-button"].firstMatch
+        if shareButton == nil {
+            XCTAssertTrue(app.scrollToHittableElementIfNeeded("period-share-button", maxSwipes: 12))
+        } else {
+            for _ in 0..<12 where !button.isHittable { app.swipeUp() }
+        }
+        XCTAssertTrue(button.exists && button.isHittable && button.isEnabled)
+        button.auditTap()
         XCTAssertTrue(element("hero-share-preview").waitForExistence(timeout: 10))
         XCTAssertTrue(element("hero-share-image").waitForExistence(timeout: 15))
         waitForValue("hero-share-image", containing: title)
@@ -178,6 +185,42 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
         let range = element(AXID.weeklyStatsChartVisibleRange)
         XCTAssertTrue(range.waitForExistence(timeout: 15))
         checkSurfaceShare(title: "Daily Breakdown", range: range.label, summary: "Total")
+    }
+
+    func testWellnessScoreSharesVisiblePeriod() {
+        launchSurface(tab: "wellness")
+        navigateToWellness()
+        let hero = element(AXID.wellnessHeroScore)
+        XCTAssertTrue(hero.waitForExistence(timeout: 15))
+        hero.auditTap()
+        XCTAssertTrue(element(AXID.wellnessScoreDetailScreen).waitForExistence(timeout: 10))
+        let range = element("score-detail-chart-visible-range")
+        XCTAssertTrue(range.waitForExistence(timeout: 15))
+        checkSurfaceShare(title: "Wellness", range: range.label, summary: "Avg")
+    }
+
+    func testTrainingReadinessSharesVisiblePeriod() {
+        launchSurface(tab: "train", scenario: .activityExerciseSeeded)
+        navigateToActivity()
+        dismissMorningBriefingIfNeeded()
+        let hero = element(AXID.activityHeroReadiness)
+        XCTAssertTrue(hero.waitForExistence(timeout: 15))
+        hero.auditTap()
+        XCTAssertTrue(element(AXID.activityTrainingReadinessDetailScreen).waitForExistence(timeout: 10))
+        let range = element("score-detail-chart-visible-range")
+        XCTAssertTrue(range.waitForExistence(timeout: 15))
+        checkSurfaceShare(title: "Training Readiness", range: range.label, summary: "Avg")
+    }
+
+    func testCumulativeStressSharesVisiblePeriod() {
+        launchSurface(tab: "today", arguments: ["--ui-visual-stress-fixture", "--ui-stress-day-fixture"])
+        navigateToDashboard()
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("dashboard-stress-details", maxSwipes: 12))
+        element("dashboard-stress-details").auditTap()
+        XCTAssertTrue(element("cumulative-stress-detail-screen").waitForExistence(timeout: 10))
+        let range = element("score-detail-chart-visible-range")
+        XCTAssertTrue(range.waitForExistence(timeout: 15))
+        checkSurfaceShare(title: "Cumulative Stress", range: range.label, summary: "Avg")
     }
 
     private func checkIntakeShare(kind: String, title: String) {
