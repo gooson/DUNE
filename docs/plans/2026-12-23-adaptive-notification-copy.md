@@ -1,8 +1,8 @@
 ---
 topic: Adaptive notification copy and presentation
 date: 2026-12-23
-status: approved
-confidence: medium
+status: implemented
+confidence: high
 related_solutions:
   - ../solutions/healthkit/background-notification-system.md
   - ../solutions/architecture/2026-03-08-notification-atomicity-and-layer-boundaries.md
@@ -71,3 +71,12 @@ Use a deterministic common rotation helper with localized candidates at each rea
 
 - Read prior notification atomicity, background delivery, health trend, check-in, bedtime and Watch celebration contracts.
 - [UNNotificationAttachment](https://developer.apple.com/documentation/usernotifications/unnotificationattachment), [UNCalendarNotificationTrigger](https://developer.apple.com/documentation/usernotifications/uncalendarnotificationtrigger), [Background strategies](https://developer.apple.com/documentation/backgroundtasks/choosing-background-strategies-for-your-app).
+
+## Implementation and verification results
+
+- Core iOS verification passed 231 tests across 25 suites. Watch passed 22 tests across 3 suites. Final privacy, snapshot and schedule-rejection changes passed 21 selected tests across 5 suites. These counts overlap because the last check targeted the changed logic.
+- Final affected UI coverage passed 17 case-device paths: iPhone 6, iPad 3, Duo folded 3, Duo unfolded 3, Watch 2. The iPhone media and accessibility captures use the alignment revision because later changes were confined to the daily digest producer and settings; the final setting capture uses the final production revision. The first iPhone run exposed three problems and they were resolved before the successful rerun.
+- [Actual device-state evidence and capture provenance](../design/phone-design-map/actual/adaptive-notification-copy-2026-12-24/index.html) includes 49 original images and the Duo active-display readbacks. The Watch actual simulator system alert was displayed and navigated. Physical-device HealthKit collection, iPhone lock-screen photo presentation, VoiceOver activation and actual app background execution at arbitrary times remain unverified.
+- The source includes 166 new shared string keys and 17 Watch-specific keys with English, Korean and Japanese translations. Catalog format/manual extraction checks passed.
+- Scope follows the targeted test exception in the Codex adapter. The classifier signaled broad shared changes, so actual producers, scheduling, inbox, and affected UI routes were selected. No full local regression was requested.
+- The privacy default is OFF. iOS fixes repeating local notification content at scheduling time; without a later eligible execution, bounded one-time bridges can expire and recurring notifications may repeat their last general variant. See the [solution](../solutions/architecture/2026-12-24-adaptive-notification-copy.md).
