@@ -65,6 +65,8 @@ struct MealNutritionDetailSheet: View {
     @State private var glucoseAuthorizing = false
     @State private var glucoseError = false
     @State private var recordError = false
+    @State private var loadedRecordKey: DetailKey?
+    @State private var loadedGlucoseInterval: DateInterval?
     @State private var selectedReading: MealGlucoseReading?
     @State private var wantsGlucose = false
     @State private var glucoseRequest = UUID()
@@ -84,7 +86,10 @@ struct MealNutritionDetailSheet: View {
                     .accessibilityIdentifier("meal-nutrition-period")
                     let summary = MealNutritionSummary(records: records)
                     if recordError { Text("Meal records are unavailable.").foregroundStyle(.secondary) }
-                    MealMacroSummary(summary: summary)
+                    VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                        MealMacroSummary(summary: summary)
+                        PeriodShareFooter(snapshot: nutritionShareSnapshot(summary: summary), tint: .orange)
+                    }
                         .padding(DS.Spacing.lg)
                         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.lg))
                     VStack(alignment: .leading, spacing: DS.Spacing.sm) {
@@ -155,6 +160,7 @@ struct MealNutritionDetailSheet: View {
                 .chartXScale(domain: interval.map { $0.start...$0.end } ?? day...day.addingTimeInterval(86_400))
                 .frame(height: 180)
                 .accessibilityIdentifier("meal-glucose-chart")
+                PeriodShareFooter(snapshot: glucoseShareSnapshot, tint: .teal)
                 Text("Glucose measurements and meal times are shown together. Missing readings remain blank.")
                     .font(.caption).foregroundStyle(.secondary)
                 Text("Measurements").font(.headline)
@@ -204,8 +210,61 @@ struct MealNutritionDetailSheet: View {
         do {
             guard let interval else { return }
             records = try store.records(in: interval)
+            loadedRecordKey = detailKey
             recordError = false
-        } catch { records = []; recordError = true }
+        } catch { records = []; loadedRecordKey = nil; recordError = true }
+    }
+
+    private func nutritionShareSnapshot(summary: MealNutritionSummary) -> PeriodShareSnapshot? {
+        guard loadedRecordKey == detailKey, let interval, let energy = summary.nutrients.energyKcal,
+              energy.isFinite else { return nil }
+        let calendar = Calendar.current
+        let grouped = Dictionary(grouping: records, by: { calendar.startOfDay(for: $0.consumedAt) })
+        let points = grouped.compactMap { date, meals -> ChartDataPoint? in
+            guard let value = MealNutritionSummary(records: meals).nutrients.energyKcal, value.isFinite else { return nil }
+            return ChartDataPoint(date: date, value: value)
+        }.sorted { $0.date < $1.date }
+        let title = String(localized: "Recorded intake")
+        let macros: [(String, Double?)] = [
+            (String(localized: "Protein"), summary.nutrients.proteinG),
+            (String(localized: "Carbohydrates"), summary.nutrients.carbohydratesG),
+            (String(localized: "Fat"), summary.nutrients.fatG)
+        ]
+        let facts = macros.compactMap { label, value in
+            value.map { HeroShareSnapshot.Fact(title: label, value: MealDisplay.value($0) + " g") }
+        } + [.init(title: String(localized: "Recorded days"), value: "\(summary.recordedDays) / \(days)")]
+        return PeriodShareSnapshot(title: title, rangeLabel: shareRange(interval),
+            basis: String(localized: "Daily totals"), primaryLabel: title,
+            primaryValue: MealDisplay.value(energy), unit: "kcal", start: interval.start, end: interval.end,
+            series: [.init(label: title, kind: .bar, points: points)],
+            facts: facts, notice: summary.incompleteItems > 0 ? String(localized: "Partial records") : nil,
+            preset: .wellness)
+    }
+
+    private var glucoseShareSnapshot: PeriodShareSnapshot? {
+        guard loadedGlucose, !glucoseLoading, let interval, loadedGlucoseInterval == interval,
+              let unit = measurements.first?.unit, measurements.allSatisfy({ $0.unit == unit }),
+              let latest = measurements.max(by: { $0.date < $1.date }) else { return nil }
+        let points = measurements.map { ChartDataPoint(date: $0.date, value: $0.value) }
+        let title = String(localized: "Meals and blood glucose")
+        let values = points.map(\.value).filter(\.isFinite)
+        guard !values.isEmpty else { return nil }
+        let facts: [HeroShareSnapshot.Fact] = [
+            .init(title: String(localized: "Avg"), value: MealDisplay.value(values.reduce(0, +) / Double(values.count))),
+            .init(title: String(localized: "Min"), value: MealDisplay.value(values.min() ?? 0)),
+            .init(title: String(localized: "Max"), value: MealDisplay.value(values.max() ?? 0))
+        ]
+        return PeriodShareSnapshot(title: title, rangeLabel: shareRange(interval),
+            basis: String(localized: "Measurements"), primaryLabel: String(localized: "Latest"),
+            primaryValue: MealDisplay.value(latest.value), unit: unit, start: interval.start, end: interval.end,
+            series: [.init(label: String(localized: "Glucose"), kind: .point, points: points)], facts: facts, preset: .wellness,
+            markers: records.map(\.consumedAt))
+    }
+
+    private func shareRange(_ interval: DateInterval) -> String {
+        let last = interval.end.addingTimeInterval(-1)
+        return interval.start.formatted(date: .abbreviated, time: .omitted) + " – " +
+            last.formatted(date: .abbreviated, time: .omitted)
     }
 
     private func loadGlucose(requestAccess: Bool) async {
@@ -235,6 +294,7 @@ struct MealNutritionDetailSheet: View {
                                                                                 bundleIdentifier: "test.sensor", device: "Test sensor"))
             }
             loadedGlucose = true
+            loadedGlucoseInterval = interval
             wantsGlucose = true
             glucoseError = false
             return
@@ -246,6 +306,7 @@ struct MealNutritionDetailSheet: View {
             guard self.interval == interval, glucoseRequest == request, !Task.isCancelled else { return }
             measurements = readings
             loadedGlucose = true
+            loadedGlucoseInterval = interval
             glucoseError = false
         } catch {
             guard glucoseRequest == request, self.interval == interval, !Task.isCancelled else { return }

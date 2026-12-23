@@ -1337,7 +1337,8 @@ enum TestDataSeeder {
                 calories: Double(200 + index * 50),
                 exerciseDefinitionID: exercise.defID,
                 primaryMuscles: exercise.muscles,
-                equipment: .barbell
+                equipment: .barbell,
+                rpe: ProcessInfo.processInfo.arguments.contains("--ui-period-share-rpe-fixture") ? 6 + index : nil
             )
             if ProcessInfo.processInfo.arguments.contains("--ui-today-date-history-fixture") {
                 switch index {

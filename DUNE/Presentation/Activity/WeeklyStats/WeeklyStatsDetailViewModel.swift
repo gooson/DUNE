@@ -67,6 +67,7 @@ final class WeeklyStatsDetailViewModel {
 
     var comparison: PeriodComparison?
     var chartDailyBreakdown: [DailyVolumePoint] = []
+    private(set) var isWorkoutHistoryComplete = false
     var summaryStats: [ActivityStat] = []
     var isLoading = false
     var errorMessage: String?
@@ -108,6 +109,7 @@ final class WeeklyStatsDetailViewModel {
         }
 
         guard isCurrentLoadRequest(requestID) else { return }
+        isWorkoutHistoryComplete = !workoutResult.didFail
         chartDailyBreakdown = TrainingVolumeAnalysisService.buildHistoryDailyBreakdown(
             workouts: workouts,
             manualRecords: historySnapshots,
@@ -135,6 +137,7 @@ final class WeeklyStatsDetailViewModel {
         loadTask?.cancel()
         comparison = nil
         chartDailyBreakdown = []
+        isWorkoutHistoryComplete = false
         summaryStats = []
         isLoading = false
     }

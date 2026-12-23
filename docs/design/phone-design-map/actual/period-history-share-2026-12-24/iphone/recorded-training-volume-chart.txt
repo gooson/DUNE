@@ -1,0 +1,200 @@
+Attributes: Application, 0x10ba17700, pid: 29464, label: 'Dune'
+Element subtree:
+ →Application, 0x10ba17700, pid: 29464, label: 'Dune'
+    Window (Main), 0x10ba16440, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10ba14000, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10ba14280, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10ba143c0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10ba14640, {{-402.0, -874.0}, {1206.0, 2622.0}}
+          Other, 0x10ba14780, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10ba148c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10ba17c00, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10ba17d40, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10ba17e80, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10ba17980, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10ba170c0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x10ba17340, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10ba17480, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x10ba17840, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Muscle Map'
+                              Button, 0x10ba17ac0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+                              StaticText, 0x10ba15e00, {{153.0, 73.7}, {95.7, 20.7}}, label: 'Muscle Map'
+                            Other, 0x10ba15f40, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10ba161c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x10ba16300, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x10ba16580, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Image, 0x10ba166c0, {{-35.3, 0.0}, {472.7, 874.0}}
+                                    ScrollView, 0x10ba16800, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'activity-musclemap-detail-screen'
+                                      Other, 0x10ba16940, {{0.0, -206.7}, {402.0, 997.7}}
+                                        Button, 0x10ba16a80, {{32.0, -174.7}, {63.3, 44.0}}, identifier: 'a03-muscle-picker', label: 'Quads', value: Quads
+                                          Button, 0x10ba16bc0, {{32.0, -174.7}, {63.3, 44.0}}
+                                            StaticText, 0x10ba16d00, {{32.0, -161.7}, {46.3, 18.0}}, label: 'Quads'
+                                            Image, 0x10ba16e40, {{83.7, -155.7}, {10.3, 6.0}}, identifier: 'chevron.down', label: 'Go Down'
+                                        Button, 0x10ba175c0, {{103.3, -174.7}, {44.0, 44.0}}, identifier: 'activity-muscle-map-algorithm-info', label: 'About Muscle Map'
+                                        Button, 0x10ba17200, {{264.7, -164.7}, {66.7, 24.0}}, identifier: 'activity-muscle-map-mode', label: 'Recovery', Selected
+                                        Button, 0x10ba16f80, {{339.3, -164.7}, {30.7, 18.0}}, identifier: 'activity-muscle-map-mode', label: 'Sets'
+                                        StaticText, 0x10ba16080, {{32.0, -111.0}, {133.0, 18.0}}, identifier: 'musclemap-detail-header', label: 'Recovery Estimate'
+                                        StaticText, 0x10ba14500, {{32.0, -89.0}, {162.7, 26.3}}, label: 'Fully Recovered'
+                                        Button, 0x10ba14140, {{236.5, -69.1}, {18.5, 4.0}}, identifier: 'musclemap-body-front-traps', label: 'Traps, front of body', value: No Data
+                                        Button, 0x1073f9540, {{226.4, -66.4}, {38.7, 11.0}}, identifier: 'musclemap-body-front-shoulders', label: 'Shoulders, front of body', value: Fully Recovered
+                                        StaticText, 0x1073fb5c0, {{32.0, -58.7}, {58.3, 18.0}}, label: 'L1 / L10'
+                                        Button, 0x1073fb980, {{233.2, -64.9}, {25.1, 13.8}}, identifier: 'musclemap-body-front-chest', label: 'Chest, front of body', value: Fully Recovered
+                                        Button, 0x1073fb480, {{309.9, -65.6}, {38.7, 10.3}}, identifier: 'musclemap-body-back-shoulders', label: 'Shoulders, back of body', value: Fully Recovered
+                                        Button, 0x1073fb840, {{314.6, -64.3}, {29.3, 10.5}}, identifier: 'musclemap-body-back-lats', label: 'Lats, back of body', value: No Data
+                                        Button, 0x1073f8500, {{227.0, -57.3}, {37.4, 15.1}}, identifier: 'musclemap-body-front-triceps', label: 'Triceps, front of body', value: No Data
+                                        Button, 0x1073fb200, {{224.9, -54.9}, {41.6, 10.3}}, identifier: 'musclemap-body-front-biceps', label: 'Biceps, front of body', value: No Data
+                                        Button, 0x1073fae40, {{310.1, -57.6}, {38.2, 8.4}}, identifier: 'musclemap-body-back-triceps', label: 'Triceps, back of body', value: No Data
+                                        Button, 0x10a3ec000, {{319.9, -67.1}, {18.7, 20.3}}, identifier: 'musclemap-body-back-traps', label: 'Traps, back of body', value: No Data
+                                        Button, 0x10a3ec140, {{239.3, -46.2}, {12.9, 11.3}}, identifier: 'musclemap-body-front-core', label: 'Core, front of body', value: No Data
+                                        StaticText, 0x10a3ec280, {{32.0, -36.7}, {156.3, 14.3}}, label: 'Updated Dec 24 at 3:25 AM'
+                                        Button, 0x10a3ec3c0, {{218.6, -44.5}, {54.3, 21.3}}, identifier: 'musclemap-body-front-forearms', label: 'Forearms, front of body', value: No Data
+                                        Button, 0x10a3ec500, {{317.7, -45.8}, {23.0, 17.6}}, identifier: 'musclemap-body-back-back', label: 'Back, back of body', value: No Data
+                                        Button, 0x10a3ec640, {{303.0, -40.4}, {52.4, 17.8}}, identifier: 'musclemap-body-back-forearms', label: 'Forearms, back of body', value: No Data
+                                        Button, 0x10a3ec780, {{32.0, -18.3}, {152.3, 44.0}}, identifier: 'a03-recovery-evidence', label: 'Recovery Evidence', value: Collapsed
+                                          StaticText, 0x10a3ec8c0, {{32.0, -18.3}, {152.3, 44.0}}, label: 'Recovery Evidence'
+                                          Image, 0x10a3eca00, {{172.7, 0.7}, {10.3, 6.0}}, identifier: 'chevron.down', label: 'Go Down'
+                                        Button, 0x10a3ecb40, {{231.2, -26.3}, {29.1, 32.4}}, identifier: 'musclemap-body-front-quadriceps', label: 'Quads, front of body', value: Fully Recovered, Selected
+                                        Button, 0x10a3ecc80, {{316.9, -29.0}, {24.7, 16.5}}, identifier: 'musclemap-body-back-glutes', label: 'Glutes, back of body', value: No Data
+                                        Button, 0x10a3ecdc0, {{317.0, -14.9}, {24.4, 26.9}}, identifier: 'musclemap-body-back-hamstrings', label: 'Hamstrings, back of body', value: No Data
+                                        Button, 0x10a3ecf00, {{232.7, 12.9}, {26.0, 25.7}}, identifier: 'musclemap-body-front-calves', label: 'Calves, front of body', value: Fully Recovered
+                                        Button, 0x10a3ed040, {{316.2, 8.8}, {26.1, 20.7}}, identifier: 'musclemap-body-back-calves', label: 'Calves, back of body', value: Fully Recovered
+                                        StaticText, 0x10a3ed180, {{32.0, 41.7}, {55.7, 13.3}}, identifier: 'activity-muscle-map-legend-recovery', label: 'Recovered'
+                                        StaticText, 0x10a3ed2c0, {{151.3, 41.7}, {45.7, 13.3}}, identifier: 'activity-muscle-map-legend-recovery', label: 'Fatigued'
+                                        StaticText, 0x10a3ed400, {{32.0, 74.7}, {147.0, 14.3}}, label: 'All 4 muscle groups ready'
+                                        StaticText, 0x10a3ed540, {{33.0, 93.1}, {224.7, 14.3}}, label: 'Gray areas have insufficient records'
+                                        Other, 0x10a3ed680, {{16.0, 155.3}, {370.0, 555.7}}, identifier: 'a03-recorded-volume'
+                                          Other, 0x10a3ed7c0, {{16.0, 155.3}, {370.0, 555.7}}
+                                          StaticText, 0x10a3ed900, {{28.0, 167.4}, {208.3, 20.3}}, label: 'Recorded Training Volume'
+                                          Button, 0x10a3eda40, {{28.0, 191.7}, {44.0, 44.0}}, identifier: 'a03-volume-period-7', label: '7 days'
+                                          Button, 0x10a3edb80, {{74.0, 191.7}, {44.0, 44.0}}, identifier: 'a03-volume-period-14', label: '14 days', Selected
+                                            StaticText, 0x10a3edcc0, {{74.0, 191.7}, {44.0, 44.0}}, label: '14d'
+                                            Other, 0x10a3ede00, {{84.0, 232.7}, {24.0, 3.0}}
+                                          Button, 0x10a3edf40, {{120.0, 191.7}, {44.0, 44.0}}, identifier: 'a03-volume-period-28', label: '28 days'
+                                          StaticText, 0x10a3ee080, {{28.0, 247.7}, {36.7, 14.3}}, label: 'Quads'
+                                          StaticText, 0x10a3ee1c0, {{68.7, 247.7}, {3.7, 14.3}}, label: '·'
+                                          StaticText, 0x10a3ee300, {{76.3, 247.7}, {62.0, 14.3}}, label: 'Dec 11 – 24'
+                                          StaticText, 0x10a3ee440, {{28.0, 274.1}, {119.7, 33.7}}, label: '2,320 kg'
+                                          StaticText, 0x10a3ee580, {{155.7, 286.4}, {121.7, 18.0}}, label: '3 sets completed'
+                                          StaticText, 0x10a3ee6c0, {{155.7, 306.4}, {53.7, 18.0}}, label: '29 reps'
+                                          Other, 0x10a3ee800, {{28.0, 344.3}, {346.0, 110.0}}, label: 'Training Volume by Day'
+                                            Other, 0x10a3ee940, {{63.0, 344.3}, {23.3, 92.0}}, label: 'Dec 11, 2026 at 12 AM to Dec 13, 2026 at 12 AM', value: 0 to 0, 2 values
+                                            Other, 0x10a3eea80, {{86.3, 344.3}, {23.3, 92.0}}, label: 'Dec 13, 2026 at 12 AM to Dec 15, 2026 at 12 AM', value: 0 to 0, 2 values
+                                            Other, 0x10a3eebc0, {{109.7, 344.3}, {23.3, 92.0}}, label: 'Dec 15, 2026 at 12 AM to Dec 17, 2026 at 12 AM', value: 0 to 0, 2 values
+                                            Other, 0x10a3eed00, {{133.0, 344.3}, {23.3, 92.0}}, label: 'Dec 17, 2026 at 12 AM to Dec 19, 2026 at 12 AM', value: 0 to 0, 2 values
+                                            Other, 0x10a3eee40, {{156.3, 344.3}, {23.3, 92.0}}, label: 'Dec 19, 2026 at 12 AM to Dec 21, 2026 at 12 AM', value: 0 to 0, 2 values
+                                            Other, 0x10a3eef80, {{179.7, 344.3}, {23.3, 92.0}}, label: 'Dec 21, 2026 at 12 AM to Dec 23, 2026 at 12 AM', value: 0 to 0, 2 values
+                                            Other, 0x10a3ef0c0, {{203.0, 344.3}, {23.3, 92.0}}, label: 'Dec 23, 2026 at 12 AM to Dec 25, 2026 at 12 AM', value: 2,320 to 0, 2 values
+                                          StaticText, 0x10a3ef200, {{28.0, 474.4}, {311.0, 33.7}}, label: 'Completed warmups count. The same workout can appear under more than one muscle.'
+                                          StaticText, 0x10a3ef340, {{28.0, 520.1}, {250.0, 15.7}}, label: 'Some workout records could not be read.'
+                                          Button, 0x10a3ef480, {{326.0, 552.7}, {48.0, 44.0}}, identifier: 'period-share-button', label: 'Share Image'
+                                          Other, 0x10a3ef5c0, {{28.0, 608.7}, {346.0, 0.3}}
+                                          StaticText, 0x10a3ef700, {{28.0, 621.1}, {136.7, 18.0}}, identifier: 'a03-workout-summary', label: 'Workout Records, 1'
+                                            StaticText, 0x10a3ef840, {{28.0, 621.1}, {123.0, 18.0}}, label: 'Workout Records'
+                                            StaticText, 0x10a3ef980, {{155.0, 621.1}, {9.7, 18.0}}, label: '1'
+                                          StaticText, 0x10a3efac0, {{332.0, 622.2}, {42.0, 15.7}}, identifier: 'a03-workout-duration', label: '20 min'
+                                          Button, 0x10a3efc00, {{28.0, 651.0}, {346.0, 48.0}}, identifier: 'a03-volume-workout-record-53C152FE-F7A0-4E3B-838B-15B320C9794C', label: '레그 프레스, Dec 23 at 3:25 AM, 2,320 kg'
+                                            Image, 0x10a3efd40, {{28.0, 657.0}, {36.0, 36.0}}, identifier: 'figure.strengthtraining.traditional', label: 'Figure Doing Traditional Strength Training'
+                                            StaticText, 0x10a3efe80, {{72.0, 657.9}, {68.7, 18.0}}, label: '레그 프레스'
+                                            StaticText, 0x10a404000, {{292.7, 666.1}, {64.3, 18.0}}, label: '2,320 kg'
+                                            StaticText, 0x10a404140, {{72.0, 677.9}, {104.3, 14.3}}, label: 'Dec 23 at 3:25 AM'
+                                            Image, 0x10a404280, {{367.3, 670.0}, {6.0, 10.3}}, identifier: 'chevron.forward', label: 'Forward'
+                                        Button, 0x10a4043c0, {{16.0, 731.0}, {370.0, 44.0}}, identifier: 'a03-analysis', label: 'All Muscle Analysis', value: Collapsed
+                                          StaticText, 0x10a404500, {{16.0, 731.0}, {370.0, 44.0}}, label: 'All Muscle Analysis'
+                                          Image, 0x10a404640, {{369.3, 749.0}, {14.7, 8.3}}, identifier: 'chevron.down', label: 'Go Down'
+                                      Other, 0x10a404780, {{0.0, -0.0}, {402.0, 874.0}}
+                                        Other, 0x10a4048c0, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x10a404a00, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x10a404b40, {{0.0, -0.0}, {402.0, 874.0}}
+                                        Other, 0x10a404c80, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x10a404dc0, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x10a404f00, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 2 pages', value: 100%
+                                        Other, 0x10a405040, {{396.0, 299.3}, {3.0, 488.7}}
+                                      Other, 0x10a405180, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 2 pages', value: 100%
+                                        Other, 0x10a4052c0, {{396.0, 299.3}, {3.0, 488.7}}
+                            Toolbar, 0x10a405400, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x10a405540, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10a405680, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10a4057c0, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x10a405900, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x10a405a40, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x10a405b80, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x10a405cc0, {{21.0, 791.0}, {95.0, 54.0}}
+                          Other, 0x10a405e00, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x10a405f40, {{25.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-today', label: 'Today'
+                              Image, 0x10a406080, {{60.0, 798.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                            Button, 0x10a4061c0, {{110.7, 795.0}, {95.0, 54.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                              Image, 0x10a406300, {{146.7, 799.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                            Button, 0x10a406440, {{196.3, 795.0}, {95.0, 54.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                              Image, 0x10a406580, {{229.7, 802.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                            Button, 0x10a4066c0, {{282.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-life', label: 'Life'
+                              Image, 0x10a406800, {{313.7, 801.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                          Other, 0x10a406940, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x10a406a80, {{110.7, 795.0}, {95.0, 54.0}}
+                            Other, 0x10a406bc0, {{110.7, 795.0}, {95.0, 54.0}}
+                              Other, 0x10a406d00, {{110.7, 795.0}, {95.0, 54.0}}
+                              Other, 0x10a406e40, {{110.7, 795.0}, {95.0, 54.0}}
+                                Other, 0x10a406f80, {{110.7, 795.0}, {95.0, 54.0}}
+                                  Other, 0x10a4070c0, {{110.7, 795.0}, {95.0, 54.0}}
+                                    Other, 0x10a407200, {{110.7, 795.0}, {95.0, 54.0}}
+                                  Other, 0x10a407340, {{110.7, 795.0}, {95.0, 54.0}}
+                                Other, 0x10a407480, {{110.7, 795.0}, {95.0, 54.0}}
+                    Other, 0x10a4075c0, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x10a407700, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x10a407840, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x10a407980, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x10a407ac0, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x10a407c00, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x10a407d40, {{0.0, 62.0}, {402.0, 778.0}}
+              Other, 0x10a407e80, {{201.0, 451.0}, {0.0, 0.0}}
+      Other, 0x10ba10000, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10ba10140, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x10ba10280, {{0.0, 62.0}, {402.0, 812.0}}
+          Other, 0x10ba103c0, {{0.0, 62.0}, {402.0, 812.0}}
+            Other, 0x10ba10500, {{0.0, 62.0}, {402.0, 812.0}}
+              Other, 0x10ba10640, {{0.0, 62.0}, {402.0, 812.0}}
+                Other, 0x10ba10780, {{0.0, 62.0}, {402.0, 812.0}}
+                  NavigationBar, 0x10ba108c0, {{0.0, 78.0}, {402.0, 54.0}}, identifier: 'Recorded Training Volume · Quads'
+                    Other, 0x10ba10a00, {{20.0, 82.0}, {68.3, 36.0}}
+                      Other, 0x10ba10b40, {{20.0, 82.0}, {68.3, 36.0}}
+                        Button, 0x10ba10c80, {{20.0, 82.0}, {68.3, 36.0}}, identifier: 'hero-share-close', label: 'Close'
+                    StaticText, 0x10ba10dc0, {{104.3, 89.7}, {273.3, 20.7}}, label: 'Recorded Training Volume · Quads'
+                  Other, 0x10ba10f00, {{0.0, 62.0}, {402.0, 812.0}}
+                    Other, 0x10ba11040, {{0.0, 62.0}, {402.0, 812.0}}
+                      Other, 0x10ba11180, {{0.0, 62.0}, {402.0, 812.0}}
+                        Other, 0x10ba112c0, {{0.0, 62.0}, {402.0, 812.0}}
+                          ScrollView, 0x10ba11400, {{0.0, 62.0}, {402.0, 812.0}}, identifier: 'hero-share-preview'
+                            Other, 0x10ba11540, {{0.0, 62.0}, {402.0, 812.0}}
+                              Other, 0x10ba11680, {{0.0, 62.0}, {402.0, 110.0}}
+                            Other, 0x10ba117c0, {{0.0, 62.0}, {402.0, 812.0}}
+                            Other, 0x10ba11900, {{0.0, 132.0}, {402.0, 807.3}}
+                              Button, 0x10ba11a40, {{29.0, 148.0}, {344.0, 430.0}}, identifier: 'hero-share-image', label: 'Recorded Training Volume · Quads', value: Recorded Training ...
+                              SegmentedControl, 0x10ba11b80, {{16.0, 594.0}, {370.0, 31.0}}, identifier: 'period-share-layout'
+                                Button, 0x10ba11cc0, {{16.0, 594.0}, {185.0, 32.0}}, label: 'Complete history'
+                                Button, 0x10ba11e00, {{201.0, 594.0}, {185.0, 32.0}}, label: 'Chart focus', Selected
+                              SegmentedControl, 0x10ba11f40, {{16.0, 637.0}, {370.0, 31.0}}, identifier: 'hero-share-format'
+                                Button, 0x10ba12080, {{16.0, 637.0}, {185.0, 32.0}}, label: 'Feed 4:5', Selected
+                                Button, 0x10ba121c0, {{201.0, 637.0}, {185.0, 32.0}}, label: 'Story 9:16'
+                              Button, 0x10ba12300, {{16.0, 680.0}, {370.0, 34.3}}, identifier: 'hero-share-theme', label: 'Theme, Theme, Desert Warm'
+                                StaticText, 0x10ba12440, {{257.3, 687.0}, {100.0, 20.3}}, label: 'Desert Warm'
+                              SegmentedControl, 0x10ba12580, {{16.0, 726.3}, {370.0, 31.0}}, identifier: 'hero-share-appearance'
+                                Button, 0x10ba126c0, {{16.0, 726.3}, {185.0, 32.0}}, label: 'Light appearance', Selected
+                                Button, 0x10ba12800, {{201.0, 726.3}, {185.0, 32.0}}, label: 'Dark appearance'
+                              Switch, 0x10ba12940, {{16.0, 769.3}, {370.0, 28.0}}, identifier: 'hero-share-qr', label: 'Show app QR code', value: 1
+                                StaticText, 0x10ba12a80, {{16.0, 773.2}, {145.3, 20.3}}, label: 'Show app QR code'
+                                Switch, 0x10ba12bc0, {{325.0, 769.3}, {63.0, 28.0}}, value: 1
+                              Button, 0x10ba12d00, {{16.0, 813.3}, {370.0, 58.0}}, identifier: 'hero-share-send', label: 'Share Image'
+                                StaticText, 0x10ba12e40, {{16.0, 813.3}, {370.0, 58.0}}, label: 'Share Image'
+                                Image, 0x10ba12f80, {{142.0, 832.3}, {15.0, 20.0}}, identifier: 'square.and.arrow.up', label: 'Share'
+                              Button, 0x10ba130c0, {{125.7, 891.3}, {150.7, 20.3}}, identifier: 'hero-share-copy-link', label: 'Copy App Store link'
+                            Other, 0x10ba13200, {{369.0, 132.0}, {30.0, 680.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x10ba13340, {{396.0, 135.0}, {3.0, 600.7}}
+                            Other, 0x10ba13480, {{369.0, 132.0}, {30.0, 680.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x10ba135c0, {{396.0, 135.0}, {3.0, 600.7}}
+                  Toolbar, 0x10ba13700, {{0.0, 62.0}, {402.0, 812.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10ba13840, {{0.0, 62.0}, {402.0, 812.0}}
+Path to element:
+ →Application, 0x10ba17700, pid: 29464, label: 'Dune'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10ba13980, pid: 29464, label: 'Dune'
+  }

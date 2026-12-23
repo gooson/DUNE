@@ -1,0 +1,185 @@
+Attributes: Application, 0x10b891680, pid: 28998, label: 'Dune'
+Element subtree:
+ →Application, 0x10b891680, pid: 28998, label: 'Dune'
+    Window (Main), 0x10b8917c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10b891900, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10b891a40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10b891b80, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10b891cc0, {{-402.0, -874.0}, {1206.0, 2622.0}}
+          Other, 0x10b891e00, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10b891f40, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10b892080, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10b8921c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10b892300, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10b892440, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10b892580, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x10b8926c0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10b892800, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x10b892940, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10b892a80, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x10b892bc0, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x10b892d00, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x10b892e40, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x10b892f80, {{0.0, 0.0}, {402.0, 874.0}}
+                                        NavigationBar, 0x10b8930c0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Activity Detail'
+                                          Button, 0x10b893200, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+                                          StaticText, 0x10b893340, {{145.7, 73.7}, {110.3, 20.7}}, label: 'Activity Detail'
+                                        Other, 0x10b893480, {{0.0, 0.0}, {402.0, 874.0}}
+                                          Other, 0x10b8935c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                            Other, 0x10b893700, {{0.0, 0.0}, {402.0, 874.0}}
+                                              Other, 0x10b893840, {{0.0, 0.0}, {402.0, 874.0}}
+                                                Image, 0x10b893980, {{-35.3, 0.0}, {472.7, 874.0}}
+                                                ScrollView, 0x10b893ac0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'habit-heatmap-detail-scroll'
+                                                  Other, 0x10b893c00, {{0.0, -459.3}, {402.0, 1250.3}}
+                                                    StaticText, 0x10b893d40, {{59.3, -423.3}, {93.0, 18.0}}, identifier: 'habit-heatmap-period', label: 'Last 90 Days'
+                                                    StaticText, 0x10b893e80, {{36.0, -393.3}, {20.0, 40.7}}, identifier: 'habit-heatmap-total', label: '7'
+                                                    StaticText, 0x10aaa0000, {{36.0, -340.7}, {123.7, 18.0}}, identifier: 'habit-heatmap-total-label', label: 'Total Completions'
+                                                    StaticText, 0x10aaa3e80, {{28.0, -230.7}, {29.7, 26.3}}, identifier: 'habit-heatmap-average', label: '0.1'
+                                                    StaticText, 0x10aaa0500, {{28.0, -200.3}, {77.0, 14.3}}, label: 'Daily Average'
+                                                    StaticText, 0x10aaa0140, {{158.0, -230.7}, {14.0, 26.3}}, identifier: 'habit-heatmap-streak', label: '5'
+                                                    StaticText, 0x1073f9180, {{158.0, -200.3}, {85.3, 14.3}}, label: 'Longest Streak'
+                                                    StaticText, 0x1073fabc0, {{288.0, -230.7}, {12.7, 26.3}}, identifier: 'habit-heatmap-active-days', label: '7'
+                                                    StaticText, 0x1073f8500, {{288.0, -200.3}, {66.3, 14.3}}, label: 'Active Days'
+                                                    StaticText, 0x1073fbe80, {{53.7, -138.0}, {99.0, 20.3}}, identifier: 'habit-heatmap-map-title', label: 'Activity Map'
+                                                    StaticText, 0x1073fb0c0, {{28.0, -105.7}, {253.7, 14.3}}, label: 'Daily habit completions over the last 90 days'
+                                                    StaticText, 0x1073fa440, {{28.0, -76.0}, {23.0, 13.3}}, identifier: 'habit-heatmap-detail-grid-day-0', label: 'Mon'
+                                                    StaticText, 0x1073f97c0, {{28.0, -53.0}, {19.3, 13.3}}, identifier: 'habit-heatmap-detail-grid-day-1', label: 'Tue'
+                                                    StaticText, 0x1073fad00, {{28.0, -29.9}, {23.7, 13.3}}, identifier: 'habit-heatmap-detail-grid-day-2', label: 'Wed'
+                                                    StaticText, 0x1073fa940, {{28.0, -6.9}, {20.3, 13.3}}, identifier: 'habit-heatmap-detail-grid-day-3', label: 'Thu'
+                                                    StaticText, 0x1073faa80, {{28.0, 16.1}, {13.7, 13.3}}, identifier: 'habit-heatmap-detail-grid-day-4', label: 'Fri'
+                                                    StaticText, 0x1073fb840, {{28.0, 39.1}, {17.3, 13.3}}, identifier: 'habit-heatmap-detail-grid-day-5', label: 'Sat'
+                                                    StaticText, 0x1073f8b40, {{28.0, 62.2}, {20.3, 13.3}}, identifier: 'habit-heatmap-detail-grid-day-6', label: 'Sun'
+                                                    StaticText, 0x10ba14000, {{28.0, 90.8}, {24.0, 13.3}}, identifier: 'habit-heatmap-detail-legend-less', label: 'Less'
+                                                    StaticText, 0x10ba14140, {{136.0, 90.8}, {27.0, 13.3}}, identifier: 'habit-heatmap-detail-legend-more', label: 'More'
+                                                    StaticText, 0x10ba14280, {{49.3, 148.2}, {97.3, 20.3}}, identifier: 'habit-heatmap-weekday-title', label: 'By Weekday'
+                                                    StaticText, 0x10ba143c0, {{24.0, 181.5}, {30.3, 18.0}}, label: 'Mon'
+                                                    StaticText, 0x10ba14500, {{370.3, 183.3}, {7.7, 14.3}}, identifier: 'habit-heatmap-weekday-count-0', label: '1'
+                                                    StaticText, 0x10ba14640, {{24.0, 213.5}, {25.3, 18.0}}, label: 'Tue'
+                                                    StaticText, 0x10ba14780, {{370.3, 215.3}, {7.7, 14.3}}, identifier: 'habit-heatmap-weekday-count-1', label: '1'
+                                                    StaticText, 0x10ba148c0, {{24.0, 245.5}, {31.0, 18.0}}, label: 'Wed'
+                                                    StaticText, 0x10ba14a00, {{370.3, 247.3}, {7.7, 14.3}}, identifier: 'habit-heatmap-weekday-count-2', label: '0'
+                                                    StaticText, 0x10ba14b40, {{24.0, 277.5}, {26.7, 18.0}}, label: 'Thu'
+                                                    StaticText, 0x10ba14c80, {{370.3, 279.3}, {7.7, 14.3}}, identifier: 'habit-heatmap-weekday-count-3', label: '2'
+                                                    StaticText, 0x10ba14dc0, {{24.0, 309.5}, {17.3, 18.0}}, label: 'Fri'
+                                                    StaticText, 0x10ba14f00, {{370.3, 311.3}, {7.7, 14.3}}, identifier: 'habit-heatmap-weekday-count-4', label: '1'
+                                                    StaticText, 0x10ba15040, {{24.0, 341.5}, {22.7, 18.0}}, label: 'Sat'
+                                                    StaticText, 0x10ba15180, {{370.3, 343.3}, {7.7, 14.3}}, identifier: 'habit-heatmap-weekday-count-5', label: '1'
+                                                    StaticText, 0x10ba152c0, {{24.0, 373.5}, {26.7, 18.0}}, label: 'Sun'
+                                                    StaticText, 0x10ba15400, {{370.3, 375.3}, {7.7, 14.3}}, identifier: 'habit-heatmap-weekday-count-6', label: '1'
+                                                    StaticText, 0x10ba15540, {{98.3, 420.5}, {205.3, 14.3}}, label: 'Based on currently registered habits'
+                                                    Other, 0x10ba15680, {{12.0, 450.7}, {378.0, 328.3}}, identifier: 'habit-completion-chart'
+                                                      StaticText, 0x10ba157c0, {{26.0, 468.2}, {163.0, 20.3}}, identifier: 'habit-completion-chart-title', label: 'Completion Rate'
+                                                      Image, 0x10ba15900, {{26.0, 470.7}, {21.0, 15.7}}, identifier: 'habit-completion-chart-title', label: 'Chart Column'
+                                                      SegmentedControl, 0x10ba15a40, {{218.0, 463.0}, {160.0, 31.0}}
+                                                        Button, 0x10ba15b80, {{218.0, 463.0}, {80.0, 32.0}}, label: 'Weekly'
+                                                        Button, 0x10ba15cc0, {{298.0, 463.0}, {80.0, 32.0}}, label: 'Monthly', Selected
+                                                      Other, 0x10ba15e00, {{24.0, 521.0}, {354.0, 178.0}}
+                                                        Other, 0x10ba15f40, {{43.1, 521.0}, {24.3, 160.0}}, label: 'Jul 12, 2026 to Jul 26, 2026', value: 0
+                                                        Other, 0x10ba16080, {{91.8, 521.0}, {24.3, 160.0}}, label: 'Aug 9, 2026 to Aug 23, 2026', value: 0
+                                                        Other, 0x10ba161c0, {{140.5, 521.0}, {24.3, 160.0}}, label: 'Sep 6, 2026 to Sep 20, 2026', value: 0
+                                                        Other, 0x10ba16300, {{189.2, 521.0}, {24.3, 160.0}}, label: 'Oct 4, 2026 to Oct 18, 2026', value: 0
+                                                        Other, 0x10ba16440, {{262.3, 521.0}, {24.3, 160.0}}, label: 'Nov 15, 2026 to Nov 29, 2026', value: 0
+                                                        Other, 0x10ba16580, {{311.0, 521.0}, {24.3, 160.0}}, label: 'Dec 13, 2026 to Dec 27, 2026', value: 0.05
+                                                      Button, 0x10ba166c0, {{330.0, 723.0}, {48.0, 44.0}}, identifier: 'period-share-button', label: 'Share Image'
+                                                  Other, 0x10ba16800, {{0.0, -0.0}, {402.0, 874.0}}
+                                                    Other, 0x10ba16940, {{0.0, 0.0}, {402.0, 156.0}}
+                                                    Other, 0x10ba16a80, {{0.0, 741.0}, {402.0, 133.0}}
+                                                  Other, 0x10ba16bc0, {{0.0, -0.0}, {402.0, 874.0}}
+                                                    Other, 0x10ba16d00, {{0.0, 0.0}, {402.0, 156.0}}
+                                                    Other, 0x10ba16e40, {{0.0, 741.0}, {402.0, 133.0}}
+                                                  Other, 0x10ba16f80, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 2 pages', value: 100%
+                                                    Other, 0x10ba170c0, {{396.0, 384.7}, {3.0, 403.3}}
+                                                  Other, 0x10ba17200, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 2 pages', value: 100%
+                                                    Other, 0x10ba17340, {{396.0, 384.7}, {3.0, 403.3}}
+                                        Toolbar, 0x10ba17480, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                          Other, 0x10ba175c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                Toolbar, 0x10ba17700, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                  Other, 0x10ba17840, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x10ba17980, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10ba17ac0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10ba17c00, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10ba17d40, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x10ba17e80, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x10daa0000, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x10daa0140, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x10daa0280, {{21.0, 791.0}, {95.0, 54.0}}
+                          Other, 0x10daa03c0, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x10daa0500, {{25.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-today', label: 'Today'
+                              Image, 0x10daa0640, {{60.0, 798.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                            Button, 0x10daa0780, {{110.7, 795.0}, {95.0, 54.0}}, identifier: 'tab-activity', label: 'Activity'
+                              Image, 0x10daa08c0, {{146.7, 799.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                            Button, 0x10daa0a00, {{196.3, 795.0}, {95.0, 54.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                              Image, 0x10daa0b40, {{229.7, 802.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                            Button, 0x10daa0c80, {{282.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-life', label: 'Life', Selected
+                              Image, 0x10daa0dc0, {{313.7, 801.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                          Other, 0x10daa0f00, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x10daa1040, {{282.0, 795.0}, {95.0, 54.0}}
+                            Other, 0x10daa1180, {{282.0, 795.0}, {95.0, 54.0}}
+                              Other, 0x10daa12c0, {{282.0, 795.0}, {95.0, 54.0}}
+                              Other, 0x10daa1400, {{282.0, 795.0}, {95.0, 54.0}}
+                                Other, 0x10daa1540, {{282.0, 795.0}, {95.0, 54.0}}
+                                  Other, 0x10daa1680, {{282.0, 795.0}, {95.0, 54.0}}
+                                    Other, 0x10daa17c0, {{282.0, 795.0}, {95.0, 54.0}}
+                                  Other, 0x10daa1900, {{282.0, 795.0}, {95.0, 54.0}}
+                                Other, 0x10daa1a40, {{282.0, 795.0}, {95.0, 54.0}}
+                    Other, 0x10daa1b80, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x10daa1cc0, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x10daa1e00, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x10daa1f40, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x10daa2080, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x10daa21c0, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x10daa2300, {{0.0, 62.0}, {402.0, 778.0}}
+              Other, 0x10daa2440, {{201.0, 451.0}, {0.0, 0.0}}
+      Other, 0x10daa2580, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10daa26c0, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x10daa2800, {{0.0, 62.0}, {402.0, 812.0}}
+          Other, 0x10daa2940, {{0.0, 62.0}, {402.0, 812.0}}
+            Other, 0x10daa2a80, {{0.0, 62.0}, {402.0, 812.0}}
+              Other, 0x10daa2bc0, {{0.0, 62.0}, {402.0, 812.0}}
+                Other, 0x10daa2d00, {{0.0, 62.0}, {402.0, 812.0}}
+                  NavigationBar, 0x10daa2e40, {{0.0, 78.0}, {402.0, 54.0}}, identifier: 'Completion Rate'
+                    Other, 0x10daa2f80, {{20.0, 82.0}, {68.3, 36.0}}
+                      Other, 0x10daa30c0, {{20.0, 82.0}, {68.3, 36.0}}
+                        Button, 0x10daa3200, {{20.0, 82.0}, {68.3, 36.0}}, identifier: 'hero-share-close', label: 'Close'
+                    StaticText, 0x10daa3340, {{135.0, 89.7}, {132.0, 20.7}}, label: 'Completion Rate'
+                  Other, 0x10daa3480, {{0.0, 62.0}, {402.0, 812.0}}
+                    Other, 0x10daa35c0, {{0.0, 62.0}, {402.0, 812.0}}
+                      Other, 0x10daa3700, {{0.0, 62.0}, {402.0, 812.0}}
+                        Other, 0x10daa3840, {{0.0, 62.0}, {402.0, 812.0}}
+                          ScrollView, 0x10daa3980, {{0.0, 62.0}, {402.0, 812.0}}, identifier: 'hero-share-preview'
+                            Other, 0x10daa3ac0, {{0.0, 62.0}, {402.0, 812.0}}
+                              Other, 0x10daa3c00, {{0.0, 62.0}, {402.0, 110.0}}
+                            Other, 0x10daa3d40, {{0.0, 62.0}, {402.0, 812.0}}
+                            Other, 0x10daa3e80, {{0.0, 132.0}, {402.0, 807.3}}
+                              Button, 0x10daa4000, {{29.0, 148.0}, {344.0, 430.0}}, identifier: 'hero-share-image', label: 'Completion Rate', value: Completion Rate, J...
+                              SegmentedControl, 0x10daa4140, {{16.0, 594.0}, {370.0, 31.0}}, identifier: 'period-share-layout'
+                                Button, 0x10daa4280, {{16.0, 594.0}, {185.0, 32.0}}, label: 'Complete history', Selected
+                                Button, 0x10daa43c0, {{201.0, 594.0}, {185.0, 32.0}}, label: 'Chart focus'
+                              SegmentedControl, 0x10daa4500, {{16.0, 637.0}, {370.0, 31.0}}, identifier: 'hero-share-format'
+                                Button, 0x10daa4640, {{16.0, 637.0}, {185.0, 32.0}}, label: 'Feed 4:5', Selected
+                                Button, 0x10daa4780, {{201.0, 637.0}, {185.0, 32.0}}, label: 'Story 9:16'
+                              Button, 0x10daa48c0, {{16.0, 680.0}, {370.0, 34.3}}, identifier: 'hero-share-theme', label: 'Theme, Theme, Desert Warm'
+                                StaticText, 0x10daa4a00, {{257.3, 687.0}, {100.0, 20.3}}, label: 'Desert Warm'
+                              SegmentedControl, 0x10daa4b40, {{16.0, 726.3}, {370.0, 31.0}}, identifier: 'hero-share-appearance'
+                                Button, 0x10daa4c80, {{16.0, 726.3}, {185.0, 32.0}}, label: 'Light appearance', Selected
+                                Button, 0x10daa4dc0, {{201.0, 726.3}, {185.0, 32.0}}, label: 'Dark appearance'
+                              Switch, 0x10daa4f00, {{16.0, 769.3}, {370.0, 28.0}}, identifier: 'hero-share-qr', label: 'Show app QR code', value: 1
+                                StaticText, 0x10daa5040, {{16.0, 773.2}, {145.3, 20.3}}, label: 'Show app QR code'
+                                Switch, 0x10daa5180, {{325.0, 769.3}, {63.0, 28.0}}, value: 1
+                              Button, 0x10daa52c0, {{16.0, 813.3}, {370.0, 58.0}}, identifier: 'hero-share-send', label: 'Share Image'
+                                StaticText, 0x10daa5400, {{16.0, 813.3}, {370.0, 58.0}}, label: 'Share Image'
+                                Image, 0x10daa5540, {{142.0, 832.3}, {15.0, 20.0}}, identifier: 'square.and.arrow.up', label: 'Share'
+                              Button, 0x10daa5680, {{125.7, 891.3}, {150.7, 20.3}}, identifier: 'hero-share-copy-link', label: 'Copy App Store link'
+                            Other, 0x10daa57c0, {{369.0, 132.0}, {30.0, 680.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x10daa5900, {{396.0, 431.7}, {3.0, 377.3}}
+                            Other, 0x10daa5a40, {{369.0, 132.0}, {30.0, 680.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x10daa5b80, {{396.0, 431.7}, {3.0, 377.3}}
+                  Toolbar, 0x10daa5cc0, {{0.0, 62.0}, {402.0, 812.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10daa5e00, {{0.0, 62.0}, {402.0, 812.0}}
+Path to element:
+ →Application, 0x10b891680, pid: 28998, label: 'Dune'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10daa5f40, pid: 28998, label: 'Dune'
+  }

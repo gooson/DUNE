@@ -70,6 +70,7 @@ struct HabitCompletionChartView: View {
                 }
                 .padding(.top, dynamicTypeSize.isAccessibilitySize ? accessibleAxisTopPadding : 8)
                 .frame(minHeight: 200)
+            PeriodShareFooter(snapshot: shareSnapshot, tint: DS.Color.tabLife)
         }
         .padding(DS.Spacing.md)
         .background {
@@ -78,6 +79,44 @@ struct HabitCompletionChartView: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("habit-completion-chart")
+    }
+
+    private var shareSnapshot: PeriodShareSnapshot? {
+        let calendar = Calendar.current
+        let points: [ChartDataPoint]
+        let component: Calendar.Component
+        switch selectedPeriod {
+        case .weekly:
+            component = .weekOfYear
+            points = weeklyRates.filter { $0.totalGoalCount > 0 }.map {
+                ChartDataPoint(date: $0.weekStart, value: $0.rate * 100)
+            }
+        case .monthly:
+            component = .month
+            points = monthlyRates.filter { $0.totalGoalCount > 0 }.map {
+                ChartDataPoint(date: $0.monthStart, value: $0.rate * 100)
+            }
+        }
+        guard let first = points.min(by: { $0.date < $1.date }),
+              let last = points.max(by: { $0.date < $1.date }),
+              let end = calendar.date(byAdding: component, value: 1, to: last.date) else { return nil }
+        let title = String(localized: "Completion Rate")
+        let range = first.date.formatted(date: .abbreviated, time: .omitted) + " – " +
+            end.addingTimeInterval(-1).formatted(date: .abbreviated, time: .omitted)
+        let values = points.map(\.value)
+        func percentage(_ value: Double) -> String {
+            (value / 100).formatted(.percent.precision(.fractionLength(0)))
+        }
+        let facts: [HeroShareSnapshot.Fact] = [
+            .init(title: String(localized: "Avg"), value: percentage(values.reduce(0, +) / Double(values.count))),
+            .init(title: String(localized: "Min"), value: percentage(values.min() ?? 0)),
+            .init(title: String(localized: "Max"), value: percentage(values.max() ?? 0))
+        ]
+        return PeriodShareSnapshot(title: title, rangeLabel: range, basis: selectedPeriod.displayName,
+            primaryLabel: String(localized: "Latest"),
+            primaryValue: (last.value / 100).formatted(.percent.precision(.fractionLength(0))),
+            unit: "", start: first.date, end: end,
+            series: [.init(label: title, kind: .bar, points: points)], facts: facts, preset: .life)
     }
 
     private var periodPicker: some View {

@@ -1,0 +1,221 @@
+Attributes: Application, 0x10b2fc000, pid: 26959, label: 'Dune'
+Element subtree:
+ →Application, 0x10b2fc000, pid: 26959, label: 'Dune'
+    Window (Main), 0x10b2fd040, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10b2fc780, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10b2fcf00, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10b2fca00, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x10b2fc640, {{-1032.0, -1376.0}, {3096.0, 4128.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+          Other, 0x10b2fd540, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x10b2fc500, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x10b2fc3c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x10b2fd400, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x10b2fc8c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x10b2fcc80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x10b2fcb40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        Other, 0x10b2fcdc0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                          Other, 0x10b2fd180, {{0.0, 96.0}, {1032.0, 1280.0}}
+                            Other, 0x10b2fd2c0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                              Other, 0x10b2fc280, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                Other, 0x10b2fc140, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                  Other, 0x10e1d3980, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                    Other, 0x10e1d3c00, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                      Other, 0x10e1d3ac0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                        NavigationBar, 0x10e1d3840, {{0.0, 150.0}, {1032.0, 106.0}}, identifier: 'Steps'
+                                          Button, 0x10e1d3700, {{10.0, 150.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+                                          StaticText, 0x10e1d2440, {{20.0, 207.5}, {92.0, 41.0}}, label: 'Steps'
+                                        Other, 0x10e1d21c0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                          Other, 0x10e1d3d40, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                            Other, 0x10dc73700, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                              Other, 0x10dc72080, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                                Image, 0x10dc721c0, {{0.0, -12.0}, {1032.0, 1388.0}}
+                                                ScrollView, 0x10dc71540, {{0.0, 96.0}, {1032.0, 1280.0}}, identifier: 'metric-detail-screen-steps'
+                                                  Other, 0x10dc70640, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                                    Other, 0x10dc72300, {{0.0, 96.0}, {1032.0, 148.0}}
+                                                  Other, 0x10dc72440, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                                  Other, 0x10dc72580, {{0.0, 256.0}, {1032.0, 1421.0}}
+                                                    StaticText, 0x10dc726c0, {{24.0, 183.0}, {984.0, 394.0}}, identifier: 'metric-summary-header', label: 'Steps, 8,200 steps', value: Updated 1 minute ago
+                                                      Image, 0x10dc72d00, {{24.0, 183.0}, {984.0, 394.0}}
+                                                      Image, 0x10dc72e40, {{48.0, 304.0}, {44.0, 44.0}}, identifier: 'figure.walk', label: 'Walk'
+                                                      StaticText, 0x10dc72f80, {{104.0, 317.0}, {41.5, 18.0}}, label: 'Steps'
+                                                      StaticText, 0x10dc730c0, {{48.0, 364.0}, {147.0, 62.5}}, label: '8,200'
+                                                      StaticText, 0x10dc73200, {{203.0, 394.5}, {50.0, 24.0}}, label: 'steps'
+                                                      StaticText, 0x10dc735c0, {{48.0, 442.5}, {70.0, 13.5}}, label: 'Updated 1 minute ago'
+                                                    Button, 0x10dc72a80, {{24.0, 504.0}, {132.0, 15.0}}, identifier: 'trend-alert-settings-link', label: 'Trend alert settings'
+                                                      StaticText, 0x10dc70c80, {{24.0, 504.0}, {132.0, 15.0}}, label: 'Trend alert settings'
+                                                      Image, 0x10dc70a00, {{25.0, 505.0}, {11.5, 13.0}}, identifier: 'bell.badge', label: 'Bell With A Notification Badge'
+                                                    StaticText, 0x10dc70b40, {{44.0, 563.0}, {67.0, 24.0}}, label: 'History'
+                                                    Button, 0x10dc70dc0, {{44.0, 591.0}, {68.5, 44.0}}, label: 'Trend'
+                                                      Image, 0x10dc70f00, {{53.5, 607.5}, {13.0, 11.0}}, identifier: 'chart.line.uptrend.xyaxis', label: 'Chart Line'
+                                                      StaticText, 0x10dc71040, {{72.0, 605.8}, {32.5, 14.5}}, label: 'Trend'
+                                                    Button, 0x10dc70780, {{124.5, 605.8}, {91.0, 14.5}}, identifier: 'trend-mode-compare', label: 'Period averages'
+                                                    SegmentedControl, 0x10dc712c0, {{44.0, 651.0}, {944.0, 31.0}}
+                                                      Button, 0x10dc71400, {{44.0, 651.0}, {188.8, 32.0}}, label: 'D'
+                                                      Button, 0x10dc73340, {{232.8, 651.0}, {188.8, 32.0}}, label: 'W', Selected
+                                                      Button, 0x10dc73480, {{421.6, 651.0}, {188.8, 32.0}}, label: 'M'
+                                                      Button, 0x10dc72940, {{610.4, 651.0}, {188.8, 32.0}}, label: '6M'
+                                                      Button, 0x10dc73840, {{799.2, 651.0}, {188.8, 32.0}}, label: 'Y'
+                                                    Button, 0x10dc73980, {{61.0, 713.0}, {8.5, 14.5}}, identifier: 'detail-chart-previous-period', label: 'Previous period'
+                                                    StaticText, 0x10dc73ac0, {{472.2, 711.0}, {87.5, 18.0}}, identifier: 'detail-chart-visible-range', label: '12/11 – 12/17'
+                                                    Button, 0x10dc73c00, {{963.0, 713.0}, {8.5, 14.5}}, identifier: 'detail-chart-next-period', label: 'Next period'
+                                                    Other, 0x10dc73d40, {{44.0, 758.0}, {944.0, 220.0}}, identifier: 'detail-chart-surface', label: 'Steps Detail Chart', value: 12/11 – 12/17
+                                                    Other, 0x10dc73e80, {{44.0, 758.0}, {944.0, 220.0}}
+                                                    ScrollView, 0x10dc72bc0, {{84.0, 758.0}, {904.0, 202.0}}
+                                                      Other, 0x10dc72800, {{-2628.0, 758.0}, {4520.0, 202.0}}
+                                                        Other, 0x10dc71180, {{-2678.0, 708.0}, {4620.0, 302.0}}
+                                                          Other, 0x10dc708c0, {{-3273.7, 758.0}, {904.0, 202.0}}, label: 'Nov 15, 2026 at 12 AM to Nov 22, 2026 at 12 AM', value: 8,990 to 8,455, 2 ...
+                                                          Other, 0x10e1d4000, {{-2369.7, 758.0}, {904.0, 202.0}}, label: 'Nov 22, 2026 at 12 AM to Nov 29, 2026 at 12 AM', value: starts at 7,920, v...
+                                                          Other, 0x10e1d4140, {{-1465.7, 758.0}, {904.0, 202.0}}, label: 'Nov 29, 2026 at 12 AM to Dec 6, 2026 at 12 AM', value: starts at 7,655, v...
+                                                          Other, 0x10e1d4280, {{-561.7, 758.0}, {904.0, 202.0}}, label: 'Dec 6, 2026 at 12 AM to Dec 13, 2026 at 12 AM', value: starts at 7,390, v...
+                                                          Other, 0x10e1d43c0, {{342.3, 758.0}, {904.0, 202.0}}, label: 'Dec 13, 2026 at 12 AM to Dec 20, 2026 at 12 AM', value: starts at 10,605, ...
+                                                          Other, 0x10e1d4500, {{1246.3, 758.0}, {904.0, 202.0}}, label: 'Dec 20, 2026 at 12 AM to Dec 27, 2026 at 12 AM', value: 10,340 to 8,200, d...
+                                                    Other, 0x10e1d4640, {{44.0, 994.0}, {713.7, 199.5}}, identifier: 'detail-chart-visible-summary'
+                                                      StaticText, 0x10e1d4780, {{44.0, 994.0}, {63.0, 14.5}}, identifier: 'detail-chart-summary-basis', label: 'Daily totals'
+                                                      StaticText, 0x10e1d48c0, {{50.0, 1022.0}, {73.0, 52.5}}, identifier: 'detail-chart-summary-total', label: 'Total, 63,530, steps'
+                                                        Image, 0x10e1d4a00, {{50.0, 1022.0}, {10.0, 15.5}}, identifier: 'sum', label: 'Summation Sigma Symbol'
+                                                        StaticText, 0x10e1d4b40, {{70.0, 1024.5}, {28.0, 14.5}}, label: 'Total'
+                                                        StaticText, 0x10e1d4c80, {{70.0, 1041.0}, {53.0, 18.0}}, label: '63,530'
+                                                        StaticText, 0x10e1d4dc0, {{70.0, 1061.0}, {29.0, 13.5}}, label: 'steps'
+                                                      StaticText, 0x10e1d4f00, {{45.5, 1088.0}, {68.0, 52.5}}, identifier: 'detail-chart-summary-average', label: 'Avg, 9,076, steps'
+                                                        Image, 0x10e1d5040, {{45.5, 1088.0}, {19.0, 15.5}}, identifier: 'chart.bar.xaxis', label: 'Bar Chart With An X Axis'
+                                                        StaticText, 0x10e1d5180, {{70.0, 1090.5}, {21.0, 14.5}}, label: 'Avg'
+                                                        StaticText, 0x10e1d52c0, {{70.0, 1107.0}, {43.5, 18.0}}, label: '9,076'
+                                                        StaticText, 0x10e1d5400, {{70.0, 1127.0}, {29.0, 13.5}}, label: 'steps'
+                                                      StaticText, 0x10e1d5540, {{366.0, 1088.0}, {64.8, 52.5}}, identifier: 'detail-chart-summary-minimum', label: 'Min, 7,660, steps'
+                                                        Image, 0x10e1d5680, {{366.0, 1088.0}, {13.0, 16.0}}, identifier: 'arrow.down', label: 'Down'
+                                                        StaticText, 0x10e1d57c0, {{387.3, 1090.5}, {20.5, 14.5}}, label: 'Min'
+                                                        StaticText, 0x10e1d5900, {{387.3, 1107.0}, {43.5, 18.0}}, label: '7,660'
+                                                        StaticText, 0x10e1d5a40, {{387.3, 1127.0}, {29.0, 13.5}}, label: 'steps'
+                                                      StaticText, 0x10e1d5b80, {{683.0, 1088.0}, {74.7, 52.5}}, identifier: 'detail-chart-summary-maximum', label: 'Max, 10,605, steps'
+                                                        Image, 0x10e1d5cc0, {{683.0, 1088.0}, {13.0, 16.0}}, identifier: 'arrow.up', label: 'Up'
+                                                        StaticText, 0x10e1d5e00, {{704.7, 1090.5}, {23.5, 14.5}}, label: 'Max'
+                                                        StaticText, 0x10e1d5f40, {{704.7, 1107.0}, {53.0, 18.0}}, label: '10,605'
+                                                        StaticText, 0x10e1d6080, {{704.7, 1127.0}, {29.0, 13.5}}, label: 'steps'
+                                                      StaticText, 0x10e1d61c0, {{44.0, 1152.5}, {249.5, 41.0}}, label: '2.6%, Your average is 2.6% higher than last period'
+                                                        Image, 0x10e1d6300, {{53.5, 1159.0}, {9.5, 9.5}}, identifier: 'arrow.up.right', label: 'Up-Right Diagonal Arrow'
+                                                        StaticText, 0x10e1d6440, {{68.5, 1156.5}, {32.0, 14.5}}, label: '2.6%'
+                                                        StaticText, 0x10e1d6580, {{44.0, 1179.0}, {249.5, 14.5}}, label: 'Your average is 2.6% higher than last period'
+                                                    Button, 0x10e1d66c0, {{940.0, 1214.5}, {48.0, 44.0}}, identifier: 'period-share-button', label: 'Share Image'
+                                                    Other, 0x10e1d6800, {{24.0, 1302.5}, {984.0, 274.0}}, identifier: 'metric-highlights'
+                                                      StaticText, 0x10e1d6940, {{24.0, 1302.5}, {81.5, 20.5}}, label: 'Highlights'
+                                                      Other, 0x10e1d6a80, {{24.0, 1335.0}, {984.0, 72.5}}, identifier: 'metric-highlight-row-high'
+                                                        Other, 0x10e1d6bc0, {{24.0, 1335.0}, {984.0, 72.5}}
+                                                        Image, 0x10e1d6d00, {{45.5, 1363.0}, {17.0, 17.0}}, identifier: 'arrow.up.circle.fill', label: 'Arrow Up Circle'
+                                                        StaticText, 0x10e1d6e40, {{84.0, 1351.0}, {53.0, 18.0}}, label: 'Highest'
+                                                        StaticText, 0x10e1d6f80, {{84.0, 1371.0}, {52.5, 20.5}}, identifier: 'metric-highlight-value-high', label: '10,875'
+                                                        StaticText, 0x10e1d70c0, {{944.5, 1362.2}, {47.5, 18.0}}, label: 'Dec 19'
+                                                      Other, 0x10e1d7200, {{24.0, 1419.5}, {984.0, 72.5}}, identifier: 'metric-highlight-row-low'
+                                                        Other, 0x10e1d7340, {{24.0, 1419.5}, {984.0, 72.5}}
+                                                        Image, 0x10e1d7480, {{45.5, 1447.5}, {17.0, 17.0}}, identifier: 'arrow.down.circle.fill', label: 'Arrow Down Circle'
+                                                        StaticText, 0x10e1d75c0, {{84.0, 1435.5}, {48.5, 18.0}}, label: 'Lowest'
+                                                        StaticText, 0x10e1d7700, {{84.0, 1455.5}, {44.0, 20.5}}, identifier: 'metric-highlight-value-low', label: '7,930'
+                                                        StaticText, 0x10e1d7840, {{944.5, 1446.8}, {47.5, 18.0}}, label: 'Dec 18'
+                                                      Other, 0x10e1d7980, {{24.0, 1504.0}, {984.0, 72.5}}, identifier: 'metric-highlight-row-trend'
+                                                        Other, 0x10e1d7ac0, {{24.0, 1504.0}, {984.0, 72.5}}
+                                                        Image, 0x10e1d7c00, {{45.0, 1532.5}, {18.0, 15.5}}, identifier: 'chart.line.uptrend.xyaxis', label: 'Chart Line'
+                                                        StaticText, 0x10e1d7d40, {{84.0, 1520.0}, {101.5, 18.0}}, label: 'Trending down'
+                                                        StaticText, 0x10e1d7e80, {{84.0, 1540.0}, {17.5, 20.5}}, identifier: 'metric-highlight-value-trend', label: '-7'
+                                                        StaticText, 0x10bc44000, {{942.5, 1531.2}, {49.5, 18.0}}, label: 'Dec 24'
+                                                    Button, 0x10bc44140, {{24.0, 1600.5}, {984.0, 52.5}}, identifier: 'metric-detail-show-all-data', label: 'Show All Data'
+                                                      StaticText, 0x10bc44280, {{40.0, 1616.5}, {105.5, 20.5}}, label: 'Show All Data'
+                                                      Image, 0x10bc443c0, {{985.5, 1621.5}, {6.0, 10.5}}, identifier: 'chevron.right', label: 'Forward'
+                                                  Other, 0x10bc44500, {{999.0, 204.0}, {30.0, 1140.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                                                    Other, 0x10bc44640, {{1026.0, 207.0}, {3.0, 906.5}}
+                                                  Other, 0x10bc44780, {{999.0, 204.0}, {30.0, 1140.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                                                    Other, 0x10bc448c0, {{1026.0, 207.0}, {3.0, 906.5}}
+                                        Toolbar, 0x10bc44a00, {{0.0, 96.0}, {1032.0, 1280.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                          Other, 0x10bc44b40, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                Toolbar, 0x10bc44c80, {{0.0, 96.0}, {1032.0, 1280.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                  Other, 0x10bc44dc0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                            Other, 0x10bc44f00, {{0.0, 96.0}, {1032.0, 1280.0}}
+                              Other, 0x10bc45040, {{0.0, 96.0}, {1032.0, 1280.0}}
+                          Other, 0x10bc45180, {{516.0, 726.0}, {0.0, 0.0}}
+                Other, 0x10bc452c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x10bc45400, {{0.0, 32.0}, {1032.0, 44.0}}
+                    Button, 0x10bc45540, {{321.5, 36.0}, {56.0, 36.0}}, identifier: 'ToggleSideBar', label: 'Toggle sidebar'
+                    Button, 0x10bc45680, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today', Selected
+                      Button, 0x10bc457c0, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today', Selected
+                    Button, 0x10bc45900, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity'
+                      Button, 0x10bc45a40, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity'
+                    Button, 0x10bc45b80, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                      Button, 0x10bc45cc0, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                    Button, 0x10bc45e00, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+                      Button, 0x10bc45f40, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+              Other, 0x10bc46080, {{0.0, 32.0}, {1032.0, 1324.0}}
+              Other, 0x10bc461c0, {{516.0, 694.0}, {0.0, 0.0}}
+      Other, 0x10bc46300, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10bc46440, {{-1032.0, -1376.0}, {3096.0, 4128.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+        Other, 0x10bc46580, {{226.0, 358.0}, {580.0, 660.0}}
+          Image, 0x10bc466c0, {{76.0, 208.0}, {880.0, 960.0}}
+          Other, 0x10bc46800, {{226.0, 358.0}, {580.0, 660.0}}
+            Other, 0x10bc46940, {{226.0, 358.0}, {580.0, 660.0}}
+              Other, 0x10bc46a80, {{226.0, 358.0}, {580.0, 660.0}}
+                Other, 0x10bc46bc0, {{226.0, 358.0}, {580.0, 660.0}}
+                  NavigationBar, 0x10bc46d00, {{226.0, 368.0}, {580.0, 54.0}}, identifier: 'Steps'
+                    Other, 0x10bc46e40, {{240.0, 372.0}, {68.5, 36.0}}
+                      Other, 0x10bc46f80, {{240.0, 372.0}, {68.5, 36.0}}
+                        Button, 0x10bc470c0, {{240.0, 372.0}, {68.5, 36.0}}, identifier: 'hero-share-close', label: 'Close'
+                    StaticText, 0x10bc47200, {{493.0, 379.5}, {46.0, 21.0}}, label: 'Steps'
+                  Other, 0x10bc47340, {{226.0, 358.0}, {580.0, 660.0}}
+                    Other, 0x10bc47480, {{226.0, 358.0}, {580.0, 660.0}}
+                      Other, 0x10bc475c0, {{226.0, 358.0}, {580.0, 660.0}}
+                        Other, 0x10bc47700, {{226.0, 358.0}, {580.0, 660.0}}
+                          ScrollView, 0x10bc47840, {{226.0, 358.0}, {580.0, 660.0}}, identifier: 'hero-share-preview'
+                            Other, 0x10bc47980, {{226.0, 358.0}, {580.0, 660.0}}
+                              Other, 0x10bc47ac0, {{226.0, 358.0}, {580.0, 104.0}}
+                            Other, 0x10bc47c00, {{226.0, 358.0}, {580.0, 660.0}}
+                            Other, 0x10bc47d40, {{226.0, 422.0}, {580.0, 847.5}}
+                              Button, 0x10bc47e80, {{344.0, 438.0}, {344.0, 430.0}}, identifier: 'hero-share-image', label: 'Steps', value: Steps, 12/11 – 12/...
+                              SegmentedControl, 0x10dc6c000, {{286.0, 884.0}, {460.0, 31.0}}, identifier: 'period-share-layout'
+                                Button, 0x10dc6c140, {{286.0, 884.0}, {230.0, 32.0}}, label: 'Complete history', Selected
+                                Button, 0x10dc6c280, {{516.0, 884.0}, {230.0, 32.0}}, label: 'Chart focus'
+                              SegmentedControl, 0x10dc6c3c0, {{286.0, 927.0}, {460.0, 31.0}}, identifier: 'hero-share-format'
+                                Button, 0x10dc6c500, {{286.0, 927.0}, {230.0, 32.0}}, label: 'Feed 4:5', Selected
+                                Button, 0x10dc6c640, {{516.0, 927.0}, {230.0, 32.0}}, label: 'Story 9:16'
+                              Button, 0x10dc6c780, {{286.0, 970.0}, {460.0, 34.5}}, identifier: 'hero-share-theme', label: 'Theme, Theme, Ocean Cool'
+                                StaticText, 0x10dc6c8c0, {{629.0, 977.0}, {89.0, 20.5}}, label: 'Ocean Cool'
+                              SegmentedControl, 0x10dc6ca00, {{286.0, 1016.5}, {460.0, 31.0}}, identifier: 'hero-share-appearance'
+                                Button, 0x10dc6cb40, {{286.0, 1016.5}, {230.0, 32.0}}, label: 'Light appearance'
+                                Button, 0x10dc6cc80, {{516.0, 1016.5}, {230.0, 32.0}}, label: 'Dark appearance', Selected
+                              Switch, 0x10dc6cdc0, {{286.0, 1059.5}, {460.0, 28.0}}, identifier: 'hero-share-sources', label: 'Show sources', value: 0
+                                StaticText, 0x10dc6cf00, {{286.0, 1063.2}, {107.0, 20.5}}, label: 'Show sources'
+                                Switch, 0x10dc6d040, {{685.0, 1059.5}, {63.0, 28.0}}, value: 0
+                              Switch, 0x10dc6d180, {{286.0, 1099.5}, {460.0, 28.0}}, identifier: 'hero-share-qr', label: 'Show app QR code', value: 0
+                                StaticText, 0x10dc6d2c0, {{286.0, 1103.2}, {145.5, 20.5}}, label: 'Show app QR code'
+                                Switch, 0x10dc6d400, {{685.0, 1099.5}, {63.0, 28.0}}, value: 0
+                              Button, 0x10dc6d540, {{286.0, 1143.5}, {460.0, 58.0}}, identifier: 'hero-share-send', label: 'Share Image'
+                                StaticText, 0x10dc6d680, {{286.0, 1143.5}, {460.0, 58.0}}, label: 'Share Image'
+                                Image, 0x10dc6d7c0, {{457.0, 1162.5}, {15.0, 20.0}}, identifier: 'square.and.arrow.up', label: 'Share'
+                              Button, 0x10dc6d900, {{441.0, 1221.5}, {150.5, 20.5}}, identifier: 'hero-share-copy-link', label: 'Copy App Store link'
+                            Other, 0x10dc6da40, {{773.0, 422.0}, {30.0, 564.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x10dc6db80, {{800.0, 425.0}, {3.0, 404.0}}
+                            Other, 0x10dc6dcc0, {{773.0, 422.0}, {30.0, 564.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x10dc6de00, {{800.0, 425.0}, {3.0, 404.0}}
+                  Toolbar, 0x10dc6df40, {{226.0, 358.0}, {580.0, 660.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10dc6e080, {{226.0, 358.0}, {580.0, 660.0}}
+      Other, 0x10dc6e1c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10dc6e300, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x10dc6e440, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x10dc6e580, {{0.0, 0.0}, {1032.0, 1376.0}}
+              NavigationBar, 0x10dc6e6c0, {{0.0, 32.0}, {1032.0, 54.0}}, identifier: 'Steps'
+                Other, 0x10dc6e800, {{14.0, 36.0}, {68.5, 36.0}}
+                  Other, 0x10dc6e940, {{14.0, 36.0}, {68.5, 36.0}}
+                    Button, 0x10dc6ea80, {{14.0, 36.0}, {68.5, 36.0}}, identifier: 'share-poster-enlarged-close', label: 'Close'
+                StaticText, 0x10dc6ebc0, {{493.0, 43.5}, {46.0, 21.0}}, label: 'Steps'
+              Other, 0x10dc6ed00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x10dc6ee40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x10dc6ef80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x10dc6f0c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Image, 0x10dc6f200, {{21.0, 102.0}, {990.0, 1238.0}}, identifier: 'share-poster-enlarged-image', label: 'Steps'
+              Toolbar, 0x10dc6f340, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                Other, 0x10dc6f480, {{0.0, 0.0}, {1032.0, 1376.0}}
+    Window, 0x10dc6f5c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10dc6f700, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10dc6f840, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x10b2fc000, pid: 26959, label: 'Dune'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10dc6f980, pid: 26959, label: 'Dune'
+  }

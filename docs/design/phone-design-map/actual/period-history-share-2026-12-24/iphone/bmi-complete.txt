@@ -1,0 +1,245 @@
+Attributes: Application, 0x1087bdcc0, pid: 18434, label: 'Dune'
+Element subtree:
+ →Application, 0x1087bdcc0, pid: 18434, label: 'Dune'
+    Window (Main), 0x1087bde00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1087bdf40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1087be080, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1087be1c0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1087be300, {{-402.0, -874.0}, {1206.0, 2622.0}}
+          Other, 0x1087be440, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1087be580, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1087be6c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1087be800, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1087be940, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1087bea80, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1087bebc0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x1087bed00, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x1087bee40, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x1087bef80, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'BMI'
+                              Button, 0x1087bf0c0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Body Records'
+                              StaticText, 0x1087bf200, {{185.7, 73.7}, {30.7, 20.7}}, label: 'BMI'
+                            Other, 0x1087bf340, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1087bf480, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x1087bf5c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x1087bf700, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Image, 0x1087bf840, {{-35.3, 0.0}, {472.7, 874.0}}
+                                    Other, 0x1087bf980, {{0.0, 116.0}, {1.0, 1.0}}, identifier: 'body-history-metric-detail'
+                                    Button, 0x1087bfac0, {{20.0, 120.0}, {89.0, 44.0}}, identifier: 'body-history-metric-period-30', label: '30 Days'
+                                    Button, 0x1087bfc00, {{111.0, 120.0}, {89.0, 44.0}}, identifier: 'body-history-metric-period-90', label: '90 Days'
+                                    Button, 0x1087bfd40, {{202.0, 120.0}, {89.0, 44.0}}, identifier: 'body-history-metric-period-365', label: '365 Days'
+                                    Button, 0x1087bfe80, {{293.0, 120.0}, {89.0, 44.0}}, identifier: 'body-history-metric-period-all', label: 'All', Selected
+                                    Other, 0x107887d40, {{16.0, 176.0}, {370.0, 44.0}}
+                                      Button, 0x107884a00, {{16.0, 176.0}, {89.7, 44.0}}, identifier: 'body-history-metric-source-all', label: 'All'
+                                      Button, 0x1078848c0, {{109.7, 176.0}, {89.3, 44.0}}, identifier: 'body-history-metric-source-inbody', label: 'InBody', Selected
+                                      Button, 0x107887c00, {{203.0, 176.0}, {89.7, 44.0}}, identifier: 'body-history-metric-source-healthkit', label: 'Health App'
+                                      Button, 0x107cfd2c0, {{296.7, 176.0}, {89.3, 44.0}}, identifier: 'body-history-metric-source-manual', label: 'Manual Entry', Disabled
+                                    ScrollView, 0x107cff200, {{0.0, 228.0}, {402.0, 646.0}}
+                                      Other, 0x107cff480, {{0.0, 228.0}, {402.0, 646.0}}
+                                        Other, 0x107cff5c0, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x107cfdb80, {{0.0, 228.0}, {402.0, 646.0}}
+                                        Other, 0x107cfde00, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x107cfdcc0, {{0.0, 228.0}, {402.0, 14237.0}}
+                                        Other, 0x107cfda40, {{16.0, 244.0}, {370.0, 1227.0}}
+                                          Other, 0x107cfd900, {{16.0, 244.0}, {370.0, 407.0}}
+                                          StaticText, 0x107cff0c0, {{32.0, 260.0}, {140.7, 18.0}}, label: 'Latest Measurement'
+                                          StaticText, 0x107cfd7c0, {{230.7, 261.8}, {139.3, 14.3}}, label: 'Dec 3, 2024 at 10:00 AM'
+                                          Other, 0x107cffac0, {{32.0, 290.0}, {111.7, 40.7}}, label: 'BMI: 23.8 kg/m²'
+                                            StaticText, 0x10b1cc000, {{32.0, 290.0}, {77.0, 40.7}}, label: '23.8'
+                                            StaticText, 0x10b1cc140, {{111.0, 311.0}, {32.7, 14.3}}, label: 'kg/m²'
+                                          StaticText, 0x10b1cc280, {{292.3, 303.2}, {77.7, 14.3}}, label: 'InBody Result'
+                                          Other, 0x10b1cc3c0, {{32.0, 342.7}, {338.0, 205.0}}, identifier: 'body-history-metric-chart', label: 'BMI, 119 measurements', value: Aug 7, 2024 at 10:...
+                                            Other, 0x10b1cc500, {{23.0, 342.7}, {36.8, 187.0}}, label: 'Aug 4, 2024 at 12 AM to Aug 18, 2024 at 12 AM', value: starts at 23.2, va...
+                                            Other, 0x10b1cc640, {{59.8, 342.7}, {36.8, 187.0}}, label: 'Aug 18, 2024 at 12 AM to Sep 1, 2024 at 12 AM', value: starts at 23.9, va...
+                                            Other, 0x10b1cc780, {{96.6, 342.7}, {36.8, 187.0}}, label: 'Sep 1, 2024 at 12 AM to Sep 15, 2024 at 12 AM', value: starts at 23.4, va...
+                                            Other, 0x10b1cc8c0, {{133.4, 342.7}, {36.8, 187.0}}, label: 'Sep 15, 2024 at 12 AM to Sep 29, 2024 at 12 AM', value: starts at 23.8, va...
+                                            Other, 0x10b1cca00, {{170.1, 342.7}, {36.8, 187.0}}, label: 'Sep 29, 2024 at 12 AM to Oct 13, 2024 at 12 AM', value: starts at 23.3, va...
+                                            Other, 0x10b1ccb40, {{206.9, 342.7}, {36.8, 187.0}}, label: 'Oct 13, 2024 at 12 AM to Oct 27, 2024 at 12 AM', value: starts at 23.7, va...
+                                            Other, 0x10b1ccc80, {{243.7, 342.7}, {36.8, 187.0}}, label: 'Oct 27, 2024 at 12 AM to Nov 10, 2024 at 12 AM', value: starts at 23.2, va...
+                                            Other, 0x10b1ccdc0, {{280.5, 342.7}, {36.8, 187.0}}, label: 'Nov 10, 2024 at 12 AM to Nov 24, 2024 at 12 AM', value: starts at 23.6, va...
+                                            Other, 0x10b1ccf00, {{317.3, 342.7}, {36.8, 187.0}}, label: 'Nov 24, 2024 at 12 AM to Dec 8, 2024 at 12 AM', value: starts at 23.1, va...
+                                          Image, 0x10b1cd040, {{33.0, 561.0}, {12.0, 12.0}}, identifier: 'circle.fill', label: 'Circle'
+                                          StaticText, 0x10b1cd180, {{50.0, 559.7}, {39.3, 14.3}}, label: 'InBody'
+                                          Button, 0x10b1cd2c0, {{322.0, 591.0}, {48.0, 44.0}}, identifier: 'period-share-button', label: 'Share Image'
+                                          Other, 0x10b1cd400, {{16.0, 667.0}, {1.0, 1.0}}, identifier: 'body-history-point-list'
+                                          StaticText, 0x10b1cd540, {{16.0, 667.0}, {198.0, 24.0}}, label: 'Measurement History'
+                                          StaticText, 0x10b1cd680, {{320.7, 671.8}, {65.3, 14.3}}, identifier: 'body-history-metric-count', label: '119 records'
+                                          Button, 0x10b1cd7c0, {{16.0, 707.0}, {370.0, 92.0}}, identifier: 'body-history-point-row-body-history-point-row-body-history-point-row-body-history-point-row-body-history-point-row-body-history-point-row', label: 'InBody Result · CSV, Health App Linked, Synthetic Scale, Dec 3, 2024 at 10:00 AM, BMI: 23.8 kg/m²'
+                                            Other, 0x10b1cd900, {{16.0, 707.0}, {370.0, 92.0}}, identifier: 'body-history-point-row'
+                                            StaticText, 0x10b1cda40, {{80.0, 719.0}, {141.3, 18.0}}, identifier: 'body-history-point-row', label: 'InBody Result · CSV'
+                                            Image, 0x10b1cdb80, {{28.0, 731.0}, {44.0, 44.0}}, identifier: 'body-history-point-row', label: 'Scan Document'
+                                            StaticText, 0x10b1cdcc0, {{81.0, 739.7}, {126.0, 14.3}}, identifier: 'body-history-point-row', label: 'Health App Linked'
+                                            Image, 0x10b1cde00, {{81.0, 740.0}, {13.3, 13.3}}, identifier: 'body-history-point-row', label: 'Link'
+                                            Other, 0x10b1cdf40, {{285.0, 742.8}, {72.0, 20.3}}, identifier: 'body-history-point-row', label: 'BMI: 23.8 kg/m²'
+                                              StaticText, 0x10b1ce080, {{285.0, 742.8}, {37.3, 20.3}}, label: '23.8'
+                                              StaticText, 0x10b1ce1c0, {{324.3, 747.8}, {32.7, 14.3}}, label: 'kg/m²'
+                                            Image, 0x10b1ce300, {{367.3, 747.7}, {6.0, 10.3}}, identifier: 'body-history-point-row', label: 'Forward'
+                                            StaticText, 0x10b1ce440, {{80.0, 756.3}, {88.0, 14.3}}, identifier: 'body-history-point-row', label: 'Synthetic Scale'
+                                            StaticText, 0x10b1ce580, {{80.0, 772.7}, {139.3, 14.3}}, identifier: 'body-history-point-row', label: 'Dec 3, 2024 at 10:00 AM'
+                                          Button, 0x10b1ce6c0, {{16.0, 815.0}, {370.0, 68.0}}, identifier: 'body-history-point-row-body-history-point-row-body-history-point-row-body-history-point-row', label: 'InBody Result · CSV, Dec 2, 2024 at 10:00 AM, BMI: 23.2 kg/m²'
+                                            Other, 0x10b1ce800, {{16.0, 815.0}, {370.0, 68.0}}, identifier: 'body-history-point-row'
+                                            Image, 0x10b1ce940, {{28.0, 827.0}, {44.0, 44.0}}, identifier: 'body-history-point-row', label: 'Scan Document'
+                                            StaticText, 0x10b1cea80, {{80.0, 831.8}, {141.3, 18.0}}, identifier: 'body-history-point-row', label: 'InBody Result · CSV'
+                                            Other, 0x10b1cebc0, {{285.0, 838.8}, {72.0, 20.3}}, identifier: 'body-history-point-row', label: 'BMI: 23.2 kg/m²'
+                                              StaticText, 0x10b1ced00, {{285.0, 838.8}, {37.3, 20.3}}, label: '23.2'
+                                              StaticText, 0x10b1cee40, {{324.3, 843.8}, {32.7, 14.3}}, label: 'kg/m²'
+                                            StaticText, 0x10b1cef80, {{80.0, 851.8}, {139.3, 14.3}}, identifier: 'body-history-point-row', label: 'Dec 2, 2024 at 10:00 AM'
+                                            Image, 0x10b1cf0c0, {{367.3, 844.0}, {6.0, 10.3}}, identifier: 'body-history-point-row', label: 'Forward'
+                                          Button, 0x10b1cf200, {{16.0, 899.0}, {370.0, 68.0}}, identifier: 'body-history-point-row-body-history-point-row-body-history-point-row-body-history-point-row', label: 'InBody Result · CSV, Dec 1, 2024 at 10:00 AM, BMI: 23.3 kg/m²'
+                                            Other, 0x10b1cf340, {{16.0, 899.0}, {370.0, 68.0}}, identifier: 'body-history-point-row'
+                                            Image, 0x10b1cf480, {{28.0, 911.0}, {44.0, 44.0}}, identifier: 'body-history-point-row', label: 'Scan Document'
+                                            StaticText, 0x10b1cf5c0, {{80.0, 915.8}, {141.3, 18.0}}, identifier: 'body-history-point-row', label: 'InBody Result · CSV'
+                                            Other, 0x10b1cf700, {{285.0, 922.8}, {72.0, 20.3}}, identifier: 'body-history-point-row', label: 'BMI: 23.3 kg/m²'
+                                              StaticText, 0x10b1cf840, {{285.0, 922.8}, {37.3, 20.3}}, label: '23.3'
+                                              StaticText, 0x10b1cf980, {{324.3, 927.8}, {32.7, 14.3}}, label: 'kg/m²'
+                                            StaticText, 0x10b1cfac0, {{80.0, 935.8}, {137.3, 14.3}}, identifier: 'body-history-point-row', label: 'Dec 1, 2024 at 10:00 AM'
+                                            Image, 0x10b1cfc00, {{367.3, 928.0}, {6.0, 10.3}}, identifier: 'body-history-point-row', label: 'Forward'
+                                          Button, 0x10b1cfd40, {{16.0, 983.0}, {370.0, 68.0}}, identifier: 'body-history-point-row-body-history-point-row-body-history-point-row-body-history-point-row', label: 'InBody Result · CSV, Nov 30, 2024 at 10:00 AM, BMI: 23.4 kg/m²'
+                                            Other, 0x10b1cfe80, {{16.0, 983.0}, {370.0, 68.0}}, identifier: 'body-history-point-row'
+                                            Image, 0x10b574000, {{28.0, 995.0}, {44.0, 44.0}}, identifier: 'body-history-point-row', label: 'Scan Document'
+                                            StaticText, 0x10b574140, {{80.0, 999.8}, {141.3, 18.0}}, identifier: 'body-history-point-row', label: 'InBody Result · CSV'
+                                            Other, 0x10b574280, {{285.0, 1006.8}, {72.0, 20.3}}, identifier: 'body-history-point-row', label: 'BMI: 23.4 kg/m²'
+                                              StaticText, 0x10b5743c0, {{285.0, 1006.8}, {37.3, 20.3}}, label: '23.4'
+                                              StaticText, 0x10b574500, {{324.3, 1011.8}, {32.7, 14.3}}, label: 'kg/m²'
+                                            StaticText, 0x10b574640, {{80.0, 1019.8}, {146.7, 14.3}}, identifier: 'body-history-point-row', label: 'Nov 30, 2024 at 10:00 AM'
+                                            Image, 0x10b574780, {{367.3, 1012.0}, {6.0, 10.3}}, identifier: 'body-history-point-row', label: 'Forward'
+                                          Button, 0x10b5748c0, {{16.0, 1067.0}, {370.0, 68.0}}, identifier: 'body-history-point-row-body-history-point-row-body-history-point-row-body-history-point-row', label: 'InBody Result · CSV, Nov 29, 2024 at 10:00 AM, BMI: 23.5 kg/m²'
+                                            Other, 0x10b574a00, {{16.0, 1067.0}, {370.0, 68.0}}, identifier: 'body-history-point-row'
+                                            Image, 0x10b574b40, {{28.0, 1079.0}, {44.0, 44.0}}, identifier: 'body-history-point-row', label: 'Scan Document'
+                                            StaticText, 0x10b574c80, {{80.0, 1083.8}, {141.3, 18.0}}, identifier: 'body-history-point-row', label: 'InBody Result · CSV'
+                                            Other, 0x10b574dc0, {{285.0, 1090.8}, {72.0, 20.3}}, identifier: 'body-history-point-row', label: 'BMI: 23.5 kg/m²'
+                                              StaticText, 0x10b574f00, {{285.0, 1090.8}, {37.3, 20.3}}, label: '23.5'
+                                              StaticText, 0x10b575040, {{324.3, 1095.8}, {32.7, 14.3}}, label: 'kg/m²'
+                                            StaticText, 0x10b575180, {{80.0, 1103.8}, {146.7, 14.3}}, identifier: 'body-history-point-row', label: 'Nov 29, 2024 at 10:00 AM'
+                                            Image, 0x10b5752c0, {{367.3, 1096.0}, {6.0, 10.3}}, identifier: 'body-history-point-row', label: 'Forward'
+                                          Button, 0x10b575400, {{16.0, 1151.0}, {370.0, 68.0}}, identifier: 'body-history-point-row-body-history-point-row-body-history-point-row-body-history-point-row', label: 'InBody Result · CSV, Nov 28, 2024 at 10:00 AM, BMI: 23.6 kg/m²'
+                                            Other, 0x10b575540, {{16.0, 1151.0}, {370.0, 68.0}}, identifier: 'body-history-point-row'
+                                            Image, 0x10b575680, {{28.0, 1163.0}, {44.0, 44.0}}, identifier: 'body-history-point-row', label: 'Scan Document'
+                                            StaticText, 0x10b5757c0, {{80.0, 1167.8}, {141.3, 18.0}}, identifier: 'body-history-point-row', label: 'InBody Result · CSV'
+                                            Other, 0x10b575900, {{285.0, 1174.8}, {72.0, 20.3}}, identifier: 'body-history-point-row', label: 'BMI: 23.6 kg/m²'
+                                              StaticText, 0x10b575a40, {{285.0, 1174.8}, {37.3, 20.3}}, label: '23.6'
+                                              StaticText, 0x10b575b80, {{324.3, 1179.8}, {32.7, 14.3}}, label: 'kg/m²'
+                                            StaticText, 0x10b575cc0, {{80.0, 1187.8}, {146.7, 14.3}}, identifier: 'body-history-point-row', label: 'Nov 28, 2024 at 10:00 AM'
+                                            Image, 0x10b575e00, {{367.3, 1180.0}, {6.0, 10.3}}, identifier: 'body-history-point-row', label: 'Forward'
+                                          Button, 0x10b575f40, {{16.0, 1235.0}, {370.0, 68.0}}, identifier: 'body-history-point-row-body-history-point-row-body-history-point-row-body-history-point-row', label: 'InBody Result · CSV, Nov 27, 2024 at 10:00 AM, BMI: 23.7 kg/m²'
+                                            Other, 0x10b576080, {{16.0, 1235.0}, {370.0, 68.0}}, identifier: 'body-history-point-row'
+                                            Image, 0x10b5761c0, {{28.0, 1247.0}, {44.0, 44.0}}, identifier: 'body-history-point-row', label: 'Scan Document'
+                                            StaticText, 0x10b576300, {{80.0, 1251.8}, {141.3, 18.0}}, identifier: 'body-history-point-row', label: 'InBody Result · CSV'
+                                            Other, 0x10b576440, {{285.0, 1258.8}, {72.0, 20.3}}, identifier: 'body-history-point-row', label: 'BMI: 23.7 kg/m²'
+                                              StaticText, 0x10b576580, {{285.0, 1258.8}, {37.3, 20.3}}, label: '23.7'
+                                              StaticText, 0x10b5766c0, {{324.3, 1263.8}, {32.7, 14.3}}, label: 'kg/m²'
+                                            StaticText, 0x10b576800, {{80.0, 1271.8}, {145.0, 14.3}}, identifier: 'body-history-point-row', label: 'Nov 27, 2024 at 10:00 AM'
+                                            Image, 0x10b576940, {{367.3, 1264.0}, {6.0, 10.3}}, identifier: 'body-history-point-row', label: 'Forward'
+                                          Button, 0x10b576a80, {{16.0, 1319.0}, {370.0, 68.0}}, identifier: 'body-history-point-row-body-history-point-row-body-history-point-row-body-history-point-row', label: 'InBody Result · CSV, Nov 26, 2024 at 10:00 AM, BMI: 23.8 kg/m²'
+                                            Other, 0x10b576bc0, {{16.0, 1319.0}, {370.0, 68.0}}, identifier: 'body-history-point-row'
+                                            Image, 0x10b576d00, {{28.0, 1331.0}, {44.0, 44.0}}, identifier: 'body-history-point-row', label: 'Scan Document'
+                                            StaticText, 0x10b576e40, {{80.0, 1335.8}, {141.3, 18.0}}, identifier: 'body-history-point-row', label: 'InBody Result · CSV'
+                                            Other, 0x10b576f80, {{285.0, 1342.8}, {72.0, 20.3}}, identifier: 'body-history-point-row', label: 'BMI: 23.8 kg/m²'
+                                              StaticText, 0x10b5770c0, {{285.0, 1342.8}, {37.3, 20.3}}, label: '23.8'
+                                              StaticText, 0x10b577200, {{324.3, 1347.8}, {32.7, 14.3}}, label: 'kg/m²'
+                                            StaticText, 0x10b577340, {{80.0, 1355.8}, {146.7, 14.3}}, identifier: 'body-history-point-row', label: 'Nov 26, 2024 at 10:00 AM'
+                                            Image, 0x10b577480, {{367.3, 1348.0}, {6.0, 10.3}}, identifier: 'body-history-point-row', label: 'Forward'
+                                          Button, 0x10b5775c0, {{16.0, 1403.0}, {370.0, 68.0}}, identifier: 'body-history-point-row-body-history-point-row-body-history-point-row-body-history-point-row', label: 'InBody Result · CSV, Nov 25, 2024 at 10:00 AM, BMI: 23.9 kg/m²'
+                                            Other, 0x10b577700, {{16.0, 1403.0}, {370.0, 68.0}}, identifier: 'body-history-point-row'
+                                            Image, 0x10b577840, {{28.0, 1415.0}, {44.0, 44.0}}, identifier: 'body-history-point-row', label: 'Scan Document'
+                                            StaticText, 0x10b577980, {{80.0, 1419.8}, {141.3, 18.0}}, identifier: 'body-history-point-row', label: 'InBody Result · CSV'
+                                            Other, 0x10b577ac0, {{285.0, 1426.8}, {72.0, 20.3}}, identifier: 'body-history-point-row', label: 'BMI: 23.9 kg/m²'
+                                              StaticText, 0x10b577c00, {{285.0, 1426.8}, {37.3, 20.3}}, label: '23.9'
+                                              StaticText, 0x10b577d40, {{324.3, 1431.8}, {32.7, 14.3}}, label: 'kg/m²'
+                                            StaticText, 0x10b577e80, {{80.0, 1439.8}, {146.3, 14.3}}, identifier: 'body-history-point-row', label: 'Nov 25, 2024 at 10:00 AM'
+                                            Image, 0x10b1c4000, {{367.3, 1432.0}, {6.0, 10.3}}, identifier: 'body-history-point-row', label: 'Forward'
+                                      Other, 0x10b1c4140, {{369.0, 228.0}, {30.0, 563.0}}, label: 'Vertical scroll bar, 26 pages', value: 0%
+                                        Other, 0x10b1c4280, {{396.0, 231.0}, {3.0, 36.0}}
+                                      Other, 0x10b1c43c0, {{369.0, 228.0}, {30.0, 563.0}}, label: 'Vertical scroll bar, 26 pages', value: 0%
+                                        Other, 0x10b1c4500, {{396.0, 231.0}, {3.0, 36.0}}
+                            Toolbar, 0x10b1c4640, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x10b1c4780, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10b1c48c0, {{201.0, 426.7}, {0.0, 0.0}}
+                Other, 0x10b1c4a00, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10b1c4b40, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x10b1c4c80, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x10b1c4dc0, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x10b1c4f00, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x10b1c5040, {{21.0, 791.0}, {95.0, 54.0}}
+                          Other, 0x10b1c5180, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x10b1c52c0, {{25.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-today', label: 'Today'
+                              Image, 0x10b1c5400, {{60.0, 798.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                            Button, 0x10b1c5540, {{110.7, 795.0}, {95.0, 54.0}}, identifier: 'tab-activity', label: 'Activity'
+                              Image, 0x10b1c5680, {{146.7, 799.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                            Button, 0x10b1c57c0, {{196.3, 795.0}, {95.0, 54.0}}, identifier: 'tab-wellness', label: 'Wellness', Selected
+                              Image, 0x10b1c5900, {{229.7, 802.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                            Button, 0x10b1c5a40, {{282.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-life', label: 'Life'
+                              Image, 0x10b1c5b80, {{313.7, 801.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                          Other, 0x10b1c5cc0, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x10b1c5e00, {{196.3, 795.0}, {95.0, 54.0}}
+                            Other, 0x10b1c5f40, {{196.3, 795.0}, {95.0, 54.0}}
+                              Other, 0x10b1c6080, {{196.3, 795.0}, {95.0, 54.0}}
+                              Other, 0x10b1c61c0, {{196.3, 795.0}, {95.0, 54.0}}
+                                Other, 0x10b1c6300, {{196.3, 795.0}, {95.0, 54.0}}
+                                  Other, 0x10b1c6440, {{196.3, 795.0}, {95.0, 54.0}}
+                                    Other, 0x10b1c6580, {{196.3, 795.0}, {95.0, 54.0}}
+                                  Other, 0x10b1c66c0, {{196.3, 795.0}, {95.0, 54.0}}
+                                Other, 0x10b1c6800, {{196.3, 795.0}, {95.0, 54.0}}
+                    Other, 0x10b1c6940, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x10b1c6a80, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x10b1c6bc0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x10b1c6d00, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x10b1c6e40, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x10b1c6f80, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x10b1c70c0, {{0.0, 62.0}, {402.0, 778.0}}
+              Other, 0x10b1c7200, {{201.0, 451.0}, {0.0, 0.0}}
+      Other, 0x10b1c7340, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10b1c7480, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x10b1c75c0, {{0.0, 62.0}, {402.0, 812.0}}
+          Other, 0x10b1c7700, {{0.0, 62.0}, {402.0, 812.0}}
+            Other, 0x10b1c7840, {{0.0, 62.0}, {402.0, 812.0}}
+              Other, 0x10b1c7980, {{0.0, 62.0}, {402.0, 812.0}}
+                Other, 0x10b1c7ac0, {{0.0, 62.0}, {402.0, 812.0}}
+                  NavigationBar, 0x10b1c7c00, {{0.0, 78.0}, {402.0, 54.0}}, identifier: 'BMI'
+                    Other, 0x10b1c7d40, {{20.0, 82.0}, {68.3, 36.0}}
+                      Other, 0x10b1c7e80, {{20.0, 82.0}, {68.3, 36.0}}
+                        Button, 0x10b1c8000, {{20.0, 82.0}, {68.3, 36.0}}, identifier: 'hero-share-close', label: 'Close'
+                    StaticText, 0x10b1c8140, {{185.7, 89.7}, {30.7, 20.7}}, label: 'BMI'
+                  Other, 0x10b1c8280, {{0.0, 62.0}, {402.0, 812.0}}
+                    Other, 0x10b1c83c0, {{0.0, 62.0}, {402.0, 812.0}}
+                      Other, 0x10b1c8500, {{0.0, 62.0}, {402.0, 812.0}}
+                        Other, 0x10b1c8640, {{0.0, 62.0}, {402.0, 812.0}}
+                          ScrollView, 0x10b1c8780, {{0.0, 62.0}, {402.0, 812.0}}, identifier: 'hero-share-preview'
+                            Other, 0x10b1c88c0, {{0.0, 62.0}, {402.0, 812.0}}
+                              Other, 0x10b1c8a00, {{0.0, 62.0}, {402.0, 110.0}}
+                            Other, 0x10b1c8b40, {{0.0, 62.0}, {402.0, 812.0}}
+                            Other, 0x10b1c8c80, {{0.0, 132.0}, {402.0, 847.3}}
+                              Button, 0x10b1c8dc0, {{29.0, 148.0}, {344.0, 430.0}}, identifier: 'hero-share-image', label: 'BMI', value: BMI, Aug 7, 2024 –...
+                              SegmentedControl, 0x10b1c8f00, {{16.0, 594.0}, {370.0, 31.0}}, identifier: 'period-share-layout'
+                                Button, 0x10b1c9040, {{16.0, 594.0}, {185.0, 32.0}}, label: 'Complete history', Selected
+                                Button, 0x10b1c9180, {{201.0, 594.0}, {185.0, 32.0}}, label: 'Chart focus'
+                              SegmentedControl, 0x10b1c92c0, {{16.0, 637.0}, {370.0, 31.0}}, identifier: 'hero-share-format'
+                                Button, 0x10b1c9400, {{16.0, 637.0}, {185.0, 32.0}}, label: 'Feed 4:5', Selected
+                                Button, 0x10b1c9540, {{201.0, 637.0}, {185.0, 32.0}}, label: 'Story 9:16'
+                              Button, 0x10b1c9680, {{16.0, 680.0}, {370.0, 34.3}}, identifier: 'hero-share-theme', label: 'Theme, Theme, Desert Warm'
+                                StaticText, 0x10b1c97c0, {{257.3, 687.0}, {100.0, 20.3}}, label: 'Desert Warm'
+                              SegmentedControl, 0x10b1c9900, {{16.0, 726.3}, {370.0, 31.0}}, identifier: 'hero-share-appearance'
+                                Button, 0x10b1c9a40, {{16.0, 726.3}, {185.0, 32.0}}, label: 'Light appearance', Selected
+                                Button, 0x10b1c9b80, {{201.0, 726.3}, {185.0, 32.0}}, label: 'Dark appearance'
+                              Switch, 0x10b1c9cc0, {{16.0, 769.3}, {370.0, 28.0}}, identifier: 'hero-share-sources', label: 'Show sources', value: 1
+                                StaticText, 0x10b1c9e00, {{16.0, 773.2}, {106.7, 20.3}}, label: 'Show sources'
+                                Switch, 0x10b1c9f40, {{325.0, 769.3}, {63.0, 28.0}}, value: 1
+                              Switch, 0x10b1ca080, {{16.0, 809.3}, {370.0, 28.0}}, identifier: 'hero-share-qr', label: 'Show app QR code', value: 1
+                                StaticText, 0x10b1ca1c0, {{16.0, 813.2}, {145.3, 20.3}}, label: 'Show app QR code'
+                                Switch, 0x10b1ca300, {{325.0, 809.3}, {63.0, 28.0}}, value: 1
+                              Button, 0x10b1ca440, {{16.0, 853.3}, {370.0, 58.0}}, identifier: 'hero-share-send', label: 'Share Image'
+                                StaticText, 0x10b1ca580, {{16.0, 853.3}, {370.0, 58.0}}, label: 'Share Image'
+                                Image, 0x10b1ca6c0, {{142.0, 872.3}, {15.0, 20.0}}, identifier: 'square.and.arrow.up', label: 'Share'
+                              Button, 0x10b1ca800, {{125.7, 931.3}, {150.7, 20.3}}, identifier: 'hero-share-copy-link', label: 'Copy App Store link'
+                            Other, 0x10b1ca940, {{369.0, 132.0}, {30.0, 680.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x10b1caa80, {{396.0, 391.7}, {3.0, 417.3}}
+                            Other, 0x10b1cabc0, {{369.0, 132.0}, {30.0, 680.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x10b1cad00, {{396.0, 391.7}, {3.0, 417.3}}
+                  Toolbar, 0x10b1cae40, {{0.0, 62.0}, {402.0, 812.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10b1caf80, {{0.0, 62.0}, {402.0, 812.0}}
+Path to element:
+ →Application, 0x1087bdcc0, pid: 18434, label: 'Dune'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10b1cb0c0, pid: 18434, label: 'Dune'
+  }

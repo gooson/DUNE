@@ -106,6 +106,47 @@ struct WeeklyStatsDetailViewModelTests {
         )
     }
 
+    @Test("Period share contains only the selected daily window and compares its preceding window")
+    func periodShareUsesVisibleHistory() throws {
+        let start = day(13)
+        let points = (0..<14).map { index in
+            DailyVolumePoint(date: calendar.date(byAdding: .day, value: index, to: start)!, segments: [
+                .init(typeKey: "running", duration: index < 7 ? 300 : 600)
+            ])
+        }
+        let snapshot = try #require(ActivityDailyHistoryShare.make(
+            title: "History", metric: "Duration", unit: "min", period: .week,
+            start: points[7].date, dailyBreakdown: points, isComplete: true,
+            value: { $0.totalDuration / 60 }
+        ))
+        #expect(snapshot.series.first?.points.map(\.date) == points.suffix(7).map(\.date))
+        #expect(snapshot.series.first?.points.map(\.value) == Array(repeating: 10, count: 7))
+        #expect(snapshot.comparison != nil)
+    }
+
+    @Test("Period share preserves recorded zeroes only when the source is complete")
+    func periodShareDoesNotInventDays() throws {
+        let start = day(6)
+        let points = (0..<7).map { index in
+            DailyVolumePoint(date: calendar.date(byAdding: .day, value: index, to: start)!,
+                             segments: index == 4 ? [.init(typeKey: "running", duration: 1_200)] : [])
+        }
+        let complete = try #require(ActivityDailyHistoryShare.make(
+            title: "History", metric: "Duration", unit: "min", period: .week,
+            start: start, dailyBreakdown: points, isComplete: true,
+            value: { $0.totalDuration / 60 }
+        ))
+        let partial = try #require(ActivityDailyHistoryShare.make(
+            title: "History", metric: "Duration", unit: "min", period: .week,
+            start: start, dailyBreakdown: points, isComplete: false,
+            value: { $0.totalDuration / 60 }
+        ))
+        #expect(complete.series.first?.points.count == 7)
+        #expect(partial.series.first?.points.map(\.date) == [points[4].date])
+        #expect(partial.comparison == nil)
+        #expect(partial.notice != nil)
+    }
+
     @Test("loadData builds comparison and summary stats")
     func loadDataBuildsStats() async {
         let service = MockWeeklyStatsWorkoutService(workouts: [
@@ -121,6 +162,7 @@ struct WeeklyStatsDetailViewModelTests {
         #expect(vm.summaryStats.contains { $0.id == "sessions" })
         #expect(vm.isLoading == false)
         #expect(vm.errorMessage == nil)
+        #expect(vm.isWorkoutHistoryComplete)
     }
 
     @Test("loadData falls back to manual snapshots when workout fetch fails")
@@ -133,6 +175,7 @@ struct WeeklyStatsDetailViewModelTests {
 
         #expect(vm.comparison != nil)
         #expect(vm.chartDailyBreakdown.count == 28)
+        #expect(!vm.isWorkoutHistoryComplete)
         #expect(vm.summaryStats.count == 5)
         #expect(vm.errorMessage == nil)
     }

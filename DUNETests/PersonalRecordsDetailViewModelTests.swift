@@ -80,6 +80,21 @@ struct PersonalRecordsDetailViewModelTests {
         )
     }
 
+    @Test("Period comparison uses the most recent previous record of the selected kind")
+    func previousPeriodLatest() {
+        let vm = PersonalRecordsDetailViewModel()
+        vm.selectedPeriod = .week
+        vm.load(records: [
+            makeRecord(id: "current", kind: .strengthWeight, value: 100, daysAgo: 1),
+            makeRecord(id: "previous-latest", kind: .strengthWeight, value: 80, daysAgo: 8),
+            makeRecord(id: "previous-best", kind: .strengthWeight, value: 200, daysAgo: 10),
+            makeRecord(id: "different-kind", kind: .longestDistance, value: 10_000, daysAgo: 7)
+        ])
+        vm.selectedKind = .strengthWeight
+        #expect(vm.previousPeriodLastRecord?.id == "previous-latest")
+        #expect(vm.currentBest?.id == "previous-best")
+    }
+
     @Test("Day includes midnight through now and preserves distinct same-day points")
     func dayBoundaries() {
         let reference = Date(timeIntervalSince1970: 1_730_650_000)

@@ -131,7 +131,8 @@ struct WeeklyStatsDetailView: View {
             // Daily breakdown chart (Duration / Sessions / Volume)
             DailyVolumeChartView(
                 dailyBreakdown: viewModel.chartDailyBreakdown,
-                period: viewModel.selectedPeriod.volumePeriod
+                period: viewModel.selectedPeriod.volumePeriod,
+                isWorkoutHistoryComplete: viewModel.isWorkoutHistoryComplete
             )
                 .id(viewModel.selectedPeriod)
                 .transition(.opacity)

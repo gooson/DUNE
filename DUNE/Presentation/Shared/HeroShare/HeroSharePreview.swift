@@ -143,7 +143,76 @@ struct HeroShareButton: View {
     }
 }
 
+struct PeriodShareFooter: View {
+    let isAvailable: Bool
+    let tint: Color
+    let makeSnapshot: () -> PeriodShareSnapshot?
+
+    @Environment(\.appTheme) private var theme
+    @Environment(\.colorScheme) private var scheme
+    @State private var selection: Selection?
+
+    private struct Selection: Identifiable {
+        let id = UUID()
+        let snapshot: PeriodShareSnapshot
+        let theme: AppTheme
+        let scheme: ColorScheme
+    }
+
+    init(snapshot: PeriodShareSnapshot?, tint: Color = .primary) {
+        self.init(isAvailable: snapshot != nil, tint: tint) { snapshot }
+    }
+
+    init(isAvailable: Bool, tint: Color = .primary, makeSnapshot: @escaping () -> PeriodShareSnapshot?) {
+        self.isAvailable = isAvailable
+        self.tint = tint
+        self.makeSnapshot = makeSnapshot
+    }
+
+    var body: some View {
+        ZStack {
+            if isAvailable {
+                ShareCardFooter(tint: tint) {
+                    Button {
+                        guard let snapshot = makeSnapshot() else { return }
+                        selection = Selection(snapshot: snapshot, theme: theme, scheme: scheme)
+                    } label: {
+                        ShareCardIcon(tint: tint)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Share Image")
+                    .accessibilityIdentifier("period-share-button")
+                }
+            }
+        }
+        .sheet(item: $selection) { selection in
+            HeroSharePreview(payload: .period(selection.snapshot), theme: selection.theme, scheme: selection.scheme)
+                .foregroundStyle(Color.primary)
+                .tint(selection.theme.accentColor)
+        }
+    }
+}
+
 struct HeroSharePreview: View {
+    enum Payload {
+        case hero(HeroShareSnapshot)
+        case period(PeriodShareSnapshot)
+
+        var title: String {
+            switch self {
+            case .hero(let snapshot): String(localized: snapshot.metric.title)
+            case .period(let snapshot): snapshot.title
+            }
+        }
+
+        var hasSources: Bool {
+            switch self {
+            case .hero(let snapshot): snapshot.hasSources
+            case .period(let snapshot): snapshot.source != nil
+            }
+        }
+    }
+
     private enum Appearance: String, Hashable {
         case light, dark
 
@@ -158,6 +227,7 @@ struct HeroSharePreview: View {
     }
 
     private struct Request: Equatable {
+        let layout: PeriodShareLayout
         let format: HeroShareFormat
         let theme: AppTheme
         let appearance: Appearance
@@ -175,7 +245,7 @@ struct HeroSharePreview: View {
         let image: UIImage?
     }
 
-    let snapshot: HeroShareSnapshot
+    let payload: Payload
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
@@ -183,6 +253,7 @@ struct HeroSharePreview: View {
     @Environment(\.colorScheme) private var colorScheme
     @State private var theme: AppTheme
     @State private var appearance: Appearance
+    @State private var layout: PeriodShareLayout = .complete
     @State private var format: HeroShareFormat = .feed
     @State private var showsDate = true
     @State private var showsEventTimes = true
@@ -194,13 +265,18 @@ struct HeroSharePreview: View {
     @State private var linkCopied = false
 
     init(snapshot: HeroShareSnapshot, theme: AppTheme, scheme: ColorScheme) {
-        self.snapshot = snapshot
+        self.init(payload: .hero(snapshot), theme: theme, scheme: scheme)
+    }
+
+    init(payload: Payload, theme: AppTheme, scheme: ColorScheme) {
+        self.payload = payload
         _theme = State(initialValue: theme)
         _appearance = State(initialValue: scheme == .dark ? .dark : .light)
     }
 
     private var request: Request {
-        Request(format: format, theme: theme, appearance: appearance, showsDate: showsDate, showsEventTimes: showsEventTimes,
+        Request(layout: layout, format: format, theme: theme, appearance: appearance,
+                showsDate: showsDate, showsEventTimes: showsEventTimes,
                 showsNames: showsNames, showsSources: showsSources, showsQR: showsQR,
                 locale: locale, retry: retry)
     }
@@ -220,7 +296,7 @@ struct HeroSharePreview: View {
                 .padding(DS.Spacing.lg)
                 .frame(maxWidth: .infinity)
             }
-            .navigationTitle(Text(snapshot.metric.title))
+            .navigationTitle(Text(verbatim: payload.title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -237,11 +313,20 @@ struct HeroSharePreview: View {
                 } catch {
                     return
                 }
-                let image = HeroShareRenderer.render(snapshot, format: request.format, theme: request.theme,
+                let image: UIImage?
+                switch payload {
+                case .period(let snapshot):
+                    image = HeroShareRenderer.render(snapshot, layout: request.layout, format: request.format,
+                                                     theme: request.theme, scheme: request.appearance.scheme,
+                                                     locale: request.locale, showsSources: request.showsSources,
+                                                     showsQR: request.showsQR)
+                case .hero(let snapshot):
+                    image = HeroShareRenderer.render(snapshot, format: request.format, theme: request.theme,
                                                      scheme: request.appearance.scheme, showsDate: request.showsDate,
                                                      locale: request.locale, showsEventTimes: request.showsEventTimes,
                                                      showsNames: request.showsNames, showsSources: request.showsSources,
                                                      showsQR: request.showsQR)
+                }
                 guard !Task.isCancelled else { return }
                 result = Result(request: request, image: image)
             }
@@ -252,7 +337,7 @@ struct HeroSharePreview: View {
     private func preview(for request: Request) -> some View {
         if let result, result.request == request {
             if let image = result.image {
-                SharePosterImage(image: image, title: String(localized: snapshot.metric.title))
+                SharePosterImage(image: image, title: payload.title)
                     .accessibilityValue(Text(verbatim: accessibilityDescription(for: request)))
                     .accessibilityIdentifier("hero-share-image")
             } else {
@@ -269,6 +354,27 @@ struct HeroSharePreview: View {
     }
 
     private func accessibilityDescription(for request: Request) -> String {
+        let snapshot: HeroShareSnapshot
+        switch payload {
+        case .period(let period):
+            var details = [period.title, period.rangeLabel, period.primaryLabel, period.primaryValue,
+                           period.unit, period.basis, String(localized: request.layout.label),
+                           String(localized: request.format.label), request.theme.displayName,
+                           String(localized: request.appearance.label)]
+            if !period.seriesAreSources || request.showsSources { details += period.series.map(\.label) }
+            if request.layout == .complete {
+                details += period.facts.map { "\($0.title), \($0.value)" }
+                if let comparison = period.comparison { details.append(comparison) }
+            }
+            if let notice = period.notice { details.append(notice) }
+            if request.showsSources, let source = period.source {
+                details += [String(localized: "Show sources"), source]
+            }
+            if request.showsQR { details.append(String(localized: "Show app QR code")) }
+            return details.filter { !$0.isEmpty }.joined(separator: ", ")
+        case .hero(let hero):
+            snapshot = hero
+        }
         let quantity: String
         if let display = snapshot.displayValue {
             quantity = [display, snapshot.unit].compactMap { $0 }.joined(separator: " ")
@@ -343,6 +449,16 @@ struct HeroSharePreview: View {
 
     private var options: some View {
         VStack(spacing: DS.Spacing.md) {
+            if case .period = payload {
+                Picker("History layout", selection: $layout) {
+                    ForEach(PeriodShareLayout.allCases, id: \.self) { layout in
+                        Text(layout.label).tag(layout)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .accessibilityIdentifier("period-share-layout")
+            }
+
             Picker("Image format", selection: $format) {
                 ForEach(HeroShareFormat.allCases, id: \.self) { format in
                     Text(format.label).tag(format)
@@ -367,17 +483,19 @@ struct HeroSharePreview: View {
             .pickerStyle(.segmented)
             .accessibilityIdentifier("hero-share-appearance")
 
-            Toggle("Show date", isOn: $showsDate)
-                .accessibilityIdentifier("hero-share-date")
-            if snapshot.hasEventTimes {
-                Toggle("Show event times", isOn: $showsEventTimes)
-                    .accessibilityIdentifier("hero-share-times")
+            if case .hero(let snapshot) = payload {
+                Toggle("Show date", isOn: $showsDate)
+                    .accessibilityIdentifier("hero-share-date")
+                if snapshot.hasEventTimes {
+                    Toggle("Show event times", isOn: $showsEventTimes)
+                        .accessibilityIdentifier("hero-share-times")
+                }
+                if snapshot.hasPrivateNames {
+                    Toggle("Show activity names", isOn: $showsNames)
+                        .accessibilityIdentifier("hero-share-names")
+                }
             }
-            if snapshot.hasPrivateNames {
-                Toggle("Show activity names", isOn: $showsNames)
-                    .accessibilityIdentifier("hero-share-names")
-            }
-            if snapshot.hasSources {
+            if payload.hasSources {
                 Toggle("Show sources", isOn: $showsSources)
                     .accessibilityIdentifier("hero-share-sources")
             }
@@ -389,7 +507,7 @@ struct HeroSharePreview: View {
     private func actions(_ image: UIImage) -> some View {
         VStack(spacing: DS.Spacing.sm) {
             ShareLink(item: EditionPNG(image: image),
-                      preview: SharePreview(String(localized: snapshot.metric.title), image: Image(uiImage: image))) {
+                      preview: SharePreview(payload.title, image: Image(uiImage: image))) {
                 Label("Share Image", systemImage: "square.and.arrow.up")
                     .frame(maxWidth: .infinity, minHeight: 44)
                     .foregroundStyle(appTheme.prominentButtonForegroundColor(for: colorScheme))
@@ -428,10 +546,24 @@ enum HeroShareRenderer {
     static func render(_ snapshot: HeroShareSnapshot, format: HeroShareFormat, theme: AppTheme,
                        scheme: ColorScheme, showsDate: Bool, locale: Locale, showsEventTimes: Bool = false,
                        showsNames: Bool = false, showsSources: Bool = false, showsQR: Bool = false) -> UIImage? {
-        let size = format.size
-        let content = HeroSharePoster(snapshot: snapshot, format: format, theme: theme, scheme: scheme,
+        let poster = HeroSharePoster(snapshot: snapshot, format: format, theme: theme, scheme: scheme,
                                       showsDate: showsDate, qrCode: showsQR ? UIImage(named: "HeroShareStoreQR") : nil,
                                       showsEventTimes: showsEventTimes, showsNames: showsNames, showsSources: showsSources)
+        return renderPoster(poster, size: format.size, scheme: scheme, locale: locale)
+    }
+
+    static func render(_ snapshot: PeriodShareSnapshot, layout: PeriodShareLayout, format: HeroShareFormat,
+                       theme: AppTheme, scheme: ColorScheme, locale: Locale,
+                       showsSources: Bool = true, showsQR: Bool = true) -> UIImage? {
+        let poster = PeriodSharePoster(snapshot: snapshot, layout: layout, format: format,
+                                       theme: theme, scheme: scheme, showsSources: showsSources,
+                                       qrCode: showsQR ? UIImage(named: "HeroShareStoreQR") : nil)
+        return renderPoster(poster, size: format.size, scheme: scheme, locale: locale)
+    }
+
+    private static func renderPoster(_ poster: some View, size: CGSize, scheme: ColorScheme,
+                                     locale: Locale) -> UIImage? {
+        let content = poster
             .frame(width: size.width, height: size.height)
             .environment(\.locale, locale)
             .environment(\.colorScheme, scheme)

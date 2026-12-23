@@ -8,6 +8,7 @@ struct StackedVolumeBarChartView: View {
     let typeColors: [String: Color]
     let typeNames: [String: String]
     let period: VolumePeriod
+    var isWorkoutHistoryComplete = true
 
     @Environment(\.appTheme) private var theme
 
@@ -47,12 +48,50 @@ struct StackedVolumeBarChartView: View {
                     .overlay { chartAccessibilitySurface }
 
                 legendRow
+                PeriodShareFooter(snapshot: shareSnapshot, tint: DS.Color.activity)
             }
         }
         .padding(DS.Spacing.md)
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.md))
         .onAppear(perform: resetScrollPosition)
         .onChange(of: dailyBreakdown.count) { _, _ in resetScrollPosition() }
+    }
+
+    private var shareSnapshot: PeriodShareSnapshot? {
+        ActivityDailyHistoryShare.make(
+            title: String(localized: "Training Volume"), metric: String(localized: "Daily Duration"),
+            unit: String(localized: "min"), period: period,
+            start: isScrollable ? scrollPosition : xDomain.lowerBound,
+            dailyBreakdown: dailyBreakdown, isComplete: isWorkoutHistoryComplete,
+            value: { $0.totalDuration / 60 }, makeSeries: shareSeries
+        )
+    }
+
+    private func shareCategory(for key: String) -> String {
+        guard topTypeKeys.contains(key) else { return String(localized: "Other") }
+        if key.hasPrefix("manual-") { return String(localized: "Manual entry") }
+        return WorkoutActivityType(rawValue: key)?.displayName ?? String(localized: "Other")
+    }
+
+    private var shareCategoryLabels: [String] {
+        let labels = topTypeKeys.map(shareCategory(for:)) + [String(localized: "Other")]
+        var seen: Set<String> = []
+        return labels.filter { seen.insert($0).inserted }
+    }
+
+    private func shareSeries(_ days: [DailyVolumePoint]) -> [PeriodShareSnapshot.Series] {
+        let groups = days.map { day in
+            (day.date, Dictionary(grouping: day.segments, by: { shareCategory(for: $0.typeKey) })
+                .mapValues { $0.reduce(0.0) { $0 + $1.duration / 60 } })
+        }
+        let labels = shareCategoryLabels.filter { label in groups.contains { ($0.1[label] ?? 0) > 0 } }
+        guard !labels.isEmpty else { return [.init(label: String(localized: "Daily Duration"), kind: .bar,
+            points: days.map { ChartDataPoint(date: $0.date, value: $0.totalDuration / 60) })] }
+        return labels.map { label in
+            .init(label: label, kind: .stackedBar, points: groups.map {
+                ChartDataPoint(date: $0.0, value: $0.1[label] ?? 0)
+            })
+        }
     }
 
     // MARK: - Chart

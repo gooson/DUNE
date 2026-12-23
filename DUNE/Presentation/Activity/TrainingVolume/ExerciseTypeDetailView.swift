@@ -299,10 +299,32 @@ struct ExerciseTypeDetailView: View {
             .sensoryFeedback(.selection, trigger: selectedTrendPoint?.date)
             .frame(height: 180)
             .clipped()
+
+            PeriodShareFooter(snapshot: shareSnapshot, tint: resolveColor())
         }
         .padding(DS.Spacing.md)
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.md))
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("activity-exercise-type-trend-chart")
+    }
+
+    private var shareSnapshot: PeriodShareSnapshot? {
+        guard !viewModel.isLoading, let current = viewModel.currentSummary, !viewModel.trendData.isEmpty else { return nil }
+        let domain = resolvedDayBucketXDomain(dates: viewModel.trendData.map(\.date))
+        let facts = [
+            HeroShareSnapshot.Fact(title: String(localized: "Calories"), value: current.totalCalories.formattedWithSeparator() + " kcal"),
+            HeroShareSnapshot.Fact(title: String(localized: "Sessions"), value: current.sessionCount.formattedWithSeparator)
+        ] + (current.totalVolume.map { [HeroShareSnapshot.Fact(title: String(localized: "Strength Volume"), value: $0.formattedWithSeparator() + " kg")] } ?? [])
+        return PeriodShareSnapshot(
+            title: displayName, rangeLabel: viewModel.selectedPeriod.visibleRangeLabel(from: domain.lowerBound),
+            basis: String(localized: "Daily Duration"), primaryLabel: String(localized: "Duration"),
+            primaryValue: (current.totalDuration / 60).formattedWithSeparator(fractionDigits: 1),
+            unit: String(localized: "min"), start: domain.lowerBound, end: domain.upperBound,
+            series: [.init(label: String(localized: "Duration"), kind: .bar, points: viewModel.trendData)],
+            facts: facts, comparison: viewModel.previousSummary.flatMap {
+                ActivityDailyHistoryShare.changeLabel(current: current.totalDuration, previous: $0.totalDuration)
+            }, preset: .train
+        )
     }
 
     // MARK: - Period Comparison

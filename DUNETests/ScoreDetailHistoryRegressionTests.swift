@@ -89,6 +89,21 @@ private struct EmptyScoreSleepService: SleepQuerying {
 @Suite("Score detail history regressions")
 @MainActor
 struct ScoreDetailHistoryRegressionTests {
+    @Test("Comparison is suppressed when the earliest queried period only partially covers its preceding window")
+    func incompletePrecedingCoverage() throws {
+        let start = Date(timeIntervalSince1970: 1_700_000_000)
+        let duration: TimeInterval = 7 * 86_400
+        let points = [ChartDataPoint(date: start.addingTimeInterval(-86_400), value: 40),
+                      ChartDataPoint(date: start, value: 80)]
+        let partial = try #require(ScoreDetailHistory.summary(from: points, start: start, duration: duration,
+                                                              coverageStart: start.addingTimeInterval(-86_400)))
+        #expect(partial.average == 80)
+        #expect(partial.previousPeriodAverage == nil)
+        let complete = try #require(ScoreDetailHistory.summary(from: points, start: start, duration: duration,
+                                                               coverageStart: start.addingTimeInterval(-duration)))
+        #expect(complete.previousPeriodAverage == 40)
+    }
+
     @Test("Scrolling updates trend endpoints and clears an empty window", arguments: ScoreHistoryKind.allCases)
     fileprivate func scrollingUpdatesTrend(kind: ScoreHistoryKind) throws {
         let vm = kind.makeModel()

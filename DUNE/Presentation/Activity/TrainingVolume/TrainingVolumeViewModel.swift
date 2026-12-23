@@ -11,7 +11,9 @@ final class TrainingVolumeViewModel {
     }
     var comparison: PeriodComparison?
     var chartDailyBreakdown: [DailyVolumePoint] = []
+    private(set) var isWorkoutHistoryComplete = false
     var trainingLoadData: [TrainingLoadDataPoint] = []
+    private(set) var isTrainingLoadHistoryComplete = false
     var rpeTrendData: [RPETrendDataPoint] = []
     var isLoading = false
     var errorMessage: String?
@@ -78,7 +80,8 @@ final class TrainingVolumeViewModel {
             manualLoadSnapshots: manualLoadSnapshots
         )
 
-        let (workouts, loadData) = await (workoutsTask, trainingLoadTask)
+        let (workoutResult, loadResult) = await (workoutsTask, trainingLoadTask)
+        let workouts = workoutResult.workouts
 
         guard isCurrentLoadRequest(requestID) else { return }
 
@@ -90,13 +93,15 @@ final class TrainingVolumeViewModel {
 
         guard isCurrentLoadRequest(requestID) else { return }
         comparison = result
+        isWorkoutHistoryComplete = !workoutResult.didFail
         chartDailyBreakdown = TrainingVolumeAnalysisService.buildHistoryDailyBreakdown(
             workouts: workouts,
             manualRecords: historySnapshots,
             start: historyStart,
             end: historyEnd, calendar: bounds.calendar
         )
-        trainingLoadData = loadData
+        trainingLoadData = loadResult.data
+        isTrainingLoadHistoryComplete = !loadResult.didFail
         rpeTrendData = Self.buildRPETrendData(from: manualRecords, historyDays: fetchDays)
     }
 
@@ -106,7 +111,9 @@ final class TrainingVolumeViewModel {
         invalidateLoadRequests()
         comparison = nil
         chartDailyBreakdown = []
+        isWorkoutHistoryComplete = false
         trainingLoadData = []
+        isTrainingLoadHistoryComplete = false
         rpeTrendData = []
         isLoading = false
         // View will call loadData() via .task(id:)
@@ -131,24 +138,24 @@ final class TrainingVolumeViewModel {
         }
     }
 
-    private func safeWorkoutsFetch(start: Date, end: Date) async -> [WorkoutSummary] {
+    private func safeWorkoutsFetch(start: Date, end: Date) async -> (workouts: [WorkoutSummary], didFail: Bool) {
         do {
-            return try await workoutService.fetchWorkouts(start: start, end: end)
+            return (try await workoutService.fetchWorkouts(start: start, end: end), false)
         } catch {
             AppLogger.ui.error("Volume workouts fetch failed: \(error.localizedDescription)")
-            return []
+            return ([], true)
         }
     }
 
     private func safeTrainingLoadFetch(
         historyDays: Int,
         manualLoadSnapshots: [ExerciseRecordSnapshot]
-    ) async -> [TrainingLoadDataPoint] {
+    ) async -> (data: [TrainingLoadDataPoint], didFail: Bool) {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: Date())
         guard historyDays > 0,
               let start = calendar.date(byAdding: .day, value: -(historyDays - 1), to: today) else {
-            return []
+            return ([], true)
         }
 
         let workouts: [WorkoutSummary]
@@ -156,10 +163,10 @@ final class TrainingVolumeViewModel {
             workouts = try await workoutService.fetchWorkouts(start: start, end: Date())
         } catch {
             AppLogger.ui.error("Training load workout fetch failed: \(error.localizedDescription)")
-            return buildManualTrainingLoadHistory(
+            return (buildManualTrainingLoadHistory(
                 historyDays: historyDays,
                 manualLoadSnapshots: manualLoadSnapshots
-            )
+            ), true)
         }
 
         let restingHR: Double?
@@ -171,17 +178,17 @@ final class TrainingVolumeViewModel {
         }
 
         if workouts.isEmpty {
-            return buildManualTrainingLoadHistory(
+            return (buildManualTrainingLoadHistory(
                 historyDays: historyDays,
                 manualLoadSnapshots: manualLoadSnapshots
-            )
+            ), false)
         }
 
-        return buildWorkoutTrainingLoadHistory(
+        return (buildWorkoutTrainingLoadHistory(
             historyDays: historyDays,
             workouts: workouts,
             restingHR: restingHR
-        )
+        ), false)
     }
 
     private func buildWorkoutTrainingLoadHistory(
@@ -239,7 +246,7 @@ final class TrainingVolumeViewModel {
                 }
             }
 
-            result.append(TrainingLoadDataPoint(date: dayStart, load: dailyLoad, source: bestSource))
+            result.append(TrainingLoadDataPoint(date: dayStart, load: dailyLoad, source: bestSource, isObserved: bestSource != nil))
         }
 
         return result
@@ -331,7 +338,7 @@ final class TrainingVolumeViewModel {
 
 // MARK: - RPE Trend Data Point
 
-struct RPETrendDataPoint: Identifiable, Sendable {
+struct RPETrendDataPoint: Identifiable, Sendable, Equatable {
     var id: Date { date }
     let date: Date
     let averageRPE: Double
