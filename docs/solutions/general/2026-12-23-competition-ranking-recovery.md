@@ -13,3 +13,5 @@ The GameKit adapter now queries a player's own score before the first submission
 Rank browsing is independent of publication. World and friend requests maintain separate failures by event, scope and occurrence. The screen uses the selected scope's result/error, while publication failures remain visible in the league status. Developer builds retain only error domain/code, stage, timestamp and public scheduling metadata for future readback; scores and participant identifiers are excluded.
 
 Core tests exercise the first submission, unset score vs other errors, prior confirmed receipt, both scope failures, and successful ranks during a publication failure. The actual account's score submission remains a separate device verification.
+
+Verification completed: 45 isolated core tests passed, changed production sources type-checked against the actual iOS DUNE module, and two Xcode UI tests passed on the owned iPhone 17 simulator. The A26 result and failure states are preserved in the [actual design map](../../design/phone-design-map/actual/competition-ranking-recovery-2026-12-23/index.html).

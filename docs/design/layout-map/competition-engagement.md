@@ -25,3 +25,5 @@
 [실내·실외 5K 실제 화면 22장](../phone-design-map/actual/competition-indoor-five-k-2026-12-23/index.html)에서 한국어 연결 안내, 점수, 현재·이전 순위, 순위 상세 및 점수 근거를 검증했다.
 
 A26 순위표는 선택한 종목·전 세계/친구·회차별 조회 상태를 표시한다. 한 범위의 조회 실패나 점수 게시 실패가 다른 범위에서 확인한 순위 또는 빈 결과를 가리지 않는다. 선택한 범위의 조회 실패는 해당 화면에 표시한다.
+
+[순위표 복구 실제 화면 3장](../phone-design-map/actual/competition-ranking-recovery-2026-12-23/index.html).
