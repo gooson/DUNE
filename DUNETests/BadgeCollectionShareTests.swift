@@ -330,6 +330,58 @@ struct BadgeCollectionShareTests {
         #expect(try pixels(original, sky) != pixels(render(scheme: .light), sky))
     }
 
+    @Test("All grand poster themes noticeably change the exported atmosphere in both appearances",
+          arguments: [BadgeGrandPosterStyle.crown, .hall], [false, true])
+    func grandPosterThemeAtmosphere(style: BadgeGrandPosterStyle, dark: Bool) throws {
+        let album = BadgeCollectionShare(title: "Badges", items: [.workout(badge)])
+        let source = SpecializedShareSource.badges(album)
+        let sky = CGRect(x: 60, y: 50, width: 960, height: 300)
+        var samples: [[UInt8]] = []
+
+        for theme in AppTheme.allCases {
+            let sample = try autoreleasepool {
+                let image = try #require(source.render(format: .story, theme: theme,
+                                                        scheme: dark ? .dark : .light,
+                                                        showsDate: true, showsQR: true, badgeStyle: style))
+                let jpeg = try BadgeShareJPEG(image: image).exportJPEG()
+                let exported = try #require(UIImage(data: jpeg)?.cgImage)
+                #expect(exported.width == 1080)
+                #expect(exported.height == 1920)
+                let crop = try #require(exported.cropping(to: sky))
+                return try skySamples(crop)
+            }
+            if let desert = samples.first {
+                let difference = meanColorDifference(desert, sample)
+                #expect(difference >= 8, "\(style) \(theme) dark=\(dark): theme change is too subtle (\(difference))")
+                #expect(samples.allSatisfy { meanColorDifference($0, sample) >= 2 },
+                        "\(style) \(theme) dark=\(dark): theme atmosphere must remain distinct")
+            }
+            samples.append(sample)
+        }
+    }
+
+    private func skySamples(_ image: CGImage) throws -> [UInt8] {
+        let width = 48
+        let height = 20
+        var pixels = [UInt8](repeating: 0, count: width * height * 4)
+        let drawn = pixels.withUnsafeMutableBytes { buffer -> Bool in
+            guard let context = CGContext(data: buffer.baseAddress, width: width, height: height,
+                                          bitsPerComponent: 8, bytesPerRow: width * 4,
+                                          space: CGColorSpaceCreateDeviceRGB(),
+                                          bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+            context.interpolationQuality = .high
+            context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+            return true
+        }
+        try #require(drawn)
+        return pixels.enumerated().compactMap { $0.offset % 4 == 3 ? nil : $0.element }
+    }
+
+    private func meanColorDifference(_ first: [UInt8], _ second: [UInt8]) -> Double {
+        let total = zip(first, second).reduce(0) { $0 + abs(Int($1.0) - Int($1.1)) }
+        return Double(total) / Double(first.count)
+    }
+
     @Test("One social JPEG preserves the complete poster size and reduces the payload")
     func grandPosterJPEGExport() throws {
         let album = BadgeCollectionShare(title: "Badges", items: Array(repeating: .workout(badge), count: 915))
