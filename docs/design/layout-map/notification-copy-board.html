@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ko" data-surface="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DUNE · 알림 카피 보드</title>
+<style>
+:root {color-scheme:dark;--bg:#171411;--surface:#211e1a;--card:#2b2621;--raised:#332b23;--fg:#f5eee5;--muted:#b6aaa0;--faint:#8f8074;--edge:#493e33;--accent:#e8b77c;--on-accent:#24190d;--green:#a8cba3;--blue:#a9bbdf;--rose:#e7b4ad;--shadow:0 12px 35px #0003;--system:#282526;--system-edge:#615654;--system-fg:#f9f3f0}
+html[data-surface="light"]{color-scheme:light;--bg:#f5efe5;--surface:#fffaf3;--card:#fffdf8;--raised:#f0e6d7;--fg:#302822;--muted:#62564b;--faint:#786b5e;--edge:#d9cab8;--accent:#8f5c2c;--on-accent:#fff8ed;--green:#356951;--blue:#4a5f8e;--rose:#95594f;--shadow:0 12px 32px #65451c12;--system:#fffaf5;--system-edge:#d1c4bd;--system-fg:#302822}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}button,input,select{font:inherit;color:inherit}button,a,input,select{outline-offset:4px}button{cursor:pointer}a{color:var(--accent);text-underline-offset:3px}img{display:block;max-width:100%}p,h1,h2,h3,h4{margin:0}main{max-width:1540px;margin:auto;padding:0 44px 48px}.hero{padding:42px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:end}.eyebrow{font-size:11px;letter-spacing:.21em;text-transform:uppercase;color:var(--accent);font-weight:750}.hero h1{margin:8px 0 10px;font-size:clamp(32px,5vw,60px);letter-spacing:-.065em;line-height:1.12;font-weight:760}.hero p{max-width:570px;color:var(--muted);font-size:16px}.hero-side{display:flex;justify-content:flex-end;align-items:center;gap:20px;flex-wrap:wrap}.count{display:grid;gap:2px;text-align:right}.count strong{font-size:27px;letter-spacing:-.05em;color:var(--accent);line-height:1.1}.count span,.caption{font-size:12px;color:var(--muted)}.btn{border:1px solid var(--edge);border-radius:12px;background:var(--surface);padding:9px 14px;color:var(--muted);min-height:40px;white-space:nowrap}.btn:hover{border-color:var(--accent);color:var(--fg)}.btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}.surface-control{font-size:13px}.showcase{background:var(--surface);border:1px solid var(--edge);border-radius:24px;padding:23px 27px 27px;box-shadow:var(--shadow)}.section-head{display:flex;justify-content:space-between;gap:14px;align-items:baseline;margin-bottom:16px}.section-head h2{font-size:21px;letter-spacing:-.035em}.section-head p{font-size:13px;color:var(--muted)}.comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.example{min-width:0;display:grid;align-content:start;gap:9px}.example>label{font-size:12px;color:var(--muted);font-weight:650}.example>label strong{color:var(--accent);font-weight:750}.micro{font-size:12px;color:var(--muted);line-height:1.5}.card-notification{min-width:0;display:grid;grid-template-columns:37px minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:13px;min-height:104px}.moji-icon{height:37px;width:37px;display:grid;place-items:center;font-size:19px;color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--card));border-radius:11px;font-weight:650}.notice-copy{min-width:0}.notice-heading{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}.notice-title{font-size:15px;font-weight:750;letter-spacing:-.025em;line-height:1.35;overflow-wrap:anywhere}.notice-time{font-size:10px;color:var(--faint);white-space:nowrap;flex-shrink:0;padding-top:2px}.notice-body{font-size:13px;line-height:1.5;color:var(--muted);margin-top:6px;word-break:keep-all;overflow-wrap:anywhere}.route{font-size:11px;color:var(--faint);margin-top:9px}.notice-content{display:flex;align-items:center;gap:10px}.notice-content .notice-copy{flex:1}.notice-media{width:65px;height:65px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:11px;border:1px solid var(--edge);background:var(--raised)}.notice-media img{width:100%;height:100%;object-fit:contain}.stat-art{width:100%;height:100%;padding:6px 3px;display:grid;place-content:center;justify-items:center;gap:1px;background:linear-gradient(152deg,#66492e,#291d16);color:#f8dcae;text-align:center}.stat-art strong{font-size:16px;line-height:1.1;letter-spacing:-.06em}.stat-art span{font-size:8px;line-height:1.1;max-width:57px}.stat-art.green{background:linear-gradient(152deg,#365b4a,#152b25);color:#d6f3d9}.stat-art.blue{background:linear-gradient(152deg,#455379,#222940);color:#e0e8ff}.compare-notice{min-height:118px}.compare-notice .notice-body{margin-bottom:4px}.visuals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 0}.visual-note{padding:15px;background:var(--card);border:1px solid var(--edge);border-radius:15px;display:grid;grid-template-columns:54px minmax(0,1fr);gap:11px;align-items:center}.visual-note h3{font-size:14px;letter-spacing:-.025em}.visual-note p{font-size:12px;color:var(--muted);line-height:1.45;margin-top:3px}.visual-symbol{display:grid;place-items:center;min-height:54px;font-size:28px;color:var(--accent)}.visual-symbol img{height:56px;width:56px;object-fit:contain}.tiny-data{width:54px;padding:6px 3px;border-radius:10px;background:linear-gradient(145deg,#5d452d,#28201b);text-align:center;color:#edd2a8;font-weight:750;font-size:12px;line-height:1}.tiny-data small{display:block;font-size:8px;font-weight:550;margin-top:4px}
+.controls{margin:32px 0 20px;padding:16px 0 14px;background:var(--bg);border-bottom:1px solid var(--edge);position:sticky;top:0;z-index:4}.control-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.filter-tabs{display:flex;flex-wrap:wrap;gap:7px}.filter-tabs .btn{border-radius:999px;padding:7px 12px;font-size:13px}.filter-tabs .btn small{font-size:10px;opacity:.8;margin-left:4px}.preview-controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:12px}.preview-controls .label{font-size:12px;color:var(--muted);margin-right:3px}.preview-controls .btn{padding:6px 11px;font-size:12px;min-height:34px}.search{display:flex;gap:8px;align-items:center;color:var(--muted)}.search input{width:215px;max-width:100%;padding:9px 11px;background:var(--surface);border:1px solid var(--edge);border-radius:12px}.search input::placeholder{color:var(--faint)}.section{scroll-margin-top:150px;margin-bottom:29px}.category-heading{display:flex;align-items:baseline;gap:8px;margin:0 0 13px}.category-heading h2{font-size:22px;letter-spacing:-.045em}.category-heading span{font-size:12px;color:var(--muted)}.group{border:1px solid var(--edge);background:var(--surface);border-radius:20px;margin:0 0 15px;padding:18px 20px 20px}.group-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:12px}.group-title h3{font-size:20px;letter-spacing:-.045em;line-height:1.3}.group-title p{font-size:12px;color:var(--muted);margin-top:4px}.tag{border:1px solid var(--edge);color:var(--muted);border-radius:8px;font-size:11px;padding:5px 8px;line-height:1.35;max-width:230px}.tag.recommend{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--edge));background:color-mix(in srgb,var(--accent) 8%,var(--surface))}.group-meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:15px;font-size:12px;color:var(--muted);line-height:1.55}.group-meta span b{color:var(--fg);font-weight:650}.variants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px}.variant{min-width:0;display:grid;align-content:start;gap:6px}.variant .state{color:var(--muted);font-size:11px;font-weight:650;padding:0 3px}.variant .card-notification{height:100%}.group-rule{margin-top:14px;font-size:12px;line-height:1.55;color:var(--muted);border-top:1px solid var(--edge);padding-top:10px}.group-rule strong{color:var(--accent);font-weight:650}.group[data-category="health"] .moji-icon{background:color-mix(in srgb,var(--blue) 12%,var(--card));color:var(--blue)}.group[data-category="reward"] .moji-icon{background:color-mix(in srgb,var(--green) 12%,var(--card));color:var(--green)}.group[data-category="watch"] .moji-icon{background:color-mix(in srgb,var(--blue) 12%,var(--card));color:var(--blue)}.group[data-category="news"] .moji-icon{background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+#board[data-view="system"] .card-notification{background:var(--system);border-color:var(--system-edge);grid-template-columns:1fr;gap:4px;padding:13px;min-height:112px;color:var(--system-fg)}#board[data-view="system"] .moji-icon{display:none}#board[data-view="system"] .system-head{display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.05em;color:var(--muted);margin-bottom:5px}#board[data-view="system"] .system-head img{width:17px;height:17px;border-radius:4px}#board[data-view="system"] .route{display:none}#board[data-view="system"] .notice-title{font-size:14px}#board[data-view="system"] .notice-body{font-size:12px}.system-head{display:none}#board[data-view="watch"] .card-notification{grid-template-columns:1fr;min-height:140px;border-radius:25px;background:var(--system);border:4px solid var(--edge);color:var(--system-fg);padding:12px 13px}#board[data-view="watch"] .moji-icon{display:none}#board[data-view="watch"] .system-head{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted);margin-bottom:9px}#board[data-view="watch"] .system-head img{width:18px;height:18px;border-radius:5px}#board[data-view="watch"] .notice-title{font-size:14px}#board[data-view="watch"] .notice-body{font-size:12px}#board[data-view="watch"] .notice-time,#board[data-view="watch"] .route,#board[data-view="watch"] .notice-media{display:none}.empty{padding:36px;text-align:center;color:var(--muted)}.rules{border:1px solid var(--edge);border-radius:20px;background:var(--surface);padding:22px 25px}.rules h2{font-size:21px;letter-spacing:-.035em}.rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;margin-top:17px}.rule-grid h3{font-size:15px;color:var(--accent);margin-bottom:4px}.rule-grid p{font-size:13px;color:var(--muted);line-height:1.55}.sources{margin-top:20px;border-top:1px solid var(--edge);padding-top:14px;font-size:12px;color:var(--muted)}.sources a{display:inline-block;margin:0 11px 4px 0}.foot{font-size:12px;color:var(--muted);margin:24px 0}.hidden{display:none!important}
+@media(max-width:1150px){main{padding:0 26px 40px}.variants{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{gap:15px}.notice-time{display:none}}
+@media(max-width:830px){.hero{grid-template-columns:1fr;padding-top:27px;gap:19px}.hero-side{justify-content:flex-start}.count{text-align:left}.comparison,.visuals{grid-template-columns:1fr}.compare-notice{min-height:0}.section-head{display:block}.section-head p{margin-top:5px}.controls{position:static}.section{scroll-margin-top:0}.search{width:100%}.search input{width:100%}.showcase{padding:18px}.group{padding:16px}.rule-grid{grid-template-columns:1fr}}
+@media(max-width:530px){main{padding:0 15px 32px}.hero h1{font-size:36px}.hero p{font-size:14px}.hero-side{gap:14px}.count strong{font-size:24px}.variants{grid-template-columns:1fr}.group-header{gap:9px}.group-title h3{font-size:18px}.tag{font-size:10px;max-width:120px}.notice-time{display:block}.controls{margin-top:21px}.category-heading h2{font-size:20px}.rule-grid{gap:13px}.rules{padding:18px}.notice-media{width:60px;height:60px}.card-notification{min-height:94px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body><main>
+<header class="hero">
+ <div><div class="eyebrow">DUNE · Notification studio</div><h1>매일 다른 하루,<br>매일 다른 알림.</h1><p>하루의 기록과 성취를 담는 알림 문구 보드. 같은 알림도 실제 상황에 따라 달라지는 제목과 본문을 비교해 보세요.</p></div>
+ <div class="hero-side"><div class="count"><strong id="type-count">—</strong><span>알림 종류</span></div><div class="count"><strong id="copy-count">—</strong><span>상황별 문구</span></div><button class="btn surface-control" id="surface" type="button" aria-pressed="false">☀ 라이트</button></div>
+</header>
+<section class="showcase" aria-labelledby="showcase-heading">
+ <div class="section-head"><h2 id="showcase-heading">같은 기록, 다른 표현</h2><p>실제 DUNE 배지 원화를 활용한 알림함 표현 시안</p></div>
+ <div class="comparison" id="comparison"></div>
+ <div class="visuals">
+  <div class="visual-note"><div class="visual-symbol">🌙</div><div><h3>일상 · 한 개의 이모지</h3><p>취침·걸음·수분 등 친근한 메시지에 간결한 포인트.</p></div></div>
+  <div class="visual-note"><div class="visual-symbol"><img data-badge="streak30" alt="30일 운동 연속 달성 배지 원화"></div><div><h3>성취 · 컬렉션 이미지</h3><p>실제로 해금한 배지의 원화를 우선 표시. 획득 순간의 보상감을 강조.</p></div></div>
+  <div class="visual-note"><div class="visual-symbol"><div class="tiny-data">12,430<small>STEPS</small></div></div><div><h3>요약 · 당일 데이터 썸네일</h3><p>수치가 공개된 경우에만 간결한 리포트 이미지 생성. 건강 변화는 텍스트와 지표 아이콘 우선.</p></div></div>
+ </div>
+</section>
+<div class="controls" aria-label="알림 보드 표시 설정">
+ <div class="control-row"><nav class="filter-tabs" id="categories" aria-label="알림 분류"></nav><label class="search"><input id="search" type="search" placeholder="알림 종류·문구 검색" aria-label="알림 종류와 문구 검색"></label></div>
+ <div class="preview-controls" id="view-controls"><span class="label">미리보기</span><button class="btn" type="button" data-view="inbox" aria-pressed="true">알림함</button><button class="btn" type="button" data-view="system" aria-pressed="false">시스템</button><button class="btn" type="button" data-view="watch" aria-pressed="false">Watch</button><span class="label" style="margin-left:8px">표현</span><button class="btn" type="button" data-mode="recommended" aria-pressed="true">추천</button><button class="btn" type="button" data-mode="text" aria-pressed="false">텍스트</button><button class="btn" type="button" data-mode="emoji" aria-pressed="false">이모지</button><button class="btn" type="button" data-mode="image" aria-pressed="false">이미지</button></div>
+</div>
+<div id="board" data-view="inbox" aria-live="polite"></div>
+<section class="rules" aria-labelledby="rule-heading">
+<h2 id="rule-heading">발송 및 표현 설계</h2>
+<div class="rule-grid">
+ <div><h3>01 · 실제 변화에 문구를 연결</h3><p>같은 이벤트 안에서 실제 수치와 비교 근거를 먼저 고른다. 추가 이력이나 연속 달성 데이터가 필요한 문구는 그 근거가 확인될 때만 선택한다. 기록이 미수신인 날에는 데이터 없는 문구를 이용하거나 알림을 생략한다.</p></div>
+ <div><h3>02 · 적은 반복, 적절한 보상</h3><p>최근 사용한 표현을 기억해 동일 문장 반복을 줄인다. 성취·생활 알림은 어휘 변주와 이모지 1개, 주목이 필요한 건강 변화는 침착하고 구체적인 지표를 사용한다. 배지 원화는 실제 획득한 항목과 일치해야 한다.</p></div>
+ <div><h3>03 · 정기 예약의 신선도</h3><p>현재 반복 예약은 미리 정해진 같은 문장을 전달한다. 최신 값이 확인될 때 당일 내용으로 개별 예약을 갱신하고, 갱신이 없으면 시간이나 날짜에 맞는 안전한 일반 문구를 사용한다. 체크인·습관 완료 상태는 확인 시 중복 예약을 취소한다.</p></div>
+ <div><h3>04 · 시각 표현과 공개 범위</h3><p>알림함의 배지·요약 썸네일은 DUNE가 직접 표현할 수 있다. iOS 시스템 알림은 예약 전에 로컬 미디어 파일을 첨부할 수 있으며 확장된 알림 화면의 UI도 별도 구현 가능하다. Watch의 기존 성취 프레젠테이션을 우선 활용하고, 잠금 화면에서 건강 수치·이미지를 공개할지는 사용자 설정을 따른다.</p></div>
+ <div><h3>05 · 발송 이력 유지</h3><p>제목·본문이 바뀌어도 같은 날짜·습관·운동·건강 변화 이벤트는 중복 발송하지 않는다. 실제 알림에 사용한 값과 문구를 발송 날짜와 함께 보관해 알림함에서도 같은 내용을 읽을 수 있도록 한다.</p></div>
+ <div><h3>06 · 시안의 범위</h3><p>아래 기록은 합성 예시다. 이미지 모드는 실제 앱 배지와 HTML로 구성한 신규 데이터 이미지 후보를 보여 준다. 시스템과 Watch 모드는 표현 비교용 목업이며 실제 전달·썸네일 크기·줄바꿈은 iOS/watchOS 구현 후 검증이 필요하다.</p></div>
+</div>
+<div class="sources">근거 <a href="https://developer.apple.com/design/human-interface-guidelines/notifications">Apple HIG · Notifications</a><a href="https://developer.apple.com/documentation/usernotifications/unnotificationattachment">UNNotificationAttachment</a><a href="https://developer.apple.com/documentation/usernotificationsui/customizing-the-appearance-of-notifications">Notification Content Extension</a><a href="notification-inbox-proposal.md">기존 알림함 배치 계약</a><a href="../phone-design-map/actual/whats-new-1.4.0/iphone-T11.png">기존 iPhone 실제 화면</a><a href="../../../.codex/ux-writing.md">DUNE UX Writing</a></div>
+</section>
+<p class="foot">DUNE · 2026-12-23 구현 전 카피 및 시각 표현 제안 · 모든 기록은 예시이며 앱 알림은 아직 변경되지 않았습니다.</p>
+</main>
+<script>
+const assets = '../../..' + '/DUNE/Resources/Assets.xcassets/';
+const badgeAssets = {
+ streak30:'WorkoutBadges/WorkoutBadgeGoalStreak30.imageset/WorkoutBadgeGoalStreak30.png',
+ streak7:'WorkoutBadges/WorkoutBadgeGoalStreak7.imageset/WorkoutBadgeGoalStreak7.png',
+ workouts100:'WorkoutBadges/WorkoutBadgeGoalWorkouts100.imageset/WorkoutBadgeGoalWorkouts100.png',
+ firstPR:'WorkoutBadges/WorkoutBadgeGoalFirstPR.imageset/WorkoutBadgeGoalFirstPR.png',
+ firstWorkout:'WorkoutBadges/WorkoutBadgeGoalFirstWorkout.imageset/WorkoutBadgeGoalFirstWorkout.png',
+ volume10k:'WorkoutBadges/WorkoutBadgeGoalVolume10K.imageset/WorkoutBadgeGoalVolume10K.png',
+ prCollector:'WorkoutBadges/WorkoutBadgeGoalPRCollector.imageset/WorkoutBadgeGoalPRCollector.png',
+};
+const appIcon = assets+'HeroShareAppIcon.imageset/Icon.png';
+const categories = [ ['daily','일상·리마인더'],['reward','목표·성취'],['health','건강·기록'],['watch','Watch 전용'],['news','새로운 소식'] ];
+// [상황, 제목, 본문, 이모지(선택), 이미지 후보(선택)]
+const groups = [
+ {id:'dailyDigest',category:'daily',name:'오늘의 요약',current:'오늘의 요약 · 오늘의 건강 요약이 준비되었습니다. 탭하여 확인하세요.',when:'매일 21:00 · 기본 ON',route:'일일 건강 리포트',icon:'◫',media:'이미지 추천 · 요약 카드',rule:'당일 컨디션·걸음·수면·운동 데이터 우선. 주간 기록·연속 달성 근거는 별도 확인. 값이 없으면 최신 데이터 없이 예약하거나 생략. 잠금화면 수치 요약은 공개 설정 필요.',variants:[
+ ['활동량이 많은 하루','오늘은 12,430걸음의 하루','걸음 목표를 24% 넘겼어요.','👣','12,430|걸음|green'],
+ ['컨디션 상승','어제보다 한 단계 더','오늘 컨디션 86점, 전날보다 8점 높아요.','✨','86|컨디션'],
+ ['운동 성과','오늘의 새로운 기록','달리기에서 개인 최장 거리 10.4km를 기록했어요.','🏆','10.4km|달리기|green'],
+ ['수면 시간 증가','어젯밤은 조금 더 길었어요','8시간 12분의 수면, 전날보다 52분 늘었어요.','🌙','8h 12m|수면|blue'],
+ ['두 목표 달성','오늘의 두 가지 목표 완료','걸음 10,248보와 수분 2,100mL를 기록했어요.','✨','2 / 2|하루 목표|green'],
+ ['운동을 충분히 기록한 날','오늘의 발자취','근력 운동 52분, 총 18세트를 기록했어요.','💪','18|세트|green'],
+ ['휴식 체크인 완료','쉬어가는 하루','오늘은 휴식을 선택했어요. 컨디션 74점을 기록했어요.','🌿','74|컨디션'],
+ ['수면 기록 중심','하루의 시작을 돌아봐요','지난밤 수면 7시간 35분을 기록했어요.','🌙','7h 35m|수면|blue'],
+ ['전날과 비슷한 하루','꾸준한 하루의 기록','컨디션 78점과 걸음 8,420보를 기록했어요.','📖','8,420|걸음|green'],
+ ['이번 주 최다 걸음 확인','이번 주 가장 긴 발자취','14,216걸음으로 이번 주 걸음 기록을 새로 썼어요.','👣','14,216|주간 최고|green'],
+ ['값 비공개 또는 일반 예약','오늘 하루, 어떻게 보냈나요?','하루의 건강 기록을 돌아볼 시간이에요.','📖'],
+ ['금요일 일반 예약','한 주의 끝자락','오늘의 기록을 돌아봐요.','🌅']
+ ]},
+ {id:'checkIn',category:'daily',name:'오늘 체크인',current:'오늘 체크인 · 오늘 운동과 생활 습관을 확인해 보세요.',when:'사용자 지정 · 기본 20:30, OFF',route:'체크인',icon:'✓',media:'이모지 선택',rule:'확인된 오늘 운동·습관 근거로 제목 변주. 이미 체크인한 날은 예약 정리, 기록 내용이 불명확하면 일반 질문을 사용.',variants:[
+ ['일반 체크인','오늘 계획은 어땠나요?','운동과 생활 습관을 돌아볼 시간이에요.','📝'],
+ ['운동 완료','오늘의 운동을 마무리해요','운동 기록을 돌아보고 체크인을 남겨요.','✓'],
+ ['습관 일부 완료','오늘의 작은 성취들','습관 4개 중 3개를 완료했어요.','✨'],
+ ['휴식 계획이 확정된 날','쉼표를 남겨요','오늘은 계획된 휴식일이에요. 하루는 어땠나요?','🌿'],
+ ['주간 체크인','이번 주, 어땠나요?','오늘의 계획 이행 상태를 기록해요.','📓']
+ ]},
+ {id:'bedtime',category:'daily',name:'취침 준비',current:'내일 더 잘 회복하려면 지금부터 취침 준비를 시작해 보세요.',when:'평소 취침 2시간 전 기본 · 30/60/120분',route:'수면 상세',icon:'☾',media:'이모지 추천 · 이미지 생략',rule:'평균 취침 시각과 설정된 리드타임이 유효할 때 개인화. 실제 취침한 상태를 추정하지 않고 오늘의 계획을 중복 알리지 않도록 한다.',variants:[
+ ['2시간 전','오늘의 마지막 루틴','평소 잠드는 시각까지 약 2시간 남았어요.','🌙'],
+ ['1시간 전','하루를 천천히 마무리해요','평소 취침 시각까지 약 1시간 남았어요.','🌙'],
+ ['30분 전','잠들기 전 짧은 쉼','평소 취침 시각까지 약 30분 남았어요.','🌙'],
+ ['취침 시각 23:30 예상','오늘 밤의 시간표','평소 취침 시각은 밤 11시 30분이에요.','🌜'],
+ ['일반 예약','오늘도 수고했어요','잠들기 전 편안하게 하루를 정리해 봐요.','🌙']
+ ]},
+ {id:'watchBedtime',category:'daily',name:'Apple Watch 착용',current:'잠들기 전 Apple Watch 착용 상태를 확인해 주세요.',when:'평소 취침 1시간 전 기본 · 착용 가능성이 높으면 생략',route:'수면 상세',icon:'◷',media:'텍스트 · 이모지 선택',rule:'착용 여부를 단정하지 않고 착용 확인을 안내. 기존 최근 심박수 기반 생략 정책을 존중.',variants:[
+ ['일반 확인','수면 기록의 마지막 준비','잠들기 전 Apple Watch 착용 상태를 확인해요.','🌙'],
+ ['60분 전','오늘 밤 기록 준비','평소 취침까지 약 1시간 남았어요. Watch도 함께 준비해요.','⌚'],
+ ['30분 전','잠들기 전 Watch 체크','수면을 기록할 수 있도록 착용 상태를 확인해요.','⌚'],
+ ['120분 전','밤을 위한 작은 준비','오늘 밤 수면을 기록하려면 Apple Watch를 착용해요.','🌙'],
+ ['착용 여부 확인 불가','Watch를 준비했나요?','잠들기 전 손목을 한 번 확인해 봐요.','⌚']
+ ]},
+ {id:'nightlyBedtime',category:'daily',name:'오늘의 취침 계획',current:'취침 준비 시간이에요 · 계획한 취침 시각이 다가오고 있어요.',when:'사용자가 정한 오늘의 계획 · 1회 예약',route:'취침 계획',icon:'☾',media:'이모지 선택',rule:'사용자가 수락한 목표 취침 시각과 알림 시각만 사용. 계획이 변경되거나 취소되면 기존 알림 예약을 교체.',variants:[
+ ['목표 취침 23:00','오늘 밤, 11시 취침','계획한 시각까지 1시간 남았어요.','🌙'],
+ ['목표 취침 00:00','자정의 약속','계획한 취침 시각이 다가오고 있어요.','🌙'],
+ ['목표까지 30분','30분 뒤의 휴식','오늘 밤 취침 준비를 시작할 시간이에요.','🌿'],
+ ['당긴 취침 계획','오늘은 조금 더 일찍','오늘 계획한 취침 시각은 밤 10시 30분이에요.','🌙'],
+ ['일반 알림','오늘 밤 계획을 기억해요','스스로 정한 취침 시각이 다가왔어요.','🌙']
+ ]},
+ {id:'posture',category:'daily',name:'주간 자세 평가',current:'자세 점검할 시간이에요 · 정기적인 자세 평가로…',when:'매주 일요일 10:00 · 기본 OFF',route:'자세 평가',icon:'♧',media:'텍스트 · 가벼운 이모지',rule:'지난 평가 날짜·측정 가능 상태가 확인되면 비교 문구 사용. 실제 자세가 개선되었다고 측정 전에 판단하지 않음.',variants:[
+ ['첫 측정','나의 자세 첫 페이지','오늘 자세를 기록하면 다음 평가에서 비교할 수 있어요.','📷'],
+ ['지난 평가 있음','일주일 만의 자세 체크','지난주 기록과 오늘 자세를 비교해요.',''],
+ ['오래 측정하지 않음','오랜만의 자세 기록','마지막 자세 평가로부터 3주가 지났어요.',''],
+ ['평가 예정일','몸을 살피는 일요일','오늘의 자세 평가를 남겨볼까요?','🌿'],
+ ['일반 정기 알림','오늘의 자세 한 장','지금의 자세를 기록해 둘 시간이에요.','📷']
+ ]},
+ {id:'habit',category:'daily',name:'생활 습관',current:'라이프 체크리스트 · 습관 이름이 오늘/며칠 후 예정입니다.',when:'습관별 지정 시간 · 주기에 따른 사전 알림',route:'Life 체크리스트',icon:'✓',media:'습관별 이모지 추천',rule:'습관 제목, 예정일, 완료·진행 기록을 사용. 건강·위생 등 사용자가 정의한 습관명은 잠금화면에 민감할 수 있으므로 공개 범위 선택.',variants:[
+ ['오늘 물 마시기','물 한 잔의 시간','오늘의 수분 습관을 기록해요.','💧'],
+ ['오늘 독서','오늘의 한 페이지','독서 10분 목표가 남아 있어요.','📖'],
+ ['오늘 영양제','오늘 챙길 습관','비타민 복용을 기록할 시간이에요.',''],
+ ['정기 교체 3일 전','필터 교체까지 3일','다음 예정일은 12월 26일이에요.',''],
+ ['정기 교체 당일','오늘은 필터 교체일','완료하면 다음 교체 예정일을 계산해요.',''],
+ ['부분 완료','오늘의 마지막 한 칸','남은 습관은 스트레칭 1개예요.','✨'],
+ ['일반 예정','오늘의 루틴','설정한 습관의 기록 시간이 되었어요.','✓']
+ ]},
+ {id:'leagueStart',category:'daily',name:'운동 리그 시작',current:'새로운 운동 리그가 시작됐어요 · 지난주 결과와 이번 주 리그를 확인해 보세요.',when:'월요일 00:00 · 리그 기준 시간 · 참여 및 알림 ON',route:'운동 리그',icon:'♜',media:'이모지 추천 · 순위 이미지 선택',rule:'현재 리그 참여 상태 및 지난주 결과를 확인한 경우에만 순위·메달을 표시. 결과 미수신이나 오프라인은 일반 문구로 예약.',variants:[
+ ['새 라운드','새 라운드, 새 발자취','이번 주 운동 리그가 시작됐어요.','🏁'],
+ ['지난주 3위 확인','지난주 3위, 이번 주 새 시작','이번 라운드에서 나만의 기록을 이어가요.','🥉','3위|지난주 순위'],
+ ['첫 참여 주간','첫 번째 라운드','이번 주 운동 기록부터 리그에 합산돼요.','🏁'],
+ ['지난주 순위 없음','이번 주의 첫 기록을 기다려요','새로운 운동 리그가 열렸어요.','🏁'],
+ ['직전 주 1위 확인','지난주 1위의 주인공','새 주간 리그도 오늘부터 시작이에요.','🥇','1위|지난주 순위']
+ ]},
+ {id:'leagueClosing',category:'daily',name:'운동 리그 마감',current:'운동 리그 마감이 다가와요 · 이번 주 리그가 끝나기 전에 내 순위를 확인해 보세요.',when:'일요일 12:00 · 리그 기준 시간 · 참여 및 알림 ON',route:'운동 리그',icon:'♜',media:'이모지 선택 · 순위 이미지 선택',rule:'현재 순위·점수는 갱신 시점과 함께 사용. 운동 강요나 승급·메달 확정 예측 금지.',variants:[
+ ['일반 마감','이번 주 라운드의 마지막 날','오늘 운동 리그가 마감돼요.','🏁'],
+ ['현재 2위 확인','현재 주간 순위 2위','라운드 마감을 앞두고 순위를 확인해요.','','2위|현재 순위'],
+ ['개인 주간 기록 확인','이번 주, 5번의 운동','마감 전 이번 주 운동 기록을 돌아봐요.','✨'],
+ ['참여 이후 기록이 확인됨','이번 주의 발자취','리그에 이번 주 운동 기록 3건이 반영됐어요.','🏁'],
+ ['순위 갱신 대기','이번 라운드 종료를 앞두고 있어요','최신 결과는 리그에서 확인할 수 있어요.','']
+ ]},
+ {id:'stepGoal',category:'reward',name:'걸음 목표 달성',current:'걸음 수 목표 달성 · 목표 10,000걸음 · 달성 걸음 수',when:'당일 걸음 10,000 이상 최초 달성',route:'걸음 기록',icon:'↗',media:'이모지 추천 · 목표 카드 선택',rule:'실제 당일 합계와 목표 사용. 연속 달성·첫 달성 여부·달성 시각은 해당 이력이 있는 경우에만 사용.',variants:[
+ ['목표 도달','만 걸음 돌파!','10,248걸음으로 오늘 목표를 달성했어요.','👟','10,248|걸음|green'],
+ ['목표 초과','오늘은 한 걸음 더','12,430걸음, 오늘 목표보다 2,430걸음 더 걸었어요.','👣','124%|걸음 목표|green'],
+ ['첫 목표 달성 확인','첫 번째 만 걸음','DUNE에서 처음으로 일일 걸음 목표를 채웠어요.','✨'],
+ ['7일 연속 달성','일곱 날의 발자취','7일 연속 걸음 목표를 달성했어요.','👣','7일|연속 목표|green'],
+ ['오전에 달성','부지런한 오전의 발자취','정오 전에 10,000걸음을 기록했어요.','☀️','10,000|걸음|green'],
+ ['저녁 달성','오늘의 마지막 발자국','하루가 저물기 전 만 걸음을 채웠어요.','🌅','10,080|걸음|green']
+ ]},
+ {id:'waterGoal',category:'reward',name:'수분 목표 달성',current:'수분 목표 달성 · 섭취 mL / 목표 mL',when:'확정 수분 기록이 개인 목표 이상에 도달',route:'수분 기록',icon:'◈',media:'이모지 추천 · 목표 카드 선택',rule:'실제로 저장된 수분 섭취량과 사용자 목표만 비교. 수분 목표 달성 외의 신체 상태를 확정하지 않음.',variants:[
+ ['목표 도달','오늘의 오아시스','수분 2,000mL 목표를 채웠어요.','💧','2,000|mL|blue'],
+ ['개인 목표 1.5L','나만의 수분 목표 달성','1,500mL를 기록했어요.','💧','1,500|mL|blue'],
+ ['처음 달성 확인','첫 번째 오아시스','DUNE에서 첫 수분 목표를 달성했어요.','✨'],
+ ['5일 연속 달성','다섯 날의 작은 루틴','5일 연속 수분 목표를 달성했어요.','💧','5일|연속 목표|blue'],
+ ['정확히 목표 이상','오늘의 수분 한 칸 완료','수분 2,100mL를 기록해 목표를 넘었어요.','💧','2,100|mL|blue']
+ ]},
+ {id:'bothGoals',category:'reward',name:'걸음·수분 복합 달성',current:'걸음·수분 목표 달성 · 걸음 및 수분 목표 수치',when:'두 미발송 목표가 같은 평가 시점에 충족',route:'일일 목표 상세',icon:'✦',media:'이모지 추천 · 복합 목표 카드',rule:'두 목표 모두 확정되고 아직 발송하지 않은 경우에만 묶음으로 발송. 이미 개별 발송한 목표는 중복 축하하지 않는다.',variants:[
+ ['동시 달성','오늘의 두 가지 목표 완료','10,248걸음과 수분 2,000mL를 기록했어요.','✨','2 / 2|일일 목표|green'],
+ ['둘 다 정확히 달성','두 칸 모두 채웠어요','걸음 10,000보, 수분 2,000mL.','✌️','2 / 2|목표 달성|green'],
+ ['목표 초과','오늘의 더블 업','걸음과 수분, 두 목표를 모두 넘었어요.','✨','2 / 2|목표 초과|green'],
+ ['복합 첫 달성 확인','처음으로 완성한 하루의 목표','걸음과 수분 목표를 같은 날 처음 달성했어요.','🏅','2 / 2|첫 달성|green'],
+ ['두 목표 연속 달성 확인','꾸준함이 두 배','두 가지 일일 목표를 7일 연속 채웠어요.','✨','7일|동시 달성|green']
+ ]},
+ {id:'workoutPR',category:'reward',name:'새로운 개인 기록',current:'새로운 개인 기록! · 운동명 및 기록 유형',when:'완료 운동의 신규 PR 판정 · 대표 알림 1개',route:'운동 상세',icon:'↗',media:'이미지 선택 · 실측 PR 카드',rule:'운동별 기준과 새 PR 값을 사용. 향상률은 유효한 이전 PR이 있을 때만, 복수 PR은 같은 운동의 대표 알림으로 요약. 실제 배지 해금이 있을 때만 배지 원화 첨부.',variants:[
+ ['최장 운동 시간','한계 갱신','근력 운동 72분, 새로운 최장 시간 기록이에요.','🏆','72분|운동 시간|green'],
+ ['러닝 거리','가장 멀리 달린 날','10.4km로 자신의 최장 달리기 기록을 세웠어요.','🏃','10.4km|러닝 거리|green'],
+ ['러닝 페이스','더 빠른 나의 기록','5km 달리기에서 새로운 최고 페이스 5′02″/km.','⚡','5′02″|/km|green'],
+ ['등반 고도','오늘의 새 정점','등산 누적 상승 고도 860m, 개인 최고 기록이에요.','🏆','860m|상승 고도|green'],
+ ['이전 PR 대비','스스로 세운 기록을 넘었어요','달리기 최장 거리 9.8km에서 10.4km로 갱신했어요.','🏆','10.4km|최장 거리|green'],
+ ['운동 칼로리 기록','오늘의 새로운 운동 기록','실내 자전거에서 개인 최고 운동 칼로리 기록 420kcal를 남겼어요.','✨','420|kcal|green'],
+ ['복수 PR','오늘 두 개의 기록을 새로 썼어요','이번 달리기에서 거리와 페이스 PR을 갱신했어요.','✨','2|새로운 PR|green']
+ ]},
+ {id:'levelUp',category:'reward',name:'레벨 상승',current:'레벨 업! · 운동명 및 보상 세부 정보',when:'운동 보상 레벨 상승 확정 시',route:'개인 기록',icon:'✦',media:'이미지 선택 · 레벨 카드',rule:'현재 레벨과 실제 직전 레벨 상승만 표기. 새 레벨에 대한 실물 배지 연동이 없다면 레벨 숫자 카드만 제공.',variants:[
+ ['일반 상승','Level 24','운동 기록이 쌓여 레벨 24에 도달했어요.','✨','24|LEVEL'],
+ ['10단위 경계','새로운 챕터, Level 30','레벨 30을 달성했어요.','✦','30|LEVEL'],
+ ['첫 상승','첫 번째 레벨 업','레벨 2에 도달했어요.','✨','2|LEVEL'],
+ ['여러 레벨 상승','한 번 더, 그 이상','레벨 18에서 20으로 올라갔어요.','⚡','20|LEVEL'],
+ ['운동 후 한 단계','오늘 쌓은 한 단계','근력 운동 기록으로 Level 41을 달성했어요.','✨','41|LEVEL']
+ ]},
+ {id:'badge',category:'reward',name:'새 배지 획득',current:'새 배지 획득 · 운동명 및 보상 세부 정보',when:'운동 보상 배지 최초 해금 시',route:'개인 기록 · 배지 컬렉션',icon:'✦',media:'실제 배지 이미지 강력 추천',rule:'해금된 배지에 매핑된 원화·정식 명칭과 달성 근거를 표시. 여러 해금 시 대표 이미지와 실제 추가 개수만 사용.',variants:[
+ ['30일 연속 운동','30일의 흔적','30일 연속 운동 배지를 획득했어요.','🏅','badge:streak30'],
+ ['7일 연속 운동','일곱 날의 여정','7일 연속 운동 배지가 컬렉션에 추가됐어요.','🏅','badge:streak7'],
+ ['운동 100회','100번째 발자취','운동 100회 달성 배지를 획득했어요.','🏅','badge:workouts100'],
+ ['첫 개인 기록','첫 기록의 증표','첫 개인 기록 배지를 해금했어요.','✨','badge:firstPR'],
+ ['첫 운동','컬렉션의 첫 페이지','첫 운동 배지를 획득했어요.','✨','badge:firstWorkout'],
+ ['누적 볼륨 10,000kg','만 킬로그램의 축적','누적 운동 볼륨 10,000kg 배지를 획득했어요.','🏅','badge:volume10k'],
+ ['한 번에 여러 배지','새 배지 2개 획득','대표 30일 연속 운동 배지와 또 하나의 배지를 해금했어요.','✨','badge:streak30']
+ ]},
+ {id:'milestone',category:'reward',name:'운동 마일스톤',current:'마일스톤 달성! · 운동명 및 보상 세부 정보',when:'대표 운동 보상 마일스톤 판정 시',route:'운동 상세',icon:'◇',media:'이미지 선택 · 마일스톤 카드',rule:'실제 완료 운동의 거리 5/10/15/20km, 걷기 10,000/15,000/20,000걸음, 운동 30/45/60/90분 등 기존 마일스톤 조건에서 확인된 값만 표시. 종목별 조건과 발송 여부를 유지.',variants:[
+ ['달리기 5km','첫 5K의 여정','이번 달리기에서 5km 마일스톤을 달성했어요.','🏁','5K|달리기|green'],
+ ['달리기 10km','두 자릿수의 거리','이번 달리기에서 10km를 넘어섰어요.','🏃','10K|달리기|green'],
+ ['걷기 운동 15,000걸음','한 걸음씩, 15,000걸음','이번 걷기 운동에서 15,000걸음 마일스톤에 도달했어요.','👣','15,000|운동 걸음|green'],
+ ['근력 운동 45분','45분의 꾸준함','이번 근력 운동에서 45분 마일스톤을 달성했어요.','✨','45분|근력 운동|green'],
+ ['운동 90분','90분의 발자취','이번 운동에서 90분 마일스톤에 도달했어요.','💪','90분|운동 시간|green']
+ ]},
+ {id:'sleepComplete',category:'health',name:'수면 기록',current:'수면 기록 완료 · 지난밤 수면 시간',when:'밤 전체 수면 요약이 확인될 때 · 정보성',route:'수면 상세',icon:'☾',media:'이모지 선택 · 건강 수치 이미지 생략 권장',rule:'수면 합계가 유효하고 해당 밤이 확인된 경우만 사용. 비교값과 목표는 실제 수치가 있을 때만 사용. 수면 시간으로 수면의 질·회복을 확정하지 않음.',variants:[
+ ['기본 기록','어젯밤의 기록','7시간 35분의 수면을 기록했어요.','🌙'],
+ ['전날보다 증가','어제보다 48분 더 잤어요','지난밤 수면은 8시간 12분이에요.','🌙'],
+ ['전날보다 감소','지난밤 수면 6시간 20분','전날보다 42분 짧았어요.',''],
+ ['목표에 도달','나의 수면 목표에 닿았어요','지난밤 7시간 30분을 기록했어요.','🌙'],
+ ['목표 기준 미설정','아침의 수면 기록','지난밤 기록된 수면 시간은 6시간 55분이에요.','🌙'],
+ ['전날과 같은 수준','오늘의 수면 시간','7시간 10분. 전날과 비슷한 수면 시간이에요.','']
+ ]},
+ {id:'sleepDebt',category:'health',name:'수면 부족',current:'수면 부족 경고 · 주간 누적 수면 부족 시간',when:'오늘 부족분 및 주간 누적 부족이 기준 충족 · 주의성',route:'수면 상세',icon:'☾',media:'텍스트 추천',rule:'실제 수면 부족 계산값과 기준 기간을 명확히 표시. 회복이나 해소를 추정하지 않고, 계속되는 부족에 반복 감탄사나 이모지는 사용하지 않음.',variants:[
+ ['주간 부족 확인','이번 주 수면 부족','주간 누적 부족 시간이 3시간 20분이에요.',''],
+ ['오늘 부족분이 추가됨','오늘 수면이 기준보다 짧았어요','지난밤 부족분 50분, 주간 누적 2시간 40분이에요.',''],
+ ['주간 부족량 증가 확인','이번 주 수면 부족량이 늘었어요','주간 누적 부족 시간은 4시간 05분이에요.',''],
+ ['주간 부족량 감소했으나 오늘 부족','수면 부족량을 확인해요','주간 누적 부족은 2시간 10분, 아직 부족분이 남아 있어요.',''],
+ ['비교 데이터 없음','최근 수면 기록 요약','수면 부족 계산값은 1시간 45분이에요.','']
+ ]},
+ {id:'hrvAnomaly',category:'health',name:'HRV 변화',current:'HRV 변화 감지 · 지난밤 수치와 최근 3밤 중 2밤 이상 개인 범위 아래',when:'개인 기준선 하회 에피소드 · 최소 7일 발송 간격',route:'HRV 알림 상세',icon:'〰',media:'텍스트 · HRV 지표 아이콘',rule:'현재 검증된 HRV 감소 에피소드 정책을 보존. 동일 출처·기기의 비교 기준을 사용하며 단일 수치나 상승만으로 새로운 알림을 만들지 않음.',variants:[
+ ['최근 3밤 중 2밤 아래','최근 HRV가 평소보다 낮아요','지난밤 32ms. 최근 3밤 중 2밤이 개인 범위 아래였어요.',''],
+ ['최근 3밤 모두 아래','3밤 이어진 HRV 변화','지난밤 29ms, 최근 3밤 모두 평소 범위보다 낮았어요.',''],
+ ['개인 하한 표시 가능','지난밤 HRV 31ms','개인 범위 하한 38ms 아래의 수치가 최근 3밤 중 2밤 이상 관측됐어요.',''],
+ ['회복 뒤 새 에피소드 확인','HRV가 다시 낮아졌어요','지난밤 30ms. 최근 3밤 중 2밤 이상 평소 범위보다 낮았어요.',''],
+ ['수치 비공개','최근 HRV 변화가 있었어요','최근 밤의 측정 기록을 확인할 수 있어요.','']
+ ]},
+ {id:'rhrAnomaly',category:'health',name:'안정시 심박수 변화',current:'안정시 심박수 경고 · RHR 수치 및 평소 대비 편차',when:'최근 7일 평균에서 ±15% 이상 변화 · 주의성',route:'안정시 심박수 알림 상세',icon:'♡',media:'텍스트 · 심박수 지표 아이콘',rule:'시스템이 실제 측정된 방향과 비교 기준 평균을 보여준다. 안정시 심박수 변화의 원인을 알림에서 단정하지 않음.',variants:[
+ ['평균보다 상승','평소보다 높은 안정시 심박수','68bpm, 최근 7일 평균보다 16% 높아요.',''],
+ ['평균보다 하락','평소보다 낮은 안정시 심박수','51bpm, 최근 7일 평균보다 15% 낮아요.',''],
+ ['상승 · 평균 비교','최근 심박수 변화','오늘 72bpm · 최근 7일 평균 61bpm.',''],
+ ['하락 · 평균 비교','최근 심박수 기록','오늘 50bpm · 최근 7일 평균 60bpm.',''],
+ ['수치 비공개','안정시 심박수에 변화가 있어요','평소 범위와 비교한 건강 기록을 확인할 수 있어요.','']
+ ]},
+ {id:'weightUpdate',category:'health',name:'체중 기록',current:'체중 기록 · 측정값 및 직전 측정 대비 변화',when:'새 체중 측정 · 체성분 묶음 정책 적용 가능',route:'체중 알림 상세',icon:'◉',media:'텍스트 · 수치 아이콘',rule:'체중의 증감을 긍정·부정으로 평가하지 않는다. 직전 측정값과 날짜가 유효할 때만 비교한다.',variants:[
+ ['첫 측정','체중의 첫 기록','오늘 측정된 체중은 72.4kg이에요.',''],
+ ['직전보다 증가','오늘 체중 72.8kg','직전 측정값보다 0.4kg 늘었어요.',''],
+ ['직전보다 감소','오늘 체중 72.1kg','직전 측정값보다 0.3kg 줄었어요.',''],
+ ['동일한 측정값','체중 기록 업데이트','오늘도 72.4kg을 기록했어요.',''],
+ ['오랜만 측정','오랜만의 체중 기록','오늘 측정값 72.4kg · 이전 기록은 14일 전이에요.','']
+ ]},
+ {id:'bodyFatUpdate',category:'health',name:'체지방 기록',current:'체지방 기록 · 체지방률 수치',when:'새 체지방률 측정 · 체성분 묶음 정책 적용 가능',route:'체지방 알림 상세',icon:'%',media:'텍스트 · 수치 아이콘',rule:'체지방률은 퍼센트, 비교 차이는 퍼센트포인트로 표기. 이전 기록 조회가 가능할 때만 변화를 표시하고 가치 판단을 하지 않음.',variants:[
+ ['첫 측정','첫 체지방률 기록','체지방률 18.2%를 기록했어요.',''],
+ ['직전보다 상승','오늘 체지방률 18.5%','직전 측정값보다 0.3%p 높아요.',''],
+ ['직전보다 하락','오늘 체지방률 18.0%','직전 측정값보다 0.2%p 낮아요.',''],
+ ['동일 측정','체지방률 업데이트','직전과 같은 18.2%예요.',''],
+ ['이전 값 없음','오늘의 체성분 기록','새로 기록된 체지방률은 18.2%예요.','']
+ ]},
+ {id:'bmiUpdate',category:'health',name:'BMI 업데이트',current:'BMI 업데이트 · BMI 수치',when:'새 BMI 측정 · 체성분 묶음 정책 적용 가능',route:'BMI 알림 상세',icon:'#',media:'텍스트 · 수치 아이콘',rule:'새 측정값을 전달하고 다르거나 같은 값을 설명. 건강 상태·체형·치료 필요성을 단일 BMI 수치에서 판단하지 않음.',variants:[
+ ['기본 측정','오늘의 BMI 기록','새 측정값은 23.4예요.',''],
+ ['직전보다 상승','BMI 23.6','직전 측정값보다 0.2 높아요.',''],
+ ['직전보다 하락','BMI 23.2','직전 측정값보다 0.2 낮아요.',''],
+ ['같은 측정','BMI 기록 업데이트','오늘도 BMI 23.4를 기록했어요.',''],
+ ['첫 측정','나의 첫 BMI 기록','BMI 23.4를 기록했어요.','']
+ ]},
+ {id:'bodyComposition',category:'health',name:'통합 체성분',current:'체성분 업데이트 · 함께 수집된 체중/체지방/BMI',when:'근접 시간에 수집한 체성분 측정을 한 건으로 묶음',route:'체성분 알림 상세',icon:'◉',media:'텍스트 · 알림함 수치 그리드 선택',rule:'실제로 버퍼에 있는 값만 나열. 누락된 값은 0으로 채우지 않음. 체성분 상세에서 측정값의 단위와 변화량을 강조.',variants:[
+ ['3개 지표 함께 기록','오늘의 체성분','체중 72.4kg · 체지방 18.2% · BMI 23.4',''],
+ ['체중과 체지방','두 가지 체성분 기록','체중 72.4kg · 체지방 18.2%',''],
+ ['체지방과 BMI','오늘의 신체 측정','체지방 18.2% · BMI 23.4',''],
+ ['체중 변화가 있는 측정','오늘 체성분 업데이트','체중 72.1kg (−0.3kg) · 체지방 18.2%',''],
+ ['비교 가능한 이전 값 없음','새 체성분 기록','체중 72.4kg · BMI 23.4','']
+ ]},
+ {id:'healthTrend',category:'health',name:'건강 추세 변화',current:'추세가 달라졌어요 · 최근 5일의 기록 / 수치 공개 시 지표별 비교',when:'옵트인 · 지표별 5일 추세 판정 · 관련 알림 묶음 정책',route:'건강 추세 상세',icon:'↕',media:'텍스트 · 상세에서 실제 추세 그래프',rule:'수면·HRV·안정시 심박수·걸음·체중의 최근/이전 평균과 방향을 실제 계산값으로 표시. 잠금화면 수치 옵션 OFF(기본)에서는 일반 문구, 앱 알림함에서는 상세 정보. 의학적 의미를 확정하지 않음.',variants:[
+ ['수면 · 증가','최근 5일 수면 시간이 늘었어요','최근 평균 7시간 48분 · 이전 7시간 06분.',''],
+ ['수면 · 감소','최근 5일 수면 시간이 줄었어요','최근 평균 6시간 15분 · 이전 7시간 02분.',''],
+ ['HRV · 증가','최근 5일 HRV가 높아졌어요','최근 평균 48ms · 이전 평균 39ms.',''],
+ ['HRV · 감소','최근 5일 HRV가 낮아졌어요','최근 평균 29ms · 이전 평균 38ms.',''],
+ ['안정시 심박수 · 증가','안정시 심박수가 높아졌어요','최근 5일 평균 68bpm · 이전 61bpm.',''],
+ ['안정시 심박수 · 감소','안정시 심박수가 낮아졌어요','최근 5일 평균 54bpm · 이전 61bpm.',''],
+ ['걸음 수 · 증가','요 며칠 더 많이 걸었어요','최근 5일 평균 9,240걸음 · 이전 8,000걸음.',''],
+ ['걸음 수 · 감소','최근 5일 걸음 수가 줄었어요','최근 평균 5,620걸음 · 이전 8,000걸음.',''],
+ ['체중 · 증가','최근 5일 평균 체중 변화','최근 평균 72.8kg · 이전 72.3kg.',''],
+ ['체중 · 감소','최근 5일 평균 체중 변화','최근 평균 71.9kg · 이전 72.4kg.',''],
+ ['수치 공개 OFF','최근 건강 기록의 변화','최근 5일의 기록에서 달라진 점이 있어요.','']
+ ]},
+ {id:'watchStretch',category:'watch',name:'장시간 앉아 있기',current:'스트레칭 시간이에요! · 오래 앉아 있었어요. 일어나서 스트레칭해 보세요.',when:'Watch 자세 모니터링 ON · 활동 없음 기준 45분 기본',route:'Watch 자세',icon:'↟',media:'가벼운 이모지 · 이미지 생략',rule:'실제 감지된 경과 시간과 설정 간격만 표기. 예약 당시 추정하는 반복 회차는 다시 움직이면 예약을 취소하는 기존 흐름에 맞춘다.',variants:[
+ ['45분 경과','잠시 몸을 깨워요','45분 동안 앉아 있었어요.','🌿'],
+ ['30분 설정','짧은 움직임의 시간','앉아 있는 시간이 30분을 넘었어요.',''],
+ ['60분 설정','한 시간의 쉼표','60분 동안 앉아 있었어요.',''],
+ ['두 번째 간격','잠깐 자리에서 일어나 볼까요?','앉아 있는 시간이 이어지고 있어요.',''],
+ ['일반 알림','어깨를 가볍게 펴봐요','잠시 몸을 움직일 시간이에요.','🌿']
+ ]},
+ {id:'watchPlan',category:'watch',name:'운동 계획 조정',current:'운동 계획을 확인하세요 · 새 준비도 측정값을 바탕으로 운동 조정안이 생겼어요.',when:'유효한 운동 계획 조정 제안 신규 수신 · 운동 중은 제외',route:'Watch 운동 계획',icon:'↗',media:'텍스트 추천 · 이미지 생략',rule:'제안의 실제 변경 대상과 의미를 표시. 동의가 필요한 변경은 이뤄졌다고 쓰지 않으며, 최신 계획이 무효화한 제안은 알림 철회.',variants:[
+ ['운동 변경 제안','오늘 운동에 새 제안','새로운 준비도 기록을 반영한 조정안이 있어요.',''],
+ ['세트 조정 제안','운동 세트 조정 제안','오늘 근력 운동의 세트 조정안을 확인해요.',''],
+ ['강도 조정 제안','오늘 운동 강도 조정안','새 준비도 기록을 반영한 강도 제안이 있어요.',''],
+ ['운동 시간 조정','오늘은 40분 달리기 제안','기존 60분 달리기에 대한 새 조정안이에요.',''],
+ ['가벼운 대체 루틴','오늘의 가벼운 운동 제안','기존 달리기 대신 5분 걷기 제안이 있어요.','']
+ ]},
+ {id:'news',category:'news',name:'새로운 소식',current:'알림함의 최신 버전별 새로운 소식 · 시스템 푸시와 별개',when:'앱 출시 소식 항목 · 버전당 1개',route:'새로운 소식 상세',icon:'✦',media:'기능 실제 캡처 이미지 선택',rule:'실제 출시 카탈로그의 버전·포함 기능만 표시. 임의 출시 예고나 미출시 기능은 보여주지 않음. 캡처는 해당 출시의 실제 앱 화면 사용.',variants:[
+ ['기능 묶음 출시','DUNE의 새로운 챕터','이번 업데이트에 추가된 기능을 만나보세요.','✨'],
+ ['1.4.0 체크인 기능 소개','오늘의 체크인이 추가됐어요','운동과 생활 습관을 돌아보고 하루를 기록해요.','✨','capture:checkIn'],
+ ['운동 기능 중심 출시','운동 기록이 더 풍성해졌어요','이번 버전의 운동 기록 기능을 둘러봐요.',''],
+ ['건강 기능 중심 출시','건강 기록의 새로운 변화','이번 릴리스의 건강 상세 개선을 확인해요.',''],
+ ['Watch 기능 중심 출시','손목 위에 더해진 변화','이번 버전의 Watch 업데이트를 확인해요.','⌚']
+ ]}
+];
+const board = document.querySelector('#board');
+const filterNav = document.querySelector('#categories');
+let category = 'all', mode = 'recommended', view = 'inbox', query = '';
+const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+function artwork(spec) {
+ if (!spec) return '';
+ if (spec === 'capture:checkIn') return '<div class="notice-media"><img src="../phone-design-map/actual/whats-new-1.4.0/iphone-S06-dailyCheckIn-hero.png" alt="1.4.0 체크인 실제 앱 화면"></div>';
+ if (spec.startsWith('badge:')) {
+  const asset = badgeAssets[spec.split(':')[1]];
+  return asset ? `<div class="notice-media"><img src="${assets+asset}" alt="실제 DUNE 배지 원화"></div>` : '';
+ }
+ const [number,label,tint=''] = spec.split('|');
+ return `<div class="notice-media" role="img" aria-label="데이터 이미지 시안 ${escapeHtml(number+' '+label)}"><div class="stat-art ${escapeHtml(tint)}"><strong>${escapeHtml(number)}</strong><span>${escapeHtml(label)}</span></div></div>`;
+}
+function notification(group, variant, presentation = mode, compare = false) {
+ const [state,title,body,emoji='',art=''] = variant;
+ const showMedia = view !== 'watch' && (presentation==='image' || presentation==='recommended') && !!art;
+ const showEmoji = !!emoji && (presentation==='emoji' || (presentation==='recommended' && !showMedia));
+ const displayTitle = (showEmoji ? emoji+' ' : '') + title;
+ return `<div class="card-notification${compare?' compare-notice':''}">
+  <div class="moji-icon" aria-hidden="true">${escapeHtml(group.icon)}</div>
+  <div class="notice-copy"><div class="system-head"><img src="${appIcon}" alt="">DUNE</div>
+   <div class="notice-content"><div class="notice-copy"><div class="notice-heading"><div class="notice-title">${escapeHtml(displayTitle)}</div><time class="notice-time">방금 전</time></div><div class="notice-body">${escapeHtml(body)}</div><div class="route">› ${escapeHtml(group.route)}</div></div>${showMedia ? artwork(art) : ''}</div>
+  </div></div>`;
+}
+function groupHtml(group) {
+ const {id,name,current,when,media,rule,variants} = group;
+ const recommended = media.includes('추천') && variants.some(v=>v[3]||v[4]);
+ return `<article class="group" data-category="${group.category}" id="${id}">
+ <div class="group-header"><div class="group-title"><h3>${escapeHtml(name)}</h3><p>${escapeHtml(when)}</p></div><span class="tag${recommended?' recommend':''}">${escapeHtml(media)}</span></div>
+ <div class="group-meta"><span><b>현재</b> ${escapeHtml(current)}</span><span><b>시안</b> ${variants.length}개</span></div>
+ <div class="variants">${variants.map(v=>`<div class="variant"><div class="state">${escapeHtml(v[0])}</div>${notification(group,v)}</div>`).join('')}</div>
+ <div class="group-rule"><strong>적용 조건</strong> ${escapeHtml(rule)}</div></article>`;
+}
+function render() {
+ const term = query.trim().toLocaleLowerCase('ko');
+ board.dataset.view=view;
+ let count=0;
+ board.innerHTML = categories.filter(([id])=>category==='all'||category===id).map(([id,label])=>{
+  const visible = groups.filter(g=>g.category===id && (!term || JSON.stringify(g).toLocaleLowerCase('ko').includes(term)));
+  count += visible.length;
+  if(!visible.length) return '';
+  return `<section class="section" aria-labelledby="heading-${id}"><div class="category-heading"><h2 id="heading-${id}">${label}</h2><span>${visible.length}종 · ${visible.reduce((sum,g)=>sum+g.variants.length,0)}개 문구</span></div>${visible.map(groupHtml).join('')}</section>`;
+ }).join('');
+ if (!count) board.innerHTML='<div class="empty">검색 조건과 일치하는 알림이 없어요.</div>';
+}
+const total = groups.reduce((sum,g)=>sum+g.variants.length,0);
+document.querySelector('#type-count').textContent = groups.length;
+document.querySelector('#copy-count').textContent = total;
+filterNav.innerHTML = [['all','전체'],...categories].map(([id,label])=>`<button class="btn" type="button" data-category="${id}" aria-pressed="${id===category}">${label}<small>${id==='all'?groups.length:groups.filter(g=>g.category===id).length}</small></button>`).join('');
+filterNav.addEventListener('click',event=>{
+ const target=event.target.closest('button[data-category]'); if(!target) return;
+ category=target.dataset.category; for(const button of filterNav.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button===target));render();
+});
+document.querySelector('#search').addEventListener('input',event=>{query=event.target.value;render()});
+document.querySelector('#view-controls').addEventListener('click',event=>{
+ const target=event.target.closest('button'); if(!target)return;
+ if(target.dataset.mode){mode=target.dataset.mode;for(const button of document.querySelectorAll('button[data-mode]'))button.setAttribute('aria-pressed',String(button===target))}
+ if(target.dataset.view){view=target.dataset.view;for(const button of document.querySelectorAll('button[data-view]'))button.setAttribute('aria-pressed',String(button===target))}
+ render();
+});
+const surface=document.querySelector('#surface');
+surface.addEventListener('click',()=>{const isLight=document.documentElement.dataset.surface==='light';document.documentElement.dataset.surface=isLight?'dark':'light';surface.textContent=isLight?'☀ 라이트':'☾ 다크';surface.setAttribute('aria-pressed',String(!isLight))});
+const badge=groups.find(g=>g.id==='badge');
+const badgeExample=badge.variants[0];
+const comparison = [ ['텍스트','정보는 선명하지만 획득한 보상이 바로 보이지 않아요.','text'],['이모지','이모지 한 개로 축하의 목소리를 더해요.','emoji'],['실제 배지 이미지','획득한 원화를 미리 보여줘 수집 경험과 이어져요.','image'] ];
+document.querySelector('#comparison').innerHTML = comparison.map(([label,caption,presentation])=>`<div class="example"><label>${presentation==='image'?'<strong>추천 · </strong>':''}${escapeHtml(label)}</label>${notification(badge,badgeExample,presentation,true)}<p class="micro">${escapeHtml(caption)}</p></div>`).join('');
+for(const img of document.querySelectorAll('img[data-badge]')) img.src=assets+badgeAssets[img.dataset.badge];
+render();
+</script>
+</body>
+</html>
