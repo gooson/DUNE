@@ -130,6 +130,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-23 [Life 고정 습관 수정 실제 화면](actual/life-habit-pins-2026-12-23/index.html)에서 L01 날짜 바로 아래에 실제 고정한 습관만 기존 기록 행으로 표시하는 배치를 확인했다. iPhone 6개, iPad 및 Duo 접힘·펼침 각 1개 UI 검사와 실제 PNG 25장을 보존했다. 고정 편집 저장·취소·해제·재실행 복원과 체크형·시간형·수치형 기록, Today 진입을 검증했다. Duo는 LCD/LCD-1 실행 전후 활성 패널을 확인했다. [검증 결과](actual/life-habit-pins-2026-12-23/verification.json)와 [승인 시안](../layout-map/life-habit-pins-redesign.html)을 참고한다.
+
 2026-12-23 [Life 빠른 기록·수분·카페인 추이 승인 시안](../layout-map/life-intake-trends-proposal.html)의 실제 앱 화면은 [Life 섭취 추이·최근 기록 갤러리](actual/life-intake-trends-2026-12-23/index.html)에 보존한다. L01·L14·L15·L34·L35 및 Watch H06·H07의 새 캡처에는 기기와 실행 출처를 연결했다. 실제 페어링 및 전송 범위는 [검증 기록](../../solutions/architecture/2026-12-23-life-intake-trends-recent-amount.md)을 따른다.
 
 2026-12-23 [실내·실외 5K 운동 리그 실제 화면](actual/competition-indoor-five-k-2026-12-23/index.html)에 A25 연결·5K 점수, A26 현재·지난 순위, A27 순위 상세, A28 점수 근거의 한국어 원본 22장을 등록했다. iPhone 4/4, iPad 3/3, Duo 접힘·펼침 각각 4/4 합성 기록 UI를 통과했다. [캡처 출처](actual/competition-indoor-five-k-2026-12-23/capture-index.json) 및 [Duo 활성 패널](actual/competition-indoor-five-k-2026-12-23/duo-panels.json)을 확인한다. 펼침 PNG는 원본 EXIF 회전 정보를 보존했다. 실제 HealthKit 기록과 Game Center 계정은 미검증이다.

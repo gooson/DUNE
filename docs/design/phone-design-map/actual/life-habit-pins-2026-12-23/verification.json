@@ -1,0 +1,78 @@
+{
+  "devices": {
+    "iphone": {
+      "verified_cases": [
+        "LifeFlowUITests/testJournalQuickRecordAmountAndSeededWorkoutEvidence()",
+        "LifeFlowUITests/testJournalQuickRecordCheckKeepsThreeDistinctResults()",
+        "LifeFlowUITests/testTodayEmptyPinsOpensLifePinEditor()",
+        "LifeFlowUITests/testTodayQuickRecordSavesAndReopensWithoutChangingTabs()",
+        "LifeIntakeTrendsUITests/testPinnedHabitsAboveIntakeAndPinEditor()"
+      ],
+      "count": 5,
+      "source": "29a100697731744b19e37ccfcfda275595aab9d6"
+    },
+    "iphone-repair": {
+      "verified_cases": [
+        "LifeFlowUITests/testJournalExistingMilliliterTotalHealthSourceAndPinRelaunch()"
+      ],
+      "count": 1,
+      "source": "de62de4722b7150194065290a3df2fd265086845"
+    },
+    "ipad": {
+      "verified_cases": [
+        "LifeIntakeTrendsUITests/testPinnedHabitsAboveIntakeAndPinEditor()"
+      ],
+      "count": 1,
+      "source": "de62de4722b7150194065290a3df2fd265086845"
+    },
+    "duo": {
+      "verified_cases": [
+        "LifeIntakeTrendsUITests/testPinnedHabitsAboveIntakeAndPinEditor()"
+      ],
+      "count": 1,
+      "source": "de62de4722b7150194065290a3df2fd265086845",
+      "display": {
+        "before": {
+          "name": "LCD",
+          "size": [
+            1398,
+            2034
+          ]
+        },
+        "after": {
+          "name": "LCD",
+          "size": [
+            1398,
+            2034
+          ]
+        }
+      }
+    },
+    "duo-open": {
+      "verified_cases": [
+        "LifeIntakeTrendsUITests/testPinnedHabitsAboveIntakeAndPinEditor()"
+      ],
+      "count": 1,
+      "source": "de62de4722b7150194065290a3df2fd265086845",
+      "display": {
+        "before": {
+          "name": "LCD-1",
+          "size": [
+            2007,
+            2853
+          ]
+        },
+        "after": {
+          "name": "LCD-1",
+          "size": [
+            2007,
+            2853
+          ]
+        }
+      }
+    }
+  },
+  "unique_device_case_count": 9,
+  "capture_count": 25,
+  "initial_run_finding": "Existing count test expected unchanged Save to submit. Actual UI had disabled Save, as required by the already-existing unchanged guard. Corrected test verifies disabled unchanged Save, changes the count using the blank amount-add field, reopens the saved total, and relaunches to confirm the pin. An intermediate test helper failed to clear the prefilled amount and was replaced by the existing add-amount control."
+}
