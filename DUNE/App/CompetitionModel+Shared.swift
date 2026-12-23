@@ -158,6 +158,9 @@ private final class CompetitionFixture: CompetitionClient, CompetitionEvidenceFe
 
         func ranking(scope: CompetitionScope, validate: () throws -> Void) async throws -> CompetitionRanking {
             try validate()
+            if scope == .friends, client.arguments.contains("--competition-friends-unavailable") {
+                throw CompetitionError.unavailable
+            }
             let world = scope == .world
             let rank = world ? (previous ? 12 : 8) : 3
             let places = world ? [1, 2, 3, rank - 1, rank, rank + 1] : [1, 2, 3, 4, 5]

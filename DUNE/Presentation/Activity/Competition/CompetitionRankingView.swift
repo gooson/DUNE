@@ -27,7 +27,7 @@ struct CompetitionRankingView: View {
     let previous: Bool
     @State private var scope: CompetitionScope
     @State private var loading = false
-    @State private var failed = false
+    @State private var externalOpenFailed = false
     @Environment(\.appTheme) private var theme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -56,15 +56,17 @@ struct CompetitionRankingView: View {
                 }
                 if loading {
                     ProgressView("Updating rankings…")
-                } else if model.status == .offline || model.status == .unavailable {
-                    CompetitionStatusView(model: model)
+                } else if let failure = model.rankingFailure(event: event, scope: scope, previous: previous) {
+                    CompetitionStatusView(model: model, statusOverride: failure)
+                } else if externalOpenFailed || (ranking == nil && model.connection != .connected) {
+                    CompetitionStatusView(model: model, statusOverride: .unavailable)
                 }
-                if let ranking, !ranking.entries.isEmpty || ranking.localEntry != nil || canShowEmpty {
+                if let ranking {
                     results(ranking)
                 }
                 if !previous {
                     Button {
-                        model.showGameCenter(event: event, challenge: false)
+                        externalOpenFailed = !model.showGameCenter(event: event, challenge: false, reportFailure: false)
                     } label: {
                         Text("View Global Rankings in Game Center")
                             .font(.headline)
@@ -86,7 +88,7 @@ struct CompetitionRankingView: View {
         .navigationTitle(previous ? String(localized: "Previous Results") : String(localized: "Rankings"))
         .task(id: scope) {
             loading = false
-            failed = false
+            externalOpenFailed = false
             if ranking == nil || (previous && (ranking?.updatedAt ?? .distantPast) < CompetitionWeek.containing(.now).start) {
                 await reload()
             }
@@ -95,17 +97,12 @@ struct CompetitionRankingView: View {
         .refreshable { await reload() }
     }
 
-    private var canShowEmpty: Bool {
-        !loading && !failed && !model.isRefreshing && model.status != .offline && model.status != .unavailable
-    }
-
     private func reload() async {
         guard !loading else { return }
         loading = true
         let requestedScope = scope
-        let result = await model.loadRanking(event: event, scope: requestedScope, previous: previous)
+        _ = await model.loadRanking(event: event, scope: requestedScope, previous: previous)
         guard !Task.isCancelled, requestedScope == scope else { return }
-        failed = result == nil
         loading = false
     }
 

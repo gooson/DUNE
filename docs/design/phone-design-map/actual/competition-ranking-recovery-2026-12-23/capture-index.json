@@ -1,0 +1,48 @@
+{
+  "source_revision": "14f394c419c59dcf10030a99344845f49c217b81",
+  "fixture": "CompetitionFixture; no actual Game Center account",
+  "device": "iPhone 17 · iOS 27.3",
+  "udid": "40A7E81E-D6A4-4F96-9DEA-FE2D4F43DBA5",
+  "tests": {
+    "passed": 2,
+    "failed": 0
+  },
+  "xcresult": "/tmp/dune-ranking-scope-ui-20261223.xcresult",
+  "log": "/tmp/dune-ranking-scope-ui-20261223.log",
+  "captures": [
+    {
+      "screen_id": "A26",
+      "title": "전 세계 5K · 친구 조회 실패와 독립된 순위",
+      "test": "CompetitionUITests/testFriendsScopeFailureKeepsWorldRanking()",
+      "ax": "ax/global.txt",
+      "ax_sha256": "01270f7b57946a1d586cb117e4045b4a8db769555800e5111c7bb4cac75528aa",
+      "ax_attachment": "A26-five-k-world-friends-unavailable-AX_0_4539BC34-D300-4219-B84F-3C8AC5B99FD8.txt",
+      "image": "images/global.png",
+      "image_sha256": "11a66d5024a4850a4ebefce3900dc16dc859eb8285c82e687d98b8b8f8807096",
+      "image_attachment": "A26-five-k-world-friends-unavailable_0_684B2770-E386-43CD-A3EB-0C595A3C92FB.png"
+    },
+    {
+      "screen_id": "A26",
+      "title": "친구 5K · 해당 범위 조회 오류",
+      "test": "CompetitionUITests/testFriendsScopeFailureKeepsWorldRanking()",
+      "ax": "ax/friends-unavailable.txt",
+      "ax_sha256": "d0deb12c8940dfc332fdf17a4cd95549beb0ec314223849a98cd649543f026b4",
+      "ax_attachment": "A26-five-k-friends-unavailable-AX_0_D409C00C-EA28-40AC-8690-0B037A2FDA27.txt",
+      "image": "images/friends-unavailable.png",
+      "image_sha256": "ff30dd2d293c563ff06bbd647608af4b46fa5955dcf7bca69daaea315952df82",
+      "image_attachment": "A26-five-k-friends-unavailable_0_B867E33E-AC07-4641-A007-7859335AA648.png"
+    },
+    {
+      "screen_id": "A26",
+      "title": "친구 5K · 다크 모드 순위",
+      "test": "CompetitionUITests/testFiveKFriendsDark()",
+      "ax": "ax/friends.txt",
+      "ax_sha256": "cd26c1edf87bb5e2e5edb435713f72aa91f09f3d02ee85fd6a22bda3c948fc82",
+      "ax_attachment": "A25-five-k-dark-AX_0_8829F0DB-8116-429E-B71D-62D066A5C0F0.txt",
+      "image": "images/friends.png",
+      "image_sha256": "4d9444ed48ff224bf73d497e353ce7a342dc827e9ebedcb668e9b328f9bd73ec",
+      "image_attachment": "A25-five-k-dark_0_217AC2A6-58C1-426D-9879-67AEEE943AE3.png"
+    }
+  ],
+  "scope_note": "iPad·Duo 접힘/펼침 및 실제 iPhone Game Center 데이터는 이번 실행에서 미검증."
+}

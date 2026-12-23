@@ -1,4 +1,5 @@
 import Foundation
+import GameKit
 import Testing
 import UIKit
 @testable import DUNE
@@ -170,11 +171,50 @@ struct CompetitionModelTests {
         await model.updateConsent(events: [.weeklyActivity], preview: model.localScores)
         #expect(client.store.state?.receipts.isEmpty == true)
         #expect(model.status == .offline)
+        #expect(model.ranking(event: .weeklyActivity, scope: .world, previous: false) != nil)
+        #expect(model.ranking(event: .weeklyActivity, scope: .friends, previous: false) != nil)
         client.failSubmission = false
         client.points = 60
         await model.refresh()
         #expect(client.sent == [60])
         #expect(model.status == .loaded)
+    }
+
+    @Test("A failed first-publication lookup leaves successfully loaded rankings available")
+    func rankingsDespitePublicationFailure() async {
+        let client = Client()
+        let model = client.model()
+        await model.connect()
+        client.failPublishedScore = true
+        await model.updateConsent(events: [.fiveK], preview: model.localScores)
+        #expect(model.status == .unavailable)
+        #expect(client.sent.isEmpty)
+        #expect(model.ranking(event: .fiveK, scope: .world, previous: false) != nil)
+        #expect(model.ranking(event: .fiveK, scope: .friends, previous: false) != nil)
+        await model.loadRanking(event: .fiveK, scope: .world, previous: false)
+        #expect(model.status == .unavailable)
+        #expect(model.rankingFailure(event: .fiveK, scope: .world, previous: false) == nil)
+    }
+
+    @Test("A failed world or friend scope does not prevent loading the other scope", arguments: [CompetitionScope.world, .friends])
+    func independentRankingScopes(failed: CompetitionScope) async {
+        let client = Client()
+        let model = client.model()
+        await model.connect()
+        client.failRankingScope = failed
+        await model.updateConsent(events: [.fiveK], preview: model.localScores)
+        let other: CompetitionScope = failed == .world ? .friends : .world
+        #expect(client.published[.fiveK] == 1_300)
+        #expect(model.ranking(event: .fiveK, scope: failed, previous: false) == nil)
+        #expect(model.ranking(event: .fiveK, scope: other, previous: false)?.localEntry?.score == 1_300)
+        #expect(model.status == .loaded)
+        #expect(model.rankingFailure(event: .fiveK, scope: failed, previous: false) == .offline)
+        #expect(model.rankingFailure(event: .fiveK, scope: other, previous: false) == nil)
+        client.failRankingScope = nil
+        await model.refresh()
+        #expect(model.ranking(event: .fiveK, scope: failed, previous: false)?.localEntry?.score == 1_300)
+        #expect(model.rankingFailure(event: .fiveK, scope: failed, previous: false) == nil)
+        #expect(client.sent == [1_300])
     }
 
     @Test("A failed evidence read cannot resubmit a previous local preview")
@@ -246,10 +286,72 @@ struct CompetitionModelTests {
         #expect(regular.start == week.end)
         let following = try Date("2027-01-04T00:00:00+09:00", strategy: .iso8601)
         #expect(regular.end == following)
-        #expect(CompetitionPreseason.weekForOccurrence(start: week.start, duration: duration, nextStart: week.end) == week)
-        #expect(CompetitionPreseason.weekForOccurrence(start: week.end, duration: duration, nextStart: nil) == nil)
-        #expect(CompetitionPreseason.weekForOccurrence(start: week.start, duration: 604_800, nextStart: week.end) == nil)
+        #expect(week.matchesOccurrence(start: week.start, duration: duration))
+        #expect(week.matchesOccurrence(start: week.start.addingTimeInterval(0.25), duration: duration))
+        #expect(!week.matchesOccurrence(start: week.end, duration: duration))
+        #expect(!week.matchesOccurrence(start: week.start, duration: 604_801))
+        #expect(!week.matchesOccurrence(start: week.start, duration: .nan))
+        #expect(regular.matchesOccurrence(start: week.end, duration: CompetitionWeek.duration))
+        #expect(!regular.matchesOccurrence(start: week.end.addingTimeInterval(60), duration: CompetitionWeek.duration))
         #expect(CompetitionPreseason.leaderboardID(for: .weeklyActivity) == "dune.test.activity.weekly.v1")
+    }
+
+    @Test("The real GameKit preseason occurrence contains the entire configured DUNE round")
+    func retainedPreseasonOccurrence() throws {
+        let week = CompetitionPreseason.week
+        let serverStart = try Date("2026-12-21T14:00:00Z", strategy: .iso8601)
+        let serverEnd = try Date("2026-12-28T00:00:00Z", strategy: .iso8601)
+        let duration = serverEnd.timeIntervalSince(serverStart)
+        #expect(duration == 554_400)
+        #expect(week.matchesOccurrence(start: serverStart, duration: duration))
+        #expect(!week.matchesOccurrence(start: serverStart, duration: week.start.timeIntervalSince(serverStart) + 60))
+        #expect(!week.matchesOccurrence(start: week.start.addingTimeInterval(60), duration: duration))
+        #expect(!CompetitionWeek.containing(week.end).matchesOccurrence(start: serverStart, duration: duration))
+    }
+
+    @Test("A participating runner rolls into the first regular week without carrying yesterday's score")
+    func regularWeekAfterPreseason() async throws {
+        let client = Client()
+        let preseason = CompetitionPreseason.week
+        let regular = CompetitionWeek.containing(preseason.end)
+        func run(start: Date, sampleSeconds: TimeInterval) -> CompetitionScoreCalculator.Workout {
+            let samples = (0..<25).map { index in
+                CardioWorkoutDetail.DistanceSample(
+                    interval: DateInterval(start: start.addingTimeInterval(Double(index) * sampleSeconds), duration: sampleSeconds),
+                    meters: 200
+                )
+            }
+            return .init(id: UUID(), interval: DateInterval(start: start, duration: 25 * sampleSeconds),
+                         activeSeconds: 25 * sampleSeconds, runningDistances: samples)
+        }
+        client.recordedWorkouts = [run(start: preseason.start.addingTimeInterval(3_600), sampleSeconds: 48),
+                                   run(start: regular.start.addingTimeInterval(3_600), sampleSeconds: 52)]
+        client.date = preseason.start.addingTimeInterval(86_400)
+        let model = client.model()
+        await model.connect()
+        await model.updateConsent(events: [.weeklyActivity, .fiveK], preview: model.localScores)
+        #expect(client.published[.fiveK] == 1_200)
+        #expect(client.store.state?.receipts[CompetitionEvent.fiveK.leaderboardID]?.start == preseason.start)
+
+        // The regular leaderboard is a new occurrence, with its own remote score.
+        client.date = regular.start.addingTimeInterval(86_400)
+        client.published.removeAll()
+        await model.refreshIfParticipating()
+        #expect(model.localScores?.week == regular)
+        #expect(model.localScores?.fiveKSeconds == 1_300)
+        #expect(client.published[.fiveK] == 1_300)
+        #expect(client.store.state?.receipts[CompetitionEvent.fiveK.leaderboardID]?.start == regular.start)
+        #expect(client.store.state?.receipts[CompetitionEvent.weeklyActivity.leaderboardID]?.start == regular.start)
+        #expect(client.store.state?.events == [.weeklyActivity, .fiveK])
+        #expect(client.sent.count == 4)
+        await model.refreshIfParticipating()
+        #expect(client.sent.count == 4)
+
+        client.date = regular.end.addingTimeInterval(60)
+        client.published.removeAll()
+        await model.refreshIfParticipating()
+        #expect(model.localScores?.fiveKSeconds == nil)
+        #expect(client.sent.count == 4)
     }
 
     @Test("A failed automatic sign-in preserves consent and receipts for the same account")
@@ -504,9 +606,11 @@ struct CompetitionModelTests {
         #expect(model.ranking(event: .weeklyActivity, scope: .world, previous: true) == nil)
         client.failRanking = true
         await model.loadRanking(event: .weeklyActivity, scope: .world, previous: true)
-        #expect(model.status == .offline)
+        #expect(model.rankingFailure(event: .weeklyActivity, scope: .world, previous: true) == .offline)
+        #expect(model.status == .loaded)
         client.failRanking = false
         await model.loadRanking(event: .weeklyActivity, scope: .world, previous: true)
+        #expect(model.rankingFailure(event: .weeklyActivity, scope: .world, previous: true) == nil)
         #expect(model.status == .loaded)
     }
 
@@ -833,6 +937,8 @@ struct CompetitionModelTests {
         var failAuthentication = false
         var beforeAuthentication: (() -> Void)?
         var failRanking = false
+        var failRankingScope: CompetitionScope?
+        var failPublishedScore = false
         var published: [CompetitionEvent: Int] = [:]
         var requested: [Set<CompetitionEvent>] = []
         var beforeRanking: (() async -> Void)?
@@ -917,6 +1023,7 @@ struct CompetitionModelTests {
 
         func publishedScore() async throws -> Int? {
             if challenge { return client.delayChallengeReadback ? nil : client.challengePublished }
+            if client.failPublishedScore { throw CompetitionError.unavailable }
             return client.published[event]
         }
 
@@ -939,7 +1046,7 @@ struct CompetitionModelTests {
         }
 
         func ranking(scope: CompetitionScope, validate: () throws -> Void) async throws -> CompetitionRanking {
-            if client.failRanking { throw URLError(.notConnectedToInternet) }
+            if client.failRanking || client.failRankingScope == scope { throw URLError(.notConnectedToInternet) }
             let score = client.published[event] ?? 80
             let action = client.beforeRanking
             client.beforeRanking = nil
@@ -948,6 +1055,34 @@ struct CompetitionModelTests {
                 id: "local", nickname: "DUNE", score: score, rank: scope == .world ? 4 : 2, isLocalPlayer: true
             )
             return CompetitionRanking(entries: [row], localEntry: row, totalCount: 5, updatedAt: client.date, week: week)
+        }
+    }
+}
+
+@Suite("Game Center leaderboard lookup")
+@MainActor
+struct GameCenterLeaderboardLookupTests {
+    @Test("A new participant's unset score is a successful empty lookup")
+    func unsetScore() async throws {
+        let score = try await CompetitionGameKitLookup.publishedScore {
+            throw NSError(domain: GKErrorDomain, code: GKError.Code.scoreNotSet.rawValue)
+        }
+        #expect(score == nil)
+        let existing = try await CompetitionGameKitLookup.publishedScore { 1_300 }
+        #expect(existing == 1_300)
+    }
+
+    @Test("Account, network and generic errors cannot be interpreted as a missing score",
+          arguments: [GKError.Code.notAuthenticated, .communicationsFailure, .appUnlisted, .invalidParameter])
+    func failedLookup(code: GKError.Code) async {
+        do {
+            _ = try await CompetitionGameKitLookup.publishedScore {
+                throw NSError(domain: GKErrorDomain, code: code.rawValue)
+            }
+            Issue.record("A failed Game Center read must not authorize the first score submission")
+        } catch {
+            #expect((error as NSError).domain == GKErrorDomain)
+            #expect((error as NSError).code == code.rawValue)
         }
     }
 }

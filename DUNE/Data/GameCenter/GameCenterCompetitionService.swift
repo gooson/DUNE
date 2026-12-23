@@ -31,6 +31,9 @@ final class GameCenterCompetitionService: CompetitionClient {
     private var needsNewHandler = false
     private var interactive = false
     private var timeout: Task<Void, Never>?
+    #if DEBUG
+    private var inspectedRegularSchedule = false
+    #endif
     var onPlayerChange: (() -> Void)?
 
     convenience init() {
@@ -230,7 +233,7 @@ final class GameCenterCompetitionService: CompetitionClient {
         let target = previous ? CompetitionWeek.containing(current.start.addingTimeInterval(-1)) : current
         let preseason = target == CompetitionPreseason.week
         let id = preseason ? CompetitionPreseason.leaderboardID(for: event) : event.leaderboardID
-        return try await loadBoard(id: id, target: target, preseason: preseason, previous: previous, validate: validate)
+        return try await loadBoard(id: id, target: target, previous: previous, validate: validate)
     }
 
     func challengeBoard(validate: () throws -> Void) async throws -> any CompetitionBoard {
@@ -238,51 +241,135 @@ final class GameCenterCompetitionService: CompetitionClient {
         let week = CompetitionWeek.containing(Date())
         let preseason = week == CompetitionPreseason.week
         let id = preseason ? CompetitionPreseason.challengeLeaderboardID : WeeklyActivityChallenge.leaderboardID
-        return try await loadBoard(id: id, target: week, preseason: preseason, previous: false, validate: validate)
+        return try await loadBoard(id: id, target: week, previous: false, validate: validate)
     }
 
     private func loadBoard(
-        id: String, target: CompetitionWeek, preseason: Bool, previous: Bool, validate: () throws -> Void
+        id: String, target: CompetitionWeek, previous: Bool, validate: () throws -> Void
     ) async throws -> any CompetitionBoard {
-        try validate()
-        guard target.start >= CompetitionPreseason.week.start, target.start <= Date() else {
-            throw CompetitionError.unavailable
-        }
-        let boards = try await GKLeaderboard.loadLeaderboards(IDs: [id])
-        try validate()
-        guard let current = boards.first(where: { $0.baseLeaderboardID == id }) else {
-            throw CompetitionError.unavailable
-        }
-        let board: GKLeaderboard
-        if Self.week(of: current, preseason: preseason) == target {
-            board = current
-        } else {
-            guard previous, let start = current.startDate, start > target.start,
-                  let earlier = try await current.loadPreviousOccurrence() else {
+        var observed: GKLeaderboard?
+        do {
+            try validate()
+            #if DEBUG
+            await inspectRegularScheduleIfRequested()
+            try validate()
+            #endif
+            guard target.start >= CompetitionPreseason.week.start, target.start <= Date() else {
                 throw CompetitionError.unavailable
             }
+            let boards = try await GKLeaderboard.loadLeaderboards(IDs: [id])
             try validate()
-            board = earlier
+            var current = boards.first(where: { $0.baseLeaderboardID == id })
+            if current == nil {
+                // Some GameKit sessions do not return the requested board until
+                // loading the game's complete list. Still require the exact ID.
+                current = try await GKLeaderboard.loadLeaderboards(IDs: nil).first { $0.baseLeaderboardID == id }
+                try validate()
+            }
+            guard let current else { throw CompetitionError.unavailable }
+            observed = current
+            let board: GKLeaderboard
+            if Self.matches(current, target: target) {
+                board = current
+            } else {
+                guard previous, let start = current.startDate, start > target.start,
+                      let earlier = try await current.loadPreviousOccurrence() else {
+                    throw CompetitionError.unavailable
+                }
+                try validate()
+                board = earlier
+                observed = earlier
+            }
+            guard board.baseLeaderboardID == id, Self.matches(board, target: target),
+                  previous ? target.end <= Date() : target == CompetitionWeek.containing(Date()) else {
+                throw CompetitionError.unavailable
+            }
+            CompetitionGameKitDiagnostic.clear("board", id: id)
+            return GameCenterBoard(board: board, week: target, account: GKLocalPlayer.local.gamePlayerID,
+                                   publishingEnabled: publishingEnabled)
+        } catch {
+            CompetitionGameKitDiagnostic.failure("board", id: id, error: error, occurrence: observed)
+            throw error
         }
-        guard board.baseLeaderboardID == id, Self.week(of: board, preseason: preseason) == target,
-              previous ? target.end <= Date() : target == CompetitionWeek.containing(Date()) else {
-            throw CompetitionError.unavailable
-        }
-        return GameCenterBoard(board: board, week: target, account: GKLocalPlayer.local.gamePlayerID,
-                               publishingEnabled: publishingEnabled)
     }
 
-    private static func week(of board: GKLeaderboard, preseason: Bool) -> CompetitionWeek? {
-        guard board.type == .recurring, let start = board.startDate else { return nil }
-        if preseason {
-            return CompetitionPreseason.weekForOccurrence(start: start, duration: board.duration, nextStart: board.nextStartDate)
-        }
-        let week = CompetitionWeek.containing(start)
-        guard week != CompetitionPreseason.week, week.start == start, board.duration == CompetitionWeek.duration,
-              board.nextStartDate == nil || board.nextStartDate == week.end else { return nil }
-        return week
+    private static func matches(_ board: GKLeaderboard, target: CompetitionWeek) -> Bool {
+        guard board.type == .recurring, let start = board.startDate else { return false }
+        return target.matchesOccurrence(start: start, duration: board.duration)
     }
 
+    #if DEBUG
+    /// Read-only verification of the effective GameKit schedule before the regular season starts.
+    private func inspectRegularScheduleIfRequested() async {
+        guard !inspectedRegularSchedule,
+              ProcessInfo.processInfo.arguments.contains("--competition-inspect-regular-schedule") else { return }
+        inspectedRegularSchedule = true
+        let ids = CompetitionEvent.allCases.map(\.leaderboardID) + [WeeklyActivityChallenge.leaderboardID]
+        var snapshot: [String: Any] = ["checkedAt": Date()]
+        do {
+            let boards = try await GKLeaderboard.loadLeaderboards(IDs: ids)
+            try Task.checkCancellation()
+            var occurrences: [String: [String: Any]] = [:]
+            for board in boards where ids.contains(board.baseLeaderboardID) {
+                var metadata: [String: Any] = ["type": board.type.rawValue, "duration": board.duration]
+                metadata["start"] = board.startDate
+                metadata["nextStart"] = board.nextStartDate
+                occurrences[board.baseLeaderboardID] = metadata
+            }
+            snapshot["leaderboards"] = occurrences
+        } catch {
+            let nsError = error as NSError
+            snapshot["domain"] = nsError.domain
+            snapshot["code"] = nsError.code
+        }
+        UserDefaults.standard.set(snapshot, forKey: "competition.regularLeaderboardSchedule")
+    }
+    #endif
+
+}
+
+@MainActor
+enum CompetitionGameKitLookup {
+    static func publishedScore(_ lookup: () async throws -> Int?) async throws -> Int? {
+        do {
+            return try await lookup()
+        } catch let error as GKError where error.code == .scoreNotSet {
+            // The first score has not been set yet. Other errors must propagate,
+            // especially when checking a remote score before overwriting it.
+            return nil
+        }
+    }
+}
+
+@MainActor
+private enum CompetitionGameKitDiagnostic {
+    static func failure(_ stage: String, id: String, error: Error, occurrence: GKLeaderboard? = nil) {
+        guard !(error is CancellationError) else { return }
+        let nsError = error as NSError
+        AppLogger.data.error("Competition GameKit \(stage, privacy: .public) \(id, privacy: .public): \(nsError.domain, privacy: .public) \(nsError.code)")
+        #if DEBUG
+        // Keep a bounded, account-free error record accessible in developer builds.
+        // No player identifiers, health values, score values or error userInfo are retained.
+        var record: [String: Any] = ["date": Date(), "domain": nsError.domain, "code": nsError.code]
+        if let occurrence {
+            record["type"] = occurrence.type.rawValue
+            record["start"] = occurrence.startDate
+            record["duration"] = occurrence.duration
+            record["nextStart"] = occurrence.nextStartDate
+        }
+        UserDefaults.standard.set(record, forKey: key(stage, id: id))
+        #endif
+    }
+
+    static func clear(_ stage: String, id: String) {
+        #if DEBUG
+        UserDefaults.standard.removeObject(forKey: key(stage, id: id))
+        #endif
+    }
+
+    private static func key(_ stage: String, id: String) -> String {
+        "competition.gameCenterFailure.\(id).\(stage)"
+    }
 }
 
 @MainActor
@@ -293,39 +380,72 @@ private struct GameCenterBoard: CompetitionBoard {
     let publishingEnabled: Bool
 
     func publishedScore() async throws -> Int? {
-        try Task.checkCancellation()
-        guard GKLocalPlayer.local.gamePlayerID == account else { throw CompetitionError.unavailable }
-        let (entry, _, _) = try await board.loadEntries(
-            for: .global, timeScope: .allTime, range: NSRange(location: 1, length: 1)
-        )
-        guard GKLocalPlayer.local.gamePlayerID == account,
-              entry == nil || entry?.player.gamePlayerID == account else { throw CompetitionError.unavailable }
-        return entry?.score
+        do {
+            try Task.checkCancellation()
+            let player = GKLocalPlayer.local
+            guard player.isAuthenticated, player.gamePlayerID == account else { throw CompetitionError.unavailable }
+            // Read this player directly. A range query may not exist before the
+            // first participant submits a score to a new recurring leaderboard.
+            let score = try await CompetitionGameKitLookup.publishedScore {
+                let (local, entries) = try await board.loadEntries(for: [player], timeScope: .allTime)
+                guard (local == nil || local?.player.gamePlayerID == account),
+                      entries.allSatisfy({ $0.player.gamePlayerID == account }) else { throw CompetitionError.unavailable }
+                return (local ?? entries.first)?.score
+            }
+            try Task.checkCancellation()
+            guard player.isAuthenticated, player.gamePlayerID == account else { throw CompetitionError.unavailable }
+            CompetitionGameKitDiagnostic.clear("score-read", id: board.baseLeaderboardID)
+            return score
+        } catch {
+            CompetitionGameKitDiagnostic.failure("score-read", id: board.baseLeaderboardID, error: error)
+            throw error
+        }
     }
 
     func submit(_ score: Int) async throws {
-        try Task.checkCancellation()
-        guard publishingEnabled,
-              GKLocalPlayer.local.isAuthenticated, GKLocalPlayer.local.gamePlayerID == account,
-              UIDevice.current.userInterfaceIdiom == .phone,
-              week == CompetitionWeek.containing(Date()) else { throw CompetitionError.unavailable }
-        try await board.submitScore(score, context: 0, player: GKLocalPlayer.local)
+        do {
+            try Task.checkCancellation()
+            guard publishingEnabled,
+                  GKLocalPlayer.local.isAuthenticated, GKLocalPlayer.local.gamePlayerID == account,
+                  UIDevice.current.userInterfaceIdiom == .phone,
+                  week == CompetitionWeek.containing(Date()) else { throw CompetitionError.unavailable }
+            try await board.submitScore(score, context: 0, player: GKLocalPlayer.local)
+            CompetitionGameKitDiagnostic.clear("submit", id: board.baseLeaderboardID)
+        } catch {
+            CompetitionGameKitDiagnostic.failure("submit", id: board.baseLeaderboardID, error: error)
+            throw error
+        }
     }
 
     func ranking(scope: CompetitionScope, validate: () throws -> Void) async throws -> CompetitionRanking {
-        try validate()
         let filter: GKLeaderboard.PlayerScope = scope == .world ? .global : .friendsOnly
-        let (local, leaders, count) = try await board.loadEntries(
-            for: filter, timeScope: .allTime, range: NSRange(location: 1, length: 5)
-        )
-        try validate()
+        let stage = scope == .world ? "world" : "friends"
+        let loaded: (GKLeaderboard.Entry?, [GKLeaderboard.Entry], Int)
+        do {
+            try validate()
+            loaded = try await board.loadEntries(for: filter, timeScope: .allTime, range: NSRange(location: 1, length: 5))
+            try validate()
+            CompetitionGameKitDiagnostic.clear(stage, id: board.baseLeaderboardID)
+        } catch {
+            CompetitionGameKitDiagnostic.failure(stage, id: board.baseLeaderboardID, error: error)
+            throw error
+        }
+        let (local, leaders, count) = loaded
         var entries = leaders
         if let rank = local?.rank, rank > 3, rank <= count {
-            let (_, neighbors, _) = try await board.loadEntries(
-                for: filter, timeScope: .allTime, range: NSRange(location: rank - 2, length: 5)
-            )
-            try validate()
-            entries += neighbors
+            let start = rank - 2
+            let range = NSRange(location: start, length: min(5, count - start + 1))
+            do {
+                let (_, neighbors, _) = try await board.loadEntries(for: filter, timeScope: .allTime, range: range)
+                try validate()
+                entries += neighbors
+                CompetitionGameKitDiagnostic.clear("\(stage)-neighbors", id: board.baseLeaderboardID)
+            } catch {
+                try validate()
+                CompetitionGameKitDiagnostic.failure("\(stage)-neighbors", id: board.baseLeaderboardID, error: error)
+            }
+        } else {
+            CompetitionGameKitDiagnostic.clear("\(stage)-neighbors", id: board.baseLeaderboardID)
         }
 
         // Only the ordering and nicknames leave this adapter. Keep ties in Game Center order.

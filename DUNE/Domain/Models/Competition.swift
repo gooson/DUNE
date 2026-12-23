@@ -15,6 +15,22 @@ struct CompetitionWeek: Codable, Hashable, Sendable {
     let start: Date
     let end: Date
 
+    /// GameKit's current occurrence is identified by its scoring interval. Its next
+    /// start date belongs to a different occurrence and can be changed independently.
+    func matchesOccurrence(start reportedStart: Date, duration: TimeInterval) -> Bool {
+        guard duration.isFinite, duration > 0 else { return false }
+        let reportedEnd = reportedStart.addingTimeInterval(duration)
+        if abs(reportedStart.timeIntervalSince(start)) < 1,
+           abs(reportedEnd.timeIntervalSince(end)) < 1 { return true }
+
+        // The already-started preseason instance can retain the schedule it had
+        // before App Store Connect was updated. Its dedicated leaderboard is safe
+        // to use if the server accepts scores throughout our entire logical round.
+        // DUNE still clips evidence and submissions to its own preseason dates.
+        return self == CompetitionPreseason.week && duration <= Self.duration
+            && reportedStart <= start && reportedEnd >= end
+    }
+
     static let timeZone = TimeZone(secondsFromGMT: 9 * 3600) ?? .gmt
     static let regularStart = Date(timeIntervalSince1970: 1_798_383_600) // 2026-12-28 00:00 KST
     static let duration: TimeInterval = 7 * 86_400
@@ -59,11 +75,6 @@ enum CompetitionPreseason {
         }
     }
 
-    static func weekForOccurrence(start: Date, duration: TimeInterval, nextStart: Date?) -> CompetitionWeek? {
-        guard start == week.start, duration == week.end.timeIntervalSince(week.start),
-              nextStart == nil || nextStart == week.end else { return nil }
-        return week
-    }
 }
 
 struct CompetitionDay: Codable, Hashable, Sendable {
