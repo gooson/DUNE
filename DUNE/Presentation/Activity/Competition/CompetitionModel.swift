@@ -3,7 +3,7 @@ import Observation
 
 enum CompetitionConnection { case disconnected, connecting, connected, unavailable }
 enum CompetitionStatus {
-    case idle, refreshing, loaded, noEvidence, unavailable, offline, publishingConflict, previewChanged
+    case idle, refreshing, loaded, noEvidence, evidenceUnavailable, unavailable, offline, publishingConflict, previewChanged
 }
 
 @MainActor
@@ -52,6 +52,16 @@ final class CompetitionModel {
     private(set) var localScores: CompetitionScores?
     private(set) var isRefreshing = false
     private(set) var status = CompetitionStatus.idle
+
+    var summaryEvent: CompetitionEvent {
+        let candidates = CompetitionEvent.allCases.filter { !publicationAvailable || enabledEvents.contains($0) }
+        return candidates.first(where: { ranking(event: $0, scope: .world, previous: false)?.localEntry != nil })
+            ?? candidates.first ?? .weeklyActivity
+    }
+
+    func canBrowse(_ event: CompetitionEvent) -> Bool {
+        connection == .connected && (!publicationAvailable || enabledEvents.contains(event) || event == .ironTotal)
+    }
 
     init(
         client: any CompetitionClient,
@@ -321,7 +331,9 @@ final class CompetitionModel {
             isRefreshing = false
             guard latest.week == week else { throw CompetitionError.unavailable }
             localScores = latest
+            let newEvents = events.subtracting(retained).union(wantsChallenge && !keepChallenge ? [.weeklyActivity] : [])
             guard let preview, preview.week == week, displayed?.week == week,
+                  newEvents.allSatisfy({ preview.canPreview($0) && displayed?.canPreview($0) == true && latest.canPreview($0) }),
                   events.allSatisfy({ event in
                       preview.score(for: event) == displayed?.score(for: event)
                           && preview.score(for: event) == latest.score(for: event)
@@ -448,12 +460,16 @@ final class CompetitionModel {
                 if let verified {
                     scores = verified
                 } else {
-                    let selected = allEvents ? Set(CompetitionEvent.allCases) : enabledEvents
+                    // The local strength preview remains private even while the user shares other events.
+                    let selected = allEvents ? Set(CompetitionEvent.allCases) : enabledEvents.union([.ironTotal])
                     scores = try await evidence.fetchScores(week: week, now: date, events: selected)
                 }
                 try validate(token, week)
                 guard scores.week == week else { throw CompetitionError.unavailable }
                 localScores = scores
+                if enabledEvents.contains(where: { !scores.canPreview($0) }) {
+                    failure = .evidenceUnavailable
+                }
             } catch {
                 guard (try? validate(token, week)) != nil else { return }
                 localScores = nil
@@ -463,6 +479,7 @@ final class CompetitionModel {
 
         for event in events {
             var request = initialRequest
+            let score = publishableScore(event: event, week: week)
             let board: any CompetitionBoard
             do {
                 try validate(token, week)
@@ -479,13 +496,13 @@ final class CompetitionModel {
                         rankingFailure = status
                     }
                 }
-                if publicationAvailable, localScores?.score(for: event) != nil, failure != .publishingConflict {
+                if publicationAvailable, score != nil, failure != .publishingConflict {
                     failure = status
                 }
                 continue
             }
 
-            if publicationAvailable, let score = localScores?.score(for: event) {
+            if publicationAvailable, let score {
                 do {
                     let result = try await submitIfNeeded(score, event: event, board: board, token: token)
                     try validate(token, week)
@@ -565,6 +582,13 @@ final class CompetitionModel {
 
     private enum SubmissionResult { case unchanged, submitted, conflict }
 
+    private func publishableScore(event: CompetitionEvent, week: CompetitionWeek) -> Int? {
+        guard let scores = localScores, scores.canPreview(event) else { return nil }
+        if let score = scores.score(for: event), score > 0 { return score }
+        guard event == .ironTotal, store.state?.receipts[event.leaderboardID]?.start == week.start else { return nil }
+        return 0
+    }
+
     /// Most Recent Score has no compare-and-swap. Two devices racing the first submission
     /// still require a separate release check. Never adopt an existing remote value as our own.
     private func submitIfNeeded(
@@ -572,13 +596,15 @@ final class CompetitionModel {
     ) async throws -> SubmissionResult {
         try validate(token, board.week)
         guard publicationAvailable, let state = store.state, state.account == account, state.events.contains(event),
-              enabledEvents.contains(event), canSubmit, score > 0,
+              enabledEvents.contains(event), canSubmit, score >= 0,
               !challenge || (event == .weeklyActivity && challengeEnabled && state.challengeEnabled),
-              score <= (event == .weeklyActivity ? 700 : 7 * 86_400) else { return .unchanged }
+              score <= event.maximumScore else { return .unchanged }
         let leaderboardID = challenge ? WeeklyActivityChallenge.leaderboardID : event.leaderboardID
         let receipt = CompetitionParticipation.Receipt(start: board.week.start, score: score)
         let prior = state.receipts[leaderboardID]
         let expected = prior?.start == board.week.start ? prior?.score : nil
+        // Known empty strength history can correct an existing score but never creates a zero-score entry.
+        guard score > 0 || (event == .ironTotal && expected != nil) else { return .unchanged }
         let published = try await board.publishedScore()
         try validate(token, board.week)
         guard published == expected else { return .conflict }
@@ -624,7 +650,7 @@ final class CompetitionModel {
         event: CompetitionEvent, scope: CompetitionScope, previous: Bool
     ) async -> CompetitionRanking? {
         checkIdentity()
-        guard connection == .connected, !publicationAvailable || enabledEvents.contains(event) else { return nil }
+        guard canBrowse(event) else { return nil }
         let token = generation
         let week = CompetitionWeek.containing(now())
         let key = Key(event: event, scope: scope, previous: previous)
@@ -683,7 +709,7 @@ final class CompetitionModel {
     @discardableResult
     func showGameCenter(event: CompetitionEvent, challenge: Bool, reportFailure: Bool = true) -> Bool {
         checkIdentity()
-        guard connection == .connected, !publicationAvailable || enabledEvents.contains(event) else { return false }
+        guard canBrowse(event) else { return false }
         if challenge {
             guard event == .weeklyActivity, canOpenChallenge else { return false }
         }

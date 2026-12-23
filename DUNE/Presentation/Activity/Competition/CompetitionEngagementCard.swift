@@ -79,7 +79,7 @@ struct CompetitionEngagementSummary: View {
     var showsChevron = false
 
     private var event: CompetitionEvent {
-        model.enabledEvents == [.fiveK] ? .fiveK : .weeklyActivity
+        model.summaryEvent
     }
 
     var body: some View {
@@ -88,7 +88,7 @@ struct CompetitionEngagementSummary: View {
             VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                 Text("This Week’s Workout League").font(.headline)
                 if let ranking = model.ranking(event: event, scope: .world, previous: false),
-                   ranking.week == week, let entry = ranking.localEntry {
+                   ranking.week == week, let entry = ranking.localEntry, event != .ironTotal || entry.score > 0 {
                     Text(verbatim: [event.leagueValue(entry.score), CompetitionDisplay.rank(entry.rank)]
                         .joined(separator: " · "))
                         .font(.subheadline.weight(.semibold).monospacedDigit())

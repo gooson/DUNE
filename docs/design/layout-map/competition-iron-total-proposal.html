@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DUNE 운동 리그 · 누적 중량 승인 시안</title>
+<style>
+#dune-iron{font:14px/1.36 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.022em;word-break:keep-all;overflow-wrap:anywhere;padding:9px 4px 15px;--ink:light-dark(#201810,#fff9f0);--sub:light-dark(#75685b,#cbbfb3);--burn:light-dark(#91481e,#ffc27a);--paper:light-dark(#fbf3e5,#251f1d);--tile:light-dark(#fff9ef,#342b27);--glass:light-dark(#fffbf2,#473e38);--mut:light-dark(#efe5d3,#4b4037);--rim:light-dark(#e6d3bc,#5d4939);--line:light-dark(#ebdfcf,#50443b);--teal:light-dark(#28675f,#90d2bc);--fill:light-dark(#955027,#f7b872);--reverse:light-dark(white,#241912);--sky:light-dark(#faf0dc,#43372c);--preview:light-dark(#655f59,#d9d3cc);--select:light-dark(#191714,#fffaf3);--back:light-dark(#f0eeea,#34312d);}
+#dune-iron *{box-sizing:border-box}
+:root{color-scheme:light dark;background:light-dark(#f7f6f3,#181717)}
+body{margin:0}
+#dune-iron .it-preview a{color:inherit;margin-right:auto;text-underline-offset:3px;padding:10px 0}
+#dune-iron .it-options{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:5px 2px;color:var(--preview);font-size:13px}
+#dune-iron select{padding:6px 4px;font:inherit;border-radius:8px;border:1px solid var(--rim);color:var(--ink);background:var(--tile)}
+#dune-iron button:not(:disabled),#dune-iron select{cursor:pointer}
+#dune-iron footer{color:var(--preview);font-size:12px;margin:16px 4px;line-height:1.6}
+#dune-iron button{font:inherit;color:inherit;background:transparent;margin:0;padding:0;border:0;letter-spacing:inherit;text-align:inherit;min-height:44px;touch-action:manipulation}
+#dune-iron button:active:not(:disabled){opacity:.7}
+#dune-iron button:disabled{opacity:.44}
+#dune-iron .it-demo{max-width:402px;margin:auto}
+#dune-iron .it-preview{font-size:12px;display:flex;align-items:center;gap:8px;margin:0 3px;color:var(--preview)}
+#dune-iron .it-preview b{letter-spacing:.19em;font-size:12px;font-weight:800}
+#dune-iron .it-scenes{display:flex;justify-content:space-around;align-items:center;gap:4px;margin:3px 0 9px;color:var(--preview)}
+#dune-iron .it-scenes button{flex:1;text-align:center;font-size:13px;font-weight:510;position:relative;isolation:isolate}
+#dune-iron .it-scenes [aria-pressed=true]{color:var(--select);font-weight:700}
+#dune-iron .it-scenes [aria-pressed=true]:before{content:"";position:absolute;inset:5px 0;background:var(--back);border-radius:20px;z-index:-1}
+#dune-iron .it-device{border-radius:33px;padding:14px 16px 12px;overflow:hidden;isolation:isolate;box-shadow:0 1px 1px #2a1b0b16,0 6px 20px #29190b10,inset 0 0 0 1px var(--rim);background:linear-gradient(var(--sky),var(--paper) 210px);position:relative;color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
+#dune-iron .it-desert{position:absolute;top:0;left:0;width:100%;height:180px;z-index:-1;opacity:.94}
+#dune-iron .it-device:before{content:"";position:absolute;inset:0 0 auto;height:180px;background:linear-gradient(transparent 8%,light-dark(transparent,#211a1561) 52%,light-dark(#fff6e51f,#211a15cc) 78%,transparent);z-index:-1;pointer-events:none}
+#dune-iron .it-device .it-desert{z-index:-2}
+#dune-iron .it-content>h2+.it-split{padding:8px 11px;background:var(--tile);border-radius:11px}
+#dune-iron .it-content>.it-split{margin-bottom:8px}
+#dune-iron .it-content{min-height:548px}
+#dune-iron .it-nav,#dune-iron .it-toolbar,#dune-iron .it-round,#dune-iron .it-row,#dune-iron .it-flex,#dune-iron .it-foot,#dune-iron .it-bottom,#dune-iron .it-avatar{display:flex;align-items:center}
+#dune-iron .it-flex{gap:10px}
+#dune-iron .it-nav{justify-content:space-between;min-height:44px}
+#dune-iron .it-toolbar,#dune-iron .it-round{border-radius:40px;background:color-mix(in srgb,var(--glass) 78%,transparent);box-shadow:0 2px 8px #4b250713,inset 0 0 0 1px var(--rim);justify-content:center}
+#dune-iron .it-toolbar{color:var(--burn)}
+#dune-iron .it-toolbar button,#dune-iron .it-round{width:44px;text-align:center;display:grid;place-items:center}
+#dune-iron .it-icon{width:21px;height:21px;display:inline-block;flex-shrink:0;vertical-align:middle}
+#dune-iron h2{font-size:31px;font-weight:750;letter-spacing:-.053em;line-height:1.2;margin:10px 2px 21px;color:inherit}
+#dune-iron h3{font-weight:710;font-size:17px;margin:17px 0 9px;line-height:1.32;letter-spacing:-.03em;color:inherit}
+#dune-iron .it-tabs{display:flex;gap:0;margin-bottom:14px;background:linear-gradient(transparent 0,color-mix(in srgb,var(--paper) 62%,transparent) 88%);border-bottom:1px solid var(--rim)}
+#dune-iron .it-tabs button{flex:1;min-width:0;text-align:center;font-weight:600;font-size:14px;color:color-mix(in srgb,var(--ink) 78%,var(--sub));position:relative}
+#dune-iron .it-tabs button[aria-pressed=true]{font-weight:760;color:light-dark(#76350f,#ffdb9f)}
+#dune-iron .it-tabs button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;border-radius:2px;background:currentColor}
+#dune-iron .it-hero,#dune-iron .it-group{border:1px solid var(--rim);background:var(--tile);margin-bottom:14px;border-radius:13px;overflow:hidden}
+#dune-iron .it-group{padding:0 14px}
+#dune-iron .it-hero{border-radius:20px;background:linear-gradient(130deg,var(--tile),color-mix(in srgb,var(--tile) 87%,var(--rim)));padding:18px 18px 0}
+#dune-iron .it-hero .it-flex{justify-content:space-between;gap:6px;padding-bottom:15px}
+#dune-iron .it-kicker{font-size:15px;font-weight:680;color:var(--burn)}
+#dune-iron .it-value{font:750 42px/1.22 ui-rounded,"SF Pro Rounded",-apple-system,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.04em;margin:2px 0;white-space:nowrap}
+#dune-iron .it-value small{font-size:21px;letter-spacing:-.03em;margin-left:4px;color:var(--sub);font-weight:650}
+#dune-iron .it-medal{width:86px;height:86px;flex-shrink:0;filter:drop-shadow(0 2px 1px #552f0e33);object-fit:contain}
+#dune-iron .it-caption{color:var(--sub);font-size:13px;line-height:1.42;font-weight:450}
+#dune-iron .it-foot{border-top:1px solid var(--line);justify-content:space-between;min-height:50px;gap:4px;font-size:13px;color:var(--sub)}
+#dune-iron .it-foot button{font-size:14px;font-weight:650;color:var(--burn);white-space:nowrap}
+#dune-iron .it-foot svg{height:15px;width:15px}
+#dune-iron .it-row{gap:11px;width:100%;min-height:56px;padding:11px 0;text-align:left;font-size:15px;font-weight:610}
+#dune-iron .it-row+.it-row,#dune-iron .it-row+.it-expand,#dune-iron .it-expand+.it-row{border-top:1px solid var(--line)}
+#dune-iron .it-row>.it-icon:first-child{color:var(--burn);width:20px}
+#dune-iron .it-main{flex:1;min-width:0}
+#dune-iron .it-end{color:var(--burn);font-weight:660;white-space:nowrap}
+#dune-iron .it-next{display:flex;opacity:.65;color:var(--sub);margin-left:-7px}
+#dune-iron .it-next .it-icon{width:15px}
+#dune-iron .it-period{display:flex;align-items:center;gap:7px;margin:10px 2px 15px;color:var(--sub);font-size:12px}
+#dune-iron .it-period svg{width:15px;height:15px}
+#dune-iron .it-bottom{padding:4px;border-radius:40px;background:var(--glass);border:1px solid var(--rim);box-shadow:0 3px 14px #502a0810;margin:16px 0 0}
+#dune-iron .it-bottom>span{display:grid;justify-items:center;flex:1;padding:4px 0;font-size:10px;font-weight:650;gap:2px}
+#dune-iron .it-bottom>span:nth-child(2){color:var(--burn);border-radius:30px;background:var(--mut)}
+#dune-iron .it-label{font-size:13px;font-weight:600;color:var(--sub)}
+#dune-iron .it-split{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#dune-iron .it-track{height:7px;border-radius:6px;background:var(--mut);display:flex;gap:2px;overflow:hidden;margin:12px 0 3px}
+#dune-iron .it-track span{display:block;background:var(--c)}
+#dune-iron .it-key{width:9px;height:9px;border-radius:50%;background:var(--c);flex-shrink:0}
+#dune-iron .it-text{padding:14px 15px;font-size:14px;line-height:1.52}
+#dune-iron .it-text p{margin:6px 0 0}
+#dune-iron .it-expand{font-weight:500;padding:8px 0 10px 20px;font-size:13px;color:var(--sub)}
+#dune-iron .it-expand .it-split{padding:4px 0}
+#dune-iron .it-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:end;text-align:center;padding:13px 10px}
+#dune-iron .it-player{display:grid;justify-items:center;gap:4px;font-size:14px}
+#dune-iron .it-avatar{border-radius:50%;background:color-mix(in srgb,var(--teal) 12%,var(--tile));color:var(--teal);border:1px solid currentColor;justify-content:center;font-weight:650;width:38px;height:38px;flex-shrink:0}
+#dune-iron .it-player .it-avatar{width:46px;height:46px;font-size:21px}
+#dune-iron .it-player:nth-child(2) .it-avatar{width:57px;height:57px;font-size:25px}
+#dune-iron .it-player .it-icon{color:var(--burn)}
+#dune-iron .it-player:nth-child(2) .it-block,#dune-iron .it-me{color:var(--burn);background:color-mix(in srgb,var(--burn) 12%,var(--tile))}
+#dune-iron .it-block{display:grid;place-items:center;width:100%;font-size:25px;font-weight:700;border-radius:11px;background:color-mix(in srgb,var(--teal) 11%,var(--tile));margin-top:3px}
+#dune-iron .it-choice{flex-shrink:0;width:22px;height:22px;border:1.6px solid var(--sub);border-radius:50%;display:grid;place-items:center}
+#dune-iron .it-choice.it-yes{background:var(--fill);color:var(--reverse);border-color:var(--fill)}
+#dune-iron .it-choice svg{width:16px;height:16px}
+#dune-iron .it-cta{width:100%;text-align:center;border-radius:28px;padding:12px 10px;min-height:48px;color:var(--reverse);background:var(--fill);font-size:16px;font-weight:680}
+#dune-iron .it-agree{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.4;font-weight:610;width:100%;margin-bottom:10px}
+#dune-iron .it-note{font-size:13px;line-height:1.5;color:var(--sub);margin:11px 0}
+#dune-iron .it-league{display:flex;gap:10px;align-items:center;padding:10px 14px}
+#dune-iron .it-league .it-medal{width:48px;height:48px}
+@media(max-width:380px){
+ #dune-iron .it-device{padding:12px 11px 10px;border-radius:25px}
+ #dune-iron .it-hero{padding:14px 13px 0}
+ #dune-iron .it-value{font-size:37px}
+ #dune-iron .it-medal{width:70px;height:70px}
+ #dune-iron .it-caption,#dune-iron .it-period{font-size:12px}
+ #dune-iron .it-row{gap:8px;font-size:14px}
+ #dune-iron .it-group{padding-inline:11px}
+ #dune-iron .it-tabs button{font-size:13px}
+ #dune-iron .it-podium{padding-inline:7px}
+ #dune-iron .it-player{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div id="dune-iron" lang="ko">
+  <div class="it-demo">
+    <div class="it-preview">
+      <a href="index.html">레이아웃 맵</a>
+      <b>DUNE</b> 운동 리그 시안
+    </div>
+    <div class="it-options">
+      <label>종목명
+        <select id="it-language">
+          <option value="ko">누적 중량</option>
+          <option value="en" lang="en">Iron Total</option>
+          <option value="ja" lang="ja">累計重量</option>
+        </select>
+      </label>
+      <label>화면
+        <select id="it-theme">
+          <option value="light dark">시스템</option>
+          <option value="light">라이트</option>
+          <option value="dark">다크</option>
+        </select>
+      </label>
+    </div>
+    <nav class="it-scenes" aria-label="시안 상태"></nav>
+    <div class="it-device" aria-label="운동 리그">
+      <svg class="it-desert" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="it-gold" x2=".1" y2="1"><stop stop-color="#f7c36a"/><stop offset="1" stop-color="#f9d9a2"/></linearGradient>
+          <linearGradient id="it-fade" x2="0" y2="1"><stop offset=".69" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+          <mask id="it-drift"><rect width="400" height="200" fill="url(#it-fade)"/></mask>
+        </defs>
+        <g mask="url(#it-drift)">
+          <path fill="#dd946f" d="M0 162C115 156 181 97 222 99S287 144 400 56V200H0Z"/>
+          <path fill="#ab654a" d="M132 164Q209 153 222 99C260 101 278 139 400 56V200H132Z"/>
+          <path fill="#d1a269" d="M0 131C72 126 78 173 265 144L400 130V200H0Z"/>
+          <path fill="#ebbd7d" d="M0 131C29 125 36 162 86 171L0 198Z"/>
+          <path fill="url(#it-gold)" stroke="#fff9e8" stroke-width="3.5" d="M-8 155Q180 196 410 31V206H-8Z"/>
+          <path fill="#b98c51" d="M400 85Q371 137 296 152Q364 149 400 136Z"/>
+          <path fill="none" stroke="#fffaef" stroke-width="2" d="M142 157Q287 131 402 44M-5 174Q194 196 403 153M233 182Q354 177 401 159"/>
+        </g>
+      </svg>
+      <div class="it-content" aria-live="polite"></div>
+      <div class="it-bottom" aria-label="현재 탭 Activity"></div>
+    </div>
+    <footer>2026. 12. 23. · Astra 승인 시안<br>기록과 순위는 예시이며 Game Center에 전송되지 않아요.</footer>
+  </div>
+</div>
+
+<script>
+(()=>{
+const root=document.getElementById('dune-iron'), view=root.querySelector('.it-content');
+const paths={
+ back:'M15 4l-8 8 8 8',next:'M9 5l7 7-7 7',down:'M5 9l7 7 7-7',check:'M5 12l5 5L20 6',
+ settings:'M9 5a8 8 0 0 1 2-1l.5-2h2L14 4l2 1 2-1 2 2-1 2 1 2 2 1v2l-2 1-1 2 1 2-2 2-2-1-2 1-.5 2h-3L10 20l-2-1-2 1-2-2 1-2-1-2-2-1v-2l2-1 1-2-1-2 2-2 2 1ZM15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0',
+ world:'M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M2.5 9h19M2.5 15h19M12 2c-6 5-6 15 0 20 6-5 6-15 0-20',
+ friends:'M11 8a3.5 3.5 0 1 0-7 0 3.5 3.5 0 1 0 7 0M1 20a6.5 6.5 0 0 1 13 0ZM15 5a3.5 3.5 0 1 1 0 6M17 14q5 0 5 6h-5',
+ clock:'M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M12 6v6H8',
+ day:'M3 5h18v16H3ZM3 10h18M7 3v4M17 3v4M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1',
+ lock:'M5 10h14v11H5ZM8 10V7a4 4 0 1 1 8 0v3M12 15v2',
+ crown:'M2 6l5 4 5-7 5 7 5-4-3 11H5ZM6 21h12',
+ bar:'M1 12h22M3 8v8M6 5v14M18 5v14M21 8v8',
+ flag:'M5 22V4q4-3 8-1t7 0v10q-3 2-7 0t-8 1',
+ fire:'M12 22C1 22 3 11 7 8c0 2 1 3 2 3 3-4 4-6 3-10 12 9 9 21 0 21Z',
+ today:'M4 4h16v18H4ZM9 4V2h6v2M8 16h8M8 19h8M12 13l-3-3q0-3 3-1 3-2 3 1Z',
+ leaf:'M21 3Q0 2 4 19Q21 24 21 3ZM3 22l12-13',
+ life:'M2 6l2 2 4-5M11 6h10M2 14l2 2 4-5M11 14h10M11 21h10M4 21h1',
+ refresh:'M15 2l-4 4 4 4M11 6a8 8 0 1 0 9 8'
+};
+const ico=n=>`<svg class="it-icon" viewBox="0 0 24 24" fill="${['friends','crown','fire','leaf'].includes(n)?'currentColor':'none'}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="${n==='bar'?2.8:1.8}" aria-hidden="true"><path d="${paths[n]}"/></svg>`;
+const btn=(a,l,c='',extra='')=>`<button type="button" class="${c}" data-go="${a}" ${extra}>${l}</button>`;
+const arrow='<span class="it-next">'+ico('next')+'</span>';
+const group=(body,c='')=>`<div class="it-group ${c}">${body}</div>`;
+const row=(a,i,l,v='')=>btn(a,ico(i)+'<span class="it-main">'+l+'</span><span class="it-end">'+v+'</span>'+arrow,'it-row');
+const tabs=(a,labels,index)=>`<div class="it-tabs">${labels.map((l,i)=>btn(a+i,l,'',`aria-pressed="${i===index}"`)).join('')}</div>`;
+// 승인 시안의 원본 벡터다. 앱에서는 같은 원화를 480 × 480 RGBA로 렌더링한다.
+const medal=()=>`<svg class="it-medal" viewBox="0 0 120 120" aria-label="금빛 바벨과 월계수 메달" role="img">
+<defs>
+ <linearGradient id="it-au" x1=".1" x2=".85" y2="1"><stop stop-color="#8b4008"/><stop offset=".12" stop-color="#ffda69"/><stop offset=".23" stop-color="#fff6be"/><stop offset=".36" stop-color="#db8410"/><stop offset=".5" stop-color="#854003"/><stop offset=".61" stop-color="#eba22b"/><stop offset=".75" stop-color="#fff3a7"/><stop offset=".88" stop-color="#af5d03"/><stop offset="1" stop-color="#fff28f"/></linearGradient>
+ <linearGradient id="it-rod" x2="0" y2="1"><stop stop-color="#8f4406"/><stop offset=".12" stop-color="#ffe068"/><stop offset=".29" stop-color="#fff9ce"/><stop offset=".45" stop-color="#e89616"/><stop offset=".63" stop-color="#884302"/><stop offset=".83" stop-color="#e59a19"/><stop offset="1" stop-color="#fff9bb"/></linearGradient>
+ <radialGradient id="it-enamel"><stop stop-color="#e2ffce"/><stop offset=".25" stop-color="#40c5a2"/><stop offset=".62" stop-color="#027568"/><stop offset=".91" stop-color="#003738"/><stop offset="1" stop-color="#001c2b"/></radialGradient>
+ <g id="it-plates" stroke="#713003" stroke-width=".8">${[[7,49,8,20],[14,42,9,34],[22,35,11,48],[32,30,13,58]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w*.38}" fill="url(#it-rod)"/><path d="M${x+3} ${y+3}v${h-6}" stroke="#fff4b5" stroke-width="1.6" opacity=".7"/><path d="M${x+w-2} ${y+4}v${h-8}" stroke="#501601" opacity=".7" stroke-width="1.8"/>`).join('')}</g>
+ <g id="it-laurel" fill="url(#it-au)" stroke="#875019" stroke-width=".7">${Array.from({length:6},(_,i)=>`<g transform="rotate(${i*11} 60 60)"><path d="M57 109Q46 106 46 96Q56 98 57 109ZM57 109Q48 116 41 109Q48 105 57 109Z"/></g>`).join('')}</g>
+</defs>
+<circle cx="60" cy="60" r="56" fill="url(#it-au)" stroke="#7c3c0a"/><circle cx="60" cy="60" r="52" stroke="#6e3306" stroke-width="2" fill="url(#it-enamel)"/>
+${Array.from({length:40},(_,i)=>`<path transform="rotate(${i*9} 60 60)" d="M60 60 57 10 62 10Z" fill="${i%2?'#77f7d4':'#46cb9c'}" opacity=".21"/>`).join('')}
+<circle cx="60" cy="60" r="49" stroke="url(#it-au)" fill="none" stroke-width="1.8"/>
+<path d="M60 14l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5Z" fill="#ffec94"/>
+<use href="#it-laurel"/><use href="#it-laurel" transform="translate(120) scale(-1 1)"/>
+<g transform="rotate(-8 60 60)"><rect x="2" y="53" width="116" height="12" rx="3" fill="url(#it-rod)" stroke="#582702"/><use href="#it-plates"/><use href="#it-plates" transform="translate(120) scale(-1 1)"/></g>
+<path d="M60 89l6 8-6 10-6-10Z" stroke="url(#it-au)" stroke-width="3" fill="#7de6bb"/><path d="M22 17l1.5 6 6 1.5-6 1.5-1.5 6-1.5-6-6-1.5 6-1.5Z" fill="#fffadb"/>
+</svg>`;
+const language=document.getElementById('it-language');
+const namesByLanguage={ko:'누적 중량',en:'Iron Total',ja:'累計重量'};
+const requested=new URLSearchParams(location.search).get('lang');
+language.value=Object.hasOwn(namesByLanguage,requested)?requested:'ko';
+const events=['주간 활동','5K 타임',namesByLanguage[language.value]],scores=['240포인트','23:40','5,600 kg'],modes=['참가 중','참가 전','기록 없음'];
+const sets=[['월','레그 프레스',100,8,3],['화','랫 풀다운',50,10,4],['수','벤치 프레스',50,8,3]];
+const tones=['var(--burn)','light-dark(#cd8745,#c78a58)','var(--teal)'];
+const base=()=>({screen:'hub',mode:0,sport:2,prev:0,scope:0,open:-1,shared:[true,true,true],draft:[true,true,true],agree:false,updated:false});
+let s=base();
+const iron=()=>s.sport===2,empty=()=>iron()&&s.mode===2;
+const num=x=>x.toLocaleString('en-US');
+const period=()=>`<div class="it-period">${ico('day')}${s.screen==='rank'&&s.prev?'2026. 12. 28. – 2027. 1. 3.':'2027. 1. 4. – 1. 10.'} · 한국 시간</div>`;
+const mark=()=>{
+ if(iron())return medal();
+ const asset=s.sport?'FiveK':'WeeklyActivity';
+ return `<img class="it-medal" alt="" src="../../../DUNE/Resources/Assets.xcassets/CompetitionMedals/${asset}.imageset/${asset}.png">`;
+};
+const caption=t=>`<div class="it-caption">${t}</div>`;
+const header=()=>`<div class="it-nav">${s.screen==='hub'?'<div class="it-kicker">Activity</div>':btn('home',ico('back'),'it-round','aria-label="운동 리그로 돌아가기"')}${s.screen==='hub'?'<div class="it-toolbar">'+btn('refresh',ico('refresh'),'','aria-label="새로고침"')+btn('settings',ico('settings'),'','aria-label="공개 설정"')+'</div>':''}</div><h2>${({hub:'운동 리그',rank:'순위표',score:'점수 상세',settings:s.shared.some(Boolean)?'공개 설정':'운동 리그 참가'})[s.screen]}</h2>`;
+const hero=(hub)=>`<div class="it-hero"><div class="it-flex"><div><div class="it-kicker">${events[s.sport]}</div><div class="it-value">${empty()?'—':['240<small>/ 700</small>','23:40','5.6<small>t</small>'][s.sport]}</div>${caption(empty()?'이번 주 완료한 세트가 없어요':['하루 목표 30분','가장 빠른 5km 기록','이번 주 · 5,600 kg'][s.sport])}</div>${mark()}</div>${hub?`<div class="it-foot"><span>${iron()?(empty()?'DUNE 직접 입력':'직접 입력 · 10세트'):(s.updated?'방금 업데이트':'오후 3:12 업데이트')}</span>${btn('score','점수 상세 '+ico('next'))}</div>`:''}</div>`;
+const names=['Nori','Sable','DUNE','Luna','Echo','Sora'];
+const table=()=>{
+ let data=[
+ [[295,270,240,220,210,190],[620,598,560,530,510,480]],
+ [[1250,1335,1420,1436,1452,1501],[1290,1330,1354,1425,1455,1490]],
+ [[8260,6420,5600,5240,4780,4320],[14600,13860,10500,11600,9400,8600]]
+ ][s.sport][s.prev];
+ return names.map((n,i)=>[n,data[i]]).filter(([n])=>(s.scope?['Sable','DUNE','Echo','Sora'].includes(n):true)&&(n!=='DUNE'||(s.shared[s.sport]&&(s.prev||!empty())))).sort((a,b)=>s.sport===1?a[1]-b[1]:b[1]-a[1]);
+};
+function hub(){
+ const show=s.shared[s.sport],rank=show&&!empty();
+ return tabs('sport',events,s.sport)+hero(true)+(!show?btn('join',events[s.sport]+' 참가하기','it-cta')+`<div class="it-note">${ico('lock')} 내 기기에서만 보이는 기록이에요.</div>`:'')+group(row('world','world','전 세계 순위',rank?'3위':'—')+row('friends','friends','친구 순위',rank?'2위':'—'))+group(row('last','clock','지난 회차 결과')+row('settings','settings','공개 설정',show?'참가 중':'미참가'))+period()+(s.updated?caption('방금 업데이트했어요.'):'');
+}
+function score(){
+ const detail=sets.map(([day,n,kg,reps,count],i)=>{
+  const open=s.open===i;
+  return btn('set'+i,`<span class="it-key" style="--c:${tones[i]}"></span><span class="it-main">${n}${caption(day+'요일 · '+count+'세트')}</span><span>${num(kg*reps*count)} kg</span><span class="it-next">${ico(open?'down':'next')}</span>`,'it-row',`aria-expanded="${open}"`)+(open?`<div class="it-expand">${Array.from({length:count},(_,j)=>`<div class="it-split"><span>${j+1}세트</span><span>${kg} kg × ${reps}회</span><b>${kg*reps} kg</b></div>`).join('')}</div>`:'')
+ }).join('');
+ return hero(false)+period()+(iron()?(empty()?group('DUNE에서 중량과 반복 횟수를 입력하고 세트를 완료하면 여기에 표시돼요.','it-text'):`<div class="it-split"><b>운동별 누적 중량</b><span class="it-label">직접 입력 · 10세트</span></div>${group('<div class="it-track" aria-hidden="true">'+sets.map((r,i)=>`<span style="flex:${r[2]*r[3]*r[4]};--c:${tones[i]}"></span>`).join('')+'</div>'+detail)}`):'')+group(`<b>점수 계산 기준</b><p>${['매일 30분 활동하면 100점까지 받을 수 있어요.','실내·실외에서 연속으로 5km를 달린 가장 짧은 시간을 비교해요. 정지한 시간도 포함해요.','DUNE에서 직접 입력한 완료 세트마다 중량에 실제 반복 횟수를 곱해 더해요. lb 기록도 kg으로 환산해요.'][s.sport]}</p><p class="it-caption">${iron()?'중량이나 횟수가 빠진 세트, 미완료 세트와 중복 기록은 제외해요.':'수동 입력, 중복 또는 확인할 수 없는 기록은 제외해요.'}</p><p class="it-caption">매주 월요일 0시(한국 시간)에 새 리그가 시작돼요.</p>`,'it-text');
+}
+function ranking(){
+ const list=table(),my=list.findIndex(([n])=>n==='DUNE');
+ const format=x=>[x+'점',Math.floor(x/60)+':'+String(x%60).padStart(2,'0'),num(x)+' kg'][s.sport];
+ const avatar=n=>`<span class="it-avatar ${n==='DUNE'?'it-me':''}">${n[0]}</span>`;
+ const person=(i,me=false)=>{const [n,v]=list[i];return `<div class="it-row">${avatar(n)}<span class="it-main">${me?'내 순위':n}${caption((i+1)+'위')}</span><span class="it-end">${format(v)}</span></div>`};
+ return `<div class="it-split"><b>${events[s.sport]}</b><span class="it-label">${iron()?'DUNE 직접 입력':''}</span></div>`+tabs('prev',['이번 주','지난주'],s.prev)+tabs('scope',['전 세계','친구'],s.scope)+period()+(my>=0?group(person(my,true)):'')+group([1,0,2].map(i=>{
+ const [n,v]=list[i];return `<div class="it-player">${i===0?ico('crown'):''}${avatar(n)}<b>${n}</b>${caption(format(v))}<div class="it-block" style="height:${[65,45,34][i]}px">${i+1}</div></div>`}).join(''),'it-podium')+(list.length>3?group(list.slice(3).map((_,i)=>person(i+3)).join('')):'')+(my<0?caption('이 회차에 공개한 점수가 없어요.'):'');
+}
+const check=yes=>`<span class="it-choice ${yes?'it-yes':''}">${yes?ico('check'):''}</span>`;
+function settings(){
+ const adding=s.draft.some((v,i)=>v&&!s.shared[i]),changed=s.draft.some((v,i)=>v!==s.shared[i]);
+ return group(medal()+'<div><b>Game Center</b>'+caption('DUNE')+'</div>','it-league')+'<h3>공개할 종목과 이번 주 기록</h3>'+group(events.map((n,i)=>btn('pick'+i,ico(['fire','flag','bar'][i])+`<span class="it-main">${n}${caption(i===2?(s.mode===2?'아직 기록이 없어요':'5,600 kg · 직접 입력'):scores[i])}</span>`+check(s.draft[i]),'it-row',`aria-pressed="${s.draft[i]}"`)).join(''))+period()+group('<b>누가 볼 수 있나요?</b><p>친구 순위만 보더라도 전 세계 Game Center 사용자에게 닉네임과 선택한 종목의 점수가 보일 수 있어요.</p><p>이번 주에 이미 완료한 운동도 포함해요. 운동 이름과 세트별 중량, 횟수는 공개하지 않아요.</p><p class="it-caption">공개를 끄면 이 iPhone에서 새 점수를 보내지 않아요. 이미 보낸 점수는 남을 수 있어요.</p>','it-text')+(adding?btn('agree',check(s.agree)+'매주 선택한 종목의 점수를 Game Center에 공개하는 데 동의해요.','it-agree',`aria-pressed="${s.agree}"`):'')+btn('save',s.shared.some(Boolean)?(s.draft.some(Boolean)?'공개 설정 저장':'모든 점수 공개 중지'):'동의하고 참가','it-cta',!changed||adding&&!s.agree?'disabled':'');
+}
+root.querySelector('.it-bottom').innerHTML=['Today','Activity','Wellness','Life'].map((n,i)=>'<span>'+ico(['today','fire','leaf','life'][i])+n+'</span>').join('');
+function render(){
+ root.querySelector('.it-scenes').innerHTML=modes.map((n,i)=>btn('mode'+i,n,'',`aria-pressed="${s.mode===i}"`)).join('');
+ view.innerHTML=header()+({score,hub,settings,rank:ranking})[s.screen]();
+}
+root.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-go]');
+ if(!b||b.disabled)return;
+ const a=b.dataset.go,i=Number(a.slice(-1)),action=a.replace(/[0-9]/g,'');
+ switch(action){
+ case 'mode':s=base();s.mode=i;if(i===1)s.shared=[false,false,false];break;
+ case 'home':s.screen='hub';break;
+ case 'sport':case 'prev':case 'scope':s[action]=i;break;
+ case 'score':s.screen='score';s.open=-1;break;
+ case 'world':case 'friends':case 'last':s.screen='rank';s.prev=+(action==='last');s.scope=+(action==='friends');break;
+ case 'settings':case 'join':s.screen='settings';s.draft=[...s.shared];s.agree=false;if(action==='join')s.draft[s.sport]=true;break;
+ case 'pick':s.draft[i]=!s.draft[i];s.agree=false;break;
+ case 'agree':s.agree=!s.agree;break;
+ case 'save':s.shared=[...s.draft];s.screen='hub';s.mode=s.shared[2]?(s.mode===2?2:0):1;break;
+ case 'set':s.open=s.open===i?-1:i;break;
+ case 'refresh':s.updated=true;break;
+ }
+ render();
+ if(e.detail===0)(root.querySelector('[data-go="'+a+'"]')||view.querySelector('button'))?.focus({preventScroll:true});
+});
+language.addEventListener('change',()=>{
+ events[2]=namesByLanguage[language.value];
+ render();
+});
+document.getElementById('it-theme').addEventListener('change',event=>{
+ document.documentElement.style.colorScheme=event.target.value;
+});
+render();
+})();
+</script>
+</body>
+</html>

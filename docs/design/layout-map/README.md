@@ -128,7 +128,9 @@ Life의 링 옆에는 현재 진행 상태를 설명하는 문장을 둔다. 히
 
 [주간 운동 리그·5K 메달 Astra 재디자인 시안](competition-medals-proposal.html)은 실제 앱의 종목별 엠블럼을 기본 배지 컬렉션과 어울리는 입체 금세공·법랑 원화로 발전시키는 제안이다. 현행 화면과 새 원화를 비교하며 실제 표시 크기 및 밝음·어두움 배경을 검토한다. [실제 앱 적용 화면](../phone-design-map/actual/competition-medals-2026-12-23/index.html)과 검증 출처를 함께 확인할 수 있다.
 
-iPhone의 [1대1 대결 공유 설정](game-center-competition-proposal.html?scene=settings)에서는 주간 활동을 선택한 경우에만 대결 점수 공유를 별도로 켤 수 있다. 시작할 때는 꺼져 있다. A24의 친구 대결을 누르면 동의 전에는 A27 공개 설정으로, 동의 후에는 Game Center로 이동한다. 운동을 수정해도 이번 주 대결 최고 점수는 낮아지지 않으며 공개를 꺼도 이미 보낸 점수는 남는다. 일반 순위 탭은 주간 활동과 5K 타임 두 가지로 유지한다.
+iPhone의 [1대1 대결 공유 설정](game-center-competition-proposal.html?scene=settings)에서는 주간 활동을 선택한 경우에만 대결 점수 공유를 별도로 켤 수 있다. 시작할 때는 꺼져 있다. A24의 친구 대결을 누르면 동의 전에는 A27 공개 설정으로, 동의 후에는 Game Center로 이동한다. 운동을 수정해도 이번 주 대결 최고 점수는 낮아지지 않으며 공개를 꺼도 이미 보낸 점수는 남는다.
+
+2026-12-23 [누적 중량 Astra 승인 시안](competition-iron-total-proposal.html)은 주간 활동과 5K 타임 옆에 세 번째 종목을 둔다. A25에서 이번 주 누적 중량과 순위를 보고 A28에서 직접 입력한 완료 세트를 운동별로 펼쳐 본다. A26에는 이번 주·지난주와 전 세계·친구 순위가 있다. A29·A30은 공개할 점수와 동의 상태를 보여 준다. 시안 상단에서 종목명만 한국어(누적 중량), [영어(Iron Total)](competition-iron-total-proposal.html?lang=en), [일본어(累計重量)](competition-iron-total-proposal.html?lang=ja)로 바꿀 수 있다. 모든 기록과 순위는 예시다.
 
 2026-12-21 [통합 배지 컬렉션 승인 시안](unified-badge-collection.md)을 추가했다. 운동 메달 및 누적 목표, 기념일 컬렉션과 진입을 연결한다.
 

@@ -238,6 +238,7 @@ struct DUNEApp: App {
         modelContainer: ModelContainer,
         cloudSyncEnabled: Bool? = nil
     ) -> AppRuntime {
+        CompetitionStrengthRecordStore.shared.configure(container: modelContainer)
         let resolvedCloudSyncEnabled = cloudSyncEnabled ?? (Self.isRunningXCTest
             ? false
             : CloudSyncPreferenceStore.resolvedValue())

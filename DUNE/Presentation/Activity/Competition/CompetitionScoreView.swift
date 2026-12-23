@@ -4,6 +4,7 @@ struct CompetitionScoreCard: View {
     let event: CompetitionEvent
     let scores: CompetitionScores?
     let showLink: Bool
+    var isRefreshing = false
     @Environment(\.appTheme) private var theme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .largeTitle) private var scoreSize: CGFloat = 42
@@ -25,6 +26,11 @@ struct CompetitionScoreCard: View {
                 if event == .weeklyActivity, let days = scores?.days, !days.isEmpty {
                     rings(days)
                 }
+                if event == .ironTotal, let strength = scores?.strength, strength.setCount > 0 {
+                    Text("Self-reported · \(strength.setCount) sets")
+                        .font(.caption).foregroundStyle(.secondary)
+                        .accessibilityIdentifier("competition-iron-count")
+                }
                 if showLink {
                     Divider()
                     HStack {
@@ -45,7 +51,12 @@ struct CompetitionScoreCard: View {
 
     private var score: some View {
         let value = scores?.score(for: event)
-        let number = event == .weeklyActivity ? (value?.formattedWithSeparator ?? "—") : event.leagueValue(value)
+        let number: String = switch event {
+        case .weeklyActivity: value?.formattedWithSeparator ?? "—"
+        case .fiveK: event.leagueValue(value)
+        case .ironTotal:
+            value.map { (Double($0) / 1_000).formatted(.number.precision(.fractionLength(0...3))) } ?? "—"
+        }
         return HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.xs) {
             Text(verbatim: number)
                 .font(.system(size: scoreSize, weight: .bold, design: .rounded))
@@ -54,13 +65,31 @@ struct CompetitionScoreCard: View {
                 .minimumScaleFactor(0.57)
             if event == .weeklyActivity {
                 Text(verbatim: "/ 700").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+            } else if event == .ironTotal, value != nil {
+                Text(verbatim: "t").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
             }
         }
         .accessibilityElement(children: .combine)
     }
 
     @ViewBuilder private var subtitle: some View {
-        if scores?.score(for: event) == nil {
+        if event == .ironTotal {
+            if let kilograms = scores?.strength?.kilograms {
+                Text("This week’s total · \(CompetitionEvent.ironTotal.leagueValue(kilograms))")
+                    .accessibilityIdentifier("competition-iron-kilograms")
+            } else if scores?.strength != nil {
+                Text("No completed weighted sets this week")
+                    .accessibilityIdentifier("competition-iron-empty")
+            } else if isRefreshing {
+                Text("Updating scores…")
+            } else {
+                Text("Saved sets unavailable")
+            }
+        } else if isRefreshing && scores == nil {
+            Text("Updating scores…")
+        } else if scores?.canPreview(event) == false {
+            Text("Workout records unavailable")
+        } else if scores?.score(for: event) == nil {
             Text("No score yet")
         } else if event == .fiveK {
             Text("Fastest 5K")
@@ -108,11 +137,12 @@ struct CompetitionScoreCard: View {
 struct CompetitionScoreView: View {
     let model: CompetitionModel
     let event: CompetitionEvent
+    @Environment(\.appTheme) private var theme
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.lg) {
-                CompetitionScoreCard(event: event, scores: model.localScores, showLink: false)
+                CompetitionScoreCard(event: event, scores: model.localScores, showLink: false, isRefreshing: model.isRefreshing)
                     .accessibilityIdentifier("competition-score-summary")
                 if let scores = model.localScores {
                     CompetitionPeriod(week: scores.week)
@@ -125,15 +155,30 @@ struct CompetitionScoreView: View {
                                 }
                             }
                         }
+                    } else if event == .ironTotal, let strength = scores.strength, !strength.contributions.isEmpty {
+                        strengthBreakdown(strength)
+                    } else if event == .ironTotal, scores.strength != nil {
+                        StandardCard {
+                            Text("Log weight and reps in DUNE and complete your sets to see a total here.")
+                                .font(.subheadline).foregroundStyle(.secondary)
+                        }
                     }
                 }
                 StandardCard {
                     VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                         Text("How Scores Work").font(.headline)
                         Text(event.leagueRules)
-                        Text("Regular rounds start every Monday at midnight (KST). Daily points reset at midnight (KST).")
-                        Text("Workouts from other apps in Apple Health can count. Manual, duplicate and unverified records are excluded.")
-                            .foregroundStyle(.secondary)
+                        if event == .ironTotal {
+                            Text("Regular rounds start every Monday at midnight (KST).")
+                            Text("Only saved DUNE sets count, including synced Watch records. Weights and reps are self-reported.")
+                                .foregroundStyle(.secondary)
+                            Text("Incomplete sets, missing or zero weights and duplicate sets are excluded. Pounds are converted to kg.")
+                                .foregroundStyle(.secondary)
+                        } else {
+                            Text("Regular rounds start every Monday at midnight (KST). Daily points reset at midnight (KST).")
+                            Text("Workouts from other apps in Apple Health can count. Manual, duplicate and unverified records are excluded.")
+                                .foregroundStyle(.secondary)
+                        }
                     }
                     .font(.subheadline)
                     .fixedSize(horizontal: false, vertical: true)
@@ -162,5 +207,67 @@ struct CompetitionScoreView: View {
         }
         .font(.subheadline.monospacedDigit())
         .accessibilityElement(children: .combine)
+    }
+
+    private func strengthBreakdown(_ strength: CompetitionStrengthScore) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.md) {
+            Text("Weight by Workout").font(DS.Typography.sectionTitle)
+            StandardCard {
+                VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                    let total = strength.contributions.reduce(0) { $0 + $1.volumeKg }
+                    GeometryReader { geometry in
+                        HStack(spacing: 0) {
+                            ForEach(Array(strength.contributions.enumerated()), id: \.element.id) { index, contribution in
+                                Rectangle().fill(strengthColor(index))
+                                    .frame(width: geometry.size.width * CGFloat(contribution.volumeKg / total))
+                            }
+                        }
+                        .clipShape(Capsule())
+                    }
+                    .frame(height: 10)
+                    .accessibilityHidden(true)
+                    ForEach(Array(strength.contributions.enumerated()), id: \.element.id) { index, contribution in
+                        if index > 0 { Divider() }
+                        DisclosureGroup {
+                            VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                                ForEach(Array(contribution.sets.enumerated()), id: \.element.id) { setIndex, set in
+                                    HStack {
+                                        Text(verbatim: "\(weight(set.weightKg)) × \(set.reps.formattedWithSeparator)")
+                                        Spacer()
+                                        Text(verbatim: weight(set.volumeKg)).bold()
+                                    }
+                                    .font(.subheadline.monospacedDigit())
+                                    .accessibilityElement(children: .combine)
+                                    .accessibilityIdentifier("competition-iron-set-\(index)-\(setIndex)")
+                                }
+                            }
+                            .padding(.top, DS.Spacing.sm)
+                        } label: {
+                            HStack(alignment: .center, spacing: DS.Spacing.sm) {
+                                Circle().fill(strengthColor(index)).frame(width: 10, height: 10)
+                                    .accessibilityHidden(true)
+                                VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                                    Text(verbatim: contribution.exerciseName).font(.subheadline.weight(.semibold))
+                                    Text("\(contribution.date, format: CompetitionDisplay.day.month().day()) · \(contribution.sets.count) sets")
+                                        .font(.caption).foregroundStyle(.secondary)
+                                }
+                                Spacer(minLength: DS.Spacing.xs)
+                                Text(verbatim: weight(contribution.volumeKg)).font(.subheadline.bold().monospacedDigit())
+                            }
+                        }
+                        .accessibilityIdentifier("competition-iron-contribution-\(index)")
+                    }
+                }
+            }
+        }
+    }
+
+    private func weight(_ kilograms: Double) -> String {
+        String(localized: "\(kilograms.formatted(.number.precision(.fractionLength(0...3)))) kg")
+    }
+
+    private func strengthColor(_ index: Int) -> Color {
+        let colors = [theme.accentColor, DS.Color.activity, DS.Color.fitness, DS.Color.caution]
+        return colors[index % colors.count]
     }
 }

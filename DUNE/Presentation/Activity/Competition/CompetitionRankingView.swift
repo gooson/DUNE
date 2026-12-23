@@ -12,8 +12,7 @@ struct CompetitionRankRoute: Hashable {
 
     @MainActor
     func resolve(in model: CompetitionModel) -> CompetitionRank? {
-        guard generation == model.generation, model.connection == .connected,
-              !model.publicationAvailable || model.enabledEvents.contains(event),
+        guard generation == model.generation, model.canBrowse(event),
               let ranking = model.ranking(event: event, scope: scope, previous: previous),
               ranking.week == week else { return nil }
         if let mine = ranking.localEntry, mine.id == entryID { return mine }
@@ -46,6 +45,9 @@ struct CompetitionRankingView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.lg) {
                 Text(event.leagueTitle).font(DS.Typography.sectionTitle)
+                if event == .ironTotal {
+                    Text("Self-reported sets").font(.footnote).foregroundStyle(.secondary)
+                }
                 CompetitionTabs(selection: $scope, items: [
                     (.world, String(localized: "Worldwide"), "competition-scope-world"),
                     (.friends, String(localized: "Friends"), "competition-scope-friends")
@@ -108,12 +110,14 @@ struct CompetitionRankingView: View {
 
     @ViewBuilder private func results(_ result: CompetitionRanking) -> some View {
         CompetitionPeriod(week: result.week)
-        if let mine = result.localEntry {
+        let entries = result.entries.filter { event != .ironTotal || $0.score > 0 }
+        let localEntry = result.localEntry.flatMap { event != .ironTotal || $0.score > 0 ? $0 : nil }
+        if let mine = localEntry {
             StandardCard(padding: 0) {
                 rankLink(mine, week: result.week, identifier: "competition-my-rank")
             }
         }
-        let leaders = Array(result.entries.prefix(3))
+        let leaders = Array(entries.prefix(3))
         if leaders.count == 3, !dynamicTypeSize.isAccessibilitySize {
             StandardCard {
                 HStack(alignment: .bottom, spacing: DS.Spacing.xs) {
@@ -124,11 +128,11 @@ struct CompetitionRankingView: View {
             }
         }
         let showAll = leaders.count < 3 || dynamicTypeSize.isAccessibilitySize
-        let rows = result.entries.filter { entry in
-            if entry.isLocalPlayer, result.localEntry != nil { return false }
+        let rows = entries.filter { entry in
+            if entry.isLocalPlayer, localEntry != nil { return false }
             if showAll { return true }
             if leaders.contains(where: { $0.id == entry.id }) { return false }
-            guard let mine = result.localEntry else { return true }
+            guard let mine = localEntry else { return true }
             return abs(entry.rank - mine.rank) <= 2
         }
         if !rows.isEmpty {
@@ -142,7 +146,7 @@ struct CompetitionRankingView: View {
                     }
                 }
             }
-        } else if result.entries.isEmpty && result.localEntry == nil {
+        } else if entries.isEmpty && localEntry == nil {
             Text("No rankings available for this round.")
                 .accessibilityIdentifier("competition-ranking-empty")
         }
