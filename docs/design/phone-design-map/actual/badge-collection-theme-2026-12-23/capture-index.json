@@ -1,0 +1,155 @@
+{
+  "screen": "L26",
+  "sourceRevision": "508d0058bad72ea5ee27cabb6f6acd5a021b7a21",
+  "syntheticData": true,
+  "verification": {
+    "unitTestsPassed": 23,
+    "unitResultBundle": "dune-badge-theme-a78e-unit.xcresult",
+    "jpegThemeVariants": 48,
+    "themes": 12,
+    "styles": [
+      "crown",
+      "hall"
+    ],
+    "appearances": [
+      "light",
+      "dark"
+    ]
+  },
+  "devices": {
+    "phone": {
+      "name": "iPhone 18 Pro Max",
+      "passed": 1,
+      "resultBundle": "dune-badge-theme-a78e-ui-iphone.xcresult"
+    },
+    "ipad": {
+      "name": "iPad Pro 13-inch (M5)",
+      "status": "not captured",
+      "reason": "Repository simulator test lock remained busy for 60s"
+    },
+    "duo-folded": {
+      "name": "iPhone Duo folded",
+      "status": "not captured",
+      "reason": "Repository simulator test lock remained busy"
+    },
+    "duo-open": {
+      "name": "iPhone Duo open",
+      "status": "not captured",
+      "reason": "Repository simulator test lock remained busy"
+    }
+  },
+  "captures": [
+    {
+      "filename": "images/phone-crown-desert-light-enlarged.png",
+      "device": "phone",
+      "deviceId": "3282BAF2-68DA-4053-844D-9423F297D500",
+      "deviceName": "iPhone 18 Pro Max (iOS-27-3, iPhone-18-Pro-Max)-wt-DUNE-a78e-b7b6a0b4d9fa",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionThemeChanges()",
+      "originalAttachment": "L26-theme-crown-desert-light-enlarged_0_86FE554B-64D0-4AF1-92EE-7A1D7B554A03.png",
+      "timestamp": 1797988199.117,
+      "size": [
+        1320,
+        2868
+      ],
+      "sha256": "c7a0d7d501dcffc38479400e3c2290883b504ba0ea2e427690bf143965ba1f02"
+    },
+    {
+      "filename": "images/phone-crown-ocean-light-enlarged.png",
+      "device": "phone",
+      "deviceId": "3282BAF2-68DA-4053-844D-9423F297D500",
+      "deviceName": "iPhone 18 Pro Max (iOS-27-3, iPhone-18-Pro-Max)-wt-DUNE-a78e-b7b6a0b4d9fa",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionThemeChanges()",
+      "originalAttachment": "L26-theme-crown-ocean-light-enlarged_0_F2BF4348-278E-4FC3-AB97-4EA9A6080360.png",
+      "timestamp": 1797988215.035,
+      "size": [
+        1320,
+        2868
+      ],
+      "sha256": "5e36d0610e818c1d6a0f9fe15be6605c17559054ca7ca06feb962748e3bf4764"
+    },
+    {
+      "filename": "images/phone-crown-sakura-light-enlarged.png",
+      "device": "phone",
+      "deviceId": "3282BAF2-68DA-4053-844D-9423F297D500",
+      "deviceName": "iPhone 18 Pro Max (iOS-27-3, iPhone-18-Pro-Max)-wt-DUNE-a78e-b7b6a0b4d9fa",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionThemeChanges()",
+      "originalAttachment": "L26-theme-crown-sakura-light-enlarged_0_A734C93B-266A-4A87-A539-73BD7F9D1E62.png",
+      "timestamp": 1797988230.927,
+      "size": [
+        1320,
+        2868
+      ],
+      "sha256": "a6a2e6aeebd472f3be691d56946a7129edc9e47558116eabb34b4cad95549b8c"
+    },
+    {
+      "filename": "images/phone-crown-sakura-share.png",
+      "device": "phone",
+      "deviceId": "3282BAF2-68DA-4053-844D-9423F297D500",
+      "deviceName": "iPhone 18 Pro Max (iOS-27-3, iPhone-18-Pro-Max)-wt-DUNE-a78e-b7b6a0b4d9fa",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionThemeChanges()",
+      "originalAttachment": "L26-theme-crown-sakura-share_0_46DFC0C3-7575-4C17-A0DE-CC1C664E9BED.png",
+      "timestamp": 1797988237.606,
+      "size": [
+        1320,
+        2868
+      ],
+      "sha256": "89f0c585015e7a0132acc33f9762b5d631b92478a89e41df154abd8052909b14"
+    },
+    {
+      "filename": "images/phone-hall-desert-dark-enlarged.png",
+      "device": "phone",
+      "deviceId": "3282BAF2-68DA-4053-844D-9423F297D500",
+      "deviceName": "iPhone 18 Pro Max (iOS-27-3, iPhone-18-Pro-Max)-wt-DUNE-a78e-b7b6a0b4d9fa",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionThemeChanges()",
+      "originalAttachment": "L26-theme-hall-desert-dark-enlarged_0_8EBDA387-92ED-4586-8EF1-80E5CAA19668.png",
+      "timestamp": 1797988269.622,
+      "size": [
+        1320,
+        2868
+      ],
+      "sha256": "98979412e9d163bd708c4058a8baea8f333ba6fe03fef995b0ce97ca0e7b7998"
+    },
+    {
+      "filename": "images/phone-hall-forest-dark-enlarged.png",
+      "device": "phone",
+      "deviceId": "3282BAF2-68DA-4053-844D-9423F297D500",
+      "deviceName": "iPhone 18 Pro Max (iOS-27-3, iPhone-18-Pro-Max)-wt-DUNE-a78e-b7b6a0b4d9fa",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionThemeChanges()",
+      "originalAttachment": "L26-theme-hall-forest-dark-enlarged_0_ED9645BA-8C56-43EA-8FA0-CAEDA181624F.png",
+      "timestamp": 1797988285.509,
+      "size": [
+        1320,
+        2868
+      ],
+      "sha256": "938e78d9f66d2e92d358f9fa3ac2742f1ced5e1925e957eabb9424950bb1180a"
+    },
+    {
+      "filename": "images/phone-hall-red-dark-enlarged.png",
+      "device": "phone",
+      "deviceId": "3282BAF2-68DA-4053-844D-9423F297D500",
+      "deviceName": "iPhone 18 Pro Max (iOS-27-3, iPhone-18-Pro-Max)-wt-DUNE-a78e-b7b6a0b4d9fa",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionThemeChanges()",
+      "originalAttachment": "L26-theme-hall-red-dark-enlarged_0_03AB2483-46A3-4C3E-8350-096CEAC1C646.png",
+      "timestamp": 1797988301.503,
+      "size": [
+        1320,
+        2868
+      ],
+      "sha256": "9241fb1e3152dabfbf56395098a60526862e021dea6b00beadd7e178bdfbff68"
+    },
+    {
+      "filename": "images/phone-hall-red-share.png",
+      "device": "phone",
+      "deviceId": "3282BAF2-68DA-4053-844D-9423F297D500",
+      "deviceName": "iPhone 18 Pro Max (iOS-27-3, iPhone-18-Pro-Max)-wt-DUNE-a78e-b7b6a0b4d9fa",
+      "test": "UnifiedBadgeCollectionUITests/testGrandCollectionThemeChanges()",
+      "originalAttachment": "L26-theme-hall-red-share_0_281CB59F-064B-478C-B2FD-070278CA7C33.png",
+      "timestamp": 1797988307.639,
+      "size": [
+        1320,
+        2868
+      ],
+      "sha256": "e8ed29c3f4a0f5e246e5de9532cadc1b4931c17da2c16852cdde92fccba26e62"
+    }
+  ]
+}

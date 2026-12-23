@@ -58,8 +58,8 @@ enum CompetitionScoreCalculator {
                 // With unlocated pauses, they could all fall on either side of a scoring boundary.
                 windows = [Window(interval: bounds, missingTime: bounds.duration - workout.activeSeconds)]
             }
-            let seconds = includeRuns && abs(known - workout.activeSeconds) <= 1
-                ? fastestRun(workout.runningDistances, active: active, week: week) : nil
+            let seconds = includeRuns && workout.activeSeconds >= 400
+                ? fastestRun(workout.runningDistances, active: active, week: week, activeSeconds: workout.activeSeconds) : nil
             candidates.append(Candidate(workout: workout, windows: windows, seconds: seconds))
         }
 
@@ -133,46 +133,41 @@ enum CompetitionScoreCalculator {
 
     private typealias Sample = CardioWorkoutDetail.DistanceSample
 
-    /// Allow timestamp precision differences of up to 10ms and recorded pauses.
-    /// Elapsed time includes the gaps without crediting any unmeasured distance.
-    private static func fastestRun(_ samples: [Sample], active: [DateInterval], week: CompetitionWeek) -> Double? {
-        guard samples.count > 1 else { return nil }
-        var index = 0
-        var continuous: [Sample] = []
-        var previousEnd: Date?
-        var best: Double?
-        for sample in samples.sorted(by: { $0.interval < $1.interval }) {
+    /// A completed workout defines the attempt. Every gap (including an unlocated pause)
+    /// costs elapsed time; only measured, nonoverlapping distances advance the attempt.
+    private static func fastestRun(
+        _ samples: [Sample], active: [DateInterval], week: CompetitionWeek, activeSeconds: TimeInterval
+    ) -> Double? {
+        let valid = samples.filter { sample in
             let interval = sample.interval
-            guard interval.duration > 0, interval.duration <= 60,
-                  sample.meters.isFinite, sample.meters >= 0,
-                  sample.meters / interval.duration <= 12.5 else { return nil }
-            let previousIndex = index
-            while index < active.count, interval.start >= active[index].end { index += 1 }
-            guard index < active.count, interval.start >= active[index].start,
-                  interval.end <= active[index].end else { return nil }
-            guard interval.start >= week.start, interval.end <= week.end else { continue }
-            if let previousEnd {
-                guard previousEnd <= interval.start else { return nil }
-                let bridgedPause = index == previousIndex + 1
-                    && previousEnd == active[previousIndex].end && interval.start == active[index].start
-                let timestampPrecision = max(previousEnd.timeIntervalSinceReferenceDate.ulp,
-                                             interval.start.timeIntervalSinceReferenceDate.ulp)
-                let gap = interval.start.timeIntervalSince(previousEnd)
-                if gap > 0.01 + timestampPrecision && !bridgedPause {
-                    best = fastestWindow(in: continuous, best: best)
-                    continuous.removeAll(keepingCapacity: true)
-                }
-            }
-            previousEnd = interval.end
-            if sample.meters > 0 { continuous.append(sample) }
+            return interval.duration > 0 && interval.duration <= 60
+                && sample.meters.isFinite && sample.meters > 0 && sample.meters / interval.duration <= 12.5
+                && interval.start >= week.start && interval.end <= week.end
         }
-        return fastestWindow(in: continuous, best: best)
+        var measured: [Sample] = []
+        var activeIndex = 0
+        for sample in valid.sorted(by: {
+            if $0.interval != $1.interval { return $0.interval < $1.interval }
+            return $0.meters < $1.meters
+        }) {
+            let interval = sample.interval
+            while activeIndex < active.count, interval.start >= active[activeIndex].end { activeIndex += 1 }
+            guard activeIndex < active.count, interval.start >= active[activeIndex].start,
+                  interval.end <= active[activeIndex].end else { continue }
+            // Condensed and imported data can contain duplicate or overlapping entries.
+            // Keep one measured interval, never credit the overlapping distance twice.
+            guard measured.last.map({ $0.interval.end <= interval.start }) ?? true else { continue }
+            measured.append(sample)
+        }
+        guard measured.count > 1,
+              measured.reduce(0, { $0 + $1.meters }) <= activeSeconds * 12.5 else { return nil }
+        return fastestWindow(in: measured)
     }
 
     /// With linear interpolation inside each short sample, an optimum starts
     /// or ends at a sample boundary. Scan both directions to test both cases.
-    private static func fastestWindow(in samples: [Sample], best: Double?) -> Double? {
-        var best = best
+    private static func fastestWindow(in samples: [Sample]) -> Double? {
+        var best: Double?
         for reversed in [false, true] {
             var left = 0
             var meters = 0.0
