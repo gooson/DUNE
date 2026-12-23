@@ -95,6 +95,23 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         XCTAssertTrue(item("share-image-preview").waitForExistence(timeout: 15))
     }
 
+    private func selectGrandShareTheme(_ label: String) {
+        let scroll = app.scrollViews["share-image-sheet"].firstMatch
+        let picker = item("share-image-theme")
+        XCTAssertTrue(app.revealFullyVisible("share-image-theme", in: scroll))
+        picker.tap()
+        let theme = app.buttons[label].firstMatch
+        XCTAssertTrue(theme.waitForExistence(timeout: 5) && theme.isHittable, label)
+        theme.tap()
+        XCTAssertTrue(item("share-image-preview").waitForExistence(timeout: 15))
+        assertGrandShareTheme(label)
+    }
+
+    private func assertGrandShareTheme(_ label: String) {
+        let picker = item("share-image-theme")
+        XCTAssertTrue(picker.label.contains(label) || (picker.value as? String)?.contains(label) == true, label)
+    }
+
     private func setGrandShareSwitch(_ identifier: String, to value: String) {
         let toggle = app.switches[identifier].firstMatch
         let scroll = app.scrollViews["share-image-sheet"].firstMatch
@@ -555,6 +572,43 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         openAndCancelSystemShare(named: "L26-grand-hall-system-share")
         closeSharePreview()
         XCTAssertTrue(item("badge-collection-scope-all").isSelected)
+    }
+
+    func testGrandCollectionThemeChanges() {
+        openGrandCollectionShare()
+        selectGrandShareSegment("Light appearance", in: "share-image-appearance")
+        selectGrandShareTheme("Desert Warm")
+        let desertCrown = captureGrandPoster(named: "L26-theme-crown-desert-light", enlarged: true)
+        selectGrandShareTheme("Ocean Cool")
+        let oceanCrown = captureGrandPoster(named: "L26-theme-crown-ocean-light", enlarged: true)
+        XCTAssertNotEqual(desertCrown, oceanCrown)
+        selectGrandShareTheme("Sakura Calm")
+        let sakuraCrown = captureGrandPoster(named: "L26-theme-crown-sakura-light", enlarged: true)
+        XCTAssertNotEqual(oceanCrown, sakuraCrown)
+        assertGrandShareTheme("Sakura Calm")
+        openAndCancelSystemShare(named: "L26-theme-crown-sakura-share")
+        assertGrandShareTheme("Sakura Calm")
+
+        selectGrandShareSegment("Hall of Honor", in: "share-image-badge-style")
+        selectGrandShareSegment("Story 9:16", in: "share-image-format")
+        selectGrandShareSegment("Dark appearance", in: "share-image-appearance")
+        selectGrandShareTheme("Desert Warm")
+        let desertHall = captureGrandPoster(named: "L26-theme-hall-desert-dark", enlarged: true)
+        selectGrandShareTheme("Forest Green")
+        let forestHall = captureGrandPoster(named: "L26-theme-hall-forest-dark", enlarged: true)
+        XCTAssertNotEqual(desertHall, forestHall)
+        selectGrandShareTheme("Red Breath")
+        let redHall = captureGrandPoster(named: "L26-theme-hall-red-dark", enlarged: true)
+        XCTAssertNotEqual(forestHall, redHall)
+        assertGrandShareTheme("Red Breath")
+        XCTAssertEqual(app.switches["share-image-date"].firstMatch.value as? String, "1")
+        XCTAssertEqual(app.switches["share-image-qr"].firstMatch.value as? String, "1")
+        openAndCancelSystemShare(named: "L26-theme-hall-red-share")
+        assertGrandShareTheme("Red Breath")
+        selectGrandShareTheme("Desert Warm")
+        let restoredHall = captureGrandPoster(named: "L26-theme-hall-desert-restored")
+        XCTAssertNotEqual(redHall, restoredHall)
+        closeSharePreview()
     }
 
     func testGrandCollectionSingleImage() {

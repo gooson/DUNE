@@ -512,6 +512,108 @@ struct BadgeGrandPosterLayout {
     }
 }
 
+/// Keep the approved desert engraving and use the selected edition's full palette for every other theme.
+private struct GrandPosterPalette {
+    let dark: Bool
+    let isDesert: Bool
+    let ground: Color
+    let surface: Color
+    let ink: Color
+    let accent: Color
+    let rim: Color
+    let hero: Color
+    let highlight: Color
+    let atmosphere: UIImage?
+
+    @MainActor
+    init(theme: AppTheme, scheme: ColorScheme) {
+        dark = scheme == .dark
+        isDesert = theme == .desertWarm
+        let edition = ArtistThemeEdition.forTheme(theme)
+        let shareStyle = SocialShareCardStyle(theme: theme, scheme: scheme)
+        accent = shareStyle.accent
+        if isDesert {
+            ground = BadgeRevealPalette.ground
+            surface = BadgeRevealPalette.gold.mix(with: .white, by: 0.68)
+            ink = dark ? BadgeRevealPalette.gold : BadgeRevealPalette.bronze.mix(with: .black, by: 0.5)
+            rim = BadgeRevealPalette.bronze
+            hero = BadgeRevealPalette.enamel
+            highlight = BadgeRevealPalette.gold
+            atmosphere = nil
+        } else {
+            ground = edition?.ground(for: scheme) ?? shareStyle.backgroundColor
+            surface = shareStyle.backgroundColor
+            ink = shareStyle.ink
+            rim = edition?.rim(for: scheme) ?? theme.bronzeColor
+            hero = edition?.hero ?? theme.duskColor
+            highlight = edition?.highlight ?? theme.accentColor
+            atmosphere = edition?.artwork(for: .life, scheme: scheme).poster
+        }
+    }
+
+    var engravingHigh: Color {
+        if isDesert {
+            return dark ? highlight : highlight.mix(with: rim, by: 0.5)
+        }
+        return dark ? highlight.mix(with: accent, by: 0.35) : accent
+    }
+
+    var engravingLow: Color {
+        if isDesert { return dark ? rim : ink }
+        return dark ? accent.mix(with: ground, by: 0.45) : ink
+    }
+
+    var skyColors: [Color] {
+        if isDesert {
+            let honey = highlight.mix(with: rim, by: 0.22)
+            let dusk = ground.mix(with: rim, by: 0.35)
+            let blue = ground.mix(with: hero, by: 0.35)
+            return dark ? [ground.mix(with: .black, by: 0.45), blue, ground, blue, dusk]
+                        : [honey, surface, surface, highlight, honey]
+        }
+        if dark {
+            return [ground.mix(with: .black, by: 0.35), surface.mix(with: accent, by: 0.36),
+                    ground.mix(with: hero, by: 0.45), surface.mix(with: accent, by: 0.42), hero]
+        }
+        return [ground.mix(with: accent, by: 0.32), surface.mix(with: accent, by: 0.10),
+                surface, ground.mix(with: accent, by: 0.27), ground.mix(with: rim, by: 0.48)]
+    }
+
+    var ridgeColors: [Color] {
+        if isDesert {
+            let honey = highlight.mix(with: rim, by: 0.22)
+            let dusk = ground.mix(with: rim, by: 0.35)
+            return dark ? [rim, dusk, accent.mix(with: ground, by: 0.8), ground, ground.mix(with: .black, by: 0.5)]
+                        : [honey, accent.mix(with: honey, by: 0.7), honey, highlight, surface]
+        }
+        return dark ? [accent.mix(with: ground, by: 0.35), hero, rim.mix(with: ground, by: 0.40), surface, ground]
+                    : [accent.mix(with: surface, by: 0.24), rim.mix(with: accent, by: 0.30),
+                       ground.mix(with: accent, by: 0.40), rim, surface]
+    }
+
+    var crestBase: Color {
+        if isDesert {
+            return dark ? ground.mix(with: .black, by: 0.52) : highlight.mix(with: .white, by: 0.64)
+        }
+        return dark ? ground.mix(with: .black, by: 0.30) : surface.mix(with: accent, by: 0.16)
+    }
+
+    var skyGlow: Color { dark ? hero.opacity(0.55) : surface.opacity(0.72) }
+    var centerGlow: Color { dark ? ground.opacity(0.85) : surface.opacity(0.65) }
+    var footerGlow: Color { dark ? ground.opacity(0.85) : surface.opacity(0.86) }
+
+    func ribbon(row: Int) -> Gradient {
+        if isDesert {
+            let fabrics = [DS.Color.weatherNight, DS.Color.activityCombat, DS.Color.activityWater, DS.Color.sleep]
+            let silk = fabrics[row % fabrics.count].mix(with: ground, by: 0.57)
+            return Gradient(colors: [silk, rim, silk, silk, silk, rim, silk])
+        }
+        let fabrics = [hero, accent, rim, highlight]
+        let silk = fabrics[row % fabrics.count].mix(with: dark ? ground : ink, by: 0.42)
+        return Gradient(colors: [silk, engravingHigh, silk, silk, silk, engravingHigh, silk])
+    }
+}
+
 struct BadgeGrandCollectionPoster: View {
     let collection: BadgeCollectionShare
     let format: HeroShareFormat
@@ -525,7 +627,6 @@ struct BadgeGrandCollectionPoster: View {
 
     private var story: Bool { format == .story }
     private var foot: CGFloat { story ? 1700 : 1248 }
-    private var ink: Color { scheme == .dark ? BadgeRevealPalette.gold : BadgeRevealPalette.bronze.mix(with: .black, by: 0.5) }
     private var label: String {
         showsDate ? collection.capturedAt.formatted(date: .abbreviated, time: .omitted) : ""
     }
@@ -533,14 +634,14 @@ struct BadgeGrandCollectionPoster: View {
     var body: some View {
         let count = groups.count + (remaining > 0 ? 1 : 0)
         let layout = BadgeGrandPosterLayout(range: 0..<count, format: format, style: style)
-        let palette = SocialShareCardStyle(theme: theme, scheme: scheme)
+        let palette = GrandPosterPalette(theme: theme, scheme: scheme)
         ZStack {
             Canvas { context, _ in
-                GrandEngraving(layout: layout, dark: scheme == .dark, accent: palette.accent, ink: ink)
+                GrandEngraving(layout: layout, palette: palette)
                     .draw(in: &context)
             }
             ForEach(layout.medals) { medal in
-                groupedMedal(medal)
+                groupedMedal(medal, palette: palette)
                     .frame(width: medal.size, height: medal.size)
                     .shadow(color: .black.opacity(0.55), radius: medal.size * 0.055, y: medal.size * 0.03)
                     .position(medal.center)
@@ -551,14 +652,14 @@ struct BadgeGrandCollectionPoster: View {
                     let hasCount = medal.id >= groups.count || groups[medal.id].count > 1
                     let xOffset = medal.size * (hasCount ? -0.24 : 0.24)
                     let point = CGPoint(x: medal.center.x + xOffset, y: medal.center.y - medal.size * 0.34)
-                    context.gleam(at: point, size: max(7, medal.size * 0.1))
+                    context.gleam(at: point, size: max(7, medal.size * 0.1), tint: palette.highlight)
                 }
             }
             heading
-            tally(layout)
+            tally(layout, palette: palette)
             footer
         }
-        .foregroundStyle(ink)
+        .foregroundStyle(palette.ink)
         .lineLimit(1)
         .minimumScaleFactor(0.5)
         .frame(width: 1080, height: layout.height)
@@ -569,12 +670,12 @@ struct BadgeGrandCollectionPoster: View {
     }
 
     @ViewBuilder
-    private func groupedMedal(_ medal: BadgeGrandPosterLayout.Medal) -> some View {
+    private func groupedMedal(_ medal: BadgeGrandPosterLayout.Medal, palette: GrandPosterPalette) -> some View {
         if medal.id < groups.count {
             let group = groups[medal.id]
             group.artwork(size: medal.size)
                 .overlay(alignment: .topTrailing) {
-                    if group.count > 1 { countPlaque(group.count, size: medal.size) }
+                    if group.count > 1 { countPlaque(group.count, size: medal.size, tint: palette.highlight) }
                 }
         } else {
             VStack(spacing: 2) {
@@ -583,14 +684,14 @@ struct BadgeGrandCollectionPoster: View {
                 Text("Other Badges")
                     .font(.system(size: medal.size * 0.16, weight: .bold))
                     .lineLimit(2).multilineTextAlignment(.center)
-                countPlaque(remaining, size: medal.size)
+                countPlaque(remaining, size: medal.size, tint: palette.highlight)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(ink.opacity(0.12), in: Circle())
+            .background(palette.ink.opacity(0.12), in: Circle())
         }
     }
 
-    private func countPlaque(_ count: Int, size: CGFloat) -> some View {
+    private func countPlaque(_ count: Int, size: CGFloat, tint: Color) -> some View {
         Text(verbatim: "×\(count.formatted())")
             .font(.system(size: min(38, max(16, size * 0.21)), weight: .heavy, design: .rounded))
             .monospacedDigit()
@@ -599,7 +700,7 @@ struct BadgeGrandCollectionPoster: View {
             .padding(.horizontal, max(3, size * 0.035))
             .padding(.vertical, max(2, size * 0.015))
             .background(.black.opacity(0.92), in: Capsule())
-            .overlay { Capsule().strokeBorder(BadgeRevealPalette.gold, lineWidth: max(1, size * 0.012)) }
+            .overlay { Capsule().strokeBorder(tint, lineWidth: max(1, size * 0.012)) }
     }
 
     @ViewBuilder private var heading: some View {
@@ -613,18 +714,18 @@ struct BadgeGrandCollectionPoster: View {
         }
     }
 
-    private func tally(_ layout: BadgeGrandPosterLayout) -> some View {
+    private func tally(_ layout: BadgeGrandPosterLayout, palette: GrandPosterPalette) -> some View {
         let crown = style == .crown
         let scale = crown ? layout.heart / 151 : 1
         let number = collection.items.count.formatted()
         let countLabel: LocalizedStringKey = collection.items.count == 1 ? "Badge" : "Badges"
         let size: CGFloat = crown ? 134 : 92
-        let fill = LinearGradient(colors: [ink, .white, BadgeRevealPalette.gold, ink], startPoint: .top, endPoint: .bottom)
+        let fill = LinearGradient(colors: [palette.ink, .white, palette.highlight, palette.ink], startPoint: .top, endPoint: .bottom)
         return ZStack {
             Text(verbatim: number)
                 .font(.custom("TimesNewRomanPS-BoldMT", fixedSize: size * scale))
                 .tracking(-2 * scale)
-                .foregroundStyle(scheme == .dark ? AnyShapeStyle(fill) : AnyShapeStyle(ink))
+                .foregroundStyle(scheme == .dark ? AnyShapeStyle(fill) : AnyShapeStyle(palette.ink))
                 .frame(width: (crown ? 222 : 168) * scale)
                 .offset(y: crown ? 0 : -7)
             Text(countLabel).textCase(.uppercase)
@@ -666,15 +767,14 @@ struct BadgeGrandCollectionPoster: View {
 
 /// Batch the engraved linework in a Canvas so the SwiftUI hierarchy only grows with the awards.
 private struct GrandEngraving {
-    typealias Metal = BadgeRevealPalette
     let layout: BadgeGrandPosterLayout
-    let dark: Bool
-    let accent: Color
-    let ink: Color
+    let palette: GrandPosterPalette
+    private var dark: Bool { palette.dark }
+    private var ink: Color { palette.ink }
     private var height: CGFloat { layout.height }
     private var gold: GraphicsContext.Shading {
-        let high = dark ? Metal.gold : Metal.gold.mix(with: Metal.bronze, by: 0.5)
-        let low = dark ? Metal.bronze : ink
+        let high = palette.engravingHigh
+        let low = palette.engravingLow
         return .linearGradient(Gradient(colors: [low, high, low, high, high, low, high, low]),
                                startPoint: CGPoint(x: 20, y: 352), endPoint: CGPoint(x: 1040, y: 738))
     }
@@ -693,7 +793,7 @@ private struct GrandEngraving {
         if layout.story {
             context.fill(.spark(540, 295, 12), with: gold)
             let sun = CGPoint(x: 540, y: 1655)
-            context.glow(sun, 138, Metal.gold.opacity(0.36))
+            context.glow(sun, 138, palette.highlight.opacity(0.36))
             var rays = Path()
             for i in 0...24 {
                 let angle = CGFloat(i) * .pi / 24
@@ -712,17 +812,13 @@ private struct GrandEngraving {
     }
 
     private func sky(_ context: inout GraphicsContext) {
-        let ground = Metal.ground
-        let honey = Metal.gold.mix(with: Metal.bronze, by: 0.22)
-        let cream = Metal.gold.mix(with: .white, by: 0.68)
-        let dusk = ground.mix(with: Metal.bronze, by: 0.35)
-        let blue = ground.mix(with: Metal.enamel, by: 0.35)
-        let colors = dark ? [ground.mix(with: .black, by: 0.45), blue, ground, blue, dusk]
-                          : [honey, cream, cream, Metal.gold, honey]
         context.fill(Path(CGRect(x: 0, y: 0, width: 1080, height: height)),
-                     with: .linearGradient(Gradient(colors: colors), startPoint: .zero, endPoint: CGPoint(x: 0, y: height)))
-        context.glow(layout.center, 725, dark ? Metal.enamel.opacity(0.55) : .white.opacity(0.72))
-        context.glow(CGPoint(x: 840, y: height * 0.33), 790, accent.opacity(dark ? 0.18 : 0.22))
+                     with: .linearGradient(Gradient(colors: palette.skyColors), startPoint: .zero, endPoint: CGPoint(x: 0, y: height)))
+        if let atmosphere = palette.atmosphere {
+            drawAtmosphere(atmosphere, in: &context)
+        }
+        context.glow(layout.center, 725, palette.isDesert && !dark ? .white.opacity(0.72) : palette.skyGlow)
+        context.glow(CGPoint(x: 840, y: height * 0.33), 790, palette.accent.opacity(dark ? 0.18 : 0.22))
         var seed = 603652
         func random() -> CGFloat {
             seed = seed * 16807 % 2147483647
@@ -742,10 +838,8 @@ private struct GrandEngraving {
             context.fill(stars, with: .color(ink.opacity(opacity)))
         }
         let rise: CGFloat = layout.story ? 408 : 184
-        context.glow(CGPoint(x: 540, y: height - rise * 0.57), rise * 1.55, Metal.gold.opacity(0.35))
-        let ridges = dark ? [Metal.bronze, dusk, accent.mix(with: ground, by: 0.8), ground, ground.mix(with: .black, by: 0.5)]
-                          : [honey, accent.mix(with: honey, by: 0.7), honey, Metal.gold, cream]
-        for (index, tint) in ridges.enumerated() {
+        context.glow(CGPoint(x: 540, y: height - rise * 0.57), rise * 1.55, palette.highlight.opacity(0.35))
+        for (index, tint) in palette.ridgeColors.enumerated() {
             let j = CGFloat(index)
             let y = height - rise * (0.8 - 0.142 * j)
             var ridge = Path(), contours = Path()
@@ -757,7 +851,7 @@ private struct GrandEngraving {
             var slope = ridge
             slope.addLine(to: CGPoint(x: 1090, y: height))
             slope.addLine(to: CGPoint(x: -10, y: height))
-            context.fill(slope, with: .linearGradient(Gradient(colors: [tint, dark ? ground : cream]),
+            context.fill(slope, with: .linearGradient(Gradient(colors: [tint, dark ? palette.ground : palette.surface]),
                                                       startPoint: CGPoint(x: 0, y: y - rise * 0.2), endPoint: CGPoint(x: 0, y: height)))
             for line in 1...14 {
                 contours.addPath(ridge, transform: CGAffineTransform(translationX: 0, y: CGFloat(line) * 2.8))
@@ -766,7 +860,26 @@ private struct GrandEngraving {
             context.stroke(contours, with: .color(ink.opacity(0.22)), lineWidth: 0.85)
         }
         let foot = CGPoint(x: 540, y: layout.story ? 1700 : 1248)
-        context.glow(foot, 325, dark ? ground.opacity(0.85) : cream.opacity(0.86))
+        context.glow(foot, 325, palette.footerGlow)
+    }
+
+    /// The selected edition's real Life artwork adds its visual identity behind the engraving.
+    private func drawAtmosphere(_ image: UIImage, in context: inout GraphicsContext) {
+        let bounds = CGRect(x: 0, y: 0, width: 1080, height: height * 0.66)
+        let scale = max(bounds.width / image.size.width, bounds.height / image.size.height)
+        let size = CGSize(width: image.size.width * scale, height: image.size.height * scale)
+        let frame = CGRect(x: bounds.midX - size.width / 2, y: bounds.midY - size.height / 2,
+                           width: size.width, height: size.height)
+        var artwork = context
+        artwork.clip(to: Path(bounds))
+        artwork.clipToLayer { mask in
+            mask.fill(Path(bounds), with: .linearGradient(
+                Gradient(stops: [.init(color: .white, location: 0), .init(color: .white, location: 0.35),
+                                 .init(color: .clear, location: 1)]),
+                startPoint: .zero, endPoint: CGPoint(x: 0, y: bounds.height)))
+        }
+        artwork.opacity = dark ? 0.28 : 0.24
+        artwork.draw(Image(uiImage: image), in: frame)
     }
 
     private func frame(_ context: inout GraphicsContext) {
@@ -801,7 +914,7 @@ private struct GrandEngraving {
 
     private func crown(_ context: inout GraphicsContext) {
         let center = layout.center, heart = layout.heart
-        context.glow(center, 562, dark ? Metal.ground.opacity(0.85) : .white.opacity(0.65))
+        context.glow(center, 562, palette.isDesert && !dark ? .white.opacity(0.65) : palette.centerGlow)
         var spokes = Path(), ticks = Path(), petals = Path(), points = Path()
         for i in 0..<360 {
             let transform = CGAffineTransform(translationX: center.x, y: center.y).rotated(by: CGFloat(i) * .pi / 180)
@@ -829,9 +942,8 @@ private struct GrandEngraving {
             context.stroke(.circleAt(center, radius), with: gold, lineWidth: radius == 470 ? 3 : 1.6)
         }
         let crest = layout.crest
-        let base = dark ? Metal.ground.mix(with: .black, by: 0.52) : Metal.gold.mix(with: .white, by: 0.64)
-        context.fill(.circleAt(crest, heart + 2), with: .color(base))
-        context.glow(crest, heart, Metal.bronze.opacity(dark ? 0.5 : 0.24))
+        context.fill(.circleAt(crest, heart + 2), with: .color(palette.crestBase))
+        context.glow(crest, heart, (palette.isDesert ? palette.rim : palette.accent).opacity(dark ? 0.5 : 0.24))
         for r in [heart - 14, heart - 7, heart, heart + 4, heart + 17] {
             context.stroke(.circleAt(crest, r), with: gold, lineWidth: r == heart ? 4 : 1.5)
         }
@@ -843,7 +955,7 @@ private struct GrandEngraving {
         for i in 0..<12 {
             let angle = (CGFloat(i) + 0.5) * .pi / 6
             let point = CGPoint(x: 540 + 473 * sin(angle), y: center.y + 473 * cos(angle))
-            context.gleam(at: point, size: i.isMultiple(of: 3) ? 21 : 9)
+            context.gleam(at: point, size: i.isMultiple(of: 3) ? 21 : 9, tint: palette.highlight)
         }
     }
 
@@ -861,16 +973,14 @@ private struct GrandEngraving {
             }
             context.stroke(arch, with: gold, lineWidth: i == 1 ? 4 : 1.5)
         }
-        context.glow(layout.crest, 180, dark ? Metal.bronze.opacity(0.64) : .white.opacity(0.75))
+        context.glow(layout.crest, 180, palette.isDesert ? (dark ? palette.rim.opacity(0.64) : .white.opacity(0.75)) : palette.accent.opacity(dark ? 0.34 : 0.16))
         for x: CGFloat in [439, 641] { context.fill(.spark(x, layout.crest.y + 4, 17), with: gold) }
-        let fabrics = [DS.Color.weatherNight, DS.Color.activityCombat, DS.Color.activityWater, DS.Color.sleep]
         for (row, rail) in layout.rails.enumerated() {
             let left = 540 - rail.halfWidth, right = 540 + rail.halfWidth
             context.stroke(.line(left, rail.y, right, rail.y), with: gold, lineWidth: 3)
             context.stroke(.line(left, rail.y + 5, right, rail.y + 5), with: gold)
             for x in [left - 4, right + 4] { context.fill(.spark(x, rail.y, 10), with: gold) }
-            let silk = fabrics[row % fabrics.count].mix(with: Metal.ground, by: 0.57)
-            let ribbon = Gradient(colors: [silk, Metal.bronze, silk, silk, silk, Metal.bronze, silk])
+            let ribbon = palette.ribbon(row: row)
             for index in rail.medals {
                 let medal = layout.medals[index]
                 let w = medal.size * 0.24, x = medal.center.x, y = medal.center.y
@@ -915,8 +1025,8 @@ private extension GraphicsContext {
                                                              center: center, startRadius: 0, endRadius: radius))
     }
 
-    func gleam(at point: CGPoint, size: CGFloat) {
-        glow(point, size * 2.3, BadgeRevealPalette.gold.opacity(0.52))
+    func gleam(at point: CGPoint, size: CGFloat, tint: Color) {
+        glow(point, size * 2.3, tint.opacity(0.52))
         glow(point, size * 0.6, .white.opacity(0.9))
         fill(.spark(point.x, point.y, size), with: .color(.white))
         let transform = CGAffineTransform(translationX: point.x, y: point.y).rotated(by: .pi / 4)
