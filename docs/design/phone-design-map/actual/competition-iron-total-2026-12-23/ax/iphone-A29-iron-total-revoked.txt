@@ -1,0 +1,121 @@
+Optional(Attributes: Application, 0x10a9ec280, pid: 81451, label: '듄'
+Element subtree:
+ →Application, 0x10a9ec280, pid: 81451, label: '듄'
+    Window (Main), 0x10a9eea80, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x10a9ee800, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x10a9ee1c0, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x10a9ed680, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x10a9ec640, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x10a9ed180, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x10a9efac0, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x10a9edcc0, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x10a9ecf00, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x10a9ee6c0, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x10a9ede00, {{0.0, 0.0}, {440.0, 956.0}}
+                        Other, 0x10a9ec140, {{0.0, 0.0}, {440.0, 956.0}}
+                          Other, 0x10a9ed400, {{0.0, 0.0}, {440.0, 956.0}}
+                            NavigationBar, 0x10a9ef700, {{0.0, 62.0}, {440.0, 106.0}}, identifier: '공개 설정'
+                              Button, 0x10a9ef480, {{20.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: '운동 리그'
+                              StaticText, 0x10a9ed540, {{20.0, 119.7}, {125.0, 40.7}}, label: '공개 설정'
+                            Other, 0x10a9edf40, {{0.0, 0.0}, {440.0, 956.0}}
+                              Other, 0x10a9ee080, {{0.0, 0.0}, {440.0, 956.0}}
+                                Other, 0x10a9ef980, {{0.0, 0.0}, {440.0, 956.0}}
+                                  Other, 0x10a9ec500, {{0.0, 0.0}, {440.0, 956.0}}
+                                    Image, 0x10a9ed900, {{-26.3, 0.0}, {492.7, 956.0}}
+                                    ScrollView, 0x10a9ed2c0, {{0.0, 0.0}, {440.0, 956.0}}
+                                      Other, 0x10a9ef5c0, {{0.0, 0.0}, {440.0, 956.0}}
+                                        Other, 0x10a9ec780, {{0.0, 0.0}, {440.0, 156.0}}
+                                        Other, 0x10a9ee940, {{0.0, 823.0}, {440.0, 133.0}}
+                                      Other, 0x10a9ee440, {{0.0, 0.0}, {440.0, 956.0}}
+                                        Other, 0x10a9efe80, {{0.0, 823.0}, {440.0, 133.0}}
+                                      Other, 0x10a9ecc80, {{0.0, 168.0}, {440.0, 1149.3}}
+                                        StaticText, 0x10a9ef840, {{116.0, 217.7}, {104.7, 20.3}}, label: 'Game Center'
+                                        StaticText, 0x10a9eed00, {{116.0, 242.0}, {46.0, 20.3}}, label: 'DUNE'
+                                        Switch, 0x10a9edb80, {{32.0, 328.0}, {376.0, 28.0}}, identifier: 'competition-weekly-reminders-toggle', label: '주간 리그 알림', value: 0
+                                          StaticText, 0x10a9ee300, {{32.0, 331.8}, {97.0, 20.3}}, label: '주간 리그 알림'
+                                          Switch, 0x10a9ecdc0, {{347.0, 328.0}, {63.0, 28.0}}, value: 0
+                                        StaticText, 0x10a9eca00, {{32.0, 364.0}, {242.7, 15.7}}, label: '새 리그가 시작될 때와 마감 전에 알림을 받아요.'
+                                        StaticText, 0x10a9ee580, {{16.0, 411.7}, {208.7, 24.0}}, label: '공개할 종목과 이번 주 기록'
+                                        Button, 0x10a9eebc0, {{16.0, 451.7}, {408.0, 68.0}}, identifier: 'competition-opt-weekly', label: '주간 활동, 440포인트', Selected
+                                          StaticText, 0x10a9ed7c0, {{64.0, 464.5}, {63.0, 20.3}}, label: '주간 활동'
+                                          Image, 0x10a9ed040, {{33.0, 476.7}, {14.0, 18.0}}, identifier: 'flame.fill', label: '불꽃'
+                                          Image, 0x10a9eee40, {{388.0, 474.7}, {22.0, 22.0}}, identifier: 'checkmark.circle.fill', label: '선택됨', Selected
+                                          StaticText, 0x10a9ef340, {{64.0, 488.8}, {66.7, 18.0}}, label: '440포인트'
+                                        Button, 0x10a9efd40, {{16.0, 520.0}, {408.0, 68.0}}, identifier: 'competition-opt-five-k', label: '5K 타임, 23:40', Selected
+                                          StaticText, 0x10a9ec3c0, {{64.0, 532.8}, {55.7, 20.3}}, label: '5K 타임'
+                                          Image, 0x10a9eda40, {{33.0, 546.0}, {15.0, 16.3}}, identifier: 'flag.checkered', label: '체크 무늬 깃발'
+                                          Image, 0x10a9ec000, {{388.0, 543.0}, {22.0, 22.0}}, identifier: 'checkmark.circle.fill', label: '선택됨', Selected
+                                          StaticText, 0x10a9ef0c0, {{64.0, 557.2}, {41.3, 18.0}}, label: '23:40'
+                                        Button, 0x10a9eef80, {{16.0, 588.3}, {408.0, 84.7}}, identifier: 'competition-opt-iron-total', label: '누적 중량, 5,600 kg, 직접 입력한 세트'
+                                          StaticText, 0x10a9ec8c0, {{64.0, 600.3}, {63.0, 20.3}}, label: '누적 중량'
+                                          Image, 0x1073f5b80, {{29.3, 624.7}, {21.3, 12.0}}, identifier: 'dumbbell.fill', label: '채워진 아령'
+                                          StaticText, 0x1073f5f40, {{64.0, 624.7}, {61.7, 18.0}}, label: '5,600 kg'
+                                          Image, 0x1073f7480, {{388.0, 619.7}, {22.0, 22.0}}, identifier: 'circle', label: '원'
+                                          StaticText, 0x1073f4a00, {{64.0, 646.7}, {79.7, 14.3}}, label: '직접 입력한 세트'
+                                        Button, 0x1073f5040, {{16.0, 673.3}, {408.0, 100.0}}, identifier: 'competition-opt-challenge', label: '1대1 대결에 주간 활동 점수 공유, 운동 기록을 수정해 점수가 낮아져도 이번 주 대결에는 최고 점수가 남아요. 공유를 꺼도 이미 보낸 점수는 삭제되지 않아요.', Selected
+                                          Image, 0x1073f61c0, {{34.0, 686.7}, {12.0, 19.3}}, identifier: 'bolt.fill', label: '플래시'
+                                          StaticText, 0x1073f6e40, {{64.0, 685.3}, {213.0, 20.3}}, label: '1대1 대결에 주간 활동 점수 공유'
+                                          Image, 0x1073f7d40, {{388.0, 687.3}, {22.0, 22.0}}, identifier: 'checkmark.circle.fill', label: '선택됨', Selected
+                                          StaticText, 0x1073f6800, {{64.0, 709.7}, {280.0, 51.7}}, label: '운동 기록을 수정해 점수가 낮아져도 이번 주 대결에는 최고 점수가 남아요. 공유를 꺼도 이미 보낸 점수는 삭제되지 않아요.'
+                                        StaticText, 0x1073f5e00, {{40.0, 789.3}, {45.0, 15.7}}, label: '프리시즌'
+                                        StaticText, 0x1073f5900, {{40.0, 807.0}, {350.0, 15.7}}, label: '2026년 12월 22일 오전 3:01 – 2026년 12월 28일 오전 12:00'
+                                        StaticText, 0x1073f4640, {{18.7, 839.0}, {380.0, 38.0}}, identifier: 'competition-conflict', label: '이미 공개된 점수를 이 iPhone의 기록으로 확인할 수 없어요. 이번 회차의 갱신을 보류해요.'
+                                        StaticText, 0x1073f4280, {{16.0, 893.0}, {408.0, 282.3}}, identifier: 'competition-disclosure', label: '누가 볼 수 있나요?, 친구 순위를 선택해도 닉네임과 점수는 전 세계 Game Center 사용자에게 공개될 수 있어요., 이번 주에 이미 마친 운동도 집계해요. 선택한 종목의 점수나 시간만 Game Center에 보내요., 정규 리그는 매주 월요일 오전 0시(한국 시간)에 시작해요. 일일 점수도 한국 시간 자정을 기준으로 계산해요., 운동 세부 기록, 위치, 심박수, 심박 변이도와 수면 정보는 공개하지 않아요., 이 iPhone에서 공개를 끄면 이 기기의 새 점수 제출을 중지해요. 이미 제출한 기록은 남을 수 있어요.'
+                                          Other, 0x1073f70c0, {{16.0, 893.0}, {408.0, 282.3}}
+                                          StaticText, 0x1073f6a80, {{32.0, 909.0}, {124.0, 20.3}}, label: '누가 볼 수 있나요?'
+                                          StaticText, 0x1073f4dc0, {{32.0, 937.3}, {369.0, 38.0}}, label: '친구 순위를 선택해도 닉네임과 점수는 전 세계 Game Center 사용자에게 공개될 수 있어요.'
+                                          StaticText, 0x1073f7980, {{32.0, 983.3}, {351.7, 38.0}}, label: '이번 주에 이미 마친 운동도 집계해요. 선택한 종목의 점수나 시간만 Game Center에 보내요.'
+                                          StaticText, 0x1073f57c0, {{32.0, 1029.3}, {372.0, 38.0}}, label: '정규 리그는 매주 월요일 오전 0시(한국 시간)에 시작해요. 일일 점수도 한국 시간 자정을 기준으로 계산해요.'
+                                          StaticText, 0x1073f6d00, {{32.0, 1075.3}, {360.0, 38.0}}, label: '운동 세부 기록, 위치, 심박수, 심박 변이도와 수면 정보는 공개하지 않아요.'
+                                          StaticText, 0x1073f6080, {{32.0, 1121.3}, {376.0, 38.0}}, label: '이 iPhone에서 공개를 끄면 이 기기의 새 점수 제출을 중지해요. 이미 제출한 기록은 남을 수 있어요.'
+                                        Button, 0x1073f7700, {{16.0, 1191.3}, {408.0, 50.0}}, identifier: 'competition-save', label: '공개 설정 저장', Disabled
+                                        Button, 0x1073f5180, {{16.0, 1257.3}, {408.0, 44.0}}, identifier: 'competition-disconnect', label: 'Game Center 연결 해제'
+                                      Other, 0x1073f5400, {{407.0, 116.0}, {30.0, 757.0}}, label: '수직 스크롤 막대, 2페이지', value: 0%
+                                        Other, 0x1073f6bc0, {{434.0, 119.0}, {3.0, 509.7}}
+                                      Other, 0x1073f7340, {{407.0, 116.0}, {30.0, 757.0}}, label: '수직 스크롤 막대, 2페이지', value: 0%
+                                        Other, 0x1073f6300, {{434.0, 119.0}, {3.0, 509.7}}
+                            Toolbar, 0x1073f52c0, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'Toolbar', label: '도구 막대'
+                              Other, 0x1073f7200, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x1073f6f80, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x1073f75c0, {{0.0, 873.0}, {440.0, 83.0}}
+                    Other, 0x1073f5540, {{0.0, 0.0}, {440.0, 956.0}}
+                      TabBar, 0x1073f6580, {{0.0, 873.0}, {440.0, 83.0}}, label: '탭 막대'
+                        Other, 0x1073f7840, {{21.0, 873.0}, {398.0, 62.0}}
+                          Other, 0x1073f5a40, {{21.0, 873.0}, {104.5, 54.0}}
+                          Other, 0x1073f6440, {{21.0, 873.0}, {398.0, 62.0}}
+                            Button, 0x1073f7e80, {{25.0, 877.0}, {104.5, 54.0}}, label: 'Today'
+                              Image, 0x1073f6940, {{64.7, 880.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: '채워진 텍스트 클립보드에 있는 하트'
+                            Button, 0x1073f48c0, {{120.2, 877.0}, {104.5, 54.0}}, label: 'Activity', Selected
+                              Image, 0x10728f700, {{160.8, 881.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: '불꽃'
+                            Button, 0x10728f200, {{215.3, 877.0}, {104.5, 54.0}}, label: 'Wellness'
+                              Image, 0x10728f840, {{253.3, 884.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: '나뭇잎'
+                            Button, 0x10728f340, {{310.5, 877.0}, {104.5, 54.0}}, label: 'Life'
+                              Image, 0x10728f480, {{346.8, 883.3}, {32.0, 27.3}}, identifier: 'checklist', label: '체크 표시가 있는 체크리스트'
+                          Other, 0x10728cdc0, {{21.0, 873.0}, {398.0, 62.0}}
+                          Other, 0x10728c640, {{120.2, 877.0}, {104.5, 54.0}}
+                            Other, 0x10bcf4000, {{120.2, 877.0}, {104.3, 54.0}}
+                              Other, 0x10bcf4140, {{120.2, 877.0}, {104.3, 54.0}}
+                              Other, 0x10bcf4280, {{120.2, 877.0}, {104.3, 54.0}}
+                                Other, 0x10bcf43c0, {{120.2, 877.0}, {104.3, 54.0}}
+                                  Other, 0x10bcf4500, {{120.2, 877.0}, {104.3, 54.0}}
+                                    Other, 0x10bcf4640, {{120.2, 877.0}, {104.3, 54.0}}
+                                  Other, 0x10bcf4780, {{120.2, 877.0}, {104.3, 54.0}}
+                                Other, 0x10bcf48c0, {{120.2, 877.0}, {104.3, 54.0}}
+                    Other, 0x10bcf4a00, {{0.0, 873.0}, {440.0, 83.0}}
+                      Other, 0x10bcf4b40, {{0.0, 873.0}, {440.0, 83.0}}
+                        Other, 0x10bcf4c80, {{0.0, 873.0}, {440.0, 83.0}}
+                          Other, 0x10bcf4dc0, {{0.0, 873.0}, {440.0, 83.0}}
+                            Other, 0x10bcf4f00, {{0.0, 873.0}, {440.0, 83.0}}
+                              Other, 0x10bcf5040, {{0.0, 873.0}, {440.0, 83.0}}
+                          Other, 0x10bcf5180, {{0.0, 873.0}, {440.0, 83.0}}
+                            Other, 0x10bcf52c0, {{0.0, 873.0}, {440.0, 83.0}}
+              Other, 0x10bcf5400, {{0.0, 62.0}, {440.0, 860.0}}
+              Other, 0x10bcf5540, {{220.0, 492.0}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x10a9ec280, pid: 81451, label: '듄'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10bcf5680, pid: 81451, label: '듄'
+  }
+)

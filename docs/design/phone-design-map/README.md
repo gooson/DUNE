@@ -132,6 +132,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-23 [누적 중량 운동 리그 실제 화면](actual/competition-iron-total-2026-12-23/index.html)은 승인된 Astra 시안의 현지화, 주간 합계, 세트별 상세, 현재·친구·지난 순위, 공개 동의·철회 및 기록 없음 상태를 보존한다. 전용 iPhone 11/11, iPad 3/3, Duo 접힘·펼침 각각 3/3 UI 경로가 통과했다. iPhone 영어·일본어 표기를 실제 앱에서 확인했으며 Duo는 LCD·LCD-1 활성 상태를 실행 전후 대조했다. [캡처별 출처](actual/competition-iron-total-2026-12-23/capture-index.json)에는 PNG·AX 53쌍과 통과한 XCTest의 원본 첨부를 기록한다. 합성 Game Center 데이터이며 실계정 게시 검증은 출시 체크리스트에 남겨 두었다.
+
 2026-12-23 [운동 리그 순위표 복구 실제 화면](actual/competition-ranking-recovery-2026-12-23/index.html)에서 A26 전 세계 5K 순위, 친구 조회 오류 및 친구 다크 모드 순위를 iPhone 17(iOS 27.3)에서 검증했다. 관련 UI 2개 통과와 원본 화면 3장·AX를 [촬영 출처](actual/competition-ranking-recovery-2026-12-23/capture-index.json)에 보존한다. iPad·Duo 및 실제 Game Center 계정은 미검증이다.
 
 2026-12-23 [Life 고정 습관 수정 실제 화면](actual/life-habit-pins-2026-12-23/index.html)에서 L01 날짜 바로 아래에 실제 고정한 습관만 기존 기록 행으로 표시하는 배치를 확인했다. iPhone 6개, iPad 및 Duo 접힘·펼침 각 1개 UI 검사와 실제 PNG 25장을 보존했다. 고정 편집 저장·취소·해제·재실행 복원과 체크형·시간형·수치형 기록, Today 진입을 검증했다. Duo는 LCD/LCD-1 실행 전후 활성 패널을 확인했다. [검증 결과](actual/life-habit-pins-2026-12-23/verification.json)와 [승인 시안](../layout-map/life-habit-pins-redesign.html)을 참고한다.

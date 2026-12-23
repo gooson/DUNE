@@ -23,10 +23,19 @@ Today의 이번 주 운동 리그 카드를 눌러 Game Center에 연결하고 �
 | --- | --- | --- |
 | 주간 활동 | `dune.test.activity.weekly.v1` | `dune.activity.weekly.v1` |
 | 5K 타임 | `dune.test.run.5k.weekly.v1` | `dune.run.5k.weekly.v1` |
+| 누적 중량 (Iron Total) | `dune.test.strength.total.weekly.v1` | `dune.strength.total.weekly.v1` |
 | 대결 점수 | `dune.test.activity.weekly.challenge.score.v1` | `dune.activity.weekly.challenge.score.v1` |
 | 친구 대결 | `dune.test.activity.weekly.challenge.v1` | `dune.activity.weekly.challenge.v1` |
 
 사용자 승인에 따라 기존 테스트용 순위표를 모든 배포 채널 공통 프리시즌에 재사용한다. 정식 게시 설정을 활성화하고 테스트 설치별 분기를 제거했다. 프리시즌은 한국 시간 2026-12-22 03:01(UTC 12-21 18:01)부터 12-28 00:00(UTC 12-27 15:00)까지 140시간 59분이다. 정규 순위표는 12-28 00:00부터 168시간 단위로 매주 월요일 자정에 시작·종료되며, App Store Connect API로 여섯 순위표의 시작 시각·지속 기간·반복 규칙을 저장하고 재조회했다. 프리시즌 순위표를 앱에서는 지정된 최초 회차에만 사용하고, 다음 회차부터 정규 ID로 전환한다. 이전 회차 조회에는 해당 프리시즌 결과를 사용한다.
+
+### 누적 중량 출시 준비
+
+누적 중량 순위표 ID는 앱에 추가했다. App Store Connect에 순위표 구성과 제출을 검증하기 전에는 실제 Game Center 순위의 제공을 완료로 표시하지 않는다. 정규 순위표는 기존 리그와 같은 월요일 자정(한국 시간)부터 168시간 주기로 반복한다. 큰 점수가 먼저 오는 순서, Most Recent Score 방식, 정수 kg 표시와 범위 0–50,000,000으로 구성한다. 기존 공개 점수가 있는 회차에 모든 내역을 정정한 경우에는 0kg 정정을 허용하며 최초 빈 점수는 제출하지 않는다. 지정된 프리시즌 전체를 포함하는 회차를 등록할 수 없다면 앱은 해당 프리시즌의 외부 게시를 허용하지 않는다. 정규 첫 회차의 이전 결과가 아직 없는 상태도 검증한다.
+
+2026-12-23 App Store Connect의 Game Center 상세와 leaderboard V2 목록을 GET으로 조회했다. 기존 여섯 순위표는 확인했으나 누적 중량 프리시즌과 정규 ID는 등록되지 않았다. 새 순위표의 등록·현지화 및 심사 상태는 별도의 출시 작업이다. [Apple 순위표 구성 기준](https://developer.apple.com/help/app-store-connect/configure-game-center/manage-leaderboards/)
+
+표시명은 한국어 `누적 중량`, 영어 `Iron Total`, 일본어 `累計重量`이다. 실제 계정의 순위표 조회·점수 게시·하향 정정·0kg·다음 회차 전환을 출시 전 확인한다. 승인된 앱 화면의 [동작 시안](../design/layout-map/competition-iron-total-proposal.html)은 합성 기록을 사용한다. 공지에서는 Activity → 운동 리그 → 누적 중량으로 들어가 이번 주 점수 확인, 공개 참가 및 순위 확인을 설명한다.
 
 사용자가 명시적으로 참여하고 공개할 종목을 선택해야 제출하며, 기존 테스트 동의는 정식 공개 동의로 이전하지 않는다. App Store Connect의 1.3.0 초안에는 Game Center가 활성화되어 있고 App ID에도 `GAME_CENTER` capability가 등록되어 있다. 연결된 기존 1.3.0 (1) 빌드에서 App Store Connect가 서명 entitlement 누락을 보고했으므로 새 빌드가 필요해 프로젝트 빌드 번호는 1.3.0 (2)로 올렸다. [정규 순위표와 대결 설정](https://appstoreconnect.apple.com/apps/6759668686/distribution/gamecenter)
 
@@ -39,6 +48,8 @@ Today의 이번 주 운동 리그 카드를 눌러 Game Center에 연결하고 �
 운동 리그 참여는 선택 사항입니다. Game Center에 연결하고 공개할 종목을 선택한 경우 해당 종목의 계산한 점수 또는 달리기 경과 시간을 Game Center에 제출합니다. Game Center의 닉네임과 점수는 전체 Game Center 사용자에게 표시될 수 있습니다. 친구 순위 보기는 조회 범위만 바꿉니다. 친구 대결의 선택적 참여를 켜면 별도 Game Center 순위표에 주간 활동 점수를 제출합니다. 대결은 해당 회차의 최고 점수를 유지하므로 이후 기록이 정정되더라도 이미 반영된 최고 점수는 낮아지지 않을 수 있습니다.
 
 DUNE은 운동 기록의 출처와 시간, 거리를 기기에서 확인하여 경쟁 점수를 계산합니다. 경쟁 서비스에는 운동 세부 기록, 위치, 심박수, 심박 변이도, 수면 정보가 제공되지 않습니다. 참여한 iPhone에서 운동 리그의 공개 설정을 끄거나 연결을 해제하면 해당 iPhone의 이후 점수 제출을 중지합니다. 이미 Game Center에 제출한 점수는 회차나 Apple의 데이터 처리 방식에 따라 계속 표시될 수 있습니다. 공개 결과의 삭제와 관련된 문의 경로는 실서비스 검증 뒤 안내에 추가합니다.
+
+누적 중량은 동기화된 Watch 운동을 포함하여 기기에 저장된 DUNE의 직접 입력 중량과 실제 반복 횟수의 합계로 계산합니다. 공개 동의한 경우에 한해 정수 kg 합계만 Game Center에 제출하며 운동명, 각 세트의 중량·반복 횟수, 세트 ID, 개별 기록 시각은 기기에 남습니다. 기존 종목의 공개 동의가 누적 중량 공개에 자동으로 적용되지 않습니다.
 
 참고 [Apple Game Center 순위표 설정](https://developer.apple.com/help/app-store-connect/reference/game-center/leaderboards), [Game Center 공개 범위](https://support.apple.com/en-us/105022), [HealthKit 개인정보 보호](https://developer.apple.com/documentation/healthkit/protecting-user-privacy?changes=_3_6).
 

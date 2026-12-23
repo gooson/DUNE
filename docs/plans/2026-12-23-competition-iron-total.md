@@ -1,7 +1,7 @@
 ---
 topic: 운동 리그 누적 중량
 date: 2026-12-23
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - ../solutions/architecture/2026-12-21-game-center-competition-publication.md
@@ -47,3 +47,10 @@ related_solutions:
 ## Announcement
 
 공지 대상이다. 운동 리그 → 누적 중량에서 이번 주 중량 합계 확인, 공개 설정에서 참가, 순위 및 세트 근거 확인 경로의 실제 화면을 출시 자료에 반영한다.
+
+## Verification results
+
+- iOS 빌드 성공, 직접 영향 단위 테스트 76/76 통과. 단위 테스트의 실행 종료 코드는 0이었으나 실행 중 출시 문서가 수정되어 파이프라인 영수증은 실패로 기록되었다. XCTest 원본 결과와 코드 변경 범위를 확인했다.
+- 전용 iPhone 11/11, iPad 3/3, Duo 접힘 3/3, 펼침 3/3 UI 경로를 통과했다. iPhone 상세·동의·빈 상태의 접근성 식별자 실패를 수정하고 해당 3개만 재실행했다.
+- [실제 UI 53장 및 접근성 증거](../design/phone-design-map/actual/competition-iron-total-2026-12-23/index.html). DUNE의 테스트용 데이터로 확인했다. 최대 글자 크기, 누적 중량의 어두운 테마, 실물 기기와 실제 Game Center 게시 여부는 별도 검증이 필요하다.
+- [Game Center 출시 체크리스트](../releases/game-center-competition-release.md)에 미등록 순위표 두 개와 구성 조건을 기록했다.

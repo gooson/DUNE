@@ -1,0 +1,121 @@
+Optional(Attributes: Application, 0x1073f5f40, pid: 80991, label: '듄'
+Element subtree:
+ →Application, 0x1073f5f40, pid: 80991, label: '듄'
+    Window (Main), 0x1073f5b80, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x1073f75c0, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x1073f4a00, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x1073f7700, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x1073f4dc0, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x1073f6940, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x1073f5400, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x1073f7480, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x1073f6bc0, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x1073f5a40, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x1073f6f80, {{0.0, 0.0}, {440.0, 956.0}}
+                        Other, 0x1073f5900, {{0.0, 0.0}, {440.0, 956.0}}
+                          Other, 0x1073f5180, {{0.0, 0.0}, {440.0, 956.0}}
+                            NavigationBar, 0x1073f7200, {{0.0, 62.0}, {440.0, 106.0}}, identifier: '지난 회차 결과'
+                              Button, 0x1073f6580, {{20.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: '운동 리그'
+                              StaticText, 0x1073f7840, {{20.0, 119.7}, {191.0, 40.7}}, label: '지난 회차 결과'
+                            Other, 0x1073f5540, {{0.0, 0.0}, {440.0, 956.0}}
+                              Other, 0x1073f6a80, {{0.0, 0.0}, {440.0, 956.0}}
+                                Other, 0x1073f61c0, {{0.0, 0.0}, {440.0, 956.0}}
+                                  Other, 0x1073f7d40, {{0.0, 0.0}, {440.0, 956.0}}
+                                    Image, 0x1073f6080, {{-26.3, 0.0}, {492.7, 956.0}}
+                                    ScrollView, 0x1073f4640, {{0.0, 0.0}, {440.0, 956.0}}
+                                      Other, 0x1073f57c0, {{0.0, 0.0}, {440.0, 956.0}}
+                                        Other, 0x1073f7e80, {{0.0, 0.0}, {440.0, 156.0}}
+                                        Other, 0x1073f6d00, {{0.0, 823.0}, {440.0, 133.0}}
+                                      Other, 0x1073f70c0, {{0.0, 0.0}, {440.0, 956.0}}
+                                        Other, 0x1073f48c0, {{0.0, 823.0}, {440.0, 133.0}}
+                                      Other, 0x1073f6440, {{0.0, 168.0}, {440.0, 734.3}}
+                                        StaticText, 0x1073f6e40, {{16.0, 184.0}, {74.0, 24.0}}, label: '누적 중량'
+                                        StaticText, 0x1073f6800, {{16.0, 224.0}, {86.0, 15.7}}, label: '직접 입력한 세트'
+                                        Button, 0x1073f4280, {{16.0, 255.7}, {204.0, 44.0}}, identifier: 'competition-scope-world', label: '전 세계', Selected
+                                        Button, 0x1073f6300, {{220.0, 255.7}, {204.0, 44.0}}, identifier: 'competition-scope-friends', label: '친구'
+                                        StaticText, 0x1073f5680, {{17.7, 315.7}, {380.7, 15.7}}, label: '2026년 12월 14일 오전 12:00 – 2026년 12월 21일 오전 12:00'
+                                        Button, 0x1073f7340, {{16.0, 347.3}, {408.0, 60.0}}, identifier: 'competition-my-rank', label: '내 순위, 3위, 10,500 kg'
+                                          StaticText, 0x1073f7980, {{28.0, 360.3}, {34.0, 34.0}}, label: 'D'
+                                          StaticText, 0x1073f52c0, {{70.0, 357.2}, {48.3, 20.3}}, label: '내 순위'
+                                          StaticText, 0x1073f5e00, {{312.7, 367.2}, {82.3, 20.3}}, label: '10,500 kg'
+                                          StaticText, 0x10728f200, {{70.0, 379.5}, {22.3, 18.0}}, label: '3위'
+                                          Image, 0x10728f340, {{405.3, 372.3}, {6.0, 10.3}}, identifier: 'chevron.right', label: '앞으로'
+                                        Button, 0x10728cdc0, {{32.0, 498.3}, {122.7, 154.3}}, identifier: 'competition-rank-2', label: 'Sable, 13,860 kg, 2위'
+                                          StaticText, 0x10728f480, {{69.3, 498.3}, {48.0, 48.0}}, label: 'S'
+                                          StaticText, 0x10728f700, {{73.3, 554.3}, {40.0, 18.0}}, label: 'Sable'
+                                          StaticText, 0x10728f840, {{62.8, 580.3}, {61.0, 14.3}}, label: '13,860 kg'
+                                          StaticText, 0x10728c640, {{84.7, 610.8}, {17.3, 33.7}}, label: '2위'
+                                        Button, 0x10728f5c0, {{158.7, 439.3}, {122.7, 213.3}}, identifier: 'competition-rank-1', label: 'Nori, 14,600 kg, 1위'
+                                          Image, 0x10a9ec500, {{209.3, 440.7}, {21.3, 16.3}}, identifier: 'crown.fill', label: '채워진 왕관'
+                                          StaticText, 0x10a9ef840, {{189.0, 466.3}, {62.0, 62.0}}, label: 'N'
+                                          StaticText, 0x10a9ef480, {{205.0, 536.3}, {30.0, 18.0}}, label: 'Nori'
+                                          StaticText, 0x10a9ef0c0, {{189.5, 562.3}, {61.0, 14.3}}, label: '14,600 kg'
+                                          StaticText, 0x10a9ed400, {{213.0, 601.8}, {14.0, 33.7}}, label: '1위'
+                                        Button, 0x10a9ed900, {{285.3, 508.3}, {122.7, 144.3}}, identifier: 'competition-rank-3', label: 'DUNE, 10,500 kg, 3위'
+                                          StaticText, 0x10a9ee440, {{322.7, 508.3}, {48.0, 48.0}}, label: 'D'
+                                          StaticText, 0x10a9ecdc0, {{325.7, 564.3}, {42.0, 18.0}}, label: 'DUNE'
+                                          StaticText, 0x10a9ee6c0, {{316.2, 590.3}, {61.0, 14.3}}, label: '10,500 kg'
+                                          StaticText, 0x10a9efd40, {{337.7, 615.8}, {18.0, 33.7}}, label: '3위'
+                                        Button, 0x10a9ede00, {{16.0, 684.7}, {408.0, 60.0}}, identifier: 'competition-rank-4', label: 'Luna, 4위, 9,400 kg'
+                                          StaticText, 0x10a9ecf00, {{28.0, 697.7}, {34.0, 34.0}}, label: 'L'
+                                          StaticText, 0x10a9eef80, {{70.0, 694.5}, {39.0, 20.3}}, label: 'Luna'
+                                          StaticText, 0x10a9eda40, {{323.3, 704.5}, {71.7, 20.3}}, label: '9,400 kg'
+                                          StaticText, 0x10a9ec8c0, {{70.0, 716.8}, {22.3, 18.0}}, label: '4위'
+                                          Image, 0x10a9ee800, {{405.3, 709.7}, {6.0, 10.3}}, identifier: 'chevron.right', label: '앞으로'
+                                        Button, 0x10a9eea80, {{16.0, 745.0}, {408.0, 60.0}}, identifier: 'competition-rank-5', label: 'Echo, 5위, 8,600 kg'
+                                          StaticText, 0x10a9edb80, {{28.0, 758.0}, {34.0, 34.0}}, label: 'E'
+                                          StaticText, 0x10a9edf40, {{70.0, 754.8}, {39.3, 20.3}}, label: 'Echo'
+                                          StaticText, 0x10a9ee1c0, {{323.3, 764.8}, {71.7, 20.3}}, label: '8,600 kg'
+                                          StaticText, 0x10a9eee40, {{70.0, 777.2}, {22.3, 18.0}}, label: '5위'
+                                          Image, 0x10a9ec140, {{405.3, 770.0}, {6.0, 10.3}}, identifier: 'chevron.right', label: '앞으로'
+                                        StaticText, 0x10a9ef980, {{16.0, 821.0}, {223.7, 15.7}}, identifier: 'competition-ranking-updated', label: '2026년 12월 23일 오후 4:18 업데이트됨'
+                                        StaticText, 0x10a9eed00, {{16.0, 852.7}, {393.7, 33.7}}, label: '완료한 세트의 입력 중량(kg)과 실제 반복 횟수를 곱해 합산해요. 주간 합계는 1kg 단위로 반올림해요.'
+                                      Other, 0x10a9ed040, {{407.0, 116.0}, {30.0, 757.0}}, label: '수직 스크롤 막대, 2페이지', value: 0%
+                                        Other, 0x10a9efac0, {{434.0, 119.0}, {3.0, 728.7}}
+                                      Other, 0x10a9ec780, {{407.0, 116.0}, {30.0, 757.0}}, label: '수직 스크롤 막대, 2페이지', value: 0%
+                                        Other, 0x10a9ed2c0, {{434.0, 119.0}, {3.0, 728.7}}
+                            Toolbar, 0x10a9ee300, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'Toolbar', label: '도구 막대'
+                              Other, 0x10a9efe80, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x10a9ecc80, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x10a9edcc0, {{0.0, 873.0}, {440.0, 83.0}}
+                    Other, 0x10a9eca00, {{0.0, 0.0}, {440.0, 956.0}}
+                      TabBar, 0x10a9ed7c0, {{0.0, 873.0}, {440.0, 83.0}}, label: '탭 막대'
+                        Other, 0x10a9ef700, {{21.0, 873.0}, {398.0, 62.0}}
+                          Other, 0x10a9ef200, {{21.0, 873.0}, {104.5, 54.0}}
+                          Other, 0x10a9ee080, {{21.0, 873.0}, {398.0, 62.0}}
+                            Button, 0x10a9ee580, {{25.0, 877.0}, {104.5, 54.0}}, label: 'Today'
+                              Image, 0x10a9ed540, {{64.7, 880.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: '채워진 텍스트 클립보드에 있는 하트'
+                            Button, 0x10a9ed180, {{120.2, 877.0}, {104.5, 54.0}}, label: 'Activity', Selected
+                              Image, 0x10a9ed680, {{160.8, 881.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: '불꽃'
+                            Button, 0x10a9ef5c0, {{215.3, 877.0}, {104.5, 54.0}}, label: 'Wellness'
+                              Image, 0x10a9ec000, {{253.3, 884.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: '나뭇잎'
+                            Button, 0x10a9eebc0, {{310.5, 877.0}, {104.5, 54.0}}, label: 'Life'
+                              Image, 0x10a9ec640, {{346.8, 883.3}, {32.0, 27.3}}, identifier: 'checklist', label: '체크 표시가 있는 체크리스트'
+                          Other, 0x10a9ec3c0, {{21.0, 873.0}, {398.0, 62.0}}
+                          Other, 0x10a9ef340, {{120.2, 877.0}, {104.5, 54.0}}
+                            Other, 0x10a9ee940, {{120.2, 877.0}, {104.3, 54.0}}
+                              Other, 0x10a9ec280, {{120.2, 877.0}, {104.3, 54.0}}
+                              Other, 0x10bcf4000, {{120.2, 877.0}, {104.3, 54.0}}
+                                Other, 0x10bcf4140, {{120.2, 877.0}, {104.3, 54.0}}
+                                  Other, 0x10bcf4280, {{120.2, 877.0}, {104.3, 54.0}}
+                                    Other, 0x10bcf43c0, {{120.2, 877.0}, {104.3, 54.0}}
+                                  Other, 0x10bcf4500, {{120.2, 877.0}, {104.3, 54.0}}
+                                Other, 0x10bcf4640, {{120.2, 877.0}, {104.3, 54.0}}
+                    Other, 0x10bcf4780, {{0.0, 873.0}, {440.0, 83.0}}
+                      Other, 0x10bcf48c0, {{0.0, 873.0}, {440.0, 83.0}}
+                        Other, 0x10bcf4a00, {{0.0, 873.0}, {440.0, 83.0}}
+                          Other, 0x10bcf4b40, {{0.0, 873.0}, {440.0, 83.0}}
+                            Other, 0x10bcf4c80, {{0.0, 873.0}, {440.0, 83.0}}
+                              Other, 0x10bcf4dc0, {{0.0, 873.0}, {440.0, 83.0}}
+                          Other, 0x10bcf4f00, {{0.0, 873.0}, {440.0, 83.0}}
+                            Other, 0x10bcf5040, {{0.0, 873.0}, {440.0, 83.0}}
+              Other, 0x10bcf5180, {{0.0, 62.0}, {440.0, 860.0}}
+              Other, 0x10bcf52c0, {{220.0, 492.0}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x1073f5f40, pid: 80991, label: '듄'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10bcf5400, pid: 80991, label: '듄'
+  }
+)

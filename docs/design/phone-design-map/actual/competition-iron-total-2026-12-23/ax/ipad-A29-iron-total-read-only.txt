@@ -1,0 +1,63 @@
+Optional(Attributes: Application, 0x106fce800, pid: 84278, label: '듄'
+Element subtree:
+ →Application, 0x106fce800, pid: 84278, label: '듄'
+    Window (Main), 0x106fcf480, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x106fcf700, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x106fcdb80, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x106fcde00, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x106fcfc00, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x106fcf5c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x106fcf200, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x106fcdcc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x106fce940, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x106fce300, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x106fcee40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        Other, 0x106fcebc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                          Other, 0x106fce6c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                            NavigationBar, 0x106fcea80, {{0.0, 96.0}, {1032.0, 160.0}}, identifier: '공개 설정'
+                              Button, 0x106fcd900, {{10.0, 96.0}, {44.0, 44.0}}, identifier: 'BackButton', label: '운동 리그'
+                              StaticText, 0x106fcca00, {{20.0, 207.5}, {125.0, 41.0}}, label: '공개 설정'
+                            Other, 0x106fcf980, {{0.0, 0.0}, {1032.0, 1376.0}}
+                              Other, 0x106fcd680, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                Other, 0x106fcfac0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                  Other, 0x106fcfd40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                    Image, 0x106fcc500, {{0.0, -108.0}, {1032.0, 1484.0}}
+                                    ScrollView, 0x106fcf0c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                      Other, 0x106fcf340, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                        Other, 0x106fccc80, {{0.0, 0.0}, {1032.0, 244.0}}
+                                      Other, 0x106fcda40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                      Other, 0x106fccb40, {{0.0, 256.0}, {1032.0, 256.5}}
+                                        StaticText, 0x106fcd400, {{260.0, 313.5}, {104.5, 20.5}}, label: 'Game Center'
+                                        StaticText, 0x106fcd040, {{260.0, 338.0}, {46.0, 20.5}}, label: 'DUNE'
+                                        StaticText, 0x106fce080, {{152.0, 416.0}, {550.5, 20.5}}, label: '여기에서 순위를 볼 수 있어요. 종목 선택과 점수 공개는 iPhone에서 설정해 주세요.'
+                                        Button, 0x106fce440, {{152.0, 452.5}, {728.0, 44.0}}, identifier: 'competition-disconnect', label: 'Game Center 연결 해제'
+                                      Other, 0x106fcf840, {{999.0, 204.0}, {30.0, 1140.0}}, label: '수직 스크롤 막대, 1페이지', value: 0%
+                                        Other, 0x106fcd7c0, {{1026.0, 1050.5}, {3.0, 295.0}}
+                                      Other, 0x106fce580, {{999.0, 204.0}, {30.0, 1140.0}}, label: '수직 스크롤 막대, 1페이지', value: 0%
+                                        Other, 0x106fcd540, {{1026.0, 1050.5}, {3.0, 295.0}}
+                            Toolbar, 0x106fce1c0, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'Toolbar', label: '도구 막대'
+                              Other, 0x106fcef80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x106fced00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x106e9f5c0, {{0.0, 32.0}, {1032.0, 44.0}}
+                    Button, 0x106e9f980, {{321.5, 36.0}, {56.0, 36.0}}, identifier: 'ToggleSideBar', label: '사이드바 토글'
+                    Button, 0x106e9f200, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today'
+                      Button, 0x106e9f0c0, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today'
+                    Button, 0x106e9f480, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                      Button, 0x106e9c8c0, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                    Button, 0x106e9f700, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                      Button, 0x106e9f840, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                    Button, 0x106e9d040, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+                      Button, 0x106e9ef80, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+              Other, 0x106e9fac0, {{0.0, 32.0}, {1032.0, 1324.0}}
+              Other, 0x10a6021c0, {{516.0, 694.0}, {0.0, 0.0}}
+    Window, 0x10a603200, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10a600280, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10a601e00, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x106fce800, pid: 84278, label: '듄'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10a600640, pid: 84278, label: '듄'
+  }
+)
