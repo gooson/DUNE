@@ -71,3 +71,9 @@ related_brainstorms: []
 ## Confidence Assessment
 
 High. 기존 공통 중복/디자인 패턴을 사용하며 4개 기기/자세의 실제 앱 화면과 선택 검사 결과를 보존한다. HealthKit 권한·실계정 데이터 대신 합성 기록을 사용했다.
+
+## Review and Resolve
+
+5개 리뷰 관점과 품질 검토에서 전체 기록 분류 성능, 시간 중복 후보 스캔, 초기 기록 수명, 세트 거리·시간, legacy 종목 판독, 정확 연결된 로컬 측정값 보완을 수정했다. 타임 버킷은 120초 미만의 기존 조건을 보존한다. 합성 오류·재시도 계약 결과 4건·26km를 독립 검사했다.
+
+최종 코드 28da9656의 관련 단위 검사 31개 및 iPhone 선택 UI 4개 통과. 기존 21장과 리뷰 보완 후 새 iPhone PNG 8장의 출처는 `docs/design/phone-design-map/actual/running-history-2026-12-23/capture-index.json`에 보존된다. 리뷰 보완 후 다른 기기에서 별도 재실행은 하지 않았다.

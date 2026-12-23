@@ -132,7 +132,7 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
-2026-12-23 [달리기 전체 이력과 운동 상세 하단 여백 실제 화면](actual/running-history-2026-12-23/index.html)에 W26·W27·W28의 원본 PNG 21장을 등록했다. Apple 건강 및 DUNE 합성 기록의 90일 이상 이력, 연결 중복, 누적 거리·세션 수, 개별 상세 진입과 Activity 탭 하단 간격을 iPhone 3개, iPad 2개, Duo 접힘·펼침 각각 2개 선택 UI에서 확인했다. Duo 활성 LCD·LCD-1 전후 판독과 초기 검사 보완은 [캡처 출처](actual/running-history-2026-12-23/capture-index.json)에 보존했다. 실계정·물리 기기는 미검증이다.
+2026-12-23 [달리기 전체 이력과 운동 상세 하단 여백 실제 화면](actual/running-history-2026-12-23/index.html)에 W26·W27·W28의 원본 PNG 29장을 등록했다. 최초 선택 UI는 iPhone 3개, iPad 2개, Duo 접힘·펼침 각각 2개가 통과했다. 리뷰 보완 후 중복 검사·종목 판정 단위 검사 31개와 최종 iPhone UI 4개가 통과했으며, 성공한 조회 결과·세트 거리·누락된 건강 앱 거리·재시도와 탭 바 하단 간격을 확인한 새 원본 8장을 보존했다. 이전 iPad·Duo 레이아웃 캡처와 활성 LCD·LCD-1 판독, 최종 iPhone의 소스 해시와 receipt는 [캡처 출처](actual/running-history-2026-12-23/capture-index.json)에 기록한다. 실계정·물리 기기 및 리뷰 보완 후 iPad·Duo 재실행은 미검증이다.
 
 2026-12-23 [운동 리그 순위표 복구 실제 화면](actual/competition-ranking-recovery-2026-12-23/index.html)에서 A26 전 세계 5K 순위, 친구 조회 오류 및 친구 다크 모드 순위를 iPhone 17(iOS 27.3)에서 검증했다. 관련 UI 2개 통과와 원본 화면 3장·AX를 [촬영 출처](actual/competition-ranking-recovery-2026-12-23/capture-index.json)에 보존한다. iPad·Duo 및 실제 Game Center 계정은 미검증이다.
 
