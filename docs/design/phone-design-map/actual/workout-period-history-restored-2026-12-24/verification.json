@@ -1,0 +1,57 @@
+{
+  "fixture": "synthetic",
+  "device": "iPhone 18 Pro (iOS 27.3)",
+  "device_id": "F71094EC-B215-4BAC-A4D8-6B259FA281A5",
+  "unit": {
+    "selector": "DUNETests/PeriodShareTests",
+    "source_revision": "5fbd320664d21bb25907d6e0158b0f73746d3010",
+    "passed": 14,
+    "failed": 0
+  },
+  "ui": [
+    {
+      "selector": "testActivityAllWorkoutsShowsPeriodHistory",
+      "source_revision": "44698a18dc7e86560d65181be0b425b241739da5",
+      "result": "passed",
+      "duration_seconds": 109.235,
+      "coverage": [
+        "D/W/M/6M/Y",
+        "previous/next",
+        "metric picker",
+        "A default, B, A, close, selected period preserved"
+      ]
+    },
+    {
+      "selector": "testActivityManualWorkoutShowsPeriodHistory",
+      "source_revision": "44698a18dc7e86560d65181be0b425b241739da5",
+      "result": "passed",
+      "duration_seconds": 73.364,
+      "coverage": [
+        "D/W/M",
+        "A default, B, A, close, selected period preserved"
+      ]
+    },
+    {
+      "selector": "testActivityHealthKitWorkoutShowsPeriodHistory",
+      "source_revision": "5fbd320664d21bb25907d6e0158b0f73746d3010",
+      "result": "passed",
+      "duration_seconds": 74.391,
+      "coverage": [
+        "D/W/M",
+        "A default, B, A, close, selected period preserved"
+      ]
+    }
+  ],
+  "review": {
+    "source_revision": "5fbd320664d21bb25907d6e0158b0f73746d3010",
+    "resolved_p2": 3,
+    "open_p1_p2": 0
+  },
+  "earlier_attempts": "Two direct row fixture lookup failures were corrected with matched list/query fixture; a pre-execution repository lock wait timed out. The three successful selectors above use the owned simulator, including final worktree-scoped execution. The review-only data identity fix was retested in the 14 unit tests and imported workout UI. The two earlier UI successes retain their source revisions.",
+  "unverified": [
+    "iPad",
+    "iPhone Duo folded/unfolded",
+    "physical devices and real HealthKit records",
+    "full UI inventory"
+  ]
+}

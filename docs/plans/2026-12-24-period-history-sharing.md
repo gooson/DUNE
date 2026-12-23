@@ -21,6 +21,7 @@ The approved [Astra proposal](../design/layout-map/period-share.html) adds a car
 | Shared health metric history | `MetricDetailView`, `MetricDetailViewModel` | Actual chart variant, visible data window, summary and trend mode, all health/exercise categories |
 | Score history | Condition, cumulative stress, training readiness, wellness score detail | Same visible window, score summary and trend where available |
 | Workout history detail | WeeklyStats, TrainingVolume, ExerciseType, PersonalRecords | Capture selected period/metric/chart, source-calculated facts |
+| Individual workout detail (follow-up) | ExerciseSessionDetailView, HealthKitWorkoutDetailView, WorkoutPeriodHistoryCard | Restore the period history directly inside the selected workout, using equivalent activity or exact exercise identity and the same A/B share action |
 | Other period-based record details | BodyHistoryMetricDetailView, Life intake detail, habit completion, nutrition detail | Use the corresponding selected dates and displayed series; only visible data and relevant summaries |
 | Documentation/tests | String catalog, targeted tests, design map and solution | Locale, fixed image size, selected render, capture from production paths |
 
@@ -51,3 +52,7 @@ A reusable value model and shared poster/preview are preferred to screenshots or
 ## Verification outcome
 
 Final targeted iOS unit tests: 84 passed in six suites. Native UI: 20 distinct iPhone paths, two iPad paths, and one representative path on each Duo pose passed. See [actual captures and test provenance](../design/phone-design-map/actual/period-history-share-2026-12-24/index.html) and the [solution record](../solutions/architecture/2026-12-24-period-history-sharing.md).
+
+## Activity individual workout follow-up
+
+The initial Activity entry was missed in the shared-history work. W27/W28 now include the common history card with all five period choices and the approved A/B sharing. The follow-up unit tests cover calendar windows, exercise identity, current-date clamping, HealthKit link/archive deduplication, and deletion tombstones. The three iPhone Activity entry routes passed their native UI selectors. The follow-up capture provenance and device limitations are recorded in [verification](../design/phone-design-map/actual/workout-period-history-restored-2026-12-24/verification.json).

@@ -7,6 +7,8 @@ category: plan
 status: in-progress
 ---
 
+2026-12-24 [Activity 운동 상세 기간 기록 복구 실제 화면](actual/workout-period-history-restored-2026-12-24/index.html)을 등록했다. 전체 운동 상세, 최근 수동 운동, 최근 Apple Health 운동의 일·주·월 기록과 A/B 공유를 iPhone 18 Pro에서 확인한 합성 기록 PNG 15장과 AX 첨부다. 전체 운동의 6개월·년과 날짜 탐색도 통과했다. [검증 출처](actual/workout-period-history-restored-2026-12-24/verification.json)에 실제 소스 리비전과 범위를 보존했다.
+
 2026-12-24 [기간별 기록 공유 실제 화면](actual/period-history-share-2026-12-24/index.html)을 등록했다. 현재 선택한 기록 구간을 A 기록 전체와 B 그래프 중심으로 공유하며, iPhone 18 Pro의 20개 고유 UI 경로, iPad Pro 13형의 대표 2개, Duo 접힘·펼침의 대표 1개씩이 통과했다. 총 55장 합성 기록 PNG와 접근성 첨부를 보존했으며 Duo LCD·LCD-1 활성 상태를 실행 전후 읽어 확인했다. [검증 출처](actual/period-history-share-2026-12-24/verification.json)에서 재검사와 미검증 범위를 확인할 수 있다.
 
 2026-12-23 [식사 기록·영양·혈당 실제 화면](actual/meal-nutrition-2026-12-23/index.html)을 등록했다. Life 식사 기록과 Wellness 영양, 음식 검색·분량, 촬영 검토, 식품 DB 및 Health 연동의 합성 기록을 대상으로 한다. 캡처별 화면 ID, 기기, XCTest 결과, 소스 커밋, PNG 해시와 접근성 첨부는 [캡처 인덱스](actual/meal-nutrition-2026-12-23/capture-index.json)에 기록한다. 미촬영 화면은 갤러리에 표시한다. iPhone 17 전체 기능 경로 22개, iPad Pro 13형 대표 2개, Duo 접힘·펼침 대표 각 1개가 통과했다. 모든 기기는 iOS/iPadOS 27.3이다. PNG 106장(통과 테스트 98장, 실패 실행의 부분 증거 8장)과 AX 106장을 보존했다. [기기별 캡처 범위 및 Duo 활성 디스플레이 읽기](actual/meal-nutrition-2026-12-23/device-coverage.json)에서 아직 촬영하지 않은 세부 상태도 확인할 수 있다.
