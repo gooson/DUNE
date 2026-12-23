@@ -1,0 +1,75 @@
+{
+  "active": [
+    "LCD-1"
+  ],
+  "displays": [
+    {
+      "active": false,
+      "backlightState": "off",
+      "bounds": [
+        [
+          0,
+          0
+        ],
+        [
+          1398,
+          2034
+        ]
+      ],
+      "chromeIdentifier": "com.apple.dt.devicekit.chrome.phone15",
+      "currentOrientation": "rot0",
+      "displayId": 1,
+      "framebufferMaskIdentifier": "1C896A2B-F0D7-405C-8D0F-66E4B80AD044",
+      "name": "LCD",
+      "nativeOrientation": "rot0",
+      "nativeSize": [
+        1398,
+        2034
+      ],
+      "physicalSize": [
+        3.039130449295044,
+        4.421739101409912
+      ],
+      "pointScale": 3,
+      "primary": true,
+      "type": {
+        "integrated": {}
+      },
+      "uniqueId": "30896FC9-F0F6-4E5E-80EC-6AC20D93CEAF"
+    },
+    {
+      "active": true,
+      "backlightState": "activeOn",
+      "bounds": [
+        [
+          0,
+          0
+        ],
+        [
+          2007,
+          2853
+        ]
+      ],
+      "chromeIdentifier": "com.apple.dt.devicekit.chrome.phone14",
+      "currentOrientation": "rot90",
+      "displayId": 3,
+      "framebufferMaskIdentifier": "BF0DC480-5EE2-4EC1-B02B-C75E94759832",
+      "name": "LCD-1",
+      "nativeOrientation": "rot0",
+      "nativeSize": [
+        2007,
+        2853
+      ],
+      "physicalSize": [
+        4.363043308258057,
+        6.202173709869385
+      ],
+      "pointScale": 3,
+      "primary": false,
+      "type": {
+        "integrated": {}
+      },
+      "uniqueId": "14BA4B2F-A57D-4870-ADA3-CEED0D7D8780"
+    }
+  ]
+}

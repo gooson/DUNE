@@ -7,7 +7,7 @@ status: in-progress
 
 # DUNE 테마 맵
 
-2026-12-24 [시작 화면 배경 비교](themes/launch-brand-background.html)는 12개 테마의 기존 시작 전환과 공통 딥 차콜(#111217) 배경을 기존 앱 로고 자산으로 비교한다. 공통 배경은 시스템 시작 화면, SwiftUI 스플래시와 설정 미리보기에 적용한다.
+2026-12-24 [시작 화면 배경 비교](themes/launch-brand-background.html)는 12개 테마의 기존 시작 전환과 공통 딥 차콜(#111217) 배경을 기존 앱 로고 자산으로 비교한다. 공통 배경은 시스템 시작 화면, SwiftUI 스플래시와 설정 미리보기에 적용한다. [T01·S08 실제 화면과 기기별 검증](../phone-design-map/actual/splash-continuity-2026-12-24/index.html)을 함께 보존한다.
 
 2026-12-18 [오늘 인사이트와 하루 타임라인 실제 화면](../phone-design-map/actual/today-visual-insight-timeline-2026-12-18/index.html)을 연결했다. 테마 방향 시안과 앱 캡처는 각각의 출처를 따른다.
 
