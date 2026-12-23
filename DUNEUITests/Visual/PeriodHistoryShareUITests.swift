@@ -190,6 +190,69 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
         checkSurfaceShare(title: "Daily Breakdown", summary: "Total", expectedDetails: endpoints)
     }
 
+    private func openTrainingVolume(usesRPEFixture: Bool = false) {
+        launchSurface(tab: "train", arguments: usesRPEFixture ? ["--ui-period-share-rpe-fixture"] : [],
+                      scenario: .activityExerciseSeeded)
+        navigateToActivity()
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.activitySectionVolume, maxSwipes: 12))
+        element(AXID.activitySectionVolume).auditTap()
+        XCTAssertTrue(element(AXID.activityTrainingVolumeDetailScreen).waitForExistence(timeout: 15))
+    }
+
+    func testTrainingVolumeSharesStackedDuration() {
+        openTrainingVolume()
+        checkSurfaceShare(title: "Training Volume", summary: "Daily Duration")
+    }
+
+    func testTrainingLoadSharesSelectedPeriod() {
+        openTrainingVolume()
+        let buttons = app.buttons.matching(identifier: "period-share-button")
+        XCTAssertTrue(buttons.element(boundBy: 1).waitForExistence(timeout: 15))
+        checkSurfaceShare(title: "Training Load", summary: "Daily totals", shareButton: buttons.element(boundBy: 1))
+    }
+
+    func testRPETrendSharesRecordedValues() {
+        openTrainingVolume(usesRPEFixture: true)
+        let buttons = app.buttons.matching(identifier: "period-share-button")
+        XCTAssertTrue(buttons.element(boundBy: 2).waitForExistence(timeout: 15))
+        checkSurfaceShare(title: "RPE Trend", summary: "Average on recorded days", shareButton: buttons.element(boundBy: 2))
+    }
+
+    func testExerciseTypeSharesSelectedDuration() {
+        openTrainingVolume()
+        let row = AXID.activityTrainingVolumeRow("manual-strength")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(row, maxSwipes: 12))
+        element(row).auditTap()
+        XCTAssertTrue(element(AXID.activityExerciseTypeDetailScreen).waitForExistence(timeout: 15))
+        checkSurfaceShare(title: "strength", summary: "Sessions")
+    }
+
+    func testMuscleVolumeSharesSelectedMuscle() {
+        launchSurface(tab: "train", arguments: ["--ui-a03-volume-evidence"], scenario: .fatigueRegression)
+        navigateToActivity()
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.activityMuscleMapDetailLink, maxSwipes: 12))
+        element(AXID.activityMuscleMapDetailLink).auditTap()
+        XCTAssertTrue(element(AXID.activityMuscleMapDetailScreen).waitForExistence(timeout: 15))
+        XCTAssertTrue(element("a03-recorded-volume").waitForExistence(timeout: 10))
+        let month = Date().formatted(.dateTime.month(.abbreviated).locale(Locale(identifier: "en_US")))
+        checkSurfaceShare(title: "Recorded Training Volume", range: month, summary: "Sets",
+                          expectedDetails: ["2,320", "Quads"])
+    }
+
+    func testHabitCompletionSharesMonthlyHistory() {
+        launchSurface(tab: "life", arguments: ["--ui-habit-comparison-fixture"])
+        navigateToLife()
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("habit-heatmap", maxSwipes: 12))
+        element("habit-heatmap").auditTap()
+        XCTAssertTrue(app.navigationBars["Activity Detail"].waitForExistence(timeout: 10))
+        let month = app.buttons["Monthly"].firstMatch
+        for _ in 0..<12 where !month.isHittable { app.swipeUp() }
+        XCTAssertTrue(month.exists && month.isHittable)
+        month.auditTap()
+        XCTAssertTrue(month.isSelected)
+        checkSurfaceShare(title: "Completion Rate", summary: "Monthly", expectedDetails: ["Latest", "Avg"])
+    }
+
     func testWellnessScoreSharesVisiblePeriod() {
         launchSurface(tab: "wellness")
         navigateToWellness()
