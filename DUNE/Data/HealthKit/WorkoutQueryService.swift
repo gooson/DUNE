@@ -110,8 +110,14 @@ struct WorkoutQueryService: WorkoutQuerying, Sendable {
     func fetchRunningWorkouts() async throws -> [WorkoutSummary] {
         let end = Date().addingTimeInterval(1)
         if let mockData = SimulatorAdvancedMockDataProvider.current() {
-            return mockData.workoutSummaries(start: .distantPast, end: end)
+            let workouts = mockData.workoutSummaries(start: .distantPast, end: end)
                 .filter { $0.activityType == .running }
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("--ui-running-history-edge-fixture") {
+                return try await RunningHistoryQueryFixture.shared.fetch(workouts)
+            }
+            #endif
+            return workouts
         }
         guard manager.isAvailable else {
             return try await macWorkoutHistory(start: .distantPast, end: end)
@@ -458,3 +464,24 @@ private extension HKUnit {
         .meter().unitDivided(by: .second())
     }
 }
+
+#if DEBUG
+/// First fetch fails; the retry simulates a removed workout and a missing HealthKit distance.
+private actor RunningHistoryQueryFixture {
+    static let shared = RunningHistoryQueryFixture()
+    private var hasFailed = false
+
+    func fetch(_ workouts: [WorkoutSummary]) throws -> [WorkoutSummary] {
+        if !hasFailed {
+            hasFailed = true
+            throw HealthKitError.notAvailable
+        }
+        return workouts.filter { $0.id != "mock-workout-running-tempo" }.map { workout in
+            guard workout.id == "mock-workout-running-older" else { return workout }
+            return WorkoutSummary(id: workout.id, type: workout.type, activityType: .running,
+                                  duration: workout.duration, calories: workout.calories, distance: nil,
+                                  date: workout.date, isFromThisApp: workout.isFromThisApp)
+        }
+    }
+}
+#endif

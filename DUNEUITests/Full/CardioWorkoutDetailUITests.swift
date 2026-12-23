@@ -59,6 +59,39 @@ final class CardioWorkoutDetailUITests: ActivityExerciseSeededUITestBaseCase {
         XCTAssertFalse(item("healthkit-workout-view-history").exists)
     }
 
+    func testRunningHistoryRetryUsesAuthoritativeResultsAndLocalMetrics() throws {
+        var configuration = launchConfiguration
+        configuration.additionalArguments += ["--ui-running-history-fixture", "--ui-running-history-edge-fixture"]
+        launchApp(with: configuration)
+        try waitForInitialScreenReady()
+        try openWorkout(tempoRun)
+        let link = app.buttons["healthkit-workout-view-history"].firstMatch
+        try reveal(link, in: detailScroll, maxSwipes: 16)
+        link.auditTap()
+
+        let history = app.scrollViews["running-history-screen"].firstMatch
+        XCTAssertTrue(history.waitForExistence(timeout: 10))
+        let retry = app.buttons["running-history-retry"].firstMatch
+        XCTAssertTrue(retry.waitForExistence(timeout: 10))
+        XCTAssertFalse(item("running-history-total-distance").exists)
+        addScreenshotAttachment(named: "W26-running-history-retry")
+        retry.auditTap()
+        let total = item("running-history-total-distance")
+        XCTAssertTrue(total.waitForExistence(timeout: 10))
+        XCTAssertTrue(total.label.contains("26.00"), total.label)
+        XCTAssertTrue(item("running-history-session-count").label.contains("4"))
+        XCTAssertFalse(item("running-history-row-\(tempoRun)").exists)
+        let interval = app.buttons["running-history-row-A2700000-0000-4000-8000-000000000003"].firstMatch
+        try reveal(interval, in: history, maxSwipes: 8)
+        XCTAssertTrue(interval.label.contains("5.00"), interval.label)
+        XCTAssertTrue(interval.label.contains("5:00"), interval.label)
+        let older = app.buttons["running-history-row-mock-workout-running-older"].firstMatch
+        try reveal(older, in: history, maxSwipes: 8)
+        XCTAssertTrue(older.label.contains("8.00"), older.label)
+        XCTAssertTrue(older.label.contains("5:00"), older.label)
+        addScreenshotAttachment(named: "W26-running-history-retry-recovered")
+    }
+
     func testLocalRunningHistoryLinkWithoutDefinitionID() throws {
         var configuration = launchConfiguration
         configuration.additionalArguments.append("--ui-running-history-fixture")
@@ -67,6 +100,9 @@ final class CardioWorkoutDetailUITests: ActivityExerciseSeededUITestBaseCase {
         try openWorkout("A2700000-0000-4000-8000-000000000001", detail: "exercise-session-detail-scroll")
         let link = app.buttons[AXID.exerciseSessionViewHistory].firstMatch
         try reveal(link, in: detailScroll, maxSwipes: 16)
+        detailScroll.swipeUp(velocity: .slow)
+        XCTAssertTrue(link.isHittable)
+        XCTAssertGreaterThanOrEqual(detailScroll.frame.maxY - link.frame.maxY, 20)
         addScreenshotAttachment(named: "W27-local-running-history-link")
         link.auditTap()
         XCTAssertTrue(item("running-history-screen").waitForExistence(timeout: 10))
