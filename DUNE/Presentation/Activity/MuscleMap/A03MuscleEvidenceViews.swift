@@ -138,7 +138,8 @@ struct A03RecordedVolumeCard: View {
     private var unit: WeightUnit { WeightUnit(rawValue: weightUnitRaw) ?? .kg }
 
     var body: some View {
-        let summary = evidence.summary(for: muscle, days: days, referenceDate: .now, calendar: calendar)
+        let referenceDate = Date.now
+        let summary = evidence.summary(for: muscle, days: days, referenceDate: referenceDate, calendar: calendar)
         StandardCard(padding: DS.Spacing.md) {
             VStack(alignment: .leading, spacing: DS.Spacing.md) {
                 ViewThatFits(in: .horizontal) {
@@ -155,6 +156,7 @@ struct A03RecordedVolumeCard: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 totals(summary)
+                PeriodShareFooter(snapshot: shareSnapshot(summary), tint: theme.accentColor)
                 if !summary.records.isEmpty {
                     Divider().accessibilityHidden(true)
                     workoutSummary(summary)
@@ -186,6 +188,53 @@ struct A03RecordedVolumeCard: View {
         .accessibilityIdentifier("a03-recorded-volume")
         .onChange(of: days) { resetDisclosures() }
         .onChange(of: muscle) { resetDisclosures() }
+    }
+
+    private func shareSnapshot(_ summary: MuscleMapEvidence.Summary) -> PeriodShareSnapshot? {
+        let weighted = summary.volumeKg > 0
+        guard summary.completedSetCount > 0, weighted || summary.reps > 0,
+              let start = summary.daily.first?.date, let last = summary.daily.last?.date,
+              let end = calendar.date(byAdding: .day, value: 1, to: last) else { return nil }
+        let missingOriginal = summary.records.contains { !$0.hasOriginalSets }
+        let knownDays = Set(summary.records.filter { $0.hasOriginalSets }.map { calendar.startOfDay(for: $0.date) })
+        let visibleDays = summary.daily.filter { day in
+            day.volumeKg > 0 || day.reps > 0 || knownDays.contains(day.date) ||
+                (summary.availability == .available && !missingOriginal)
+        }
+        let label = weighted ? String(localized: "Volume") : String(localized: "Reps")
+        let value = weighted ? unit.fromKg(summary.volumeKg) : Double(summary.reps)
+        let points = visibleDays.map { ChartDataPoint(date: $0.date, value: weighted ? unit.fromKg($0.volumeKg) : Double($0.reps)) }
+        let previousChange: String?
+        if summary.availability == .available, !missingOriginal,
+           let previousEnd = calendar.date(byAdding: .day, value: -1, to: start),
+           let previousStart = calendar.date(byAdding: .day, value: -days, to: start),
+           let coverageStart = evidence.authorizedCoverageStart, coverageStart <= previousStart {
+            let previous = evidence.summary(for: muscle, days: days, referenceDate: start.addingTimeInterval(-0.001), calendar: calendar)
+            if previous.daily.last?.date == previousEnd && !previous.records.contains(where: { !$0.hasOriginalSets }) {
+                previousChange = ActivityDailyHistoryShare.changeLabel(
+                    current: value, previous: weighted ? unit.fromKg(previous.volumeKg) : Double(previous.reps)
+                )
+            } else {
+                previousChange = nil
+            }
+        } else {
+            previousChange = nil
+        }
+        let facts = [
+            HeroShareSnapshot.Fact(title: String(localized: "Sets"), value: summary.completedSetCount.formattedWithSeparator),
+            HeroShareSnapshot.Fact(title: String(localized: "Reps"), value: summary.reps.formattedWithSeparator),
+            HeroShareSnapshot.Fact(title: String(localized: "Workout Records"), value: summary.records.count.formattedWithSeparator)
+        ]
+        let notice = summary.availability != .available ? String(localized: "Some workout records could not be read.") :
+            (missingOriginal ? String(localized: "Some workouts have no original sets.") : nil)
+        return PeriodShareSnapshot(
+            title: String(localized: "Recorded Training Volume") + " · " + muscle.displayName,
+            rangeLabel: (start..<last).formatted(.interval.month().day()), basis: label,
+            primaryLabel: String(localized: "Total"), primaryValue: value.formattedWithSeparator(),
+            unit: weighted ? unit.displayName : "", start: start, end: end,
+            series: [.init(label: label, kind: .bar, points: points)], facts: facts,
+            comparison: previousChange, notice: notice, preset: .train
+        )
     }
 
     private var heading: some View {

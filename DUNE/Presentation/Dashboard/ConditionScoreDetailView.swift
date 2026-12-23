@@ -142,6 +142,15 @@ struct ConditionScoreDetailView: View {
                     Divider()
                     visibleSummary(summary)
                 }
+                if !viewModel.isLoading {
+                    PeriodShareFooter(snapshot: .scoreHistory(title: String(localized: "Condition"), preset: .today,
+                                                              rangeLabel: viewModel.visibleRangeLabel,
+                                                              start: viewModel.scrollPosition,
+                                                              duration: viewModel.historicalDayInterval?.duration ?? viewModel.selectedPeriod.visibleDomainSeconds,
+                                                              period: viewModel.selectedPeriod,
+                                                              points: viewModel.chartData, trend: viewModel.trendLineData,
+                                                              summary: viewModel.visibleSummaryStats))
+                }
             }
         }
         .accessibilityElement(children: .contain)

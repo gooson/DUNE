@@ -111,6 +111,10 @@ struct MetricDetailView: View {
                             summary: viewModel.visibleSummary,
                             unitOverride: viewModel.metricUnit.isEmpty ? metric.unit : viewModel.metricUnit
                         )
+                        PeriodShareFooter(isAvailable: viewModel.visibleSummary != nil && !viewModel.isLoading,
+                                          tint: metric.category.themeColor) {
+                            viewModel.periodShareSnapshot(title: metric.name)
+                        }
                     }
                 }
                 .overlay {

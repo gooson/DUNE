@@ -31,6 +31,21 @@ final class WellnessScoreDetailViewModel {
     var rhrTrend: [ChartDataPoint] = []
     var sleepTrend: [ChartDataPoint] = []
     var summaryStats: MetricSummary?
+    private var summarySourceData: [ChartDataPoint] = []
+    private var hourlyCoverageStart: Date?
+
+    var visibleSummaryStats: MetricSummary? {
+        guard !isLoading else { return nil }
+        let duration = selectedPeriod.visibleDomainSeconds
+        guard let summary = ScoreDetailHistory.summary(from: summarySourceData, start: scrollPosition,
+                                                       duration: duration) else { return nil }
+        if selectedPeriod == .day, let hourlyCoverageStart,
+           scrollPosition.addingTimeInterval(-duration) < hourlyCoverageStart {
+            return MetricSummary(average: summary.average, min: summary.min, max: summary.max,
+                                 sum: summary.sum, count: summary.count, previousPeriodAverage: nil)
+        }
+        return summary
+    }
     var highlights: [Highlight] = []
     var isLoading = false
     var errorMessage: String?
@@ -134,6 +149,7 @@ final class WellnessScoreDetailViewModel {
     private var reloadRequestID = 0
 
     private func triggerReload() {
+        summarySourceData = []
         reloadRequestID += 1
         reloadTask?.cancel()
         isLoading = false
@@ -161,6 +177,7 @@ final class WellnessScoreDetailViewModel {
         guard isCurrentReloadRequest(requestID) else { return }
         guard let service = scoreRefreshService else {
             chartData = []
+            summarySourceData = []
             summaryStats = nil
             hrvTrend = []
             rhrTrend = []
@@ -177,12 +194,12 @@ final class WellnessScoreDetailViewModel {
         let currentSnapshots = snapshots.filter { $0.date >= currentStart && $0.date <= now }
         let previousSnapshots = snapshots.filter { $0.date < currentStart }
 
-        chartData = currentSnapshots.compactMap { snap in
-            guard let score = snap.wellnessScore else { return nil }
-            return ChartDataPoint(date: snap.date, value: score)
+        summarySourceData = snapshots.compactMap { snap in
+            snap.wellnessScore.map { ChartDataPoint(date: snap.date, value: $0) }
         }
-
-        let values = chartData.map(\.value)
+        hourlyCoverageStart = now.addingTimeInterval(-48 * 3600)
+        chartData = summarySourceData
+        let values = currentSnapshots.compactMap(\.wellnessScore)
         let previousValues = previousSnapshots.compactMap(\.wellnessScore)
         summaryStats = HealthDataAggregator.computeSummary(
             from: values,
@@ -262,6 +279,10 @@ final class WellnessScoreDetailViewModel {
         let prevSleepDaily = prevSleep
             .map { ChartDataPoint(date: $0.date, value: Swift.max(0, Swift.min($0.totalMinutes / 60.0, 24))) }
         let previousScores = buildWellnessTrend(hrv: prevHRVDaily, rhr: prevRHRDaily, sleep: prevSleepDaily)
+
+        let scoresByDate = Dictionary((allScores + previousScores).map { ($0.date, $0) },
+                                      uniquingKeysWith: { current, _ in current })
+        summarySourceData = Array(scoresByDate.values)
 
         let currentPeriodScores = allScores.filter {
             $0.date >= currentPeriodRange.start && $0.date <= currentPeriodRange.end

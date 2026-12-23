@@ -53,6 +53,7 @@ struct RPETrendChartView: View {
                 legendItem(color: DS.Color.negative, label: "Max")
             }
             .font(.caption2)
+            PeriodShareFooter(isAvailable: hasSharePoints, tint: DS.Color.activity) { shareSnapshot }
         }
         .padding(DS.Spacing.md)
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.md))
@@ -60,10 +61,31 @@ struct RPETrendChartView: View {
             recalculateCachedValues()
             resetScrollPosition()
         }
-        .onChange(of: data.count) { _, _ in
+        .onChange(of: data) { previous, updated in
             recalculateCachedValues()
-            resetScrollPosition()
+            if previous.first?.date != updated.first?.date || previous.last?.date != updated.last?.date {
+                resetScrollPosition()
+            }
         }
+    }
+
+    private var shareWindow: Range<Date>? {
+        ActivityDailyHistoryShare.visibleWindow(domain: resolvedDayBucketXDomain(dates: data.map(\.date)),
+            start: scrollPosition, period: period, isScrollable: isScrollable)
+    }
+
+    private var hasSharePoints: Bool {
+        guard let window = shareWindow else { return false }
+        return data.contains { window.contains($0.date) && $0.averageRPE.isFinite }
+    }
+
+    private var shareSnapshot: PeriodShareSnapshot? {
+        guard let window = shareWindow else { return nil }
+        return ActivityDailyHistoryShare.makeTrend(title: String(localized: "RPE Trend"),
+            metric: String(localized: "RPE"), basis: String(localized: "Average on recorded days"),
+            window: window, period: period,
+            points: data.map { ChartDataPoint(date: $0.date, value: $0.averageRPE) },
+            movingAverage: cachedMovingAverage, summarizesTotal: false)
     }
 
     private func recalculateCachedValues() {

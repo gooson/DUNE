@@ -698,6 +698,15 @@ private enum BodyHistorySourceFilter: String, CaseIterable, Identifiable {
         }
     }
 
+    var shareTitle: String {
+        switch self {
+        case .all: String(localized: "All")
+        case .inbody: String(localized: "InBody")
+        case .healthkit: String(localized: "Health App")
+        case .manual: String(localized: "Manual Entry")
+        }
+    }
+
     func includes(_ source: BodyHistorySource) -> Bool { self == .all || self == source.filter }
 
     var color: Color {
@@ -816,7 +825,7 @@ private struct BodyHistoryNumber: View {
 
     var body: some View {
         // Preserve precision for regional and water-ratio readings without inflating ordinary readings.
-        let formatted = value.formatted(.number.precision(.fractionLength(minimumFractionDigits...fractionDigits)))
+        let formatted = Self.formatted(value: value, metric: metric)
         HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.xxs) {
             Text(formatted)
                 .font(font)
@@ -831,7 +840,11 @@ private struct BodyHistoryNumber: View {
         .accessibilityLabel(Text(verbatim: ["\(metric.label):", formatted, metric.unit].filter { !$0.isEmpty }.joined(separator: " ")))
     }
 
-    private var fractionDigits: Int {
+    static func formatted(value: Double, metric: BodyHistoryMetric) -> String {
+        value.formatted(.number.precision(.fractionLength(minimumFractionDigits(metric)...fractionDigits(metric))))
+    }
+
+    private static func fractionDigits(_ metric: BodyHistoryMetric) -> Int {
         switch metric {
         case .regionalWaterRatio, .extra(.extracellularWaterRatio): 3
         case .regionalMuscle, .regionalFat, .measurement(.waistHipRatio): 2
@@ -839,7 +852,7 @@ private struct BodyHistoryNumber: View {
         }
     }
 
-    private var minimumFractionDigits: Int {
+    private static func minimumFractionDigits(_ metric: BodyHistoryMetric) -> Int {
         switch metric {
         case .measurement(.weight), .measurement(.bodyFatPercentage), .measurement(.leanBodyMass),
             .measurement(.bodyMassIndex), .measurement(.skeletalMuscleMass), .measurement(.bodyFatMass): 1
@@ -936,6 +949,8 @@ private struct BodyHistoryMetricDetailView: View {
                                         .font(.subheadline)
                                         .foregroundStyle(.secondary)
                                 }
+                                PeriodShareFooter(snapshot: shareSnapshot(points: points, minimumDate: minimumDate),
+                                                  tint: DS.Color.body)
                             }
                         }
                         HStack {
@@ -980,6 +995,29 @@ private struct BodyHistoryMetricDetailView: View {
             Color.clear.frame(width: 1, height: 1).accessibilityElement()
                 .accessibilityIdentifier("body-history-metric-detail")
         }
+    }
+
+    private func shareSnapshot(points: [BodyHistoryPoint], minimumDate: Date?) -> PeriodShareSnapshot? {
+        guard !metric.isCategoricalCode, points.count > 1, let latest = points.first,
+              let earliest = points.map(\.date).min(),
+              let end = Calendar.current.dateInterval(of: .day, for: Date())?.end else { return nil }
+        let start = minimumDate ?? Calendar.current.startOfDay(for: earliest)
+        guard start < end else { return nil }
+        let sources = Set(points.map { $0.source.filter })
+        let series = BodyHistorySourceFilter.allCases.filter { sources.contains($0) }.map { filter in
+            PeriodShareSnapshot.Series(label: filter.shareTitle, kind: .line,
+                points: points.filter { $0.source.filter == filter }.map {
+                    ChartDataPoint(date: $0.date, value: $0.value)
+                }, category: metric.category)
+        }
+        let lastDay = end.addingTimeInterval(-1)
+        let range = start.formatted(date: .abbreviated, time: .omitted) + " – " +
+            lastDay.formatted(date: .abbreviated, time: .omitted)
+        return PeriodShareSnapshot(title: metric.label, rangeLabel: range,
+            basis: String(localized: "Measurements"), primaryLabel: String(localized: "Latest Measurement"),
+            primaryValue: BodyHistoryNumber.formatted(value: latest.value, metric: metric), unit: metric.unit,
+            start: start, end: end, series: series,
+            source: series.map(\.label).joined(separator: " · "), preset: .wellness, seriesAreSources: true)
     }
 
     private var periodPicker: some View {

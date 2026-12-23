@@ -365,6 +365,26 @@ struct MetricDetailViewModelTests {
         #expect(vm.currentValue == 6321.0)
     }
 
+    @Test("Shared history captures only the current window and keeps recorded zero")
+    func periodShareSnapshotUsesVisibleRecords() async throws {
+        let today = calendar.startOfDay(for: Date())
+        let earlier = calendar.date(byAdding: .day, value: -8, to: today)!
+        let zeroDay = calendar.date(byAdding: .day, value: -2, to: today)!
+        let steps = StubStepsService(stepsCollection: [
+            (date: earlier, sum: 1_001), (date: zeroDay, sum: 0), (date: today, sum: 2_000)
+        ])
+        let vm = makeVM(steps: steps)
+        vm.configure(category: .steps, currentValue: 2_000, lastUpdated: Date())
+        await vm.loadData()
+        let current = try #require(vm.periodShareSnapshot(title: "Steps"))
+        #expect(current.primaryValue == 2_000.0.formattedWithSeparator())
+        #expect(current.series.first?.points.map(\.value) == [0, 2_000])
+        vm.scrollPosition = earlier
+        let historical = try #require(vm.periodShareSnapshot(title: "Steps"))
+        #expect(historical.start == earlier)
+        #expect(historical.series.first?.points.contains { $0.date == today } == false)
+    }
+
     // MARK: - Exercise
 
     @Test("Exercise groups workouts by day")

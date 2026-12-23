@@ -205,11 +205,20 @@ struct WellnessScoreDetailView: View {
                 .id(viewModel.selectedPeriod)
                 .transition(.opacity)
 
-                if let summary = viewModel.summaryStats {
+                if let summary = viewModel.visibleSummaryStats {
                     ScoreDetailSummaryStats(summary: summary)
                 }
                 if !viewModel.highlights.isEmpty {
                     ScoreDetailHighlights(highlights: viewModel.highlights)
+                }
+                if !viewModel.isLoading {
+                    PeriodShareFooter(snapshot: .scoreHistory(title: String(localized: "Wellness"), preset: .wellness,
+                                                              rangeLabel: viewModel.visibleRangeLabel,
+                                                              start: viewModel.scrollPosition,
+                                                              duration: viewModel.selectedPeriod.visibleDomainSeconds,
+                                                              period: viewModel.selectedPeriod,
+                                                              points: viewModel.chartData, trend: viewModel.trendLineData,
+                                                              summary: viewModel.visibleSummaryStats))
                 }
             }
         }

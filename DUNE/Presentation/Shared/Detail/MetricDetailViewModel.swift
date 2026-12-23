@@ -312,6 +312,101 @@ final class MetricDetailViewModel {
         return cachedTrendLine
     }
 
+    /// Freeze the accepted viewport when the card's share button is tapped.
+    func periodShareSnapshot(title: String) -> PeriodShareSnapshot? {
+        invalidateScrollCache()
+        guard !isLoading, let source = visibleSummarySource else { return nil }
+        let activeComparison = showTrendComparison ? trendComparison : nil
+        let start = activeComparison?.baselineInterval.start ?? scrollPosition
+        let end = activeComparison?.recentInterval.end ?? start.addingTimeInterval(selectedPeriod.visibleDomainSeconds)
+        guard let summary = MetricVisibleSummary.make(
+            points: source.points, start: start, duration: end.timeIntervalSince(start),
+            coverage: source.coverage, referenceDate: source.referenceDate, limitedStart: limitedHistoryStartDate,
+            basis: source.basis, unit: source.unit, isAdditive: category == .steps || category == .exercise
+        ) else { return nil }
+        let chartEnd = end
+        let calendar = Calendar.current
+        let observed = source.points.filter { $0.date >= start && $0.date < chartEnd }
+        guard !observed.isEmpty else { return nil }
+        let unit = category == .sleep ? "min" : (source.unit.isEmpty ? category.unitLabel : source.unit)
+        let formatter = MetricDetailValueFormatter(category: category, unitOverride: unit)
+        let stats = summary.statistics
+        let total = summary.total
+        let mainLabel = total == nil ? String(localized: "Avg") : String(localized: "Total")
+        let mainValue = formatter.string(from: total ?? stats.average)
+        var facts = [
+            HeroShareSnapshot.Fact(title: String(localized: "Avg"), value: formatter.string(from: stats.average)),
+            HeroShareSnapshot.Fact(title: String(localized: "Min"), value: formatter.string(from: stats.min)),
+            HeroShareSnapshot.Fact(title: String(localized: "Max"), value: formatter.string(from: stats.max))
+        ]
+        let kind: PeriodShareSnapshot.Kind
+        let input: [ChartDataPoint]
+        switch category {
+        case .sleep, .steps:
+            kind = .bar; input = trendBarChartData
+        case .exercise:
+            kind = .bar; input = chartData
+        case .rhr, .heartRate:
+            kind = rangeData.isEmpty ? .line : .range
+            input = trendChartData
+        case .weight, .bmi, .bodyFat, .leanBodyMass, .respiratoryRate, .wristTemperature:
+            kind = .area; input = trendChartData
+        default:
+            kind = .line; input = trendChartData
+        }
+        // The chart buffers neighboring windows; a gap-filled bar is not an observed zero.
+        let bucket = selectedPeriod.aggregationUnit
+        let observedBuckets = Set(observed.compactMap { calendar.dateInterval(of: bucket, for: $0.date)?.start })
+        let visible = input.filter { point in
+            guard point.date >= start, point.date < chartEnd else { return false }
+            guard kind == .bar, point.value == 0 else { return true }
+            return calendar.dateInterval(of: bucket, for: point.date).map { observedBuckets.contains($0.start) } ?? false
+        }
+        // Oxygen saturation is stored as a fraction but shown in percent.
+        let scale: Double = category == .spo2 ? 100 : 1
+        func scaled(_ points: [ChartDataPoint]) -> [ChartDataPoint] {
+            points.map { ChartDataPoint(date: $0.date, value: $0.value * scale, displayDate: $0.displayDate) }
+        }
+        let ranges = (category == .rhr ? trendRangeChartData : rangeData)
+            .filter { $0.date >= start && $0.date < chartEnd }
+        var series = [PeriodShareSnapshot.Series(label: title, kind: kind, points: scaled(visible),
+                                                 ranges: kind == .range ? ranges : [], category: category)]
+        if showTrendLine, let trend = Self.computeTrendLine(from: visible, period: selectedPeriod, scrollPosition: start) {
+            series.append(.init(label: String(localized: "Trend"), kind: .line, points: scaled(trend), isOverlay: true, category: category))
+        }
+        var comparison: String?
+        if showTrendComparison, let trendComparison, trendComparison.isReady {
+            for segment in trendAverageSegments {
+                let label = segment.isRecent ? String(localized: "Recent average") : String(localized: "Previous average")
+                series.append(.init(label: label, kind: .line, points: scaled([
+                    ChartDataPoint(date: segment.start, value: segment.value),
+                    ChartDataPoint(date: segment.end, value: segment.value)
+                ]), isOverlay: true, category: category))
+            }
+            facts += [
+                .init(title: String(localized: "Previous average"), value: trendComparison.baselineAverage.map { formatter.string(from: $0) } ?? "—"),
+                .init(title: String(localized: "Recent average"), value: trendComparison.recentAverage.map { formatter.string(from: $0) } ?? "—")
+            ]
+            if let delta = trendComparison.delta, delta.isFinite {
+                comparison = String(localized: "Average difference") + " · " + formatter.string(from: delta)
+            }
+        } else if !showTrendComparison, let change = stats.changePercentage, change.isFinite {
+            comparison = PeriodShareSnapshot.averageChangeText(change)
+        }
+        let displayUnit: String
+        if category == .sleep { displayUnit = "" }
+        else if unit == "steps" { displayUnit = String(localized: "steps") }
+        else if unit == "min" { displayUnit = String(localized: "min") }
+        else { displayUnit = unit }
+        let sourceLabel: String? = [.weight, .bmi, .bodyFat, .leanBodyMass].contains(category)
+            ? nil : String(localized: "Apple Health")
+        let preset: WavePreset = category == .exercise ? .train : .today
+        return PeriodShareSnapshot(title: title, rangeLabel: visibleRangeLabel, basis: summary.basis.displayName,
+                                   primaryLabel: mainLabel, primaryValue: mainValue, unit: displayUnit,
+                                   start: start, end: end, series: series, facts: facts, comparison: comparison,
+                                   source: sourceLabel, preset: preset)
+    }
+
     /// Invalidates cached values that depend on scrollPosition or chartData.
     private func invalidateScrollCache() {
         recomputeExerciseTotals()

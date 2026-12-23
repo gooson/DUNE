@@ -6,6 +6,7 @@ import Charts
 struct TrainingLoadChartView: View {
     let data: [TrainingLoadDataPoint]
     let period: VolumePeriod
+    var isTrainingLoadHistoryComplete = true
 
     @Environment(\.appTheme) private var theme
 
@@ -84,6 +85,7 @@ struct TrainingLoadChartView: View {
                     legendItem(color: DS.Color.negative, label: "Very High")
                 }
                 .font(.caption2)
+                PeriodShareFooter(isAvailable: hasSharePoints, tint: DS.Color.activity) { shareSnapshot }
             }
         }
         .padding(DS.Spacing.md)
@@ -98,6 +100,33 @@ struct TrainingLoadChartView: View {
                 resetScrollPosition()
             }
         }
+    }
+
+    private var shareWindow: Range<Date>? {
+        ActivityDailyHistoryShare.visibleWindow(domain: xDomain, start: scrollPosition, period: period,
+                                               isScrollable: isScrollable)
+    }
+
+    private var hasSharePoints: Bool {
+        guard let window = shareWindow else { return false }
+        return data.contains { window.contains($0.date) && isShareObservation($0) }
+    }
+
+    private func isShareObservation(_ point: TrainingLoadDataPoint) -> Bool {
+        point.isObserved && point.load.isFinite && (isTrainingLoadHistoryComplete || point.source != nil)
+    }
+
+    private var shareSnapshot: PeriodShareSnapshot? {
+        guard let window = shareWindow else { return nil }
+        let points = data.filter(isShareObservation).map { ChartDataPoint(date: $0.date, value: $0.load) }
+        let complete = isTrainingLoadHistoryComplete && data.allSatisfy(\.isObserved)
+        // A rolling line using unknown inputs would report fabricated load values.
+        let average = complete ? cachedMovingAverage : []
+        let notice = complete ? nil : String(localized: "Some workout data could not be loaded.")
+        let title = String(localized: "Training Load")
+        return ActivityDailyHistoryShare.makeTrend(title: title, metric: title, basis: String(localized: "Daily totals"),
+            window: window, period: period, points: points, movingAverage: average,
+            summarizesTotal: true, isComplete: complete, notice: notice)
     }
 
     private func recalculateChartData() {
@@ -315,4 +344,5 @@ struct TrainingLoadDataPoint: Identifiable, Equatable {
     let date: Date
     let load: Double
     let source: TrainingLoad.LoadSource?
+    var isObserved = true
 }

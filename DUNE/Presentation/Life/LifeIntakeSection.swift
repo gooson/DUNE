@@ -588,6 +588,8 @@ struct LifeIntakeSection: View {
                     }
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("life-intake-trend-statistics")
+                    PeriodShareFooter(snapshot: intakeShareSnapshot(kind: kind, history: history, average: average),
+                                      tint: kind == .water ? DS.Color.waterAction : DS.Color.desertBronze)
                 }
             }
             StandardCard(padding: DS.Spacing.md) {
@@ -597,6 +599,39 @@ struct LifeIntakeSection: View {
                 }
             }
         }
+    }
+
+    private func intakeShareSnapshot(kind: IntakeKind, history: [IntakeDailyHistory],
+                                     average: Double?) -> PeriodShareSnapshot? {
+        guard let first = history.first?.date, let last = history.last?.date,
+              let end = Calendar.current.date(byAdding: .day, value: 1, to: last),
+              let average, average.isFinite else { return nil }
+        let points = history.compactMap { day -> ChartDataPoint? in
+            guard let amount = kind == .water ? day.summary.water : day.summary.caffeine else { return nil }
+            return ChartDataPoint(date: day.date, value: Double(amount))
+        }
+        let title = kind == .water ? String(localized: "Water intake") : String(localized: "Caffeine")
+        let range = first.formatted(date: .abbreviated, time: .omitted) + " – " +
+            last.formatted(date: .abbreviated, time: .omitted)
+        let precedingDay = Calendar.current.date(byAdding: .day, value: -1, to: first)
+        let preceding = precedingDay.map { store.dailyHistory(endingOn: $0, days: history.count) } ?? []
+        let priorAmounts = preceding.filter { $0.date >= Self.earliestDate }.compactMap {
+            kind == .water ? $0.summary.water : $0.summary.caffeine
+        }
+        let comparison: String?
+        if !priorAmounts.isEmpty {
+            let priorAverage = Double(priorAmounts.reduce(0, +)) / Double(priorAmounts.count)
+            comparison = priorAverage > 0 ? PeriodShareSnapshot.averageChangeText((average - priorAverage) / priorAverage * 100) : nil
+        } else { comparison = nil }
+        return PeriodShareSnapshot(title: title, rangeLabel: range,
+            basis: String(localized: "Average on recorded days"),
+            primaryLabel: String(localized: "Average on recorded days"),
+            primaryValue: average.formatted(.number.precision(.fractionLength(0))),
+            unit: kind.unit, start: first, end: end,
+            series: [.init(label: title, kind: kind == .water ? .line : .bar, points: points,
+                           gapThreshold: kind == .water ? 36 * 3600 : nil)],
+            facts: [.init(title: String(localized: "Recorded days"), value: "\(points.count) / \(history.count)")],
+            comparison: comparison, preset: .life)
     }
 
     private var trendDateControls: some View {

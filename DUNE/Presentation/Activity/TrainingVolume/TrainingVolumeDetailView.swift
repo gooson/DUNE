@@ -82,7 +82,8 @@ struct TrainingVolumeDetailView: View {
             topTypeKeys: comparison.current.exerciseTypes.prefix(5).map(\.typeKey),
             typeColors: buildTypeColors(comparison.current.exerciseTypes),
             typeNames: buildTypeNames(comparison.current.exerciseTypes),
-            period: viewModel.selectedPeriod
+            period: viewModel.selectedPeriod,
+            isWorkoutHistoryComplete: viewModel.isWorkoutHistoryComplete
         )
         .staggeredAppear(index: 3)
 
@@ -90,7 +91,8 @@ struct TrainingVolumeDetailView: View {
         if !viewModel.trainingLoadData.isEmpty {
             TrainingLoadChartView(
                 data: viewModel.trainingLoadData,
-                period: viewModel.selectedPeriod
+                period: viewModel.selectedPeriod,
+                isTrainingLoadHistoryComplete: viewModel.isTrainingLoadHistoryComplete
             )
             .staggeredAppear(index: 4)
         }

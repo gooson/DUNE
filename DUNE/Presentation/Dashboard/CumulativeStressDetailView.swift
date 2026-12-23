@@ -113,6 +113,15 @@ struct CumulativeStressDetailView: View {
                     Divider()
                     visibleSummary(summary)
                 }
+                if !viewModel.isLoading {
+                    PeriodShareFooter(snapshot: .scoreHistory(title: String(localized: "Cumulative Stress"), preset: .today,
+                                                              rangeLabel: viewModel.visibleRangeLabel,
+                                                              start: viewModel.scrollPosition,
+                                                              duration: viewModel.selectedPeriod.visibleDomainSeconds,
+                                                              period: viewModel.selectedPeriod,
+                                                              points: viewModel.chartData, trend: viewModel.trendLineData,
+                                                              summary: viewModel.summaryStats))
+                }
             }
         }
         .accessibilityElement(children: .contain)

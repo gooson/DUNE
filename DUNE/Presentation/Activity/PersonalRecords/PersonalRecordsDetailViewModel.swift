@@ -35,6 +35,7 @@ final class PersonalRecordsDetailViewModel {
     private(set) var filteredByKind: [ActivityPersonalRecord] = []
     private(set) var filteredRecords: [ActivityPersonalRecord] = []
     private(set) var chartData: [ActivityPersonalRecord] = []
+    private(set) var previousPeriodLastRecord: ActivityPersonalRecord?
     private(set) var chartDateRange: (start: Date, end: Date)
     private(set) var currentBest: ActivityPersonalRecord?
     private(set) var allTimeRecords: [ActivityPersonalRecord] = []
@@ -257,6 +258,11 @@ final class PersonalRecordsDetailViewModel {
         chartData = chartSource
             .filter { $0.date >= range.start && $0.date <= range.end }
             .sorted { $0.date < $1.date }
+
+        let previousRange = selectedPeriod.dateRange(offset: -1, referenceDate: range.end)
+        previousPeriodLastRecord = chartSource
+            .filter { $0.date >= previousRange.start && $0.date <= previousRange.end && $0.date < range.start }
+            .max { $0.date < $1.date }
 
         if let kind, kind.isLowerBetter {
             currentBest = byKind.min { $0.value < $1.value }

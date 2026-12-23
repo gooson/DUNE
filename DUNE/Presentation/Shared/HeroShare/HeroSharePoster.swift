@@ -42,7 +42,7 @@ struct HeroSharePoster: View {
                 }
                 .frame(height: panelTop + 20)
 
-            brand
+            SharePosterBrand()
                 .position(x: 96, y: isStory ? 102 : 37)
 
             heroValue
@@ -291,19 +291,6 @@ struct HeroSharePoster: View {
                 }
                 .offset(y: isStory ? 50 : 0)
         }
-    }
-
-    private var brand: some View {
-        HStack(spacing: 8) {
-            Image("HeroShareAppIcon")
-                .resizable()
-                .frame(width: 19, height: 19)
-                .clipShape(RoundedRectangle(cornerRadius: 5))
-            Text(verbatim: "DUNE")
-                .font(.system(size: 13, weight: .semibold))
-                .tracking(1.2)
-        }
-        .frame(width: 140, alignment: .leading)
     }
 
     private var evidencePanel: some View {
@@ -595,5 +582,20 @@ struct HeroSharePoster: View {
             }
         }
         .frame(width: 306)
+    }
+}
+
+struct SharePosterBrand: View {
+    var body: some View {
+        HStack(spacing: 8) {
+            Image("HeroShareAppIcon")
+                .resizable()
+                .frame(width: 19, height: 19)
+                .clipShape(RoundedRectangle(cornerRadius: 5))
+            Text(verbatim: "DUNE")
+                .font(.system(size: 13, weight: .semibold))
+                .tracking(1.2)
+        }
+        .frame(width: 140, alignment: .leading)
     }
 }

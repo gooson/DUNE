@@ -228,6 +228,7 @@ final class ConditionScoreDetailViewModel {
     private var reloadTask: Task<Void, Never>?
 
     private func triggerReload() {
+        summarySourceData = []
         reloadRequestID += 1
         reloadTask?.cancel()
         isLoading = false

@@ -5,6 +5,7 @@ import Charts
 struct DailyVolumeChartView: View {
     let dailyBreakdown: [DailyVolumePoint]
     let period: VolumePeriod
+    var isWorkoutHistoryComplete = true
 
     enum Metric: CaseIterable, Identifiable {
         case duration
@@ -74,12 +75,27 @@ struct DailyVolumeChartView: View {
                     .id(selectedMetric)
                     .transition(.opacity)
                     .animation(.easeInOut(duration: 0.2), value: selectedMetric)
+                PeriodShareFooter(snapshot: shareSnapshot, tint: DS.Color.activity)
             }
         }
         .padding(DS.Spacing.md)
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.md))
         .onAppear(perform: resetScrollPosition)
         .onChange(of: dailyBreakdown.count) { _, _ in resetScrollPosition() }
+    }
+
+    private var shareSnapshot: PeriodShareSnapshot? {
+        let unit: String
+        switch selectedMetric {
+        case .duration: unit = String(localized: "min")
+        case .sessions: unit = ""
+        case .volume: unit = String(localized: "kg")
+        }
+        return ActivityDailyHistoryShare.make(
+            title: String(localized: "Daily Breakdown"), metric: selectedMetric.displayName,
+            unit: unit, period: period, start: isScrollable ? scrollPosition : xDomain.lowerBound,
+            dailyBreakdown: dailyBreakdown, isComplete: isWorkoutHistoryComplete, value: valueFor
+        )
     }
 
     // MARK: - Chart
@@ -277,4 +293,105 @@ struct DailyVolumeChartView: View {
         scrollPosition = preferredStart < xDomain.lowerBound ? xDomain.lowerBound : preferredStart
     }
 
+}
+
+/// Summary for the currently visible day buckets, independent of the initial load period.
+enum ActivityDailyHistoryShare {
+    static func make(title: String, metric: String, unit: String, period: VolumePeriod, start: Date,
+                     dailyBreakdown: [DailyVolumePoint], isComplete: Bool,
+                     value: (DailyVolumePoint) -> Double,
+                     makeSeries: (([DailyVolumePoint]) -> [PeriodShareSnapshot.Series])? = nil,
+                     extraFacts: ([DailyVolumePoint]) -> [HeroShareSnapshot.Fact] = { _ in [] }) -> PeriodShareSnapshot? {
+        let calendar = Calendar.current
+        let domain = resolvedDayBucketXDomain(dates: dailyBreakdown.map(\.date), calendar: calendar)
+        guard let window = visibleWindow(domain: domain, start: start, period: period,
+                                         isScrollable: dailyBreakdown.count > period.days),
+              let previousStart = calendar.date(byAdding: .day, value: -period.days, to: window.lowerBound) else { return nil }
+        let first = window.lowerBound
+        let end = window.upperBound
+        let visible = dailyBreakdown.filter { $0.date >= first && $0.date < end }
+        let known = visible.filter { isComplete || !$0.segments.isEmpty }
+        let points = known.map { ChartDataPoint(date: $0.date, value: value($0)) }.filter { $0.value.isFinite }
+        guard !points.isEmpty else { return nil }
+        let total = points.reduce(0) { $0 + $1.value }
+        let previous = dailyBreakdown.filter { $0.date >= previousStart && $0.date < first }
+        let previousTotal = previous.reduce(0) { $0 + value($1) }
+        let change: String? = isComplete && previous.count == points.count && previous.count == period.days
+            ? changeLabel(current: total, previous: previousTotal) : nil
+        let summaryFacts = [
+            HeroShareSnapshot.Fact(title: String(localized: "Average"), value: (total / Double(points.count)).formattedWithSeparator(fractionDigits: 1)),
+            HeroShareSnapshot.Fact(title: String(localized: "Min"), value: (points.map(\.value).min() ?? 0).formattedWithSeparator(fractionDigits: 1)),
+            HeroShareSnapshot.Fact(title: String(localized: "Max"), value: (points.map(\.value).max() ?? 0).formattedWithSeparator(fractionDigits: 1))
+        ]
+        let breakdownFacts = extraFacts(known)
+        let facts = breakdownFacts.isEmpty ? summaryFacts : Array((Array(summaryFacts.prefix(1)) + breakdownFacts).prefix(3))
+        return PeriodShareSnapshot(
+            title: title, rangeLabel: rangeLabel(window), basis: metric,
+            primaryLabel: String(localized: "Total"), primaryValue: total.formattedWithSeparator(fractionDigits: 1),
+            unit: unit, start: first, end: end,
+            series: makeSeries?(known) ?? [.init(label: metric, kind: .bar, points: points)], facts: facts,
+            comparison: change, notice: isComplete ? nil : String(localized: "Some workout data could not be loaded."), preset: .train
+        )
+    }
+
+    static func visibleWindow(domain: ClosedRange<Date>, start: Date, period: VolumePeriod,
+                              isScrollable: Bool) -> Range<Date>? {
+        let calendar = Calendar.current
+        let first = isScrollable ? max(calendar.startOfDay(for: start), domain.lowerBound) : domain.lowerBound
+        let end: Date
+        if isScrollable {
+            guard let next = calendar.date(byAdding: .day, value: period.days, to: first) else { return nil }
+            end = min(next, domain.upperBound)
+        } else {
+            end = domain.upperBound
+        }
+        guard first < end else { return nil }
+        return first..<end
+    }
+
+    static func rangeLabel(_ window: Range<Date>) -> String {
+        window.lowerBound.formatted(date: .abbreviated, time: .omitted) + " – " +
+            window.upperBound.addingTimeInterval(-1).formatted(date: .abbreviated, time: .omitted)
+    }
+
+    static func makeTrend(title: String, metric: String, basis: String, window: Range<Date>,
+                          period: VolumePeriod, points: [ChartDataPoint], movingAverage: [ChartDataPoint],
+                          summarizesTotal: Bool, isComplete: Bool = true, notice: String? = nil) -> PeriodShareSnapshot? {
+        let visible = points.filter { window.contains($0.date) && $0.value.isFinite }
+        guard !visible.isEmpty else { return nil }
+        let values = visible.map(\.value)
+        let total = values.reduce(0, +)
+        let current = summarizesTotal ? total : total / Double(values.count)
+        guard current.isFinite else { return nil }
+        let primary = summarizesTotal ? String(localized: "Total") : String(localized: "Average")
+        let previousStart = Calendar.current.date(byAdding: .day, value: -period.days, to: window.lowerBound) ?? window.lowerBound
+        let previous = points.filter { $0.date >= previousStart && $0.date < window.lowerBound && $0.value.isFinite }
+        let previousTotal = previous.reduce(0) { $0 + $1.value }
+        let comparison: String?
+        if isComplete, !previous.isEmpty, !summarizesTotal || (visible.count == period.days && previous.count == period.days) {
+            comparison = changeLabel(current: current, previous: summarizesTotal ? previousTotal : previousTotal / Double(previous.count))
+        } else {
+            comparison = nil
+        }
+        var series = [PeriodShareSnapshot.Series(label: metric, kind: .bar, points: visible)]
+        if movingAverage.count >= 2 {
+            series.append(.init(label: String(localized: "Trend"), kind: .line, points: movingAverage, isOverlay: true))
+        }
+        let facts = [
+            HeroShareSnapshot.Fact(title: String(localized: "Average"), value: (total / Double(values.count)).formattedWithSeparator(fractionDigits: 1)),
+            HeroShareSnapshot.Fact(title: String(localized: "Min"), value: (values.min() ?? 0).formattedWithSeparator(fractionDigits: 1)),
+            HeroShareSnapshot.Fact(title: String(localized: "Max"), value: (values.max() ?? 0).formattedWithSeparator(fractionDigits: 1))
+        ]
+        return PeriodShareSnapshot(title: title, rangeLabel: rangeLabel(window), basis: basis,
+            primaryLabel: primary, primaryValue: current.formattedWithSeparator(fractionDigits: 1),
+            unit: "", start: window.lowerBound, end: window.upperBound, series: series, facts: facts,
+            comparison: comparison, notice: notice, preset: .train)
+    }
+
+    static func changeLabel(current: Double, previous: Double) -> String? {
+        guard previous > 0, current.isFinite, previous.isFinite else { return nil }
+        let change = (current - previous) / previous * 100
+        guard change.isFinite else { return nil }
+        return String(localized: "Previous period") + " · " + change.formattedWithSeparator(fractionDigits: 1, alwaysShowSign: true) + "%"
+    }
 }

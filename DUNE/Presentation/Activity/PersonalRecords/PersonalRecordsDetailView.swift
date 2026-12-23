@@ -479,6 +479,8 @@ struct PersonalRecordsDetailView: View {
                 .frame(height: 252)
                 .clipped()
                 .accessibilityIdentifier("activity-personal-records-timeline-plot")
+
+                PeriodShareFooter(snapshot: timelineShareSnapshot, tint: chartColor)
             }
         }
         .padding(DS.Spacing.md)
@@ -487,6 +489,46 @@ struct PersonalRecordsDetailView: View {
         .transition(.opacity)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("activity-personal-records-timeline-chart")
+    }
+
+    private var timelineShareSnapshot: PeriodShareSnapshot? {
+        guard let latest = viewModel.chartData.last, let kind = viewModel.resolvedKind,
+              kind != .fastestPace || !viewModel.isLoadingPaceHistory else { return nil }
+        let range = viewModel.chartDateRange
+        let points = viewModel.chartData.map { record in
+            let plottedValue: Double
+            switch kind {
+            case .longestDistance: plottedValue = record.value / 1_000
+            case .fastestPace, .longestDuration: plottedValue = record.value / 60
+            default: plottedValue = record.value
+            }
+            return ChartDataPoint(date: record.date, value: plottedValue)
+        }
+        let values = viewModel.chartData.map(\.value)
+        let unit = kind.unitLabel ?? ""
+        let title = kind == .fastestPace ? String(localized: "Pace History") : String(localized: "PR Timeline")
+        let seriesLabel: String
+        switch kind {
+        case .fastestPace: seriesLabel = kind.displayName + " (" + String(localized: "min") + "/km)"
+        case .longestDuration: seriesLabel = kind.displayName + " (" + String(localized: "min") + ")"
+        default: seriesLabel = kind.displayName
+        }
+        let facts = [
+            HeroShareSnapshot.Fact(title: String(localized: "Average"), value: kind.formattedValue(values.reduce(0, +) / Double(values.count))),
+            HeroShareSnapshot.Fact(title: String(localized: "Min"), value: kind.formattedValue(values.min() ?? latest.value)),
+            HeroShareSnapshot.Fact(title: String(localized: "Max"), value: kind.formattedValue(values.max() ?? latest.value))
+        ]
+        let canCompare = kind != .fastestPace || (viewModel.hasLoadedPaceHistory && viewModel.selectedPeriod != .year)
+        return PeriodShareSnapshot(
+            title: title + " · " + kind.displayName, rangeLabel: chartRangeLabel, basis: kind.displayName,
+            primaryLabel: String(localized: "Latest Record"), primaryValue: latest.formattedValue,
+            unit: unit, start: range.start, end: range.end.addingTimeInterval(0.001),
+            series: [.init(label: seriesLabel, kind: .area, points: points)], facts: facts,
+            comparison: canCompare ? viewModel.previousPeriodLastRecord.flatMap {
+                ActivityDailyHistoryShare.changeLabel(current: latest.value, previous: $0.value)
+            } : nil,
+            notice: kind == .fastestPace ? viewModel.paceHistoryError : nil, preset: .train
+        )
     }
 
     /// The latest sample belongs to the selected chart period, independently of the all-time best.
