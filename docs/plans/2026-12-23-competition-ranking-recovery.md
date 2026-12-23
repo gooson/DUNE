@@ -14,3 +14,5 @@ Restore the in-app 5K and activity leaderboards for a participating iPhone. Keep
 ## Verification
 
 Check first-score submission and receipt readback with fixture data, empty versus unavailable, scope switching, occurrence boundaries, remote score conflicts and unrelated challenge failures. Test two affected iPhone UI paths. Real Game Center account and server receipt require a build installed on the participating device.
+
+The physical-device diagnostics identified a retained earlier GameKit preseason interval containing the configured DUNE dates. Add an exact fixture for that interval and reject insufficient windows and mismatched regular occurrences before reinstalling on the same iPhone.

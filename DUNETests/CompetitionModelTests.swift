@@ -289,11 +289,24 @@ struct CompetitionModelTests {
         #expect(week.matchesOccurrence(start: week.start, duration: duration))
         #expect(week.matchesOccurrence(start: week.start.addingTimeInterval(0.25), duration: duration))
         #expect(!week.matchesOccurrence(start: week.end, duration: duration))
-        #expect(!week.matchesOccurrence(start: week.start, duration: 604_800))
+        #expect(!week.matchesOccurrence(start: week.start, duration: 604_801))
         #expect(!week.matchesOccurrence(start: week.start, duration: .nan))
         #expect(regular.matchesOccurrence(start: week.end, duration: CompetitionWeek.duration))
         #expect(!regular.matchesOccurrence(start: week.end.addingTimeInterval(60), duration: CompetitionWeek.duration))
         #expect(CompetitionPreseason.leaderboardID(for: .weeklyActivity) == "dune.test.activity.weekly.v1")
+    }
+
+    @Test("The real GameKit preseason occurrence contains the entire configured DUNE round")
+    func retainedPreseasonOccurrence() throws {
+        let week = CompetitionPreseason.week
+        let serverStart = try Date("2026-12-21T14:00:00Z", strategy: .iso8601)
+        let serverEnd = try Date("2026-12-28T00:00:00Z", strategy: .iso8601)
+        let duration = serverEnd.timeIntervalSince(serverStart)
+        #expect(duration == 554_400)
+        #expect(week.matchesOccurrence(start: serverStart, duration: duration))
+        #expect(!week.matchesOccurrence(start: serverStart, duration: week.start.timeIntervalSince(serverStart) + 60))
+        #expect(!week.matchesOccurrence(start: week.start.addingTimeInterval(60), duration: duration))
+        #expect(!CompetitionWeek.containing(week.end).matchesOccurrence(start: serverStart, duration: duration))
     }
 
     @Test("A failed automatic sign-in preserves consent and receipts for the same account")

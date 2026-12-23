@@ -15,3 +15,7 @@ Rank browsing is independent of publication. World and friend requests maintain 
 Core tests exercise the first submission, unset score vs other errors, prior confirmed receipt, both scope failures, and successful ranks during a publication failure. The actual account's score submission remains a separate device verification.
 
 Verification completed: 45 isolated core tests passed, changed production sources type-checked against the actual iOS DUNE module, and two Xcode UI tests passed on the owned iPhone 17 simulator. The A26 result and failure states are preserved in the [actual design map](../../design/phone-design-map/actual/competition-ranking-recovery-2026-12-23/index.html).
+
+## Physical-device root cause
+
+The developer build's GameKit diagnostics showed that the active preseason instance retained an older interval: December 21 at 14:00 UTC, lasting 554,400 seconds (through December 28 at 00:00 UTC). App Store Connect describes the intended DUNE preseason as December 21 at 18:01 UTC through December 27 at 15:00 UTC. Requiring identical bounds rejected the live leaderboard before the first score could be submitted. The dedicated preseason leaderboard may therefore use a containing server instance no longer than seven days. DUNE continues to compute and submit only within the configured logical dates. Regular rounds still require matching occurrence bounds.

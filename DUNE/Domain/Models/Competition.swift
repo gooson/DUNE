@@ -20,8 +20,15 @@ struct CompetitionWeek: Codable, Hashable, Sendable {
     func matchesOccurrence(start reportedStart: Date, duration: TimeInterval) -> Bool {
         guard duration.isFinite, duration > 0 else { return false }
         let reportedEnd = reportedStart.addingTimeInterval(duration)
-        return abs(reportedStart.timeIntervalSince(start)) < 1
-            && abs(reportedEnd.timeIntervalSince(end)) < 1
+        if abs(reportedStart.timeIntervalSince(start)) < 1,
+           abs(reportedEnd.timeIntervalSince(end)) < 1 { return true }
+
+        // The already-started preseason instance can retain the schedule it had
+        // before App Store Connect was updated. Its dedicated leaderboard is safe
+        // to use if the server accepts scores throughout our entire logical round.
+        // DUNE still clips evidence and submissions to its own preseason dates.
+        return self == CompetitionPreseason.week && duration <= Self.duration
+            && reportedStart <= start && reportedEnd >= end
     }
 
     static let timeZone = TimeZone(secondsFromGMT: 9 * 3600) ?? .gmt
