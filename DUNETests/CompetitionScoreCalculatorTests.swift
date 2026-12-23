@@ -170,7 +170,7 @@ struct CompetitionScoreCalculatorTests {
         #expect(scores([run(gap: 0.25)]).fiveKSeconds == 1_501)
     }
 
-    @Test("A measured 15 km run counts up to 10ms of timestamp gaps", arguments: [0.0, 0.001, 0.01, 0.011, 1.0])
+    @Test("An existing 15 km run is rescored the next day with every sample gap in elapsed time", arguments: [0.0, 0.001, 0.01, 0.011, 0.25, 1.0, 2.5])
     func longRunWithTimestampGaps(gap: Double) throws {
         let opening = CompetitionPreseason.week
         let start = opening.start.addingTimeInterval(3_600.004)
@@ -189,9 +189,20 @@ struct CompetitionScoreCalculatorTests {
         let last = try #require(samples.last)
         let bounds = DateInterval(start: start, end: last.interval.end)
         let entry = Workout(id: UUID(), interval: bounds, activeSeconds: bounds.duration, runningDistances: samples)
-        let score = CompetitionScoreCalculator.scores(week: opening, now: opening.end, workouts: [entry]).fiveKSeconds
-        let expected: Int? = gap == 0 ? 1_200 : gap <= 0.01 ? 1_201 : nil
+        let nextDay = opening.start.addingTimeInterval(86_400)
+        let score = CompetitionScoreCalculator.scores(week: opening, now: nextDay, workouts: [entry]).fiveKSeconds
+        let expected = Int(ceil(1_200 + 24 * gap))
         #expect(score == expected)
+    }
+
+    @Test("An unlocated pause does not erase measured distance and still costs elapsed time")
+    func unlocatedPause() {
+        var entry = run(gap: 95)
+        entry.pauses = []
+        #expect(scores([entry]).fiveKSeconds == 1_595)
+        var impossible = workout(0, 1_500, active: 1)
+        impossible.runningDistances = run().runningDistances
+        #expect(scores([impossible]).fiveKSeconds == nil)
     }
 
     @Test("Either 5 km endpoint can fall inside an individual distance sample")
@@ -207,7 +218,7 @@ struct CompetitionScoreCalculatorTests {
         #expect(scores([last]).fiveKSeconds == 1_530)
     }
 
-    @Test("Reject totals, spikes, overlaps, missing evidence, and attempts assembled from separate workouts")
+    @Test("Reject totals, spikes, missing evidence, and attempts assembled from separate workouts")
     func invalidDistance() {
         var entry = run()
         entry.runningDistances = [Sample(interval: entry.interval, meters: 5_000)]
@@ -219,15 +230,17 @@ struct CompetitionScoreCalculatorTests {
         }
         entry = run()
         entry.runningDistances.insert(entry.runningDistances[10], at: 10)
-        #expect(scores([entry]).fiveKSeconds == nil)
+        #expect(scores([entry]).fiveKSeconds == 1_500)
         entry = run()
         entry.runningDistances[10] = Sample(interval: interval(601, 59), meters: 200)
-        #expect(scores([entry]).fiveKSeconds == nil)
+        #expect(scores([entry]).fiveKSeconds == 1_500)
         #expect(scores([run(offset: -10)]).fiveKSeconds == nil)
         var left = run()
         var right = run(offset: 1_500)
         left.runningDistances.removeLast()
         right.runningDistances.removeFirst()
         #expect(scores([left, right]).fiveKSeconds == nil)
+        left.runningDistances.insert(left.runningDistances[10], at: 10)
+        #expect(scores([left]).fiveKSeconds == nil)
     }
 }
