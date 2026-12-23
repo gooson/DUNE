@@ -171,6 +171,15 @@ struct ExerciseListItem: Identifiable {
 
     // MARK: - Factory Methods
 
+    /// Resolve the activity without materializing completed sets or other row data.
+    static func manualActivityType(for record: ExerciseRecord, definition: ExerciseDefinition?) -> WorkoutActivityType {
+        if let resolved = definition?.resolvedActivityType, resolved != .other { return resolved }
+        return WorkoutActivityType(rawValue: record.exerciseType)
+            ?? record.exerciseDefinitionID.flatMap { WorkoutActivityType(rawValue: $0) ?? WorkoutActivityType.infer(from: $0) }
+            ?? WorkoutActivityType.infer(from: record.exerciseType)
+            ?? .other
+    }
+
     /// Creates an `ExerciseListItem` from a manual `ExerciseRecord`.
     /// Single source of truth for the record→DTO mapping — used by both ExerciseViewModel and ExerciseListSection.
     static func fromManualRecord(
@@ -181,10 +190,7 @@ struct ExerciseListItem: Identifiable {
             library.exercise(byID: $0)
         }
         let localizedName = definition?.localizedName
-        let activityType = definition?.resolvedActivityType
-            ?? WorkoutActivityType(rawValue: record.exerciseType)
-            ?? WorkoutActivityType.infer(from: record.exerciseType)
-            ?? .other
+        let activityType = manualActivityType(for: record, definition: definition)
         let hasHKLink = record.healthKitWorkoutID.map { !$0.isEmpty } ?? false
         return ExerciseListItem(
             id: record.id.uuidString,

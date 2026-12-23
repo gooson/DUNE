@@ -40,7 +40,12 @@ normalize_watch_xcscheme() {
         }
         s{(<BuildAction\b[^>]*>)}{
             my $tag = $1;
-            $tag =~ s/\n[ \t]+(?:buildArchitectures = "Automatic"|runPostActionsOnFailure = "NO")//g;
+            $tag =~ s/\n[ \t]+runPostActionsOnFailure = "NO"//g;
+            # Xcode 27.3 writes the default architecture policy explicitly.
+            # Older generated schemes may omit it; keep explicit alternatives.
+            if ($tag !~ /\bbuildArchitectures\s*=/) {
+                $tag =~ s{(\n[ \t]+buildImplicitDependencies = "[^"]+")}{${1}\n      buildArchitectures = "Automatic"};
+            }
             $tag;
         }ge;
         s{(<TestAction\b[^>]*>)}{
@@ -119,12 +124,11 @@ normalize_all_xcschemes() {
 regen_project() {
     ensure_tooling_path
 
-    if ! command -v xcodegen >/dev/null 2>&1; then
-        echo "error: xcodegen is required. Install with: brew install xcodegen"
-        exit 1
-    fi
-
     if [[ "$REGENERATE" -eq 1 || ! -d "$PROJECT_FILE" ]]; then
+        if ! command -v xcodegen >/dev/null 2>&1; then
+            echo "error: xcodegen is required. Install with: brew install xcodegen"
+            exit 1
+        fi
         echo "Generating Xcode project from $PROJECT_SPEC..."
         xcodegen generate --spec "$PROJECT_SPEC" >/tmp/dune-xcodegen.log 2>&1
 

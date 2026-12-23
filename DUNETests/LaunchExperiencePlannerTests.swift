@@ -1,9 +1,33 @@
 import Foundation
 import Testing
+import UIKit
 @testable import DUNE
 
 @Suite("LaunchExperiencePlanner")
 struct LaunchExperiencePlannerTests {
+    @Test("Hosted unit tests use an isolated app while ordinary and UI test launches use DUNE")
+    func isolatedUnitTestHostRouting() {
+        let testEnvironment = ["XCTestConfigurationFilePath": "/tmp/fixture.xctestconfiguration"]
+        #expect(DUNEAppEntryPoint.usesUnitTestHost(environment: testEnvironment, arguments: []))
+        #expect(!DUNEAppEntryPoint.usesUnitTestHost(environment: [:], arguments: []))
+        for argument in ["--uitesting", "--healthkit-permission-uitest"] {
+            #expect(!DUNEAppEntryPoint.usesUnitTestHost(environment: testEnvironment, arguments: [argument]))
+            #expect(!DUNEAppEntryPoint.usesUnitTestHost(environment: [:], arguments: [argument]))
+        }
+    }
+
+    @Test("The hosted unit test app provides a window scene without configuring production intents")
+    @MainActor
+    func isolatedUnitTestHostScene() throws {
+        #expect(UIApplication.shared.connectedScenes.contains { $0 is UIWindowScene })
+        do {
+            _ = try DUNEAppIntentStore.shared.workoutTemplates()
+            Issue.record("The hosted unit test app configured the production intent store")
+        } catch DUNEAppIntentError.unavailable {
+            // The production runtime is intentionally never initialized.
+        }
+    }
+
     @Test("Workout health access action changes with the runtime and scene phase")
     @MainActor
     func workoutHealthAccessActionIdentity() async {

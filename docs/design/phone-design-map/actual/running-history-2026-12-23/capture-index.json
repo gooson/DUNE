@@ -1,0 +1,591 @@
+{
+  "base_revision": "8c3647184d1c9503168d77fb4c915751efc09c24",
+  "source_hashes": {
+    "DUNE/Presentation/Exercise/RunningHistoryView.swift": "a6d4af41f0c21963d60df96eda6af3bff34b37a9e5f60485bc2dfdf204886c18",
+    "DUNE/Presentation/Exercise/ExerciseSessionDetailView.swift": "bccd605730f4320d55e62af7fad76c6d785cc9cf8c45b473125e6af43607b2e1",
+    "DUNE/Presentation/Exercise/HealthKitWorkoutDetailView.swift": "a78832f6d529ad5f635b426fe04e42f60cc7b9b0b374d604f342822fb50fb22d",
+    "DUNE/Data/HealthKit/WorkoutQueryService.swift": "ef020c301deae22ca559e284bb198ee6befc7fa6a8369ecdd7f2a5356d4554fe",
+    "DUNE/App/TestDataSeeder.swift": "9617cb1f004e68660061344ab04a6fd006d226b6c4d6ebc7f080054ee2c1b807",
+    "DUNE/Data/Services/SimulatorAdvancedMockData.swift": "24e2911f9715a95ee05c7d2fd7b51d4dca80e6a2431e32ccea2683943c211282",
+    "DUNEUITests/Full/CardioWorkoutDetailUITests.swift": "d28e756b17001b04a885490e64673534a91d3f78e7ba46c141a20dab0a603be3"
+  },
+  "fixture": "합성 Apple 건강 운동과 DUNE 수기 운동, 실제 계정 데이터 미사용",
+  "runs": [
+    {
+      "key": "iphone",
+      "device": "iPhone 17 · iOS 27.3",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-24-06-+0900.xcresult",
+      "log": ".xcodebuild/running-history-ui-recheck.log",
+      "passed": [
+        "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()",
+        "CardioWorkoutDetailUITests/testLocalRunningHistoryLinkWithoutDefinitionID()",
+        "CardioWorkoutDetailUITests/testStrengthSessionHistoryLinkSpacingFromRecentActivity()"
+      ],
+      "test_source_sha256": "cc1bdb5e6d0b5db3afa09ca9e3bfd8f5fca14081f2df0aa9d094c5e69efa0167"
+    },
+    {
+      "key": "ipad",
+      "device": "iPad Pro 13형 (M5) · iOS 27.3",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-27-45-+0900.xcresult",
+      "log": ".xcodebuild/running-history-ipad.log",
+      "passed": [
+        "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()",
+        "CardioWorkoutDetailUITests/testStrengthSessionHistoryLinkHasBottomSpacing()"
+      ],
+      "test_source_sha256": "cc1bdb5e6d0b5db3afa09ca9e3bfd8f5fca14081f2df0aa9d094c5e69efa0167"
+    },
+    {
+      "key": "duo-folded",
+      "device": "iPhone Duo 접힘 · iOS 27.3",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-31-05-+0900.xcresult",
+      "log": ".xcodebuild/running-history-duo-folded.log",
+      "passed": [
+        "CardioWorkoutDetailUITests/testStrengthSessionHistoryLinkHasBottomSpacing()"
+      ],
+      "test_source_sha256": "cc1bdb5e6d0b5db3afa09ca9e3bfd8f5fca14081f2df0aa9d094c5e69efa0167",
+      "panel_readback": {
+        "before": {
+          "source": ".xcodebuild/running-history-duo-folded-before.json",
+          "active_panel": "LCD",
+          "display_id": 1,
+          "native_size": [
+            1398,
+            2034
+          ],
+          "orientation": "rot0"
+        },
+        "after": {
+          "source": ".xcodebuild/running-history-duo-folded-after.json",
+          "active_panel": "LCD",
+          "display_id": 1,
+          "native_size": [
+            1398,
+            2034
+          ],
+          "orientation": "rot0"
+        }
+      },
+      "angle_query": "Xcode 27.3 devicectl motion hinge-angle 명령을 지원하지 않아 숫자 각도는 미확인. 활성 패널 전후 확인."
+    },
+    {
+      "key": "duo-unfolded",
+      "device": "iPhone Duo 펼침 · iOS 27.3",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-33-29-+0900.xcresult",
+      "log": ".xcodebuild/running-history-duo-unfolded.log",
+      "passed": [
+        "CardioWorkoutDetailUITests/testStrengthSessionHistoryLinkHasBottomSpacing()"
+      ],
+      "test_source_sha256": "cc1bdb5e6d0b5db3afa09ca9e3bfd8f5fca14081f2df0aa9d094c5e69efa0167",
+      "panel_readback": {
+        "before": {
+          "source": ".xcodebuild/running-history-duo-unfolded-before.json",
+          "active_panel": "LCD-1",
+          "display_id": 3,
+          "native_size": [
+            2007,
+            2853
+          ],
+          "orientation": "rot90"
+        },
+        "after": {
+          "source": ".xcodebuild/running-history-duo-unfolded-after.json",
+          "active_panel": "LCD-1",
+          "display_id": 3,
+          "native_size": [
+            2007,
+            2853
+          ],
+          "orientation": "rot90"
+        }
+      },
+      "angle_query": "Xcode 27.3 devicectl motion hinge-angle 명령을 지원하지 않아 숫자 각도는 미확인. 활성 패널 전후 확인."
+    },
+    {
+      "key": "duo-folded",
+      "device": "iPhone Duo 접힘 · iOS 27.3",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-35-32-+0900.xcresult",
+      "log": ".xcodebuild/running-history-duo-recheck-folded.log",
+      "passed": [
+        "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()"
+      ],
+      "test_source_sha256": "d28e756b17001b04a885490e64673534a91d3f78e7ba46c141a20dab0a603be3",
+      "panel_readback": {
+        "before": {
+          "source": ".xcodebuild/running-history-duo-recheck-folded-before.json",
+          "active_panel": "LCD",
+          "display_id": 1,
+          "native_size": [
+            1398,
+            2034
+          ],
+          "orientation": "rot0"
+        },
+        "after": {
+          "source": ".xcodebuild/running-history-duo-recheck-folded-after.json",
+          "active_panel": "LCD",
+          "display_id": 1,
+          "native_size": [
+            1398,
+            2034
+          ],
+          "orientation": "rot0"
+        }
+      },
+      "angle_query": "Xcode 27.3 숫자 각도 조회 미지원; 활성 패널 확인."
+    },
+    {
+      "key": "duo-unfolded",
+      "device": "iPhone Duo 펼침 · iOS 27.3",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-36-53-+0900.xcresult",
+      "log": ".xcodebuild/running-history-duo-recheck-unfolded.log",
+      "passed": [
+        "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()"
+      ],
+      "test_source_sha256": "d28e756b17001b04a885490e64673534a91d3f78e7ba46c141a20dab0a603be3",
+      "panel_readback": {
+        "before": {
+          "source": ".xcodebuild/running-history-duo-recheck-unfolded-before.json",
+          "active_panel": "LCD-1",
+          "display_id": 3,
+          "native_size": [
+            2007,
+            2853
+          ],
+          "orientation": "rot90"
+        },
+        "after": {
+          "source": ".xcodebuild/running-history-duo-recheck-unfolded-after.json",
+          "active_panel": "LCD-1",
+          "display_id": 3,
+          "native_size": [
+            2007,
+            2853
+          ],
+          "orientation": "rot90"
+        }
+      },
+      "angle_query": "Xcode 27.3 숫자 각도 조회 미지원; 활성 패널 확인."
+    }
+  ],
+  "unverified": "실제 Apple 건강 계정과 물리 기기, 한국어·다크 모드 및 별도 큰 글씨 상태는 미검증이다. Duo 접힘·펼침 활성 패널은 최초 성공 실행 전후에 확인했다. 리뷰 보완 뒤 데이터 조회·중복·측정값 변경을 iPhone에서 검증했다. 기존 iPad·Duo 원본은 이전 시점의 레이아웃·탐색 증거이며 최종 수정 이후 별도 재촬영하지 않았다.",
+  "verification_notes": [
+    "iPhone 첫 이력 검사에서 행 중앙 탭으로 상세 진입이 실패해 행 전체 hit area를 수정했다. 후속 iPhone UI 3개 통과.",
+    "Duo 초기 풀 이력 검사에서 상세 진입 뒤 시스템 레일 BackButton 탐색이 실패했다. 앱 화면은 그대로였으며 UI 테스트 탐색만 수정한 뒤 실패했던 셀렉터를 두 자세에서 각각 재검증해 통과했다. 초기 두 자세의 근력 하단 여백 검사 통과 증거는 재사용했다."
+  ],
+  "captures": [
+    {
+      "screen_id": "W27",
+      "title": "달리기 이력에서 선택한 수기 기록 상세",
+      "device": "iPhone 17 · iOS 27.3",
+      "udid": "E45FF3AE-E18F-4376-A1E2-342D53871938",
+      "test": "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-24-06-+0900.xcresult",
+      "log": ".xcodebuild/running-history-ui-recheck.log",
+      "image": "iphone/W27-running-from-history.png",
+      "image_sha256": "3b80bde0ed7c6d23b2b913697b74b90996617c3786695dea2990bf3bd2f30cf8",
+      "image_attachment": "W27-running-from-history_0_7C4FE6BC-3917-42E8-BEA4-941314E0C041.png",
+      "captured_at": "2026-12-23T06:25:15.722000+00:00"
+    },
+    {
+      "screen_id": "W26",
+      "title": "90일 이상 지난 건강 기록과 DUNE 기록",
+      "device": "iPhone 17 · iOS 27.3",
+      "udid": "E45FF3AE-E18F-4376-A1E2-342D53871938",
+      "test": "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-24-06-+0900.xcresult",
+      "log": ".xcodebuild/running-history-ui-recheck.log",
+      "image": "iphone/W26-running-older-sessions.png",
+      "image_sha256": "bb7addc281e811389b4672d268cdc7207ebce973ef54dc404aea63b783075dc0",
+      "image_attachment": "W26-running-older-sessions_0_4D3491FE-E4DB-477C-94D7-280C88D31768.png",
+      "captured_at": "2026-12-23T06:25:13.706000+00:00"
+    },
+    {
+      "screen_id": "W26",
+      "title": "달리기 역대 기록 · 누적 거리와 세션 수",
+      "device": "iPhone 17 · iOS 27.3",
+      "udid": "E45FF3AE-E18F-4376-A1E2-342D53871938",
+      "test": "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-24-06-+0900.xcresult",
+      "log": ".xcodebuild/running-history-ui-recheck.log",
+      "image": "iphone/W26-running-history.png",
+      "image_sha256": "de0f01d2753f73c2c66eef240d306168609df0a85f7aae7d8f14ef540b8fd3f1",
+      "image_attachment": "W26-running-history_0_293C4440-E6C0-4484-8BC2-74F0FF969D93.png",
+      "captured_at": "2026-12-23T06:25:12.048000+00:00"
+    },
+    {
+      "screen_id": "W28",
+      "title": "Apple 건강 달리기 상세 · 전체 세션 보기",
+      "device": "iPhone 17 · iOS 27.3",
+      "udid": "E45FF3AE-E18F-4376-A1E2-342D53871938",
+      "test": "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-24-06-+0900.xcresult",
+      "log": ".xcodebuild/running-history-ui-recheck.log",
+      "image": "iphone/W28-running-history-link.png",
+      "image_sha256": "811aeba2cea198b7f1726873ab013de43761703dff7fd1e1bd6c34a447e3c49b",
+      "image_attachment": "W28-running-history-link_0_79B73B3D-B2DB-4ECF-97F6-483AA5248C67.png",
+      "captured_at": "2026-12-23T06:25:08.604000+00:00"
+    },
+    {
+      "screen_id": "W27",
+      "title": "DUNE 달리기 상세 · 전체 세션 보기",
+      "device": "iPhone 17 · iOS 27.3",
+      "udid": "E45FF3AE-E18F-4376-A1E2-342D53871938",
+      "test": "CardioWorkoutDetailUITests/testLocalRunningHistoryLinkWithoutDefinitionID()",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-24-06-+0900.xcresult",
+      "log": ".xcodebuild/running-history-ui-recheck.log",
+      "image": "iphone/W27-local-running-history-link.png",
+      "image_sha256": "ef4048e8d2490248527dfb89168adc8850e10f5103b58e8f8e4d56e08e625839",
+      "image_attachment": "W27-local-running-history-link_0_6212590D-AD9B-43F1-822D-F38B0126F0EC.png",
+      "captured_at": "2026-12-23T06:26:01.195000+00:00"
+    },
+    {
+      "screen_id": "W27",
+      "title": "Activity에서 연 근력 상세 · 탭 바 위 여백",
+      "device": "iPhone 17 · iOS 27.3",
+      "udid": "E45FF3AE-E18F-4376-A1E2-342D53871938",
+      "test": "CardioWorkoutDetailUITests/testStrengthSessionHistoryLinkSpacingFromRecentActivity()",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-24-06-+0900.xcresult",
+      "log": ".xcodebuild/running-history-ui-recheck.log",
+      "image": "iphone/W27-strength-history-tab-spacing.png",
+      "image_sha256": "16eb48e56dff615392db4125c28da54bdac450785ae2cdd5d59e67cbe723243a",
+      "image_attachment": "W27-strength-history-tab-spacing_0_49E5F0D3-4606-4B3E-BB36-2D39BA1EEA36.png",
+      "captured_at": "2026-12-23T06:26:30.170000+00:00"
+    },
+    {
+      "screen_id": "W27",
+      "title": "달리기 이력에서 선택한 수기 기록 상세",
+      "device": "iPad Pro 13형 (M5) · iOS 27.3",
+      "udid": "66C1BF1B-8946-49E0-9A7C-15EEF215113D",
+      "test": "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-27-45-+0900.xcresult",
+      "log": ".xcodebuild/running-history-ipad.log",
+      "image": "ipad/W27-running-from-history.png",
+      "image_sha256": "dbc08f01f69542603ddcd018cdfbd05752f9f4b5ffeb4179aa4e2f7b3a2ece37",
+      "image_attachment": "W27-running-from-history_0_D4F844C6-ABEF-4E2C-9F38-16F52D85D88C.png",
+      "captured_at": "2026-12-23T06:29:06.232000+00:00"
+    },
+    {
+      "screen_id": "W26",
+      "title": "90일 이상 지난 건강 기록과 DUNE 기록",
+      "device": "iPad Pro 13형 (M5) · iOS 27.3",
+      "udid": "66C1BF1B-8946-49E0-9A7C-15EEF215113D",
+      "test": "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-27-45-+0900.xcresult",
+      "log": ".xcodebuild/running-history-ipad.log",
+      "image": "ipad/W26-running-older-sessions.png",
+      "image_sha256": "af1fa1952c7442fac6bc912f2893f0b6345c8a0e90d22490d97e5edd9aa7ca3e",
+      "image_attachment": "W26-running-older-sessions_0_8BF95BB6-82B8-455C-9359-4F0ED9A976B6.png",
+      "captured_at": "2026-12-23T06:29:04.197000+00:00"
+    },
+    {
+      "screen_id": "W26",
+      "title": "달리기 역대 기록 · 누적 거리와 세션 수",
+      "device": "iPad Pro 13형 (M5) · iOS 27.3",
+      "udid": "66C1BF1B-8946-49E0-9A7C-15EEF215113D",
+      "test": "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-27-45-+0900.xcresult",
+      "log": ".xcodebuild/running-history-ipad.log",
+      "image": "ipad/W26-running-history.png",
+      "image_sha256": "df6bc3e97b66aee34142833538a10c92c28f268664ff60d776c6ed4a6c987c07",
+      "image_attachment": "W26-running-history_0_02D91B37-2E72-483F-8748-B5EB895F9311.png",
+      "captured_at": "2026-12-23T06:29:02.969000+00:00"
+    },
+    {
+      "screen_id": "W28",
+      "title": "Apple 건강 달리기 상세 · 전체 세션 보기",
+      "device": "iPad Pro 13형 (M5) · iOS 27.3",
+      "udid": "66C1BF1B-8946-49E0-9A7C-15EEF215113D",
+      "test": "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-27-45-+0900.xcresult",
+      "log": ".xcodebuild/running-history-ipad.log",
+      "image": "ipad/W28-running-history-link.png",
+      "image_sha256": "3a99c617eaf55bba1a058e8d040a9061f0f242e555c18f9821e21556dd9ea7a1",
+      "image_attachment": "W28-running-history-link_0_43878E65-45C5-432D-AF7C-1C153B35EF7C.png",
+      "captured_at": "2026-12-23T06:28:59.450000+00:00"
+    },
+    {
+      "screen_id": "W27",
+      "title": "근력 상세 · 전체 세션 보기 하단 여백",
+      "device": "iPad Pro 13형 (M5) · iOS 27.3",
+      "udid": "66C1BF1B-8946-49E0-9A7C-15EEF215113D",
+      "test": "CardioWorkoutDetailUITests/testStrengthSessionHistoryLinkHasBottomSpacing()",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-27-45-+0900.xcresult",
+      "log": ".xcodebuild/running-history-ipad.log",
+      "image": "ipad/W27-strength-history-bottom-spacing.png",
+      "image_sha256": "79935f23595a2659cc46a3cb827a9ea504d59ffd402be9871dc32e4bfd38c37d",
+      "image_attachment": "W27-strength-history-bottom-spacing_0_7C42DF31-0E70-42A8-8F6B-2A16E6F3DEE1.png",
+      "captured_at": "2026-12-23T06:29:31.182000+00:00"
+    },
+    {
+      "screen_id": "W27",
+      "title": "근력 상세 · 전체 세션 보기 하단 여백",
+      "device": "iPhone Duo 접힘 · iOS 27.3",
+      "udid": "C3119027-F38F-44B9-A523-9C6A20CA52E0",
+      "test": "CardioWorkoutDetailUITests/testStrengthSessionHistoryLinkHasBottomSpacing()",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-31-05-+0900.xcresult",
+      "log": ".xcodebuild/running-history-duo-folded.log",
+      "image": "duo-folded/W27-strength-history-bottom-spacing.png",
+      "image_sha256": "052773f2c9ce69768f1b9ecd165d174c4556333ffd7e5223cabac8175a47cb79",
+      "image_attachment": "W27-strength-history-bottom-spacing_0_CDDCE339-D1B3-4FCA-9E35-4F2FB97A5A4C.png",
+      "captured_at": "2026-12-23T06:33:09.282000+00:00"
+    },
+    {
+      "screen_id": "W27",
+      "title": "근력 상세 · 전체 세션 보기 하단 여백",
+      "device": "iPhone Duo 펼침 · iOS 27.3",
+      "udid": "C3119027-F38F-44B9-A523-9C6A20CA52E0",
+      "test": "CardioWorkoutDetailUITests/testStrengthSessionHistoryLinkHasBottomSpacing()",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-33-29-+0900.xcresult",
+      "log": ".xcodebuild/running-history-duo-unfolded.log",
+      "image": "duo-unfolded/W27-strength-history-bottom-spacing.png",
+      "image_sha256": "7126f7005a4092e8ec281d79785c65e132818ed87ad933c1665ea90296ac00c0",
+      "image_attachment": "W27-strength-history-bottom-spacing_0_901F297B-7461-46E0-AC58-47EC7C8D55F2.png",
+      "captured_at": "2026-12-23T06:34:41.310000+00:00"
+    },
+    {
+      "screen_id": "W27",
+      "title": "달리기 이력에서 선택한 수기 기록 상세",
+      "device": "iPhone Duo 접힘 · iOS 27.3",
+      "udid": "C3119027-F38F-44B9-A523-9C6A20CA52E0",
+      "test": "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-35-32-+0900.xcresult",
+      "log": ".xcodebuild/running-history-duo-recheck-folded.log",
+      "image": "duo-folded/W27-running-from-history.png",
+      "image_sha256": "908ea0be06e55aac156e68cd6923db3d6adeddfdf930817a3c271146f17b4eaf",
+      "image_attachment": "W27-running-from-history_0_BF68CA16-6F86-4812-A4FB-FC1DDE87F389.png",
+      "captured_at": "2026-12-23T06:36:37.017000+00:00"
+    },
+    {
+      "screen_id": "W26",
+      "title": "90일 이상 지난 건강 기록과 DUNE 기록",
+      "device": "iPhone Duo 접힘 · iOS 27.3",
+      "udid": "C3119027-F38F-44B9-A523-9C6A20CA52E0",
+      "test": "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-35-32-+0900.xcresult",
+      "log": ".xcodebuild/running-history-duo-recheck-folded.log",
+      "image": "duo-folded/W26-running-older-sessions.png",
+      "image_sha256": "21ce33edf5e135834f2e1d9be703d5082c7557254b50abe6a94c8d944f6b6207",
+      "image_attachment": "W26-running-older-sessions_0_32C4ED91-818B-4D1A-9D61-024551A5620B.png",
+      "captured_at": "2026-12-23T06:36:35.027000+00:00"
+    },
+    {
+      "screen_id": "W26",
+      "title": "달리기 역대 기록 · 누적 거리와 세션 수",
+      "device": "iPhone Duo 접힘 · iOS 27.3",
+      "udid": "C3119027-F38F-44B9-A523-9C6A20CA52E0",
+      "test": "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-35-32-+0900.xcresult",
+      "log": ".xcodebuild/running-history-duo-recheck-folded.log",
+      "image": "duo-folded/W26-running-history.png",
+      "image_sha256": "8657f0b468e4c3f894d0c08c78e965d7141f4630c5e02fad8d4cf2a67002eb75",
+      "image_attachment": "W26-running-history_0_F82B35F1-5DBE-4687-BC67-41B050C49DB8.png",
+      "captured_at": "2026-12-23T06:36:33.856000+00:00"
+    },
+    {
+      "screen_id": "W28",
+      "title": "Apple 건강 달리기 상세 · 전체 세션 보기",
+      "device": "iPhone Duo 접힘 · iOS 27.3",
+      "udid": "C3119027-F38F-44B9-A523-9C6A20CA52E0",
+      "test": "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-35-32-+0900.xcresult",
+      "log": ".xcodebuild/running-history-duo-recheck-folded.log",
+      "image": "duo-folded/W28-running-history-link.png",
+      "image_sha256": "1d456cd32f6e690edd0b89e9d351145c730c59166ff5504a2e859001b6f99252",
+      "image_attachment": "W28-running-history-link_0_747F14D9-F0A7-4822-94A1-C512716577B8.png",
+      "captured_at": "2026-12-23T06:36:30.637000+00:00"
+    },
+    {
+      "screen_id": "W27",
+      "title": "달리기 이력에서 선택한 수기 기록 상세",
+      "device": "iPhone Duo 펼침 · iOS 27.3",
+      "udid": "C3119027-F38F-44B9-A523-9C6A20CA52E0",
+      "test": "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-36-53-+0900.xcresult",
+      "log": ".xcodebuild/running-history-duo-recheck-unfolded.log",
+      "image": "duo-unfolded/W27-running-from-history.png",
+      "image_sha256": "e770b04e57dad41e490e6304002300e717acc08bc88a07991607bef6b1914fe9",
+      "image_attachment": "W27-running-from-history_0_A3CE6782-494E-4014-9C7E-72F2E551E0B9.png",
+      "captured_at": "2026-12-23T06:37:37.797000+00:00"
+    },
+    {
+      "screen_id": "W26",
+      "title": "90일 이상 지난 건강 기록과 DUNE 기록",
+      "device": "iPhone Duo 펼침 · iOS 27.3",
+      "udid": "C3119027-F38F-44B9-A523-9C6A20CA52E0",
+      "test": "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-36-53-+0900.xcresult",
+      "log": ".xcodebuild/running-history-duo-recheck-unfolded.log",
+      "image": "duo-unfolded/W26-running-older-sessions.png",
+      "image_sha256": "34ad4092dbf3c911e5394611868943f373ad5e9d26157ec8aeac2e6439654d1e",
+      "image_attachment": "W26-running-older-sessions_0_3FD838F8-729E-47C6-8300-D1B42BA0E1F6.png",
+      "captured_at": "2026-12-23T06:37:35.702000+00:00"
+    },
+    {
+      "screen_id": "W26",
+      "title": "달리기 역대 기록 · 누적 거리와 세션 수",
+      "device": "iPhone Duo 펼침 · iOS 27.3",
+      "udid": "C3119027-F38F-44B9-A523-9C6A20CA52E0",
+      "test": "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-36-53-+0900.xcresult",
+      "log": ".xcodebuild/running-history-duo-recheck-unfolded.log",
+      "image": "duo-unfolded/W26-running-history.png",
+      "image_sha256": "82c6f5324f2feabb09d8ac0307a2e13dd003bbd5ca327813b2c30db72ba374fe",
+      "image_attachment": "W26-running-history_0_F1FAA1C6-1E8C-46BD-8241-60E65AA34702.png",
+      "captured_at": "2026-12-23T06:37:34.433000+00:00"
+    },
+    {
+      "screen_id": "W28",
+      "title": "Apple 건강 달리기 상세 · 전체 세션 보기",
+      "device": "iPhone Duo 펼침 · iOS 27.3",
+      "udid": "C3119027-F38F-44B9-A523-9C6A20CA52E0",
+      "test": "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()",
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_15-36-53-+0900.xcresult",
+      "log": ".xcodebuild/running-history-duo-recheck-unfolded.log",
+      "image": "duo-unfolded/W28-running-history-link.png",
+      "image_sha256": "007802f942bcbbd588605bd340b88325d370d049853f222047f8ab341f0074ca",
+      "image_attachment": "W28-running-history-link_0_FCA42FF0-2C29-47D6-9899-2F8C45FDFD15.png",
+      "captured_at": "2026-12-23T06:37:31.100000+00:00"
+    }
+  ],
+  "post_review": {
+    "source_revision": "28da96565347df97c9f7c8e1413fcf8da6fc5ce8",
+    "source_hashes": {
+      "DUNE/Presentation/Exercise/RunningHistoryView.swift": "0cefa56c0314941688253da9a6988c33e5bf78e7e8beef683182b2988c66e007",
+      "DUNE/Presentation/Exercise/ExerciseSessionDetailView.swift": "bccd605730f4320d55e62af7fad76c6d785cc9cf8c45b473125e6af43607b2e1",
+      "DUNE/Presentation/Exercise/HealthKitWorkoutDetailView.swift": "a78832f6d529ad5f635b426fe04e42f60cc7b9b0b374d604f342822fb50fb22d",
+      "DUNE/Data/HealthKit/WorkoutQueryService.swift": "d0f243bc4b1f22da7d2715606568f6d5c31da1479e9f87aac743817c8973c2b6",
+      "DUNE/App/TestDataSeeder.swift": "38751d15af92662facef3623cd9d146ed28dc6331c6276dfa0c39207d973befe",
+      "DUNE/Data/Services/SimulatorAdvancedMockData.swift": "24e2911f9715a95ee05c7d2fd7b51d4dca80e6a2431e32ccea2683943c211282",
+      "DUNEUITests/Full/CardioWorkoutDetailUITests.swift": "3126500828cb5c9f3d8fde66b6fcd4220fe9e3aaf3366540f250f2aa44f0ae5b",
+      "DUNE/Presentation/Shared/Extensions/WorkoutSummary+Dedup.swift": "bf398b69896ee7ebfea33f96108abdd514c83d43da1aad09cb2ecea0a58cf8ea",
+      "DUNE/Presentation/Shared/Models/ExerciseListItem.swift": "da7c2ba7d275ad5a64a5ef521ac8231638ad577305ed79608be3350375ade8d7",
+      "DUNETests/CardioAtlasLocalVisibilityTests.swift": "39fddd7327b2757549473a8c86e7b1f2835a8d671b00ef4a133a1ddca851bc2b"
+    },
+    "fixture": "기본 4건·31.20km와 opt-in 오류 후 최신 4건·26.00km, 합성 기록",
+    "unit": {
+      "passed": 31,
+      "suites": 4,
+      "log": ".xcodebuild/running-history-resolve-unit.log",
+      "pipeline_id": "running-history-resolve-unit"
+    },
+    "ui": {
+      "passed": 4,
+      "xcresult": ".deriveddata/ui-tests/Logs/Test/Test-DUNEUITests-2026.12.23_16-04-59-+0900.xcresult",
+      "log": ".xcodebuild/running-history-resolve-ui.log",
+      "pipeline_id": "running-history-resolve-ui",
+      "receipt": {
+        "schema_version": 1,
+        "status": "passed",
+        "target": "DUNEUITests",
+        "run_exit_status": 0,
+        "requested_selectors": [
+          "DUNEUITests/CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates",
+          "DUNEUITests/CardioWorkoutDetailUITests/testLocalRunningHistoryLinkWithoutDefinitionID",
+          "DUNEUITests/CardioWorkoutDetailUITests/testRunningHistoryRetryUsesAuthoritativeResultsAndLocalMetrics",
+          "DUNEUITests/CardioWorkoutDetailUITests/testStrengthSessionHistoryLinkSpacingFromRecentActivity"
+        ],
+        "skipped_selectors": [],
+        "evidence_scope": {
+          "kind": "selector_execution",
+          "complete_test_inventory": false
+        },
+        "counts": {
+          "executed": 4,
+          "passed": 4,
+          "skipped": 0,
+          "failed": 0
+        },
+        "passed_cases": 4,
+        "failures": [],
+        "required_selectors_missing": []
+      }
+    },
+    "captures": [
+      {
+        "screen_id": "W27",
+        "title": "수기 달리기 상세",
+        "test": "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()",
+        "device": "iPhone 17 · iOS 27.3",
+        "udid": "E45FF3AE-E18F-4376-A1E2-342D53871938",
+        "image": "iphone-post-review/W27-running-from-history.png",
+        "image_sha256": "f4359c23543f11d6f40029ec516c079b52673f15c09bd8264acf4e7002a4a8ca",
+        "image_attachment": "W27-running-from-history_0_819AC883-8B5E-4C5C-A9B5-C718B2C4619E.png"
+      },
+      {
+        "screen_id": "W26",
+        "title": "과거 운동",
+        "test": "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()",
+        "device": "iPhone 17 · iOS 27.3",
+        "udid": "E45FF3AE-E18F-4376-A1E2-342D53871938",
+        "image": "iphone-post-review/W26-running-older-sessions.png",
+        "image_sha256": "3baf245674e306e336c28f203b6dc7aa89090381cacedc8349a9e12cd48123cc",
+        "image_attachment": "W26-running-older-sessions_0_1A889D9E-0BF9-40EC-9C3F-D0C32DBA52B3.png"
+      },
+      {
+        "screen_id": "W26",
+        "title": "달리기 전체 이력",
+        "test": "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()",
+        "device": "iPhone 17 · iOS 27.3",
+        "udid": "E45FF3AE-E18F-4376-A1E2-342D53871938",
+        "image": "iphone-post-review/W26-running-history.png",
+        "image_sha256": "71692a5e455d35343a54b924653bb32cc40e155f8d35c5261cc1d28588ef5063",
+        "image_attachment": "W26-running-history_0_BD3D88FB-43A0-46B2-BD85-4E3DA70C366F.png"
+      },
+      {
+        "screen_id": "W28",
+        "title": "Apple 건강 달리기 전체 세션 보기",
+        "test": "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()",
+        "device": "iPhone 17 · iOS 27.3",
+        "udid": "E45FF3AE-E18F-4376-A1E2-342D53871938",
+        "image": "iphone-post-review/W28-running-history-link.png",
+        "image_sha256": "717eb021c3cdb918c1f225b023b7827f3cdd88331f2f604c5b69d0e91b9386c1",
+        "image_attachment": "W28-running-history-link_0_BC757433-D05B-422B-A721-22E095F6D037.png"
+      },
+      {
+        "screen_id": "W27",
+        "title": "수기 달리기 전체 세션 보기 및 여백",
+        "test": "CardioWorkoutDetailUITests/testLocalRunningHistoryLinkWithoutDefinitionID()",
+        "device": "iPhone 17 · iOS 27.3",
+        "udid": "E45FF3AE-E18F-4376-A1E2-342D53871938",
+        "image": "iphone-post-review/W27-local-running-history-link.png",
+        "image_sha256": "f390b0133c5c6c3dbffd8237b24a7378af62773f77036e5e3e14bb233ee5594e",
+        "image_attachment": "W27-local-running-history-link_0_F4A3EEBF-3E5F-46FA-91B5-3D2CA5B99469.png"
+      },
+      {
+        "screen_id": "W26",
+        "title": "다시 시도 후 4건·26km와 유효 거리",
+        "test": "CardioWorkoutDetailUITests/testRunningHistoryRetryUsesAuthoritativeResultsAndLocalMetrics()",
+        "device": "iPhone 17 · iOS 27.3",
+        "udid": "E45FF3AE-E18F-4376-A1E2-342D53871938",
+        "image": "iphone-post-review/W26-running-history-retry-recovered.png",
+        "image_sha256": "879793eee80f651f3daeeaf746f8e7830730df6f6fd8d70ae615558cd26bac0d",
+        "image_attachment": "W26-running-history-retry-recovered_0_171C41EB-4765-4A2C-8344-38BFB915E909.png"
+      },
+      {
+        "screen_id": "W26",
+        "title": "조회 오류와 다시 시도",
+        "test": "CardioWorkoutDetailUITests/testRunningHistoryRetryUsesAuthoritativeResultsAndLocalMetrics()",
+        "device": "iPhone 17 · iOS 27.3",
+        "udid": "E45FF3AE-E18F-4376-A1E2-342D53871938",
+        "image": "iphone-post-review/W26-running-history-retry.png",
+        "image_sha256": "ed785eb811cd04488d28dea242ad918fcdcfeaf9e19bcf4a9bc68a6fbf56180b",
+        "image_attachment": "W26-running-history-retry_0_043188AB-29C6-423C-9778-E1BBB4FA520B.png"
+      },
+      {
+        "screen_id": "W27",
+        "title": "Activity 근력 상세 하단 여백",
+        "test": "CardioWorkoutDetailUITests/testStrengthSessionHistoryLinkSpacingFromRecentActivity()",
+        "device": "iPhone 17 · iOS 27.3",
+        "udid": "E45FF3AE-E18F-4376-A1E2-342D53871938",
+        "image": "iphone-post-review/W27-strength-history-tab-spacing.png",
+        "image_sha256": "07fb372e93671589e086b504d7ebaa2723346c3f1f0b55b4df68e3027c26e786",
+        "image_attachment": "W27-strength-history-tab-spacing_0_A1917C61-C1C2-424F-86A5-713257CA0BA0.png"
+      }
+    ],
+    "notes": [
+      "All known source hashes match the reviewed source revision.",
+      "Prior iPad and Duo screen evidence retains original source hashes and panel readback.",
+      "Final tested success/failure/retry and margin states are available as new iPhone screenshots."
+    ]
+  }
+}

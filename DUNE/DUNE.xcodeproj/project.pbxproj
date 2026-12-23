@@ -1514,6 +1514,7 @@
 		C51BE9915FD3F4A1C7664F5B /* BadgeUniverseEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ECBA3C88506D50929FC8CB9 /* BadgeUniverseEvaluator.swift */; };
 		C546B546A664067DE86C9B3A /* BedtimeReminderLeadTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3963CA832623AE166E210458 /* BedtimeReminderLeadTime.swift */; };
 		C56B4C87136BB78ED3E752F3 /* ImmersiveRecoveryAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 521950DB037ABDF33B0CF59D /* ImmersiveRecoveryAnalyzer.swift */; };
+		C56F664E089DDB297051B825 /* RunningHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40506420180EA2FEAFE09F8C /* RunningHistoryView.swift */; };
 		C5ACA6DE702F654AB70474EC /* TimePeriodTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 594FC93D0C20E4F8A7F02483 /* TimePeriodTests.swift */; };
 		C5BBBD4D659A80BA5EC77151 /* ConditionScoreHRVDensityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B1490E4490153478CEF2E5B /* ConditionScoreHRVDensityTests.swift */; };
 		C614ECE9B2956C4F09C36A51 /* BriefingEvidenceLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71FA49676DCEA46B7A2D6BD9 /* BriefingEvidenceLoader.swift */; };
@@ -2483,6 +2484,7 @@
 		3F82FBF1529280B268792C51 /* ConditionExplainerSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConditionExplainerSection.swift; sourceTree = "<group>"; };
 		3FE19D6E196897D06913E8F1 /* ExerciseSessionDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseSessionDetailView.swift; sourceTree = "<group>"; };
 		401B89E31CAC25399775C95E /* CardioWorkoutDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardioWorkoutDetail.swift; sourceTree = "<group>"; };
+		40506420180EA2FEAFE09F8C /* RunningHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunningHistoryView.swift; sourceTree = "<group>"; };
 		4087B1E4B9E03A54843804F3 /* CardioMetricProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardioMetricProfile.swift; sourceTree = "<group>"; };
 		40BD3090CFE34842F985F701 /* DesertDuneShapeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesertDuneShapeTests.swift; sourceTree = "<group>"; };
 		40CEA49F747A219A6A3A79A3 /* ExerciseDefaultRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseDefaultRecord.swift; sourceTree = "<group>"; };
@@ -4064,6 +4066,7 @@
 				7178FA7BF37DE1974F9F83FE /* HealthKitWorkoutDetailView.swift */,
 				78B4BDE63B8DF09D22EEA85E /* HealthKitWorkoutDetailViewModel.swift */,
 				707A204BEA5651D3AC0BD6B9 /* RestTimerViewModel.swift */,
+				40506420180EA2FEAFE09F8C /* RunningHistoryView.swift */,
 				68FDD2541D8E466F9909EAE5 /* TemplateExerciseResolver.swift */,
 				B8208F39FA31799988FBDC9A /* TemplateWorkoutContainerView.swift */,
 				8EDCDE1C6BCD0AB6FF1ECB7E /* TemplateWorkoutView.swift */,
@@ -7384,6 +7387,7 @@
 				CD8A742A7943E90BA129BD7A /* RestTimerView.swift in Sources */,
 				5210F4E0317D40AABD8E90E4 /* RestTimerViewModel.swift in Sources */,
 				BB803866D9AC325E63FFBB57 /* RewardProgressSection.swift in Sources */,
+				C56F664E089DDB297051B825 /* RunningHistoryView.swift in Sources */,
 				E2CCD5A92E3DA0C10D50C761 /* RunningVoiceRecording.swift in Sources */,
 				8CEE3730928D8E2A41AA438F /* SakuraBranchShape.swift in Sources */,
 				DE1EDD869723F6CC0B68C127 /* SakuraPetalShape.swift in Sources */,

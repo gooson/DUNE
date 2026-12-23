@@ -351,6 +351,8 @@ run_suite() {
             else
                 local build_exit=$?
                 tail -n 80 "$build_log"
+                # Compiler errors may be much earlier in a concurrent build log.
+                python3 "$TEST_SUMMARY" "$build_log" "$build_exit" "$platform test build" || true
                 exit "$build_exit"
             fi
             preboot_from_destination "$destination" "$platform"

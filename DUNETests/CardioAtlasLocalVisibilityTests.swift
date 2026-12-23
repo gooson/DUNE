@@ -102,6 +102,32 @@ struct CardioAtlasLocalVisibilityTests {
         #expect(selected.isEmpty)
     }
 
+    @Test("Proximity dedup preserves strict two-minute bounds across negative-time buckets")
+    func proximityDedupAcrossBuckets() {
+        let recorded = Date(timeIntervalSinceReferenceDate: -1)
+        let local = ExerciseRecord(date: recorded, exerciseType: "running", duration: 1_200)
+        func candidate(_ id: String, offset: TimeInterval, isFromThisApp: Bool = true) -> WorkoutSummary {
+            WorkoutSummary(id: id, type: "Running", activityType: .running, duration: 1_200,
+                           calories: nil, distance: 2_000, date: recorded.addingTimeInterval(offset),
+                           isFromThisApp: isFromThisApp)
+        }
+        let before = candidate("before", offset: -119.999)
+        let after = candidate("after", offset: 119.999)
+        let boundary = candidate("boundary", offset: 120)
+        let external = candidate("external", offset: 1, isFromThisApp: false)
+        #expect([before, after, boundary, external].filteringAppDuplicates(against: [local]).map(\.id) == ["boundary", "external"])
+        #expect([before].localRecordsForDisplay(against: [local]).isEmpty)
+        #expect([boundary, external].localRecordsForDisplay(against: [local]).count == 1)
+    }
+
+    @Test("Known running activity includes a renamed legacy definition without set data")
+    func knownRunningActivityKeepsLegacyLocalRecord() {
+        let local = ExerciseRecord(date: date, exerciseType: "Tempo", duration: 1_200,
+                                   exerciseDefinitionID: "legacy-running")
+        #expect(ExerciseListItem.manualActivityType(for: local, definition: nil) == .running)
+        #expect([WorkoutSummary]().localRecordsForDisplay(against: [local], knownActivityType: .running).count == 1)
+    }
+
     private func localRun(healthKitWorkoutID: String? = nil) -> ExerciseRecord {
         ExerciseRecord(
             date: date,

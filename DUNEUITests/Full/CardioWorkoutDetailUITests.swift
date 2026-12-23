@@ -13,6 +13,137 @@ final class CardioWorkoutDetailUITests: ActivityExerciseSeededUITestBaseCase {
          "--ui-cardio-detail-fixture", "--ui-cardio-detail-reset"]
     }
 
+    func testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates() throws {
+        var configuration = launchConfiguration
+        configuration.additionalArguments.append("--ui-running-history-fixture")
+        launchApp(with: configuration)
+        try waitForInitialScreenReady()
+        try openWorkout(tempoRun)
+        let historyLink = app.buttons["healthkit-workout-view-history"].firstMatch
+        try reveal(historyLink, in: detailScroll, maxSwipes: 16)
+        addScreenshotAttachment(named: "W28-running-history-link")
+        historyLink.auditTap()
+
+        let history = app.scrollViews["running-history-screen"].firstMatch
+        XCTAssertTrue(history.waitForExistence(timeout: 10))
+        XCTAssertTrue(item("running-history-session-count").waitForExistence(timeout: 10))
+        XCTAssertTrue(item("running-history-session-count").label.contains("4"))
+        XCTAssertTrue(item("running-history-total-distance").label.contains("31.20"))
+        let tempo = app.buttons["running-history-row-\(tempoRun)"].firstMatch
+        try reveal(tempo, in: history, maxSwipes: 8)
+        XCTAssertTrue(tempo.label.contains("10.20"), tempo.label)
+        addScreenshotAttachment(named: "W26-running-history")
+        let older = app.buttons["running-history-row-mock-workout-running-older"].firstMatch
+        try reveal(older, in: history, maxSwipes: 16)
+        XCTAssertTrue(older.label.contains("8.00"), older.label)
+        let local = app.buttons["running-history-row-A2700000-0000-4000-8000-000000000001"].firstMatch
+        try reveal(local, in: history, maxSwipes: 16)
+        XCTAssertTrue(local.label.contains("5.00"), local.label)
+        XCTAssertLessThan(older.frame.minY, local.frame.minY)
+        XCTAssertFalse(item("running-history-row-A2700000-0000-4000-8000-000000000002").exists)
+        XCTAssertFalse(item("running-history-row-\(cycling)").exists)
+        addScreenshotAttachment(named: "W26-running-older-sessions")
+        local.auditTap()
+        XCTAssertTrue(item("exercise-session-detail-scroll").waitForExistence(timeout: 10))
+        XCTAssertFalse(item("exercise-session-view-history").exists)
+        addScreenshotAttachment(named: "W27-running-from-history")
+        // Duo uses a system back control in the side rail rather than a navigation bar.
+        let back = app.buttons.matching(identifier: "BackButton").allElementsBoundByIndex.last(where: \.isHittable)
+            ?? app.navigationBars.buttons.firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5) && back.isHittable)
+        back.auditTap()
+        XCTAssertTrue(history.waitForExistence(timeout: 10))
+        XCTAssertTrue(tempo.waitForExistence(timeout: 5))
+        tempo.auditTap()
+        XCTAssertTrue(item("healthkit-workout-detail-screen").waitForExistence(timeout: 10))
+        XCTAssertFalse(item("healthkit-workout-view-history").exists)
+    }
+
+    func testRunningHistoryRetryUsesAuthoritativeResultsAndLocalMetrics() throws {
+        var configuration = launchConfiguration
+        configuration.additionalArguments += ["--ui-running-history-fixture", "--ui-running-history-edge-fixture"]
+        launchApp(with: configuration)
+        try waitForInitialScreenReady()
+        try openWorkout(tempoRun)
+        let link = app.buttons["healthkit-workout-view-history"].firstMatch
+        try reveal(link, in: detailScroll, maxSwipes: 16)
+        link.auditTap()
+
+        let history = app.scrollViews["running-history-screen"].firstMatch
+        XCTAssertTrue(history.waitForExistence(timeout: 10))
+        let retry = app.buttons["running-history-retry"].firstMatch
+        XCTAssertTrue(retry.waitForExistence(timeout: 10))
+        XCTAssertFalse(item("running-history-total-distance").exists)
+        addScreenshotAttachment(named: "W26-running-history-retry")
+        retry.auditTap()
+        let total = item("running-history-total-distance")
+        XCTAssertTrue(total.waitForExistence(timeout: 10))
+        XCTAssertTrue(total.label.contains("26.00"), total.label)
+        XCTAssertTrue(item("running-history-session-count").label.contains("4"))
+        XCTAssertFalse(item("running-history-row-\(tempoRun)").exists)
+        let interval = app.buttons["running-history-row-A2700000-0000-4000-8000-000000000003"].firstMatch
+        try reveal(interval, in: history, maxSwipes: 8)
+        XCTAssertTrue(interval.label.contains("5.00"), interval.label)
+        XCTAssertTrue(interval.label.contains("5:00"), interval.label)
+        let older = app.buttons["running-history-row-mock-workout-running-older"].firstMatch
+        try reveal(older, in: history, maxSwipes: 8)
+        XCTAssertTrue(older.label.contains("8.00"), older.label)
+        XCTAssertTrue(older.label.contains("5:00"), older.label)
+        addScreenshotAttachment(named: "W26-running-history-retry-recovered")
+    }
+
+    func testLocalRunningHistoryLinkWithoutDefinitionID() throws {
+        var configuration = launchConfiguration
+        configuration.additionalArguments.append("--ui-running-history-fixture")
+        launchApp(with: configuration)
+        try waitForInitialScreenReady()
+        try openWorkout("A2700000-0000-4000-8000-000000000001", detail: "exercise-session-detail-scroll")
+        let link = app.buttons[AXID.exerciseSessionViewHistory].firstMatch
+        try reveal(link, in: detailScroll, maxSwipes: 16)
+        detailScroll.swipeUp(velocity: .slow)
+        XCTAssertTrue(link.isHittable)
+        XCTAssertGreaterThanOrEqual(detailScroll.frame.maxY - link.frame.maxY, 20)
+        addScreenshotAttachment(named: "W27-local-running-history-link")
+        link.auditTap()
+        XCTAssertTrue(item("running-history-screen").waitForExistence(timeout: 10))
+        XCTAssertTrue(item("running-history-total-distance").waitForExistence(timeout: 10))
+        XCTAssertTrue(item("running-history-total-distance").label.contains("31.20"))
+    }
+
+    func testStrengthSessionHistoryLinkSpacingFromRecentActivity() throws {
+        navigateToActivity()
+        let row = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND (label CONTAINS[c] %@ OR label CONTAINS %@)",
+            "activity-recent-workout-", "Bench Press", "벤치프레스"
+        )).firstMatch
+        try reveal(row, in: app.scrollViews[AXID.activityRootScroll].firstMatch, maxSwipes: 24)
+        row.auditTap()
+        XCTAssertTrue(item("exercise-session-detail-scroll").waitForExistence(timeout: 10))
+        let link = app.buttons[AXID.exerciseSessionViewHistory].firstMatch
+        try reveal(link, in: detailScroll, maxSwipes: 12)
+        detailScroll.swipeUp(velocity: .slow)
+        XCTAssertTrue(link.isHittable)
+        XCTAssertGreaterThanOrEqual(detailScroll.frame.maxY - link.frame.maxY, 20)
+        if app.tabBars.firstMatch.exists && app.tabBars.firstMatch.isHittable {
+            XCTAssertGreaterThanOrEqual(app.tabBars.firstMatch.frame.minY - link.frame.maxY, 16)
+        }
+        addScreenshotAttachment(named: "W27-strength-history-tab-spacing")
+        link.auditTap()
+        XCTAssertTrue(item(AXID.exerciseHistoryScreen).waitForExistence(timeout: 10))
+    }
+
+    func testStrengthSessionHistoryLinkHasBottomSpacing() throws {
+        try openWorkout("barbell-bench-press", detail: "exercise-session-detail-scroll")
+        let link = app.buttons[AXID.exerciseSessionViewHistory].firstMatch
+        try reveal(link, in: detailScroll, maxSwipes: 12)
+        detailScroll.swipeUp(velocity: .slow)
+        XCTAssertTrue(link.isHittable)
+        XCTAssertGreaterThanOrEqual(detailScroll.frame.maxY - link.frame.maxY, 20)
+        addScreenshotAttachment(named: "W27-strength-history-bottom-spacing")
+        link.auditTap()
+        XCTAssertTrue(item(AXID.exerciseHistoryScreen).waitForExistence(timeout: 10))
+    }
+
     func testRecordedSplitsAndIntervalsAdaptToDetailWidth() throws {
         try openWorkout(tempoRun)
         let pace = item("cardio-detail-metric-pace")
