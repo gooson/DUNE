@@ -84,9 +84,10 @@ struct NotificationInboxItem: Identifiable, Codable, Sendable, Equatable {
     let route: NotificationRoute?
     let source: Source
     var celebration: CelebrationSnapshot? = nil
+    let previewMetric: NotificationPreviewMetric?
 
     private enum CodingKeys: String, CodingKey {
-        case id, insightType, title, body, createdAt, isRead, openedAt, route, source, celebration
+        case id, insightType, title, body, createdAt, isRead, openedAt, route, source, celebration, previewMetric
     }
 
     init(from decoder: any Decoder) throws {
@@ -102,11 +103,13 @@ struct NotificationInboxItem: Identifiable, Codable, Sendable, Equatable {
         source = try values.decode(Source.self, forKey: .source)
         let candidate = try? values.decodeIfPresent(CelebrationSnapshot.self, forKey: .celebration)
         celebration = candidate?.encoded() != nil ? candidate : nil
+        let metric = try? values.decodeIfPresent(NotificationPreviewMetric.self, forKey: .previewMetric)
+        previewMetric = metric?.isValid == true ? metric : nil
     }
 
     init(id: String, insightType: HealthInsight.InsightType, title: String, body: String, createdAt: Date,
          isRead: Bool, openedAt: Date?, route: NotificationRoute?, source: Source,
-         celebration: CelebrationSnapshot? = nil) {
+         celebration: CelebrationSnapshot? = nil, previewMetric: NotificationPreviewMetric? = nil) {
         self.id = id
         self.insightType = insightType
         self.title = title
@@ -117,5 +120,6 @@ struct NotificationInboxItem: Identifiable, Codable, Sendable, Equatable {
         self.route = route
         self.source = source
         self.celebration = celebration?.encoded() != nil ? celebration : nil
+        self.previewMetric = previewMetric?.isValid == true ? previewMetric : nil
     }
 }

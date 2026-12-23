@@ -25,6 +25,7 @@ struct NotificationSettingsSection: View {
     private var appleWatchBedtimeReminderLeadTime: BedtimeReminderLeadTime = BedtimeReminderLeadTime.watchDefaultValue
     @AppStorage(PostureReminderScheduler.settingsKey) private var isPostureReminderEnabled = false
     @AppStorage(DailyDigestScheduler.settingsKey) private var isDailyDigestEnabled = true
+    @AppStorage(DailyDigestScheduler.showsValuesKey) private var showsDailyDigestValues = false
 
     /// Grouped insight types for display.
     private static let healthTypes: [HealthInsight.InsightType] = [
@@ -67,6 +68,9 @@ struct NotificationSettingsSection: View {
         .onChange(of: isDailyDigestEnabled) { _, _ in
             rescheduleDailyDigest()
         }
+        .onChange(of: showsDailyDigestValues) { _, _ in
+            rescheduleDailyDigest()
+        }
     }
 
     private var notificationsSection: some View {
@@ -99,6 +103,8 @@ struct NotificationSettingsSection: View {
             otherNotificationToggles
         } header: {
             Text("Other Alerts")
+        } footer: {
+            Text("Depending on your device's notification preview settings, health values and a summary image may appear on the Lock Screen.")
         }
     }
 
@@ -110,6 +116,12 @@ struct NotificationSettingsSection: View {
                   systemImage: HealthInsight.InsightType.dailyDigest.settingsIcon)
         }
         .accessibilityIdentifier("settings-row-daily-digest")
+        Toggle(isOn: $showsDailyDigestValues) {
+            Label("Show Daily Digest Values", systemImage: "eye")
+        }
+        .accessibilityHint(Text("Depending on your device's notification preview settings, health values and a summary image may appear on the Lock Screen."))
+        .accessibilityIdentifier("settings-row-daily-digest-values")
+        .disabled(!isDailyDigestEnabled)
     }
 
     private var bedtimeReminderSection: some View {
@@ -193,8 +205,11 @@ struct NotificationSettingsSection: View {
     }
 
     private func rescheduleDailyDigest() {
+        let scheduler = DailyDigestScheduler.shared
+        scheduler.revokePendingValuesIfNeeded()
+        guard isDailyDigestEnabled else { return }
         Task {
-            await DailyDigestScheduler.shared.refreshSchedule()
+            await scheduler.refreshSchedule()
         }
     }
 }

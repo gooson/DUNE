@@ -22,7 +22,7 @@ struct GenerateDailyDigestUseCaseTests {
         #expect(digest.summary.contains("85"))
     }
 
-    @Test("No workout shows rest day")
+    @Test("Missing workout records do not declare a rest day")
     func restDay() {
         let metrics = DailyDigest.DigestMetrics(
             conditionScore: 72,
@@ -35,6 +35,7 @@ struct GenerateDailyDigestUseCaseTests {
         )
         let digest = sut.execute(metrics: metrics)
         #expect(!digest.summary.isEmpty)
+        #expect(!digest.summary.contains("rest day"))
     }
 
     @Test("All nil metrics still produces output")
@@ -49,7 +50,7 @@ struct GenerateDailyDigestUseCaseTests {
             stressLevel: nil
         )
         let digest = sut.execute(metrics: metrics)
-        // Should still produce at least the rest day message
+        // Missing records remain pending rather than being classified as rest.
         #expect(!digest.summary.isEmpty)
     }
 

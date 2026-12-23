@@ -132,6 +132,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-24 [알림 상황별 문구와 미리보기 실제 화면](actual/adaptive-notification-copy-2026-12-24/index.html)에 T11·T06·T26·S01 및 Watch 시스템 알림의 원본 PNG 49장을 등록했다. 전용 iPhone 6개, iPad 3개, Duo 접힘·펼침 각 3개, Watch UI 2개가 통과했다. [캡처별 출처](actual/adaptive-notification-copy-2026-12-24/capture-index.json)와 [Duo 활성 패널 판독](actual/adaptive-notification-copy-2026-12-24/duo-display-verification.json)을 보존했다. 합성 기록이며 실물 HealthKit 백그라운드 수집·iPhone 잠금 화면 알림과 VoiceOver 활성화는 별도 확인 대상이다.
+
 2026-12-23 [누적 중량 운동 리그 실제 화면](actual/competition-iron-total-2026-12-23/index.html)은 승인된 Astra 시안의 현지화, 주간 합계, 세트별 상세, 현재·친구·지난 순위, 공개 동의·철회 및 기록 없음 상태를 보존한다. 전용 iPhone 11/11, iPad 3/3, Duo 접힘·펼침 각각 3/3 UI 경로가 통과했다. iPhone 영어·일본어 표기를 실제 앱에서 확인했으며 Duo는 LCD·LCD-1 활성 상태를 실행 전후 대조했다. [캡처별 출처](actual/competition-iron-total-2026-12-23/capture-index.json)에는 PNG·AX 53쌍과 통과한 XCTest의 원본 첨부를 기록한다. 합성 Game Center 데이터이며 실계정 게시 검증은 출시 체크리스트에 남겨 두었다.
 
 2026-12-23 [달리기 전체 이력과 운동 상세 하단 여백 실제 화면](actual/running-history-2026-12-23/index.html)에 W26·W27·W28의 원본 PNG 29장을 등록했다. 최초 선택 UI는 iPhone 3개, iPad 2개, Duo 접힘·펼침 각각 2개가 통과했다. 리뷰 보완 후 중복 검사·종목 판정 단위 검사 31개와 최종 iPhone UI 4개가 통과했으며, 성공한 조회 결과·세트 거리·누락된 건강 앱 거리·재시도와 탭 바 하단 간격을 확인한 새 원본 8장을 보존했다. 이전 iPad·Duo 레이아웃 캡처와 활성 LCD·LCD-1 판독, 최종 iPhone의 소스 해시와 receipt는 [캡처 출처](actual/running-history-2026-12-23/capture-index.json)에 기록한다. 실계정·물리 기기 및 리뷰 보완 후 iPad·Duo 재실행은 미검증이다.

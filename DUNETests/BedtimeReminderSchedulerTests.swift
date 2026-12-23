@@ -6,7 +6,27 @@ import UserNotifications
 @Suite("BedtimeReminderScheduler")
 @MainActor
 struct BedtimeReminderSchedulerTests {
-    private let expectedTitle = String(localized: "Start winding down now for better recovery tomorrow.")
+    @Test("A clock change suppresses an inaccurate wind-down countdown")
+    func springForwardCountdown() async throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "America/Los_Angeles"))
+        let now = try expectedDate(year: 2026, month: 3, day: 8, hour: 0, minute: 0, calendar: calendar)
+        let previous = makeSleepStage(dayOffset: 1, hour: 3, minute: 30, calendar: calendar, referenceDate: now)
+        let notifications = MockBedtimeNotificationScheduler(authorized: true)
+        let scheduler = BedtimeReminderScheduler(
+            sleepService: MockSleepService(calendar: calendar, referenceDate: now, stagesByOffset: [1: [previous]]),
+            notificationScheduler: notifications,
+            userDefaults: try makeUserDefaults(),
+            calendar: calendar,
+            now: { now }
+        )
+        await scheduler.refreshSchedule()
+        let request = try #require(notifications.requests.first)
+        let trigger = try triggerDate(for: request, calendar: calendar)
+        let expected = try expectedDate(year: 2026, month: 3, day: 8, hour: 1, minute: 30, calendar: calendar)
+        #expect(trigger == expected)
+        #expect(request.content.body == String(localized: "Take a moment to relax before sleep."))
+    }
 
     @Test("Schedules reminder using selected lead time", arguments: BedtimeReminderLeadTime.allCases)
     func schedulesReminderUsingSelectedLeadTime(leadTime: BedtimeReminderLeadTime) async throws {
@@ -53,7 +73,9 @@ struct BedtimeReminderSchedulerTests {
             let expected = try expectedDate(year: 2026, month: 3, day: 8, hour: 21, minute: 30, calendar: calendar)
             #expect(triggerDate == expected)
         }
-        #expect(request.content.title == expectedTitle)
+        let lead = Duration.seconds(leadTime.minutes * 60).formatted(.units(allowed: [.hours, .minutes], width: .wide))
+        #expect(request.content.title.contains("🌙"))
+        #expect(request.content.body.contains(lead))
     }
 
     @Test("Uses two hour default lead time when no selection is stored")
@@ -295,8 +317,6 @@ struct BedtimeReminderSchedulerTests {
 @Suite("AppleWatchBedtimeReminderScheduler")
 @MainActor
 struct AppleWatchBedtimeReminderSchedulerTests {
-    private let expectedTitle = String(localized: "Check your Apple Watch before bed.")
-    private let expectedBody = String(localized: "To track sleep, make sure your Apple Watch is on your wrist.")
 
     @Test("Schedules reminder using selected lead time", arguments: BedtimeReminderLeadTime.allCases)
     func schedulesReminderUsingSelectedLeadTime(leadTime: BedtimeReminderLeadTime) async throws {
@@ -344,8 +364,9 @@ struct AppleWatchBedtimeReminderSchedulerTests {
             let expected = try expectedDate(year: 2026, month: 3, day: 8, hour: 21, minute: 30, calendar: calendar)
             #expect(triggerDate == expected)
         }
-        #expect(request.content.title == expectedTitle)
-        #expect(request.content.body == expectedBody)
+        let lead = Duration.seconds(leadTime.minutes * 60).formatted(.units(allowed: [.hours, .minutes], width: .wide))
+        #expect(request.content.title.contains("Apple Watch"))
+        #expect(request.content.body.contains(lead))
         #expect(await watchWearStateService.queryCount() == 0)
     }
 

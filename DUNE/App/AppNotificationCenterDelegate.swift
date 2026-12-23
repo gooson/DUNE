@@ -17,18 +17,21 @@ final class AppNotificationCenterDelegate: NSObject, UNUserNotificationCenterDel
     ]
 
     private let responseHandler: @Sendable (NotificationResponsePayload) -> Void
+    private let inbox: NotificationInboxManager
 
     init(
-        responseHandler: @escaping @Sendable (NotificationResponsePayload) -> Void = { payload in
-            NotificationInboxManager.shared.handleNotificationResponse(
+        inbox: NotificationInboxManager = .shared,
+        responseHandler: (@Sendable (NotificationResponsePayload) -> Void)? = nil
+    ) {
+        self.inbox = inbox
+        self.responseHandler = responseHandler ?? { @Sendable payload in
+            inbox.handleNotificationResponse(
                 userInfo: payload.userInfo,
                 fallbackTitle: payload.title,
                 fallbackBody: payload.body,
                 fallbackDate: payload.date ?? Date()
             )
         }
-    ) {
-        self.responseHandler = responseHandler
     }
 
     func userNotificationCenter(
@@ -39,6 +42,9 @@ final class AppNotificationCenterDelegate: NSObject, UNUserNotificationCenterDel
         if SiriDiagnosticNotification.owns(notification.request.identifier) {
             completionHandler(SiriDiagnosticNotification.presentation(for: notification.request.content))
             return
+        }
+        if DailyDigestScheduler.owns(notification.request.identifier) {
+            _ = inbox.payloadForDelivery(notification)
         }
         completionHandler(Self.foregroundPresentationOptions)
     }
@@ -52,13 +58,7 @@ final class AppNotificationCenterDelegate: NSObject, UNUserNotificationCenterDel
             completionHandler()
             return
         }
-        let content = response.notification.request.content
-        let payload = NotificationResponsePayload(
-            userInfo: content.userInfo,
-            title: content.title,
-            body: content.body,
-            date: response.notification.date
-        )
+        let payload = inbox.payloadForDelivery(response.notification)
         AppLogger.notification.info("[NotificationDelegate] didReceive: itemID=\(payload.itemID ?? "nil"), routeKind=\(payload.routeKind ?? "nil"), insightType=\(payload.insightType ?? "nil")")
         // UNUserNotificationCenter calls delegate methods on the main thread,
         // so responseHandler and completionHandler can be invoked synchronously.

@@ -202,7 +202,7 @@ struct SleepNotificationResolverTests {
 
         #expect(await service.queriedDates == [now])
         #expect(result?.type == .sleepComplete)
-        #expect(result?.body == EvaluateHealthInsightUseCase.evaluateSleepComplete(totalMinutes: 480)?.body)
+        #expect(result?.body == EvaluateHealthInsightUseCase.evaluateSleepComplete(totalMinutes: 480, now: now)?.body)
     }
 
     @Test("Missing or invalid full-night totals produce no notification", arguments: [nil, 0, -20, Double.nan, Double.infinity] as [Double?])

@@ -297,12 +297,14 @@ final class NotificationThrottleStore: @unchecked Sendable {
     func bufferBodyCompositionValue(
         type: HealthInsight.InsightType,
         formattedValue: String,
+        title: String? = nil,
         now: Date = Date()
     ) {
         queue.sync {
             var buffer = loadBodyCompositionBufferLocked()
             buffer[type.rawValue] = BodyCompositionBufferEntry(
                 formattedValue: formattedValue,
+                title: title,
                 timestamp: now
             )
             saveBodyCompositionBufferLocked(buffer)
@@ -315,6 +317,8 @@ final class NotificationThrottleStore: @unchecked Sendable {
     struct MergedBodyComposition {
         let body: String
         let insightType: HealthInsight.InsightType
+        let title: String?
+        let count: Int
     }
 
     func claimAndBuildMergedBody(now: Date = Date()) -> String? {
@@ -368,12 +372,18 @@ final class NotificationThrottleStore: @unchecked Sendable {
             // Clear buffer to prevent stale values from appearing in the next notification
             saveBodyCompositionBufferLocked([:])
 
-            return MergedBodyComposition(body: pending.map(\.value.formattedValue).joined(separator: "\n"), insightType: insightType)
+            return MergedBodyComposition(
+                body: pending.map(\.value.formattedValue).joined(separator: "\n"),
+                insightType: insightType,
+                title: pending.count == 1 ? first.value.title : nil,
+                count: pending.count
+            )
         }
     }
 
     private struct BodyCompositionBufferEntry: Codable {
         let formattedValue: String
+        let title: String?
         let timestamp: Date
     }
 

@@ -332,12 +332,20 @@ final class DesignMapNotificationDetailTests: SeededUITestBaseCase {
         notifications.auditTap()
         let inbox = app.descendants(matching: .any)[AXID.notificationHubScreen].firstMatch
         XCTAssertTrue(inbox.waitForExistence(timeout: 8))
-        let title = app.staticTexts["HRV Change Detected"].firstMatch
-        let body = app.staticTexts["Overnight HRV was 38 ms. It was below your usual range on at least two of the last three nights."].firstMatch
+        let title = app.staticTexts.matching(NSPredicate(format: "label IN %@", [
+            "Your recent HRV is lower", "Recent overnight HRV change"
+        ])).firstMatch
+        let body = app.staticTexts.matching(NSPredicate(
+            format: "label CONTAINS %@ AND label CONTAINS[c] %@", "38 ms", "at least two of the last three nights"
+        )).firstMatch
         for _ in 0..<6 where !body.isHittable { inbox.swipeUp() }
         XCTAssertTrue(title.exists)
         XCTAssertTrue(body.isHittable)
         VisualAudit.capture("T11 overnight HRV notification")
+        addScreenshotAttachment(named: "T11-adaptive-nightly-hrv")
+        body.tap()
+        XCTAssertTrue(app.descendants(matching: .any)[AXID.metricDetailScreen("hrv")].firstMatch
+            .waitForExistence(timeout: 10), "The HRV notification should still open HRV detail")
     }
 
     func testBodyCompositionNotificationDetail() throws {

@@ -341,6 +341,36 @@ struct NotificationThrottleStoreTests {
         #expect(result == "73.2kg")
     }
 
+    @Test("Only the winning single body measurement retains its title, even after restart")
+    func bodyMeasurementTitle() throws {
+        let defaults = UserDefaults(suiteName: "test.body-title.\(UUID())")!
+        let base = Date(timeIntervalSince1970: 90_000)
+        let store = NotificationThrottleStore(defaults: defaults)
+        store.bufferBodyCompositionValue(type: .weightUpdate, formattedValue: "73.2kg", title: "Previous", now: base)
+        store.bufferBodyCompositionValue(type: .weightUpdate, formattedValue: "74.1kg", title: "Latest", now: base.addingTimeInterval(1))
+        let restarted = NotificationThrottleStore(defaults: defaults)
+        let merged = try #require(restarted.claimMergedBodyComposition(now: base.addingTimeInterval(2)))
+        #expect(merged.title == "Latest")
+        #expect(merged.body == "74.1kg")
+        #expect(merged.count == 1)
+    }
+
+    @Test("Older body buffers without titles still decode and group normally")
+    func oldBodyBufferTitleFallback() throws {
+        let defaults = UserDefaults(suiteName: "test.body-title-legacy.\(UUID())")!
+        let base = Date(timeIntervalSince1970: 90_000)
+        let key = (Bundle.main.bundleIdentifier ?? "com.dailve") + ".notificationThrottle.bodyCompositionBuffer"
+        let legacy = ["weightUpdate": ["formattedValue": "73.2kg", "timestamp": base.timeIntervalSinceReferenceDate] as [String: Any]]
+        defaults.set(try JSONSerialization.data(withJSONObject: legacy), forKey: key)
+        let store = NotificationThrottleStore(defaults: defaults)
+        store.bufferBodyCompositionValue(type: .bmiUpdate, formattedValue: "BMI: 22", title: "BMI measurement", now: base)
+        let merged = try #require(store.claimMergedBodyComposition(now: base.addingTimeInterval(2)))
+        #expect(merged.title == nil)
+        #expect(merged.body.contains("73.2kg"))
+        #expect(merged.body.contains("BMI: 22"))
+        #expect(merged.count == 2)
+    }
+
     @Test("Claim records per-type throttle for all buffered types")
     func claimRecordsPerTypeThrottle() {
         let store = makeStore(dedupWindowSeconds: 0, bodyCompositionMergeWindowSeconds: 60 * 5)

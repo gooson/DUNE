@@ -35,6 +35,7 @@ struct HealthInsight: Sendable {
     let date: Date
     let route: NotificationRoute?
     let celebration: CelebrationSnapshot?
+    let previewMetric: NotificationPreviewMetric?
 
     init(
         type: InsightType,
@@ -43,7 +44,8 @@ struct HealthInsight: Sendable {
         severity: Severity,
         date: Date = Date(),
         route: NotificationRoute? = nil,
-        celebration: CelebrationSnapshot? = nil
+        celebration: CelebrationSnapshot? = nil,
+        previewMetric: NotificationPreviewMetric? = nil
     ) {
         self.type = type
         self.title = title
@@ -52,5 +54,6 @@ struct HealthInsight: Sendable {
         self.date = date
         self.route = route
         self.celebration = celebration
+        self.previewMetric = previewMetric?.isValid == true ? previewMetric : nil
     }
 }

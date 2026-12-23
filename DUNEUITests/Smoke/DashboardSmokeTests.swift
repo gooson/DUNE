@@ -201,17 +201,19 @@ final class DashboardSmokeTests: UITestBaseCase {
         news.tap()
         XCTAssertTrue(news.isSelected, "News should become the selected filter")
         let release = app.buttons[AXID.notificationsNewsRelease].firstMatch
-        let releaseTitle = app.staticTexts["What's New"].firstMatch
+        let releaseTitle = app.staticTexts["notifications-news-title"].firstMatch
         let releaseIntro = app.staticTexts["notifications-news-intro"].firstMatch
         XCTAssertTrue(release.waitForExistence(timeout: 5))
         XCTAssertTrue(releaseTitle.waitForExistence(timeout: 5) && releaseIntro.waitForExistence(timeout: 5))
-        XCTAssertTrue(revealHubElement(releaseTitle, in: list, whole: true, missingDirection: .towardBottom),
+        XCTAssertTrue(revealHubElement(releaseTitle, in: list, whole: true, missingDirection: .towardBottom,
+                                       targetedDrag: true),
                       "The full release title should be readable")
         addScreenshotAttachment(named: "Notifications release title maximum accessibility dark")
-        XCTAssertTrue(revealHubElement(releaseIntro, in: list, whole: false, missingDirection: .towardBottom),
+        XCTAssertTrue(revealHubElement(releaseIntro, in: list, whole: false, missingDirection: .towardBottom,
+                                       targetedDrag: true),
                       "The release intro should have an unobscured readable portion")
-        XCTAssertLessThan(releaseIntro.frame.minX, releaseTitle.frame.minX,
-                          "The release intro should use the full card width below its icon-leading header")
+        XCTAssertLessThanOrEqual(releaseIntro.frame.minX, releaseTitle.frame.minX + 1,
+                                 "The release intro should use the full card width below its headline")
         XCTAssertFalse(releaseIntro.label.isEmpty, "The release intro should retain catalog content")
         XCTAssertGreaterThan(releaseIntro.frame.height, 0)
         addScreenshotAttachment(named: "Notifications release row maximum accessibility dark")
@@ -230,7 +232,7 @@ final class DashboardSmokeTests: UITestBaseCase {
     private enum HubMissingDirection { case towardTop, towardBottom }
 
     private func revealHubElement(_ element: XCUIElement, in list: XCUIElement, whole: Bool,
-                                  missingDirection: HubMissingDirection) -> Bool {
+                                  missingDirection: HubMissingDirection, targetedDrag: Bool = false) -> Bool {
         for _ in 0..<10 {
             let viewport = hubViewport(list)
             guard viewport.height > 100, list.frame.height > 0 else { return false }
@@ -248,14 +250,29 @@ final class DashboardSmokeTests: UITestBaseCase {
                 }
             }
             let startY = movingUp ? viewport.maxY - 24 : viewport.minY + 24
-            let endY = movingUp ? viewport.minY + 24 : viewport.maxY - 24
+            var distance = viewport.height - 48
+            if targetedDrag, element.exists {
+                let frame = element.frame
+                let required: CGFloat
+                if movingUp {
+                    required = (whole ? frame.maxY : frame.minY + 24) - viewport.maxY
+                } else {
+                    required = viewport.minY - (whole ? frame.minY : frame.maxY - 24)
+                }
+                distance = min(distance, max(64, required + 16))
+            }
+            let endY = movingUp ? startY - distance : startY + distance
             let start = list.coordinate(withNormalizedOffset: CGVector(
                 dx: 0.5, dy: (startY - list.frame.minY) / list.frame.height
             ))
             let end = list.coordinate(withNormalizedOffset: CGVector(
                 dx: 0.5, dy: (endY - list.frame.minY) / list.frame.height
             ))
-            start.press(forDuration: 0.05, thenDragTo: end)
+            if targetedDrag {
+                start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.2)
+            } else {
+                start.press(forDuration: 0.05, thenDragTo: end)
+            }
         }
         return false
     }

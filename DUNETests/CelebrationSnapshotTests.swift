@@ -5,10 +5,12 @@ import UserNotifications
 
 private actor CelebrationSubmissionProbe {
     private(set) var identifiers: [String] = []
+    private(set) var attachmentCounts: [Int] = []
     private var failuresRemaining: Int
     init(failures: Int = 1) { failuresRemaining = failures }
-    func submit(identifier: String) throws {
+    func submit(identifier: String, attachmentCount: Int = 0) throws {
         identifiers.append(identifier)
+        attachmentCounts.append(attachmentCount)
         if failuresRemaining > 0 {
             failuresRemaining -= 1
             throw CocoaError(.fileWriteUnknown)
@@ -107,12 +109,13 @@ struct CelebrationSnapshotTests {
         let inbox = NotificationInboxManager(store: NotificationInboxStore(defaults: defaults), badgeUpdater: { _ in })
         let probe = CelebrationSubmissionProbe()
         let service = NotificationServiceImpl(inboxManager: inbox, authorizationCheck: { true },
-                                              submit: { try await probe.submit(identifier: $0.identifier) })
+                                              submit: { try await probe.submit(identifier: $0.identifier, attachmentCount: $0.content.attachments.count) })
         await service.send(.init(type: .stepGoal, title: "Goal", body: "Steps", severity: .celebration,
                                  celebration: snapshot()))
         let identifiers = await probe.identifiers
         #expect(identifiers.count == 2)
         #expect(Set(identifiers).count == 1)
+        #expect(await probe.attachmentCounts == [1, 0])
         #expect(inbox.items().count == 1)
     }
     @Test("Two failed daily submissions remove failed history and allow a clean retry")
@@ -121,7 +124,7 @@ struct CelebrationSnapshotTests {
         let inbox = NotificationInboxManager(store: NotificationInboxStore(defaults: defaults), badgeUpdater: { _ in })
         let probe = CelebrationSubmissionProbe(failures: 2)
         let service = NotificationServiceImpl(inboxManager: inbox, authorizationCheck: { true },
-                                              submit: { try await probe.submit(identifier: $0.identifier) })
+                                              submit: { try await probe.submit(identifier: $0.identifier, attachmentCount: $0.content.attachments.count) })
         let insight = HealthInsight(type: .stepGoal, title: "Goal", body: "Steps", severity: .celebration,
                                     celebration: snapshot())
         #expect(await service.sendDailyGoal(insight) == false)

@@ -293,6 +293,9 @@ struct DUNEApp: App {
                 },
                 refreshCompetition: {
                     await CompetitionModel.shared.refreshIfParticipating()
+                },
+                refreshDailyDigest: {
+                    await DailyDigestScheduler.shared.refreshAfterHealthUpdate()
                 }
             )
         } else {
@@ -602,6 +605,10 @@ struct DUNEApp: App {
                     await CompetitionModel.shared.restoreConnection()
                 }
                 await CompetitionModel.shared.refreshReminders()
+                if !Self.isRunningXCTest, hasStartedRuntimeServices {
+                    await NotificationInboxManager.shared.reconcileDeliveredDigests()
+                    await DailyDigestScheduler.shared.refreshAfterHealthUpdate()
+                }
                 if !Self.isRunningXCTest || CheckInStore.isUITestFixture {
                     await CheckInStore.shared.refreshSchedule()
                 }
@@ -943,6 +950,7 @@ struct DUNEApp: App {
             await BedtimeReminderScheduler.shared.refreshSchedule()
             await AppleWatchBedtimeReminderScheduler.shared.refreshSchedule()
             await PostureReminderScheduler.shared.refreshSchedule()
+            await NotificationInboxManager.shared.reconcileDeliveredDigests()
             await DailyDigestScheduler.shared.refreshSchedule()
             await CheckInStore.shared.refreshSchedule()
         }

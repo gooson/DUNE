@@ -65,22 +65,32 @@ final class CompetitionReminderScheduler: CompetitionReminderScheduling {
         center.removePendingNotificationRequests(withIdentifiers: [Self.mondayID, Self.sundayID])
     }
 
-    static func makeRequests() -> [UNNotificationRequest] {
-        let reminders: [(String, Int, Int, String, String)] = [
-            (mondayID, 2, 0, String(localized: "A new workout league week is here"),
-             String(localized: "See last week's results and start the new round.")),
-            (sundayID, 1, 12, String(localized: "The workout league closes soon"),
-             String(localized: "Check your progress before this week's round ends."))
-        ]
-        return reminders.map { identifier, weekday, hour, title, body in
+    static func makeRequests(now: Date = .now) -> [UNNotificationRequest] {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = CompetitionWeek.timeZone
+        return [(mondayID, 2, 0), (sundayID, 1, 12)].map { identifier, weekday, hour in
             var components = DateComponents()
-            var calendar = Calendar(identifier: .gregorian)
-            calendar.timeZone = CompetitionWeek.timeZone
             components.calendar = calendar
             components.timeZone = CompetitionWeek.timeZone
             components.weekday = weekday
             components.hour = hour
             components.minute = 0
+            let date = calendar.nextDate(after: now, matching: components, matchingPolicy: .nextTime) ?? now
+            let (title, body) = identifier == mondayID
+                ? AdaptiveNotificationCopy.choose(
+                    (String(localized: "🏁 A new round begins"), String(localized: "This week's workout league is open.")),
+                    alternatives: [
+                        (String(localized: "🏁 A fresh week in the league"), String(localized: "See which workouts count in this round."))
+                    ],
+                    on: date, cadence: .week, calendar: calendar
+                )
+                : AdaptiveNotificationCopy.choose(
+                    (String(localized: "🏁 The final day of the round"), String(localized: "Check the standings before the workout league closes.")),
+                    alternatives: [
+                        (String(localized: "The workout league closes soon"), String(localized: "Check your progress before this week's round ends."))
+                    ],
+                    on: date, cadence: .week, calendar: calendar
+                )
             let content = UNMutableNotificationContent()
             content.title = title
             content.body = body

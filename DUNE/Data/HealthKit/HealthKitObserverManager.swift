@@ -29,6 +29,7 @@ final class HealthKitObserverManager {
     private let notificationEvaluator: BackgroundNotificationEvaluator?
     private let refreshExerciseReminders: @MainActor @Sendable () async -> Void
     private let refreshCompetition: @MainActor @Sendable () async -> Void
+    private let refreshDailyDigest: @MainActor @Sendable () async -> Void
     private let watchReminder: (any WatchBedtimeReminderRechecking)?
 
     /// Registration, retention, and stopping are synchronous on the same actor.
@@ -59,6 +60,7 @@ final class HealthKitObserverManager {
         notificationEvaluator: BackgroundNotificationEvaluator? = nil,
         refreshExerciseReminders: @escaping @MainActor @Sendable () async -> Void = {},
         refreshCompetition: @escaping @MainActor @Sendable () async -> Void = {},
+        refreshDailyDigest: @escaping @MainActor @Sendable () async -> Void = {},
         watchReminder: (any WatchBedtimeReminderRechecking)? = nil
     ) {
         self.store = store
@@ -66,6 +68,7 @@ final class HealthKitObserverManager {
         self.notificationEvaluator = notificationEvaluator
         self.refreshExerciseReminders = refreshExerciseReminders
         self.refreshCompetition = refreshCompetition
+        self.refreshDailyDigest = refreshDailyDigest
 #if os(iOS)
         self.watchReminder = watchReminder ?? AppleWatchBedtimeReminderScheduler.shared
 #else
@@ -105,7 +108,7 @@ final class HealthKitObserverManager {
     // MARK: - Private
 
     private func registerObserver(for sampleType: HKSampleType) {
-        let query = HKObserverQuery(sampleType: sampleType, predicate: nil) { [coordinator, notificationEvaluator, watchReminder, refreshExerciseReminders, refreshCompetition] _, completionHandler, error in
+        let query = HKObserverQuery(sampleType: sampleType, predicate: nil) { [coordinator, notificationEvaluator, watchReminder, refreshExerciseReminders, refreshCompetition, refreshDailyDigest] _, completionHandler, error in
             Self.handleObserverUpdate(
                 sampleType: sampleType,
                 error: error,
@@ -114,6 +117,7 @@ final class HealthKitObserverManager {
                 watchReminder: watchReminder,
                 refreshExerciseReminders: refreshExerciseReminders,
                 refreshCompetition: refreshCompetition,
+                refreshDailyDigest: refreshDailyDigest,
                 completion: completionHandler
             )
         }
@@ -133,6 +137,7 @@ final class HealthKitObserverManager {
         watchReminder: (any WatchBedtimeReminderRechecking)?,
         refreshExerciseReminders: @escaping @MainActor @Sendable () async -> Void = {},
         refreshCompetition: @escaping @MainActor @Sendable () async -> Void = {},
+        refreshDailyDigest: @escaping @MainActor @Sendable () async -> Void = {},
         completion: @escaping () -> Void
     ) -> Task<Void, Never>? {
         if let error {
@@ -182,7 +187,13 @@ final class HealthKitObserverManager {
                     await refreshCompetition()
                 }
             }()
-            _ = await (refreshTask, notifyTask, reminderTask, competitionTask)
+            async let digestTask: Void = {
+                if sampleType == HKSampleType.workoutType() || sampleType == HKCategoryType(.sleepAnalysis)
+                    || sampleType == HKQuantityType(.stepCount) {
+                    await refreshDailyDigest()
+                }
+            }()
+            _ = await (refreshTask, notifyTask, reminderTask, competitionTask, digestTask)
         }
     }
 
