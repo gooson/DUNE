@@ -379,7 +379,8 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         XCTAssertFalse(save.isEnabled, "An unchanged daily total should not be submitted")
         capture("L01-Life-journal-milliliter-unchanged-edit")
 
-        XCTAssertTrue(app.fillTextInput("life-quick-record-amount", with: "1275", clearExisting: true))
+        app.buttons["Add amount"].firstMatch.auditTap()
+        XCTAssertTrue(app.fillTextInput("life-quick-record-amount", with: "25", clearExisting: false))
         XCTAssertTrue(save.isEnabled, "A changed daily total should be saveable")
         let keyboard = app.keyboards.firstMatch
         if keyboard.exists { restoreJournalSaveToolbar(save, keyboard: keyboard) }
