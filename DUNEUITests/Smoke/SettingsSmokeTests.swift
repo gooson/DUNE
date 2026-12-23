@@ -613,6 +613,7 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         XCTAssertTrue(detail.waitForExistence(timeout: 8))
         XCTAssertTrue(detail.staticTexts[version].firstMatch.waitForExistence(timeout: 5))
         VisualAudit.capture("S06 \(version) \(featureID) detail")
+        if !VisualAudit.isEnabled { addScreenshotAttachment(named: "S06 \(version) \(featureID) detail") }
         for index in 1...mediaCount {
             let step = index == 1 ? "hero" : "step-\(index)"
             let artworkID = AXID.whatsNewArtwork(featureID, style: step)
