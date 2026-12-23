@@ -258,38 +258,15 @@ private func writeComposerPreview(from package: URL, to previewURL: URL) throws 
     }
 }
 
-private func writeLaunchAssets(in assetDirectory: URL, colorSpace: CGColorSpace) throws {
-    let primaryURL = assetDirectory.appendingPathComponent("LaunchBrand-interleave-desertWarm.imageset/LaunchBrand.png")
-    guard let source = CGImageSourceCreateWithURL(primaryURL as CFURL, nil),
-          let icon = CGImageSourceCreateImageAtIndex(source, 0, nil),
-          let bitmap = CGContext(data: nil, width: 500, height: 500, bitsPerComponent: 8,
-                                 bytesPerRow: 0, space: colorSpace,
-                                 bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue | CGBitmapInfo.byteOrder32Big.rawValue) else {
-        throw GeneratorError.renderFailed("LaunchLogo")
-    }
-    bitmap.interpolationQuality = .high
-    bitmap.draw(icon, in: CGRect(x: 0, y: 0, width: 500, height: 500))
-    let logoSet = assetDirectory.appendingPathComponent("LaunchLogo.imageset")
-    try FileManager.default.createDirectory(at: logoSet, withIntermediateDirectories: true)
-    let logoURL = logoSet.appendingPathComponent("LaunchLogo.png")
-    guard let image = bitmap.makeImage(),
-          let destination = CGImageDestinationCreateWithURL(logoURL as CFURL, UTType.png.identifier as CFString, 1, nil) else {
-        throw GeneratorError.renderFailed("LaunchLogo destination")
-    }
-    CGImageDestinationAddImage(destination, image, nil)
-    guard CGImageDestinationFinalize(destination) else {
-        throw GeneratorError.renderFailed("LaunchLogo finalize")
-    }
-    try writeJSON(["images": [["filename": "LaunchLogo.png", "idiom": "universal"]],
-                   "info": ["author": "xcode", "version": 1],
-                   "properties": ["template-rendering-intent": "original"]],
-                  to: logoSet.appendingPathComponent("Contents.json"))
+/// Shared by the system launch screen and AppLaunchBrandView so the background
+/// stays visually continuous while the selected logo appears.
+private func writeLaunchBackground(in assetDirectory: URL) throws {
     let backgroundSet = assetDirectory.appendingPathComponent("Colors/LaunchBackground.colorset")
     try FileManager.default.createDirectory(at: backgroundSet, withIntermediateDirectories: true)
     let backgroundURL = backgroundSet.appendingPathComponent("Contents.json")
     try writeJSON(["colors": [["color": ["color-space": "srgb",
-                                            "components": ["alpha": "1.000", "red": "0.204",
-                                                           "green": "0.165", "blue": "0.169"]],
+                                            "components": ["alpha": "1.000", "red": "0.067",
+                                                           "green": "0.071", "blue": "0.090"]],
                                 "idiom": "universal"]],
                    "info": ["author": "xcode", "version": 1]], to: backgroundURL)
 }
@@ -423,7 +400,7 @@ private func generate() throws {
             print("\(iconName) → \(package.lastPathComponent)")
         }
     }
-    try writeLaunchAssets(in: assetDirectory, colorSpace: colorSpace)
+    try writeLaunchBackground(in: assetDirectory)
     for brandURL in launchBrandURLs {
         try optimizePNG(at: brandURL, maxSide: 840, colorSpace: colorSpace)
     }

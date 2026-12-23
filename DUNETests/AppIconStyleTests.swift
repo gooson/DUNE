@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 import Testing
 import UIKit
 @testable import DUNE
@@ -12,6 +13,31 @@ struct AppIconStyleTests {
         #expect(AppIconStyle(rawValue: "interleave") == .interleave)
         #expect(AppIconStyle(rawValue: "ocean") == .ocean)
         #expect(AppIconStyle(rawValue: "flow") == .flow)
+    }
+
+    @Test("System launch screen has no fixed logo before the themed splash")
+    func systemLaunchScreen() throws {
+        let launchScreen = try #require(Bundle.main.infoDictionary?["UILaunchScreen"] as? [String: Any])
+        #expect(launchScreen["UIColorName"] as? String == "LaunchBackground")
+        #expect(launchScreen["UIImageName"] == nil)
+    }
+
+    @Test("Every themed splash renders the system launch background")
+    @MainActor
+    func continuousLaunchBackground() throws {
+        let corner = CGRect(x: 0, y: 0, width: 1, height: 1)
+        let reference = ImageRenderer(content: Color("LaunchBackground").frame(width: 80, height: 80))
+        reference.scale = 1
+        let referencePixel = try #require(reference.uiImage?.cgImage?.cropping(to: corner))
+        let expected = try #require(UIImage(cgImage: referencePixel).pngData())
+
+        for theme in AppTheme.allCases {
+            let renderer = ImageRenderer(content: AppLaunchBrandView(style: .interleave, theme: theme)
+                .frame(width: 80, height: 80))
+            renderer.scale = 1
+            let pixel = try #require(renderer.uiImage?.cgImage?.cropping(to: corner))
+            #expect(UIImage(cgImage: pixel).pngData() == expected, "\(theme.rawValue) changed the launch background")
+        }
     }
 
     @Test("Exactly three Home Screen icons and every themed launch brand are bundled")

@@ -1485,7 +1485,7 @@ private struct LaunchSplashView: View {
     }
 
     var body: some View {
-        theme.appIconBackgroundColor
+        AppLaunchBrandView.backgroundColor
             .opacity(isResolving ? 0 : 1)
             .animation(backgroundDissolveAnimation, value: isResolving)
             .overlay {

@@ -43,34 +43,4 @@ extension AppTheme {
         case .redBreath: String(localized: "Crimson × Brass")
         }
     }
-
-    var appIconBackgroundColor: Color {
-        switch self {
-        case .desertWarm: IconBackground.desert
-        case .oceanCool: IconBackground.ocean
-        case .forestGreen: IconBackground.forest
-        case .sakuraCalm: IconBackground.sakura
-        case .arcticDawn: IconBackground.arctic
-        case .solarPop: IconBackground.solar
-        case .contourAtlas: IconBackground.contour
-        case .waterLilies: IconBackground.lily
-        case .patisserie: Color("PatisserieIconBackground")
-        case .crimsonWake: IconBackground.crimsonWake
-        case .quietHand: IconBackground.quietHand
-        case .redBreath: IconBackground.crimsonWake
-        }
-    }
-}
-
-private enum IconBackground {
-    static let crimsonWake = Color(red: 0x10 / 255.0, green: 0x1D / 255.0, blue: 0x27 / 255.0)
-    static let quietHand = Color(red: 0x20 / 255.0, green: 0x19 / 255.0, blue: 0x16 / 255.0)
-    static let desert = Color(red: 0x34 / 255.0, green: 0x2A / 255.0, blue: 0x2B / 255.0)
-    static let ocean = Color(red: 0x14 / 255.0, green: 0x2A / 255.0, blue: 0x35 / 255.0)
-    static let forest = Color(red: 0x1C / 255.0, green: 0x30 / 255.0, blue: 0x2B / 255.0)
-    static let sakura = Color(red: 0x2D / 255.0, green: 0x23 / 255.0, blue: 0x33 / 255.0)
-    static let arctic = Color(red: 0x1C / 255.0, green: 0x28 / 255.0, blue: 0x3E / 255.0)
-    static let solar = Color(red: 0x20 / 255.0, green: 0x22 / 255.0, blue: 0x39 / 255.0)
-    static let contour = Color(red: 0x20 / 255.0, green: 0x2E / 255.0, blue: 0x29 / 255.0)
-    static let lily = Color(red: 0x24 / 255.0, green: 0x28 / 255.0, blue: 0x3A / 255.0)
 }

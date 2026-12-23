@@ -34,6 +34,7 @@ struct PeriodShareChart: View {
 
     var body: some View {
         let bounds = domain
+        let duration = self.duration
         Canvas { context, size in
             let plot = CGRect(x: 52, y: 6, width: max(1, size.width - 65), height: max(1, size.height - 28))
             let span = bounds.upperBound - bounds.lowerBound
