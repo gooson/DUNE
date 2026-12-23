@@ -64,13 +64,7 @@ struct StackedVolumeBarChartView: View {
             start: isScrollable ? scrollPosition : xDomain.lowerBound,
             dailyBreakdown: dailyBreakdown, isComplete: isWorkoutHistoryComplete,
             value: { $0.totalDuration / 60 }, makeSeries: shareSeries
-        ) { days in
-            shareSeries(days).map { series in
-                let total = series.points.reduce(0) { $0 + $1.value }
-                return HeroShareSnapshot.Fact(title: series.label,
-                    value: total.formattedWithSeparator() + " " + String(localized: "min"))
-            }
-        }
+        )
     }
 
     private func shareCategory(for key: String) -> String {

@@ -201,7 +201,8 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
 
     func testTrainingVolumeSharesStackedDuration() {
         openTrainingVolume()
-        checkSurfaceShare(title: "Training Volume", summary: "Daily Duration")
+        checkSurfaceShare(title: "Training Volume", summary: "Daily Duration",
+                          expectedDetails: ["Average", "Min", "Max", "Manual entry"])
     }
 
     func testTrainingLoadSharesSelectedPeriod() {

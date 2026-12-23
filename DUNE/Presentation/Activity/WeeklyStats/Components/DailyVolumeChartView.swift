@@ -300,8 +300,7 @@ enum ActivityDailyHistoryShare {
     static func make(title: String, metric: String, unit: String, period: VolumePeriod, start: Date,
                      dailyBreakdown: [DailyVolumePoint], isComplete: Bool,
                      value: (DailyVolumePoint) -> Double,
-                     makeSeries: (([DailyVolumePoint]) -> [PeriodShareSnapshot.Series])? = nil,
-                     extraFacts: ([DailyVolumePoint]) -> [HeroShareSnapshot.Fact] = { _ in [] }) -> PeriodShareSnapshot? {
+                     makeSeries: (([DailyVolumePoint]) -> [PeriodShareSnapshot.Series])? = nil) -> PeriodShareSnapshot? {
         let calendar = Calendar.current
         let domain = resolvedDayBucketXDomain(dates: dailyBreakdown.map(\.date), calendar: calendar)
         guard let window = visibleWindow(domain: domain, start: start, period: period,
@@ -323,13 +322,11 @@ enum ActivityDailyHistoryShare {
             HeroShareSnapshot.Fact(title: String(localized: "Min"), value: (points.map(\.value).min() ?? 0).formattedWithSeparator(fractionDigits: 1)),
             HeroShareSnapshot.Fact(title: String(localized: "Max"), value: (points.map(\.value).max() ?? 0).formattedWithSeparator(fractionDigits: 1))
         ]
-        let breakdownFacts = extraFacts(known)
-        let facts = breakdownFacts.isEmpty ? summaryFacts : Array((Array(summaryFacts.prefix(1)) + breakdownFacts).prefix(3))
         return PeriodShareSnapshot(
             title: title, rangeLabel: rangeLabel(window), basis: metric,
             primaryLabel: String(localized: "Total"), primaryValue: total.formattedWithSeparator(fractionDigits: 1),
             unit: unit, start: first, end: end,
-            series: makeSeries?(known) ?? [.init(label: metric, kind: .bar, points: points)], facts: facts,
+            series: makeSeries?(known) ?? [.init(label: metric, kind: .bar, points: points)], facts: summaryFacts,
             comparison: change, notice: isComplete ? nil : String(localized: "Some workout data could not be loaded."), preset: .train
         )
     }

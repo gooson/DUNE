@@ -102,22 +102,42 @@ struct PeriodSharePoster: View {
 
     private var legend: some View {
         let palette = colors
-        return HStack(spacing: 6) {
-            Text(verbatim: snapshot.basis).foregroundStyle(ink.opacity(0.8))
-            Spacer(minLength: 0)
-            if !snapshot.seriesAreSources || (showsSources && snapshot.series.count > 1) {
-                ForEach(snapshot.series.indices, id: \.self) { index in
-                    let series = snapshot.series[index]
-                    if series.isOverlay || (series.label != snapshot.title && series.label != snapshot.basis) {
-                        HStack(spacing: 3) {
-                            Capsule().fill(palette[index]).frame(width: 10, height: 3)
-                            Text(verbatim: series.label)
+        let indices = snapshot.series.indices.filter { index in
+            let series = snapshot.series[index]
+            return (!snapshot.seriesAreSources || (showsSources && snapshot.series.count > 1))
+                && (series.isOverlay || (series.label != snapshot.title && series.label != snapshot.basis))
+        }
+        return Group {
+            if indices.count > 3 {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(verbatim: snapshot.basis).foregroundStyle(ink.opacity(0.8))
+                    ForEach(Array(stride(from: 0, to: indices.count, by: 3)), id: \.self) { start in
+                        HStack(spacing: 6) {
+                            ForEach(indices[start..<min(start + 3, indices.count)], id: \.self) { index in
+                                legendItem(index, color: palette[index])
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                            }
                         }
+                    }
+                }
+            } else {
+                HStack(spacing: 6) {
+                    Text(verbatim: snapshot.basis).foregroundStyle(ink.opacity(0.8))
+                    Spacer(minLength: 0)
+                    ForEach(indices, id: \.self) { index in
+                        legendItem(index, color: palette[index])
                     }
                 }
             }
         }
         .font(.system(size: 11, weight: .semibold))
+    }
+
+    private func legendItem(_ index: Int, color: Color) -> some View {
+        HStack(spacing: 3) {
+            Capsule().fill(color).frame(width: 10, height: 3)
+            Text(verbatim: snapshot.series[index].label)
+        }
     }
 
     private var rule: some View { Rectangle().fill(ink.opacity(0.18)).frame(height: 1) }
