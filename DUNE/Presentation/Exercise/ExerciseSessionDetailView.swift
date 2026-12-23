@@ -70,6 +70,10 @@ struct ExerciseSessionDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.lg) {
                 sessionHeader
+                WorkoutPeriodHistoryCard(
+                    scope: .manual(record, activity: resolvedActivityType),
+                    title: resolvedTitle, referenceDate: record.date
+                )
                 WorkoutNoteSection(exerciseID: record.exerciseDefinitionID, reflection: record.memo, record: record)
                 if let sport = cardioSport {
                     let distanceMeters = normalizedDistanceKm(record.distance).map { $0 * 1_000 }

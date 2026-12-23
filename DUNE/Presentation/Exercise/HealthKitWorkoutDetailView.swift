@@ -83,6 +83,10 @@ struct HealthKitWorkoutDetailView: View {
         return ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.lg) {
                 workoutHeader
+                WorkoutPeriodHistoryCard(
+                    scope: .healthKit(workout, linkedRecord: record),
+                    title: resolvedTitle, referenceDate: workout.date, initialWorkout: workout
+                )
                 if let archive = workout.strengthArchive {
                     WorkoutNoteSection(exerciseID: record?.exerciseDefinitionID ?? archive.exerciseDefinitionID)
                     WatchReflectionSection(recordID: archive.recordID, workoutID: workout.id, record: record)
@@ -156,6 +160,7 @@ struct HealthKitWorkoutDetailView: View {
             .frame(width: width, alignment: .leading)
         }
         .frame(width: width, alignment: .leading)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("healthkit-workout-detail-screen")
     }
 

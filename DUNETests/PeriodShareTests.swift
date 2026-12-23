@@ -105,6 +105,37 @@ struct PeriodShareTests {
         #expect(line != range)
     }
 
+    @Test("Workout day, week and month are adjacent calendar windows containing the chosen session")
+    func workoutHistoryWindows() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "America/Los_Angeles"))
+        let date = try #require(calendar.date(from: DateComponents(year: 2026, month: 3, day: 8, hour: 14)))
+        for period in [TimePeriod.day, .week, .month] {
+            let window = try #require(WorkoutPeriodHistoryWindow(period: period, anchor: date, page: 0, calendar: calendar))
+            let earlier = try #require(WorkoutPeriodHistoryWindow(period: period, anchor: date, page: -1, calendar: calendar))
+            #expect(window.current.contains(date))
+            #expect(window.previous == earlier.current)
+            #expect(earlier.current.upperBound == window.current.lowerBound)
+        }
+    }
+
+    @Test("Period export uses only the selected exercise and suppresses incomplete comparison")
+    func workoutPeriodScopeAndSnapshot() throws {
+        let window = try #require(WorkoutPeriodHistoryWindow(period: .week, anchor: day, page: 0))
+        let record = ExerciseRecord(date: day, exerciseType: "Bench Press", duration: 1_800,
+                                    exerciseDefinitionID: "barbell-bench-press")
+        let other = ExerciseRecord(date: day, exerciseType: "Squat", duration: 2_400,
+                                   exerciseDefinitionID: "barbell-squat")
+        let scope = WorkoutPeriodHistoryScope.definition("barbell-bench-press")
+        let observations = WorkoutPeriodHistoryData.observations(scope: scope, records: [record, other], workouts: [], tombstones: [])
+        #expect(observations.count == 1)
+        let snapshot = try #require(WorkoutPeriodHistoryData.snapshot(title: "Bench Press", window: window,
+            observations: observations, metric: .duration, weightUnit: .kg, incomplete: true))
+        #expect(snapshot.series.first?.points.map(\.value) == [30])
+        #expect(snapshot.comparison == nil)
+        #expect(snapshot.notice != nil)
+    }
+
     @Test("Gaps split connected points and meal markers stay inside the displayed window")
     func segmentsAndMarkers() throws {
         let value = try #require(snapshot([.init(label: "Water", kind: .area, points: observations,

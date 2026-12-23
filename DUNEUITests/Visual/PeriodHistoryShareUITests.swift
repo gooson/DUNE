@@ -135,6 +135,72 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
         closePreview()
     }
 
+    private func checkWorkoutPeriodHistory(detailID: String, captureName: String) {
+        let detail = app.scrollViews[detailID].firstMatch
+        XCTAssertTrue(detail.waitForExistence(timeout: 15))
+        let card = element("workout-period-history")
+        let picker = card.segmentedControls["workout-period-picker"].firstMatch
+        XCTAssertTrue(picker.waitForExistence(timeout: 15))
+        for _ in 0..<8 where !picker.isHittable { detail.swipeUp() }
+        XCTAssertTrue(picker.isHittable)
+        let range = card.staticTexts["workout-period-range"].firstMatch
+        let weekRange = range.label
+        for period in ["D", "W", "M"] {
+            let option = picker.buttons[period].firstMatch
+            XCTAssertTrue(option.exists && option.isHittable)
+            option.auditTap()
+            XCTAssertTrue(option.isSelected)
+            XCTAssertTrue(card.staticTexts["workout-period-total"].firstMatch.waitForExistence(timeout: 15))
+        }
+        XCTAssertNotEqual(range.label, weekRange)
+        capture("workout-period-\(captureName)-history")
+        let share = card.buttons["period-share-button"].firstMatch
+        for _ in 0..<6 where !share.isHittable { detail.swipeUp() }
+        XCTAssertTrue(share.exists && share.isHittable)
+        let selectedRange = range.label
+        share.auditTap()
+        XCTAssertTrue(element("hero-share-image").waitForExistence(timeout: 15))
+        waitForValue("hero-share-image", containing: selectedRange)
+        assertLayouts(metric: captureName)
+        closePreview()
+        XCTAssertTrue(card.segmentedControls["workout-period-picker"].firstMatch.buttons["M"].isSelected)
+    }
+
+    func testActivityManualWorkoutShowsPeriodHistory() {
+        launchSurface(tab: "train", scenario: .activityExerciseSeeded)
+        navigateToActivity()
+        let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND label CONTAINS[c] %@",
+            "activity-recent-workout-", "Bench Press")).firstMatch
+        for _ in 0..<18 where !row.isHittable { app.swipeUp() }
+        XCTAssertTrue(row.exists && row.isHittable)
+        row.auditTap()
+        checkWorkoutPeriodHistory(detailID: "exercise-session-detail-scroll", captureName: "manual-workout")
+    }
+
+    func testActivityAllWorkoutsShowsPeriodHistory() {
+        launchSurface(tab: "train", scenario: .activityExerciseSeeded)
+        navigateToActivity()
+        let seeAll = app.buttons[AXID.activityRecentSeeAll].firstMatch
+        let root = app.scrollViews[AXID.activityRootScroll].firstMatch
+        for _ in 0..<24 where !seeAll.isHittable { root.swipeUp(velocity: .slow) }
+        XCTAssertTrue(seeAll.isHittable)
+        seeAll.auditTap()
+        XCTAssertTrue(element(AXID.exerciseViewScreen).waitForExistence(timeout: 10))
+        let row = AXID.exerciseRow("barbell-bench-press")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(row, maxSwipes: 12))
+        element(row).auditTap()
+        checkWorkoutPeriodHistory(detailID: "exercise-session-detail-scroll", captureName: "all-workouts")
+    }
+
+    func testActivityHealthKitWorkoutShowsPeriodHistory() {
+        launchSurface(tab: "train", scenario: .activityExerciseSeeded)
+        navigateToActivity()
+        let row = "activity-recent-workout-mock-workout-running-tempo"
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(row, maxSwipes: 20))
+        element(row).auditTap()
+        checkWorkoutPeriodHistory(detailID: "healthkit-workout-detail-screen", captureName: "healthkit-workout")
+    }
+
     func testTodayStepsCardSharesSelectedWeek() {
         launchSurface(tab: "today")
         navigateToDashboard()

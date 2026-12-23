@@ -654,6 +654,7 @@
 		509FF676CFD5E61721670B14 /* WeeklyWorkoutPlanStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5BC07CBC740735ECC0CDD03 /* WeeklyWorkoutPlanStoreTests.swift */; };
 		50CE43649DAB27E10A4C3D26 /* ExerciseListItemRewardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9B00698ADF140D891715F99 /* ExerciseListItemRewardTests.swift */; };
 		50D7412B30FA507F0F69FD20 /* SharedHealthDataServiceImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56CDA83256547CEFFCD8AE71 /* SharedHealthDataServiceImpl.swift */; };
+		5124F261EE504239110A677B /* WorkoutPeriodHistoryCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C809F885A2A46B0A31D21A6 /* WorkoutPeriodHistoryCard.swift */; };
 		513889DAC399C8A151A12A31 /* MorningBriefingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B1D9B97D524A5C78A863AF4 /* MorningBriefingViewModel.swift */; };
 		514B711541E48A63CB40FE87 /* NotificationSettingsStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5C8A5B143FE0F1D9E6ABF91 /* NotificationSettingsStoreTests.swift */; };
 		514FE8D28E263AE396AEAF7F /* AirQualityLevel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A1FD7B407B6229659258087 /* AirQualityLevel.swift */; };
@@ -3015,6 +3016,7 @@
 		8C0C056583BE23B2FA56609E /* WatchConnectivity.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WatchConnectivity.framework; path = System/Library/Frameworks/WatchConnectivity.framework; sourceTree = SDKROOT; };
 		8C1DA0874968D0818378FE08 /* AICoachingMessageServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AICoachingMessageServiceTests.swift; sourceTree = "<group>"; };
 		8C4399F99A48D115734ADFFC /* MetricComparisonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricComparisonView.swift; sourceTree = "<group>"; };
+		8C809F885A2A46B0A31D21A6 /* WorkoutPeriodHistoryCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutPeriodHistoryCard.swift; sourceTree = "<group>"; };
 		8C9E46F5375E2261FF0ED958 /* StrengthPRService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrengthPRService.swift; sourceTree = "<group>"; };
 		8CA4EBB9EF2B7FD183191D3D /* FormVoiceCoach.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormVoiceCoach.swift; sourceTree = "<group>"; };
 		8CB9A09EFA16AE32AF17DD29 /* InBodyReportParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InBodyReportParserTests.swift; sourceTree = "<group>"; };
@@ -4119,6 +4121,7 @@
 				89E5ACF65A0A2D35CCE0447E /* WorkoutCalendarActuals.swift */,
 				1CBE3B74D8A8A91F23C42F47 /* WorkoutCalendarEntryRow.swift */,
 				3B06FDC29C63A51DD3EFD2F3 /* WorkoutCalendarPeriodView.swift */,
+				8C809F885A2A46B0A31D21A6 /* WorkoutPeriodHistoryCard.swift */,
 				632C84295D735F3EF9573D4D /* WorkoutPlanWidgetPublisher.swift */,
 				71375F558D65AFD4FCCFE31C /* WorkoutRestActivity.swift */,
 				E3A3002AC391150B107AEF40 /* WorkoutSessionView.swift */,
@@ -7719,6 +7722,7 @@
 				8D4DA9B1C2EEB006C56041F7 /* WorkoutMode.swift in Sources */,
 				8553FEF4C50606F66CF8CC35 /* WorkoutNotePolicy.swift in Sources */,
 				31162733F29FBEF6515676D3 /* WorkoutNoteSection.swift in Sources */,
+				5124F261EE504239110A677B /* WorkoutPeriodHistoryCard.swift in Sources */,
 				69A60E0B8C85B16376F37A57 /* WorkoutPlanAdjustment.swift in Sources */,
 				80DADA481278310BDAC33FE3 /* WorkoutPlanCompletionCoordinator.swift in Sources */,
 				AD0BE6232D7113D10ED47A57 /* WorkoutPlanWidgetPublisher.swift in Sources */,
