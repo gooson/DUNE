@@ -56,7 +56,7 @@ struct WorkoutPeriodHistoryWindow: Equatable, Hashable {
     let current: Range<Date>
     let previous: Range<Date>
 
-    init?(period: TimePeriod, anchor: Date, page: Int, calendar: Calendar = .current) {
+    init?(period: TimePeriod, anchor: Date, page: Int, calendar: Calendar = .current, now: Date = .now) {
         let component: Calendar.Component
         let stride: Int
         switch period {
@@ -66,13 +66,14 @@ struct WorkoutPeriodHistoryWindow: Equatable, Hashable {
         case .sixMonths: (component, stride) = (.month, 6)
         case .year: (component, stride) = (.year, 1)
         }
-        guard let anchorEnd = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: anchor)),
+        guard let latestEnd = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now)),
+              let anchorEnd = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: min(anchor, now))),
               let end = calendar.date(byAdding: component, value: page * stride, to: anchorEnd),
               let start = calendar.date(byAdding: component, value: (page - 1) * stride, to: anchorEnd),
               let previousStart = calendar.date(byAdding: component, value: (page - 2) * stride, to: anchorEnd),
-              previousStart < start, start < end else { return nil }
+              previousStart < start, start < min(end, latestEnd) else { return nil }
         self.period = period
-        self.current = start..<end
+        self.current = start..<min(end, latestEnd)
         self.previous = previousStart..<start
     }
 
@@ -177,13 +178,25 @@ enum WorkoutPeriodHistoryData {
         )
         let included = Set(local.map(\.id))
         let importedIDs = Set(matchingWorkouts.map(\.id))
+        let archiveRecordIDs = Set(matchingWorkouts.compactMap { $0.strengthArchive?.recordID })
         // Preserve manually recorded legacy sessions even when they lack structured sets.
         let legacy = matchingRecords.filter { record in
-            !included.contains(record.id) && record.hasMeaningfulContent
-                && (record.healthKitWorkoutID.map { !importedIDs.contains($0) } ?? true)
+            guard !included.contains(record.id), !archiveRecordIDs.contains(record.id), record.hasMeaningfulContent,
+                  record.healthKitWorkoutID.map({ !importedIDs.contains($0) }) ?? true else { return false }
+            let type = scope.activityType ?? ExerciseListItem.manualActivityType(
+                for: record, definition: record.exerciseDefinitionID.flatMap { ExerciseLibraryService.shared.exercise(byID: $0) }
+            )
+            // The shared cardio fallback already defers to a richer linked or nearby HealthKit session.
+            switch type.category {
+            case .cardio, .dance, .water, .winter, .outdoor, .multiSport, .sports, .combat: return false
+            default: return true
+            }
         }
         let localRecords = local + legacy
-        let external = matchingWorkouts.filteringAppDuplicates(
+        let localIDs = Set(localRecords.map(\.id))
+        let external = matchingWorkouts.filter {
+            $0.strengthArchive.map { !localIDs.contains($0.recordID) } ?? true
+        }.filteringAppDuplicates(
             against: localRecords, tombstonedIDs: tombstones, knownActivityType: scope.activityType
         )
         return localRecords.map(WorkoutPeriodHistoryObservation.init(record:))
@@ -245,7 +258,27 @@ struct WorkoutPeriodHistoryCard: View {
 
     @State private var period: TimePeriod = .week
     @State private var page = 0
-    @State private var metric: WorkoutPeriodHistoryMetric = .duration
+    @State private var metric: WorkoutPeriodHistoryMetric
+
+    init(scope: WorkoutPeriodHistoryScope, title: String, referenceDate: Date,
+         initialWorkout: WorkoutSummary? = nil, initialMetric: WorkoutPeriodHistoryMetric = .duration) {
+        self.scope = scope
+        self.title = title
+        self.referenceDate = referenceDate
+        self.initialWorkout = initialWorkout
+        _metric = State(initialValue: initialMetric)
+    }
+
+    private var metrics: [WorkoutPeriodHistoryMetric] {
+        var options: [WorkoutPeriodHistoryMetric] = [.duration, .sessions, .calories]
+        if let activity = scope.activityType {
+            if activity.isDistanceBased || activity.category == .cardio { options.append(.distance) }
+            if activity.category == .strength { options.append(.volume) }
+        } else {
+            options += [.distance, .volume]
+        }
+        return options
+    }
 
     var body: some View {
         StandardCard {
@@ -282,7 +315,7 @@ struct WorkoutPeriodHistoryCard: View {
                     }
 
                     Picker("Metric", selection: $metric) {
-                        ForEach(WorkoutPeriodHistoryMetric.allCases) { value in
+                        ForEach(metrics) { value in
                             Text(verbatim: value.title).tag(value)
                         }
                     }

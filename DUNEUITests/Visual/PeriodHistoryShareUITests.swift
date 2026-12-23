@@ -145,7 +145,8 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
         XCTAssertTrue(picker.isHittable)
         let range = card.staticTexts["workout-period-range"].firstMatch
         let weekRange = range.label
-        for period in ["D", "W", "M"] {
+        let periods = captureName == "all-workouts" ? ["D", "W", "6M", "Y", "M"] : ["D", "W", "M"]
+        for period in periods {
             let option = picker.buttons[period].firstMatch
             XCTAssertTrue(option.exists && option.isHittable)
             option.auditTap()
@@ -153,6 +154,14 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
             XCTAssertTrue(card.staticTexts["workout-period-total"].firstMatch.waitForExistence(timeout: 15))
         }
         XCTAssertNotEqual(range.label, weekRange)
+        if captureName == "all-workouts" {
+            let selected = range.label
+            card.buttons["workout-period-previous"].firstMatch.auditTap()
+            XCTAssertNotEqual(range.label, selected)
+            card.buttons["workout-period-next"].firstMatch.auditTap()
+            XCTAssertEqual(range.label, selected)
+            XCTAssertTrue(card.staticTexts["workout-period-total"].firstMatch.waitForExistence(timeout: 15))
+        }
         capture("workout-period-\(captureName)-history")
         let share = card.buttons["period-share-button"].firstMatch
         for _ in 0..<6 where !share.isHittable { detail.swipeUp() }
@@ -169,9 +178,10 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
     func testActivityManualWorkoutShowsPeriodHistory() {
         launchSurface(tab: "train", scenario: .activityExerciseSeeded)
         navigateToActivity()
-        let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND label CONTAINS[c] %@",
-            "activity-recent-workout-", "Bench Press")).firstMatch
-        for _ in 0..<18 where !row.isHittable { app.swipeUp() }
+        let row = app.buttons.matching(NSPredicate(format: "identifier MATCHES %@",
+            "activity-recent-workout-[0-9A-Fa-f-]{36}")).firstMatch
+        let root = app.scrollViews[AXID.activityRootScroll].firstMatch
+        for _ in 0..<24 where !row.isHittable { root.swipeUp(velocity: .slow) }
         XCTAssertTrue(row.exists && row.isHittable)
         row.auditTap()
         checkWorkoutPeriodHistory(detailID: "exercise-session-detail-scroll", captureName: "manual-workout")
@@ -196,8 +206,18 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
         launchSurface(tab: "train", scenario: .activityExerciseSeeded)
         navigateToActivity()
         let row = "activity-recent-workout-mock-workout-running-tempo"
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded(row, maxSwipes: 20))
-        element(row).auditTap()
+        let target = element(row)
+        let root = app.scrollViews[AXID.activityRootScroll].firstMatch
+        if !target.exists {
+            XCTAssertTrue(app.scrollToHittableElementIfNeeded("activity-recent-earlier", maxSwipes: 24))
+            element("activity-recent-earlier").auditTap()
+        }
+        for _ in 0..<10 where !target.isHittable {
+            if target.exists && target.frame.midY < root.frame.midY { root.swipeDown(velocity: .slow) }
+            else { root.swipeUp(velocity: .slow) }
+        }
+        XCTAssertTrue(target.exists && target.isHittable)
+        target.auditTap()
         checkWorkoutPeriodHistory(detailID: "healthkit-workout-detail-screen", captureName: "healthkit-workout")
     }
 

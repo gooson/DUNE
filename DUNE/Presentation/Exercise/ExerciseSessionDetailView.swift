@@ -72,7 +72,8 @@ struct ExerciseSessionDetailView: View {
                 sessionHeader
                 WorkoutPeriodHistoryCard(
                     scope: .manual(record, activity: resolvedActivityType),
-                    title: resolvedTitle, referenceDate: record.date
+                    title: resolvedTitle, referenceDate: record.date,
+                    initialMetric: record.duration > 0 ? .duration : .sessions
                 )
                 WorkoutNoteSection(exerciseID: record.exerciseDefinitionID, reflection: record.memo, record: record)
                 if let sport = cardioSport {

@@ -85,7 +85,8 @@ struct HealthKitWorkoutDetailView: View {
                 workoutHeader
                 WorkoutPeriodHistoryCard(
                     scope: .healthKit(workout, linkedRecord: record),
-                    title: resolvedTitle, referenceDate: workout.date, initialWorkout: workout
+                    title: resolvedTitle, referenceDate: workout.date, initialWorkout: workout,
+                    initialMetric: workout.duration > 0 ? .duration : .sessions
                 )
                 if let archive = workout.strengthArchive {
                     WorkoutNoteSection(exerciseID: record?.exerciseDefinitionID ?? archive.exerciseDefinitionID)
