@@ -82,6 +82,7 @@ final class DailyDigestScheduler {
             let fetched = isBeforeDigest && showsValues ? await facts(currentDate) : nil
             await NotificationScheduleCapacityGate.shared.acquire()
             defer { NotificationScheduleCapacityGate.shared.release() }
+            let hasDaily = await notificationScheduler.pendingReminder(identifier: Self.identifier) != nil
             let slots = await availableSlots()
             let refreshedAt = now()
             guard generation == token, enabled, calendar.isDate(refreshedAt, inSameDayAs: currentDate) else { return }
@@ -96,12 +97,11 @@ final class DailyDigestScheduler {
             } else {
                 confirmed = validFacts
             }
-            let requests = makeRequests(now: refreshedAt, facts: confirmed, slots: slots)
-            // Remove old legacy/temporary identifiers before restoring recurring weekdays.
+            // Keep a working daily request until its replacements are accepted.
+            let budget = hasDaily && slots > 1 ? slots - 1 : slots
+            let requests = makeRequests(now: refreshedAt, facts: confirmed, slots: budget)
+            guard !requests.isEmpty else { return }
             let desired = Set(requests.map(\.identifier))
-            for identifier in Self.identifiers where !desired.contains(identifier) {
-                notificationScheduler.removePendingReminder(identifier: identifier)
-            }
             do {
                 for request in requests {
                     guard generation == token, enabled,
@@ -113,15 +113,27 @@ final class DailyDigestScheduler {
                         return
                     }
                 }
+                removePending(except: desired)
                 lastRefresh = refreshedAt
             } catch {
                 guard generation == token, enabled else { return }
-                removeAllPending()
+                if hasDaily {
+                    removePending(except: [Self.identifier])
+                    return
+                }
                 do {
                     try await notificationScheduler.add(genericDailyRequest(now: refreshedAt))
-                    if generation != token || !enabled { notificationScheduler.removePendingReminder(identifier: Self.identifier) }
+                    guard generation == token, enabled else {
+                        notificationScheduler.removePendingReminder(identifier: Self.identifier)
+                        return
+                    }
+                    removePending(except: [Self.identifier])
+                } catch {
+                    AppLogger.notification.error("[DailyDigest] Failed to schedule fallback: \(error.localizedDescription)")
+                    // Keep valid weekdays. A previous snapshot's one-off bridges
+                    // must not overlap a weekly repeat restored by the partial update.
+                    await removeRedundantBridges(token: token)
                 }
-                catch { AppLogger.notification.error("[DailyDigest] Failed to schedule fallback: \(error.localizedDescription)") }
             }
         }
         tail = operation
@@ -141,8 +153,44 @@ final class DailyDigestScheduler {
         removeAllPending()
     }
 
+    /// Called synchronously from Settings, before waiting on any in-flight HealthKit query.
+    func revokePendingValuesIfNeeded() {
+        guard enabled else {
+            removePendingReminder()
+            return
+        }
+        guard !showsValues else { return }
+        generation = UUID()
+        // Date and time zone may have changed since the snapshot was scheduled.
+        // Daily and bridge requests never contain values and can stay in place.
+        for weekday in 1...7 {
+            notificationScheduler.removePendingReminder(identifier: Self.weekdayID(weekday))
+        }
+    }
+
     private func removeAllPending() {
-        for identifier in Self.identifiers { notificationScheduler.removePendingReminder(identifier: identifier) }
+        removePending(except: [])
+    }
+
+    private func removePending(except retained: Set<String>) {
+        for identifier in Self.identifiers where !retained.contains(identifier) {
+            notificationScheduler.removePendingReminder(identifier: identifier)
+        }
+    }
+
+    private func removeRedundantBridges(token: UUID) async {
+        for index in 1...4 {
+            let id = Self.fallbackID(index)
+            guard let bridge = await notificationScheduler.pendingReminder(identifier: id),
+                  let trigger = bridge.trigger as? UNCalendarNotificationTrigger,
+                  let date = calendar.date(from: trigger.dateComponents) else { continue }
+            let weekday = Self.weekdayID(calendar.component(.weekday, from: date))
+            let weekly = await notificationScheduler.pendingReminder(identifier: weekday)
+            guard generation == token, enabled else { return }
+            if weekly?.trigger?.repeats == true {
+                notificationScheduler.removePendingReminder(identifier: id)
+            }
+        }
     }
 
     func makeRequests(now: Date, facts: AdaptiveDailyDigestCopy.Facts?, slots: Int) -> [UNNotificationRequest] {

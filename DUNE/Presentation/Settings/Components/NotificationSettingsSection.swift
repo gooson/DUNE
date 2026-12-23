@@ -104,7 +104,7 @@ struct NotificationSettingsSection: View {
         } header: {
             Text("Other Alerts")
         } footer: {
-            Text("Include recorded values and a summary image in notifications.")
+            Text("Depending on your device's notification preview settings, health values and a summary image may appear on the Lock Screen.")
         }
     }
 
@@ -119,7 +119,7 @@ struct NotificationSettingsSection: View {
         Toggle(isOn: $showsDailyDigestValues) {
             Label("Show Daily Digest Values", systemImage: "eye")
         }
-        .accessibilityHint(Text("Include recorded values and a summary image in notifications."))
+        .accessibilityHint(Text("Depending on your device's notification preview settings, health values and a summary image may appear on the Lock Screen."))
         .accessibilityIdentifier("settings-row-daily-digest-values")
         .disabled(!isDailyDigestEnabled)
     }
@@ -205,8 +205,11 @@ struct NotificationSettingsSection: View {
     }
 
     private func rescheduleDailyDigest() {
+        let scheduler = DailyDigestScheduler.shared
+        scheduler.revokePendingValuesIfNeeded()
+        guard isDailyDigestEnabled else { return }
         Task {
-            await DailyDigestScheduler.shared.refreshSchedule()
+            await scheduler.refreshSchedule()
         }
     }
 }

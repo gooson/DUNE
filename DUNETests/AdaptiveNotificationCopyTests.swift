@@ -45,6 +45,18 @@ struct AdaptiveDailyDigestCopyTests {
         #expect(reached.body.contains(12_430.formatted()))
     }
 
+    @Test("Single-point and single-workout snapshots retain the recorded facts")
+    func singleValueFacts() {
+        let date = Date()
+        let condition = AdaptiveDailyDigestCopy.make(for: date, facts: .init(date: date, conditionScore: 72, conditionDelta: 1))
+        let workout = AdaptiveDailyDigestCopy.make(for: date, facts: .init(date: date, workoutMinutes: 1, workoutCount: 1))
+        #expect(condition.metric?.value == 72.formatted())
+        #expect(condition.body.contains(72.formatted()))
+        #expect(condition.body.contains(1.formatted()))
+        #expect(workout.metric?.value == 1.formatted())
+        #expect(workout.body.contains(1.formatted()))
+    }
+
     @Test("Historical and invalid data cannot become a fresh notification")
     func staleAndInvalid() throws {
         let date = Date()

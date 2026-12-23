@@ -4755,29 +4755,6 @@
         }
       }
     },
-    "%lld workouts · %lld minutes of activity today." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld workouts · %lld minutes of activity today."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今日は%1$lld回、合計%2$lld分の運動を記録しました。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "오늘 운동 %1$lld회, 총 %2$lld분을 기록했어요."
-          }
-        }
-      }
-    },
     "%lld years" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -25187,13 +25164,13 @@
         }
       }
     },
-    "Condition %@. Down %lld points from yesterday." : {
+    "Condition %@. Down %lld from yesterday." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Condition %@. Down %lld points from yesterday."
+            "value" : "Condition %@. Down %lld from yesterday."
           }
         },
         "ja" : {
@@ -25210,13 +25187,13 @@
         }
       }
     },
-    "Condition %@. Up %lld points from yesterday." : {
+    "Condition %@. Up %lld from yesterday." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Condition %@. Up %lld points from yesterday."
+            "value" : "Condition %@. Up %lld from yesterday."
           }
         },
         "ja" : {
@@ -31320,6 +31297,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "거부됨"
+          }
+        }
+      }
+    },
+    "Depending on your device's notification preview settings, health values and a summary image may appear on the Lock Screen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depending on your device's notification preview settings, health values and a summary image may appear on the Lock Screen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デバイスの通知プレビュー設定によっては、ロック画面に健康データの数値とサマリー画像が表示されることがあります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기의 알림 미리보기 설정에 따라 잠금 화면에 건강 수치와 요약 이미지가 표시될 수 있어요."
           }
         }
       }
@@ -48501,29 +48501,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "패스포트 포함"
-          }
-        }
-      }
-    },
-    "Include recorded values and a summary image in notifications." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Include recorded values and a summary image in notifications."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "通知に記録された数値とサマリー画像を表示します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "알림에 기록된 건강 수치와 요약 이미지를 표시해요."
           }
         }
       }
@@ -100047,6 +100024,29 @@
         }
       }
     },
+    "Today's step count: %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today's step count: %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日は%@歩を記録しました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 %@걸음을 기록했어요."
+          }
+        }
+      }
+    },
     "Today's Suggestion" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -111386,6 +111386,29 @@
         }
       }
     },
+    "Workouts: %lld · Active time: %lld min." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workouts: %lld · Active time: %lld min."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日は%1$lld回、合計%2$lld分の運動を記録しました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 운동 %1$lld회, 총 %2$lld분을 기록했어요."
+          }
+        }
+      }
+    },
     "World" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -112001,29 +112024,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@걸음으로 오늘 목표를 달성했어요."
-          }
-        }
-      }
-    },
-    "You recorded %@ steps today." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You recorded %@ steps today."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今日は%@歩を記録しました。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "오늘 %@걸음을 기록했어요."
           }
         }
       }

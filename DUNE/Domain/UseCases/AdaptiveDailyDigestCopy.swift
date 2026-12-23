@@ -38,11 +38,11 @@ struct AdaptiveDailyDigestCopy: Equatable, Sendable {
             if let delta = facts.conditionDelta, (-100...100).contains(delta), delta > 0 {
                 title = AdaptiveNotificationCopy.choose(String(localized: "A step up from yesterday"),
                     alternatives: [String(localized: "Your condition improved today")], on: date, calendar: calendar)
-                body = String(localized: "Condition \(scoreText). Up \(delta) points from yesterday.")
+                body = String(localized: "Condition \(scoreText). Up \(delta) from yesterday.")
             } else if let delta = facts.conditionDelta, (-100...100).contains(delta), delta < 0 {
                 title = AdaptiveNotificationCopy.choose(String(localized: "Today's condition recap"),
                     alternatives: [String(localized: "Checking in with your condition")], on: date, calendar: calendar)
-                body = String(localized: "Condition \(scoreText). Down \(abs(delta)) points from yesterday.")
+                body = String(localized: "Condition \(scoreText). Down \(abs(delta)) from yesterday.")
             } else {
                 title = AdaptiveNotificationCopy.choose(String(localized: "Today's condition recap"),
                     alternatives: [String(localized: "Checking in with your condition")], on: date, calendar: calendar)
@@ -57,13 +57,13 @@ struct AdaptiveDailyDigestCopy: Equatable, Sendable {
                 : AdaptiveNotificationCopy.choose(String(localized: "Today's footsteps"), alternatives: [String(localized: "Every step adds up"), String(localized: "Your day in steps")], on: date, calendar: calendar)
             let body = steps >= 10_000
                 ? String(localized: "You reached your daily step goal with \(count) steps.")
-                : String(localized: "You recorded \(count) steps today.")
+                : String(localized: "Today's step count: \(count).")
             records.append(.init(title: title, body: body, metric: .init(value: count, label: String(localized: "Steps"))))
         }
         if let minutes = facts.workoutMinutes, (1...1_440).contains(minutes),
            let count = facts.workoutCount, (1...1_000).contains(count) {
             records.append(.init(title: AdaptiveNotificationCopy.choose(String(localized: "Today's workout chapter"), alternatives: [String(localized: "A day of movement"), String(localized: "Today in training")], on: date, calendar: calendar),
-                                 body: String(localized: "\(count) workouts · \(minutes) minutes of activity today."),
+                                 body: String(localized: "Workouts: \(count) · Active time: \(minutes) min."),
                                  metric: .init(value: minutes.formatted(), label: String(localized: "Workout Minutes"))))
         }
         if let minutes = facts.sleepMinutes, minutes.isFinite, (1...1_440).contains(minutes) {

@@ -38,6 +38,68 @@ struct PostureReminderSchedulerTests {
 @Suite("DailyDigestScheduler")
 @MainActor
 struct DailyDigestSchedulerTests {
+    @Test("Disabling values cancels the private request synchronously while the next health read is pending")
+    func revokesValuesImmediately() async throws {
+        let suiteName = "DailyDigestSchedulerTests.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+        defaults.set(true, forKey: DailyDigestScheduler.showsValuesKey)
+        let calendar = Calendar(identifier: .gregorian)
+        let date = try #require(calendar.date(from: .init(year: 2030, month: 12, day: 23, hour: 19)))
+        let scheduler = RecordingReminderNotificationScheduler()
+        let (started, start) = AsyncStream<Void>.makeStream()
+        let (resume, finish) = AsyncStream<Void>.makeStream()
+        let digest = DailyDigestScheduler(notificationScheduler: scheduler, userDefaults: defaults,
+            calendar: calendar, now: { date }, facts: { _ in
+                start.finish()
+                for await _ in resume {}
+                return .init(date: date, steps: 12_430)
+            }, availableSlots: { 11 })
+        scheduler.requests = digest.makeRequests(now: date, facts: .init(date: date, steps: 12_430), slots: 11)
+        let priorDay = try #require(calendar.date(byAdding: .day, value: -1, to: date))
+        let prior = digest.makeRequests(now: priorDay, facts: .init(date: priorDay, steps: 9_800), slots: 11)
+        let olderSnapshot = try #require(prior.first { NotificationPreviewMetric.decode($0.content.userInfo) != nil })
+        try await scheduler.add(olderSnapshot)
+        #expect(scheduler.requests.filter { NotificationPreviewMetric.decode($0.content.userInfo) != nil }.count == 2)
+        let refresh = Task {
+            defer { start.finish() }
+            await digest.refreshSchedule()
+        }
+        for await _ in started {}
+        defaults.set(false, forKey: DailyDigestScheduler.showsValuesKey)
+        digest.revokePendingValuesIfNeeded()
+        #expect(scheduler.requests.count == 4)
+        #expect(scheduler.requests.allSatisfy { NotificationPreviewMetric.decode($0.content.userInfo) == nil })
+        finish.finish()
+        await refresh.value
+        #expect(scheduler.requests.count == 4)
+        await digest.refreshSchedule()
+        #expect(scheduler.requests.count == 7)
+        #expect(scheduler.requests.allSatisfy { $0.trigger?.repeats == true })
+        defaults.set(false, forKey: DailyDigestScheduler.settingsKey)
+        digest.revokePendingValuesIfNeeded()
+        #expect(scheduler.requests.isEmpty)
+    }
+
+    @Test("Rejected replacements and daily fallback preserve an existing general schedule", arguments: [1, 7])
+    func preservesGeneralSchedule(slots: Int) async throws {
+        let suiteName = "DailyDigestSchedulerTests.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+        let scheduler = RecordingReminderNotificationScheduler()
+        let date = Date()
+        let digest = DailyDigestScheduler(notificationScheduler: scheduler, userDefaults: defaults,
+            now: { date }, facts: { _ in nil }, availableSlots: { 11 })
+        scheduler.requests = digest.makeRequests(now: date, facts: nil, slots: slots)
+        let original = Set(scheduler.requests.map(\.identifier))
+        scheduler.rejectAdds = true
+        await digest.refreshSchedule()
+        #expect(Set(scheduler.requests.map(\.identifier)) == original)
+        #expect(scheduler.requests.allSatisfy { $0.trigger?.repeats == true })
+        #expect(scheduler.attempts.count == (slots == 1 ? 1 : 2))
+        if slots == 7 { #expect(scheduler.attempts.last == DailyDigestScheduler.identifier) }
+    }
+
     @Test("Scheduled daily digest opens its summary")
     func scheduledPayload() async throws {
         let suiteName = "DailyDigestSchedulerTests.\(UUID().uuidString)"
@@ -93,14 +155,23 @@ struct DailyDigestSchedulerTests {
 @MainActor
 private final class RecordingReminderNotificationScheduler: BedtimeReminderNotificationScheduling {
     var requests: [UNNotificationRequest] = []
+    var rejectAdds = false
+    var attempts: [String] = []
 
     func isAuthorized() async -> Bool { true }
 
     func add(_ request: UNNotificationRequest) async throws {
+        attempts.append(request.identifier)
+        if rejectAdds { throw CocoaError(.fileWriteUnknown) }
+        removePendingReminder(identifier: request.identifier)
         requests.append(request)
     }
 
-    func pendingReminder(identifier: String) async -> UNNotificationRequest? { nil }
+    func pendingReminder(identifier: String) async -> UNNotificationRequest? {
+        requests.first { $0.identifier == identifier }
+    }
 
-    func removePendingReminder(identifier: String) { }
+    func removePendingReminder(identifier: String) {
+        requests.removeAll { $0.identifier == identifier }
+    }
 }
