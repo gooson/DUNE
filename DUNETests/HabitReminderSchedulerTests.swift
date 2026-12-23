@@ -23,6 +23,8 @@ struct HabitReminderSchedulerTests {
             vm.refreshReminderSchedule(for: habit, todayExerciseExists: true, scheduler: scheduler)
             await scheduler.waitForPendingOperations()
             #expect(client.pending.count == 7)
+            #expect(Set(client.pending.map { $0.content.title }).count == 3)
+            #expect(client.pending.allSatisfy { $0.content.body.contains("Exercise") })
             #expect(client.pending.allSatisfy { $0.trigger?.repeats == false })
 
             vm.refreshReminderSchedule(for: habit, todayExerciseExists: false, scheduler: scheduler)
@@ -274,8 +276,8 @@ struct HabitReminderSchedulerTests {
             #expect(trigger.dateComponents.weekday == nil)
             #expect(trigger.dateComponents.day == nil)
             #expect(request.identifier == "dune.life.habit.\(habitID.uuidString).0d")
-            let habitName = "Read"
-            #expect(request.content.body == String(localized: "\(habitName) is due today"))
+            #expect(request.content.body.contains("Read"))
+            #expect(request.content.title != String(localized: "Due today"))
         }
     }
 
@@ -300,7 +302,12 @@ struct HabitReminderSchedulerTests {
             "dune.life.habit.\(habitID.uuidString).1d",
             "dune.life.habit.\(habitID.uuidString).0d"
         ])
+        let dueText = due.formatted(Date.FormatStyle(calendar: calendar, timeZone: calendar.timeZone).month(.abbreviated).day())
+        #expect(requests.first?.content.title == String(localized: "Due tomorrow"))
+        #expect(requests.first?.content.body.contains(dueText) == true)
+        #expect(requests.last?.content.title == String(localized: "Due today"))
         for request in requests {
+            #expect(request.content.body.contains("Water plants"))
             let trigger = try #require(request.trigger as? UNCalendarNotificationTrigger)
             #expect(!trigger.repeats)
             #expect(trigger.dateComponents.hour == 9)

@@ -4,6 +4,92 @@ import Testing
 
 @Suite("NotificationInboxManager")
 struct NotificationInboxManagerTests {
+    private func deliveredDigest(date: Date) -> NotificationResponsePayload {
+        NotificationResponsePayload(
+            routeKind: NotificationRoute.dailyDigest.destination.rawValue,
+            insightType: HealthInsight.InsightType.dailyDigest.rawValue,
+            title: "Today in steps", body: "12,430 steps", date: date,
+            previewMetric: .init(value: "12,430", label: "Steps")
+        )
+    }
+
+    @Test("Foreground, activation and response keep a single delivered digest snapshot")
+    func retainDigestOnce() async throws {
+        let manager = NotificationInboxManager(store: makeStore(), badgeUpdater: { _ in })
+        let request = DailyDigestScheduler.identifier + ".weekday.3"
+        let date = Date(timeIntervalSince1970: 1_798_000_000)
+        let payload = deliveredDigest(date: date)
+        await withTaskGroup(of: Void.self) { group in
+            for _ in 0..<8 {
+                group.addTask {
+                    _ = manager.retainDeliveredDigest(requestIdentifier: request, payload: payload)
+                }
+            }
+        }
+        #expect(manager.items().count == 1)
+        #expect(manager.unreadCount() == 1)
+        #expect(manager.consumePendingNavigationRequest() == nil)
+        let item = try #require(manager.items().first)
+        #expect(item.createdAt == date)
+        #expect(item.title == payload.title)
+        #expect(item.body == payload.body)
+        #expect(item.previewMetric == payload.previewMetric)
+        let tapped = manager.retainDeliveredDigest(requestIdentifier: request, payload: payload)
+        #expect(tapped.itemID == item.id)
+        manager.handleNotificationResponse(userInfo: tapped.userInfo, fallbackTitle: tapped.title,
+                                           fallbackBody: tapped.body, fallbackDate: date)
+        #expect(manager.consumePendingNavigationRequest() == NotificationNavigationRequest(itemID: item.id, route: .dailyDigest))
+        _ = manager.retainDeliveredDigest(requestIdentifier: request, payload: payload)
+        #expect(manager.unreadCount() == 0)
+        #expect(manager.items().count == 1)
+
+        let next = try #require(Calendar.current.date(byAdding: .day, value: 7, to: date))
+        let repeated = manager.retainDeliveredDigest(requestIdentifier: request, payload: deliveredDigest(date: next))
+        #expect(repeated.itemID != item.id)
+        #expect(manager.items().count == 2)
+        #expect(manager.unreadCount() == 1)
+    }
+
+    @Test("Deleted and cleared digests stay deleted after relaunch while taps still route")
+    func deletedDigestDoesNotReturn() async throws {
+        let suiteName = "NotificationInboxDigestTests.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+        let persistence = DispatchQueue(label: "test.digest.notification-inbox")
+        let request = DailyDigestScheduler.identifier
+        let payload = deliveredDigest(date: .now.addingTimeInterval(-3600))
+        for clearAll in [false, true] {
+            let store = NotificationInboxStore(defaults: defaults, persistenceQueue: persistence)
+            let manager = NotificationInboxManager(store: store, badgeUpdater: { _ in })
+            let identifier = clearAll ? request + ".fallback.1" : request
+            let original = manager.retainDeliveredDigest(requestIdentifier: identifier, payload: payload)
+            let id = try #require(original.itemID)
+            #expect(manager.items().count == 1)
+            if clearAll { manager.deleteAll() } else { manager.delete(id: id) }
+            await withCheckedContinuation { continuation in
+                persistence.async { continuation.resume() }
+            }
+            let reopened = NotificationInboxManager(store: NotificationInboxStore(defaults: defaults), badgeUpdater: { _ in })
+            let tapped = reopened.retainDeliveredDigest(requestIdentifier: identifier, payload: payload)
+            reopened.handleNotificationResponse(userInfo: tapped.userInfo, fallbackTitle: tapped.title, fallbackBody: tapped.body)
+            #expect(reopened.items().isEmpty)
+            #expect(reopened.consumePendingNavigationRequest()?.route == .dailyDigest)
+        }
+    }
+
+    @Test("Only scheduled digest deliveries create history through reconciliation")
+    func ignoresUnrelatedNotifications() {
+        let manager = NotificationInboxManager(store: makeStore(), badgeUpdater: { _ in })
+        let digest = deliveredDigest(date: .now)
+        let request = DailyDigestScheduler.identifier
+        let routeOnly = NotificationResponsePayload(routeKind: NotificationRoute.checkIn.destination.rawValue)
+        let recorded = digest.referencingInboxItem("recorded")
+        #expect(manager.retainDeliveredDigest(requestIdentifier: "other", payload: digest) == digest)
+        #expect(manager.retainDeliveredDigest(requestIdentifier: request, payload: routeOnly) == routeOnly)
+        #expect(manager.retainDeliveredDigest(requestIdentifier: request, payload: recorded) == recorded)
+        #expect(manager.items().isEmpty)
+    }
+
 
     @Test("competition reminder opens Activity without classifying it as a health insight")
     func competitionReminderRouteOnly() {

@@ -455,6 +455,16 @@ final class DashboardViewModel {
             exerciseFailed: exerciseResult.failed
         )
         buildDailyDigest(force: forceDailyDigest)
+#if os(iOS)
+        if !Self.shouldBypassAuthorizationForTests, healthKitAvailable, canQueryHealthKit, !hrvResult.failed,
+           let score = conditionScore, Calendar.current.isDate(score.date, inSameDayAs: nowProvider()),
+           Calendar.current.component(.hour, from: nowProvider()) >= 17,
+           Calendar.current.component(.hour, from: nowProvider()) < 21 {
+            let confirmed = AdaptiveDailyDigestCopy.Facts(date: nowProvider(), conditionScore: score.score,
+                conditionDelta: yesterdayConditionScore.map { score.score - $0 })
+            Task { await DailyDigestScheduler.shared.refreshSchedule(condition: confirmed) }
+        }
+#endif
         // A deferred authorization pass has not queried health data yet.
         // Keep the first-load skeleton until the authorized request completes.
         if canQueryHealthKit || isMirroredReadOnlyMode {

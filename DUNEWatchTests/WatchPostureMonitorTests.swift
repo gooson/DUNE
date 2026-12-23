@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+import UserNotifications
 @testable import DUNEWatch
 
 @Suite("WatchPostureMonitor Tests")
@@ -173,6 +174,47 @@ struct WatchPostureMonitorTests {
         monitor.handleActivityChange(.stationary)
         #expect(monitor.currentActivity == .stationary)
         // The pending cancel should have been cancelled; notifications still scheduled
+    }
+
+    @Test("First reminder uses the configured interval", arguments: [1, 30, 45, 60, 120])
+    func stretchReminderUsesConfiguredInterval(minutes: Int) {
+        let content = WatchPostureMonitor.stretchNotificationContent(
+            thresholdMinutes: minutes,
+            interval: 1,
+            deliveryDate: .now
+        )
+        #expect(content.body.contains(String(minutes)))
+        #expect(!content.title.isEmpty)
+        #expect(content.sound != nil)
+    }
+
+    @Test("Stretch copy is stable within a date and varies across dates and intervals")
+    func stretchReminderRotation() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
+        let dates = (0..<3).map {
+            calendar.date(byAdding: .day, value: $0, to: Date(timeIntervalSince1970: 1_800_000_000))!
+        }
+        let titles = dates.map { date in
+            WatchPostureMonitor.stretchNotificationContent(
+                thresholdMinutes: 45, interval: 1, deliveryDate: date, calendar: calendar
+            ).title
+        }
+        #expect(Set(titles).count == 3)
+        let first = WatchPostureMonitor.stretchNotificationContent(
+            thresholdMinutes: 45, interval: 1, deliveryDate: dates[0], calendar: calendar
+        )
+        let second = WatchPostureMonitor.stretchNotificationContent(
+            thresholdMinutes: 45, interval: 2, deliveryDate: dates[0], calendar: calendar
+        )
+        let third = WatchPostureMonitor.stretchNotificationContent(
+            thresholdMinutes: 45, interval: 3, deliveryDate: dates[0], calendar: calendar
+        )
+        #expect(first.title == titles[0])
+        #expect(Set([first.title, second.title, third.title]).count == 3)
+        // Future slots are scheduled before their delivery-time movement can be known.
+        #expect(!second.body.contains("90"))
+        #expect(!third.body.contains("135"))
     }
 
 }

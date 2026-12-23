@@ -20,7 +20,7 @@ struct NightlyBedtimeReminderTests {
         scheduler.authorization = .notDetermined
 
         #expect(await sut.status() == .permissionRequired)
-        #expect(await sut.schedule(plan: .init(), title: "Bedtime", body: "Prepare") == .permissionRequired)
+        #expect(await sut.schedule(plan: .init()) == .permissionRequired)
         #expect(scheduler.requestAuthorizationCount == 0)
 
         scheduler.grantedOnRequest = true
@@ -35,7 +35,7 @@ struct NightlyBedtimeReminderTests {
 
         #expect(await sut.permission() == .denied)
         #expect(await sut.status() == .permissionDenied)
-        #expect(await sut.schedule(plan: .init(), title: "Bedtime", body: "Prepare") == .permissionDenied)
+        #expect(await sut.schedule(plan: .init()) == .permissionDenied)
         #expect(scheduler.addCount == 0)
     }
 
@@ -45,14 +45,25 @@ struct NightlyBedtimeReminderTests {
         scheduler.authorization = .authorized
         let plan = NightlyBedtimePlan()
 
-        let result = await sut.schedule(plan: plan, title: "Bedtime", body: "Prepare")
+        let result = await sut.schedule(plan: plan)
         let planned = try #require(plan.schedule(now: now, calendar: scheduler.calendar))
 
         #expect(result == .scheduled(planned.reminder))
         #expect(await sut.status() == .pending(planned.reminder))
         #expect(scheduler.request?.identifier == NightlyBedtimeReminder.requestIdentifier)
         #expect(scheduler.request?.identifier != "com.raftel.dune.bedtime-reminder")
-        #expect(scheduler.request?.content.title == "Bedtime")
+        let clock = planned.bedtime.formatted(Date.FormatStyle(date: .omitted, time: .shortened,
+                                                             calendar: scheduler.calendar, timeZone: scheduler.calendar.timeZone))
+        let duration = Duration.seconds(30 * 60).formatted(.units(allowed: [.hours, .minutes], width: .wide))
+        let saved = try #require(scheduler.request)
+        #expect(saved.content.title.contains(clock))
+        #expect(saved.content.body.contains(duration))
+
+        let updated = NightlyBedtimePlan(sleepMinutes: 405, wakeMinutes: 405, leadMinutes: 0)
+        let midnight = try #require(updated.schedule(now: now, calendar: scheduler.calendar))
+        #expect(await sut.schedule(plan: updated) == .scheduled(midnight.bedtime))
+        #expect(scheduler.request?.content.title != saved.content.title)
+        #expect(scheduler.request?.content.body == String(localized: "It's the bedtime you chose."))
 
         sut.cancel()
         #expect(await sut.status() == .notScheduled)
@@ -67,7 +78,7 @@ struct NightlyBedtimeReminderTests {
         let past = scheduler.calendar.date(from: DateComponents(year: 2030, month: 12, day: 13, hour: 23))!
         let late = NightlyBedtimeReminder(scheduler: scheduler, calendar: scheduler.calendar, now: { past })
 
-        let result = await late.schedule(plan: .init(), title: "Bedtime", body: "Prepare")
+        let result = await late.schedule(plan: .init())
 
         guard case .expired(let date) = result else {
             Issue.record("Expected expired reminder")
@@ -84,7 +95,7 @@ struct NightlyBedtimeReminderTests {
         let (sut, scheduler, _) = fixture()
         scheduler.authorization = .authorized
 
-        #expect(await sut.schedule(plan: .init(sleepMinutes: 0), title: "Bedtime", body: "Prepare") == .invalidPlan)
+        #expect(await sut.schedule(plan: .init(sleepMinutes: 0)) == .invalidPlan)
         #expect(scheduler.addCount == 0)
     }
 
@@ -94,7 +105,7 @@ struct NightlyBedtimeReminderTests {
         scheduler.authorization = .authorized
         scheduler.dropAddedRequest = true
 
-        let result = await sut.schedule(plan: .init(), title: "Bedtime", body: "Prepare")
+        let result = await sut.schedule(plan: .init())
 
         guard case .failed = result else {
             Issue.record("Expected failed readback")
@@ -108,7 +119,7 @@ struct NightlyBedtimeReminderTests {
         scheduler.authorization = .authorized
         scheduler.failAdd = true
 
-        let result = await sut.schedule(plan: .init(), title: "Bedtime", body: "Prepare")
+        let result = await sut.schedule(plan: .init())
 
         guard case .failed = result else {
             Issue.record("Expected scheduling failure")

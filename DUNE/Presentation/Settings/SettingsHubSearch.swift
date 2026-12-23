@@ -70,6 +70,7 @@ enum SettingsHubSearchIndex {
             item("bedtime-watch-lead-time", LocalizedStringResource("Watch Reminder Lead Time"), bedtime, .bedtime, aliases: ["Apple Watch Bedtime"]),
             item("workout-records", LocalizedStringResource("Workout Records"), otherAlerts, .otherAlerts),
             item("daily-digest", LocalizedStringResource("Daily Digest"), otherAlerts, .otherAlerts),
+            item("daily-digest-values", LocalizedStringResource("Show Daily Digest Values"), otherAlerts, .otherAlerts),
             item("posture-reminder", LocalizedStringResource("Posture Reminder"), posture, .otherAlerts, aliases: [localized(otherAlerts), otherAlerts.key]),
             item("game-center", LocalizedStringResource("Game Center"), LocalizedStringResource("Workout League"), .gameCenter, aliases: ["게임센터", "게임 센터", "ゲームセンター"]),
             item("weekly-league-reminders", LocalizedStringResource("Weekly League Reminders"), LocalizedStringResource("Game Center"), .gameCenter),

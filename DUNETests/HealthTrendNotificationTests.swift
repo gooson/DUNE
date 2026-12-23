@@ -225,10 +225,25 @@ struct HealthTrendNotificationTests {
     @Test("Sleep notification uses durations and includes the signed average difference")
     func sleepDurationCopy() throws {
         let insight = try #require(HealthTrendNotificationResolver.insight(for: comparison(.sleep), now: now))
-        #expect(insight.title.contains(String(localized: "Above previous average for 5 days")))
+        #expect(
+            insight.title == String(localized: "Sleep duration has increased")
+            || insight.title.contains(String(localized: "Above previous average for 5 days"))
+        )
         #expect(insight.body.contains("+"))
         #expect(!insight.body.contains("480.0"))
         #expect(!insight.body.contains("420.0"))
+    }
+
+    @Test("Each trend rotates both title and body while retaining the metric route", arguments: HealthTrendMetric.allCases)
+    func trendCopyRotation(metric: HealthTrendMetric) throws {
+        let comparison = comparison(metric)
+        let next = calendar.date(byAdding: .day, value: 1, to: now)!
+        let first = try #require(HealthTrendNotificationResolver.insight(for: comparison, now: now, calendar: calendar))
+        let second = try #require(HealthTrendNotificationResolver.insight(for: comparison, now: next, calendar: calendar))
+        #expect(first.title != second.title)
+        #expect(first.body != second.body)
+        #expect(first.route == second.route)
+        #expect(first.route == .healthTrend(metric: metric, referenceDate: comparison.referenceDate))
     }
 
     @Test("Route Codable and notification payload retain metric and evaluation date")

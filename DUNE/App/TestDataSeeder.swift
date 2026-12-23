@@ -211,6 +211,7 @@ enum TestDataSeeder {
         }
     }
 
+    @MainActor
     static func resetUserDefaults(defaults: UserDefaults = .standard) {
         let bundleID = Bundle.main.bundleIdentifier ?? "com.dailve"
         let keys = [
@@ -225,6 +226,8 @@ enum TestDataSeeder {
             NightlyBedtimePlanPreferences.wakeKey,
             NightlyBedtimePlanPreferences.sleepKey,
             NightlyBedtimePlanPreferences.leadKey,
+            DailyDigestScheduler.settingsKey,
+            DailyDigestScheduler.showsValuesKey,
             SimulatorAdvancedMockDataModeStore.storageKey,
             SimulatorAdvancedMockDataModeStore.referenceDateStorageKey,
             "\(bundleID).notificationInbox.items",
@@ -1566,13 +1569,16 @@ enum TestDataSeeder {
                     isFromThisApp: false,
                     averagePace: 282
                 )
-                let newPRTypes = PersonalRecordStore.shared.updateIfNewRecords(workout)
-                let outcome = PersonalRecordStore.shared.evaluateReward(for: workout, newPRTypes: newPRTypes)
+                let update = PersonalRecordStore.shared.updateIfNewRecordsWithPrevious(workout)
+                let outcome = PersonalRecordStore.shared.evaluateReward(
+                    for: workout, newPRTypes: update.newTypes, previousRecords: update.previous
+                )
                 if let event = outcome.representativeEvent,
                    let badgeInsight = EvaluateHealthInsightUseCase.evaluateWorkoutReward(
                        activityName: workout.activityType.typeName,
                        representativeEvent: event,
-                       unlockedBadges: outcome.unlockedBadges
+                       unlockedBadges: outcome.unlockedBadges,
+                       celebration: outcome.celebration
                    ) {
                     insights.insert(badgeInsight, at: 0)
                 }
@@ -1586,6 +1592,16 @@ enum TestDataSeeder {
                         route: .activityPersonalRecords
                     )
                 )
+            }
+            if ProcessInfo.processInfo.arguments.contains("--ui-adaptive-notification-preview-fixture") {
+                // Both thumbnails use the producer's persisted achievement facts.
+                var previews = insights.filter { $0.celebration?.kind == .badge }
+                if let steps = EvaluateHealthInsightUseCase.evaluateStepGoal(
+                    todaySteps: 12_345, now: referenceDate.addingTimeInterval(-2)
+                ) {
+                    previews.append(steps)
+                }
+                return previews
             }
             if ProcessInfo.processInfo.arguments.contains("--ui-design-map-notification-details") {
                 insights.insert(contentsOf: [

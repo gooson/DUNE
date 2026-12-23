@@ -68,7 +68,8 @@ final class NotificationServiceImpl: NotificationService, @unchecked Sendable {
         content.title = insight.title
         content.body = insight.body
         if isTrend && !trendSettings.showsValuesOnLockScreen {
-            content.title = String(localized: "Your trend has changed")
+            content.title = AdaptiveNotificationCopy.choose(String(localized: "Your trend has changed"),
+                alternatives: [String(localized: "A change in your recent records"), String(localized: "Your recent health trends")], on: insight.date)
             content.body = String(localized: "Open DUNE to review your recent 5 days.")
         }
         content.sound = .default
@@ -76,6 +77,16 @@ final class NotificationServiceImpl: NotificationService, @unchecked Sendable {
         content.badge = NSNumber(value: inboxManager.unreadCount())
         content.userInfo = inboxManager.notificationUserInfo(for: inboxItem)
 
+#if os(iOS)
+        let media: NotificationPreviewAttachment?
+        if !isTrend, let preview = NotificationPreviewContent.resolve(for: inboxItem) {
+            media = await NotificationPreviewAttachment.make(for: preview)
+        } else {
+            media = nil
+        }
+        if let media { content.attachments = [media.attachment] }
+        defer { media?.cleanup() }
+#endif
         let request = UNNotificationRequest(
             identifier: identifier ?? inboxItem.id,
             content: content,
@@ -89,10 +100,12 @@ final class NotificationServiceImpl: NotificationService, @unchecked Sendable {
             AppLogger.notification.info("[NotificationService] Sent: \(insight.type.rawValue, privacy: .public) — \(insight.title, privacy: .private)")
         } catch {
             AppLogger.notification.error("[NotificationService] Send failed: \(error.localizedDescription)")
-            if insight.celebration != nil, await isAuthorized() {
-                // Both attempts share the same request and inbox item.
+            if (insight.celebration != nil || !content.attachments.isEmpty), await isAuthorized() {
+                // Retry the same identifier and inbox item, without an invalid attachment.
+                content.attachments = []
+                let fallback = UNNotificationRequest(identifier: request.identifier, content: content, trigger: nil)
                 do {
-                    try await submitRequest(request)
+                    try await submitRequest(fallback)
                     accepted = true
                     AppLogger.notification.info("[NotificationService] Celebration submission recovered")
                 } catch {

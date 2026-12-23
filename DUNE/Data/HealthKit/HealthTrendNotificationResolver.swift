@@ -58,15 +58,15 @@ actor HealthTrendNotificationResolver {
                 guard let days, settings.isEnabled(for: metric) else { continue }
                 let comparison = EvaluateHealthTrendUseCase.evaluate(metric: metric, days: days, referenceDate: now, calendar: calendar)
                 let claim = throttle.claimHealthTrend(comparison: comparison, days: days, now: now)
-                guard claim != .none, let insight = Self.insight(for: comparison, now: now) else { continue }
+                guard claim != .none, let insight = Self.insight(for: comparison, now: now, calendar: calendar) else { continue }
                 if claim == .inboxOnly { recordInbox(insight) }
                 else { await delivery.send(insight) }
             }
         }
     }
 
-    static func insight(for comparison: HealthTrendComparison, now: Date) -> HealthInsight? {
-        guard comparison.isReady, comparison.direction != nil,
+    static func insight(for comparison: HealthTrendComparison, now: Date, calendar: Calendar = .current) -> HealthInsight? {
+        guard comparison.isReady, let changeDirection = comparison.direction,
               let recentAverage = comparison.recentAverage, let baselineAverage = comparison.baselineAverage else { return nil }
         let name: String = switch comparison.metric {
         case .sleep: String(localized: "Sleep")
@@ -75,7 +75,24 @@ actor HealthTrendNotificationResolver {
         case .steps: String(localized: "Steps")
         case .weight: String(localized: "Weight")
         }
-        let direction = comparison.direction == .increase ? String(localized: "Above previous average for 5 days") : String(localized: "Below previous average for 5 days")
+        let direction = changeDirection == .increase ? String(localized: "Above previous average for 5 days") : String(localized: "Below previous average for 5 days")
+        let contextualTitle: String = switch (comparison.metric, changeDirection) {
+        case (.sleep, .increase): String(localized: "Sleep duration has increased")
+        case (.sleep, .decrease): String(localized: "Sleep duration has decreased")
+        case (.hrv, .increase): String(localized: "Recent HRV is higher")
+        case (.hrv, .decrease): String(localized: "Recent HRV is lower")
+        case (.restingHeartRate, .increase): String(localized: "Resting heart rate has increased")
+        case (.restingHeartRate, .decrease): String(localized: "Resting heart rate has decreased")
+        case (.steps, .increase): String(localized: "You've been walking more")
+        case (.steps, .decrease): String(localized: "Your recent step count is lower")
+        case (.weight, .increase): String(localized: "Recent average weight is higher")
+        case (.weight, .decrease): String(localized: "Recent average weight is lower")
+        }
+        let title = AdaptiveNotificationCopy.choose(
+            contextualTitle,
+            alternatives: [String(localized: "\(name) · \(direction)")],
+            on: now, calendar: calendar
+        )
         let recent = recentAverage.formatted(.number.precision(.fractionLength(1)))
         let baseline = baselineAverage.formatted(.number.precision(.fractionLength(1)))
         let unit: String = switch comparison.metric {
@@ -91,11 +108,19 @@ actor HealthTrendNotificationResolver {
             let baselineDuration = Duration.seconds(baselineAverage * 60).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))
             let difference = recentAverage - baselineAverage
             let delta = (difference < 0 ? "−" : "+") + Duration.seconds(abs(difference) * 60).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))
-            body = String(localized: "Recent average: \(recentDuration). Previous average: \(baselineDuration). Change: \(delta).")
+            body = AdaptiveNotificationCopy.choose(
+                String(localized: "5-day average: \(recentDuration). Previous: \(baselineDuration). Change: \(delta)."),
+                alternatives: [String(localized: "Recent 5 days: \(recentDuration) on average (\(delta)). Previous average: \(baselineDuration).")],
+                on: now, calendar: calendar
+            )
         } else {
-            body = String(localized: "Recent average: \(recent) \(unit). Previous average: \(baseline) \(unit).")
+            body = AdaptiveNotificationCopy.choose(
+                String(localized: "5-day average: \(recent) \(unit). Previous average: \(baseline) \(unit)."),
+                alternatives: [String(localized: "Recent 5 days: \(recent) \(unit) on average. Previous: \(baseline) \(unit).")],
+                on: now, calendar: calendar
+            )
         }
-        return HealthInsight(type: .healthTrend, title: "\(name) · \(direction)",
+        return HealthInsight(type: .healthTrend, title: title,
                              body: body,
                              severity: .attention, date: now,
                              route: .healthTrend(metric: comparison.metric, referenceDate: comparison.referenceDate))

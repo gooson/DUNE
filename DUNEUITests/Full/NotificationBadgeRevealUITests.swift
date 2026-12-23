@@ -20,7 +20,7 @@ final class NotificationBadgeRevealUITests: SeededUITestBaseCase {
         let checksFold = ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_FOLD"] == "1"
         if checksFold { VisualAudit.capture("FOLD:closed before badge reveal") }
         openNotifications()
-        openRow("New Badge Unlocked")
+        openBadgeRow()
 
         let title = element("notification-badge-reveal-title")
         XCTAssertTrue(title.waitForExistence(timeout: 10), "Badge notification should open the reveal")
@@ -63,7 +63,7 @@ final class NotificationBadgeRevealUITests: SeededUITestBaseCase {
                       "Close should return to the notification inbox")
         XCTAssertTrue(title.waitForNonExistence(timeout: 5))
 
-        openRow("New Badge Unlocked")
+        openBadgeRow()
         XCTAssertTrue(title.waitForExistence(timeout: 5))
         let records = app.buttons["notification-badge-reveal-records"].firstMatch
         XCTAssertTrue(records.waitForExistence(timeout: 3))
@@ -76,7 +76,7 @@ final class NotificationBadgeRevealUITests: SeededUITestBaseCase {
 
     func testMultipleAwardsNavigateBothDirections() {
         openNotifications()
-        openRow("New Badge Unlocked")
+        openBadgeRow()
 
         let name = element("notification-badge-reveal-name")
         XCTAssertTrue(name.waitForExistence(timeout: 10))
@@ -104,8 +104,10 @@ final class NotificationBadgeRevealUITests: SeededUITestBaseCase {
     }
 
     func testSystemResponseOpensRevealAndClosesToInbox() {
+        openNotifications()
+        let row = visibleBadgeTitle()
         var configuration = launchConfiguration
-        configuration.additionalArguments += ["--ui-open-notification-title", "New Badge Unlocked"]
+        configuration.additionalArguments += ["--ui-open-notification-title", row.label]
         launchApp(with: configuration)
 
         let title = element("notification-badge-reveal-title")
@@ -121,7 +123,7 @@ final class NotificationBadgeRevealUITests: SeededUITestBaseCase {
         ]
         launchApp(with: configuration)
         openNotifications()
-        openRow("New Badge Unlocked")
+        openBadgeRow()
 
         let name = element("notification-badge-reveal-name")
         XCTAssertTrue(name.waitForExistence(timeout: 10))
@@ -136,7 +138,7 @@ final class NotificationBadgeRevealUITests: SeededUITestBaseCase {
     func testSystemReduceMotionKeepsBadgeStatic() throws {
         try configureSystemReduceMotion(true)
         openNotifications()
-        openRow("New Badge Unlocked")
+        openBadgeRow()
         XCTAssertTrue(element("notification-badge-reveal-name").waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["notification-badge-reveal-replay"].exists)
         XCTAssertTrue(app.buttons["notification-badge-reveal-records"].isHittable)
@@ -209,6 +211,22 @@ final class NotificationBadgeRevealUITests: SeededUITestBaseCase {
         XCTAssertTrue(bell.waitForExistence(timeout: 10))
         bell.tap()
         XCTAssertTrue(element(AXID.notificationHubScreen).waitForExistence(timeout: 8))
+    }
+
+    private func visibleBadgeTitle() -> XCUIElement {
+        // The production badge title varies with the day and number of earned badges.
+        let row = app.staticTexts.matching(NSPredicate(
+            format: "label MATCHES %@", "(🏅 [0-9]+ new badges|[0-9]+ badges added to your collection|New Badge Unlocked|🏅 A new badge in your collection)"
+        )).firstMatch
+        let inbox = element(AXID.notificationHubScreen)
+        for _ in 0..<12 where !row.exists || !row.isHittable { inbox.swipeUp() }
+        XCTAssertTrue(row.waitForExistence(timeout: 5) && row.isHittable,
+                      "The actual adaptive badge title should be visible")
+        return row
+    }
+
+    private func openBadgeRow() {
+        visibleBadgeTitle().tap()
     }
 
     private func openRow(_ title: String) {

@@ -111,8 +111,9 @@ final class NightlyBedtimeReminder {
     }
 
     /// Replaces only this plan's pending reminder. A past reminder remains unscheduled.
-    func schedule(plan: NightlyBedtimePlan, title: String, body: String) async -> ScheduleResult {
-        guard let planSchedule = plan.schedule(now: now(), calendar: calendarOverride ?? .current) else {
+    func schedule(plan: NightlyBedtimePlan) async -> ScheduleResult {
+        let calendar = calendarOverride ?? .current
+        guard let planSchedule = plan.schedule(now: now(), calendar: calendar) else {
             return .invalidPlan
         }
 
@@ -138,8 +139,24 @@ final class NightlyBedtimeReminder {
         components.timeZone = triggerCalendar.timeZone
 
         let content = UNMutableNotificationContent()
-        content.title = title
-        content.body = body
+        let bedtime = planSchedule.bedtime.formatted(
+            Date.FormatStyle(date: .omitted, time: .shortened, calendar: calendar, timeZone: calendar.timeZone)
+        )
+        content.title = AdaptiveNotificationCopy.choose(
+            String(localized: "🌙 Bedtime at \(bedtime)"),
+            alternatives: [String(localized: "🌙 Your sleep plan for \(bedtime)")],
+            on: planSchedule.reminder, calendar: calendar
+        )
+        if plan.leadMinutes == 0 {
+            content.body = String(localized: "It's the bedtime you chose.")
+        } else {
+            let lead = Duration.seconds(plan.leadMinutes * 60).formatted(.units(allowed: [.hours, .minutes], width: .wide))
+            content.body = AdaptiveNotificationCopy.choose(
+                String(localized: "You planned \(lead) to wind down."),
+                alternatives: [String(localized: "Your planned bedtime is \(lead) away.")],
+                on: planSchedule.reminder, calendar: calendar
+            )
+        }
         content.sound = .default
 
         let request = UNNotificationRequest(

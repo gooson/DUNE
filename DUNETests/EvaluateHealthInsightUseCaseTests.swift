@@ -299,7 +299,10 @@ struct EvaluateHealthInsightUseCaseTests {
         #expect(result?.route?.destination == .activityPersonalRecords)
         #expect(result?.route?.badgeAwards == [award])
         #expect(result?.severity == .celebration)
-        #expect(result?.title == String(localized: "New Badge Unlocked"))
+        #expect([
+            String(localized: "New Badge Unlocked"),
+            String(localized: "🏅 A new badge in your collection")
+        ].contains(result?.title ?? ""))
         #expect(result?.body == String(localized: "Running: 10K"))
     }
 
@@ -323,6 +326,82 @@ struct EvaluateHealthInsightUseCaseTests {
         )
 
         #expect(result?.body == "Running")
+    }
+
+    @Test("RHR variations retain the measured value and prior average")
+    func rhrCopyRotation() throws {
+        let tomorrow = calendar.date(byAdding: .day, value: 1, to: referenceDate)!
+        for current in [48.0, 72.0] {
+            var titles = Set<String>()
+            for date in [referenceDate, tomorrow] {
+                let first = try #require(EvaluateHealthInsightUseCase.evaluateRHR(
+                    todayValue: current, recentDailyAverages: Array(repeating: 60, count: 7), now: date
+                ))
+                let retry = try #require(EvaluateHealthInsightUseCase.evaluateRHR(
+                    todayValue: current, recentDailyAverages: Array(repeating: 60, count: 7), now: date
+                ))
+                #expect(first.title == retry.title)
+                #expect(first.body == retry.body)
+                #expect(first.body.contains(String(Int(current))))
+                #expect(first.body.contains("60"))
+                #expect(first.body.contains((current > 60 ? String(localized: "higher than usual") : String(localized: "lower than usual"))))
+                titles.insert(first.title)
+            }
+            #expect(titles.count == 2)
+        }
+    }
+
+    @Test("Nightly HRV copy retains actual measurement across days")
+    func nightlyHRVCopyRotation() {
+        let nextDate = calendar.date(byAdding: .day, value: 1, to: referenceDate)!
+        let first = EvaluateHealthInsightUseCase.nightlyHRVAlert(value: 36, date: referenceDate)
+        let second = EvaluateHealthInsightUseCase.nightlyHRVAlert(value: 36, date: nextDate)
+        #expect(first.title != second.title)
+        #expect(first.body.contains("36 ms"))
+        #expect(second.body.contains("36 ms"))
+    }
+
+    @Test("Previous nightly sleep comparison requires a valid measurement")
+    func sleepComparisonCopy() throws {
+        let longer = try #require(EvaluateHealthInsightUseCase.evaluateSleepComplete(
+            totalMinutes: 480, previousNightMinutes: 420, now: referenceDate
+        ))
+        let shorter = try #require(EvaluateHealthInsightUseCase.evaluateSleepComplete(
+            totalMinutes: 480, previousNightMinutes: 540, now: referenceDate
+        ))
+        let missing = try #require(EvaluateHealthInsightUseCase.evaluateSleepComplete(
+            totalMinutes: 480, previousNightMinutes: nil, now: referenceDate
+        ))
+        let invalid = try #require(EvaluateHealthInsightUseCase.evaluateSleepComplete(
+            totalMinutes: 480, previousNightMinutes: .infinity, now: referenceDate
+        ))
+        #expect(longer.body != shorter.body)
+        #expect(missing.body == invalid.body)
+        #expect(longer.body != missing.body)
+        #expect(shorter.body != missing.body)
+    }
+
+    @Test("Workout PR uses validated previous and new metric values, preserving the snapshot and route")
+    func workoutRecordMeasuredCopy() throws {
+        let event = WorkoutRewardEvent(
+            id: "pr-workout-1-longestDistance", workoutID: "workout-1",
+            activityTypeRawValue: WorkoutActivityType.running.rawValue,
+            date: referenceDate, kind: .personalRecord, title: "Personal Record",
+            detail: "Longest distance", pointsAwarded: 60, levelAfterEvent: nil
+        )
+        let snapshot = CelebrationSnapshot(
+            id: event.id, occurredAt: referenceDate, kind: .personalRecord,
+            title: event.title, workoutID: event.workoutID,
+            metrics: [.init(label: "Distance", value: 10.4, unit: .kilometers, reference: 9.8, referenceKind: .previous)]
+        )
+        let result = try #require(EvaluateHealthInsightUseCase.evaluateWorkoutReward(
+            activityName: "Running", representativeEvent: event, celebration: snapshot
+        ))
+        #expect(result.body.contains("Running"))
+        #expect(result.body.contains(10.4.formatted(.number.precision(.fractionLength(0...1)))))
+        #expect(result.body.contains(9.8.formatted(.number.precision(.fractionLength(0...1)))))
+        #expect(result.route == .workoutDetail(workoutID: event.workoutID))
+        #expect(result.celebration == snapshot)
     }
 
 }

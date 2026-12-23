@@ -290,11 +290,7 @@ final class WatchConnectivityManager: NSObject {
                 guard settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional,
                       adjustment.isActionable(in: weeklyWorkoutPlan),
                       !WorkoutManager.shared.isActive else { return }
-                let content = UNMutableNotificationContent()
-                content.title = String(localized: "Review your workout plan")
-                content.body = String(localized: "New readiness data suggests a different workout. Open your plan to review it.")
-                content.sound = .default
-                content.userInfo = ["workoutPlanAdjustmentID": adjustment.id.uuidString]
+                let content = Self.workoutAdjustmentNotificationContent(for: adjustment)
                 let request = UNNotificationRequest(identifier: "workout-plan-" + adjustment.id.uuidString, content: content, trigger: nil)
                 do {
                     try await center.add(request)
@@ -308,6 +304,40 @@ final class WatchConnectivityManager: NSObject {
                 } catch { Self.logger.error("Could not schedule plan alert: \(error.localizedDescription, privacy: .public)") }
             }
         }
+    }
+
+    static func workoutAdjustmentNotificationContent(for adjustment: WorkoutPlanAdjustment) -> UNMutableNotificationContent {
+        let original = adjustment.originalRoutine
+        let proposed = adjustment.proposedRoutine
+        let originalTitle = original.title
+        let proposedTitle = proposed.title
+        let content = UNMutableNotificationContent()
+
+        if originalTitle == proposedTitle,
+           let originalSets = original.setsPerExercise,
+           let proposedSets = proposed.setsPerExercise,
+           originalSets != proposedSets {
+            content.title = String(localized: "Proposed set change")
+            let previousTotal = originalSets * original.exerciseIDs.count
+            let proposedTotal = proposedSets * proposed.exerciseIDs.count
+            content.body = String(localized: "\(proposedTitle) · \(previousTotal) → \(proposedTotal) sets")
+        } else if originalTitle == proposedTitle, original.minutes != proposed.minutes {
+            content.title = String(localized: "Proposed duration change")
+            content.body = String(localized: "\(proposedTitle) · \(original.minutes) → \(proposed.minutes) min")
+        } else if original != proposed {
+            content.title = AdaptiveNotificationCopy.choose(
+                String(localized: "A new workout proposal"),
+                alternatives: [String(localized: "A workout alternative"), String(localized: "Review your workout plan")],
+                on: adjustment.evaluatedAt
+            )
+            content.body = String(localized: "\(originalTitle) · \(original.minutes) min → \(proposedTitle) · \(proposed.minutes) min")
+        } else {
+            content.title = String(localized: "Review your workout plan")
+            content.body = String(localized: "Open your plan to review the recommendation.")
+        }
+        content.sound = .default
+        content.userInfo = ["workoutPlanAdjustmentID": adjustment.id.uuidString]
+        return content
     }
 
     /// Active workout state received from iPhone

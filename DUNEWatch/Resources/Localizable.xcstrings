@@ -28,6 +28,75 @@
     "%@" : {
       "extractionState" : "manual"
     },
+    "%@ · %lld → %lld min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld → %lld min"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld → %lld分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld → %lld분"
+          }
+        }
+      }
+    },
+    "%@ · %lld → %lld sets" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld → %lld sets"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld → %lldセット"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld → %lld세트"
+          }
+        }
+      }
+    },
+    "%@ · %lld min → %@ · %lld min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld min → %@ · %lld min"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld分 → %@ · %lld分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld분 → %@ · %lld분"
+          }
+        }
+      }
+    },
     "%@ · %lld sets" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -838,6 +907,52 @@
         }
       }
     },
+    "🌿 A moment to move" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🌿 A moment to move"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🌿 少し体を動かそう"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🌿 잠시 몸을 깨워요"
+          }
+        }
+      }
+    },
+    "🌿 A short pause" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🌿 A short pause"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🌿 ちょっと一息"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🌿 잠시 쉬어 가요"
+          }
+        }
+      }
+    },
     "0–1 left" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1205,6 +1320,75 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "반 잔"
+          }
+        }
+      }
+    },
+    "A little movement" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A little movement"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "少し体を動かしませんか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가볍게 움직여 볼까요?"
+          }
+        }
+      }
+    },
+    "A new workout proposal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A new workout proposal"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しいワークアウトの提案"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 운동 제안이 있어요"
+          }
+        }
+      }
+    },
+    "A workout alternative" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A workout alternative"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "別のワークアウトの提案"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다른 운동 제안"
           }
         }
       }
@@ -4648,6 +4832,52 @@
         }
       }
     },
+    "If you can, get up and move for a moment." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you can, get up and move for a moment."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "できれば立って、少し体を動かしましょう。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가능하면 일어나서 잠깐 움직여 봐요."
+          }
+        }
+      }
+    },
+    "If you're still seated, take a short walk." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you're still seated, take a short walk."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まだ座っていたら、少し歩いてみましょう。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 앉아 있다면 잠깐 걸어 봐요."
+          }
+        }
+      }
+    },
     "In Progress" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5976,23 +6206,6 @@
         }
       }
     },
-    "New readiness data suggests a different workout. Open your plan to review it." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "新しい準備度のデータに基づく提案があります。予定を開いて確認してください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "새 준비도 측정값을 바탕으로 운동 조정안이 생겼어요. 계획에서 확인하세요."
-          }
-        }
-      }
-    },
     "Next Exercise" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6426,6 +6639,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iPhone에서 DUNE 앱을\n열어 동기화하세요"
+          }
+        }
+      }
+    },
+    "Open your plan to review the recommendation." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open your plan to review the recommendation."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "予定を開いて提案内容を確認しましょう。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 계획에서 제안 내용을 확인해요."
           }
         }
       }
@@ -6914,6 +7150,52 @@
         }
       }
     },
+    "Proposed duration change" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proposed duration change"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "運動時間の変更提案"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 시간 조정 제안"
+          }
+        }
+      }
+    },
+    "Proposed set change" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proposed set change"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セット数の変更提案"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 세트 조정 제안"
+          }
+        }
+      }
+    },
     "Quick Options" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7209,6 +7491,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "붉은 호흡"
+          }
+        }
+      }
+    },
+    "Relax your shoulders" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relax your shoulders"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "肩の力を抜きましょう"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어깨를 가볍게 펴봐요"
           }
         }
       }
@@ -8936,6 +9241,52 @@
         }
       }
     },
+    "Take a moment to stand and stretch." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take a moment to stand and stretch."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "少し立ってストレッチしましょう。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잠깐 일어나 몸을 펴봐요."
+          }
+        }
+      }
+    },
+    "Take a movement break" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take a movement break"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "体を動かす時間です"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잠깐 움직일 시간이에요"
+          }
+        }
+      }
+    },
     "Tap to rate" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10497,19 +10848,25 @@
         }
       }
     },
-    "You've been sitting for a while. Take a moment to stand and stretch." : {
+    "Your %lld min stretch reminder is due." : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your %lld min stretch reminder is due."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "長時間座っています。立ち上がってストレッチしましょう。"
+            "value" : "設定した%lld分のストレッチ通知です。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "오래 앉아 있었어요. 일어나서 스트레칭해 보세요."
+            "value" : "설정한 %lld분 스트레칭 알림이에요."
           }
         }
       }
