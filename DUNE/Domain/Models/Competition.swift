@@ -1,12 +1,21 @@
 import Foundation
 
 enum CompetitionEvent: String, CaseIterable, Codable, Hashable, Sendable {
-    case weeklyActivity, fiveK
+    case weeklyActivity, fiveK, ironTotal
 
     var leaderboardID: String {
         switch self {
         case .weeklyActivity: "dune.activity.weekly.v1"
         case .fiveK: "dune.run.5k.weekly.v1"
+        case .ironTotal: "dune.strength.total.weekly.v1"
+        }
+    }
+
+    var maximumScore: Int {
+        switch self {
+        case .weeklyActivity: 700
+        case .fiveK: 7 * 86_400
+        case .ironTotal: 50_000_000
         }
     }
 }
@@ -72,6 +81,7 @@ enum CompetitionPreseason {
         switch event {
         case .weeklyActivity: "dune.test.activity.weekly.v1"
         case .fiveK: "dune.test.run.5k.weekly.v1"
+        case .ironTotal: "dune.test.strength.total.weekly.v1"
         }
     }
 
@@ -83,17 +93,51 @@ struct CompetitionDay: Codable, Hashable, Sendable {
     let activeMinutes: Int?
 }
 
+/// Private, on-device set evidence. Only the aggregated whole kilograms leave the device.
+struct CompetitionStrengthScore: Codable, Hashable, Sendable {
+    struct WeightedSet: Codable, Hashable, Sendable, Identifiable {
+        let id: UUID
+        let weightKg: Double
+        let reps: Int
+
+        var volumeKg: Double { weightKg * Double(reps) }
+    }
+
+    struct Contribution: Codable, Hashable, Sendable, Identifiable {
+        let id: UUID
+        let date: Date
+        let exerciseName: String
+        let sets: [WeightedSet]
+
+        var volumeKg: Double { sets.reduce(0) { $0 + $1.volumeKg } }
+    }
+
+    let contributions: [Contribution]
+    let kilograms: Int?
+
+    var setCount: Int { contributions.reduce(0) { $0 + $1.sets.count } }
+}
+
 struct CompetitionScores: Codable, Hashable, Sendable {
     let week: CompetitionWeek
     let days: [CompetitionDay]
     let activityPoints: Int?
     let fiveKSeconds: Int?
     let updatedAt: Date
+    /// nil means the local strength source was not requested or could not be read.
+    var strength: CompetitionStrengthScore? = nil
+    /// nil is the legacy complete preview; a set identifies successfully queried events.
+    var previewedEvents: Set<CompetitionEvent>? = nil
+
+    func canPreview(_ event: CompetitionEvent) -> Bool {
+        (previewedEvents?.contains(event) ?? true) && (event != .ironTotal || strength != nil)
+    }
 
     func score(for event: CompetitionEvent) -> Int? {
         switch event {
         case .weeklyActivity: activityPoints
         case .fiveK: fiveKSeconds
+        case .ironTotal: strength?.kilograms
         }
     }
 }

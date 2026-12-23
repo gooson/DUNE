@@ -1,0 +1,121 @@
+Optional(Attributes: Application, 0x10a9ede00, pid: 80885, label: 'デューン'
+Element subtree:
+ →Application, 0x10a9ede00, pid: 80885, label: 'デューン'
+    Window (Main), 0x10a9ee300, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x10a9ecf00, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x10a9eed00, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x10a9ef340, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x10a9ec140, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x10a9ef980, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x10a9ec000, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x10a9ee6c0, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x10a9ee940, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x10a9ef480, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x10a9ecc80, {{0.0, 0.0}, {440.0, 956.0}}
+                        Other, 0x10a9efd40, {{0.0, 0.0}, {440.0, 956.0}}
+                          Other, 0x10a9ef0c0, {{0.0, 0.0}, {440.0, 956.0}}
+                            NavigationBar, 0x10a9ee440, {{0.0, 62.0}, {440.0, 106.0}}, identifier: 'ワークアウトリーグ'
+                              Button, 0x10a9eda40, {{20.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: '戻る'
+                              Button, 0x10a9ec500, {{321.7, 66.0}, {37.0, 36.0}}, identifier: 'competition-refresh', label: '再読み込み'
+                              Button, 0x10a9ec640, {{374.7, 66.0}, {41.3, 36.0}}, identifier: 'competition-settings', label: '公開設定'
+                              StaticText, 0x10a9efac0, {{20.0, 119.7}, {286.3, 40.7}}, label: 'ワークアウトリーグ'
+                            Other, 0x10a9ed2c0, {{0.0, 0.0}, {440.0, 956.0}}
+                              Other, 0x10a9ed680, {{0.0, 0.0}, {440.0, 956.0}}
+                                Other, 0x10a9ed540, {{0.0, 0.0}, {440.0, 956.0}}
+                                  Other, 0x10a9edcc0, {{0.0, 0.0}, {440.0, 956.0}}
+                                    Image, 0x10a9eea80, {{-26.3, 0.0}, {492.7, 956.0}}
+                                    ScrollView, 0x10a9ed180, {{0.0, 0.0}, {440.0, 956.0}}
+                                      Other, 0x10a9ed040, {{0.0, 0.0}, {440.0, 956.0}}
+                                        Other, 0x10a9efe80, {{0.0, 0.0}, {440.0, 156.0}}
+                                        Other, 0x10a9ef5c0, {{0.0, 823.0}, {440.0, 133.0}}
+                                      Other, 0x10a9ed7c0, {{0.0, 0.0}, {440.0, 956.0}}
+                                        Other, 0x10a9eca00, {{0.0, 823.0}, {440.0, 133.0}}
+                                      Other, 0x10a9ee800, {{0.0, 168.0}, {440.0, 699.7}}
+                                        Button, 0x10a9ef840, {{16.0, 184.0}, {136.0, 44.0}}, identifier: 'competition-event-weekly', label: '週間アクティビティ'
+                                        Button, 0x10a9ef200, {{152.0, 184.0}, {136.0, 44.0}}, identifier: 'competition-event-five-k', label: '5Kタイム'
+                                        Button, 0x10a9ec780, {{288.0, 184.0}, {136.0, 44.0}}, identifier: 'competition-event-iron-total', label: '累計重量', Selected
+                                        Button, 0x10a9ecdc0, {{16.0, 244.0}, {408.0, 225.3}}, identifier: 'competition-score', label: '累計重量、5.6、t、今週の累計重量 · 5,600 kg、自己申告 · 10セット、2026年12月23日 16:17 更新済み、スコア詳細'
+                                          Other, 0x10a9eef80, {{16.0, 244.0}, {408.0, 225.3}}
+                                          StaticText, 0x10a9ec280, {{40.0, 268.0}, {63.7, 20.3}}, label: '累計重量'
+                                          Image, 0x10a9edf40, {{314.0, 273.3}, {86.0, 86.0}}, label: 'CompetitionMedals/IronTotal'
+                                          StaticText, 0x10a9ee080, {{40.0, 292.3}, {77.3, 50.3}}, label: '5.6、t'
+                                            StaticText, 0x10a9ee580, {{40.0, 292.3}, {67.3, 50.3}}, label: '5.6'
+                                            StaticText, 0x10a9eee40, {{111.3, 318.0}, {6.0, 18.0}}, label: 't'
+                                          StaticText, 0x10a9ed400, {{40.0, 346.7}, {170.3, 18.0}}, identifier: 'competition-iron-kilograms', label: '今週の累計重量 · 5,600 kg'
+                                          StaticText, 0x10a9ec3c0, {{40.0, 380.7}, {103.0, 14.3}}, identifier: 'competition-iron-count', label: '自己申告 · 10セット'
+                                          StaticText, 0x10a9ef700, {{40.0, 429.2}, {184.3, 14.3}}, label: '2026年12月23日 16:17 更新済み'
+                                          StaticText, 0x10a9eebc0, {{312.7, 427.3}, {70.3, 18.0}}, label: 'スコア詳細'
+                                          Image, 0x10a9edb80, {{393.3, 431.0}, {6.0, 10.3}}, identifier: 'chevron.right', label: '進む'
+                                        Button, 0x10a9ee1c0, {{16.0, 485.3}, {408.0, 60.0}}, identifier: 'competition-world', label: '世界ランキング、3位'
+                                          Image, 0x10a9ec8c0, {{35.7, 506.7}, {17.0, 17.0}}, identifier: 'globe', label: '地球儀キー'
+                                          StaticText, 0x10728f480, {{68.0, 505.2}, {111.3, 20.3}}, label: '世界ランキング'
+                                          StaticText, 0x10728f700, {{358.0, 505.2}, {29.0, 20.3}}, label: '3位'
+                                          Image, 0x10728f5c0, {{401.3, 510.0}, {6.0, 10.3}}, identifier: 'chevron.right', label: '進む'
+                                        Button, 0x10728c640, {{16.0, 545.7}, {408.0, 60.0}}, identifier: 'competition-friends', label: 'フレンドランキング、2位'
+                                          Image, 0x10728cdc0, {{32.7, 567.3}, {24.0, 16.3}}, identifier: 'person.2.fill', label: '2人（塗りつぶし）'
+                                          StaticText, 0x10728f340, {{68.0, 565.5}, {143.3, 20.3}}, label: 'フレンドランキング'
+                                          StaticText, 0x10728f200, {{358.0, 565.5}, {29.0, 20.3}}, label: '2位'
+                                          Image, 0x10728f840, {{401.3, 570.3}, {6.0, 10.3}}, identifier: 'chevron.right', label: '進む'
+                                        Button, 0x1073f5e00, {{16.0, 621.7}, {408.0, 60.0}}, identifier: 'competition-previous', label: '前回の結果'
+                                          StaticText, 0x1073f7480, {{16.0, 621.7}, {408.0, 60.0}}, label: '前回の結果'
+                                          Image, 0x1073f75c0, {{35.7, 643.3}, {17.0, 17.0}}, identifier: 'clock', label: '時計'
+                                          Image, 0x1073f6e40, {{401.3, 646.7}, {6.0, 10.3}}, identifier: 'chevron.right', label: '進む'
+                                        Button, 0x1073f6a80, {{16.0, 682.0}, {408.0, 60.0}}, identifier: 'competition-badges', label: 'バッジコレクション'
+                                          StaticText, 0x1073f5f40, {{16.0, 682.0}, {408.0, 60.0}}, label: 'バッジコレクション'
+                                          Image, 0x1073f48c0, {{36.0, 702.3}, {16.0, 19.0}}, identifier: 'medal.fill', label: 'メダル（塗りつぶし）'
+                                          Image, 0x1073f5b80, {{401.3, 706.7}, {6.0, 10.3}}, identifier: 'chevron.right', label: '進む'
+                                        Button, 0x1073f5680, {{16.0, 742.3}, {408.0, 60.0}}, identifier: 'competition-game-center', label: 'Game Center'
+                                          StaticText, 0x1073f61c0, {{16.0, 742.3}, {408.0, 60.0}}, label: 'Game Center'
+                                          Image, 0x1073f7d40, {{36.0, 763.3}, {16.3, 18.3}}, identifier: 'trophy', label: 'トロフィーカップ'
+                                          Image, 0x1073f5400, {{401.3, 767.3}, {6.0, 10.3}}, identifier: 'chevron.right', label: '進む'
+                                        StaticText, 0x1073f5040, {{40.0, 818.3}, {73.0, 15.7}}, label: 'プレシーズン'
+                                        StaticText, 0x1073f7700, {{40.0, 836.0}, {290.7, 15.7}}, label: '2026年12月22日 3:01 – 2026年12月28日 0:00'
+                                      Other, 0x1073f6080, {{407.0, 116.0}, {30.0, 757.0}}, label: '垂直スクロールバー, 1ページ', value: 0%
+                                        Other, 0x1073f6f80, {{434.0, 119.0}, {3.0, 674.3}}
+                                      Other, 0x1073f7980, {{407.0, 116.0}, {30.0, 757.0}}, label: '垂直スクロールバー, 1ページ', value: 0%
+                                        Other, 0x1073f7340, {{434.0, 119.0}, {3.0, 674.3}}
+                            Toolbar, 0x1073f7ac0, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'Toolbar', label: 'ツールバー'
+                              Other, 0x1073f6940, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x10bcf4000, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x10bcf4140, {{0.0, 873.0}, {440.0, 83.0}}
+                    Other, 0x10bcf4280, {{0.0, 0.0}, {440.0, 956.0}}
+                      TabBar, 0x10bcf43c0, {{0.0, 873.0}, {440.0, 83.0}}, label: 'タブバー'
+                        Other, 0x10bcf4500, {{21.0, 873.0}, {398.0, 62.0}}
+                          Other, 0x10bcf4640, {{21.0, 873.0}, {104.5, 54.0}}
+                          Other, 0x10bcf4780, {{21.0, 873.0}, {398.0, 62.0}}
+                            Button, 0x10bcf48c0, {{25.0, 877.0}, {104.5, 54.0}}, label: 'Today'
+                              Image, 0x10bcf4a00, {{64.7, 880.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'テキストクリップボード上のハート（塗りつぶし）'
+                            Button, 0x10bcf4b40, {{120.2, 877.0}, {104.5, 54.0}}, label: 'Activity', Selected
+                              Image, 0x10bcf4c80, {{160.8, 881.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: '炎'
+                            Button, 0x10bcf4dc0, {{215.3, 877.0}, {104.5, 54.0}}, label: 'Wellness'
+                              Image, 0x10bcf4f00, {{253.3, 884.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: '植物'
+                            Button, 0x10bcf5040, {{310.5, 877.0}, {104.5, 54.0}}, label: 'Life'
+                              Image, 0x10bcf5180, {{346.8, 883.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'チェックマーク付きのチェックリスト'
+                          Other, 0x10bcf52c0, {{21.0, 873.0}, {398.0, 62.0}}
+                          Other, 0x10bcf5400, {{120.2, 877.0}, {104.5, 54.0}}
+                            Other, 0x10bcf5540, {{120.2, 877.0}, {104.3, 54.0}}
+                              Other, 0x10bcf5680, {{120.2, 877.0}, {104.3, 54.0}}
+                              Other, 0x10bcf57c0, {{120.2, 877.0}, {104.3, 54.0}}
+                                Other, 0x10bcf5900, {{120.2, 877.0}, {104.3, 54.0}}
+                                  Other, 0x10bcf5a40, {{120.2, 877.0}, {104.3, 54.0}}
+                                    Other, 0x10bcf5b80, {{120.2, 877.0}, {104.3, 54.0}}
+                                  Other, 0x10bcf5cc0, {{120.2, 877.0}, {104.3, 54.0}}
+                                Other, 0x10bcf5e00, {{120.2, 877.0}, {104.3, 54.0}}
+                    Other, 0x10bcf5f40, {{0.0, 873.0}, {440.0, 83.0}}
+                      Other, 0x10bcf6080, {{0.0, 873.0}, {440.0, 83.0}}
+                        Other, 0x10bcf61c0, {{0.0, 873.0}, {440.0, 83.0}}
+                          Other, 0x10bcf6300, {{0.0, 873.0}, {440.0, 83.0}}
+                            Other, 0x10bcf6440, {{0.0, 873.0}, {440.0, 83.0}}
+                              Other, 0x10bcf6580, {{0.0, 873.0}, {440.0, 83.0}}
+                          Other, 0x10bcf66c0, {{0.0, 873.0}, {440.0, 83.0}}
+                            Other, 0x10bcf6800, {{0.0, 873.0}, {440.0, 83.0}}
+              Other, 0x10bcf6940, {{0.0, 62.0}, {440.0, 860.0}}
+              Other, 0x10bcf6a80, {{220.0, 492.0}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x10a9ede00, pid: 80885, label: 'デューン'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10bcf6bc0, pid: 80885, label: 'デューン'
+  }
+)

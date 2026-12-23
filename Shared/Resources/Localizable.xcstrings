@@ -448,6 +448,23 @@
         }
       }
     },
+    "%@ · %lld sets" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lldセット"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld세트"
+          }
+        }
+      }
+    },
     "%@ · Recovery Estimate" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -24477,6 +24494,23 @@
         }
       }
     },
+    "Connect to Game Center to compare weekly activity, 5K times and lifting totals." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Centerに接続して週間アクティビティ、5Kタイム、累計重量を比較できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Center에 연결해 주간 활동, 5K 타임, 누적 중량을 비교해 보세요."
+          }
+        }
+      }
+    },
     "Connect to Workout" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -31468,6 +31502,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "각 막대는 해당 주의 운동 기록을 기준으로 합니다."
+          }
+        }
+      }
+    },
+    "Each completed set adds its entered weight in kg multiplied by actual repetitions. The weekly total is rounded to the nearest kg." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了したセットの入力重量（kg）に実際の回数を掛けて合計します。週間合計は1kg単位で四捨五入します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료한 세트의 입력 중량(kg)과 실제 반복 횟수를 곱해 합산해요. 주간 합계는 1kg 단위로 반올림해요."
           }
         }
       }
@@ -46768,6 +46819,23 @@
         }
       }
     },
+    "Incomplete sets, missing or zero weights and duplicate sets are excluded. Pounds are converted to kg." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未完了、重量未入力・0、重複したセットは除外します。ポンド（lb）はkgに換算します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "미완료 세트, 중량을 입력하지 않았거나 0인 세트, 중복 세트는 제외해요. 파운드(lb)는 kg으로 환산해요."
+          }
+        }
+      }
+    },
     "Increase %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -47942,6 +48010,57 @@
         }
       }
     },
+    "Iron Total" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "累計重量"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "누적 중량"
+          }
+        }
+      }
+    },
+    "Iron Total shares only the combined weight from self-reported DUNE sets." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "累計重量はDUNEで自己申告したセットの合計重量のみ共有します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "누적 중량은 DUNE에 직접 입력한 세트의 합계 중량만 공개해요."
+          }
+        }
+      }
+    },
+    "Iron Total sharing is off on this iPhone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このiPhoneでは累計重量の共有がオフです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 iPhone에서 누적 중량 공개가 꺼져 있어요."
+          }
+        }
+      }
+    },
     "Irregular sleep schedule" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -48029,6 +48148,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "주간 알림을 켜려면 리그에 참가하세요."
+          }
+        }
+      }
+    },
+    "Join Iron Total" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "累計重量に参加"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "누적 중량 참가하기"
           }
         }
       }
@@ -52562,6 +52698,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "체중 기록"
+          }
+        }
+      }
+    },
+    "Log weight and reps in DUNE and complete your sets to see a total here." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DUNEで重量と回数を入力してセットを完了すると、合計が表示されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DUNE에서 중량과 반복 횟수를 입력하고 세트를 완료하면 합계가 표시돼요."
           }
         }
       }
@@ -58590,6 +58743,23 @@
         }
       }
     },
+    "No completed weighted sets this week" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今週は完了した重量セットがありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이번 주 완료한 중량 세트가 없어요"
+          }
+        }
+      }
+    },
     "No completed weighted sets were found for this exercise." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -63222,6 +63392,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이번 운동에만 표시"
+          }
+        }
+      }
+    },
+    "Only saved DUNE sets count, including synced Watch records. Weights and reps are self-reported." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同期済みのWatch記録を含むDUNEに保存したセットが対象です。重量と回数は自己申告です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "동기화된 Watch 기록을 포함해 DUNE에 저장한 세트만 집계해요. 중량과 횟수는 직접 입력한 값이에요."
           }
         }
       }
@@ -74740,6 +74927,23 @@
         }
       }
     },
+    "Regular rounds start every Monday at midnight (KST)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通常ラウンドは毎週月曜の午前0時（韓国時間）に始まります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정규 리그는 매주 월요일 자정(한국 시간)에 시작해요."
+          }
+        }
+      }
+    },
     "Regular rounds start every Monday at midnight (KST). Daily points reset at midnight (KST)." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -79905,6 +80109,23 @@
         }
       }
     },
+    "Saved sets unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存したセットを読み込めませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장된 세트를 불러오지 못했어요"
+          }
+        }
+      }
+    },
     "Saved stair workout with its floor count and source" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -82593,6 +82814,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "자주독립"
+          }
+        }
+      }
+    },
+    "Self-reported · %lld sets" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自己申告 · %lldセット"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직접 입력 · %lld세트"
+          }
+        }
+      }
+    },
+    "Self-reported sets" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自己申告のセット"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직접 입력한 세트"
           }
         }
       }
@@ -87709,6 +87964,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "일부 운동 기록을 확인할 수 없어요."
+          }
+        }
+      }
+    },
+    "Some workout records couldn’t be loaded. Try refreshing." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一部のワークアウト記録を読み込めませんでした。更新してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일부 운동 기록을 불러오지 못했어요. 새로고침해 주세요."
           }
         }
       }
@@ -95163,6 +95435,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이번 주 %@ (%@%@%%)"
+          }
+        }
+      }
+    },
+    "This week’s total · %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今週の累計重量 · %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이번 주 누적 중량 · %@"
           }
         }
       }
@@ -104721,6 +105010,23 @@
         }
       }
     },
+    "Weight by Workout" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "種目別の累計重量"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동별 누적 중량"
+          }
+        }
+      }
+    },
     "Weight Control" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -107043,6 +107349,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 기록을 불러올 수 없어요"
+          }
+        }
+      }
+    },
+    "Workout records unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウト記録を読み込めませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 기록을 불러오지 못했어요"
           }
         }
       }

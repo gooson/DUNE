@@ -20,6 +20,49 @@ struct CompetitionScoreCalculatorTests {
         CompetitionScoreCalculator.scores(week: week, now: week.end, workouts: workouts)
     }
 
+    @Test("Iron Total sums actual weights and repetitions, rounds once and ignores invalid and duplicate sets")
+    func ironTotal() throws {
+        let first = CompetitionStrengthScore.WeightedSet(id: UUID(), weightKg: 80.25, reps: 10)
+        let valid = CompetitionStrengthScore.WeightedSet(id: UUID(), weightKg: 100, reps: 8)
+        let record = CompetitionStrengthScore.Contribution(id: UUID(), date: week.start, exerciseName: "Bench", sets: [
+            first, valid, first,
+            .init(id: UUID(), weightKg: .nan, reps: 8),
+            .init(id: UUID(), weightKg: 0, reps: 8),
+            .init(id: UUID(), weightKg: 501, reps: 8),
+            .init(id: UUID(), weightKg: 100, reps: 0),
+            .init(id: UUID(), weightKg: 100, reps: 1001)
+        ])
+        let duplicateSet = CompetitionStrengthScore.Contribution(id: UUID(), date: week.start.addingTimeInterval(1), exerciseName: "Bench", sets: [valid])
+        let previous = CompetitionStrengthScore.Contribution(id: UUID(), date: week.start.addingTimeInterval(-1), exerciseName: "Bench", sets: [first])
+        let future = CompetitionStrengthScore.Contribution(id: UUID(), date: week.end.addingTimeInterval(-1), exerciseName: "Bench", sets: [.init(id: UUID(), weightKg: 100, reps: 10)])
+        let total = try #require(CompetitionScoreCalculator.strengthScore(week: week, now: week.start.addingTimeInterval(60), records: [record, record, duplicateSet, previous, future]))
+        #expect(total.kilograms == 1603)
+        #expect(total.contributions.count == 1)
+        #expect(total.setCount == 2)
+        #expect(total.contributions.first?.volumeKg == 1602.5)
+    }
+
+    @Test("Iron Total respects the exclusive end of a round and distinguishes known empty records")
+    func ironTotalBoundaries() throws {
+        let next = CompetitionStrengthScore.Contribution(id: UUID(), date: week.end, exerciseName: "Squat", sets: [.init(id: UUID(), weightKg: 100, reps: 8)])
+        let empty = try #require(CompetitionScoreCalculator.strengthScore(week: week, now: week.end, records: [next]))
+        #expect(empty.kilograms == nil)
+        #expect(empty.setCount == 0)
+        #expect(CompetitionScoreCalculator.strengthScore(week: .containing(week.end), now: week.end, records: [next])?.kilograms == 800)
+    }
+
+    @Test("Conflicting copies of an existing set do not publish an arbitrary total")
+    func conflictingIronTotalSet() {
+        let id = UUID()
+        let setID = UUID()
+        func record(_ weight: Double) -> CompetitionStrengthScore.Contribution {
+            .init(id: id, date: week.start, exerciseName: "Bench", sets: [.init(id: setID, weightKg: weight, reps: 10)])
+        }
+        #expect(CompetitionScoreCalculator.strengthScore(week: week, now: week.end, records: [record(80), record(85)]) == nil)
+        #expect(CompetitionScoreCalculator.strengthScore(week: week, now: week.end, records: [record(85), record(80)]) == nil)
+        #expect(CompetitionScoreCalculator.strengthScore(week: week, now: week.end, records: [record(0), record(80)])?.kilograms == 800)
+    }
+
     @Test("Week rolls over at Monday 00:00 KST even across DST and calendar years")
     func utcBoundary() throws {
         let monday = try Date("2026-03-09T00:00:00+09:00", strategy: .iso8601)

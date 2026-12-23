@@ -30,6 +30,7 @@ extension CompetitionEvent {
         switch self {
         case .weeklyActivity: String(localized: "Weekly Activity")
         case .fiveK: String(localized: "5K Time")
+        case .ironTotal: String(localized: "Iron Total")
         }
     }
 
@@ -39,6 +40,16 @@ extension CompetitionEvent {
             String(localized: "30 minutes earns 100 points per day, up to 700 per week. 24 minutes earns 80 points.")
         case .fiveK:
             String(localized: "Your fastest continuous 5 km from a completed indoor or outdoor run counts, including stops. Estimates from average pace or total distance are excluded.")
+        case .ironTotal:
+            String(localized: "Each completed set adds its entered weight in kg multiplied by actual repetitions. The weekly total is rounded to the nearest kg.")
+        }
+    }
+
+    var leagueIcon: String {
+        switch self {
+        case .weeklyActivity: "flame.fill"
+        case .fiveK: "flag.checkered"
+        case .ironTotal: "dumbbell.fill"
         }
     }
 
@@ -48,6 +59,8 @@ extension CompetitionEvent {
         case .weeklyActivity: return String(localized: "\(score.formattedWithSeparator) pts")
         case .fiveK:
             return Duration.seconds(score).formatted(.time(pattern: .minuteSecond(padMinuteToLength: 2)))
+        case .ironTotal:
+            return String(localized: "\(score.formattedWithSeparator) kg")
         }
     }
 }
@@ -86,6 +99,7 @@ struct CompetitionMedal: View {
         switch event {
         case .weeklyActivity: "CompetitionMedals/WeeklyActivity"
         case .fiveK: "CompetitionMedals/FiveK"
+        case .ironTotal: "CompetitionMedals/IronTotal"
         }
     }
 
@@ -141,15 +155,18 @@ struct CompetitionTabs<Value: Equatable>: View {
     @Binding var selection: Value
     let items: [(Value, String, String)]
     @Environment(\.appTheme) private var theme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        HStack(spacing: 0) {
+        let layout = dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 0)) : AnyLayout(HStackLayout(spacing: 0))
+        layout {
             ForEach(items.indices, id: \.self) { index in
                 let (value, title, identifier) = items[index]
                 let selected = selection == value
                 Button { selection = value } label: {
                     Text(title)
                         .font(.subheadline.weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
                         .foregroundStyle(selected ? theme.accentColor : Color.secondary)
                         .frame(maxWidth: .infinity, minHeight: 44)
                         .contentShape(Rectangle())
@@ -184,6 +201,8 @@ struct CompetitionStatusView: View {
             notice("Your scores changed. Review them and confirm again.", icon: "arrow.clockwise", id: "preview-changed")
         case .noEvidence:
             notice("No eligible workouts yet this week.", icon: "figure.run", id: "empty")
+        case .evidenceUnavailable:
+            notice("Some workout records couldn’t be loaded. Try refreshing.", icon: "exclamationmark.circle", id: "evidence-unavailable")
         case .offline:
             notice("Couldn’t refresh. Check your connection and try again.", icon: "wifi.slash", id: "offline")
         case .unavailable:

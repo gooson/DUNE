@@ -40,7 +40,8 @@ extension CompetitionModel {
         let available = !arguments.contains("--competition-publication-disabled")
         if connected, phone, available, store.state == nil, let account = client.player?.account {
             try? store.save(CompetitionParticipation(
-                account: account, events: Set(CompetitionEvent.allCases),
+                account: account, events: arguments.contains("--competition-iron-unjoined")
+                    ? [.weeklyActivity, .fiveK] : Set(CompetitionEvent.allCases),
                 challengeEnabled: !arguments.contains("--competition-no-challenge")
             ))
         }
@@ -108,9 +109,24 @@ private final class CompetitionFixture: CompetitionClient, CompetitionEvidenceFe
                 activeMinutes: empty || value == 0 ? nil : value * 30 / 100
             )
         }
+        let specifications: [(String, Double, Int, Int)] = [
+            ("레그 프레스", 100, 8, 3), ("랫 풀다운", 50, 10, 4), ("벤치 프레스", 50, 8, 3)
+        ]
+        let contributions: [CompetitionStrengthScore.Contribution] = empty ? [] : specifications.enumerated().map { index, specification in
+            let date = min(week.scoringDays[min(index, week.scoringDays.count - 1)].start, now)
+            return CompetitionStrengthScore.Contribution(
+                id: UUID(uuid: (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, UInt8(index))),
+                date: date, exerciseName: specification.0,
+                sets: (0..<specification.3).map { set in
+                    .init(id: UUID(uuid: (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, UInt8(index), UInt8(set))),
+                          weightKg: specification.1, reps: specification.2)
+                }
+            )
+        }
         return CompetitionScores(
             week: week, days: days, activityPoints: empty ? nil : 440,
-            fiveKSeconds: empty ? nil : 1_420, updatedAt: now
+            fiveKSeconds: empty ? nil : 1_420, updatedAt: now,
+            strength: CompetitionScoreCalculator.strengthScore(week: week, now: now, records: contributions)
         )
     }
 
@@ -162,20 +178,30 @@ private final class CompetitionFixture: CompetitionClient, CompetitionEvidenceFe
                 throw CompetitionError.unavailable
             }
             let world = scope == .world
-            let rank = world ? (previous ? 12 : 8) : 3
-            let places = world ? [1, 2, 3, rank - 1, rank, rank + 1] : [1, 2, 3, 4, 5]
+            let rank = event == .ironTotal ? (world ? 3 : 2) : (world ? (previous ? 12 : 8) : 3)
+            let places = event == .ironTotal ? Array(1...5) : (world ? [1, 2, 3, rank - 1, rank, rank + 1] : [1, 2, 3, 4, 5])
             let names = ["Nori", "Sable", "Reef", "Luna", "Echo", "Rin"]
             let rows = zip(places, names).map { place, name in
                 let mine = place == rank
                 let points = (previous ? 410 : 440) + (rank - place) * 20
                 let seconds = (previous ? 1_453 : 1_420) + (place - rank) * 16
+                let totals = previous ? (world ? [14_600, 13_860, 10_500, 9_400, 8_600] : [13_860, 10_500, 9_400, 8_600, 8_000])
+                    : (world ? [8_260, 6_420, 5_600, 5_240, 4_780] : [6_420, 5_600, 4_780, 4_320, 4_000])
+                let kilograms = event == .ironTotal ? totals[place - 1] : 0
+                let score = switch event {
+                case .weeklyActivity: points
+                case .fiveK: seconds
+                case .ironTotal: kilograms
+                }
                 return CompetitionRank(
-                    id: String(place), nickname: mine ? "DUNE" : name, score: event == .weeklyActivity ? points : seconds,
+                    id: String(place), nickname: mine ? "DUNE" : name, score: score,
                     rank: place, isLocalPlayer: mine
                 )
             }
+            let publishedIron = event != .ironTotal || !client.arguments.contains("--competition-iron-unjoined") || client.published[event] != nil
+            let visibleRows = publishedIron ? rows : rows.filter { !$0.isLocalPlayer }
             return CompetitionRanking(
-                entries: empty ? [] : rows, localEntry: empty ? nil : rows.first(where: \.isLocalPlayer),
+                entries: empty ? [] : visibleRows, localEntry: empty ? nil : visibleRows.first(where: \.isLocalPlayer),
                 totalCount: empty ? 0 : (world ? 284 : 5), updatedAt: Date(), week: week
             )
         }

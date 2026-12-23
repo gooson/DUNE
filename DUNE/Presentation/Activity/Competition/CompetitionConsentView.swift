@@ -40,15 +40,17 @@ struct CompetitionWeeklyReminderControl: View {
 
 struct CompetitionSettingsView: View {
     private let model: CompetitionModel
+    private let preselectedEvent: CompetitionEvent?
 
-    init(model: CompetitionModel = .shared) {
+    init(model: CompetitionModel = .shared, preselectedEvent: CompetitionEvent? = nil) {
         self.model = model
+        self.preselectedEvent = preselectedEvent
     }
 
     var body: some View {
         ScrollView {
             if model.connection == .connected {
-                CompetitionConsentView(model: model, joining: false)
+                CompetitionConsentView(model: model, joining: false, preselectedEvent: preselectedEvent)
                     .padding(DS.Spacing.lg)
                     .frame(maxWidth: DS.Layout.rootContentMaxWidth)
                     .frame(maxWidth: .infinity)
@@ -75,19 +77,29 @@ struct CompetitionConsentView: View {
     private var adding: Bool {
         !selection.isSubset(of: model.enabledEvents) || (shareChallenge && !model.challengeEnabled)
     }
+    private var newEvents: Set<CompetitionEvent> {
+        selection.subtracting(model.enabledEvents).union(shareChallenge && !model.challengeEnabled ? [.weeklyActivity] : [])
+    }
+    private var previewReady: Bool {
+        guard let scores = model.localScores else { return false }
+        return newEvents.allSatisfy(scores.canPreview)
+    }
     private var canSave: Bool {
         guard !saving, selection != model.enabledEvents || shareChallenge != model.challengeEnabled else { return false }
         guard adding else { return true }
         guard model.publicationAvailable, !model.isRefreshing,
               let preview = acknowledgedPreview, let scores = model.localScores,
               preview.week == .containing(.now), scores.week == preview.week else { return false }
-        return selection.allSatisfy { preview.score(for: $0) == scores.score(for: $0) }
+        return previewReady && newEvents.allSatisfy(preview.canPreview)
+            && selection.allSatisfy { preview.score(for: $0) == scores.score(for: $0) }
     }
 
-    init(model: CompetitionModel, joining: Bool) {
+    init(model: CompetitionModel, joining: Bool, preselectedEvent: CompetitionEvent? = nil) {
         self.model = model
         self.joining = joining
-        _selection = State(initialValue: joining ? [] : model.enabledEvents)
+        var initial: Set<CompetitionEvent> = joining ? [] : model.enabledEvents
+        if let preselectedEvent { initial.insert(preselectedEvent) }
+        _selection = State(initialValue: initial)
         _shareChallenge = State(initialValue: !joining && model.enabledEvents.contains(.weeklyActivity) && model.challengeEnabled)
     }
 
@@ -117,6 +129,8 @@ struct CompetitionConsentView: View {
                         eventButton(.weeklyActivity, identifier: "competition-opt-weekly")
                         Divider().padding(.horizontal, DS.Spacing.lg)
                         eventButton(.fiveK, identifier: "competition-opt-five-k")
+                        Divider().padding(.horizontal, DS.Spacing.lg)
+                        eventButton(.ironTotal, identifier: "competition-opt-iron-total")
                         if selection.contains(.weeklyActivity) {
                             Divider().padding(.horizontal, DS.Spacing.lg)
                             challengeOption
@@ -127,7 +141,7 @@ struct CompetitionConsentView: View {
                     CompetitionPeriod(week: scores.week)
                 }
                 CompetitionStatusView(model: model)
-                if model.localScores == nil && !model.isRefreshing {
+                if (model.localScores == nil || (adding && !previewReady)) && !model.isRefreshing {
                     Button("Refresh") { Task { await model.refresh() } }
                         .frame(minHeight: 44)
                         .accessibilityIdentifier("competition-preview-refresh")
@@ -206,14 +220,23 @@ struct CompetitionConsentView: View {
             acknowledgedPreview = nil
         } label: {
             HStack(spacing: DS.Spacing.md) {
-                Image(systemName: event == .weeklyActivity ? "flame.fill" : "flag.checkered")
+                Image(systemName: event.leagueIcon)
                     .frame(width: 24).foregroundStyle(theme.accentColor)
                 VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                     Text(event.leagueTitle).font(.headline)
                     if let value = model.localScores?.score(for: event) {
                         Text(event.leagueValue(value)).font(.subheadline.monospacedDigit())
+                    } else if event == .ironTotal && model.localScores?.strength == nil && !model.isRefreshing {
+                        Text("Saved sets unavailable").font(.subheadline).foregroundStyle(.secondary)
+                    } else if model.isRefreshing {
+                        Text("Updating scores…").font(.subheadline).foregroundStyle(.secondary)
+                    } else if model.localScores?.canPreview(event) == false {
+                        Text("Workout records unavailable").font(.subheadline).foregroundStyle(.secondary)
                     } else {
                         Text("No score yet").font(.subheadline).foregroundStyle(.secondary)
+                    }
+                    if event == .ironTotal {
+                        Text("Self-reported sets").font(.caption).foregroundStyle(.secondary)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -261,6 +284,9 @@ struct CompetitionConsentView: View {
                 Text("Who Can See My Scores?").font(.headline)
                 Text("Your nickname and scores may be visible to all Game Center players, even when you view only friends.")
                 Text("This includes eligible workouts already completed this week. Only scores or times for the events you select are sent to Game Center.")
+                if selection.contains(.ironTotal) {
+                    Text("Iron Total shares only the combined weight from self-reported DUNE sets.")
+                }
                 Text("Regular rounds start every Monday at midnight (KST). Daily points reset at midnight (KST).")
                 Text("Your workout details, location, heart rate, HRV and sleep stay private.")
                 Text("Turning off sharing on this iPhone stops new submissions from this iPhone. Previously published scores may remain visible.")
@@ -288,7 +314,7 @@ struct CompetitionConsentView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .disabled(saving || model.isRefreshing || model.localScores == nil)
+        .disabled(saving || model.isRefreshing || !previewReady)
         .accessibilityAddTraits(acknowledged ? .isSelected : [])
         .accessibilityIdentifier("competition-agree")
     }

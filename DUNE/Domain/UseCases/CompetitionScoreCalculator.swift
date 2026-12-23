@@ -1,6 +1,46 @@
 import Foundation
 
 enum CompetitionScoreCalculator {
+    static func strengthScore(
+        week: CompetitionWeek, now: Date, records: [CompetitionStrengthScore.Contribution]
+    ) -> CompetitionStrengthScore? {
+        guard now.timeIntervalSinceReferenceDate.isFinite else { return nil }
+        var uniqueRecords: [UUID: CompetitionStrengthScore.Contribution] = [:]
+        var seenSets: [UUID: CompetitionStrengthScore.WeightedSet] = [:]
+        var contributions: [CompetitionStrengthScore.Contribution] = []
+        let eligible = records.filter { $0.date >= week.start && $0.date < week.end && $0.date <= now }
+        for record in eligible.sorted(by: {
+            if $0.date != $1.date { return $0.date < $1.date }
+            return $0.id.uuidString < $1.id.uuidString
+        }) {
+            let validSets = record.sets.filter { set in
+                set.weightKg.isFinite && set.weightKg > 0 && set.weightKg <= 500
+                    && (1...1000).contains(set.reps)
+            }
+            guard !validSets.isEmpty else { continue }
+            if let prior = uniqueRecords[record.id] {
+                guard prior.date == record.date, Set(prior.sets) == Set(validSets) else { return nil }
+                continue
+            }
+            uniqueRecords[record.id] = .init(id: record.id, date: record.date, exerciseName: record.exerciseName, sets: validSets)
+            var sets: [CompetitionStrengthScore.WeightedSet] = []
+            for set in validSets {
+                if let prior = seenSets[set.id] {
+                    guard prior == set else { return nil }
+                    continue
+                }
+                seenSets[set.id] = set
+                sets.append(set)
+            }
+            guard !sets.isEmpty else { continue }
+            contributions.append(.init(id: record.id, date: record.date, exerciseName: record.exerciseName, sets: sets))
+        }
+        let total = contributions.reduce(0.0) { $0 + $1.volumeKg }
+        guard total.isFinite, total <= Double(CompetitionEvent.ironTotal.maximumScore) else { return nil }
+        let kilograms = Int(total.rounded())
+        return CompetitionStrengthScore(contributions: contributions, kilograms: total > 0 ? kilograms : nil)
+    }
+
     /// Transient, source-checked evidence. Identifiers and samples never enter CompetitionScores.
     struct Workout: Sendable {
         let id: UUID
@@ -86,9 +126,11 @@ enum CompetitionScoreCalculator {
             )
         }
         let total = days.reduce(0) { $0 + ($1.points ?? 0) }
+        let observed = events.subtracting([.ironTotal])
         return CompetitionScores(
             week: week, days: days, activityPoints: total > 0 ? total : nil,
-            fiveKSeconds: bestRun.map { Int(ceil($0)) }, updatedAt: now
+            fiveKSeconds: bestRun.map { Int(ceil($0)) }, updatedAt: now,
+            previewedEvents: includeRuns ? observed : observed.subtracting([.fiveK])
         )
     }
 

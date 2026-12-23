@@ -41,8 +41,7 @@ struct CompetitionDestinationView: View {
         @ViewBuilder content: () -> Content
     ) -> some View {
         let model = CompetitionModel.shared
-        if model.connection == .connected,
-           !model.canSubmit || !model.publicationAvailable || model.enabledEvents.contains(event) {
+        if model.canBrowse(event) {
             content()
         } else {
             ContentUnavailableView("Game Center Disconnected", systemImage: "person.crop.circle.badge.xmark")
@@ -59,7 +58,7 @@ struct CompetitionEntryCard: View {
 
     var body: some View {
         HStack(spacing: DS.Spacing.md) {
-            CompetitionMedal(event: .weeklyActivity, size: 64)
+            CompetitionMedal(event: model.summaryEvent, size: 64)
             VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                 Text("Workout League").font(.headline)
                 summary
@@ -76,11 +75,9 @@ struct CompetitionEntryCard: View {
     }
 
     @ViewBuilder private var summary: some View {
-        let hasOnlyRunRank = model.ranking(event: .weeklyActivity, scope: .world, previous: false)?.localEntry == nil
-            && model.ranking(event: .fiveK, scope: .world, previous: false)?.localEntry != nil
-        let event: CompetitionEvent = model.enabledEvents == [.fiveK] || hasOnlyRunRank ? .fiveK : .weeklyActivity
+        let event = model.summaryEvent
         let ranking = model.ranking(event: event, scope: .world, previous: false)
-        if model.connection == .connected, let ranking, let entry = ranking.localEntry {
+        if model.connection == .connected, let ranking, let entry = ranking.localEntry, event != .ironTotal || entry.score > 0 {
             Text(verbatim: [event.leagueTitle, event.leagueValue(entry.score), CompetitionDisplay.rank(entry.rank)]
                 .joined(separator: " · "))
             Text("Ends \(CompetitionDisplay.date(ranking.week.end))")
@@ -181,8 +178,8 @@ struct CompetitionHubView: View {
     }
 
     private func selectAvailableEvent() {
-        if model.canSubmit, model.publicationAvailable, !model.enabledEvents.contains(event) {
-            event = model.enabledEvents.contains(.fiveK) ? .fiveK : .weeklyActivity
+        if model.canSubmit, model.publicationAvailable, !model.canBrowse(event) {
+            event = CompetitionEvent.allCases.first(where: model.enabledEvents.contains) ?? .weeklyActivity
         }
     }
 
@@ -197,7 +194,7 @@ struct CompetitionHubView: View {
                             .accessibilityIdentifier("competition-unavailable")
                     } else {
                         Text("A Weekly League With Friends").font(DS.Typography.sectionTitle)
-                        Text("Connect to Game Center to compare weekly activity and 5K times.")
+                        Text("Connect to Game Center to compare weekly activity, 5K times and lifting totals.")
                     }
                 }
                 .multilineTextAlignment(.center)
@@ -241,7 +238,8 @@ struct CompetitionHubView: View {
             }
             CompetitionTabs(selection: $event, items: [
                 (.weeklyActivity, CompetitionEvent.weeklyActivity.leagueTitle, "competition-event-weekly"),
-                (.fiveK, CompetitionEvent.fiveK.leagueTitle, "competition-event-five-k")
+                (.fiveK, CompetitionEvent.fiveK.leagueTitle, "competition-event-five-k"),
+                (.ironTotal, CompetitionEvent.ironTotal.leagueTitle, "competition-event-iron-total")
             ])
             if canViewEvent {
                 CompetitionStatusView(model: model)
@@ -252,6 +250,22 @@ struct CompetitionHubView: View {
                     standings
                     actions
                 }
+            } else if event == .ironTotal, model.canSubmit {
+                scoreLink
+                NavigationLink {
+                    CompetitionSettingsView(preselectedEvent: .ironTotal)
+                } label: {
+                    Text("Join Iron Total")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity, minHeight: 36)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(theme.accentColor)
+                .accessibilityIdentifier("competition-enable")
+                Label("Iron Total sharing is off on this iPhone.", systemImage: "lock")
+                    .font(.footnote).foregroundStyle(.secondary)
+                rankingLinks
+                actions
             } else {
                 NavigationLink {
                     CompetitionSettingsView()
@@ -268,29 +282,38 @@ struct CompetitionHubView: View {
     private var standings: some View {
         VStack(spacing: DS.Spacing.lg) {
             if model.canSubmit {
-                NavigationLink {
-                    CompetitionDestinationView(destination: .score(event: event))
-                } label: {
-                    CompetitionScoreCard(event: event, scores: model.localScores, showLink: true)
-                }
-                .buttonStyle(CardNavigationButtonStyle())
-                .accessibilityIdentifier("competition-score")
+                scoreLink
             }
-            StandardCard(padding: 0) {
-                VStack(spacing: 0) {
-                    rankLink(.world, icon: "globe", id: "competition-world")
-                    Divider().padding(.horizontal, DS.Spacing.lg)
-                    rankLink(.friends, icon: "person.2.fill", id: "competition-friends")
-                }
-            }
+            rankingLinks
         }
         .frame(maxWidth: .infinity)
+    }
+
+    private var scoreLink: some View {
+        NavigationLink {
+            CompetitionDestinationView(destination: .score(event: event))
+        } label: {
+            CompetitionScoreCard(event: event, scores: model.localScores, showLink: true, isRefreshing: model.isRefreshing)
+        }
+        .buttonStyle(CardNavigationButtonStyle())
+        .accessibilityIdentifier("competition-score")
+    }
+
+    private var rankingLinks: some View {
+        StandardCard(padding: 0) {
+            VStack(spacing: 0) {
+                rankLink(.world, icon: "globe", id: "competition-world")
+                Divider().padding(.horizontal, DS.Spacing.lg)
+                rankLink(.friends, icon: "person.2.fill", id: "competition-friends")
+            }
+        }
     }
 
     private func rankLink(
         _ scope: CompetitionScope, icon: String, id: String
     ) -> some View {
-        let rank = model.ranking(event: event, scope: scope, previous: false)?.localEntry?.rank
+        let entry = model.ranking(event: event, scope: scope, previous: false)?.localEntry
+        let rank = event != .ironTotal || (canViewEvent && (entry?.score ?? 0) > 0) ? entry?.rank : nil
         return NavigationLink {
             CompetitionDestinationView(destination: .ranking(event: event, scope: scope, previous: false))
         } label: {

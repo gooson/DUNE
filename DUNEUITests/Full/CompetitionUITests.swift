@@ -8,10 +8,22 @@ final class CompetitionUITests: SeededUITestBaseCase {
 
     override var additionalLaunchArguments: [String] {
         let dark = name.contains("FiveKFriendsDark")
+        let language: String
+        let locale: String
+        if name.contains("testIronTotalEnglishTitle") {
+            language = "en"
+            locale = "en_US"
+        } else if name.contains("testIronTotalJapaneseTitle") {
+            language = "ja"
+            locale = "ja_JP"
+        } else {
+            language = "ko"
+            locale = "ko_KR"
+        }
         var arguments = [
             "--competition-fixture", "--ui-disable-animations", "-morningBriefingDisabled", "YES",
             "--ui-test-theme", "desertWarm", "--ui-test-style", dark ? "dark" : "light",
-            "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"
+            "-AppleLanguages", "(\(language))", "-AppleLocale", locale
         ]
         if !name.contains("testJoin") && !name.contains("testUnavailable") && !name.contains("testCancelConnection")
             && !name.contains("testCompetitionCopyDisconnected") {
@@ -24,6 +36,12 @@ final class CompetitionUITests: SeededUITestBaseCase {
         if name.contains("testCancelConnection") { arguments.append("--competition-connecting") }
         if name.contains("testSavedSessionReconnect") || name.contains("testForgetSavedSessionWhileUnavailable") {
             arguments += ["--competition-reconnect", "--competition-session-persist", "--competition-session-reset"]
+        }
+        if name.contains("testIronTotalConsentPersists") {
+            arguments += ["--competition-iron-unjoined", "--competition-session-persist", "--competition-session-reset"]
+        }
+        if name.contains("testIronTotalRevocationPersists") {
+            arguments += ["--competition-session-persist", "--competition-session-reset"]
         }
         if name.contains("testFriendChallengeSharing") { arguments.append("--competition-no-challenge") }
         if name.contains("testFriendsScopeFailure") { arguments.append("--competition-friends-unavailable") }
@@ -104,7 +122,7 @@ final class CompetitionUITests: SeededUITestBaseCase {
 
     func testCompetitionCopyDisconnected() {
         openLeague(connected: false)
-        let description = app.staticTexts["Game Center에 연결해 주간 활동과 5km 기록을 비교해 보세요."]
+        let description = app.staticTexts["Game Center에 연결해 주간 활동, 5K 타임, 누적 중량을 비교해 보세요."]
         XCTAssertTrue(description.waitForExistence(timeout: 5))
         capture("A24-disconnected")
     }
@@ -157,6 +175,260 @@ final class CompetitionUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.revealFullyVisible(ruleText, in: scroll))
         capture("A28-five-k-indoor-previous")
         back(to: "event-five-k")
+    }
+
+    func testIronTotalScoreAndSetDetails() throws {
+        try XCTSkipIf(isPad, "Local score details are available on iPhone.")
+        openLeague()
+        tap("event-iron-total")
+        let event = visible("event-iron-total")
+        XCTAssertTrue(event.isSelected)
+        XCTAssertTrue(event.label.contains("누적 중량"))
+        let score = visible("score")
+        XCTAssertTrue(score.label.contains("5,600 kg"))
+        XCTAssertFalse(element("challenge").exists || element("enable-challenge").exists)
+        capture("A25-iron-total")
+        tap("score")
+        waitForElement("competition-score-summary")
+        XCTAssertTrue(visible("iron-count").label.contains("10"))
+        capture("A28-iron-total-collapsed")
+
+        let contributions = [(total: "2,400 kg", setFormula: "100 kg × 8", setVolume: "800 kg", setCount: 3),
+                             (total: "2,000 kg", setFormula: "50 kg × 10", setVolume: "500 kg", setCount: 4),
+                             (total: "1,200 kg", setFormula: "50 kg × 8", setVolume: "400 kg", setCount: 3)]
+        for (index, contribution) in contributions.enumerated() {
+            let row = visible("iron-contribution-\(index)")
+            let firstSetID = "iron-set-\(index)-0"
+            XCTAssertTrue(row.label.contains(contribution.total))
+            XCTAssertFalse(element(firstSetID).exists)
+            XCTAssertTrue(row.isEnabled)
+            row.tap()
+            let firstSet = visible(firstSetID)
+            XCTAssertTrue(firstSet.label.contains(contribution.setFormula))
+            XCTAssertTrue(firstSet.label.contains(contribution.setVolume))
+            waitForElement("competition-iron-set-\(index)-\(contribution.setCount - 1)")
+            if index == 0 { capture("A28-iron-total") }
+            visible("iron-contribution-\(index)").tap()
+            XCTAssertTrue(element(firstSetID).waitForNonExistence(timeout: 5))
+        }
+        visible("score-rules")
+        back(to: "event-iron-total")
+        XCTAssertTrue(element("event-iron-total").isSelected)
+    }
+
+    func testIronTotalEnglishTitle() throws {
+        try XCTSkipIf(isPad, "Local score details are available on iPhone.")
+        openLeague()
+        tap("event-iron-total")
+        let event = visible("event-iron-total")
+        XCTAssertTrue(event.isSelected)
+        XCTAssertEqual(event.label, "Iron Total")
+        XCTAssertTrue(visible("score").label.contains("5,600 kg"))
+        capture("A25-iron-total-en")
+    }
+
+    func testIronTotalJapaneseTitle() throws {
+        try XCTSkipIf(isPad, "Local score details are available on iPhone.")
+        openLeague()
+        tap("event-iron-total")
+        let event = visible("event-iron-total")
+        XCTAssertTrue(event.isSelected)
+        XCTAssertEqual(event.label, "累計重量")
+        XCTAssertTrue(visible("score").label.contains("5,600 kg"))
+        capture("A25-iron-total-ja")
+    }
+
+    func testIronTotalWorldAndFriends() {
+        openLeague()
+        tap("event-iron-total")
+        tap("world")
+        XCTAssertTrue(visible("scope-world").isSelected)
+        let worldRank = visible("my-rank")
+        XCTAssertTrue(worldRank.label.contains("5,600 kg"))
+        XCTAssertTrue(worldRank.label.contains("3위"))
+        capture("A26-iron-total-global")
+        tap("rank-1")
+        let leader = visible("rank-detail")
+        XCTAssertTrue(leader.label.contains("누적 중량"))
+        XCTAssertTrue(leader.label.contains("8,260 kg"))
+        capture("A27-iron-total-leader")
+        back(to: "scope-world")
+        tap("scope-friends")
+        XCTAssertTrue(visible("scope-friends").isSelected)
+        let friendsRank = visible("my-rank")
+        XCTAssertTrue(friendsRank.label.contains("5,600 kg"))
+        XCTAssertTrue(friendsRank.label.contains("2위"))
+        capture("A26-iron-total-friends")
+        tap("my-rank")
+        let myDetails = visible("rank-detail")
+        XCTAssertTrue(myDetails.label.contains("누적 중량"))
+        XCTAssertTrue(myDetails.label.contains("5,600 kg"))
+        capture("A27-iron-total-my-rank")
+        back(to: "scope-friends")
+        tap("scope-world")
+        XCTAssertTrue(visible("scope-world").isSelected)
+        XCTAssertTrue(visible("my-rank").label.contains("3위"))
+        back(to: "event-iron-total")
+        tap("friends")
+        XCTAssertTrue(visible("scope-friends").isSelected)
+        XCTAssertTrue(visible("my-rank").label.contains("2위"))
+        tap("leaderboard-open")
+        visible("error")
+    }
+
+    func testIronTotalPrevious() {
+        openLeague()
+        tap("event-iron-total")
+        tap("previous")
+        XCTAssertTrue(visible("scope-world").isSelected)
+        XCTAssertTrue(visible("my-rank").label.contains("10,500 kg"))
+        XCTAssertFalse(element("leaderboard-open").exists)
+        capture("A26-iron-total-previous")
+        tap("scope-friends")
+        XCTAssertTrue(visible("scope-friends").isSelected)
+        XCTAssertTrue(visible("my-rank").label.contains("10,500 kg"))
+        capture("A26-iron-total-previous-friends")
+        tap("my-rank")
+        XCTAssertTrue(visible("rank-detail").label.contains("10,500 kg"))
+        back(to: "scope-friends")
+        tap("scope-world")
+        XCTAssertTrue(visible("scope-world").isSelected)
+        back(to: "event-iron-total")
+        XCTAssertTrue(element("event-iron-total").isSelected)
+    }
+
+    func testIronTotalConsentPersists() throws {
+        try XCTSkipIf(isPad, "Score sharing is configured on iPhone.")
+        openLeague()
+        tap("event-iron-total")
+        waitForElement("competition-enable")
+        XCTAssertTrue(visible("score").label.contains("5,600 kg"))
+        waitForElement("competition-world")
+        waitForElement("competition-friends")
+        waitForElement("competition-previous")
+        capture("A25-iron-total-unjoined")
+        tap("score")
+        XCTAssertTrue(visible("iron-count").label.contains("10"))
+        back(to: "event-iron-total")
+        tap("world")
+        XCTAssertTrue(visible("scope-world").isSelected)
+        visible("rank-1")
+        XCTAssertFalse(element("my-rank").exists)
+        capture("A26-iron-total-unjoined")
+        back(to: "event-iron-total")
+        tap("enable")
+        XCTAssertTrue(visible("opt-weekly").isSelected)
+        XCTAssertTrue(visible("opt-five-k").isSelected)
+        let option = visible("opt-iron-total")
+        XCTAssertTrue(option.isSelected)
+        XCTAssertTrue(option.label.contains("누적 중량"))
+        XCTAssertTrue(option.label.contains("5,600 kg"))
+        XCTAssertFalse(element("save").isEnabled)
+        capture("A29-iron-total")
+        tap("opt-iron-total")
+        XCTAssertFalse(option.isSelected)
+        XCTAssertFalse(element("agree").exists)
+        XCTAssertFalse(element("save").isEnabled)
+        tap("opt-iron-total")
+        XCTAssertTrue(option.isSelected)
+        XCTAssertFalse(element("save").isEnabled)
+        XCTAssertTrue(visible("agree").wait(for: \.isEnabled, toEqual: true, timeout: 5))
+        tap("agree")
+        XCTAssertTrue(element("agree").isSelected)
+        XCTAssertTrue(element("save").isEnabled)
+        capture("A30-iron-total")
+        tap("save")
+        waitForElement("competition-event-weekly")
+        tap("event-iron-total")
+        XCTAssertTrue(visible("score").label.contains("5,600 kg"))
+        visible("world")
+
+        relaunchWithoutReseedingConnection()
+        openLeague()
+        tap("settings")
+        XCTAssertTrue(visible("opt-iron-total").isSelected)
+        XCTAssertTrue(visible("opt-weekly").isSelected)
+        XCTAssertTrue(visible("opt-five-k").isSelected)
+        capture("A29-iron-total-persisted")
+    }
+
+    func testIronTotalRevocationPersists() throws {
+        try XCTSkipIf(isPad, "Score sharing is configured on iPhone.")
+        openLeague()
+        tap("event-iron-total")
+        visible("world")
+        tap("settings")
+        XCTAssertTrue(visible("opt-iron-total").isSelected)
+        XCTAssertTrue(visible("opt-weekly").isSelected)
+        XCTAssertTrue(visible("opt-five-k").isSelected)
+        tap("opt-iron-total")
+        XCTAssertFalse(element("opt-iron-total").isSelected)
+        XCTAssertFalse(element("agree").exists)
+        XCTAssertTrue(element("save").isEnabled)
+        tap("save")
+        waitForElement("competition-event-weekly")
+        tap("event-iron-total")
+        visible("enable")
+        XCTAssertTrue(visible("score").label.contains("5,600 kg"))
+        XCTAssertFalse(visible("world").label.contains("3위"))
+        XCTAssertFalse(visible("friends").label.contains("2위"))
+        visible("previous")
+
+        relaunchWithoutReseedingConnection()
+        openLeague()
+        tap("event-iron-total")
+        XCTAssertFalse(visible("world").label.contains("3위"))
+        XCTAssertFalse(visible("friends").label.contains("2위"))
+        visible("previous")
+        tap("settings")
+        XCTAssertTrue(visible("opt-weekly").isSelected)
+        XCTAssertTrue(visible("opt-five-k").isSelected)
+        XCTAssertFalse(visible("opt-iron-total").isSelected)
+        XCTAssertFalse(element("save").isEnabled)
+        capture("A29-iron-total-revoked")
+    }
+
+    func testEmptyIronTotal() throws {
+        try XCTSkipIf(isPad, "Local score details are available on iPhone.")
+        openLeague()
+        tap("event-iron-total")
+        let score = visible("score")
+        XCTAssertTrue(score.label.contains("누적 중량"))
+        XCTAssertTrue(score.label.contains("—"))
+        XCTAssertFalse(score.label.contains("5,600 kg"))
+        capture("A25-iron-total-empty")
+        tap("score")
+        waitForElement("competition-score-summary")
+        visible("iron-empty")
+        XCTAssertFalse(element("iron-contribution-0").exists)
+        capture("A28-iron-total-empty")
+        back(to: "event-iron-total")
+        tap("world")
+        visible("ranking-empty")
+        XCTAssertFalse(element("my-rank").exists)
+        capture("A26-iron-total-empty")
+    }
+
+    func testIronTotalIPadReadOnly() throws {
+        try XCTSkipIf(!isPad, "Read-only league uses the iPad layout.")
+        openLeague()
+        tap("event-iron-total")
+        XCTAssertTrue(visible("event-iron-total").isSelected)
+        visible("read-only")
+        XCTAssertFalse(element("score").exists || element("enable").exists)
+        capture("A25-iron-total-read-only")
+        tap("world")
+        XCTAssertTrue(visible("scope-world").isSelected)
+        XCTAssertTrue(visible("my-rank").label.contains("5,600 kg"))
+        capture("A26-iron-total-read-only")
+        tap("my-rank")
+        XCTAssertTrue(visible("rank-detail").label.contains("5,600 kg"))
+        back(to: "scope-world")
+        back(to: "event-iron-total")
+        tap("settings")
+        visible("disconnect")
+        XCTAssertFalse(element("opt-iron-total").exists || element("save").exists)
+        capture("A29-iron-total-read-only")
     }
 
     func testJoinAndStopSharing() {

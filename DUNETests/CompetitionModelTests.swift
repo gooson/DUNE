@@ -7,6 +7,73 @@ import UIKit
 @Suite("CompetitionModel")
 @MainActor
 struct CompetitionModelTests {
+    @Test("Iron Total has independent consent, large whole-kg scores, corrections and known-empty withdrawal")
+    func ironTotalConsentAndCorrection() async throws {
+        let client = Client()
+        client.strength = CompetitionStrengthScore(contributions: [], kilograms: 800_000)
+        try client.store.save(.init(account: client.account, events: [.weeklyActivity]))
+        let model = client.model()
+        await model.restoreConnection()
+        #expect(model.enabledEvents == [.weeklyActivity])
+        #expect(client.published[.ironTotal] == nil)
+        await model.refresh()
+        await model.updateConsent(events: [.weeklyActivity, .ironTotal], preview: model.localScores)
+        #expect(client.published[.ironTotal] == 800_000)
+        #expect(model.enabledEvents.contains(.ironTotal))
+        client.strength = CompetitionStrengthScore(contributions: [], kilograms: 5600)
+        await model.refresh()
+        #expect(client.published[.ironTotal] == 5600)
+        client.strength = nil
+        await model.refresh()
+        #expect(client.published[.ironTotal] == 5600)
+        client.strength = CompetitionStrengthScore(contributions: [], kilograms: nil)
+        await model.refresh()
+        #expect(client.published[.ironTotal] == 0)
+        await model.updateConsent(events: [.weeklyActivity])
+        #expect(!model.enabledEvents.contains(.ironTotal))
+        #expect(client.store.state?.receipts[CompetitionEvent.ironTotal.leaderboardID] == nil)
+    }
+
+    @Test("Iron Total only allows a new consent after a successfully read preview, even when no sets exist")
+    func ironTotalUnavailablePreview() async {
+        let client = Client()
+        let model = client.model()
+        await model.connect()
+        let unavailable = model.localScores
+        await model.updateConsent(events: [.ironTotal], preview: unavailable)
+        #expect(model.enabledEvents.isEmpty)
+        #expect(client.published[.ironTotal] == nil)
+        #expect(model.status == .previewChanged)
+        client.strength = .init(contributions: [], kilograms: nil)
+        await model.refresh()
+        await model.updateConsent(events: [.ironTotal], preview: model.localScores)
+        #expect(model.enabledEvents == [.ironTotal])
+        #expect(client.published[.ironTotal] == nil)
+    }
+
+    @Test("Partial evidence failure never submits an unobserved event and is visible despite a healthy ranking")
+    func partialStrengthEvidence() async throws {
+        let client = Client()
+        client.strength = .init(contributions: [], kilograms: 5600)
+        try client.store.save(.init(account: client.account, events: [.weeklyActivity, .ironTotal], challengeEnabled: true))
+        client.previewedEvents = [.ironTotal]
+        let model = client.model()
+        await model.restoreConnection()
+        #expect(client.published[.ironTotal] == 5600)
+        #expect(client.published[.weeklyActivity] == nil)
+        #expect(client.challengeSent.isEmpty)
+        #expect(model.status == .evidenceUnavailable)
+        client.previewedEvents = [.weeklyActivity, .ironTotal]
+        client.strength = .init(contributions: [], kilograms: nil)
+        client.failBoardEvent = .ironTotal
+        await model.refresh()
+        #expect(client.published[.ironTotal] == 5600)
+        #expect(model.status == .offline)
+        client.failBoardEvent = nil
+        await model.refresh()
+        #expect(client.published[.ironTotal] == 0)
+    }
+
     @Test("Connecting previews local scores without publishing. Only selected events receive corrections.")
     func consentAndReceipts() async {
         let client = Client()
@@ -545,7 +612,7 @@ struct CompetitionModelTests {
         client.published[.weeklyActivity] = 100
         client.points = 65
         await model.refreshIfParticipating()
-        #expect(client.requested.last == [.weeklyActivity])
+        #expect(client.requested.last == [.weeklyActivity, .ironTotal])
         #expect(model.status == .publishingConflict)
         #expect(client.sent == [80])
         #expect(client.store.state?.receipts[CompetitionEvent.weeklyActivity.leaderboardID]?.score == 80)
@@ -931,12 +998,15 @@ struct CompetitionModelTests {
         var beforeReturn: (() async -> Void)?
         var date = Date(timeIntervalSinceReferenceDate: 100_000)
         var points: Int? = 80
+        var strength: CompetitionStrengthScore?
+        var previewedEvents: Set<CompetitionEvent>?
         var recordedWorkouts: [CompetitionScoreCalculator.Workout]?
         var returnOld = false
         var failEvidence = false
         var failAuthentication = false
         var beforeAuthentication: (() -> Void)?
         var failRanking = false
+        var failBoardEvent: CompetitionEvent?
         var failRankingScope: CompetitionScope?
         var failPublishedScore = false
         var published: [CompetitionEvent: Int] = [:]
@@ -978,7 +1048,7 @@ struct CompetitionModelTests {
 
         func fetchScores(week: CompetitionWeek, now: Date) async throws -> CompetitionScores {
             if failEvidence { throw CompetitionError.unavailable }
-            return CompetitionScores(week: week, days: [], activityPoints: points, fiveKSeconds: 1_300, updatedAt: now)
+            return CompetitionScores(week: week, days: [], activityPoints: points, fiveKSeconds: 1_300, updatedAt: now, strength: strength, previewedEvents: previewedEvents)
         }
 
         func authenticate(interactive: Bool) async throws {
@@ -1006,6 +1076,7 @@ struct CompetitionModelTests {
         func board(
             event: CompetitionEvent, previous: Bool, validate: () throws -> Void
         ) async throws -> any CompetitionBoard {
+            if failBoardEvent == event { throw URLError(.notConnectedToInternet) }
             let week = CompetitionWeek.containing(date.addingTimeInterval(previous || returnOld ? -604_800 : 0))
             let action = beforeReturn
             beforeReturn = nil

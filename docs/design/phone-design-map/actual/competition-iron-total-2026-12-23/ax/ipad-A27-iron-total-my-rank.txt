@@ -1,0 +1,69 @@
+Optional(Attributes: Application, 0x10af4c000, pid: 84528, label: '듄'
+Element subtree:
+ →Application, 0x10af4c000, pid: 84528, label: '듄'
+    Window (Main), 0x10af4e1c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10af4d540, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10af4c140, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10af4c8c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x10af4ca00, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x10af4cb40, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x10af4cc80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x10af4c280, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x10af4c500, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x10af4c640, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x10af4c780, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        Other, 0x10af4cdc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                          Other, 0x10af4cf00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                            NavigationBar, 0x10af4d040, {{0.0, 96.0}, {1032.0, 160.0}}, identifier: '순위 상세'
+                              Button, 0x10af4d180, {{10.0, 96.0}, {44.0, 44.0}}, identifier: 'BackButton', label: '순위표'
+                              StaticText, 0x10af4d680, {{20.0, 207.5}, {125.0, 41.0}}, label: '순위 상세'
+                            Other, 0x10af4d7c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                              Other, 0x10af4d900, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                Other, 0x10af4da40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                  Other, 0x10af4e580, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                    Image, 0x10af4e440, {{0.0, -108.0}, {1032.0, 1484.0}}
+                                    ScrollView, 0x10af4e300, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                      Other, 0x10af4e080, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                        Other, 0x10af4de00, {{0.0, 0.0}, {1032.0, 244.0}}
+                                      Other, 0x10af4df40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                      Other, 0x10af4db80, {{0.0, 256.0}, {1032.0, 431.0}}
+                                        StaticText, 0x10af4d2c0, {{152.0, 272.0}, {728.0, 315.0}}, identifier: 'competition-rank-detail', label: 'DUNE, 누적 중량 · 친구 순위, 2위, 5,600 kg'
+                                          Other, 0x10af4e800, {{152.0, 272.0}, {728.0, 315.0}}
+                                          StaticText, 0x10af4e6c0, {{474.0, 304.0}, {84.0, 84.0}}, label: 'D'
+                                          StaticText, 0x10a6026c0, {{485.8, 400.0}, {60.5, 26.5}}, label: 'DUNE'
+                                          StaticText, 0x10a602580, {{454.0, 438.5}, {124.0, 18.0}}, label: '누적 중량 · 친구 순위'
+                                          StaticText, 0x10a602bc0, {{490.8, 468.5}, {50.5, 41.0}}, label: '2위'
+                                          StaticText, 0x10a601a40, {{456.5, 521.5}, {119.0, 33.5}}, label: '5,600 kg'
+                                        StaticText, 0x10a601cc0, {{176.0, 603.0}, {45.0, 16.0}}, label: '프리시즌'
+                                        StaticText, 0x10a603980, {{176.0, 621.0}, {350.0, 16.0}}, label: '2026년 12월 22일 오전 3:01 – 2026년 12월 28일 오전 12:00'
+                                        StaticText, 0x10a600c80, {{152.0, 653.0}, {591.0, 18.0}}, label: '완료한 세트의 입력 중량(kg)과 실제 반복 횟수를 곱해 합산해요. 주간 합계는 1kg 단위로 반올림해요.'
+                                      Other, 0x10a602800, {{999.0, 204.0}, {30.0, 1142.0}}, label: '수직 스크롤 막대, 1페이지', value: 0%
+                                        Other, 0x10a602940, {{1026.0, 876.0}, {3.0, 471.5}}
+                                      Other, 0x10a601e00, {{999.0, 204.0}, {30.0, 1142.0}}, label: '수직 스크롤 막대, 1페이지', value: 0%
+                                        Other, 0x10a600140, {{1026.0, 876.0}, {3.0, 471.5}}
+                            Toolbar, 0x10a601680, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'Toolbar', label: '도구 막대'
+                              Other, 0x10a6035c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x10a601b80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x10a603700, {{0.0, 32.0}, {1032.0, 44.0}}
+                    Button, 0x10a6030c0, {{321.5, 36.0}, {56.0, 36.0}}, identifier: 'ToggleSideBar', label: '사이드바 토글'
+                    Button, 0x10a602a80, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today'
+                      Button, 0x10a603480, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today'
+                    Button, 0x10a602d00, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                      Button, 0x10a603d40, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                    Button, 0x10af48140, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                      Button, 0x10af4abc0, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                    Button, 0x10af4ad00, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+                      Button, 0x10af4aa80, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+              Other, 0x10af4be80, {{0.0, 32.0}, {1032.0, 1324.0}}
+              Other, 0x10af4b480, {{516.0, 694.0}, {0.0, 0.0}}
+    Window, 0x10af4b840, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10af4b700, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10af4b980, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x10af4c000, pid: 84528, label: '듄'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10af4bd40, pid: 84528, label: '듄'
+  }
+)

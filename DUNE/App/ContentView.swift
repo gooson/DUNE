@@ -211,6 +211,7 @@ struct ContentView: View {
     @State private var seasonalMissionModel = SeasonalMissionModel.shared
     @State private var seasonalRefreshSignal = 0
     @State private var badgeUniverseRefreshSignal = 0
+    @State private var competitionStrengthRefreshSignal = 0
     @State private var foregroundTask: Task<Void, Never>?
     @State private var notificationOpenWorkoutID: String?
     @State private var isShowingLaunchPostureCapture = PostureCaptureService.shouldAutoOpenCaptureOnLaunch
@@ -745,6 +746,14 @@ struct ContentView: View {
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: ModelContext.didSave)) { notification in
             if HabitReminderSyncView.containsWorkoutChanges(notification) { seasonalRefreshSignal += 1 }
             if Self.containsBadgeEvidenceChanges(notification) { badgeUniverseRefreshSignal += 1 }
+            if CompetitionStrengthRecordStore.containsWorkoutChanges(notification) { competitionStrengthRefreshSignal += 1 }
+        }
+        .task(id: competitionStrengthRefreshSignal) {
+            let competition = CompetitionModel.shared
+            guard competitionStrengthRefreshSignal > 0, scenePhase == .active,
+                  competition.hasSavedConsent, competition.canSubmit else { return }
+            do { try await Task.sleep(for: .seconds(5)) } catch { return }
+            Task { await competition.refreshIfParticipating() }
         }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: .badgeUniverseEvidenceDidChange)) { _ in
             badgeUniverseRefreshSignal += 1
@@ -754,6 +763,7 @@ struct ContentView: View {
         }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: .NSPersistentStoreRemoteChange)) { _ in
             seasonalRefreshSignal += 1
+            competitionStrengthRefreshSignal += 1
         }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: .seasonalMissionEvidenceDidChange)) { _ in
             seasonalRefreshSignal += 1
