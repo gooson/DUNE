@@ -124,12 +124,11 @@ normalize_all_xcschemes() {
 regen_project() {
     ensure_tooling_path
 
-    if ! command -v xcodegen >/dev/null 2>&1; then
-        echo "error: xcodegen is required. Install with: brew install xcodegen"
-        exit 1
-    fi
-
     if [[ "$REGENERATE" -eq 1 || ! -d "$PROJECT_FILE" ]]; then
+        if ! command -v xcodegen >/dev/null 2>&1; then
+            echo "error: xcodegen is required. Install with: brew install xcodegen"
+            exit 1
+        fi
         echo "Generating Xcode project from $PROJECT_SPEC..."
         xcodegen generate --spec "$PROJECT_SPEC" >/tmp/dune-xcodegen.log 2>&1
 

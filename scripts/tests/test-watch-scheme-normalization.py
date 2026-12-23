@@ -68,4 +68,12 @@ with tempfile.TemporaryDirectory() as directory:
     )
     assert normalize(custom, path) == custom, "Non-default options or newer scheme version changed"
 
+    # A tracked project can be built on a machine without XcodeGen when regeneration is disabled.
+    subprocess.run(
+        ["/bin/bash", "-c", 'source "$1"; ensure_tooling_path() { :; }; '
+         'PATH=/nonexistent; PROJECT_FILE="$2"; REGENERATE=0; regen_project',
+         "test", str(NORMALIZER), directory],
+        check=True,
+    )
+
 print("Passed: 3 Watch scheme round trips, iOS preservation, and explicit options.")
