@@ -1,0 +1,471 @@
+<!doctype html>
+<!--
+---
+tags: [design, share, health, prototype]
+date: 2026-12-24
+category: plan
+status: draft
+---
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUNE · 걸음 수 기록 공유 시안</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color-scheme:dark;background:#171717;color:#fffaf3;word-break:keep-all;--muted:#bcb7b2;--edge:#ffffff20;--brand:#ffa18e;--shade:#ffffff0c}
+body,h1,h2,p,figure{margin:0}
+body{background:radial-gradient(ellipse at 10% -32%,#47342e,transparent 48%),linear-gradient(135deg,#1a1918,#151516);min-height:100vh}
+main{width:min(1248px,94%);margin:auto;padding:26px 0}
+header,.row,footer,.actions,.line,.group,.brand{display:flex;align-items:center;gap:10px}
+header,.row,.line,footer{justify-content:space-between}
+.brand{letter-spacing:.2em;font-weight:760}
+.brand img{border-radius:8px;width:28px}
+.brand span{border-left:1px solid var(--edge);padding-left:15px;letter-spacing:0;font-weight:540;color:var(--muted)}
+header{padding-bottom:18px;border-bottom:1px solid var(--edge)}
+h1{font-size:clamp(26px,2.6vw,35px);letter-spacing:-.04em;line-height:1.3}
+p{font-size:14px;color:var(--muted);line-height:1.6}
+.head{margin:25px 0 26px;flex-wrap:wrap}
+.head p{margin-top:6px}
+h2{font-size:17px;letter-spacing:-.02em}
+b.key{color:var(--brand);font-size:13px;font-weight:680;margin-right:6px}
+button,select,a{cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button,select{background:transparent;border:0;min-height:44px;padding:0 12px;border-radius:24px;line-height:1.2;font-weight:560;font-size:14px}
+button:hover,select:hover{background-color:#8882}
+button:disabled{cursor:default;opacity:.36}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #99ddea;outline-offset:2px}
+a{color:var(--brand)}
+select{background:var(--shade);padding:0 10px}
+.group{gap:2px;background:var(--shade);padding:3px;border-radius:30px}
+.group button{flex:1;white-space:nowrap}
+.group [aria-pressed=true]{background:#ffffff29;color:#fff}
+.board{display:grid;grid-template-columns:1.04fr 1fr 1fr;gap:clamp(20px,2.6vw,42px)}
+.board article{min-width:0}
+.label{height:46px;margin-bottom:10px}
+small{color:var(--muted);font-size:13px}
+.link{display:flex;align-items:center;gap:5px;color:var(--brand);padding:0 6px}
+svg{width:20px;height:20px;display:block;flex:none}
+.card{background:var(--paper);color:var(--ink);border:1px solid var(--rim);border-radius:15px;padding:13px 15px 8px;--muted:var(--sub);--shade:var(--chip);font-variant-numeric:tabular-nums}
+.card h2{font-size:17px}
+.card .actions{margin:2px 0 8px;gap:0}
+.card button{font-size:13px}
+.card .actions button{display:flex;align-items:center;color:var(--sub);gap:6px;padding:0 9px}
+.actions svg{width:16px}
+.card .actions [aria-pressed=true]{background:var(--chip);color:var(--sea)}
+.card .group{padding:0;gap:0;background:none;position:relative;isolation:isolate}
+.card .group:before{position:absolute;content:"";inset:5px 0;border-radius:26px;background:var(--chip);z-index:-1}
+.card .group button{background:none;position:relative;padding:0 3px;color:inherit;font-size:14px}
+.card .group button[aria-pressed=true]:before{position:absolute;content:"";inset:7px 1px;border-radius:24px;background:var(--selected);z-index:-1}
+.date{margin:8px 0 4px;font-size:13px;gap:0;font-weight:540}
+.date button{width:44px;display:grid;place-items:center}
+canvas{width:100%;display:block}
+#chart{margin-bottom:11px}
+#basis{font-size:12px}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 4px;margin:12px 0}
+.stat:first-child{grid-column:1/-1}
+.stat{display:grid;grid-template-columns:22px auto;align-items:center}
+.stat svg{color:var(--sea);width:17px}
+.stat strong{grid-column:2;font-size:16px;margin-top:3px}
+#delta{font-size:13px;margin:18px 0 12px;color:var(--sub);line-height:1.45}
+#delta b{color:var(--green);background:var(--chip);padding:5px 9px;border-radius:15px;margin-right:6px;display:inline-block}
+#delta b.down{color:var(--tint)}
+.card .bottom{display:flex;border-top:1px solid var(--rim);justify-content:flex-end;padding-top:5px}
+.share{display:grid;place-items:center;padding:0}
+.share span{display:grid;place-items:center;width:48px;height:36px;border-radius:22px;background:color-mix(in srgb,var(--tint) 13%,transparent);border:1px solid color-mix(in srgb,var(--tint) 26%,transparent);color:var(--tint)}
+.poster{display:block;width:100%;padding:0;border-radius:15px;overflow:hidden;box-shadow:0 8px 30px #0002;transition:transform .2s;cursor:zoom-in}
+.poster:hover{transform:translateY(-2px)}
+figure{margin:0 auto}
+figcaption{padding:17px 2px}
+figcaption strong{display:block;font-size:16px;margin-bottom:5px}
+footer{padding-top:18px;border-top:1px solid var(--edge);margin-top:24px;flex-wrap:wrap}
+footer p{font-size:13px}
+dialog{width:min(432px,100vw);max-width:100%;max-height:96dvh;padding:0;border-radius:30px;background:var(--paper);color:var(--ink);border:1px solid var(--rim);box-shadow:0 28px 100px #0006;overscroll-behavior:contain}
+dialog::backdrop{background:#080607bb;backdrop-filter:blur(14px)}
+dialog .top,dialog .foot{position:sticky;background:var(--paper);z-index:1;padding:12px 16px}
+dialog .top{top:0;display:grid;grid-template-columns:44px 1fr 44px;text-align:center;align-items:center}
+dialog .top button{background:var(--chip)}
+dialog .foot{bottom:0;border-top:1px solid var(--rim)}
+dialog .foot button{background:var(--tint);color:var(--onTint);width:100%;display:flex;gap:7px;align-items:center;justify-content:center;min-height:48px;font-size:16px}
+dialog .body{padding:0 20px 12px;--muted:var(--sub);--shade:var(--chip)}
+dialog .group [aria-pressed=true]{background:var(--selected);color:inherit}
+#live{max-width:min(100%,33dvh,360px);margin:0 auto 16px}
+#live.story{max-width:min(100%,25dvh,285px)}
+.dialog-options{display:grid;gap:8px}
+.line{min-height:44px}
+.line select{color:var(--tint)}
+input{appearance:none;width:48px;height:29px;background:#8886;border-radius:16px;margin:0;cursor:pointer;padding:2px}
+input:after{display:block;content:"";width:25px;height:25px;border-radius:50%;background:white;box-shadow:0 1px 3px #0002}
+input:checked{background:var(--tint)}
+input:checked:after{margin-left:auto}
+#result{text-align:center}
+#result p{margin:12px 0 5px}
+#result small{font-variant-numeric:tabular-nums}
+#large{max-width:min(96vw,620px);width:100%;border-radius:15px}
+#large button{padding:0;display:block;width:100%;cursor:zoom-out}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:1030px){
+.board{grid-template-columns:1fr 1fr}
+.board article:first-child{grid-column:1/-1;max-width:410px;width:100%;margin:auto}
+main{max-width:870px}
+}
+@media(max-width:685px){
+.board{grid-template-columns:1fr}
+main{width:calc(100% - 32px);max-width:410px;padding-top:16px}
+.brand span{display:none}
+.head .actions{flex:1;justify-content:space-between}
+.head .actions select{max-width:48%}
+.head{margin:20px 0 8px}
+.date{font-size:12px}
+.card{padding-left:12px;padding-right:12px}
+#delta b{display:table;margin-bottom:6px}
+dialog{max-height:100dvh}
+}
+@media(prefers-reduced-motion:reduce){.poster{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><img id="brand" alt=""> DUNE <span>공유 이미지 시안</span></div><small id="source">T06 · 걸음 수 예시 데이터</small></header>
+<div class="row head">
+<div><h1>걸음 수 기록 공유</h1><p>기간을 고른 뒤 기록 카드 오른쪽 아래의 공유 버튼을 눌러 보세요.</p></div>
+<div class="actions"><select id="theme" aria-label="테마"></select><div class="group" id="appearance" aria-label="화면 모드"></div></div>
+</div>
+<div class="board">
+<article>
+<div class="row label"><h2>Steps · 기록 카드</h2><small>앱 화면 시안</small></div>
+<section class="card">
+<h2>기록</h2>
+<div class="actions"><button id="trend"></button><button id="compare">구간 평균</button></div>
+<div class="group" id="period" aria-label="기록 기간"></div>
+<div class="row date"><button id="prev" aria-label="이전 기간"></button><span id="range"></span><button id="next" aria-label="다음 기간"></button></div>
+<canvas id="chart" role="img"></canvas>
+<small id="basis"></small>
+<div id="stats"></div>
+<div id="delta"></div>
+<div class="bottom"><button class="share" id="open" aria-label="걸음 수 기록 공유"><span></span></button></div>
+</section>
+</article>
+<article>
+<div class="row label"><h2><b class="key">A</b>기록 전체</h2><button class="link" data-edit="0">미리보기 ›</button></div>
+<figure><button class="poster" aria-label="기록 전체 확대"><canvas id="all" role="img"></canvas></button>
+<figcaption><strong>합계부터 지난 기간과의 차이까지</strong><p>평균과 최소·최대 걸음 수도 함께 보여줘요.</p></figcaption></figure>
+</article>
+<article>
+<div class="row label"><h2><b class="key">B</b>그래프 중심</h2><button class="link" data-edit="1">미리보기 ›</button></div>
+<figure><button class="poster" aria-label="그래프 중심 확대"><canvas id="simple" role="img"></canvas></button>
+<figcaption><strong>걸음 수가 변한 흐름을 크게</strong><p>합계와 그래프를 남기고 통계와 지난 기간 비교는 빼요.</p></figcaption></figure>
+</article>
+</div>
+<footer><p id="note">시안의 기록과 출처는 예시예요. 공유 단계에서는 PNG만 기기에 저장할 수 있어요.</p><a href="share-redesign-preview.html" id="related">DUNE 공유 이미지 시안 보기 ↗</a></footer>
+</main>
+<dialog id="edit" aria-labelledby="edit-title">
+<div class="top"><button aria-label="닫기" data-close></button><h2 id="edit-title">공유 미리보기</h2></div>
+<div class="body">
+<button class="poster" id="live" aria-label="이미지 확대"><canvas id="preview" role="img"></canvas></button>
+<div class="dialog-options">
+<div class="group" id="style" aria-label="공유 범위"></div>
+<div class="group" id="format" aria-label="이미지 비율"></div>
+<label class="line">테마<select id="edition"></select></label>
+<div class="group" id="scheme" aria-label="이미지 모드"></div>
+<label class="line">출처 표시<input type="checkbox" role="switch" id="sourceOn" checked></label>
+<label class="line">앱 QR 코드 표시<input type="checkbox" role="switch" id="qr" checked></label>
+</div>
+</div>
+<div class="foot"><button id="share">이미지 공유</button></div>
+</dialog>
+<dialog id="result" aria-labelledby="result-title">
+<div class="top"><button aria-label="미리보기로 돌아가기" data-close></button><h2 id="result-title">공유할 이미지</h2></div>
+<div class="body"><canvas id="file" role="img"></canvas><p>시안에서는 다른 앱으로 전송하지 않아요.</p><small></small></div>
+<div class="foot"><button id="download">PNG 저장</button></div>
+</dialog>
+<dialog id="large" aria-label="확대한 이미지"><button data-close aria-label="확대 닫기"><canvas id="zoom" role="img"></canvas></button></dialog>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const paths = {
+  share:'M12 15V2m-4 4 4-4 4 4M7 9H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-2',
+  close:'M5 5l14 14M19 5 5 19',prev:'M15 4l-8 8 8 8',next:'M9 4l8 8-8 8',
+  trend:'M2 4v17h20M3 15l6-6 5 5 7-7m-5 0h5v5',sum:'M18 2H5l9 10-9 10h13',
+  avg:'M2 21h20M5 16V9m5 7V4m5 12V6m5 10v-5',min:'M12 2v20m-8-8 8 8 8-8',max:'M12 22V2m-8 8 8-8 8 8'
+};
+const icon = key => '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[key]+'"/></svg>';
+// T06 uses completed days for the 26-day baseline and the recent five days.
+const sample = [9360,2730,8730,3850,12250,510,8940,13420,3180,7980,4520,230,3220,6920,11960,
+  3810,5230,8140,12770,5210,11750,6840,3240,8920,17630,16120,1140,15740,16620,21780];
+const endDate = Date.UTC(2026,10,18);
+const day = 86400000;
+const names = ['일','주','월','6개월','년'];
+const modes = ['라이트','다크'];
+const state = {period:2,back:0,overlay:'',theme:'redBreath',mode:1};
+let edit, visible;
+const total = a => a.reduce((x,y)=>x+y,0);
+const avg = a => total(a)/a.length;
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const stamp = (ms,year=true) => {
+  const d = new Date(ms);
+  return (year ? d.getUTCFullYear()+'년 ' : '')+(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일';
+};
+function daily(i) {
+  return i>=-30 ? sample[i+30] : 900 + Math.round((Math.sin(i*1.71)+1)*3900 + (Math.cos(i*.3)+1)*2050);
+}
+function snapshot(){
+  const {period:p,back,overlay}=state;
+  const compare=overlay==='compare', n=compare?31:[1,7,30,183,365][p];
+  const end=-back*n, begin=end-n;
+  const list = start => Array.from({length:n},(_,i)=>daily(start+i));
+  const raw=list(begin), prior=list(begin-n);
+  const from=endDate+begin*day, to=endDate+end*day;
+  const date = p===0 ? stamp(from) : stamp(from)+' – '+stamp(to-(compare?day:0),new Date(from).getUTCFullYear()!==new Date(to-(compare?day:0)).getUTCFullYear());
+  let bars=raw.slice(), dates=raw.map((_,i)=>from+day*i);
+  if(p===0){
+    const weights=[1,0,0,0,0,0,1,9,16,4,2,3,13,6,3,4,5,9,16,8,4,5,1,0];
+    bars=weights.map(w=>Math.floor(raw[0]*w/total(weights)));
+    bars[18]+=raw[0]-total(bars);
+  } else if(p>2){
+    const groups=new Map();
+    dates.forEach((date,i)=>{
+      const d=new Date(date);
+      const key=p===3 ? Math.floor((date/day+3)/7) : d.getUTCFullYear()*12+d.getUTCMonth();
+      if(!groups.has(key)) groups.set(key,{date,items:[]});
+      groups.get(key).items.push(raw[i]);
+    });
+    dates=Array.from(groups.values(),g=>g.date);
+    bars=Array.from(groups.values(),g=>total(g.items));
+  }
+  const ticks=p===0 ? [0,6,12,18].map(i=>[i,i+'시']) :
+    (p===1?[0,1,2,3,4,5,6]:p===2?[4,11,18,25]:[0,1,2,3].map(i=>Math.round(i*(bars.length-1)/3))).map(i=>{
+      const d=new Date(dates[i]);
+      return [i,p>2?(d.getUTCMonth()+1)+'월':d.getUTCDate()+'일'];
+    });
+  const stats=p===0?bars:raw;
+  const value=compare ? (avg(raw.slice(-5))/avg(raw.slice(0,-5))-1)*100 : (avg(raw)/avg(prior)-1)*100;
+  const label=compare?'최근 5일 평균 · 이전 26일 대비':p===0?'지난 하루 대비':'지난 기간 평균 대비';
+  return {date,bars,ticks,overlay,sum:total(raw),mean:avg(stats),min:Math.min(...stats),max:Math.max(...stats),
+    basis:['시간별 합계','일별 합계','일별 합계','주별 합계','월별 합계'][p],
+    unit:p===0?'시간당':'하루',value,label,compare};
+}
+const root='../../../DUNE/Resources/';
+const files={
+  logo:root+'Assets.xcassets/HeroShareAppIcon.imageset/Icon.png',
+  qr:root+'Assets.xcassets/HeroShareStoreQR.imageset/QRCode.png',
+  redBreath:root+'ArtistEditions/redBreath.jpg',
+  night:root+'ArtistEditions/redBreath-dark.jpg',
+  desertWarm:root+'ArtistEditions/desertWarm.jpg',
+  oceanCool:root+'ArtistEditions/oceanCool.jpg'
+};
+const assets={};
+const themes={
+  redBreath:['붉은 호흡',['#f3ede2','#24211e','#ba3026'],['#252321','#f6eee3','#ff8978']],
+  desertWarm:['Desert Warm',['#faf2e5','#3a2c24','#87502f'],['#26201d','#fff2e1','#edb475']],
+  oceanCool:['Ocean Cool',['#edf7f7','#1a3541','#13667b'],['#101e28','#edf8f5','#83d6e1']]
+};
+function palette({theme,mode}){
+  const [bg,ink,tint]=themes[theme][mode+1];
+  return {bg,ink,tint,muted:ink+'bd',rule:ink+'27',sea:mode?'#8bcac4':'#26736e',green:mode?'#70d5a7':'#166345'};
+}
+function setup(canvas,h,d,opt){
+  canvas.width=1080;canvas.height=h*3;
+  const ctx=canvas.getContext('2d');
+  ctx.scale(3,3);
+  const colors=palette(opt), {ink}=colors;
+  const labels=['걸음 수',d.date,d.basis];
+  function text(v,x,y,size=12,weight=540,fill=ink,align='left',w=322){
+    ctx.fillStyle=fill;ctx.textAlign=align;
+    ctx.font=weight+' '+size+'px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif';
+    ctx.fillText(v,x,y,w);labels.push(v);
+    return Math.min(w,ctx.measureText(v).width);
+  }
+  function box(x,y,w,h,r,fill){
+    ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();
+  }
+  function line(x,y,x2,y2,color,width=.7){
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+  }
+  function grad(x,y,x2,y2,stops){
+    const fill=ctx.createLinearGradient(x,y,x2,y2);
+    stops.forEach(([i,c])=>fill.addColorStop(i,c));
+    return fill;
+  }
+  function chart(x,top,right,bottom,entry=false){
+    const {bars,ticks,overlay}=d, {rule,sea,muted,tint,bg}=colors;
+    const step=[500,1000,2000,5000,10000,15000,20000,30000,50000,100000,150000,200000,250000].find(s=>s*2.45>=Math.max(...bars))||500000;
+    const left=x+(entry?46:39), width=right-left, gap=width/bars.length;
+    const scale=(bottom-top)/(2.5*step), y=v=>bottom-v*scale;
+    for(let i=0;i<=2;i++){
+      const value=i*step;
+      line(left,y(value),right,y(value),rule);
+      text(value>=100000?value/10000+'만':fmt(value),left-6,y(value)+3.5,entry?11:10,480,muted,'right');
+    }
+    ticks.forEach(([index,label])=>{
+      const pos=left+(index+.5)*gap;
+      if(entry){ctx.setLineDash([2,3]);line(pos,top,pos,bottom,rule);ctx.setLineDash([])}
+      text(label,Math.max(left+7,Math.min(right-9,pos)),bottom+17,entry?11:10,490,muted,'center');
+    });
+    const bw=Math.min(23,gap*.68);
+    const fill=grad(0,top,0,bottom,[[0,sea],[1,sea+'bd']]);
+    bars.forEach((v,i)=>{
+      const h=Math.max(v*scale,v?1:0);
+      if(h)box(left+(i+.5)*gap-bw/2,bottom-h,bw,h,Math.min(3.4,bw/2,h/2),entry?sea+'cc':fill);
+    });
+    function stroke(a,b,c,e){
+      line(a,b,c,e,bg+'af',3.4);line(a,b,c,e,tint,1.8);
+    }
+    if(overlay==='trend'){
+      const mid=(bars.length-1)/2;
+      const slope=total(bars.map((v,i)=>v*(i-mid)))/total(bars.map((_,i)=>(i-mid)**2));
+      stroke(left+gap/2,y(Math.max(0,avg(bars)-mid*slope)),right-gap/2,y(Math.max(0,avg(bars)+mid*slope)));
+    }else if(overlay==='compare'){
+      const split=right-gap*5, a=y(avg(bars.slice(0,-5))), b=y(avg(bars.slice(-5)));
+      stroke(left,a,split-1,a);stroke(split+1,b,right,b);
+    }
+  }
+  function done(){canvas.setAttribute('aria-label',labels.join(' · '))}
+  return {ctx,colors,text,box,line,grad,chart,done};
+}
+function summaryFields(d){
+  return d.compare ? [['이전 26일 평균',avg(d.bars.slice(0,-5))],['최근 5일 평균',avg(d.bars.slice(-5))],['하루 평균',d.mean]]
+    : [[d.unit+' 평균',d.mean],['최소',d.min],['최대',d.max]];
+}
+function poster(canvas,d,opt){
+  const story=opt.format===1, all=opt.style===0, h=story?640:450;
+  const {ctx,colors,text,box,line,grad,chart,done}=setup(canvas,h,d,opt);
+  const {bg,ink,tint,sea,muted,rule,green}=colors;
+  const art=assets[opt.theme==='redBreath'&&opt.mode?'night':opt.theme];
+  const top=story?48:0, artH=story?209:150, artW=artH*art.width/art.height;
+  box(0,0,360,h,0,bg);
+  ctx.drawImage(art,360-artW+(story?49:18),top,artW,artH);
+  box(0,top,360,artH,0,grad(0,0,360,0,[[0,bg],[.34,bg+'f5'],[.54,bg+'b5'],[.82,bg+'00']]));
+  box(0,top,360,artH,0,grad(0,top,0,top+artH,[[0,bg],[.18,bg+'10'],[.57,bg+'0a'],[1,bg]]));
+  const fade=ctx.createRadialGradient(145,top+artH*.81,17,145,top+artH*.81,146);
+  fade.addColorStop(0,bg);fade.addColorStop(.50,bg+'da');fade.addColorStop(1,bg+'00');
+  box(0,top+artH*.24,360,artH*.76,0,fade);
+  ctx.save();ctx.beginPath();ctx.roundRect(21,top+17,19,19,5);ctx.clip();ctx.drawImage(assets.logo,21,top+17,19,19);ctx.restore();
+  text('D U N E',46,top+31,12,730);
+  const headline=top+(story?87:68);
+  text('걸음 수',21,headline,18,675);
+  const numY=headline+(story?64:54);
+  const w=text(fmt(d.sum),19,numY,story?54:49,755,ink,'left',229);
+  text('걸음',24+w,numY-2,17,630);
+  text(d.date,22,numY+24,13,580,ink);
+  const divider=h-(story?114:69);
+  const stats=divider-(story?103:88);
+  const topChart=numY+(story?70:53);
+  const endChart=(all?stats:divider)-(story?48:34);
+  text(d.basis,22,topChart-9,11,600,muted);
+  if(d.overlay)text(d.compare?'이전 26일 · 최근 5일 평균':'추세선',338,topChart-9,11,610,tint,'right');
+  chart(22,topChart,338,endChart);
+  if(all){
+    line(22,stats,338,stats,rule);
+    const offset=story?23:18;
+    summaryFields(d).forEach(([name,v],i)=>{
+      const x=[22,137,247][i];
+      if(i)line(x-17,stats+offset-9,x-17,stats+offset+24,rule);
+      text(name,x,stats+offset,11,550,muted);
+      text(fmt(v),x,stats+offset+23,20,690);
+    });
+    const color=d.value>=0?green:tint;
+    const delta=(d.value>=0?'↗ ':'↘ ')+Math.abs(d.value).toFixed(1)+'%';
+    const base=divider-(story?21:15);
+    box(22,base-15,73,21,12,color+'20');
+    text(delta,58.5,base,12,690,color,'center');
+    text(d.label,102,base,12,560,muted);
+  }
+  line(22,divider,338,divider,rule);
+  text(opt.source?'Apple 건강 · 걸음 수':'걸음 수 기록',22,divider+36,12,575,muted);
+  if(opt.qr){ctx.imageSmoothingEnabled=false;ctx.drawImage(assets.qr,292,divider+9,46,46)}
+  done();
+}
+function segment(id,items,current,choose){
+  const el=$(id);
+  if(!el.children.length)items.forEach((name,i)=>{
+    const b=document.createElement('button');b.textContent=name;b.onclick=()=>choose(i);el.append(b);
+  });
+  Array.from(el.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===current));
+}
+function render(){
+  const d=visible=snapshot(), {bg,ink,sea,tint,green}=palette(state), dark=state.mode;
+  const css={paper:bg,ink,sea,tint,green,sub:ink+'bf',rim:ink+'36',chip:ink+'16',selected:dark?'#ffffff38':'#ffffffea',onTint:dark?'#251d1a':'white'};
+  Object.entries(css).forEach(([k,v])=>document.body.style.setProperty('--'+k,v));
+  document.querySelector('.card').style.background='linear-gradient('+ink+'0a,'+ink+'0a),'+bg;
+  segment('period',names,state.period,i=>{
+    state.period=i;state.back=0;if(state.overlay==='compare')state.overlay='';render();
+  });
+  segment('appearance',modes,state.mode,i=>{state.mode=i;render()});
+  ['trend','compare'].forEach(k=>$(k).setAttribute('aria-pressed',state.overlay===k));
+  $('prev').disabled=state.back===2;$('next').disabled=!state.back;
+  $('range').textContent=d.date;$('basis').textContent=d.basis;
+  document.querySelector('article:nth-child(2) figcaption p').textContent=d.compare?'이전 26일과 최근 5일의 평균을 함께 보여줘요.':'평균과 최소·최대 걸음 수도 함께 보여줘요.';
+  const card=setup($('chart'),190,d,state);
+  card.chart(0,5,358,166,true);card.done();
+  $('stats').innerHTML=[['sum','전체',d.sum],...summaryFields(d).map(([label,v],i)=>[d.compare?'avg':['avg','min','max'][i],label,v])]
+    .map(([key,title,v])=>'<div class="stat">'+icon(key)+'<small>'+title+'</small><strong>'+fmt(v)+'</strong></div>').join('');
+  $('delta').innerHTML='<b class="'+(d.value>=0?'up':'down')+'">'+(d.value>=0?'↗ ':'↘ ')+Math.abs(d.value).toFixed(1)+'%</b>'+d.label;
+  ['all','simple'].forEach((id,style)=>poster($(id),d,{...state,style,format:0,qr:true,source:true}));
+}
+function refresh(){
+  segment('style',['기록 전체','그래프 중심'],edit.style,i=>{edit.style=i;refresh()});
+  segment('format',['피드 4:5','스토리 9:16'],edit.format,i=>{edit.format=i;refresh()});
+  segment('scheme',modes,edit.mode,i=>{edit.mode=i;refresh()});
+  $('live').classList.toggle('story',!!edit.format);
+  poster($('preview'),edit.snapshot,edit);
+}
+function start(style){
+  edit={snapshot:visible,theme:state.theme,mode:state.mode,style,format:0,qr:true,source:true};
+  $('qr').checked=$('sourceOn').checked=true;
+  $('edition').value=edit.theme;
+  refresh();$('edit').showModal();$('edit').scrollTop=0;
+}
+function copy(src,id){
+  const canvas=$(id);
+  canvas.width=src.width;canvas.height=src.height;
+  canvas.getContext('2d').drawImage(src,0,0);
+  canvas.setAttribute('aria-label',src.getAttribute('aria-label'));
+}
+function init(){
+  $('brand').src=files.logo;
+  $('trend').innerHTML=icon('trend')+'추세';
+  ['prev','next'].forEach(id=>$(id).innerHTML=icon(id));
+  for(const id of ['theme','edition']) for(const [k,v] of Object.entries(themes))$(id).add(new Option(v[0],k));
+  $('theme').onchange=e=>{state.theme=e.target.value;render()};
+  $('edition').onchange=e=>{edit.theme=e.target.value;refresh()};
+  $('prev').onclick=()=>{state.back++;render()};
+  $('next').onclick=()=>{state.back--;render()};
+  ['trend','compare'].forEach(k=>$(k).onclick=()=>{
+    state.overlay=state.overlay===k?'':k;
+    if(state.overlay==='compare'){state.period=2;state.back=0}
+    render();
+  });
+  document.querySelector('.share span').innerHTML=icon('share');
+  $('open').onclick=()=>start(0);
+  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>start(Number(b.dataset.edit)));
+  document.querySelectorAll('.poster').forEach(b=>b.onclick=()=>{copy(b.firstElementChild,'zoom');$('large').showModal()});
+  document.querySelectorAll('[data-close]').forEach(b=>{
+    if(!b.children.length)b.innerHTML=icon('close');
+    b.onclick=()=>b.closest('dialog').close();
+  });
+  $('sourceOn').onchange=e=>{edit.source=e.target.checked;refresh()};
+  $('qr').onchange=e=>{edit.qr=e.target.checked;refresh()};
+  $('share').insertAdjacentHTML('afterbegin',icon('share'));
+  $('share').onclick=()=>{
+    copy($('preview'),'file');
+    document.querySelector('#result small').textContent='PNG · 1,080 × '+fmt($('file').height)+' px';
+    $('result').showModal();$('result').scrollTop=0;
+  };
+  $('download').onclick=()=>{
+    const link=document.createElement('a');
+    link.download='DUNE-steps-'+(edit.style?'chart':'summary')+(edit.format?'-story':'-feed')+'.png';
+    try{
+      link.href=$('file').toDataURL('image/png');link.click();
+    }catch{
+      document.querySelector('#result p').textContent='로컬 파일 접근이 제한되어 있어요. 위 이미지를 길게 누르거나 오른쪽 버튼을 눌러 저장해 주세요.';
+    }
+  };
+  render();
+}
+Promise.all(Object.entries(files).map(async([k,url])=>{
+  const img=assets[k]=new Image();img.src=url;await img.decode();
+})).then(init).catch(()=>{$('note').textContent='DUNE의 테마 이미지를 불러올 수 없어요. 저장소에서 시안을 열어 주세요.'});
+</script>
+</body>
+</html>
