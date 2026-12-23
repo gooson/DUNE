@@ -48,6 +48,36 @@ struct CompetitionModelTests {
         #expect(client.sent == [80])
     }
 
+    @Test("An existing participant's previously missing 15 km run is backfilled on relaunch")
+    func historicalFiveKBackfill() async throws {
+        let client = Client()
+        let week = CompetitionPreseason.week
+        client.date = week.start.addingTimeInterval(86_400)
+        try client.store.save(.init(account: client.account, events: [.fiveK]))
+        client.store.rememberedAccount = client.account
+        let start = week.start.addingTimeInterval(3_600)
+        let samples = (0..<75).map { index in
+            CardioWorkoutDetail.DistanceSample(
+                interval: DateInterval(start: start.addingTimeInterval(Double(index) * 49), duration: 48),
+                meters: 200
+            )
+        }
+        let end = try #require(samples.last).interval.end
+        let workout = DateInterval(start: start, end: end)
+        client.recordedWorkouts = [.init(
+            id: UUID(), interval: workout, activeSeconds: workout.duration,
+            runningDistances: samples
+        )]
+
+        let model = client.model()
+        await model.refreshIfParticipating()
+        #expect(model.localScores?.fiveKSeconds == 1_224)
+        #expect(client.published[.fiveK] == 1_224)
+        #expect(client.store.state?.receipts[CompetitionEvent.fiveK.leaderboardID]?.score == 1_224)
+        await model.refreshIfParticipating()
+        #expect(client.sent == [1_224])
+    }
+
     @Test("An iPad rank link never resolves against the same row ID after an account switch")
     func rankRouteAccountSwitch() async throws {
         let client = Client()
@@ -797,6 +827,7 @@ struct CompetitionModelTests {
         var beforeReturn: (() async -> Void)?
         var date = Date(timeIntervalSinceReferenceDate: 100_000)
         var points: Int? = 80
+        var recordedWorkouts: [CompetitionScoreCalculator.Workout]?
         var returnOld = false
         var failEvidence = false
         var failAuthentication = false
@@ -833,6 +864,9 @@ struct CompetitionModelTests {
             week: CompetitionWeek, now: Date, events: Set<CompetitionEvent>
         ) async throws -> CompetitionScores {
             requested.append(events)
+            if let recordedWorkouts {
+                return CompetitionScoreCalculator.scores(week: week, now: now, workouts: recordedWorkouts, events: events)
+            }
             return try await fetchScores(week: week, now: now)
         }
 
