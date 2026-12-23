@@ -1,279 +1,279 @@
-Attributes: Application, 0x10daa6800, pid: 30392, label: 'Dune'
+Attributes: Application, 0x106a79a40, pid: 37717, label: 'Dune'
 Element subtree:
- →Application, 0x10daa6800, pid: 30392, label: 'Dune'
-    Window (Main), 0x10daa6940, {{0.0, 0.0}, {402.0, 874.0}}
-      Other, 0x10daa6a80, {{0.0, 0.0}, {402.0, 874.0}}
-      Other, 0x10daa6bc0, {{0.0, 0.0}, {402.0, 874.0}}
-        Other, 0x10daa6d00, {{0.0, 0.0}, {402.0, 874.0}}
-          Other, 0x10daa6e40, {{-402.0, -874.0}, {1206.0, 2622.0}}
-          Other, 0x10daa6f80, {{0.0, 0.0}, {402.0, 874.0}}
-            Other, 0x10daa70c0, {{0.0, 0.0}, {402.0, 874.0}}
-              Other, 0x10daa7200, {{0.0, 0.0}, {402.0, 874.0}}
-                Other, 0x10daa7340, {{0.0, 0.0}, {402.0, 874.0}}
-                  Other, 0x10daa7480, {{0.0, 0.0}, {402.0, 874.0}}
-                    Other, 0x10daa75c0, {{0.0, 0.0}, {402.0, 874.0}}
-                      Other, 0x10daa7700, {{0.0, 0.0}, {402.0, 874.0}}
-                        Other, 0x10daa7840, {{0.0, 0.0}, {402.0, 874.0}}
-                          Other, 0x10daa7980, {{0.0, 0.0}, {402.0, 874.0}}
-                            NavigationBar, 0x10daa7ac0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Training Volume'
-                              Button, 0x10daa7c00, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
-                              StaticText, 0x10daa7d40, {{137.0, 73.7}, {127.7, 20.7}}, label: 'Training Volume'
-                            Other, 0x10daa7e80, {{0.0, 0.0}, {402.0, 874.0}}
-                              Other, 0x10aa9ee40, {{0.0, 0.0}, {402.0, 874.0}}
-                                Other, 0x10aa9f980, {{0.0, 0.0}, {402.0, 874.0}}
-                                  Other, 0x10aa9f0c0, {{0.0, 0.0}, {402.0, 874.0}}
-                                    Image, 0x10aa9e300, {{-35.3, 0.0}, {472.7, 874.0}}
-                                    ScrollView, 0x10aa9e800, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'activity-training-volume-detail-screen'
-                                      Other, 0x1073f8f00, {{0.0, -497.0}, {402.0, 1949.3}}
-                                        SegmentedControl, 0x1073fb840, {{16.0, -481.0}, {370.0, 31.0}}, identifier: 'activity-training-volume-period-picker', value: 1W
-                                          Button, 0x1073fa580, {{16.0, -481.0}, {92.5, 32.0}}, label: '1W', Selected
-                                          Button, 0x1073fbe80, {{108.5, -481.0}, {92.5, 32.0}}, label: '1M'
-                                          Button, 0x1073fabc0, {{201.0, -481.0}, {92.5, 32.0}}, label: '3M'
-                                          Button, 0x1073fa6c0, {{293.5, -481.0}, {92.5, 32.0}}, label: '6M'
-                                        Other, 0x1073fbac0, {{16.0, -430.0}, {370.0, 229.7}}, identifier: 'activity-training-volume-overview'
-                                          Other, 0x1073f9cc0, {{28.0, -418.0}, {96.0, 96.0}}, identifier: 'activity-training-volume-current-active-days', label: '1W, Active Days', value: 5
-                                            StaticText, 0x1073fad00, {{69.8, -389.7}, {12.3, 24.0}}, label: '5'
-                                            StaticText, 0x1073f8500, {{69.2, -363.7}, {13.7, 13.3}}, label: '/ 5'
-                                          StaticText, 0x1073fbc00, {{136.0, -413.0}, {18.0, 14.3}}, label: '1W'
-                                          Image, 0x10a3e8000, {{139.3, -390.3}, {17.3, 15.7}}, identifier: 'calendar', label: 'Calendar'
-                                          StaticText, 0x10a3e8140, {{168.0, -394.7}, {107.7, 24.0}}, label: 'Active Days'
-                                          StaticText, 0x10a3e8280, {{136.0, -366.7}, {131.0, 22.3}}, identifier: 'activity-training-volume-weekly-goal-reference', label: 'Weekly goal: 5 days'
-                                          Image, 0x10a3e83c0, {{137.3, -337.7}, {8.0, 8.0}}, identifier: 'arrow.up.right', label: 'Up-Right Diagonal Arrow'
-                                          StaticText, 0x10a3e8500, {{148.7, -340.3}, {32.3, 13.3}}, label: '150%'
-                                          Image, 0x10a3e8640, {{36.0, -300.3}, {16.3, 16.3}}, identifier: 'timer', label: 'Timer'
-                                          StaticText, 0x10a3e8780, {{64.0, -301.2}, {58.7, 18.0}}, label: 'Duration'
-                                          StaticText, 0x10a3e88c0, {{284.0, -301.2}, {33.0, 18.0}}, label: '6.2h'
-                                          Image, 0x10a3e8a00, {{326.3, -294.7}, {8.0, 8.0}}, identifier: 'arrow.up.right', label: 'Up-Right Diagonal Arrow'
-                                          StaticText, 0x10a3e8b40, {{337.7, -297.2}, {32.3, 13.3}}, label: '117%'
-                                          Image, 0x10a3e8c80, {{37.3, -269.3}, {13.7, 17.3}}, identifier: 'flame.fill', label: 'Flame'
-                                          StaticText, 0x10a3e8dc0, {{64.0, -269.7}, {55.7, 18.0}}, label: 'Calories'
-                                          StaticText, 0x10a3e8f00, {{241.0, -269.7}, {76.0, 18.0}}, label: '3,070 kcal'
-                                          Image, 0x10a3e9040, {{326.3, -263.0}, {8.0, 8.0}}, identifier: 'arrow.up.right', label: 'Up-Right Diagonal Arrow'
-                                          StaticText, 0x10a3e9180, {{337.7, -265.7}, {32.3, 13.3}}, label: '172%'
-                                          Image, 0x10a3e92c0, {{34.3, -237.3}, {19.3, 19.7}}, identifier: 'figure.strengthtraining.traditional', label: 'Figure Doing Traditional Strength Training'
-                                          StaticText, 0x10a3e9400, {{64.0, -236.5}, {61.0, 18.0}}, label: 'Sessions'
-                                          StaticText, 0x10a3e9540, {{307.3, -236.5}, {9.7, 18.0}}, label: '7'
-                                          Image, 0x10a3e9680, {{326.3, -230.0}, {8.0, 8.0}}, identifier: 'arrow.up.right', label: 'Up-Right Diagonal Arrow'
-                                          StaticText, 0x10a3e97c0, {{337.7, -232.5}, {32.3, 13.3}}, label: '250%'
-                                        Other, 0x10a3e9900, {{16.0, -180.3}, {370.0, 209.7}}, identifier: 'activity-training-volume-previous-comparison'
-                                          Other, 0x10a3e9a40, {{16.0, -180.3}, {370.0, 209.7}}
-                                          StaticText, 0x10a3e9b80, {{32.0, -164.3}, {79.3, 24.0}}, label: 'Previous'
-                                          StaticText, 0x10a3e9cc0, {{32.0, -128.3}, {160.3, 14.3}}, identifier: 'activity-training-volume-previous-period', label: 'Dec 11, 2026 – Dec 17, 2026'
-                                          Image, 0x10a3e9e00, {{36.0, -100.3}, {16.3, 15.0}}, identifier: 'calendar', label: 'Calendar'
-                                          StaticText, 0x10a3e9f40, {{64.0, -102.0}, {80.3, 18.0}}, label: 'Active Days'
-                                          StaticText, 0x10a3ea080, {{360.3, -102.0}, {9.7, 18.0}}, identifier: 'activity-training-volume-previous-value-active-days', label: '2'
-                                          Image, 0x10a3ea1c0, {{36.0, -70.7}, {16.3, 16.3}}, identifier: 'timer', label: 'Timer'
-                                          StaticText, 0x10a3ea300, {{64.0, -71.5}, {58.7, 18.0}}, label: 'Duration'
-                                          StaticText, 0x10a3ea440, {{337.0, -71.5}, {33.0, 18.0}}, identifier: 'activity-training-volume-previous-value-duration', label: '2.9h'
-                                          Image, 0x10a3ea580, {{37.3, -39.7}, {13.7, 17.3}}, identifier: 'flame.fill', label: 'Flame'
-                                          StaticText, 0x10a3ea6c0, {{64.0, -40.0}, {55.7, 18.0}}, label: 'Calories'
-                                          StaticText, 0x10a3ea800, {{294.0, -40.0}, {76.0, 18.0}}, identifier: 'activity-training-volume-previous-value-calories', label: '1,128 kcal'
-                                          Image, 0x10a3ea940, {{34.3, -7.7}, {19.3, 19.7}}, identifier: 'figure.strengthtraining.traditional', label: 'Figure Doing Traditional Strength Training'
-                                          StaticText, 0x10a3eaa80, {{64.0, -6.8}, {61.0, 18.0}}, label: 'Sessions'
-                                          StaticText, 0x10a3eabc0, {{360.3, -6.8}, {9.7, 18.0}}, identifier: 'activity-training-volume-previous-value-sessions', label: '2'
-                                        Other, 0x10a3ead00, {{-137.0, -70.7}, {676.0, 541.0}}
-                                          Other, 0x10a3eae40, {{145.0, 100.3}, {55.0, 50.1}}, value: 36
-                                          Other, 0x10a3eaf80, {{202.0, 100.3}, {99.0, 142.2}}, value: 120
-                                          Other, 0x10a3eb0c0, {{102.4, 118.6}, {63.6, 71.2}}, value: 48
-                                          Other, 0x10a3eb200, {{101.0, 185.4}, {74.6, 105.8}}, value: 78
-                                          Other, 0x10a3eb340, {{161.1, 227.1}, {129.7, 73.3}}, value: 92
-                                        StaticText, 0x10a3eb480, {{28.0, 67.8}, {57.7, 18.0}}, label: 'By Type'
-                                        SegmentedControl, 0x10a3eb5c0, {{154.0, 61.3}, {220.0, 31.0}}
-                                          Button, 0x10a3eb700, {{154.0, 61.3}, {73.3, 32.0}}, label: 'Time', Selected
-                                          Button, 0x10a3eb840, {{227.3, 61.3}, {73.3, 32.0}}, label: 'Cal'
-                                          Button, 0x10a3eb980, {{300.7, 61.3}, {73.3, 32.0}}, label: 'Sessions'
-                                        StaticText, 0x10a3ebac0, {{179.7, 180.7}, {42.7, 24.0}}, label: '6.2h'
-                                        StaticText, 0x10a3ebc00, {{191.5, 206.7}, {19.0, 13.3}}, label: 'min'
-                                        Other, 0x10a3ebd40, {{28.0, 100.3}, {346.0, 200.0}}
-                                        Other, 0x10a3ebe80, {{40.0, 308.3}, {334.0, 51.0}}
-                                          StaticText, 0x10aaa0000, {{40.0, 308.3}, {47.7, 14.3}}, label: 'strength'
-                                          StaticText, 0x10aaa0140, {{171.0, 308.3}, {26.0, 14.3}}, label: '2.0h'
-                                          StaticText, 0x10aaa0280, {{217.0, 308.3}, {42.0, 14.3}}, label: 'Cycling'
-                                          StaticText, 0x10aaa03c0, {{348.0, 308.3}, {26.0, 14.3}}, label: '1.5h'
-                                          StaticText, 0x10aaa0500, {{40.0, 326.7}, {49.0, 14.3}}, label: 'Strength'
-                                          StaticText, 0x10aaa0640, {{171.0, 326.7}, {26.0, 14.3}}, label: '1.3h'
-                                          StaticText, 0x10aaa0780, {{217.0, 326.7}, {46.3, 14.3}}, label: 'Running'
-                                          StaticText, 0x10aaa08c0, {{348.3, 326.7}, {25.7, 14.3}}, label: '48m'
-                                          StaticText, 0x10aaa0a00, {{40.0, 345.0}, {74.7, 14.3}}, label: 'Stair Stepper'
-                                          StaticText, 0x10aaa0b40, {{171.3, 345.0}, {25.7, 14.3}}, label: '36m'
-                                        StaticText, 0x10aaa0c80, {{28.0, 403.3}, {101.0, 18.0}}, label: 'Daily Duration'
-                                        StaticText, 0x10aaa0dc0, {{28.0, 423.3}, {86.3, 13.3}}, label: 'Dec 18 – Dec 24'
-                                        Other, 0x10aaa0f00, {{28.0, 436.7}, {1.0, 1.0}}, identifier: 'training-volume-daily-volume-visible-range', label: 'Dec 18 – Dec 24'
-                                        Other, 0x10aaa1040, {{28.0, 445.7}, {346.0, 160.0}}, identifier: 'training-volume-chart-daily-volume', label: 'Daily Duration', value: Dec 18 – Dec 24
-                                        Other, 0x10aaa1180, {{28.0, 445.7}, {346.0, 160.0}}, identifier: 'training-volume-chart-daily-volume-selection-probe', label: 'none'
-                                        Other, 0x10aaa12c0, {{28.0, 445.7}, {346.0, 160.0}}
-                                        ScrollView, 0x10aaa1400, {{46.0, 445.7}, {328.0, 142.0}}
-                                          Other, 0x10aaa1540, {{-282.0, 445.7}, {656.0, 142.0}}
-                                            Other, 0x10aaa1680, {{-368.0, 395.7}, {828.0, 242.0}}
-                                              Other, 0x10aaa17c0, {{-188.3, 445.7}, {93.7, 142.0}}, label: 'Dec 13, 2026 at 12 AM to Dec 15, 2026 at 12 AM', value: 128
-                                              Other, 0x10aaa1900, {{-94.6, 445.7}, {93.7, 142.0}}, label: 'Dec 15, 2026 at 12 AM to Dec 17, 2026 at 12 AM', value: 44
-                                              Other, 0x10aaa1a40, {{-0.9, 445.7}, {93.7, 142.0}}, label: 'Dec 17, 2026 at 12 AM to Dec 19, 2026 at 12 AM', value: 36
-                                              Other, 0x10aaa1b80, {{92.9, 445.7}, {93.7, 142.0}}, label: 'Dec 19, 2026 at 12 AM to Dec 21, 2026 at 12 AM', value: 92
-                                              Other, 0x10aaa1cc0, {{186.6, 445.7}, {93.7, 142.0}}, label: 'Dec 21, 2026 at 12 AM to Dec 23, 2026 at 12 AM', value: 78 to 50, 2 values
-                                              Other, 0x10aaa1e00, {{280.3, 445.7}, {93.7, 142.0}}, label: 'Dec 23, 2026 at 12 AM to Dec 25, 2026 at 12 AM', value: 48 to 30, decrease...
-                                        StaticText, 0x10aaa1f40, {{38.0, 613.7}, {44.3, 13.3}}, label: 'strength'
-                                        StaticText, 0x10aaa2080, {{104.3, 613.7}, {39.0, 13.3}}, label: 'Cycling'
-                                        StaticText, 0x10aaa21c0, {{165.3, 613.7}, {45.7, 13.3}}, label: 'Strength'
-                                        StaticText, 0x10aaa2300, {{233.0, 613.7}, {43.0, 13.3}}, label: 'Running'
-                                        StaticText, 0x10aaa2440, {{298.0, 613.7}, {69.3, 13.3}}, label: 'Stair Stepper'
-                                        Button, 0x10aaa2580, {{326.0, 640.0}, {48.0, 44.0}}, identifier: 'period-share-button', label: 'Share Image'
-                                        StaticText, 0x10aaa26c0, {{29.3, 729.3}, {118.3, 18.0}}, label: 'Training Load'
-                                        StaticText, 0x10aaa2800, {{28.0, 749.3}, {86.3, 13.3}}, label: 'Dec 18 – Dec 24'
-                                        Other, 0x10aaa2940, {{28.0, 762.7}, {1.0, 1.0}}, identifier: 'training-volume-chart-visible-range', label: 'Dec 18 – Dec 24'
-                                        Other, 0x10aaa2a80, {{28.0, 771.6}, {53.3, 57.0}}, identifier: 'training-load-selected-day'
-                                          StaticText, 0x10aaa2bc0, {{28.0, 771.6}, {40.7, 14.3}}, label: 'Dec 24'
-                                          StaticText, 0x10aaa2d00, {{28.0, 788.0}, {53.3, 40.7}}, identifier: 'training-load-selected-value', label: '0.0'
-                                        Other, 0x10aaa2e40, {{28.0, 836.7}, {346.0, 140.0}}, identifier: 'training-volume-chart-training-load', label: 'Training Load Chart', value: Dec 18 – Dec 24
-                                        Other, 0x10aaa2f80, {{28.0, 836.7}, {346.0, 140.0}}, identifier: 'training-volume-chart-training-load-selection-probe', label: 'none'
-                                        Other, 0x10aaa30c0, {{28.0, 836.7}, {346.0, 140.0}}
-                                        ScrollView, 0x10aaa3200, {{45.0, 836.7}, {329.0, 122.0}}
-                                          Other, 0x10aaa3340, {{-284.0, 836.7}, {658.0, 122.0}}
-                                            Other, 0x10aaa3480, {{-370.0, 786.7}, {830.0, 222.0}}
-                                              Other, 0x10aaa35c0, {{-284.0, 836.7}, {94.0, 122.0}}, label: 'Dec 11, 2026 at 12 AM to Dec 13, 2026 at 12 AM', value: 0 to 0, 2 values
-                                              Other, 0x10aaa3700, {{-190.0, 836.7}, {94.0, 122.0}}, label: 'Dec 13, 2026 at 12 AM to Dec 15, 2026 at 12 AM', value: 16.9 to 0, 2 values
-                                              Other, 0x10aaa3840, {{-96.0, 836.7}, {94.0, 122.0}}, label: 'Dec 15, 2026 at 12 AM to Dec 17, 2026 at 12 AM', value: 0 to 5.1, 2 values
-                                              Other, 0x10aaa3980, {{-2.0, 836.7}, {94.0, 122.0}}, label: 'Dec 17, 2026 at 12 AM to Dec 19, 2026 at 12 AM', value: Load 0 to 5.2, 2 v...
-                                              Other, 0x10aaa3ac0, {{92.0, 836.7}, {94.0, 122.0}}, label: 'Dec 19, 2026 at 12 AM to Dec 21, 2026 at 12 AM', value: Load 0 to 11.8, 2 ...
-                                              Other, 0x10aaa3c00, {{186.0, 836.7}, {94.0, 122.0}}, label: 'Dec 21, 2026 at 12 AM to Dec 23, 2026 at 12 AM', value: Load 0 to 10.4, 2 ...
-                                              Other, 0x10aaa3d40, {{280.0, 836.7}, {94.0, 122.0}}, label: 'Dec 23, 2026 at 12 AM to Dec 25, 2026 at 12 AM', value: Load 6.7 to 0, 2 v...
-                                        StaticText, 0x10aaa3e80, {{28.0, 984.6}, {139.0, 14.3}}, identifier: 'training-volume-chart-week-summary', label: 'Last 7 days 34.1 (↑55%)'
-                                        StaticText, 0x10ba10000, {{38.0, 1007.0}, {21.0, 13.3}}, label: 'Low'
-                                        StaticText, 0x10ba10140, {{81.0, 1007.0}, {50.3, 13.3}}, label: 'Moderate'
-                                        StaticText, 0x10ba10280, {{153.3, 1007.0}, {24.3, 13.3}}, label: 'High'
-                                        StaticText, 0x10ba103c0, {{199.7, 1007.0}, {51.3, 13.3}}, label: 'Very High'
-                                        Button, 0x10ba10500, {{326.0, 1033.3}, {48.0, 44.0}}, identifier: 'period-share-button', label: 'Share Image'
-                                        StaticText, 0x10ba10640, {{28.0, 1121.3}, {121.3, 18.0}}, identifier: 'activity-training-volume-type-list', label: 'By Exercise Type'
-                                        Button, 0x10ba10780, {{28.0, 1151.3}, {345.3, 34.3}}, identifier: 'activity-training-volume-type-list', label: 'strength, 3 sessions, 2.0h, 750 kcal'
-                                          StaticText, 0x10ba108c0, {{68.0, 1151.3}, {59.7, 18.0}}, identifier: 'activity-training-volume-row-manual-strength', label: 'strength'
-                                          StaticText, 0x10ba10a00, {{321.7, 1151.3}, {32.3, 18.0}}, identifier: 'activity-training-volume-row-manual-strength', label: '2.0h'
-                                          Image, 0x10ba10b40, {{33.0, 1165.3}, {18.0, 6.3}}, identifier: 'activity-training-volume-row-manual-strength', label: 'barbell'
-                                          StaticText, 0x10ba10c80, {{68.0, 1171.3}, {60.0, 14.3}}, identifier: 'activity-training-volume-row-manual-strength', label: '3 sessions'
-                                          StaticText, 0x10ba10dc0, {{305.3, 1171.3}, {48.7, 14.3}}, identifier: 'activity-training-volume-row-manual-strength', label: '750 kcal'
-                                          Image, 0x10ba10f00, {{368.0, 1164.0}, {5.3, 9.3}}, identifier: 'activity-training-volume-row-manual-strength', label: 'Forward'
-                                        Button, 0x10ba11040, {{28.0, 1210.0}, {345.3, 34.3}}, identifier: 'activity-training-volume-type-list', label: 'Cycling, 1 sessions, 1.5h, 801 kcal'
-                                          StaticText, 0x10ba11180, {{68.0, 1210.0}, {52.3, 18.0}}, identifier: 'activity-training-volume-row-cycling', label: 'Cycling'
-                                          StaticText, 0x10ba112c0, {{321.7, 1210.0}, {32.3, 18.0}}, identifier: 'activity-training-volume-row-cycling', label: '1.5h'
-                                          Image, 0x10ba11400, {{33.0, 1220.3}, {18.0, 13.7}}, identifier: 'activity-training-volume-row-cycling', label: 'Figure Outdoor Cycling'
-                                          StaticText, 0x10ba11540, {{68.0, 1230.0}, {58.0, 14.3}}, identifier: 'activity-training-volume-row-cycling', label: '1 sessions'
-                                          StaticText, 0x10ba11680, {{305.3, 1230.0}, {48.7, 14.3}}, identifier: 'activity-training-volume-row-cycling', label: '801 kcal'
-                                          Image, 0x10ba117c0, {{368.0, 1222.7}, {5.3, 9.3}}, identifier: 'activity-training-volume-row-cycling', label: 'Forward'
-                                        Button, 0x10ba11900, {{28.0, 1268.7}, {345.3, 34.3}}, identifier: 'activity-training-volume-type-list', label: 'Strength, 1 sessions, 1.3h, 486 kcal'
-                                          StaticText, 0x10ba11a40, {{68.0, 1268.7}, {61.3, 18.0}}, identifier: 'activity-training-volume-row-traditionalStrengthTraining', label: 'Strength'
-                                          StaticText, 0x10ba11b80, {{321.7, 1268.7}, {32.3, 18.0}}, identifier: 'activity-training-volume-row-traditionalStrengthTraining', label: '1.3h'
-                                          Image, 0x10ba11cc0, {{35.3, 1279.0}, {13.3, 13.7}}, identifier: 'activity-training-volume-row-traditionalStrengthTraining', label: 'Figure Doing Traditional Strength Training'
-                                          StaticText, 0x10ba11e00, {{68.0, 1288.7}, {58.0, 14.3}}, identifier: 'activity-training-volume-row-traditionalStrengthTraining', label: '1 sessions'
-                                          StaticText, 0x10ba11f40, {{305.3, 1288.7}, {48.7, 14.3}}, identifier: 'activity-training-volume-row-traditionalStrengthTraining', label: '486 kcal'
-                                          Image, 0x10ba12080, {{368.0, 1281.3}, {5.3, 9.3}}, identifier: 'activity-training-volume-row-traditionalStrengthTraining', label: 'Forward'
-                                        Button, 0x10ba121c0, {{28.0, 1327.3}, {345.3, 34.3}}, identifier: 'activity-training-volume-type-list', label: 'Running, Badge unlocked, 1 sessions, 48m, 612 kcal'
-                                          StaticText, 0x10ba12300, {{68.0, 1327.3}, {57.7, 18.0}}, identifier: 'activity-training-volume-row-running', label: 'Running'
-                                          StaticText, 0x10ba12440, {{321.7, 1327.3}, {32.3, 18.0}}, identifier: 'activity-training-volume-row-running', label: '48m'
-                                          Image, 0x10ba12580, {{36.7, 1337.7}, {10.7, 13.7}}, identifier: 'activity-training-volume-row-running', label: 'Running'
-                                          Image, 0x10ba126c0, {{131.0, 1330.0}, {10.7, 12.7}}, identifier: 'activity-training-volume-row-running', label: 'Badge unlocked'
-                                          StaticText, 0x10ba12800, {{68.0, 1347.3}, {58.0, 14.3}}, identifier: 'activity-training-volume-row-running', label: '1 sessions'
-                                          StaticText, 0x10ba12940, {{305.3, 1347.3}, {48.7, 14.3}}, identifier: 'activity-training-volume-row-running', label: '612 kcal'
-                                          Image, 0x10ba12a80, {{368.0, 1340.0}, {5.3, 9.3}}, identifier: 'activity-training-volume-row-running', label: 'Forward'
-                                        Button, 0x10ba12bc0, {{28.0, 1386.0}, {345.3, 34.3}}, identifier: 'activity-training-volume-type-list', label: 'Stair Stepper, 1 sessions, 36m, 421 kcal'
-                                          StaticText, 0x10ba12d00, {{68.0, 1386.0}, {92.7, 18.0}}, identifier: 'activity-training-volume-row-stairStepper', label: 'Stair Stepper'
-                                          StaticText, 0x10ba12e40, {{321.7, 1386.0}, {32.3, 18.0}}, identifier: 'activity-training-volume-row-stairStepper', label: '36m'
-                                          Image, 0x10ba12f80, {{37.0, 1396.3}, {10.0, 13.7}}, identifier: 'activity-training-volume-row-stairStepper', label: 'Figure On Stairs'
-                                          StaticText, 0x10ba130c0, {{68.0, 1406.0}, {58.0, 14.3}}, identifier: 'activity-training-volume-row-stairStepper', label: '1 sessions'
-                                          StaticText, 0x10ba13200, {{305.3, 1406.0}, {48.7, 14.3}}, identifier: 'activity-training-volume-row-stairStepper', label: '421 kcal'
-                                          Image, 0x10ba13340, {{368.0, 1398.7}, {5.3, 9.3}}, identifier: 'activity-training-volume-row-stairStepper', label: 'Forward'
-                                      Other, 0x10ba13480, {{0.0, 0.0}, {402.0, 874.0}}
-                                        Other, 0x10ba135c0, {{0.0, 0.0}, {402.0, 156.0}}
-                                        Other, 0x10ba13700, {{0.0, 741.0}, {402.0, 133.0}}
-                                      Other, 0x10ba13840, {{0.0, 0.0}, {402.0, 874.0}}
-                                        Other, 0x10ba13980, {{0.0, 0.0}, {402.0, 156.0}}
-                                        Other, 0x10ba13ac0, {{0.0, 741.0}, {402.0, 133.0}}
-                                      Other, 0x10ba13c00, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 3 pages', value: 48%
-                                        Other, 0x10ba13d40, {{396.0, 309.7}, {3.0, 272.3}}
-                                      Other, 0x10ba13e80, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 3 pages', value: 48%
-                                        Other, 0x10a3ec000, {{396.0, 309.7}, {3.0, 272.3}}
-                            Toolbar, 0x10a3ec140, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
-                              Other, 0x10a3ec280, {{0.0, 0.0}, {402.0, 874.0}}
-                Other, 0x10a3ec3c0, {{0.0, 0.0}, {402.0, 874.0}}
-                  Other, 0x10a3ec500, {{0.0, 791.0}, {402.0, 83.0}}
-                    Other, 0x10a3ec640, {{0.0, 0.0}, {402.0, 874.0}}
-                      TabBar, 0x10a3ec780, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
-                        Other, 0x10a3ec8c0, {{21.0, 791.0}, {360.0, 62.0}}
-                          Other, 0x10a3eca00, {{21.0, 791.0}, {95.0, 54.0}}
-                          Other, 0x10a3ecb40, {{21.0, 791.0}, {360.0, 62.0}}
-                            Button, 0x10a3ecc80, {{25.0, 795.0}, {95.0, 54.0}}, label: 'Today'
-                              Image, 0x10a3ecdc0, {{60.0, 798.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
-                            Button, 0x10a3ecf00, {{110.7, 795.0}, {95.0, 54.0}}, label: 'Activity', Selected
-                              Image, 0x10a3ed040, {{146.7, 799.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
-                            Button, 0x10a3ed180, {{196.3, 795.0}, {95.0, 54.0}}, label: 'Wellness'
-                              Image, 0x10a3ed2c0, {{229.7, 802.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
-                            Button, 0x10a3ed400, {{282.0, 795.0}, {95.0, 54.0}}, label: 'Life'
-                              Image, 0x10a3ed540, {{313.7, 801.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
-                          Other, 0x10a3ed680, {{21.0, 791.0}, {360.0, 62.0}}
-                          Other, 0x10a3ed7c0, {{110.7, 795.0}, {95.0, 54.0}}
-                            Other, 0x10a3ed900, {{110.7, 795.0}, {95.0, 54.0}}
-                              Other, 0x10a3eda40, {{110.7, 795.0}, {95.0, 54.0}}
-                              Other, 0x10a3edb80, {{110.7, 795.0}, {95.0, 54.0}}
-                                Other, 0x10a3edcc0, {{110.7, 795.0}, {95.0, 54.0}}
-                                  Other, 0x10a3ede00, {{110.7, 795.0}, {95.0, 54.0}}
-                                    Other, 0x10a3edf40, {{110.7, 795.0}, {95.0, 54.0}}
-                                  Other, 0x10a3ee080, {{110.7, 795.0}, {95.0, 54.0}}
-                                Other, 0x10a3ee1c0, {{110.7, 795.0}, {95.0, 54.0}}
-                    Other, 0x10a3ee300, {{0.0, 791.0}, {402.0, 83.0}}
-                      Other, 0x10a3ee440, {{0.0, 791.0}, {402.0, 83.0}}
-                        Other, 0x10a3ee580, {{0.0, 791.0}, {402.0, 83.0}}
-                          Other, 0x10a3ee6c0, {{0.0, 791.0}, {402.0, 83.0}}
-                            Other, 0x10a3ee800, {{0.0, 791.0}, {402.0, 83.0}}
-                              Other, 0x10a3ee940, {{0.0, 791.0}, {402.0, 83.0}}
-              Other, 0x10a3eea80, {{0.0, 62.0}, {402.0, 778.0}}
-              Other, 0x10a3eebc0, {{201.0, 451.0}, {0.0, 0.0}}
-      Other, 0x10a3eed00, {{0.0, 0.0}, {402.0, 874.0}}
-        Other, 0x10a3eee40, {{-402.0, -874.0}, {1206.0, 2622.0}}
-        Other, 0x10a3eef80, {{0.0, 62.0}, {402.0, 812.0}}
-          Other, 0x10a3ef0c0, {{0.0, 62.0}, {402.0, 812.0}}
-            Other, 0x10a3ef200, {{0.0, 62.0}, {402.0, 812.0}}
-              Other, 0x10a3ef340, {{0.0, 62.0}, {402.0, 812.0}}
-                Other, 0x10a3ef480, {{0.0, 62.0}, {402.0, 812.0}}
-                  NavigationBar, 0x10a3ef5c0, {{0.0, 78.0}, {402.0, 54.0}}, identifier: 'Training Volume'
-                    Other, 0x10a3ef700, {{20.0, 82.0}, {68.3, 36.0}}
-                      Other, 0x10a3ef840, {{20.0, 82.0}, {68.3, 36.0}}
-                        Button, 0x10a3ef980, {{20.0, 82.0}, {68.3, 36.0}}, identifier: 'hero-share-close', label: 'Close'
-                    StaticText, 0x10a3efac0, {{137.0, 89.7}, {127.7, 20.7}}, label: 'Training Volume'
-                  Other, 0x10a3efc00, {{0.0, 62.0}, {402.0, 812.0}}
-                    Other, 0x10a3efd40, {{0.0, 62.0}, {402.0, 812.0}}
-                      Other, 0x10a3efe80, {{0.0, 62.0}, {402.0, 812.0}}
-                        Other, 0x10daa0000, {{0.0, 62.0}, {402.0, 812.0}}
-                          ScrollView, 0x10daa0140, {{0.0, 62.0}, {402.0, 812.0}}, identifier: 'hero-share-preview'
-                            Other, 0x10daa0280, {{0.0, 62.0}, {402.0, 812.0}}
-                              Other, 0x10daa03c0, {{0.0, 62.0}, {402.0, 110.0}}
-                            Other, 0x10daa0500, {{0.0, 62.0}, {402.0, 812.0}}
-                            Other, 0x10daa0640, {{0.0, 132.0}, {402.0, 807.3}}
-                              Button, 0x10daa0780, {{29.0, 148.0}, {344.0, 430.0}}, identifier: 'hero-share-image', label: 'Training Volume', value: Training Volume, D...
-                              SegmentedControl, 0x10daa08c0, {{16.0, 594.0}, {370.0, 31.0}}, identifier: 'period-share-layout'
-                                Button, 0x10daa0a00, {{16.0, 594.0}, {185.0, 32.0}}, label: 'Complete history', Selected
-                                Button, 0x10daa0b40, {{201.0, 594.0}, {185.0, 32.0}}, label: 'Chart focus'
-                              SegmentedControl, 0x10daa0c80, {{16.0, 637.0}, {370.0, 31.0}}, identifier: 'hero-share-format'
-                                Button, 0x10daa0dc0, {{16.0, 637.0}, {185.0, 32.0}}, label: 'Feed 4:5', Selected
-                                Button, 0x10daa0f00, {{201.0, 637.0}, {185.0, 32.0}}, label: 'Story 9:16'
-                              Button, 0x10daa1040, {{16.0, 680.0}, {370.0, 34.3}}, identifier: 'hero-share-theme', label: 'Theme, Theme, Desert Warm'
-                                StaticText, 0x10daa1180, {{257.3, 687.0}, {100.0, 20.3}}, label: 'Desert Warm'
-                              SegmentedControl, 0x10daa12c0, {{16.0, 726.3}, {370.0, 31.0}}, identifier: 'hero-share-appearance'
-                                Button, 0x10daa1400, {{16.0, 726.3}, {185.0, 32.0}}, label: 'Light appearance', Selected
-                                Button, 0x10daa1540, {{201.0, 726.3}, {185.0, 32.0}}, label: 'Dark appearance'
-                              Switch, 0x10daa1680, {{16.0, 769.3}, {370.0, 28.0}}, identifier: 'hero-share-qr', label: 'Show app QR code', value: 1
-                                StaticText, 0x10daa17c0, {{16.0, 773.2}, {145.3, 20.3}}, label: 'Show app QR code'
-                                Switch, 0x10daa1900, {{325.0, 769.3}, {63.0, 28.0}}, value: 1
-                              Button, 0x10daa1a40, {{16.0, 813.3}, {370.0, 58.0}}, identifier: 'hero-share-send', label: 'Share Image'
-                                StaticText, 0x10daa1b80, {{16.0, 813.3}, {370.0, 58.0}}, label: 'Share Image'
-                                Image, 0x10daa1cc0, {{142.0, 832.3}, {15.0, 20.0}}, identifier: 'square.and.arrow.up', label: 'Share'
-                              Button, 0x10daa1e00, {{125.7, 891.3}, {150.7, 20.3}}, identifier: 'hero-share-copy-link', label: 'Copy App Store link'
-                            Other, 0x10daa1f40, {{369.0, 132.0}, {30.0, 680.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
-                              Other, 0x10daa2080, {{396.0, 431.7}, {3.0, 377.3}}
-                            Other, 0x10daa21c0, {{369.0, 132.0}, {30.0, 680.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
-                              Other, 0x10daa2300, {{396.0, 431.7}, {3.0, 377.3}}
-                  Toolbar, 0x10daa2440, {{0.0, 62.0}, {402.0, 812.0}}, identifier: 'Toolbar', label: 'Toolbar'
-                    Other, 0x10daa2580, {{0.0, 62.0}, {402.0, 812.0}}
+ →Application, 0x106a79a40, pid: 37717, label: 'Dune'
+    Window (Main), 0x106a79b80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106a79cc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106a79e00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106a79f40, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x106a7a080, {{-402.0, -874.0}, {1206.0, 2622.0}}
+          Other, 0x106a7a1c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x106a7a300, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x106a7a440, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x106a7a580, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x106a7a6c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x106a7a800, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x106a7a940, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x106a7aa80, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x106a7abc0, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x106a7ad00, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Training Volume'
+                              Button, 0x106a7ae40, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+                              StaticText, 0x106a7af80, {{137.0, 73.7}, {127.7, 20.7}}, label: 'Training Volume'
+                            Other, 0x106a7b0c0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x106a7b200, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x106a7b340, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x106a7b480, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Image, 0x106a7b5c0, {{-35.3, 0.0}, {472.7, 874.0}}
+                                    ScrollView, 0x106a7b700, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'activity-training-volume-detail-screen'
+                                      Other, 0x106a7b840, {{0.0, -513.0}, {402.0, 1949.3}}
+                                        SegmentedControl, 0x106a7b980, {{16.0, -497.0}, {370.0, 31.0}}, identifier: 'activity-training-volume-period-picker', value: 1W
+                                          Button, 0x106a7bac0, {{16.0, -497.0}, {92.5, 32.0}}, label: '1W', Selected
+                                          Button, 0x106a7bc00, {{108.5, -497.0}, {92.5, 32.0}}, label: '1M'
+                                          Button, 0x106a7bd40, {{201.0, -497.0}, {92.5, 32.0}}, label: '3M'
+                                          Button, 0x106a7be80, {{293.5, -497.0}, {92.5, 32.0}}, label: '6M'
+                                        Other, 0x106a748c0, {{16.0, -446.0}, {370.0, 229.7}}, identifier: 'activity-training-volume-overview'
+                                          Other, 0x106a74000, {{28.0, -434.0}, {96.0, 96.0}}, identifier: 'activity-training-volume-current-active-days', label: '1W, Active Days', value: 5
+                                            StaticText, 0x106a76d00, {{69.8, -405.7}, {12.3, 24.0}}, label: '5'
+                                            StaticText, 0x106a76f80, {{69.2, -379.7}, {13.7, 13.3}}, label: '/ 5'
+                                          StaticText, 0x106a76e40, {{136.0, -429.0}, {18.0, 14.3}}, label: '1W'
+                                          Image, 0x10329f480, {{139.3, -406.3}, {17.3, 15.7}}, identifier: 'calendar', label: 'Calendar'
+                                          StaticText, 0x10329ebc0, {{168.0, -410.7}, {107.7, 24.0}}, label: 'Active Days'
+                                          StaticText, 0x10329f0c0, {{136.0, -382.7}, {131.0, 22.3}}, identifier: 'activity-training-volume-weekly-goal-reference', label: 'Weekly goal: 5 days'
+                                          Image, 0x10329ef80, {{137.3, -353.7}, {8.0, 8.0}}, identifier: 'arrow.up.right', label: 'Up-Right Diagonal Arrow'
+                                          StaticText, 0x10329e800, {{148.7, -356.3}, {32.3, 13.3}}, label: '150%'
+                                          Image, 0x10329f840, {{36.0, -316.3}, {16.3, 16.3}}, identifier: 'timer', label: 'Timer'
+                                          StaticText, 0x10329f5c0, {{64.0, -317.2}, {58.7, 18.0}}, label: 'Duration'
+                                          StaticText, 0x10329ed00, {{284.0, -317.2}, {33.0, 18.0}}, label: '6.2h'
+                                          Image, 0x106019680, {{326.3, -310.7}, {8.0, 8.0}}, identifier: 'arrow.up.right', label: 'Up-Right Diagonal Arrow'
+                                          StaticText, 0x106019540, {{337.7, -313.2}, {32.3, 13.3}}, label: '117%'
+                                          Image, 0x106018f00, {{37.3, -285.3}, {13.7, 17.3}}, identifier: 'flame.fill', label: 'Flame'
+                                          StaticText, 0x106a7c000, {{64.0, -285.7}, {55.7, 18.0}}, label: 'Calories'
+                                          StaticText, 0x106a7c140, {{241.0, -285.7}, {76.0, 18.0}}, label: '3,070 kcal'
+                                          Image, 0x106a7c280, {{326.3, -279.0}, {8.0, 8.0}}, identifier: 'arrow.up.right', label: 'Up-Right Diagonal Arrow'
+                                          StaticText, 0x106a7c3c0, {{337.7, -281.7}, {32.3, 13.3}}, label: '172%'
+                                          Image, 0x106a7c500, {{34.3, -253.3}, {19.3, 19.7}}, identifier: 'figure.strengthtraining.traditional', label: 'Figure Doing Traditional Strength Training'
+                                          StaticText, 0x106a7c640, {{64.0, -252.5}, {61.0, 18.0}}, label: 'Sessions'
+                                          StaticText, 0x106a7c780, {{307.3, -252.5}, {9.7, 18.0}}, label: '7'
+                                          Image, 0x106a7c8c0, {{326.3, -246.0}, {8.0, 8.0}}, identifier: 'arrow.up.right', label: 'Up-Right Diagonal Arrow'
+                                          StaticText, 0x106a7ca00, {{337.7, -248.5}, {32.3, 13.3}}, label: '250%'
+                                        Other, 0x106a7cb40, {{16.0, -196.3}, {370.0, 209.7}}, identifier: 'activity-training-volume-previous-comparison'
+                                          Other, 0x106a7cc80, {{16.0, -196.3}, {370.0, 209.7}}
+                                          StaticText, 0x106a7cdc0, {{32.0, -180.3}, {79.3, 24.0}}, label: 'Previous'
+                                          StaticText, 0x106a7cf00, {{32.0, -144.3}, {160.3, 14.3}}, identifier: 'activity-training-volume-previous-period', label: 'Dec 11, 2026 – Dec 17, 2026'
+                                          Image, 0x106a7d040, {{36.0, -116.3}, {16.3, 15.0}}, identifier: 'calendar', label: 'Calendar'
+                                          StaticText, 0x106a7d180, {{64.0, -118.0}, {80.3, 18.0}}, label: 'Active Days'
+                                          StaticText, 0x106a7d2c0, {{360.3, -118.0}, {9.7, 18.0}}, identifier: 'activity-training-volume-previous-value-active-days', label: '2'
+                                          Image, 0x106a7d400, {{36.0, -86.7}, {16.3, 16.3}}, identifier: 'timer', label: 'Timer'
+                                          StaticText, 0x106a7d540, {{64.0, -87.5}, {58.7, 18.0}}, label: 'Duration'
+                                          StaticText, 0x106a7d680, {{337.0, -87.5}, {33.0, 18.0}}, identifier: 'activity-training-volume-previous-value-duration', label: '2.9h'
+                                          Image, 0x106a7d7c0, {{37.3, -55.7}, {13.7, 17.3}}, identifier: 'flame.fill', label: 'Flame'
+                                          StaticText, 0x106a7d900, {{64.0, -56.0}, {55.7, 18.0}}, label: 'Calories'
+                                          StaticText, 0x106a7da40, {{294.0, -56.0}, {76.0, 18.0}}, identifier: 'activity-training-volume-previous-value-calories', label: '1,128 kcal'
+                                          Image, 0x106a7db80, {{34.3, -23.7}, {19.3, 19.7}}, identifier: 'figure.strengthtraining.traditional', label: 'Figure Doing Traditional Strength Training'
+                                          StaticText, 0x106a7dcc0, {{64.0, -22.8}, {61.0, 18.0}}, label: 'Sessions'
+                                          StaticText, 0x106a7de00, {{360.3, -22.8}, {9.7, 18.0}}, identifier: 'activity-training-volume-previous-value-sessions', label: '2'
+                                        Other, 0x106a7df40, {{-137.0, -86.7}, {676.0, 541.0}}
+                                          Other, 0x106a7e080, {{145.0, 84.3}, {55.0, 50.1}}, value: 36
+                                          Other, 0x106a7e1c0, {{202.0, 84.3}, {99.0, 142.2}}, value: 120
+                                          Other, 0x106a7e300, {{102.4, 102.6}, {63.6, 71.2}}, value: 48
+                                          Other, 0x106a7e440, {{101.0, 169.4}, {74.6, 105.8}}, value: 78
+                                          Other, 0x106a7e580, {{161.1, 211.1}, {129.7, 73.3}}, value: 92
+                                        StaticText, 0x106a7e6c0, {{28.0, 51.8}, {57.7, 18.0}}, label: 'By Type'
+                                        SegmentedControl, 0x106a7e800, {{154.0, 45.3}, {220.0, 31.0}}
+                                          Button, 0x106a7e940, {{154.0, 45.3}, {73.3, 32.0}}, label: 'Time', Selected
+                                          Button, 0x106a7ea80, {{227.3, 45.3}, {73.3, 32.0}}, label: 'Cal'
+                                          Button, 0x106a7ebc0, {{300.7, 45.3}, {73.3, 32.0}}, label: 'Sessions'
+                                        StaticText, 0x106a7ed00, {{179.7, 164.7}, {42.7, 24.0}}, label: '6.2h'
+                                        StaticText, 0x106a7ee40, {{191.5, 190.7}, {19.0, 13.3}}, label: 'min'
+                                        Other, 0x106a7ef80, {{28.0, 84.3}, {346.0, 200.0}}
+                                        Other, 0x106a7f0c0, {{40.0, 292.3}, {334.0, 51.0}}
+                                          StaticText, 0x106a7f200, {{40.0, 292.3}, {47.7, 14.3}}, label: 'strength'
+                                          StaticText, 0x106a7f340, {{171.0, 292.3}, {26.0, 14.3}}, label: '2.0h'
+                                          StaticText, 0x106a7f480, {{217.0, 292.3}, {42.0, 14.3}}, label: 'Cycling'
+                                          StaticText, 0x106a7f5c0, {{348.0, 292.3}, {26.0, 14.3}}, label: '1.5h'
+                                          StaticText, 0x106a7f700, {{40.0, 310.7}, {49.0, 14.3}}, label: 'Strength'
+                                          StaticText, 0x106a7f840, {{171.0, 310.7}, {26.0, 14.3}}, label: '1.3h'
+                                          StaticText, 0x106a7f980, {{217.0, 310.7}, {46.3, 14.3}}, label: 'Running'
+                                          StaticText, 0x106a7fac0, {{348.3, 310.7}, {25.7, 14.3}}, label: '48m'
+                                          StaticText, 0x106a7fc00, {{40.0, 329.0}, {74.7, 14.3}}, label: 'Stair Stepper'
+                                          StaticText, 0x106a7fd40, {{171.3, 329.0}, {25.7, 14.3}}, label: '36m'
+                                        StaticText, 0x106a7fe80, {{28.0, 387.3}, {101.0, 18.0}}, label: 'Daily Duration'
+                                        StaticText, 0x107a54000, {{28.0, 407.3}, {86.3, 13.3}}, label: 'Dec 18 – Dec 24'
+                                        Other, 0x107a54140, {{28.0, 420.7}, {1.0, 1.0}}, identifier: 'training-volume-daily-volume-visible-range', label: 'Dec 18 – Dec 24'
+                                        Other, 0x107a54280, {{28.0, 429.7}, {346.0, 160.0}}, identifier: 'training-volume-chart-daily-volume', label: 'Daily Duration', value: Dec 18 – Dec 24
+                                        Other, 0x107a543c0, {{28.0, 429.7}, {346.0, 160.0}}, identifier: 'training-volume-chart-daily-volume-selection-probe', label: 'none'
+                                        Other, 0x107a54500, {{28.0, 429.7}, {346.0, 160.0}}
+                                        ScrollView, 0x107a54640, {{46.0, 429.7}, {328.0, 142.0}}
+                                          Other, 0x107a54780, {{-282.0, 429.7}, {656.0, 142.0}}
+                                            Other, 0x107a548c0, {{-368.0, 379.7}, {828.0, 242.0}}
+                                              Other, 0x107a54a00, {{-188.3, 429.7}, {93.7, 142.0}}, label: 'Dec 13, 2026 at 12 AM to Dec 15, 2026 at 12 AM', value: 128
+                                              Other, 0x107a54b40, {{-94.6, 429.7}, {93.7, 142.0}}, label: 'Dec 15, 2026 at 12 AM to Dec 17, 2026 at 12 AM', value: 44
+                                              Other, 0x107a54c80, {{-0.9, 429.7}, {93.7, 142.0}}, label: 'Dec 17, 2026 at 12 AM to Dec 19, 2026 at 12 AM', value: 36
+                                              Other, 0x107a54dc0, {{92.9, 429.7}, {93.7, 142.0}}, label: 'Dec 19, 2026 at 12 AM to Dec 21, 2026 at 12 AM', value: 92
+                                              Other, 0x107a54f00, {{186.6, 429.7}, {93.7, 142.0}}, label: 'Dec 21, 2026 at 12 AM to Dec 23, 2026 at 12 AM', value: 78 to 50, 2 values
+                                              Other, 0x107a55040, {{280.3, 429.7}, {93.7, 142.0}}, label: 'Dec 23, 2026 at 12 AM to Dec 25, 2026 at 12 AM', value: 48 to 30, decrease...
+                                        StaticText, 0x107a55180, {{38.0, 597.7}, {44.3, 13.3}}, label: 'strength'
+                                        StaticText, 0x107a552c0, {{104.3, 597.7}, {39.0, 13.3}}, label: 'Cycling'
+                                        StaticText, 0x107a55400, {{165.3, 597.7}, {45.7, 13.3}}, label: 'Strength'
+                                        StaticText, 0x107a55540, {{233.0, 597.7}, {43.0, 13.3}}, label: 'Running'
+                                        StaticText, 0x107a55680, {{298.0, 597.7}, {69.3, 13.3}}, label: 'Stair Stepper'
+                                        Button, 0x107a557c0, {{326.0, 624.0}, {48.0, 44.0}}, identifier: 'period-share-button', label: 'Share Image'
+                                        StaticText, 0x107a55900, {{29.3, 713.3}, {118.3, 18.0}}, label: 'Training Load'
+                                        StaticText, 0x107a55a40, {{28.0, 733.3}, {86.3, 13.3}}, label: 'Dec 18 – Dec 24'
+                                        Other, 0x107a55b80, {{28.0, 746.7}, {1.0, 1.0}}, identifier: 'training-volume-chart-visible-range', label: 'Dec 18 – Dec 24'
+                                        Other, 0x107a55cc0, {{28.0, 755.6}, {53.3, 57.0}}, identifier: 'training-load-selected-day'
+                                          StaticText, 0x107a55e00, {{28.0, 755.6}, {40.7, 14.3}}, label: 'Dec 24'
+                                          StaticText, 0x107a55f40, {{28.0, 772.0}, {53.3, 40.7}}, identifier: 'training-load-selected-value', label: '0.0'
+                                        Other, 0x107a56080, {{28.0, 820.7}, {346.0, 140.0}}, identifier: 'training-volume-chart-training-load', label: 'Training Load Chart', value: Dec 18 – Dec 24
+                                        Other, 0x107a561c0, {{28.0, 820.7}, {346.0, 140.0}}, identifier: 'training-volume-chart-training-load-selection-probe', label: 'none'
+                                        Other, 0x107a56300, {{28.0, 820.7}, {346.0, 140.0}}
+                                        ScrollView, 0x107a56440, {{45.0, 820.7}, {329.0, 122.0}}
+                                          Other, 0x107a56580, {{-284.0, 820.7}, {658.0, 122.0}}
+                                            Other, 0x107a566c0, {{-370.0, 770.7}, {830.0, 222.0}}
+                                              Other, 0x107a56800, {{-284.0, 820.7}, {94.0, 122.0}}, label: 'Dec 11, 2026 at 12 AM to Dec 13, 2026 at 12 AM', value: 0 to 0, 2 values
+                                              Other, 0x107a56940, {{-190.0, 820.7}, {94.0, 122.0}}, label: 'Dec 13, 2026 at 12 AM to Dec 15, 2026 at 12 AM', value: 16.9 to 0, 2 values
+                                              Other, 0x107a56a80, {{-96.0, 820.7}, {94.0, 122.0}}, label: 'Dec 15, 2026 at 12 AM to Dec 17, 2026 at 12 AM', value: 0 to 5.1, 2 values
+                                              Other, 0x107a56bc0, {{-2.0, 820.7}, {94.0, 122.0}}, label: 'Dec 17, 2026 at 12 AM to Dec 19, 2026 at 12 AM', value: Load 0 to 5.2, 2 v...
+                                              Other, 0x107a56d00, {{92.0, 820.7}, {94.0, 122.0}}, label: 'Dec 19, 2026 at 12 AM to Dec 21, 2026 at 12 AM', value: Load 0 to 11.8, 2 ...
+                                              Other, 0x107a56e40, {{186.0, 820.7}, {94.0, 122.0}}, label: 'Dec 21, 2026 at 12 AM to Dec 23, 2026 at 12 AM', value: Load 0 to 10.4, 2 ...
+                                              Other, 0x107a56f80, {{280.0, 820.7}, {94.0, 122.0}}, label: 'Dec 23, 2026 at 12 AM to Dec 25, 2026 at 12 AM', value: Load 6.7 to 0, 2 v...
+                                        StaticText, 0x107a570c0, {{28.0, 968.6}, {139.0, 14.3}}, identifier: 'training-volume-chart-week-summary', label: 'Last 7 days 34.1 (↑55%)'
+                                        StaticText, 0x107a57200, {{38.0, 991.0}, {21.0, 13.3}}, label: 'Low'
+                                        StaticText, 0x107a57340, {{81.0, 991.0}, {50.3, 13.3}}, label: 'Moderate'
+                                        StaticText, 0x107a57480, {{153.3, 991.0}, {24.3, 13.3}}, label: 'High'
+                                        StaticText, 0x107a575c0, {{199.7, 991.0}, {51.3, 13.3}}, label: 'Very High'
+                                        Button, 0x107a57700, {{326.0, 1017.3}, {48.0, 44.0}}, identifier: 'period-share-button', label: 'Share Image'
+                                        StaticText, 0x107a57840, {{28.0, 1105.3}, {121.3, 18.0}}, identifier: 'activity-training-volume-type-list', label: 'By Exercise Type'
+                                        Button, 0x107a57980, {{28.0, 1135.3}, {345.3, 34.3}}, identifier: 'activity-training-volume-type-list', label: 'strength, 3 sessions, 2.0h, 750 kcal'
+                                          StaticText, 0x107a57ac0, {{68.0, 1135.3}, {59.7, 18.0}}, identifier: 'activity-training-volume-row-manual-strength', label: 'strength'
+                                          StaticText, 0x107a57c00, {{321.7, 1135.3}, {32.3, 18.0}}, identifier: 'activity-training-volume-row-manual-strength', label: '2.0h'
+                                          Image, 0x107a57d40, {{33.0, 1149.3}, {18.0, 6.3}}, identifier: 'activity-training-volume-row-manual-strength', label: 'barbell'
+                                          StaticText, 0x107a57e80, {{68.0, 1155.3}, {60.0, 14.3}}, identifier: 'activity-training-volume-row-manual-strength', label: '3 sessions'
+                                          StaticText, 0x109864000, {{305.3, 1155.3}, {48.7, 14.3}}, identifier: 'activity-training-volume-row-manual-strength', label: '750 kcal'
+                                          Image, 0x109864140, {{368.0, 1148.0}, {5.3, 9.3}}, identifier: 'activity-training-volume-row-manual-strength', label: 'Forward'
+                                        Button, 0x109864280, {{28.0, 1194.0}, {345.3, 34.3}}, identifier: 'activity-training-volume-type-list', label: 'Cycling, 1 sessions, 1.5h, 801 kcal'
+                                          StaticText, 0x1098643c0, {{68.0, 1194.0}, {52.3, 18.0}}, identifier: 'activity-training-volume-row-cycling', label: 'Cycling'
+                                          StaticText, 0x109864500, {{321.7, 1194.0}, {32.3, 18.0}}, identifier: 'activity-training-volume-row-cycling', label: '1.5h'
+                                          Image, 0x109864640, {{33.0, 1204.3}, {18.0, 13.7}}, identifier: 'activity-training-volume-row-cycling', label: 'Figure Outdoor Cycling'
+                                          StaticText, 0x109864780, {{68.0, 1214.0}, {58.0, 14.3}}, identifier: 'activity-training-volume-row-cycling', label: '1 sessions'
+                                          StaticText, 0x1098648c0, {{305.3, 1214.0}, {48.7, 14.3}}, identifier: 'activity-training-volume-row-cycling', label: '801 kcal'
+                                          Image, 0x109864a00, {{368.0, 1206.7}, {5.3, 9.3}}, identifier: 'activity-training-volume-row-cycling', label: 'Forward'
+                                        Button, 0x109864b40, {{28.0, 1252.7}, {345.3, 34.3}}, identifier: 'activity-training-volume-type-list', label: 'Strength, 1 sessions, 1.3h, 486 kcal'
+                                          StaticText, 0x109864c80, {{68.0, 1252.7}, {61.3, 18.0}}, identifier: 'activity-training-volume-row-traditionalStrengthTraining', label: 'Strength'
+                                          StaticText, 0x109864dc0, {{321.7, 1252.7}, {32.3, 18.0}}, identifier: 'activity-training-volume-row-traditionalStrengthTraining', label: '1.3h'
+                                          Image, 0x109864f00, {{35.3, 1263.0}, {13.3, 13.7}}, identifier: 'activity-training-volume-row-traditionalStrengthTraining', label: 'Figure Doing Traditional Strength Training'
+                                          StaticText, 0x109865040, {{68.0, 1272.7}, {58.0, 14.3}}, identifier: 'activity-training-volume-row-traditionalStrengthTraining', label: '1 sessions'
+                                          StaticText, 0x109865180, {{305.3, 1272.7}, {48.7, 14.3}}, identifier: 'activity-training-volume-row-traditionalStrengthTraining', label: '486 kcal'
+                                          Image, 0x1098652c0, {{368.0, 1265.3}, {5.3, 9.3}}, identifier: 'activity-training-volume-row-traditionalStrengthTraining', label: 'Forward'
+                                        Button, 0x109865400, {{28.0, 1311.3}, {345.3, 34.3}}, identifier: 'activity-training-volume-type-list', label: 'Running, Badge unlocked, 1 sessions, 48m, 612 kcal'
+                                          StaticText, 0x109865540, {{68.0, 1311.3}, {57.7, 18.0}}, identifier: 'activity-training-volume-row-running', label: 'Running'
+                                          StaticText, 0x109865680, {{321.7, 1311.3}, {32.3, 18.0}}, identifier: 'activity-training-volume-row-running', label: '48m'
+                                          Image, 0x1098657c0, {{36.7, 1321.7}, {10.7, 13.7}}, identifier: 'activity-training-volume-row-running', label: 'Running'
+                                          Image, 0x109865900, {{131.0, 1314.0}, {10.7, 12.7}}, identifier: 'activity-training-volume-row-running', label: 'Badge unlocked'
+                                          StaticText, 0x109865a40, {{68.0, 1331.3}, {58.0, 14.3}}, identifier: 'activity-training-volume-row-running', label: '1 sessions'
+                                          StaticText, 0x109865b80, {{305.3, 1331.3}, {48.7, 14.3}}, identifier: 'activity-training-volume-row-running', label: '612 kcal'
+                                          Image, 0x109865cc0, {{368.0, 1324.0}, {5.3, 9.3}}, identifier: 'activity-training-volume-row-running', label: 'Forward'
+                                        Button, 0x109865e00, {{28.0, 1370.0}, {345.3, 34.3}}, identifier: 'activity-training-volume-type-list', label: 'Stair Stepper, 1 sessions, 36m, 421 kcal'
+                                          StaticText, 0x109865f40, {{68.0, 1370.0}, {92.7, 18.0}}, identifier: 'activity-training-volume-row-stairStepper', label: 'Stair Stepper'
+                                          StaticText, 0x109866080, {{321.7, 1370.0}, {32.3, 18.0}}, identifier: 'activity-training-volume-row-stairStepper', label: '36m'
+                                          Image, 0x1098661c0, {{37.0, 1380.3}, {10.0, 13.7}}, identifier: 'activity-training-volume-row-stairStepper', label: 'Figure On Stairs'
+                                          StaticText, 0x109866300, {{68.0, 1390.0}, {58.0, 14.3}}, identifier: 'activity-training-volume-row-stairStepper', label: '1 sessions'
+                                          StaticText, 0x109866440, {{305.3, 1390.0}, {48.7, 14.3}}, identifier: 'activity-training-volume-row-stairStepper', label: '421 kcal'
+                                          Image, 0x109866580, {{368.0, 1382.7}, {5.3, 9.3}}, identifier: 'activity-training-volume-row-stairStepper', label: 'Forward'
+                                      Other, 0x1098666c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x109866800, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x109866940, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x109866a80, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x109866bc0, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x109866d00, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x109866e40, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 3 pages', value: 49%
+                                        Other, 0x109866f80, {{396.0, 314.7}, {3.0, 272.3}}
+                                      Other, 0x1098670c0, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 3 pages', value: 49%
+                                        Other, 0x109867200, {{396.0, 314.7}, {3.0, 272.3}}
+                            Toolbar, 0x109867340, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x109867480, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1098675c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x109867700, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x109867840, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x109867980, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x109867ac0, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x109867c00, {{21.0, 791.0}, {95.0, 54.0}}
+                          Other, 0x109867d40, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x109867e80, {{25.0, 795.0}, {95.0, 54.0}}, label: 'Today'
+                              Image, 0x109868000, {{60.0, 798.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                            Button, 0x109868140, {{110.7, 795.0}, {95.0, 54.0}}, label: 'Activity', Selected
+                              Image, 0x109868280, {{146.7, 799.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                            Button, 0x1098683c0, {{196.3, 795.0}, {95.0, 54.0}}, label: 'Wellness'
+                              Image, 0x109868500, {{229.7, 802.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                            Button, 0x109868640, {{282.0, 795.0}, {95.0, 54.0}}, label: 'Life'
+                              Image, 0x109868780, {{313.7, 801.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                          Other, 0x1098688c0, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x109868a00, {{110.7, 795.0}, {95.0, 54.0}}
+                            Other, 0x109868b40, {{110.7, 795.0}, {95.0, 54.0}}
+                              Other, 0x109868c80, {{110.7, 795.0}, {95.0, 54.0}}
+                              Other, 0x109868dc0, {{110.7, 795.0}, {95.0, 54.0}}
+                                Other, 0x109868f00, {{110.7, 795.0}, {95.0, 54.0}}
+                                  Other, 0x109869040, {{110.7, 795.0}, {95.0, 54.0}}
+                                    Other, 0x109869180, {{110.7, 795.0}, {95.0, 54.0}}
+                                  Other, 0x1098692c0, {{110.7, 795.0}, {95.0, 54.0}}
+                                Other, 0x109869400, {{110.7, 795.0}, {95.0, 54.0}}
+                    Other, 0x109869540, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x109869680, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x1098697c0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x109869900, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x109869a40, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x109869b80, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x109869cc0, {{0.0, 62.0}, {402.0, 778.0}}
+              Other, 0x109869e00, {{201.0, 451.0}, {0.0, 0.0}}
+      Other, 0x109869f40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10986a080, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x10986a1c0, {{0.0, 62.0}, {402.0, 812.0}}
+          Other, 0x10986a300, {{0.0, 62.0}, {402.0, 812.0}}
+            Other, 0x10986a440, {{0.0, 62.0}, {402.0, 812.0}}
+              Other, 0x10986a580, {{0.0, 62.0}, {402.0, 812.0}}
+                Other, 0x10986a6c0, {{0.0, 62.0}, {402.0, 812.0}}
+                  NavigationBar, 0x10986a800, {{0.0, 78.0}, {402.0, 54.0}}, identifier: 'Training Volume'
+                    Other, 0x10986a940, {{20.0, 82.0}, {68.3, 36.0}}
+                      Other, 0x10986aa80, {{20.0, 82.0}, {68.3, 36.0}}
+                        Button, 0x10986abc0, {{20.0, 82.0}, {68.3, 36.0}}, identifier: 'hero-share-close', label: 'Close'
+                    StaticText, 0x10986ad00, {{137.0, 89.7}, {127.7, 20.7}}, label: 'Training Volume'
+                  Other, 0x10986ae40, {{0.0, 62.0}, {402.0, 812.0}}
+                    Other, 0x10986af80, {{0.0, 62.0}, {402.0, 812.0}}
+                      Other, 0x10986b0c0, {{0.0, 62.0}, {402.0, 812.0}}
+                        Other, 0x10986b200, {{0.0, 62.0}, {402.0, 812.0}}
+                          ScrollView, 0x10986b340, {{0.0, 62.0}, {402.0, 812.0}}, identifier: 'hero-share-preview'
+                            Other, 0x10986b480, {{0.0, 62.0}, {402.0, 812.0}}
+                              Other, 0x10986b5c0, {{0.0, 62.0}, {402.0, 110.0}}
+                            Other, 0x10986b700, {{0.0, 62.0}, {402.0, 812.0}}
+                            Other, 0x10986b840, {{0.0, 132.0}, {402.0, 807.3}}
+                              Button, 0x10986b980, {{29.0, 148.0}, {344.0, 430.0}}, identifier: 'hero-share-image', label: 'Training Volume', value: Training Volume, D...
+                              SegmentedControl, 0x10986bac0, {{16.0, 594.0}, {370.0, 31.0}}, identifier: 'period-share-layout'
+                                Button, 0x10986bc00, {{16.0, 594.0}, {185.0, 32.0}}, label: 'Complete history', Selected
+                                Button, 0x10986bd40, {{201.0, 594.0}, {185.0, 32.0}}, label: 'Chart focus'
+                              SegmentedControl, 0x10986be80, {{16.0, 637.0}, {370.0, 31.0}}, identifier: 'hero-share-format'
+                                Button, 0x1063f4000, {{16.0, 637.0}, {185.0, 32.0}}, label: 'Feed 4:5', Selected
+                                Button, 0x1063f4140, {{201.0, 637.0}, {185.0, 32.0}}, label: 'Story 9:16'
+                              Button, 0x1063f4280, {{16.0, 680.0}, {370.0, 34.3}}, identifier: 'hero-share-theme', label: 'Theme, Theme, Desert Warm'
+                                StaticText, 0x1063f43c0, {{257.3, 687.0}, {100.0, 20.3}}, label: 'Desert Warm'
+                              SegmentedControl, 0x1063f4500, {{16.0, 726.3}, {370.0, 31.0}}, identifier: 'hero-share-appearance'
+                                Button, 0x1063f4640, {{16.0, 726.3}, {185.0, 32.0}}, label: 'Light appearance', Selected
+                                Button, 0x1063f4780, {{201.0, 726.3}, {185.0, 32.0}}, label: 'Dark appearance'
+                              Switch, 0x1063f48c0, {{16.0, 769.3}, {370.0, 28.0}}, identifier: 'hero-share-qr', label: 'Show app QR code', value: 1
+                                StaticText, 0x1063f4a00, {{16.0, 773.2}, {145.3, 20.3}}, label: 'Show app QR code'
+                                Switch, 0x1063f4b40, {{325.0, 769.3}, {63.0, 28.0}}, value: 1
+                              Button, 0x1063f4c80, {{16.0, 813.3}, {370.0, 58.0}}, identifier: 'hero-share-send', label: 'Share Image'
+                                StaticText, 0x1063f4dc0, {{16.0, 813.3}, {370.0, 58.0}}, label: 'Share Image'
+                                Image, 0x1063f4f00, {{142.0, 832.3}, {15.0, 20.0}}, identifier: 'square.and.arrow.up', label: 'Share'
+                              Button, 0x1063f5040, {{125.7, 891.3}, {150.7, 20.3}}, identifier: 'hero-share-copy-link', label: 'Copy App Store link'
+                            Other, 0x1063f5180, {{369.0, 132.0}, {30.0, 680.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x1063f52c0, {{396.0, 431.7}, {3.0, 377.3}}
+                            Other, 0x1063f5400, {{369.0, 132.0}, {30.0, 680.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x1063f5540, {{396.0, 431.7}, {3.0, 377.3}}
+                  Toolbar, 0x1063f5680, {{0.0, 62.0}, {402.0, 812.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x1063f57c0, {{0.0, 62.0}, {402.0, 812.0}}
 Path to element:
- →Application, 0x10daa6800, pid: 30392, label: 'Dune'
+ →Application, 0x106a79a40, pid: 37717, label: 'Dune'
 Query chain:
  →Find: Target Application 'com.raftel.dailve'
   Output: {
-    Application, 0x10daa26c0, pid: 30392, label: 'Dune'
+    Application, 0x1063f5900, pid: 37717, label: 'Dune'
   }

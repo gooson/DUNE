@@ -1,7 +1,7 @@
 ---
 topic: Period history image sharing
 date: 2026-12-24
-status: approved
+status: completed
 confidence: medium
 related_solutions: [2026-12-18-unified-share-cards, 2026-12-21-share-poster-visual-redesign, 2026-12-15-hero-share-images]
 related_brainstorms: [2026-12-15-social-share-cards]
@@ -47,3 +47,7 @@ A reusable value model and shared poster/preview are preferred to screenshots or
 - `PeriodHistoryShareUITests` production metric/detail entry, date/period selection, default A, toggle B, format, theme, appearance, available source/QR, preview enlargement and system sheet cancellation; separate selectors for distinct surfaces. Use `DUNE_REQUIRE_OWNED_SIMULATOR=1` on standard runners. iPhone and regular/compact iPad/Duo where supported, one execution at a time. Use native test attachments for design map.
 - `scripts/plan-ui-tests.py --base origin/main` is classification evidence. Verify actual scope/selector results instead of full fallback. `swift scripts/format-xcstrings.swift --check --check-manual` before and after build.
 - Review all data and chart transformations. Capture new affected UI and record unresolved evidence before Ship.
+
+## Verification outcome
+
+Final targeted iOS unit tests: 84 passed in six suites. Native UI: 20 distinct iPhone paths, two iPad paths, and one representative path on each Duo pose passed. See [actual captures and test provenance](../design/phone-design-map/actual/period-history-share-2026-12-24/index.html) and the [solution record](../solutions/architecture/2026-12-24-period-history-sharing.md).

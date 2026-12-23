@@ -3,6 +3,234 @@
   "captures": [
     {
       "screen": "S09",
+      "label": "T06 걸음 수 이전 주 · 기록 전체 A",
+      "file": "duo-folded/steps-week-complete.png",
+      "source_revision": "0135007fcfd12dd8c9b3c019d55909268cb2fe6a",
+      "test": "PeriodHistoryShareUITests/testStepsWeekHistoricalLayouts()",
+      "capture": "DUNE_VISUAL_AUDIT_READY period-share-steps-week-complete [DUNEUITests/PeriodHistoryShareUITests.swift:25] DEADLINE=1798051467.649646",
+      "device": "iPhone Duo (folded, iOS 27.3)",
+      "device_id": "3596A5CD-A176-4F11-AAD4-76A51AEBE6C6",
+      "size": [
+        1398,
+        2034
+      ],
+      "sha256": "12f7ed4e72710084d18f2116fd6f88c250e6fea01086fb68883d279408a3a9bb",
+      "language": "en-US",
+      "fixture": "synthetic",
+      "accessibility": "duo-folded/steps-week-complete.txt",
+      "active_display": {
+        "before": {
+          "active": "LCD",
+          "display_id": 1,
+          "native_size": [
+            1398,
+            2034
+          ],
+          "orientation": "rot0"
+        },
+        "after": {
+          "active": "LCD",
+          "display_id": 1,
+          "native_size": [
+            1398,
+            2034
+          ],
+          "orientation": "rot0"
+        }
+      }
+    },
+    {
+      "screen": "T06",
+      "label": "T06 걸음 수 이전 주 · 상세 진입 화면",
+      "file": "duo-folded/steps-week-history.png",
+      "source_revision": "0135007fcfd12dd8c9b3c019d55909268cb2fe6a",
+      "test": "PeriodHistoryShareUITests/testStepsWeekHistoricalLayouts()",
+      "capture": "DUNE_VISUAL_AUDIT_READY period-share-steps-week-history [DUNEUITests/PeriodHistoryShareUITests.swift:25] DEADLINE=1798051452.6581101",
+      "device": "iPhone Duo (folded, iOS 27.3)",
+      "device_id": "3596A5CD-A176-4F11-AAD4-76A51AEBE6C6",
+      "size": [
+        1398,
+        2034
+      ],
+      "sha256": "4ead72c2368a5400d3d4944e6f025317046def61793950764bbfae11aa03ef57",
+      "language": "en-US",
+      "fixture": "synthetic",
+      "accessibility": "duo-folded/steps-week-history.txt",
+      "active_display": {
+        "before": {
+          "active": "LCD",
+          "display_id": 1,
+          "native_size": [
+            1398,
+            2034
+          ],
+          "orientation": "rot0"
+        },
+        "after": {
+          "active": "LCD",
+          "display_id": 1,
+          "native_size": [
+            1398,
+            2034
+          ],
+          "orientation": "rot0"
+        }
+      }
+    },
+    {
+      "screen": "S09",
+      "label": "T06 걸음 수 이전 주 · 그래프 중심 B",
+      "file": "duo-folded/steps-week-chart.png",
+      "source_revision": "0135007fcfd12dd8c9b3c019d55909268cb2fe6a",
+      "test": "PeriodHistoryShareUITests/testStepsWeekHistoricalLayouts()",
+      "capture": "DUNE_VISUAL_AUDIT_READY period-share-steps-week-chart [DUNEUITests/PeriodHistoryShareUITests.swift:25] DEADLINE=1798051476.9359741",
+      "device": "iPhone Duo (folded, iOS 27.3)",
+      "device_id": "3596A5CD-A176-4F11-AAD4-76A51AEBE6C6",
+      "size": [
+        1398,
+        2034
+      ],
+      "sha256": "c55d26fb87002a4fcc2466546ee3c2120519fc867af2b5c14d8a9333fd97d42d",
+      "language": "en-US",
+      "fixture": "synthetic",
+      "accessibility": "duo-folded/steps-week-chart.txt",
+      "active_display": {
+        "before": {
+          "active": "LCD",
+          "display_id": 1,
+          "native_size": [
+            1398,
+            2034
+          ],
+          "orientation": "rot0"
+        },
+        "after": {
+          "active": "LCD",
+          "display_id": 1,
+          "native_size": [
+            1398,
+            2034
+          ],
+          "orientation": "rot0"
+        }
+      }
+    },
+    {
+      "screen": "S09",
+      "label": "T06 걸음 수 이전 주 · 기록 전체 A",
+      "file": "duo-unfolded/steps-week-complete.png",
+      "source_revision": "0135007fcfd12dd8c9b3c019d55909268cb2fe6a",
+      "test": "PeriodHistoryShareUITests/testStepsWeekHistoricalLayouts()",
+      "capture": "DUNE_VISUAL_AUDIT_READY period-share-steps-week-complete [DUNEUITests/PeriodHistoryShareUITests.swift:25] DEADLINE=1798051543.3080091",
+      "device": "iPhone Duo (unfolded, iOS 27.3)",
+      "device_id": "3596A5CD-A176-4F11-AAD4-76A51AEBE6C6",
+      "size": [
+        2853,
+        2007
+      ],
+      "sha256": "934b3bb8ea5f50252e97b03c25dc6ec69dd2dc5dcd2d057b6ebbc38aa01cf6a5",
+      "language": "en-US",
+      "fixture": "synthetic",
+      "accessibility": "duo-unfolded/steps-week-complete.txt",
+      "active_display": {
+        "before": {
+          "active": "LCD-1",
+          "display_id": 3,
+          "native_size": [
+            2007,
+            2853
+          ],
+          "orientation": "rot90"
+        },
+        "after": {
+          "active": "LCD-1",
+          "display_id": 3,
+          "native_size": [
+            2007,
+            2853
+          ],
+          "orientation": "rot90"
+        }
+      }
+    },
+    {
+      "screen": "T06",
+      "label": "T06 걸음 수 이전 주 · 상세 진입 화면",
+      "file": "duo-unfolded/steps-week-history.png",
+      "source_revision": "0135007fcfd12dd8c9b3c019d55909268cb2fe6a",
+      "test": "PeriodHistoryShareUITests/testStepsWeekHistoricalLayouts()",
+      "capture": "DUNE_VISUAL_AUDIT_READY period-share-steps-week-history [DUNEUITests/PeriodHistoryShareUITests.swift:25] DEADLINE=1798051528.150827",
+      "device": "iPhone Duo (unfolded, iOS 27.3)",
+      "device_id": "3596A5CD-A176-4F11-AAD4-76A51AEBE6C6",
+      "size": [
+        2853,
+        2007
+      ],
+      "sha256": "dd244aca42545e105c53d7ccfd84c1c28c3d637aa18dc9ff40eef4864f5bdc68",
+      "language": "en-US",
+      "fixture": "synthetic",
+      "accessibility": "duo-unfolded/steps-week-history.txt",
+      "active_display": {
+        "before": {
+          "active": "LCD-1",
+          "display_id": 3,
+          "native_size": [
+            2007,
+            2853
+          ],
+          "orientation": "rot90"
+        },
+        "after": {
+          "active": "LCD-1",
+          "display_id": 3,
+          "native_size": [
+            2007,
+            2853
+          ],
+          "orientation": "rot90"
+        }
+      }
+    },
+    {
+      "screen": "S09",
+      "label": "T06 걸음 수 이전 주 · 그래프 중심 B",
+      "file": "duo-unfolded/steps-week-chart.png",
+      "source_revision": "0135007fcfd12dd8c9b3c019d55909268cb2fe6a",
+      "test": "PeriodHistoryShareUITests/testStepsWeekHistoricalLayouts()",
+      "capture": "DUNE_VISUAL_AUDIT_READY period-share-steps-week-chart [DUNEUITests/PeriodHistoryShareUITests.swift:25] DEADLINE=1798051552.893838",
+      "device": "iPhone Duo (unfolded, iOS 27.3)",
+      "device_id": "3596A5CD-A176-4F11-AAD4-76A51AEBE6C6",
+      "size": [
+        2853,
+        2007
+      ],
+      "sha256": "be4b9bf755d98681d3ea7d6588fc87fb90220273beaeb3d2e12ba49083551154",
+      "language": "en-US",
+      "fixture": "synthetic",
+      "accessibility": "duo-unfolded/steps-week-chart.txt",
+      "active_display": {
+        "before": {
+          "active": "LCD-1",
+          "display_id": 3,
+          "native_size": [
+            2007,
+            2853
+          ],
+          "orientation": "rot90"
+        },
+        "after": {
+          "active": "LCD-1",
+          "display_id": 3,
+          "native_size": [
+            2007,
+            2853
+          ],
+          "orientation": "rot90"
+        }
+      }
+    },
+    {
+      "screen": "S09",
       "label": "T06 걸음 수 · 확대한 미리보기",
       "file": "ipad/steps-enlarged.png",
       "source_revision": "fcaa4fff544a6e8d3504e3ae30c3ecbef11ed9d4",
@@ -651,6 +879,42 @@
     },
     {
       "screen": "S09",
+      "label": "A07 종목 상세 · 기록 전체 A",
+      "file": "iphone/strength-complete.png",
+      "source_revision": "75d1f42de109d636701954e22adcffc53f769e9f",
+      "test": "PeriodHistoryShareUITests/testExerciseTypeSharesSelectedDuration()",
+      "capture": "screen-0-1206x2622-period-share-strength-complete_0_0172CFB8-92F1-4CDD-A70A-EBD88211643C.png",
+      "device": "iPhone 18 Pro (iOS-27-3, iPhone-18-Pro)-wt-DUNE-4c7d-bc228cf92f50",
+      "device_id": "E8195D91-E06F-4E40-880D-43C17A12650D",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "96b68883293d138e47dd61b4ce16fdbb3764508f4f6d664d2c4f3a006b0c3dad",
+      "language": "en-US",
+      "fixture": "synthetic",
+      "accessibility": "iphone/strength-complete.txt"
+    },
+    {
+      "screen": "S09",
+      "label": "A07 종목 상세 · 그래프 중심 B",
+      "file": "iphone/strength-chart.png",
+      "source_revision": "75d1f42de109d636701954e22adcffc53f769e9f",
+      "test": "PeriodHistoryShareUITests/testExerciseTypeSharesSelectedDuration()",
+      "capture": "screen-0-1206x2622-period-share-strength-chart_0_65FE22EA-72A2-46E6-9D03-18C1D9F44C14.png",
+      "device": "iPhone 18 Pro (iOS-27-3, iPhone-18-Pro)-wt-DUNE-4c7d-bc228cf92f50",
+      "device_id": "E8195D91-E06F-4E40-880D-43C17A12650D",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "28f26d9013142620f89513ce535762eec897e9ce0f19976336c539ff60cb30fc",
+      "language": "en-US",
+      "fixture": "synthetic",
+      "accessibility": "iphone/strength-chart.txt"
+    },
+    {
+      "screen": "S09",
       "label": "시스템 공유 시트",
       "file": "iphone/system-sheet.png",
       "source_revision": "aa1420b870251ac371122e62c6dd2d4b1f465fe7",
@@ -671,16 +935,16 @@
       "screen": "S09",
       "label": "A06 훈련 부하 · 기록 전체 A",
       "file": "iphone/training-load-complete.png",
-      "source_revision": "65e5a30f2ce97ce59e28a6190b5b2074750ab02a",
+      "source_revision": "75d1f42de109d636701954e22adcffc53f769e9f",
       "test": "PeriodHistoryShareUITests/testTrainingLoadSharesSelectedPeriod()",
-      "capture": "screen-0-1206x2622-period-share-training-load-complete_0_F80561D8-95F0-444D-B4DE-CF2A1284266A.png",
+      "capture": "screen-0-1206x2622-period-share-training-load-complete_0_B44AC3CC-4029-4FAF-AB31-B4C309D738B6.png",
       "device": "iPhone 18 Pro (iOS-27-3, iPhone-18-Pro)-wt-DUNE-4c7d-bc228cf92f50",
       "device_id": "E8195D91-E06F-4E40-880D-43C17A12650D",
       "size": [
         1206,
         2622
       ],
-      "sha256": "aa14f971ef24425ec2d9a24790e6528b48db7c0d50ad2d75f9f719e13aca75df",
+      "sha256": "1d543acd23f2fd7a96c723c54f54f3c958ce0cc9410a255e832e3ec302acc021",
       "language": "en-US",
       "fixture": "synthetic",
       "accessibility": "iphone/training-load-complete.txt"
@@ -689,16 +953,16 @@
       "screen": "S09",
       "label": "A06 훈련 부하 · 그래프 중심 B",
       "file": "iphone/training-load-chart.png",
-      "source_revision": "65e5a30f2ce97ce59e28a6190b5b2074750ab02a",
+      "source_revision": "75d1f42de109d636701954e22adcffc53f769e9f",
       "test": "PeriodHistoryShareUITests/testTrainingLoadSharesSelectedPeriod()",
-      "capture": "screen-0-1206x2622-period-share-training-load-chart_0_A29AC8C7-0354-47F5-9B10-AD2FEFFF7802.png",
+      "capture": "screen-0-1206x2622-period-share-training-load-chart_0_1C20D883-931C-4D91-96EF-895B82EFA8C2.png",
       "device": "iPhone 18 Pro (iOS-27-3, iPhone-18-Pro)-wt-DUNE-4c7d-bc228cf92f50",
       "device_id": "E8195D91-E06F-4E40-880D-43C17A12650D",
       "size": [
         1206,
         2622
       ],
-      "sha256": "ccc1917cbf97c6229bfd8fb668ac1910012b179fd5824f4f1c020475300b4faa",
+      "sha256": "aca05e4c6f19eef5cb9df9cf8bc281cd3088918a3ec23167cfac3fb0d4d7c45b",
       "language": "en-US",
       "fixture": "synthetic",
       "accessibility": "iphone/training-load-chart.txt"
@@ -707,16 +971,16 @@
       "screen": "S09",
       "label": "A02 운동 준비도 · 기록 전체 A",
       "file": "iphone/training-readiness-complete.png",
-      "source_revision": "aa1420b870251ac371122e62c6dd2d4b1f465fe7",
+      "source_revision": "75d1f42de109d636701954e22adcffc53f769e9f",
       "test": "PeriodHistoryShareUITests/testTrainingReadinessSharesVisiblePeriod()",
-      "capture": "screen-0-1206x2622-period-share-training-readiness-complete_0_685D3AC6-FEFF-4B92-9604-494522EAA9E4.png",
+      "capture": "screen-0-1206x2622-period-share-training-readiness-complete_0_B0ACF0F0-EC55-44B2-BAE2-31B57D773D6E.png",
       "device": "iPhone 18 Pro (iOS-27-3, iPhone-18-Pro)-wt-DUNE-4c7d-bc228cf92f50",
       "device_id": "E8195D91-E06F-4E40-880D-43C17A12650D",
       "size": [
         1206,
         2622
       ],
-      "sha256": "2044433c511428eec7ebbf1e964c957cabbc05d920126f3c221c6b2cee74fb2f",
+      "sha256": "ce269ed92a6422893cd94f3aee420ec9fdfed317182a2efa0b79484b8f4870b9",
       "language": "en-US",
       "fixture": "synthetic",
       "accessibility": "iphone/training-readiness-complete.txt"
@@ -725,16 +989,16 @@
       "screen": "S09",
       "label": "A02 운동 준비도 · 그래프 중심 B",
       "file": "iphone/training-readiness-chart.png",
-      "source_revision": "aa1420b870251ac371122e62c6dd2d4b1f465fe7",
+      "source_revision": "75d1f42de109d636701954e22adcffc53f769e9f",
       "test": "PeriodHistoryShareUITests/testTrainingReadinessSharesVisiblePeriod()",
-      "capture": "screen-0-1206x2622-period-share-training-readiness-chart_0_74178F82-5416-45CD-94DA-C4DACF9F8459.png",
+      "capture": "screen-0-1206x2622-period-share-training-readiness-chart_0_AB0B593B-21D5-4C98-B565-E405A8F11250.png",
       "device": "iPhone 18 Pro (iOS-27-3, iPhone-18-Pro)-wt-DUNE-4c7d-bc228cf92f50",
       "device_id": "E8195D91-E06F-4E40-880D-43C17A12650D",
       "size": [
         1206,
         2622
       ],
-      "sha256": "74225c5904132a8fee7880773dddba66c3769f1ba149a0dabb33290d9876431e",
+      "sha256": "4c17081f747b1f14f2d75f20926acdb5622f7ff5e3a05f010404af73a39a0f68",
       "language": "en-US",
       "fixture": "synthetic",
       "accessibility": "iphone/training-readiness-chart.txt"
@@ -743,16 +1007,16 @@
       "screen": "S09",
       "label": "A06 운동량 · 기록 전체 A",
       "file": "iphone/training-volume-complete.png",
-      "source_revision": "65e5a30f2ce97ce59e28a6190b5b2074750ab02a",
+      "source_revision": "0135007fcfd12dd8c9b3c019d55909268cb2fe6a",
       "test": "PeriodHistoryShareUITests/testTrainingVolumeSharesStackedDuration()",
-      "capture": "screen-0-1206x2622-period-share-training-volume-complete_0_6A797F68-EFFB-4793-940B-E98F298FF3E6.png",
+      "capture": "screen-0-1206x2622-period-share-training-volume-complete_0_99956CB0-3BA2-4C55-952B-F2B9CF34353F.png",
       "device": "iPhone 18 Pro (iOS-27-3, iPhone-18-Pro)-wt-DUNE-4c7d-bc228cf92f50",
       "device_id": "E8195D91-E06F-4E40-880D-43C17A12650D",
       "size": [
         1206,
         2622
       ],
-      "sha256": "af95fcca25117da9d8e93381a4351600c4f13ee5936fc6dbe95c23d12ce926cc",
+      "sha256": "bce5c0a5d929e5f1e7bedc542ab7383f7f74b89d5abbc35bbf1006c012044ed1",
       "language": "en-US",
       "fixture": "synthetic",
       "accessibility": "iphone/training-volume-complete.txt"
@@ -761,16 +1025,16 @@
       "screen": "S09",
       "label": "A06 운동량 · 그래프 중심 B",
       "file": "iphone/training-volume-chart.png",
-      "source_revision": "65e5a30f2ce97ce59e28a6190b5b2074750ab02a",
+      "source_revision": "0135007fcfd12dd8c9b3c019d55909268cb2fe6a",
       "test": "PeriodHistoryShareUITests/testTrainingVolumeSharesStackedDuration()",
-      "capture": "screen-0-1206x2622-period-share-training-volume-chart_0_0891DD93-ECE8-4B18-8D9C-097577F9CD02.png",
+      "capture": "screen-0-1206x2622-period-share-training-volume-chart_0_AD4D2948-3E5E-40D2-A4EA-7C3A5EC553CD.png",
       "device": "iPhone 18 Pro (iOS-27-3, iPhone-18-Pro)-wt-DUNE-4c7d-bc228cf92f50",
       "device_id": "E8195D91-E06F-4E40-880D-43C17A12650D",
       "size": [
         1206,
         2622
       ],
-      "sha256": "03313d25c858f1e48505db40c10105d9e0fb4341b030a18559c389afa1756a38",
+      "sha256": "d9698c13a2e8836c9036abce64420097cac5cadf82d704be2d00351880b846bb",
       "language": "en-US",
       "fixture": "synthetic",
       "accessibility": "iphone/training-volume-chart.txt"
@@ -815,16 +1079,16 @@
       "screen": "S09",
       "label": "H02 웰니스 · 기록 전체 A",
       "file": "iphone/wellness-complete.png",
-      "source_revision": "aa1420b870251ac371122e62c6dd2d4b1f465fe7",
+      "source_revision": "75d1f42de109d636701954e22adcffc53f769e9f",
       "test": "PeriodHistoryShareUITests/testWellnessScoreSharesVisiblePeriod()",
-      "capture": "screen-0-1206x2622-period-share-wellness-complete_0_93E0A8A8-7575-4C6E-94BB-A7FFC350A71A.png",
+      "capture": "screen-0-1206x2622-period-share-wellness-complete_0_BF930D3E-CE5A-4C21-B85C-EC587ECACC0E.png",
       "device": "iPhone 18 Pro (iOS-27-3, iPhone-18-Pro)-wt-DUNE-4c7d-bc228cf92f50",
       "device_id": "E8195D91-E06F-4E40-880D-43C17A12650D",
       "size": [
         1206,
         2622
       ],
-      "sha256": "08979940cf5df734f148940d038b7b77bf315fa051d2cd0deb8ffeeb593e3413",
+      "sha256": "f61b63e30e28bbb1a783d18bb6eab62a1045f2db986b3a8438f159912d0fd6c6",
       "language": "en-US",
       "fixture": "synthetic",
       "accessibility": "iphone/wellness-complete.txt"
@@ -833,16 +1097,16 @@
       "screen": "S09",
       "label": "H02 웰니스 · 그래프 중심 B",
       "file": "iphone/wellness-chart.png",
-      "source_revision": "aa1420b870251ac371122e62c6dd2d4b1f465fe7",
+      "source_revision": "75d1f42de109d636701954e22adcffc53f769e9f",
       "test": "PeriodHistoryShareUITests/testWellnessScoreSharesVisiblePeriod()",
-      "capture": "screen-0-1206x2622-period-share-wellness-chart_0_6B038505-65D7-47E7-B71B-4C9D1293AEF4.png",
+      "capture": "screen-0-1206x2622-period-share-wellness-chart_0_2598F54D-1311-4BB0-A16B-83582ED3850D.png",
       "device": "iPhone 18 Pro (iOS-27-3, iPhone-18-Pro)-wt-DUNE-4c7d-bc228cf92f50",
       "device_id": "E8195D91-E06F-4E40-880D-43C17A12650D",
       "size": [
         1206,
         2622
       ],
-      "sha256": "8beae3b75b0274b83384cb3c3f391c0cfff963d603b78a175e0ec6bec65780b3",
+      "sha256": "ecbbf5e887545dc1ff7bceb655721fea1a04b93dd8d54d5be9ef5c15311cca1b",
       "language": "en-US",
       "fixture": "synthetic",
       "accessibility": "iphone/wellness-chart.txt"

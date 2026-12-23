@@ -1,0 +1,161 @@
+{
+  "fixture": "synthetic",
+  "os": "27.3",
+  "unique_passing_paths": {
+    "iphone": [
+      "testBodyHistorySharesSelectedMetricAndSource",
+      "testCaffeineTrendSharesRecordedDays",
+      "testConditionDetailSharesVisiblePeriod",
+      "testCumulativeStressSharesVisiblePeriod",
+      "testExerciseTypeSharesSelectedDuration",
+      "testHRVMonthHistoricalLayouts",
+      "testHabitCompletionSharesMonthlyHistory",
+      "testMealGlucoseHistorySharesMeasurements",
+      "testMuscleVolumeSharesSelectedMuscle",
+      "testPersonalRecordTimelineSharesSelectedPeriod",
+      "testPreviewOptionsEnlargementAndSystemShare",
+      "testRPETrendSharesRecordedValues",
+      "testStepsWeekHistoricalLayouts",
+      "testTodayStepsCardSharesSelectedWeek",
+      "testTrainingLoadSharesSelectedPeriod",
+      "testTrainingReadinessSharesVisiblePeriod",
+      "testTrainingVolumeSharesStackedDuration",
+      "testWaterTrendSharesRecordedDays",
+      "testWeeklyStatsSharesSelectedMetric",
+      "testWellnessScoreSharesVisiblePeriod"
+    ],
+    "ipad": [
+      "testPreviewOptionsEnlargementAndSystemShare",
+      "testStepsWeekHistoricalLayouts"
+    ],
+    "duo-folded": [
+      "testStepsWeekHistoricalLayouts"
+    ],
+    "duo-unfolded": [
+      "testStepsWeekHistoricalLayouts"
+    ]
+  },
+  "runs": [
+    {
+      "device": "iphone",
+      "source_revision": "aa1420b870251ac371122e62c6dd2d4b1f465fe7",
+      "result_bundle": "Test-DUNEUITests-2026.12.24_02-56-31-+0900.xcresult",
+      "cases": {
+        "testBodyHistorySharesSelectedMetricAndSource": "passed",
+        "testCaffeineTrendSharesRecordedDays": "passed",
+        "testConditionDetailSharesVisiblePeriod": "passed",
+        "testCumulativeStressSharesVisiblePeriod": "passed",
+        "testHRVMonthHistoricalLayouts": "failed",
+        "testMealGlucoseHistorySharesMeasurements": "passed",
+        "testPersonalRecordTimelineSharesSelectedPeriod": "failed",
+        "testPreviewOptionsEnlargementAndSystemShare": "passed",
+        "testStepsWeekHistoricalLayouts": "passed",
+        "testTodayStepsCardSharesSelectedWeek": "passed",
+        "testTrainingReadinessSharesVisiblePeriod": "passed",
+        "testWaterTrendSharesRecordedDays": "passed",
+        "testWeeklyStatsSharesSelectedMetric": "failed",
+        "testWellnessScoreSharesVisiblePeriod": "passed"
+      },
+      "log": ".xcodebuild/period-share-ui-iphone-final.log"
+    },
+    {
+      "device": "iphone",
+      "source_revision": "fcaa4fff544a6e8d3504e3ae30c3ecbef11ed9d4",
+      "result_bundle": "Test-DUNEUITests-2026.12.24_03-14-37-+0900.xcresult",
+      "cases": {
+        "testHRVMonthHistoricalLayouts": "passed",
+        "testPersonalRecordTimelineSharesSelectedPeriod": "passed",
+        "testWeeklyStatsSharesSelectedMetric": "passed"
+      },
+      "log": ".xcodebuild/period-share-ui-iphone-recheck.log"
+    },
+    {
+      "device": "ipad",
+      "source_revision": "fcaa4fff544a6e8d3504e3ae30c3ecbef11ed9d4",
+      "result_bundle": "Test-DUNEUITests-2026.12.24_03-18-35-+0900.xcresult",
+      "cases": {
+        "testPreviewOptionsEnlargementAndSystemShare": "passed",
+        "testStepsWeekHistoricalLayouts": "passed"
+      },
+      "log": ".xcodebuild/period-share-ui-ipad.log"
+    },
+    {
+      "device": "iphone",
+      "source_revision": "65e5a30f2ce97ce59e28a6190b5b2074750ab02a",
+      "result_bundle": "Test-DUNEUITests-2026.12.24_03-22-00-+0900.xcresult",
+      "cases": {
+        "testExerciseTypeSharesSelectedDuration": "failed",
+        "testHabitCompletionSharesMonthlyHistory": "passed",
+        "testMuscleVolumeSharesSelectedMuscle": "passed",
+        "testRPETrendSharesRecordedValues": "passed",
+        "testTrainingLoadSharesSelectedPeriod": "passed",
+        "testTrainingVolumeSharesStackedDuration": "passed"
+      },
+      "log": ".xcodebuild/period-share-ui-iphone-remaining.log"
+    },
+    {
+      "device": "iphone",
+      "source_revision": "75d1f42de109d636701954e22adcffc53f769e9f",
+      "result_bundle": "Test-DUNEUITests-2026.12.24_03-31-39-+0900.xcresult",
+      "cases": {
+        "testExerciseTypeSharesSelectedDuration": "passed",
+        "testTrainingLoadSharesSelectedPeriod": "passed",
+        "testTrainingReadinessSharesVisiblePeriod": "passed",
+        "testWellnessScoreSharesVisiblePeriod": "passed"
+      },
+      "log": ".xcodebuild/period-share-ui-iphone-resolved.log"
+    },
+    {
+      "device": "duo-folded",
+      "source_revision": "0135007fcfd12dd8c9b3c019d55909268cb2fe6a",
+      "result_bundle": "Test-DUNEUITests-2026.12.24_03-42-43-+0900.xcresult",
+      "cases": {
+        "testStepsWeekHistoricalLayouts": "passed"
+      },
+      "log": ".xcodebuild/period-share-ui-duo-folded-host.log"
+    },
+    {
+      "device": "duo-unfolded",
+      "source_revision": "0135007fcfd12dd8c9b3c019d55909268cb2fe6a",
+      "result_bundle": "Test-DUNEUITests-2026.12.24_03-44-31-+0900.xcresult",
+      "cases": {
+        "testStepsWeekHistoricalLayouts": "passed"
+      },
+      "log": ".xcodebuild/period-share-ui-duo-unfolded-host.log"
+    },
+    {
+      "device": "iphone",
+      "source_revision": "0135007fcfd12dd8c9b3c019d55909268cb2fe6a",
+      "result_bundle": "Test-DUNEUITests-2026.12.24_03-45-57-+0900.xcresult",
+      "cases": {
+        "testTrainingVolumeSharesStackedDuration": "passed"
+      },
+      "log": ".xcodebuild/period-share-ui-iphone-stacked-final.log"
+    }
+  ],
+  "recoveries": [
+    "HRV previous-month fixture extended to accepted older records; pace and weekly chart date assertions matched actual selection. All three passed on retry.",
+    "Exercise-type trend card inherited the share button AX identifier; explicit containment and detail-scoped scroll fixed it. The route passed on retry.",
+    "Duo standard screenshot attempted inactive display. Owned execution was terminated after the failed capture stalled. DuoAudit host-native active-panel capture passed on both poses."
+  ],
+  "untested": [
+    "Physical iPhone, iPad, Duo",
+    "External app share extension after the system share sheet",
+    "Every metric × period × theme × locale permutation"
+  ],
+  "unit": {
+    "source_revision": "0135007fcfd12dd8c9b3c019d55909268cb2fe6a",
+    "log": ".xcodebuild/period-share-unit-final.log",
+    "result_bundle": ".xcodebuild/period-share-unit-final.xcresult",
+    "passed": 84,
+    "failed": 0,
+    "suites": [
+      "PeriodShareTests",
+      "HeroShareTests",
+      "MetricDetailViewModelTests",
+      "ScoreDetailHistoryRegressionTests",
+      "WeeklyStatsDetailViewModelTests",
+      "PersonalRecordsDetailViewModelTests"
+    ]
+  }
+}
