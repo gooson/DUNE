@@ -138,12 +138,12 @@ struct CompetitionScoreView: View {
     let model: CompetitionModel
     let event: CompetitionEvent
     @Environment(\.appTheme) private var theme
+    @State private var expandedStrengthRecords: Set<UUID> = []
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.lg) {
-                CompetitionScoreCard(event: event, scores: model.localScores, showLink: false, isRefreshing: model.isRefreshing)
-                    .accessibilityIdentifier("competition-score-summary")
+                scoreSummary
                 if let scores = model.localScores {
                     CompetitionPeriod(week: scores.week)
                     if event == .weeklyActivity {
@@ -196,6 +196,16 @@ struct CompetitionScoreView: View {
         .task { await CompetitionDisplay.onWeekChange { await model.refresh() } }
     }
 
+    @ViewBuilder private var scoreSummary: some View {
+        let card = CompetitionScoreCard(event: event, scores: model.localScores, showLink: false, isRefreshing: model.isRefreshing)
+        if event == .ironTotal {
+            card.accessibilityElement(children: .contain)
+                .accessibilityIdentifier("competition-score-summary")
+        } else {
+            card.accessibilityIdentifier("competition-score-summary")
+        }
+    }
+
     private func dayBreakdown(_ day: CompetitionDay) -> some View {
         HStack(spacing: DS.Spacing.sm) {
             Text(day.date, format: CompetitionDisplay.day.month().day().weekday(.abbreviated))
@@ -228,7 +238,36 @@ struct CompetitionScoreView: View {
                     .accessibilityHidden(true)
                     ForEach(Array(strength.contributions.enumerated()), id: \.element.id) { index, contribution in
                         if index > 0 { Divider() }
-                        DisclosureGroup {
+                        let expanded = expandedStrengthRecords.contains(contribution.id)
+                        Button {
+                            if expanded {
+                                expandedStrengthRecords.remove(contribution.id)
+                            } else {
+                                expandedStrengthRecords.insert(contribution.id)
+                            }
+                        } label: {
+                            HStack(alignment: .center, spacing: DS.Spacing.sm) {
+                                Circle().fill(strengthColor(index)).frame(width: 10, height: 10)
+                                    .accessibilityHidden(true)
+                                VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                                    Text(verbatim: contribution.exerciseName).font(.subheadline.weight(.semibold))
+                                    Text("\(contribution.date, format: CompetitionDisplay.day.month().day()) · \(contribution.sets.count) sets")
+                                        .font(.caption).foregroundStyle(.secondary)
+                                }
+                                Spacer(minLength: DS.Spacing.xs)
+                                Text(verbatim: weight(contribution.volumeKg)).font(.subheadline.bold().monospacedDigit())
+                                Image(systemName: expanded ? "chevron.down" : "chevron.right")
+                                    .font(.caption.weight(.semibold))
+                                    .accessibilityHidden(true)
+                            }
+                            .foregroundStyle(theme.accentColor)
+                            .frame(minHeight: 44)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityValue(expanded ? Text("Expanded") : Text("Collapsed"))
+                        .accessibilityIdentifier("competition-iron-contribution-\(index)")
+                        if expanded {
                             VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                                 ForEach(Array(contribution.sets.enumerated()), id: \.element.id) { setIndex, set in
                                     HStack {
@@ -242,20 +281,7 @@ struct CompetitionScoreView: View {
                                 }
                             }
                             .padding(.top, DS.Spacing.sm)
-                        } label: {
-                            HStack(alignment: .center, spacing: DS.Spacing.sm) {
-                                Circle().fill(strengthColor(index)).frame(width: 10, height: 10)
-                                    .accessibilityHidden(true)
-                                VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
-                                    Text(verbatim: contribution.exerciseName).font(.subheadline.weight(.semibold))
-                                    Text("\(contribution.date, format: CompetitionDisplay.day.month().day()) · \(contribution.sets.count) sets")
-                                        .font(.caption).foregroundStyle(.secondary)
-                                }
-                                Spacer(minLength: DS.Spacing.xs)
-                                Text(verbatim: weight(contribution.volumeKg)).font(.subheadline.bold().monospacedDigit())
-                            }
                         }
-                        .accessibilityIdentifier("competition-iron-contribution-\(index)")
                     }
                 }
             }
@@ -267,7 +293,7 @@ struct CompetitionScoreView: View {
     }
 
     private func strengthColor(_ index: Int) -> Color {
-        let colors = [theme.accentColor, DS.Color.activity, DS.Color.fitness, DS.Color.caution]
+        let colors = [theme.accentColor, DS.Color.steps, DS.Color.sleep, DS.Color.caution]
         return colors[index % colors.count]
     }
 }
