@@ -131,7 +131,22 @@ final class NotificationRoutingRegressionTests: SeededUITestBaseCase {
 
     private func tapNotification(title: String) {
         let rowTitle = app.staticTexts[title].firstMatch
-        XCTAssertTrue(rowTitle.waitForExistence(timeout: 8), "Notification row should be present: \(title)")
+        let inbox = app.collectionViews[AXID.notificationHubScreen].firstMatch
+        XCTAssertTrue(inbox.waitForExistence(timeout: 5))
+        for _ in 0..<8 where !rowTitle.exists || !rowTitle.isHittable {
+            if rowTitle.exists && rowTitle.frame.midY < inbox.frame.minY {
+                inbox.swipeDown()
+            } else {
+                inbox.swipeUp()
+            }
+        }
+        // Returning from a destination may restore a lower scroll position. A
+        // virtualized row above the viewport is not discoverable until scrolling back.
+        for _ in 0..<8 where !rowTitle.exists || !rowTitle.isHittable {
+            inbox.swipeDown()
+        }
+        XCTAssertTrue(rowTitle.waitForExistence(timeout: 8) && rowTitle.isHittable,
+                      "Notification row should be visible: \(title)")
         rowTitle.tap()
     }
 }

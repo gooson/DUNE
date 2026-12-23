@@ -487,7 +487,10 @@ struct NotificationHubView: View {
                 } label: {
                     InlineCard {
                         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                            HStack(alignment: .top, spacing: DS.Spacing.md) {
+                            let headerLayout = dynamicTypeSize.isAccessibilitySize
+                                ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.sm))
+                                : AnyLayout(HStackLayout(alignment: .top, spacing: DS.Spacing.md))
+                            headerLayout {
                                 Image(systemName: "sparkles")
                                     .font(.headline.weight(.semibold))
                                     .foregroundStyle(.tint)
@@ -495,20 +498,16 @@ struct NotificationHubView: View {
                                     .background(DS.Color.warmGlow.opacity(0.12), in: RoundedRectangle(cornerRadius: DS.Radius.md))
                                     .accessibilityHidden(true)
                                 VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                                    if let feature {
-                                        Text(feature.title)
-                                            .font(.headline.weight(.semibold))
-                                            .accessibilityIdentifier("notifications-news-title")
-                                    } else {
-                                        Text("What's New")
-                                            .font(.headline.weight(.semibold))
-                                            .accessibilityIdentifier("notifications-news-title")
-                                    }
+                                    Text(feature?.title ?? String(localized: "What's New"))
+                                        .font(.headline.weight(.semibold))
+                                        .fixedSize(horizontal: false, vertical: true)
+                                        .accessibilityIdentifier("notifications-news-title")
                                     Text(verbatim: release.release.version)
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                 }
-                                Spacer(minLength: 0)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .layoutPriority(1)
                                 if !dynamicTypeSize.isAccessibilitySize,
                                    let feature,
                                    let image = WhatsNewArtwork.thumbnail(for: feature)
@@ -577,15 +576,7 @@ struct NotificationHubView: View {
     private var inboxSection: some View {
         Section {
             ForEach(Array(visibleHealthItems.enumerated()), id: \.element.id) { index, item in
-                Button {
-                    handleTap(on: item)
-                } label: {
-                    notificationRow(for: item, index: index)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityElement(children: .contain)
-                .accessibilityIdentifier(notificationRowAccessibilityIdentifier(for: item))
+                notificationButton(for: item, index: index)
                 .swipeActions(edge: .leading, allowsFullSwipe: true) {
                     Button(item.isRead ? "Unread" : "Read") {
                         item.isRead ? inboxManager.markUnread(id: item.id) : inboxManager.markRead(id: item.id)
@@ -675,6 +666,23 @@ struct NotificationHubView: View {
             itemID: item.id, title: item.title, body: item.body,
             createdAt: item.createdAt, insightType: item.insightType
         )
+    }
+
+    @ViewBuilder
+    private func notificationButton(for item: NotificationInboxItem, index: Int) -> some View {
+        let button = Button {
+            handleTap(on: item)
+        } label: {
+            notificationRow(for: item, index: index)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(notificationRowAccessibilityIdentifier(for: item))
+        if NotificationPreviewContent.resolve(for: item) != nil {
+            button.accessibilityElement(children: .contain)
+        } else {
+            button
+        }
     }
 
     private func notificationRow(for item: NotificationInboxItem, index: Int) -> some View {

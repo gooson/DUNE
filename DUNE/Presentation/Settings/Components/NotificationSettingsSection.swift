@@ -103,6 +103,8 @@ struct NotificationSettingsSection: View {
             otherNotificationToggles
         } header: {
             Text("Other Alerts")
+        } footer: {
+            Text("Include recorded values and a summary image in notifications.")
         }
     }
 
@@ -115,13 +117,9 @@ struct NotificationSettingsSection: View {
         }
         .accessibilityIdentifier("settings-row-daily-digest")
         Toggle(isOn: $showsDailyDigestValues) {
-            VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
-                Label("Show Daily Digest Values", systemImage: "eye")
-                Text("Include recorded values and a summary image in notifications.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
+            Label("Show Daily Digest Values", systemImage: "eye")
         }
+        .accessibilityHint(Text("Include recorded values and a summary image in notifications."))
         .accessibilityIdentifier("settings-row-daily-digest-values")
         .disabled(!isDailyDigestEnabled)
     }

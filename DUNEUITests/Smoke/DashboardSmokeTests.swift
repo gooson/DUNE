@@ -210,8 +210,8 @@ final class DashboardSmokeTests: UITestBaseCase {
         addScreenshotAttachment(named: "Notifications release title maximum accessibility dark")
         XCTAssertTrue(revealHubElement(releaseIntro, in: list, whole: false, missingDirection: .towardBottom),
                       "The release intro should have an unobscured readable portion")
-        XCTAssertLessThan(releaseIntro.frame.minX, releaseTitle.frame.minX,
-                          "The release intro should use the full card width below its icon-leading header")
+        XCTAssertLessThanOrEqual(releaseIntro.frame.minX, releaseTitle.frame.minX + 1,
+                                 "The release intro should use the full card width below its headline")
         XCTAssertFalse(releaseIntro.label.isEmpty, "The release intro should retain catalog content")
         XCTAssertGreaterThan(releaseIntro.frame.height, 0)
         addScreenshotAttachment(named: "Notifications release row maximum accessibility dark")

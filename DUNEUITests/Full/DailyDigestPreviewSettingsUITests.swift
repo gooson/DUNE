@@ -63,8 +63,28 @@ final class DailyDigestPreviewSettingsUITests: UITestBaseCase {
         let control = app.switches[identifier].firstMatch
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(identifier))
         XCTAssertTrue(control.waitForExistence(timeout: 5) && control.isEnabled)
-        XCTAssertTrue(app.setSwitch(identifier, to: isOn), "The setting should respond to the switch tap")
-        XCTAssertEqual(control.value as? String, isOn ? "1" : "0")
+        let expectedValue = isOn ? "1" : "0"
+        XCTAssertNotEqual(control.value as? String, expectedValue)
+
+        // SwiftUI exposes both the full row and the trailing native switch in AX.
+        // The row center is the text label and does not activate the switch.
+        let nativeSwitch = control.switches.firstMatch
+        if nativeSwitch.exists && nativeSwitch.isHittable {
+            nativeSwitch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).auditTap()
+        } else {
+            // The Duo's inset form can expose only the full row accessibility element.
+            let viewport = app.windows.firstMatch.frame
+            let isDuo = (viewport.width == 466 && viewport.height == 678)
+                || (viewport.width > 900 && viewport.height < 700)
+            let inset: CGFloat = isDuo ? 118 : control.frame.width * 0.1
+            control.coordinate(withNormalizedOffset: CGVector(dx: 1 - inset / control.frame.width, dy: 0.5)).auditTap()
+        }
+        let changed = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value == %@", expectedValue), object: control
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [changed], timeout: 5), .completed,
+                       "The setting should respond to the native switch tap")
+        XCTAssertEqual(control.value as? String, expectedValue)
     }
 
     private func reopenOtherAlerts() {
