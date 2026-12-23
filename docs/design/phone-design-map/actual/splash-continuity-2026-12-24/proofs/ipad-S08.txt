@@ -1,0 +1,194 @@
+Attributes: Application, 0x106bcdb80, pid: 73483, label: 'Dune'
+Element subtree:
+ →Application, 0x106bcdb80, pid: 73483, label: 'Dune'
+    Window (Main), 0x106bcdcc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x106bcf0c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x106bce440, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x106bcf980, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x106bcf5c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x106bcda40, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x106bcebc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x106bcf480, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x106bcf200, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x106bce080, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x106bcde00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        Other, 0x106bcf700, {{0.0, 32.0}, {1032.0, 1344.0}}
+                          Other, 0x106bcd7c0, {{0.0, 32.0}, {1032.0, 1344.0}}
+                            Other, 0x106bce580, {{0.0, 32.0}, {1032.0, 1344.0}}
+                              Other, 0x106bce300, {{0.0, 32.0}, {1032.0, 1344.0}}
+                                Other, 0x106bcfd40, {{0.0, 32.0}, {1032.0, 1344.0}}
+                                  Other, 0x106bced00, {{0.0, 32.0}, {1032.0, 1344.0}}
+                                    Other, 0x106bcef80, {{0.0, 32.0}, {1032.0, 1344.0}}
+                                      Other, 0x106bcfac0, {{0.0, 32.0}, {1032.0, 1344.0}}
+                                        NavigationBar, 0x106bcca00, {{0.0, 42.0}, {1032.0, 54.0}}, identifier: 'App Icon'
+                                          Button, 0x106bcc500, {{10.0, 42.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+                                          StaticText, 0x106bce6c0, {{480.5, 53.5}, {70.5, 21.0}}, label: 'App Icon'
+                                        Other, 0x106bcf840, {{0.0, 32.0}, {1032.0, 1344.0}}
+                                          Other, 0x106bcf340, {{0.0, 32.0}, {1032.0, 1344.0}}
+                                            Other, 0x106bcee40, {{0.0, 32.0}, {1032.0, 1344.0}}
+                                              Other, 0x106bcea80, {{0.0, 32.0}, {1032.0, 1344.0}}
+                                                ScrollView, 0x106bcd540, {{0.0, 32.0}, {340.0, 1344.0}}, identifier: 'settings-hub-home'
+                                                  Other, 0x106bce940, {{0.0, 32.0}, {340.0, 1344.0}}
+                                                    Other, 0x106bce800, {{0.0, 32.0}, {340.0, 104.0}}
+                                                  Other, 0x106bcd400, {{0.0, 32.0}, {340.0, 1344.0}}
+                                                  Other, 0x106bcd2c0, {{0.0, 96.0}, {340.0, 800.0}}
+                                                    StaticText, 0x106bcd900, {{16.0, 107.8}, {96.5, 20.5}}, label: 'Appearance'
+                                                    Button, 0x106bcd040, {{280.0, 96.0}, {44.0, 44.0}}, identifier: 'settings-hub-search', label: 'Search Settings'
+                                                    Button, 0x106bccc80, {{16.0, 152.0}, {308.0, 176.5}}, identifier: 'settings-section-appearance', label: 'Change theme, current Desert Warm'
+                                                      Image, 0x106a975c0, {{16.0, 149.5}, {308.0, 123.0}}
+                                                      StaticText, 0x106a96e40, {{28.0, 278.0}, {82.0, 14.5}}, label: 'Current theme'
+                                                      StaticText, 0x106a96f80, {{28.0, 296.5}, {120.5, 24.0}}, label: 'Desert Warm'
+                                                      StaticText, 0x106a96d00, {{205.0, 292.0}, {85.5, 14.5}}, label: 'Change theme'
+                                                      Image, 0x106a97200, {{297.0, 294.0}, {6.5, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                                    Button, 0x106a97480, {{16.0, 340.5}, {308.0, 44.0}}, identifier: 'settings-row-app-icon', label: 'App Icon, Interleave'
+                                                      Image, 0x106a97700, {{16.0, 346.5}, {32.0, 32.0}}, label: 'AppIconPreview-interleave-desertWarm'
+                                                      StaticText, 0x106a97980, {{60.0, 352.2}, {70.5, 20.5}}, label: 'App Icon'
+                                                      StaticText, 0x106a970c0, {{223.5, 353.5}, {67.0, 18.0}}, label: 'Interleave'
+                                                      Image, 0x106a95040, {{317.0, 357.0}, {6.5, 11.0}}, identifier: 'chevron.forward', label: 'Forward'
+                                                    StaticText, 0x106a948c0, {{16.0, 396.5}, {87.0, 20.5}}, label: 'Tab Layout'
+                                                    Button, 0x10b074000, {{16.0, 425.0}, {308.0, 52.0}}, identifier: 'settings-tab-layout', label: 'Edit Tabs'
+                                                      StaticText, 0x10b074140, {{16.0, 425.0}, {308.0, 52.0}}, label: 'Edit Tabs'
+                                                      Image, 0x10b074280, {{18.0, 443.5}, {20.0, 15.5}}, identifier: 'rectangle.bottomthird.inset.filled', label: 'Rectangle With A Filled Bottom-Third Inset'
+                                                      Image, 0x10b0743c0, {{317.0, 445.5}, {6.5, 11.0}}, identifier: 'chevron.forward', label: 'Forward'
+                                                    Button, 0x10b074500, {{28.0, 501.5}, {284.0, 52.0}}, identifier: 'settings-hub-workout', label: 'Workout Settings, Rest time and exercise defaults'
+                                                      Image, 0x10b074640, {{29.5, 521.5}, {21.5, 12.0}}, identifier: 'dumbbell', label: 'Dumbbell Weight'
+                                                      StaticText, 0x10b074780, {{64.0, 509.0}, {138.0, 20.5}}, label: 'Workout Settings'
+                                                      StaticText, 0x10b0748c0, {{64.0, 531.5}, {176.5, 14.5}}, label: 'Rest time and exercise defaults'
+                                                      Image, 0x10b074a00, {{305.0, 522.0}, {6.5, 11.0}}, identifier: 'chevron.forward', label: 'Forward'
+                                                    Button, 0x10b074b40, {{28.0, 554.0}, {284.0, 52.0}}, identifier: 'settings-hub-alerts', label: 'Notifications & Briefing, Health alerts and bedtime reminders'
+                                                      Image, 0x10b074c80, {{32.0, 571.5}, {16.0, 17.5}}, identifier: 'bell', label: 'Notifications'
+                                                      StaticText, 0x10b074dc0, {{64.0, 561.5}, {184.0, 20.5}}, label: 'Notifications & Briefing'
+                                                      StaticText, 0x10b074f00, {{64.0, 584.0}, {206.0, 14.5}}, label: 'Health alerts and bedtime reminders'
+                                                      Image, 0x10b075040, {{305.0, 574.5}, {6.5, 11.0}}, identifier: 'chevron.forward', label: 'Forward'
+                                                    Button, 0x10b075180, {{28.0, 606.5}, {284.0, 52.0}}, identifier: 'settings-hub-game-center', label: 'Game Center, Disconnected'
+                                                      Image, 0x10b0752c0, {{32.0, 623.5}, {16.5, 18.5}}, identifier: 'trophy', label: 'Trophy Cup'
+                                                      StaticText, 0x10b075400, {{64.0, 614.0}, {104.5, 20.5}}, label: 'Game Center'
+                                                      StaticText, 0x10b075540, {{64.0, 636.5}, {78.0, 14.5}}, label: 'Disconnected'
+                                                      Image, 0x10b075680, {{305.0, 627.0}, {6.5, 11.0}}, identifier: 'chevron.forward', label: 'Forward'
+                                                    Button, 0x10b0757c0, {{28.0, 659.0}, {284.0, 52.0}}, identifier: 'settings-hub-privacy', label: 'Data & Privacy, iCloud sync and permissions'
+                                                      Image, 0x10b075900, {{34.0, 676.0}, {14.0, 18.5}}, identifier: 'hand.raised', label: 'Block'
+                                                      StaticText, 0x10b075a40, {{64.0, 666.5}, {116.0, 20.5}}, label: 'Data & Privacy'
+                                                      StaticText, 0x10b075b80, {{64.0, 689.0}, {162.0, 14.5}}, label: 'iCloud sync and permissions'
+                                                      Image, 0x10b075cc0, {{305.0, 679.5}, {6.5, 11.0}}, identifier: 'chevron.forward', label: 'Forward'
+                                                    Button, 0x10b075e00, {{28.0, 711.5}, {284.0, 52.0}}, identifier: 'settings-hub-about', label: 'App Information, What's new and version'
+                                                      Image, 0x10b075f40, {{31.5, 729.0}, {17.0, 17.0}}, identifier: 'info.circle', label: 'Info'
+                                                      StaticText, 0x10b076080, {{64.0, 719.0}, {128.5, 20.5}}, label: 'App Information'
+                                                      StaticText, 0x10b0761c0, {{64.0, 741.5}, {135.0, 14.5}}, label: 'What's new and version'
+                                                      Image, 0x10b076300, {{305.0, 732.0}, {6.5, 11.0}}, identifier: 'chevron.forward', label: 'Forward'
+                                                    Button, 0x10b076440, {{28.0, 764.0}, {228.5, 52.0}}, identifier: 'settings-hub-diagnostics', label: 'Diagnostics, Voice and notification test'
+                                                      Image, 0x10b076580, {{32.5, 781.5}, {15.5, 17.5}}, identifier: 'waveform', label: 'Audio Waveform'
+                                                      StaticText, 0x10b0766c0, {{64.0, 771.5}, {94.0, 20.5}}, label: 'Diagnostics'
+                                                      StaticText, 0x10b076800, {{64.0, 794.0}, {147.5, 14.5}}, label: 'Voice and notification test'
+                                                      Image, 0x10b076940, {{249.5, 784.5}, {6.5, 11.0}}, identifier: 'chevron.forward', label: 'Forward'
+                                                    Button, 0x10b076a80, {{16.0, 828.0}, {308.0, 52.0}}, identifier: 'settings-hub-mockData', label: 'Mock Data'
+                                                      StaticText, 0x10b076bc0, {{16.0, 828.0}, {308.0, 52.0}}, label: 'Mock Data'
+                                                      Image, 0x10b076d00, {{19.5, 845.0}, {17.0, 18.5}}, identifier: 'shippingbox', label: 'Box'
+                                                      Image, 0x10b076e40, {{317.0, 848.5}, {6.5, 11.0}}, identifier: 'chevron.forward', label: 'Forward'
+                                                  Other, 0x10b076f80, {{307.0, 96.0}, {30.0, 1280.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                    Other, 0x10b0770c0, {{334.0, 559.0}, {3.0, 814.0}}
+                                                  Other, 0x10b077200, {{307.0, 96.0}, {30.0, 1280.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                    Other, 0x10b077340, {{334.0, 559.0}, {3.0, 814.0}}
+                                                Image, 0x10b077480, {{340.5, 104.0}, {691.5, 1272.0}}
+                                                Button, 0x10b0775c0, {{356.5, 98.0}, {44.0, 44.0}}, identifier: 'settings-detail-back', label: 'Go Back'
+                                                StaticText, 0x10b077700, {{408.5, 106.8}, {91.0, 26.5}}, label: 'App Icon'
+                                                CollectionView, 0x10b077840, {{340.5, 144.0}, {691.5, 1232.0}}
+                                                  Other, 0x10b077980, {{340.5, -2320.0}, {711.5, 2859.0}}
+                                                  Cell, 0x10b077ac0, {{340.5, 179.0}, {671.5, 110.0}}
+                                                    Other, 0x10b077c00, {{340.5, 179.0}, {671.5, 110.0}}
+                                                      Other, 0x10b077d40, {{340.5, 179.0}, {671.5, 110.0}}
+                                                    Other, 0x10b077e80, {{340.5, 179.0}, {671.5, 110.0}}
+                                                      Other, 0x109d0c000, {{340.5, 179.0}, {671.5, 110.0}}
+                                                        Other, 0x109d0c140, {{340.5, 179.0}, {671.5, 110.0}}
+                                                          Button, 0x109d0c280, {{340.5, 179.0}, {671.5, 110.0}}, identifier: 'settings-app-icon-interleave', label: 'Interleave', value: App icon updated, Selected
+                                                            StaticText, 0x109d0c3c0, {{360.5, 194.0}, {631.5, 80.0}}, label: 'Interleave'
+                                                            Image, 0x109d0c500, {{360.5, 198.0}, {72.0, 72.0}}, label: 'AppIconPreview-interleave-desertWarm'
+                                                            Image, 0x109d0c640, {{973.5, 225.5}, {17.0, 17.0}}, identifier: 'checkmark.circle.fill', label: 'Selected', Selected
+                                                  Cell, 0x109d0c780, {{340.5, 289.0}, {671.5, 110.0}}
+                                                    Other, 0x109d0c8c0, {{340.5, 289.0}, {671.5, 110.0}}
+                                                      Other, 0x109d0ca00, {{340.5, 289.0}, {671.5, 110.0}}
+                                                    Other, 0x109d0cb40, {{340.5, 289.0}, {671.5, 110.0}}
+                                                      Other, 0x109d0cc80, {{340.5, 289.0}, {671.5, 110.0}}
+                                                        Other, 0x109d0cdc0, {{340.5, 289.0}, {671.5, 110.0}}
+                                                          Button, 0x109d0cf00, {{340.5, 289.0}, {671.5, 110.0}}, identifier: 'settings-app-icon-ocean', label: 'Ocean Glass'
+                                                            StaticText, 0x109d0d040, {{360.5, 304.0}, {631.5, 80.0}}, label: 'Ocean Glass'
+                                                            Image, 0x109d0d180, {{360.5, 308.0}, {72.0, 72.0}}, label: 'AppIconPreview-ocean-desertWarm'
+                                                            Image, 0x109d0d2c0, {{973.5, 335.5}, {17.0, 17.0}}, identifier: 'circle', label: 'Circle'
+                                                  Other, 0x109d0d400, {{444.5, 288.0}, {547.5, 1.0}}
+                                                  Cell, 0x109d0d540, {{340.5, 399.0}, {671.5, 110.0}}
+                                                    Other, 0x109d0d680, {{340.5, 399.0}, {671.5, 110.0}}
+                                                      Other, 0x109d0d7c0, {{340.5, 399.0}, {671.5, 110.0}}
+                                                    Other, 0x109d0d900, {{340.5, 399.0}, {671.5, 110.0}}
+                                                      Other, 0x109d0da40, {{340.5, 399.0}, {671.5, 110.0}}
+                                                        Other, 0x109d0db80, {{340.5, 399.0}, {671.5, 110.0}}
+                                                          Button, 0x109d0dcc0, {{340.5, 399.0}, {671.5, 110.0}}, identifier: 'settings-app-icon-flow', label: 'Negative Flow'
+                                                            StaticText, 0x109d0de00, {{360.5, 414.0}, {631.5, 80.0}}, label: 'Negative Flow'
+                                                            Image, 0x109d0df40, {{360.5, 418.0}, {72.0, 72.0}}, label: 'AppIconPreview-flow-desertWarm'
+                                                            Image, 0x109d0e080, {{973.5, 445.5}, {17.0, 17.0}}, identifier: 'circle', label: 'Circle'
+                                                  Other, 0x109d0e1c0, {{444.5, 398.0}, {547.5, 1.0}}
+                                                  Cell, 0x109d0e300, {{340.5, 509.0}, {671.5, 30.0}}
+                                                    Other, 0x109d0e440, {{340.5, 509.0}, {671.5, 30.0}}
+                                                    Other, 0x109d0e580, {{340.5, 509.0}, {671.5, 30.0}}
+                                                      Other, 0x109d0e6c0, {{340.5, 509.0}, {671.5, 30.0}}
+                                                        Other, 0x109d0e800, {{340.5, 509.0}, {671.5, 30.0}}
+                                                          StaticText, 0x109d0e940, {{340.5, 509.0}, {671.5, 30.0}}, label: 'Customize icon colors from your Home Screen.'
+                                                  Cell, 0x109d0ea80, {{340.5, 539.0}, {671.5, 40.5}}
+                                                    Other, 0x109d0ebc0, {{340.5, 539.0}, {671.5, 40.5}}
+                                                    Other, 0x109d0ed00, {{340.5, 539.0}, {671.5, 40.5}}
+                                                      Other, 0x109d0ee40, {{340.5, 539.0}, {671.5, 40.5}}
+                                                        Other, 0x109d0ef80, {{340.5, 539.0}, {671.5, 40.5}}
+                                                          StaticText, 0x109d0f0c0, {{340.5, 539.0}, {671.5, 40.5}}, label: 'Launch Screen'
+                                                  Other, 0x109d0f200, {{340.5, 539.0}, {711.5, 278.0}}
+                                                  Cell, 0x109d0f340, {{340.5, 579.5}, {671.5, 220.0}}
+                                                    Other, 0x109d0f480, {{340.5, 579.5}, {671.5, 220.0}}
+                                                      Other, 0x109d0f5c0, {{340.5, 579.5}, {671.5, 220.0}}
+                                                    Other, 0x109d0f700, {{340.5, 579.5}, {671.5, 220.0}}
+                                                      Other, 0x109d0f840, {{340.5, 579.5}, {671.5, 220.0}}
+                                                        Other, 0x109d0f980, {{340.5, 579.5}, {671.5, 220.0}}
+                                                          Image, 0x109d0fac0, {{340.5, 579.5}, {671.5, 220.0}}, identifier: 'launch-brand-interleave-desertWarm', label: 'DUNE', value: Interleave
+                                                  Other, 0x109d0fc00, {{340.5, 817.0}, {711.5, 2615.5}}
+                                                  Cell, 0x109d0fd40, {{340.5, 834.5}, {671.5, 52.0}}
+                                                    Other, 0x109d0fe80, {{340.5, 834.5}, {671.5, 52.0}}
+                                                      Other, 0x10b068000, {{340.5, 834.5}, {671.5, 52.0}}
+                                                    Other, 0x10b068140, {{340.5, 834.5}, {671.5, 52.0}}
+                                                      Other, 0x10b068280, {{340.5, 834.5}, {671.5, 52.0}}
+                                                        Other, 0x10b0683c0, {{340.5, 834.5}, {671.5, 52.0}}
+                                                          StaticText, 0x10b068500, {{340.5, 834.5}, {671.5, 52.0}}, label: 'Theme, Desert Warm'
+                                                          StaticText, 0x10b068640, {{360.5, 850.2}, {53.0, 20.5}}, label: 'Theme'
+                                                  Cell, 0x10b068780, {{340.5, 886.5}, {671.5, 52.0}}
+                                                    Other, 0x10b0688c0, {{340.5, 886.5}, {671.5, 52.0}}
+                                                      Other, 0x10b068a00, {{340.5, 886.5}, {671.5, 52.0}}
+                                                    Other, 0x10b068b40, {{340.5, 886.5}, {671.5, 52.0}}
+                                                      Other, 0x10b068c80, {{340.5, 886.5}, {671.5, 52.0}}
+                                                        Other, 0x10b068dc0, {{340.5, 886.5}, {671.5, 52.0}}
+                                                          StaticText, 0x10b068f00, {{340.5, 886.5}, {671.5, 52.0}}, identifier: 'settings-app-icon-palette', label: 'Coral × Sand'
+                                                  Other, 0x10b069040, {{360.5, 885.5}, {631.5, 1.0}}
+                                                  Cell, 0x10b069180, {{340.5, 938.5}, {671.5, 30.0}}
+                                                    Other, 0x10b0692c0, {{340.5, 938.5}, {671.5, 30.0}}
+                                                    Other, 0x10b069400, {{340.5, 938.5}, {671.5, 30.0}}
+                                                      Other, 0x10b069540, {{340.5, 938.5}, {671.5, 30.0}}
+                                                        Other, 0x10b069680, {{340.5, 938.5}, {671.5, 30.0}}
+                                                          StaticText, 0x10b0697c0, {{340.5, 938.5}, {671.5, 30.0}}, label: 'Colors follow the selected theme.'
+                                                  Other, 0x10b069900, {{999.0, 144.0}, {30.0, 1200.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                    Other, 0x10b069a40, {{1026.0, 1346.0}, {3.0, 7.0}}
+                                                  Other, 0x10b069b80, {{999.0, 144.0}, {30.0, 1200.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                    Other, 0x10b069cc0, {{1026.0, 1346.0}, {3.0, 7.0}}
+                                        Toolbar, 0x10b069e00, {{0.0, 32.0}, {1032.0, 1344.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                          Other, 0x10b069f40, {{0.0, 32.0}, {1032.0, 1344.0}}
+                                Toolbar, 0x10b06a080, {{0.0, 32.0}, {1032.0, 1344.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                  Other, 0x10b06a1c0, {{0.0, 32.0}, {1032.0, 1344.0}}
+                            Other, 0x10b06a300, {{0.0, 32.0}, {1032.0, 1344.0}}
+                              Other, 0x10b06a440, {{0.0, 32.0}, {1032.0, 1344.0}}
+                          Other, 0x10b06a580, {{516.0, 694.0}, {0.0, 0.0}}
+                Other, 0x10b06a6c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x10b06a800, {{0.0, 32.0}, {1032.0, 1324.0}}
+              Other, 0x10b06a940, {{516.0, 694.0}, {0.0, 0.0}}
+    Window, 0x10b06aa80, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10b06abc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10b06ad00, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x106bcdb80, pid: 73483, label: 'Dune'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10b06ae40, pid: 73483, label: 'Dune'
+  }

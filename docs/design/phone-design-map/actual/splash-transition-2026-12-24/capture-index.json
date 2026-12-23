@@ -1,0 +1,213 @@
+{
+  "date": "2026-12-24",
+  "base_commit": "8aea5b756626d36f55e86fbe4b2b7e13c743ae27",
+  "source_sha256": {
+    "DUNE/Resources/Info.plist": "1bcd48ea682ef89f08120a6a6561f96c899aab0fd8938fcb320b129f676447c7",
+    "DUNE/Resources/Assets.xcassets/Colors/LaunchBackground.colorset/Contents.json": "497ba2997e9dcbca4ea137e40e83dff44a65469d53f64cb1c6854501b6effff1",
+    "DUNE/App/DUNEApp.swift": "1348002ca95ad544117c807d4f79cc36f5b33db11e9e88dd91bdce1cb9e8c5b1",
+    "DUNE/Presentation/Shared/Components/AppLaunchBrandView.swift": "e0d127e2120d95b3e4e0368fb13f3a8e3b3721be3f89cca2e82fc5bd13f6fa86",
+    "DUNE/Presentation/Shared/HeroShare/PeriodShareChart.swift": "2d1048e8bd292c3a507dd017a48de8c68504cad98d210bac772ce6aeffb233bd",
+    "scripts/generate-app-icon-assets.swift": "c3cd80349b29b00dc0f1d8b5141844794fec44d16c8b32199f26c7d2aff9ce2d",
+    "DUNETests/AppIconStyleTests.swift": "d6cb12e20ca4383d2c05459fa2b5ee1a20ee80c7b5d1af0afcf8267fcc200f24"
+  },
+  "method": "worktree-owned simulator; normal simctl launch after terminate, simctl io recordVideo H.264, AVFoundation frame extraction without resizing; timestamps relative to recording start",
+  "checks": {
+    "DUNETests/AppIconStyleTests": "5/5 passed",
+    "DUNETests/PeriodShareTests": "9/9 passed; PeriodShareChart.swift recompiled without the duration actor-isolation warning",
+    "system_launch_bundle": "UIColorName LaunchBackground; no UIImageName",
+    "themed_assets": "33 PNGs, each 840 × 840"
+  },
+  "captures": [
+    {
+      "screen_id": "T01",
+      "name": "iphone-dune",
+      "device": "iPhone 18 Pro · DUNE",
+      "udid": "7F4330EA-8AF4-4309-ABEF-016F5952C378",
+      "os": "iOS/iPadOS 27.3",
+      "active_display": "primary",
+      "theme": "desertWarm",
+      "style": "interleave",
+      "display_verified_before_after": false,
+      "source_video": "videos/iphone-dune.mov",
+      "video_sha256": "3fe7bb31baf6eabe8d66f9dc3680e9525ac13912b2c2813e7d867ac36b3b26bb",
+      "frames": [
+        {
+          "state": "system",
+          "file": "images/iphone-dune-system.png",
+          "sha256": "e6f5cc0337561803f55336718efb1877de4c4516e49901526e21f838c8a0bf92",
+          "video_time_seconds": 1.2183333333333333,
+          "size": [
+            1206,
+            2622
+          ]
+        },
+        {
+          "state": "splash",
+          "file": "images/iphone-dune-splash.png",
+          "sha256": "8401c97d4470682b25eea4fe692add6a47968a51a1cd2f5557a0c29b06665561",
+          "video_time_seconds": 2.1983333333333333,
+          "size": [
+            1206,
+            2622
+          ]
+        }
+      ]
+    },
+    {
+      "screen_id": "T01",
+      "name": "iphone-ocean",
+      "device": "iPhone 18 Pro · OCEAN",
+      "udid": "7F4330EA-8AF4-4309-ABEF-016F5952C378",
+      "os": "iOS/iPadOS 27.3",
+      "active_display": "primary",
+      "theme": "oceanCool",
+      "style": "interleave",
+      "display_verified_before_after": false,
+      "source_video": "videos/iphone-ocean.mov",
+      "video_sha256": "8af698a6f0c3b4ab373e5edf265c7af097d8b5d3f20fb449f8417728e5f46469",
+      "frames": [
+        {
+          "state": "system",
+          "file": "images/iphone-ocean-system.png",
+          "sha256": "15647f87eae8bb27cb1f81f4090d2b387088cea380485d2818aa823b957f4837",
+          "video_time_seconds": 1.3783333333333334,
+          "size": [
+            1206,
+            2622
+          ]
+        },
+        {
+          "state": "splash",
+          "file": "images/iphone-ocean-splash.png",
+          "sha256": "7516c13042b4cc68d643c28d900fb521064195d0f3ed547db88bb7f995fb9dd2",
+          "video_time_seconds": 2.0883333333333334,
+          "size": [
+            1206,
+            2622
+          ]
+        }
+      ],
+      "persisted_theme_readback": "oceanCool (app container preference before normal cold launch)"
+    },
+    {
+      "screen_id": "T01",
+      "name": "ipad-dune",
+      "device": "iPad Pro 13형 (M5) · DUNE",
+      "udid": "A20947F6-1B62-4766-BA4C-FB4F223E52AE",
+      "os": "iOS/iPadOS 27.3",
+      "active_display": "primary",
+      "theme": "desertWarm",
+      "style": "interleave",
+      "display_verified_before_after": false,
+      "source_video": "videos/ipad-dune.mov",
+      "video_sha256": "35712fff6c4a2275c3179aa0dbe5828ca6ca9129559084ecbfa488080897b63e",
+      "frames": [
+        {
+          "state": "system",
+          "file": "images/ipad-dune-system.png",
+          "sha256": "dd9555586e9e206b7e1b33876960b2aecf1a9a92de1cbfee78a8a2f77474f105",
+          "video_time_seconds": 1.4683333333333333,
+          "size": [
+            2064,
+            2752
+          ]
+        },
+        {
+          "state": "splash",
+          "file": "images/ipad-dune-splash.png",
+          "sha256": "8c93698f5b63c50a55ca14fe5a6dea5171b6de66a02af850ba79295613a019e3",
+          "video_time_seconds": 2.3866666666666667,
+          "size": [
+            2064,
+            2752
+          ]
+        }
+      ]
+    },
+    {
+      "screen_id": "T01",
+      "name": "duo-closed-dune",
+      "device": "iPhone Duo 접힘 · DUNE",
+      "udid": "F29CB631-B919-4002-9D05-9F7F663926D1",
+      "os": "iOS/iPadOS 27.3",
+      "active_display": "LCD",
+      "theme": "desertWarm",
+      "style": "interleave",
+      "display_verified_before_after": true,
+      "source_video": "videos/duo-closed-dune.mov",
+      "video_sha256": "3c8edf1ea24cf5e33b4fe7d6b1b907174071a2cdbb12f30c8964d091d4905eb2",
+      "frames": [
+        {
+          "state": "system",
+          "file": "images/duo-closed-dune-system.png",
+          "sha256": "f8203edc0944e405ae972c90b927846b9646ecb515f12a32846383856f7acb25",
+          "video_time_seconds": 1.6883333333333332,
+          "size": [
+            1398,
+            2034
+          ]
+        },
+        {
+          "state": "splash",
+          "file": "images/duo-closed-dune-splash.png",
+          "sha256": "6ef644eff562c0664ed5ba58f3b74cd05e8d0aa36b92c7fe47966685db5be36c",
+          "video_time_seconds": 2.5883333333333334,
+          "size": [
+            1398,
+            2034
+          ]
+        }
+      ],
+      "display_before": [
+        "LCD"
+      ],
+      "display_after": [
+        "LCD"
+      ],
+      "hinge_angle_readback": "unavailable (devicectl device motion hinge-angle -d unsupported); active display verified"
+    },
+    {
+      "screen_id": "T01",
+      "name": "duo-open-dune",
+      "device": "iPhone Duo 펼침 · DUNE",
+      "udid": "F29CB631-B919-4002-9D05-9F7F663926D1",
+      "os": "iOS/iPadOS 27.3",
+      "active_display": "LCD-1",
+      "theme": "desertWarm",
+      "style": "interleave",
+      "display_verified_before_after": true,
+      "source_video": "videos/duo-open-dune.mov",
+      "video_sha256": "4158d3a861e428865906271b21c5937fb587c5f4055a571facd71ed210d7c633",
+      "frames": [
+        {
+          "state": "system",
+          "file": "images/duo-open-dune-system.png",
+          "sha256": "e1df4ba36856f6883e239236402d9fd1b71990d6a328dfdc6f54416c482aef41",
+          "video_time_seconds": 1.6566666666666667,
+          "size": [
+            2852,
+            2006
+          ]
+        },
+        {
+          "state": "splash",
+          "file": "images/duo-open-dune-splash.png",
+          "sha256": "a49218e9f60dc752361f740329692abc6df36efb1d59b43045e53fd7ca50a6ef",
+          "video_time_seconds": 2.5,
+          "size": [
+            2852,
+            2006
+          ]
+        }
+      ],
+      "display_before": [
+        "LCD-1"
+      ],
+      "display_after": [
+        "LCD-1"
+      ],
+      "hinge_angle_readback": "unavailable (devicectl device motion hinge-angle -d unsupported); active display verified"
+    }
+  ],
+  "unverified": "Physical devices; other themes/styles were checked for bundle presence, not cold-launched; numeric Duo hinge angle unavailable; selected frames cover startup artwork, not full post-splash onboarding."
+}

@@ -138,6 +138,10 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-24 [T01 이전 시작 화면 전환](actual/splash-transition-2026-12-24/index.html)에 iPhone의 DUNE·OCEAN, iPad, Duo 접힘·펼침의 실제 콜드 런치 영상 5개와 프레임 10장을 등록했다. 공통 정적 배경에서 테마별 로고가 표시되는 경로를 확인했으며, OCEAN은 저장된 테마를 확인한 뒤 일반 실행했다. Duo 활성 LCD·LCD-1을 촬영 전후 대조했다. [캡처 출처와 검증 범위](actual/splash-transition-2026-12-24/capture-index.json).
+
+이후 [공통 딥 차콜 배경 시안](../theme-map/themes/launch-brand-background.html)을 적용하고 [T01·S08 실제 화면](actual/splash-continuity-2026-12-24/index.html)을 다시 촬영했다. iPhone의 저장된 DUNE·OCEAN과 iPad·Duo 접힘·펼침에서 실제 시작 영상의 로고 표시 전후 배경 RGB가 일치했다. S08은 네 기기 상태에서 설정 경로를 통과했다. 실제 SwiftUI 렌더링에서 12개 테마의 배경 일치 검사 및 앱 아이콘 단위 검사 6건도 통과했다. [최종 캡처 출처](actual/splash-continuity-2026-12-24/capture-index.json).
+
 2026-12-24 [알림 상황별 문구와 미리보기 실제 화면](actual/adaptive-notification-copy-2026-12-24/index.html)에 T11·T06·T26·S01 및 Watch 시스템 알림의 원본 PNG 49장을 등록했다. 전용 iPhone 6개, iPad 3개, Duo 접힘·펼침 각 3개, Watch UI 2개가 통과했다. [캡처별 출처](actual/adaptive-notification-copy-2026-12-24/capture-index.json)와 [Duo 활성 패널 판독](actual/adaptive-notification-copy-2026-12-24/duo-display-verification.json)을 보존했다. 합성 기록이며 실물 HealthKit 백그라운드 수집·iPhone 잠금 화면 알림과 VoiceOver 활성화는 별도 확인 대상이다.
 
 2026-12-23 [누적 중량 운동 리그 실제 화면](actual/competition-iron-total-2026-12-23/index.html)은 승인된 Astra 시안의 현지화, 주간 합계, 세트별 상세, 현재·친구·지난 순위, 공개 동의·철회 및 기록 없음 상태를 보존한다. 전용 iPhone 11/11, iPad 3/3, Duo 접힘·펼침 각각 3/3 UI 경로가 통과했다. iPhone 영어·일본어 표기를 실제 앱에서 확인했으며 Duo는 LCD·LCD-1 활성 상태를 실행 전후 대조했다. [캡처별 출처](actual/competition-iron-total-2026-12-23/capture-index.json)에는 PNG·AX 53쌍과 통과한 XCTest의 원본 첨부를 기록한다. 합성 Game Center 데이터이며 실계정 게시 검증은 출시 체크리스트에 남겨 두었다.

@@ -2,6 +2,8 @@ import SwiftUI
 
 /// Shared by the launch splash and its live Settings preview.
 struct AppLaunchBrandView: View {
+    static let backgroundColor = Color("LaunchBackground")
+
     let style: AppIconStyle
     let theme: AppTheme
 
@@ -9,7 +11,7 @@ struct AppLaunchBrandView: View {
         GeometryReader { geometry in
             let size = min(280, min(geometry.size.width * 0.62, geometry.size.height * 0.64))
             ZStack {
-                theme.appIconBackgroundColor
+                Self.backgroundColor
                 Image(style.launchBrandAssetName(for: theme))
                     .resizable()
                     .scaledToFit()
