@@ -50,6 +50,18 @@ struct CompetitionEvidenceServiceTests {
         #expect(source() != source(model: "Another device"))
     }
 
+    @Test("Linked samples can lack optional attribution but cannot contradict their workout")
+    func linkedDistanceAttribution() throws {
+        let workout = try #require(source(bundle: "dune"))
+        #expect(workout.acceptsLinkedDistance(bundleID: "dune", productType: nil, device: nil, metadata: nil))
+        #expect(workout.acceptsLinkedDistance(bundleID: "com.apple.health.watch", productType: "Watch10,1", device: device(), metadata: nil))
+        #expect(!workout.acceptsLinkedDistance(bundleID: "other", productType: "Watch10,1", device: device(), metadata: nil))
+        #expect(!workout.acceptsLinkedDistance(bundleID: "com.apple.health.watch", productType: "Watch10,1", device: nil, metadata: nil))
+        #expect(!workout.acceptsLinkedDistance(bundleID: "dune", productType: "iPhone18,1", device: nil, metadata: nil))
+        #expect(!workout.acceptsLinkedDistance(bundleID: "dune", productType: nil, device: device(model: "Other"), metadata: nil))
+        #expect(!workout.acceptsLinkedDistance(bundleID: "dune", productType: nil, device: nil, metadata: [HKMetadataKeyWasUserEntered: true]))
+    }
+
     @Test("5K eligibility accepts running regardless of indoor or outdoor location")
     func eligibleRun() {
         #expect(Service.isEligibleRun(.running))

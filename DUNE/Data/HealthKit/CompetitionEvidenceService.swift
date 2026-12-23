@@ -58,18 +58,7 @@ struct CompetitionEvidenceService: CompetitionEvidenceFetching {
                 }
                 group.addTask {
                     try await Self.addingDistances(to: entry) {
-                        let samples = try await CardioWorkoutDetailQuery().distanceSamples(for: workout, sport: .running)
-                        var result: [CardioWorkoutDetail.DistanceSample] = []
-                        for sample in samples {
-                            guard Source(sample) == source,
-                                  sample.startDate >= interval.start, sample.endDate <= interval.end,
-                                  sample.startDate < sample.endDate else { return [] }
-                            result.append(.init(
-                                interval: DateInterval(start: sample.startDate, end: sample.endDate),
-                                meters: sample.quantity.doubleValue(for: .meter())
-                            ))
-                        }
-                        return result
+                        try await Self.runningDistances(for: workout, source: source, store: store)
                     }
                 }
                 pending += 1
@@ -79,6 +68,35 @@ struct CompetitionEvidenceService: CompetitionEvidenceFetching {
         }
         try Task.checkCancellation()
         return CompetitionScoreCalculator.scores(week: week, now: now, workouts: evidence, events: events)
+    }
+
+    private static func runningDistances(
+        for workout: HKWorkout, source: Source, store: HKHealthStore
+    ) async throws -> [CardioWorkoutDetail.DistanceSample] {
+        let samples = try await CardioWorkoutDetailQuery().distanceSamples(for: workout, sport: .running)
+        var result: [CardioWorkoutDetail.DistanceSample] = []
+        var seriesIDs: Set<UUID> = []
+        for sample in samples where source.acceptsLinkedDistance(sample) {
+            if sample.count > 1 {
+                // HealthKit can replace older workout samples with a condensed series.
+                seriesIDs.insert(sample.uuid)
+            } else if sample.startDate < sample.endDate {
+                result.append(.init(
+                    interval: DateInterval(start: sample.startDate, end: sample.endDate),
+                    meters: sample.quantity.doubleValue(for: .meter())
+                ))
+            }
+        }
+        guard !seriesIDs.isEmpty else { return result }
+        let predicate = HKQuery.predicateForObjects(with: seriesIDs)
+        let query = HKQuantitySeriesSampleQueryDescriptor(
+            predicate: .quantitySample(type: HKQuantityType(.distanceWalkingRunning), predicate: predicate)
+        )
+        for try await value in query.results(for: store) {
+            try Task.checkCancellation()
+            result.append(.init(interval: value.dateInterval, meters: value.quantity.doubleValue(for: .meter())))
+        }
+        return result
     }
 
     static func addingDistances(
@@ -139,6 +157,29 @@ struct CompetitionEvidenceService: CompetitionEvidenceFetching {
             self.bundleID = bundleID
             self.productType = productType
             self.device = device
+        }
+
+        func acceptsLinkedDistance(_ sample: HKSample) -> Bool {
+            acceptsLinkedDistance(
+                bundleID: sample.sourceRevision.source.bundleIdentifier,
+                productType: sample.sourceRevision.productType,
+                device: sample.device, metadata: sample.metadata
+            )
+        }
+
+        func acceptsLinkedDistance(
+            bundleID: String, productType: String?, device: HKDevice?, metadata: [String: Any]?
+        ) -> Bool {
+            if let manual = metadata?[HKMetadataKeyWasUserEntered], manual as? Bool != false { return false }
+            // An explicitly associated sample can omit device or product metadata.
+            // Reject conflicting metadata when present, and require an identical device
+            // for Apple sensor samples associated with a third-party Watch workout.
+            if let productType, let expected = self.productType, productType != expected { return false }
+            if let device, device != self.device { return false }
+            if bundleID == self.bundleID { return true }
+            return bundleID.hasPrefix("com.apple.health.")
+                && self.productType?.hasPrefix("Watch") == true
+                && productType == self.productType && device == self.device
         }
     }
 }
