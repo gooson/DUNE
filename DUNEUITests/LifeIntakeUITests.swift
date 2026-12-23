@@ -520,8 +520,13 @@ final class LifeIntakeTrendsUITests: SeededUITestBaseCase {
     override var initialTabSelectionArgument: String? { "life" }
     override var additionalLaunchArguments: [String] {
         var arguments = ["--ui-test-intake", "--ui-test-intake-recent", "--ui-life-journal-fixture",
-                         "--ui-life-journal-reset-pins", "-morningBriefingDisabled", "YES",
-                         "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+                         "--ui-life-journal-reset-pins", "-morningBriefingDisabled", "YES"]
+        if name.contains("testPinnedHabitsAboveIntakeAndPinEditor") {
+            arguments += ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR",
+                          "--ui-test-theme", "desertWarm", "--ui-test-style", "dark"]
+        } else {
+            arguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        }
         if name.contains("testRepeatedIntakePersistsAcrossRelaunchAndUndo") {
             arguments += ["--ui-test-intake-persistent-id", persistenceID]
         }
@@ -571,65 +576,102 @@ final class LifeIntakeTrendsUITests: SeededUITestBaseCase {
         for _ in 0..<3 { tap("life-intake-trend-previous") }
     }
 
-    func testBalancedCardsAndDurationManualEntry() {
+    func testPinnedHabitsAboveIntakeAndPinEditor() {
         navigateToLife()
-        tap("life-journal-pins")
-        let pins = app.switches.matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-journal-pin-"))
-        let read = pins.matching(NSPredicate(format: "label CONTAINS %@", "Read")).firstMatch
-        XCTAssertTrue(read.waitForExistence(timeout: 5))
-        XCTAssertEqual(read.value as? String, "0")
-        let control = read.switches.firstMatch
-        (control.exists ? control : read).tap()
-        let quickID = read.identifier.replacingOccurrences(of: "life-journal-pin-", with: "life-journal-quick-")
-        tap("life-journal-pins-save")
+        XCTAssertTrue(element("life-journal-no-pins").waitForExistence(timeout: 5))
+        XCTAssertFalse(element("life-intake-duration-pin").exists)
+        XCTAssertFalse(element("life-intake-duration-add").exists)
+        capture("life-design-map-habit-pins-empty")
 
-        let duration = reveal(quickID)
-        let water = reveal("life-intake-water")
-        let caffeine = reveal("life-intake-caffeine")
-        XCTAssertTrue(duration.label.contains("Read"))
-        for card in [duration, water, caffeine] {
-            XCTAssertGreaterThanOrEqual(card.frame.height, 44)
+        func pin(named name: String) -> XCUIElement {
+            let candidate = app.switches
+                .matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-journal-pin-"))
+                .matching(NSPredicate(format: "label CONTAINS %@", name)).firstMatch
+            XCTAssertTrue(candidate.waitForExistence(timeout: 5))
+            return candidate
         }
-        let widths = [duration.frame.width, water.frame.width, caffeine.frame.width]
-        XCTAssertLessThanOrEqual((widths.max() ?? 0) / max(widths.min() ?? 0, 1), 1.25,
-                                "The three cards should have comparable width")
-        XCTAssertFalse(water.frame.intersects(caffeine.frame))
-        capture("life-design-map-intake-balanced-cards-water")
-        _ = reveal(quickID)
-        capture("life-design-map-intake-balanced-cards-duration")
 
-        tap("life-intake-duration-add")
+        func setPin(_ pin: XCUIElement, _ selected: Bool) {
+            let expected = selected ? "1" : "0"
+            if pin.value as? String == expected { return }
+            let control = pin.switches.firstMatch
+            let button = control.exists ? control : pin
+            XCTAssertTrue(button.isHittable)
+            button.tap()
+            let changed = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "value == %@", expected), object: pin
+            )
+            XCTAssertEqual(XCTWaiter.wait(for: [changed], timeout: 5), .completed)
+        }
+
+        func quickID(_ pin: XCUIElement) -> String {
+            pin.identifier.replacingOccurrences(of: "life-journal-pin-", with: "life-journal-quick-")
+        }
+
+        tap("life-journal-pins")
+        XCTAssertTrue(app.navigationBars["고정할 습관"].firstMatch.waitForExistence(timeout: 5))
+        let stretchID = quickID(pin(named: "Morning Stretch"))
+        let readID = quickID(pin(named: "Read"))
+        XCTAssertEqual(pin(named: "Morning Stretch").value as? String, "0")
+        XCTAssertEqual(pin(named: "Read").value as? String, "0")
+        setPin(pin(named: "Read"), true)
+        tap("life-journal-pins-cancel")
+
+        XCTAssertTrue(element("life-journal-no-pins").waitForExistence(timeout: 5))
+        XCTAssertFalse(element(readID).exists)
+
+        tap("life-journal-pins")
+        XCTAssertEqual(pin(named: "Read").value as? String, "0", "Cancel should discard draft selections")
+        setPin(pin(named: "Morning Stretch"), true)
+        capture("life-design-map-habit-pins-editor")
+        tap("life-journal-pins-save")
+        let stretch = reveal(stretchID)
+        XCTAssertTrue(stretch.label.contains("Morning Stretch"))
+        XCTAssertFalse(element(readID).exists)
+        let caffeine = element("life-intake-caffeine")
+        XCTAssertTrue(caffeine.waitForExistence(timeout: 5))
+        XCTAssertLessThan(stretch.frame.maxY, caffeine.frame.minY, "The pinned habit belongs above intake cards")
+        capture("life-design-map-habit-pins-one")
+
+        tap("life-journal-pins")
+        XCTAssertEqual(pin(named: "Morning Stretch").value as? String, "1")
+        setPin(pin(named: "Read"), true)
+        tap("life-journal-pins-save")
+        let read = reveal(readID)
+        XCTAssertTrue(read.label.contains("Read"))
+        XCTAssertTrue(element(stretchID).exists)
+        XCTAssertFalse(element("life-intake-duration-add").exists, "Duration habits use the same pinned list")
+        XCTAssertLessThan(read.frame.maxY, caffeine.frame.minY, "All pins belong above intake")
+        capture("life-design-map-habit-pins-multiple")
+
+        tap(readID)
         XCTAssertTrue(element("life-quick-record-hero").waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Read"].firstMatch.exists)
-        let result = app.segmentedControls["life-quick-record-result"].firstMatch
-        let recordAmount = result.buttons["Record amount"].firstMatch
-        XCTAssertTrue(recordAmount.waitForExistence(timeout: 5))
-        if !recordAmount.isSelected { recordAmount.tap() }
-        XCTAssertTrue(element("life-quick-record-entry-mode").exists)
-        let input = app.textFields["life-quick-record-amount"].firstMatch
-        XCTAssertTrue(input.waitForExistence(timeout: 5))
-        XCTAssertTrue(app.fillTextInput("life-quick-record-amount", with: "17", clearExisting: false))
-        capture("life-design-map-intake-duration-entry")
-        _ = app.dismissKeyboardIfPresent()
-        tap("life-quick-record-save")
-        XCTAssertTrue(element("life-quick-record-hero").waitForNonExistence(timeout: 5))
-        assertLabel(quickID, contains: "17")
-        assertLabel("life-intake-duration-edit", contains: "17")
-        _ = reveal("life-intake-duration-edit")
-        capture("life-design-map-intake-duration-repeat-ready")
-
-        tap("life-intake-duration-edit")
-        XCTAssertTrue(element("life-quick-record-hero").waitForExistence(timeout: 5))
-        XCTAssertTrue(input.waitForExistence(timeout: 5))
-        XCTAssertEqual(input.value as? String, "17", "Only the explicitly saved increment should be prefilled")
-        XCTAssertTrue(app.segmentedControls["life-quick-record-entry-mode"].firstMatch.buttons["Add amount"].firstMatch.isSelected)
-        capture("life-design-map-intake-duration-repeat-confirmation")
-        tap("life-quick-record-save")
-        XCTAssertTrue(element("life-quick-record-hero").waitForNonExistence(timeout: 5))
-        assertLabel(quickID, contains: "34")
-        tap(quickID)
-        assertLabel("life-quick-record-current-total", contains: "34")
         tap("life-quick-record-cancel")
+        XCTAssertTrue(element(readID).waitForExistence(timeout: 5))
+
+        let caffeineWidth = reveal("life-intake-caffeine").frame.width
+        let waterWidth = reveal("life-intake-water").frame.width
+        XCTAssertEqual(caffeineWidth, waterWidth, accuracy: 2, "The intake cards retain equal widths")
+        tap("life-journal-pins")
+        XCTAssertEqual(pin(named: "Read").value as? String, "1")
+        XCTAssertEqual(pin(named: "Morning Stretch").value as? String, "1")
+        setPin(pin(named: "Read"), false)
+        setPin(pin(named: "Morning Stretch"), false)
+        tap("life-journal-pins-save")
+        XCTAssertTrue(element("life-journal-no-pins").waitForExistence(timeout: 5))
+        XCTAssertFalse(element(readID).exists)
+        XCTAssertFalse(element(stretchID).exists)
+        XCTAssertFalse(element("life-intake-duration-pin").exists)
+        XCTAssertTrue(element("life-intake-caffeine").exists)
+        XCTAssertTrue(element("life-intake-water").exists)
+
+        for kind in ["caffeine", "water"] {
+            tap("life-intake-\(kind)")
+            XCTAssertTrue(element("life-intake-trend").waitForExistence(timeout: 5))
+            tap("life-intake-sheet-close")
+            XCTAssertTrue(element("life-journal-no-pins").waitForExistence(timeout: 5))
+        }
     }
 
     func testWaterTrendPeriodsSelectedDayAndMissingDay() {

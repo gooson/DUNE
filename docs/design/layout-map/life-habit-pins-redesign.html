@@ -1,0 +1,52 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Life · 습관 고정</title>
+<style>
+*{box-sizing:border-box}body{background:#101012;color:#fafafa;margin:0;font:16px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.4px;--a:#ff8879}main{max-width:872px;margin:36px auto;padding:0 14px}header,.line,nav,.row,.bar,.switch{display:flex;align-items:center;justify-content:space-between}header{flex-wrap:wrap;gap:16px;margin:0 0 26px}h1,h2,h3{margin:0}h1{font-size:25px}nav{background:#272729;border-radius:30px;padding:4px}button{border:0;cursor:pointer;font:inherit;background:none;color:var(--a);font-weight:600;padding:0}nav button{color:#bdbdc3;font-size:14px;padding:9px 17px;border-radius:22px}nav .on{background:#51403e;color:#ffb6ac}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}article>p{color:#aaaab2;font-size:14px;margin:0 0 12px 6px}article:last-child>p{color:var(--a)}.phone{overflow:hidden;position:relative;border-radius:32px;padding:26px 17px;background:linear-gradient(165deg,#373235,#202023 33%,#19191b);border:1px solid #444449;min-height:578px}h2{font-size:34px;letter-spacing:-1px;margin:0 0 25px}h3{font-size:21px}.line{min-height:45px}.line button{min-height:44px;font-size:15px}time{background:#ffffff13;border-radius:9px;padding:7px 11px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.metric,.list{background:#333336;border-radius:18px;overflow:hidden}.metric{padding:15px 12px;min-height:148px}.metric b{display:flex;gap:5px;align-items:center;font-size:15px}.metric strong{display:block;margin:19px 0 10px;font-size:24px}.metric strong small{font-size:15px}.metric small,.row small,.empty,footer{color:#b8b8bf;font-size:14px}.metric:last-child strong{font-size:15px;line-height:27px;color:#d1d1d5}.metric:last-child svg{color:#78ccfa}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;color:var(--a)}.row{padding:13px 0;gap:10px;margin:0 14px;font-size:15px;font-weight:550}.row+.row,.switch+.switch{border-top:1px solid #ffffff15}.row small{margin-left:auto;font-weight:400;white-space:nowrap}.row i{font:23px sans-serif;color:#919197}.icon{display:grid;place-items:center;width:32px;height:32px;background:#ff89761a;border-radius:10px}.row:nth-child(2) .icon{background:#a9a1ff20}.row:nth-child(2) svg{color:#bbb1ff}.new .list{margin:14px 0;background:#383538}.empty{margin:15px 0}.meals{margin-top:22px;border-top:1px solid #ffffff14;padding-top:21px}.shade{position:absolute;inset:0;background:#0008;display:flex;align-items:end}.sheet{background:#242427;width:100%;padding:10px 16px 62px;border-radius:26px 26px 0 0;min-height:55%}.sheet:before{content:"";display:block;width:38px;height:5px;background:#59595d;margin:0 auto 18px;border-radius:8px}.bar{margin:0 4px 24px}.switch{padding:13px 16px;cursor:pointer}.switch input{appearance:none;background:#515157;width:49px;height:30px;border-radius:30px;margin:0;padding:2px;cursor:pointer}.switch input:checked{background:var(--a)}.switch input:before{display:block;content:"";background:white;border-radius:50%;width:26px;height:26px;transition:transform .18s}.switch input:checked:before{transform:translateX(19px)}footer{margin:19px 3px;line-height:1.65}@media(max-width:740px){main{max-width:445px;margin:22px auto}section{grid-template-columns:1fr}.new{grid-row:1}.phone{padding:23px 13px}nav{width:100%}nav button{flex:1;padding:9px 4px}}
+.phone{background:linear-gradient(165deg,#35312f,#252421 24%,#242321);border-color:#4b4542;padding:18px 16px 19px}
+.phone-head{display:flex;align-items:center;justify-content:space-between;color:#fff;margin:0 0 21px;min-height:39px}
+.phone-head h2{font-size:23px;margin:0;letter-spacing:0;text-align:center;flex:1}
+.phone-head .tools{display:flex;gap:15px;background:#53504c;border:1px solid #6b625d;border-radius:26px;padding:9px 13px;color:#ff8879;font-size:21px;line-height:1}
+.phone-head .spacer{width:73px}
+.row .icon{flex:none}.row{min-height:52px}
+.cards{display:flex;flex-direction:column;gap:9px;margin:12px 0}
+.metric{padding:14px;min-height:0;background:#302d29;border:1px solid color-mix(in srgb,var(--ink) 35%,#302d29);border-radius:18px;--ink:#cfa98a}
+.metric.water{--ink:#98cdd7}
+.metric svg{color:var(--ink);width:27px;height:27px}
+.metric .metric-top{display:flex;gap:10px;align-items:center}
+.metric .metric-icon{width:43px;height:52px;background:color-mix(in srgb,var(--ink) 13%,#302d29);display:grid;place-items:center;border-radius:11px;flex:none}
+.metric .metric-main{flex:1;min-width:0}
+.metric .metric-main b{color:var(--ink);font-size:15px;white-space:nowrap}
+.metric .metric-main strong{font-size:13px;line-height:1.4;color:#b6b0ad;margin:4px 0;font-weight:600}
+.metric .metric-main small{display:block;font-size:12px;white-space:nowrap;color:#aaa39d}
+.metric .sparkline{display:flex;align-items:end;gap:3px;height:34px;margin-left:auto;opacity:.75}
+.metric .sparkline i{display:block;width:4px;height:4px;border:1px solid var(--ink);border-radius:4px}
+.metric .sparkline i.logged{height:22px;width:6px;background:var(--ink);border:0;border-radius:3px;opacity:.65}
+.metric .add{border-radius:50%;width:38px;height:38px;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 13%,#302d29);color:var(--ink);font-size:25px;flex:none}
+.metric .recent{border-top:1px solid #ffffff12;margin-top:13px;padding-top:10px;display:flex;align-items:center;justify-content:space-between;color:var(--ink)}
+.metric .recent strong{display:block;font-weight:650;color:var(--ink);font-size:14px;margin:0 0 3px}
+.metric .recent small{display:block;font-size:12px;color:color-mix(in srgb,var(--ink) 72%,#51483f);line-height:1.3}
+.metric .recent .amount{font-size:16px;font-weight:650;white-space:nowrap}
+.preset-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.preset-buttons span{border-radius:13px;background:#394747;color:#a5d5db;font-weight:650;text-align:center;padding:12px 0}
+.intake-links{display:flex;gap:18px;color:#a5d5db;font-size:13px;padding:8px 0 2px;font-weight:600}
+.meals{margin-top:15px;padding-top:13px;display:flex;justify-content:space-between;align-items:center}
+.meals span{font-size:14px;color:#ff8879}
+.phone-tabs{display:flex;justify-content:space-around;background:#4c4a48;border:1px solid #605b59;color:white;border-radius:28px;margin-top:19px;padding:10px 4px;font-size:12px;font-weight:650}
+.phone-tabs b{color:#ff8879}
+</style>
+<main><header><h1>Life · 습관 고정</h1><nav></nav></header><section><article><p>기존 · 섭취 기록 아래</p><div class="phone"></div></article><article class="new"><p>시안 · 날짜 바로 아래</p><div class="phone"></div></article></section><footer>합성 예시입니다. ‘고정 편집’에서 습관을 선택하고 저장해 보세요. 취소하면 기존 선택이 유지됩니다.<br>고정한 습관을 누르면 선택한 날짜의 기존 기록 화면으로 이어집니다. 이 시안에서는 고정 편집만 체험할 수 있습니다.</footer></main>
+<script>
+const names=['독서','스트레칭'],paths=['M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1z M12 6v15','M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18','M3 8h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM17 9h2a3 3 0 0 1 0 6h-2M7 2v3m5-3v3','M12 2C9 7 5 10 5 15a7 7 0 0 0 14 0c0-5-4-8-7-13Z'];
+const icon=i=>'<svg viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>';
+const dots=(kind)=>'<span class="sparkline" aria-hidden="true">'+Array.from({length:7},(_,i)=>'<i class="'+((kind==='caffeine'&&(i===4||i===5))||(kind==='water'&&i===5)?'logged':'')+'"></i>').join('')+'</span>';
+const cards='<div class="cards"><div class="metric"><div class="metric-top"><span class="metric-icon">'+icon(2)+'</span><div class="metric-main"><b>카페인 ›</b><strong>카페인 섭취 기록 없음</strong><small>카페인 상한 미설정</small></div>'+dots('caffeine')+'<span class="add">＋</span></div><div class="recent"><div><strong>카페인</strong><small>다시 기록<br>275 mL<br>수분에 포함</small></div><span class="amount">＋ 85 mg</span></div></div><div class="metric water"><div class="metric-top"><span class="metric-icon">'+icon(3)+'</span><div class="metric-main"><b>수분 섭취 ›</b><strong>아직 물 기록이 없어요</strong><small>수분 목표 미설정</small></div>'+dots('water')+'<span class="add">＋</span></div><div class="recent"><strong>섭취 추가</strong><span class="amount">＋</span></div></div><div class="preset-buttons"><span>＋ 250 mL</span><span>＋ 500 mL</span></div><div class="intake-links"><span>직접 기록</span><span>기록 보기</span><span>목표·상한</span></div></div>';
+let mask=1,editing=-1,draft=1;
+function render(){
+document.querySelector('nav').innerHTML=['1개 고정','2개 고정','고정 없음','편집 화면'].map((n,i)=>'<button class="'+((editing>=0?i===3:[1,3,0][i]===(mask===2?1:mask))?'on':'')+'" onclick="preset('+i+')">'+n+'</button>').join('');
+const list=mask?'<div class="list">'+names.map((n,i)=>mask&(1<<i)?'<div class="row"><span class="icon">'+icon(i)+'</span>'+n+'<small>미기록</small><i>›</i></div>':'').join('')+'</div>':'<div class="empty">자주 기록하는 습관을 고정해 보세요.</div>';
+document.querySelectorAll('.phone').forEach((el,k)=>el.innerHTML='<div class="phone-head"><span class="spacer"></span><h2>Life</h2><span class="tools">&#9881;&nbsp; &#65291;</span></div><div class="line"><h3>빠른 기록</h3><button onclick="edit('+k+')">고정 편집</button></div><div class="line">날짜<time>2026. 12. 23.</time></div>'+(k?list+cards:cards+list)+'<h3 class="meals">식사 <span>&#65291; &#49885;&#49324; &#52628;&#44032;</span></h3><div class="phone-tabs"><span>Today</span><span>Activity</span><span>Wellness</span><b>Life</b></div>'+(editing===k?'<div class="shade"><div class="sheet"><div class="bar"><button onclick="closeSheet(false)">취소</button><b>고정할 습관</b><button onclick="closeSheet(true)">저장</button></div><div class="list">'+names.map((n,i)=>'<label class="switch">'+n+'<input type="checkbox" role="switch" onchange="draft^='+(1<<i)+'" '+(draft&(1<<i)?'checked':'')+'></label>').join('')+'</div></div></div>':''))
+}
+function preset(i){if(i===3)return edit(1);editing=-1;mask=[1,3,0][i];render()}
+function edit(k){editing=k;draft=mask;render()}
+function closeSheet(save){if(save)mask=draft;editing=-1;render()}
+document.onkeydown=e=>{if(e.key==='Escape')closeSheet(false)};render()
+</script></html>

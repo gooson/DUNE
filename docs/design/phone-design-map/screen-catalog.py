@@ -146,7 +146,7 @@ GROUPS = {
         "FormBarbellCalibrationSheet|바벨 측정 보정|운동 세트 분석·바벨 경로|sheet|영상 영역/기준 길이/보정",
     ],
     "라이프 · 습관": [
-        "LifeView|라이프|탭|root|시간·카페인·수분 균형/오늘의 습관과 식사 기록/완료 차트/히트맵",
+        "LifeView|라이프|탭|root|날짜별 고정 습관/카페인·수분/오늘의 습관과 식사 기록/완료 차트/히트맵",
         "HabitFormSheet|습관 추가·수정|라이프·관리|sheet|이름/반복/알림",
         "HabitTemplateSheet|습관 템플릿|라이프|sheet|템플릿/미리보기/추가",
         "HabitManagementView|습관 관리|라이프|push|활성/보관/순서",
