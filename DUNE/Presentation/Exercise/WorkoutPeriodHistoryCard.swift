@@ -171,8 +171,16 @@ enum WorkoutPeriodHistoryData {
     static func observations(
         scope: WorkoutPeriodHistoryScope, records: [ExerciseRecord], workouts: [WorkoutSummary], tombstones: Set<String>
     ) -> [WorkoutPeriodHistoryObservation] {
-        let matchingRecords = records.filter { scope.matches($0) }
-        let matchingWorkouts = workouts.filter { scope.matches($0) && !tombstones.contains($0.id) }
+        let matchingRecords = records.filter {
+            scope.matches($0) && !tombstones.contains("record-\($0.id.uuidString)")
+                && !($0.healthKitWorkoutID.map(tombstones.contains) ?? false)
+        }
+        let linkedWorkoutIDs = Set(matchingRecords.compactMap(\.healthKitWorkoutID))
+        let matchingWorkouts = workouts.filter {
+            (scope.matches($0) || (scope.activityType == nil && linkedWorkoutIDs.contains($0.id)))
+                && !tombstones.contains($0.id)
+                && !($0.strengthArchive.map { tombstones.contains("record-\($0.recordID.uuidString)") } ?? false)
+        }
         let local = matchingWorkouts.localRecordsForDisplay(
             against: matchingRecords, tombstonedIDs: tombstones, knownActivityType: scope.activityType
         )
@@ -199,8 +207,13 @@ enum WorkoutPeriodHistoryData {
         }.filteringAppDuplicates(
             against: localRecords, tombstonedIDs: tombstones, knownActivityType: scope.activityType
         )
+        var seenArchivedRecordIDs = Set<UUID>()
+        let uniqueExternal = external.sorted { $0.id < $1.id }.filter { workout in
+            guard let archive = workout.strengthArchive else { return true }
+            return seenArchivedRecordIDs.insert(archive.recordID).inserted
+        }
         return localRecords.map(WorkoutPeriodHistoryObservation.init(record:))
-            + external.map(WorkoutPeriodHistoryObservation.init(workout:))
+            + uniqueExternal.map(WorkoutPeriodHistoryObservation.init(workout:))
     }
 
     static func snapshot(
@@ -420,7 +433,8 @@ private struct WorkoutPeriodHistoryContent: View {
     private func loadWorkouts() async {
         isLoading = true
         loadFailed = false
-        if case .manualType = scope {
+        if case .manualType = scope, initialWorkout == nil,
+           !records.contains(where: { scope.matches($0) && $0.healthKitWorkoutID?.isEmpty == false }) {
             workouts = []
             isLoading = false
             return

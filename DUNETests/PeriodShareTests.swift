@@ -171,6 +171,41 @@ struct PeriodShareTests {
         #expect(completed.count == 1)
         #expect(completed.first?.isLocal == true)
         #expect(completed.first?.volume == 650)
+
+        let duplicateImport = WorkoutSummary(id: "bench-hk-duplicate", type: "Bench Press",
+                                             activityType: .traditionalStrengthTraining, duration: 1_800,
+                                             calories: 100, distance: nil, date: day, strengthArchive: archive)
+        let restored = WorkoutPeriodHistoryData.observations(
+            scope: .definition("barbell-bench-press"), records: [], workouts: [imported, duplicateImport], tombstones: []
+        )
+        #expect(restored.count == 1)
+        let deleted = WorkoutPeriodHistoryData.observations(
+            scope: .definition("barbell-bench-press"), records: [bench], workouts: [imported, duplicateImport],
+            tombstones: ["record-\(bench.id.uuidString)"]
+        )
+        #expect(deleted.isEmpty)
+    }
+
+    @Test("Named workout histories include exact HealthKit links without archive metadata")
+    func workoutHistoryLinkedRecordWithoutArchive() {
+        let workout = WorkoutSummary(id: "linked", type: "Strength", activityType: .traditionalStrengthTraining,
+                                     duration: 1_800, calories: 100, distance: nil, date: day)
+        let unrelated = WorkoutSummary(id: "other", type: "Strength", activityType: .traditionalStrengthTraining,
+                                        duration: 900, calories: 20, distance: nil, date: day)
+        let record = ExerciseRecord(date: day, exerciseType: "Bench Press", duration: 0,
+                                    healthKitWorkoutID: workout.id, exerciseDefinitionID: "barbell-bench-press")
+        for scope in [WorkoutPeriodHistoryScope.definition("barbell-bench-press"), .manualType("Bench Press")] {
+            let observations = WorkoutPeriodHistoryData.observations(
+                scope: scope, records: [record], workouts: [workout, unrelated], tombstones: []
+            )
+            #expect(observations.count == 1)
+            #expect(observations.first?.duration == 30)
+            #expect(observations.first?.calories == 100)
+            let deleted = WorkoutPeriodHistoryData.observations(
+                scope: scope, records: [record], workouts: [workout, unrelated], tombstones: [workout.id]
+            )
+            #expect(deleted.isEmpty)
+        }
     }
 
     @Test("Navigating forward from an older session does not display future workout dates")
