@@ -577,6 +577,18 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         assertAnnouncement("leagueRankingUpdates", mediaCount: 2)
     }
 
+    func testWeeklyIronTotalAnnouncement() throws {
+        assertAnnouncement("weeklyIronTotal", mediaCount: 2)
+    }
+
+    func testAllRunningHistoryAnnouncement() throws {
+        assertAnnouncement("allRunningHistory", mediaCount: 2)
+    }
+
+    func testAdaptiveNotificationDetailsAnnouncement() throws {
+        assertAnnouncement("adaptiveNotificationDetails", mediaCount: 3)
+    }
+
     private func assertAnnouncement(_ featureID: String, version: String = "1.4.0", mediaCount: Int) {
         openSettingsForAudit()
         openManualReleaseFromSettings()
@@ -811,7 +823,7 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
             .firstMatch.waitForExistence(timeout: 5), "The current release shows its representative feature")
         let count = app.descendants(matching: .any)["whatsnew-current-count"].firstMatch
         XCTAssertTrue(count.waitForExistence(timeout: 5))
-        XCTAssertEqual(count.label, "8 features", "The current release contains 8 features")
+        XCTAssertEqual(count.label, "11 features", "The current release contains 11 features")
         VisualAudit.capture("S05 Current release")
         XCTAssertFalse(app.descendants(matching: .any)[AXID.whatsNewRow("badgeUniverse")].firstMatch.exists)
         XCTAssertFalse(app.descendants(matching: .any)[AXID.whatsNewRow("todayDailyBrief")].firstMatch.exists)
@@ -930,11 +942,12 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         XCTAssertTrue(current.staticTexts["1.4.0"].firstMatch.waitForExistence(timeout: 5))
         let count = app.descendants(matching: .any)["whatsnew-current-count"].firstMatch
         XCTAssertTrue(count.waitForExistence(timeout: 5))
-        XCTAssertEqual(count.label, "8 features")
+        XCTAssertEqual(count.label, "11 features")
         VisualAudit.capture("S05 Latest 1.4.0 release count")
 
         for featureID in ["mealNutrition", "dailyCheckIn", "briefingArchive", "intakeTrends",
-                          "repeatDrinkIntake", "habitQuickPins", "badgeCollectionPosters", "leagueRankingUpdates"] {
+                          "repeatDrinkIntake", "habitQuickPins", "badgeCollectionPosters", "leagueRankingUpdates",
+                          "weeklyIronTotal", "allRunningHistory", "adaptiveNotificationDetails"] {
             let rowID = AXID.whatsNewRow(featureID)
             XCTAssertTrue(app.scrollToHittableElementIfNeeded(rowID, maxSwipes: 12)
                           || app.scrollToHittableElementIfNeeded(rowID, maxSwipes: 12, direction: .down),
