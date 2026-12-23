@@ -439,10 +439,13 @@ private struct GameCenterBoard: CompetitionBoard {
                 let (_, neighbors, _) = try await board.loadEntries(for: filter, timeScope: .allTime, range: range)
                 try validate()
                 entries += neighbors
+                CompetitionGameKitDiagnostic.clear("\(stage)-neighbors", id: board.baseLeaderboardID)
             } catch {
                 try validate()
                 CompetitionGameKitDiagnostic.failure("\(stage)-neighbors", id: board.baseLeaderboardID, error: error)
             }
+        } else {
+            CompetitionGameKitDiagnostic.clear("\(stage)-neighbors", id: board.baseLeaderboardID)
         }
 
         // Only the ordering and nicknames leave this adapter. Keep ties in Game Center order.
