@@ -3,9 +3,8 @@ import UIKit
 
 /// The selected-day intake ledger is separate from the existing water habit.
 @MainActor
-struct LifeIntakeSection<DurationCard: View>: View {
+struct LifeIntakeSection: View {
     @Binding var selectedDate: Date
-    @ViewBuilder let durationCard: () -> DurationCard
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var store = IntakePhoneStore.shared
@@ -108,7 +107,6 @@ struct LifeIntakeSection<DurationCard: View>: View {
 
     var body: some View {
         if store.isReadUnavailable {
-            durationCard()
             VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                 Text("Water and Caffeine")
                     .font(.headline)
@@ -257,29 +255,9 @@ struct LifeIntakeSection<DurationCard: View>: View {
         }
     }
 
-    @ViewBuilder
     private func metricCards(summary: IntakeSummary, goals: IntakeGoals,
                              history: [IntakeDailyHistory]) -> some View {
-        if dynamicTypeSize.isAccessibilitySize {
-            metricStack(summary: summary, goals: goals, history: history)
-        } else {
-            ViewThatFits(in: .horizontal) {
-                HStack(alignment: .top, spacing: DS.Spacing.sm) {
-                    durationCard().frame(minWidth: 230)
-                    metricCard(kind: .caffeine, summary: summary, goals: goals, history: history)
-                        .frame(minWidth: 230)
-                    metricCard(kind: .water, summary: summary, goals: goals, history: history)
-                        .frame(minWidth: 230)
-                }
-                metricStack(summary: summary, goals: goals, history: history)
-            }
-        }
-    }
-
-    private func metricStack(summary: IntakeSummary, goals: IntakeGoals,
-                             history: [IntakeDailyHistory]) -> some View {
         VStack(spacing: DS.Spacing.sm) {
-            durationCard()
             metricCard(kind: .caffeine, summary: summary, goals: goals, history: history)
             metricCard(kind: .water, summary: summary, goals: goals, history: history)
         }

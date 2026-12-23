@@ -1,22 +1,5 @@
 import SwiftUI
 
-enum LifeDurationRecentInput {
-    static let key = "life.journal.recentDurationAdditions"
-
-    static func amount(for id: UUID, in data: Data) -> Double? {
-        let values = (try? JSONDecoder().decode([String: Double].self, from: data)) ?? [:]
-        guard let amount = values[id.uuidString], amount.isFinite, amount > 0, amount <= 1_440 else { return nil }
-        return amount
-    }
-
-    static func storing(_ amount: Double, for id: UUID, in data: Data) -> Data {
-        guard amount.isFinite, amount > 0, amount <= 1_440 else { return data }
-        var values = (try? JSONDecoder().decode([String: Double].self, from: data)) ?? [:]
-        values[id.uuidString] = amount
-        return (try? JSONEncoder().encode(values)) ?? data
-    }
-}
-
 @MainActor
 struct LifeQuickRecordReceipt {
     let habitID: UUID
@@ -85,7 +68,6 @@ struct LifeQuickRecordSheet: View {
     let onSave: (Date, Double, Bool) -> Bool
 
     @Environment(\.dismiss) private var dismiss
-    @AppStorage(LifeDurationRecentInput.key) private var recentDurationAdditions = Data()
     @State private var selectedDate: Date
     @State private var result: Result
     @State private var entryMode: EntryMode = .add
@@ -102,7 +84,6 @@ struct LifeQuickRecordSheet: View {
         habit: HabitDefinition,
         additionalLogs: [HabitLog] = [],
         initialDate: Date = Date(),
-        initialAddition: Double? = nil,
         onSave: @escaping (Date, Double, Bool) -> Bool
     ) {
         self.habit = habit
@@ -115,11 +96,7 @@ struct LifeQuickRecordSheet: View {
         )
         _selectedDate = State(initialValue: selectedDay)
         let logs = Self.manualLogs(for: habit, including: additionalLogs, on: selectedDay)
-        let validAddition: Double? = initialAddition.flatMap { amount in
-            habit.habitType == .duration && amount.isFinite && amount > 0 && amount <= 1_440 ? amount : nil
-        }
-        _result = State(initialValue: validAddition == nil ? Self.recordResult(for: logs) : .done)
-        _amountInput = State(initialValue: validAddition?.formatted(.number.grouping(.never).precision(.significantDigits(1...17))) ?? "")
+        _result = State(initialValue: Self.recordResult(for: logs))
         _baseline = State(initialValue: Set(logs.map(LogVersion.init)))
     }
 
@@ -404,9 +381,6 @@ struct LifeQuickRecordSheet: View {
 
         isSaving = true
         if onSave(selectedDate, value, result == .notDone) {
-            if habit.habitType == .duration, result == .done, entryMode == .add, let amount = parsedAmount() {
-                recentDurationAdditions = LifeDurationRecentInput.storing(amount, for: habit.id, in: recentDurationAdditions)
-            }
             dismiss()
         } else {
             isSaving = false

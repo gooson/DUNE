@@ -7,7 +7,9 @@ status: in-progress
 
 # DUNE 레이아웃 맵
 
-2026-12-22 [Life 빠른 기록 균형 배치와 수분·카페인 추이 시안](life-intake-trends-proposal.html)은 시간형 고정 습관(예시 독서), 카페인, 수분에 동일한 시각적 비중을 주고, 수분·카페인 상세를 기간별 그래프와 일별 섭취 내역으로 연결하는 Astra의 승인된 디자인 제안이다. 이전에 기록한 물과 카페인 양을 iPhone·Watch에서 한 번의 탭으로 다시 기록하는 흐름을 포함한다. 예시 수치는 합성 데이터이며 [기존 iPhone 화면](../phone-design-map/actual/coffee-intake-2026-12-13/index.html)과 [기존 Watch 화면](../phone-design-map/actual/watch-home-intake-2026-12-16/index.html)에서 이전 상태를 비교한다. [네이티브 배치 및 동기화 계약](life-intake-watch.md#수분카페인-추이-및-최근량-다시-기록)과 [검증 상태](../phone-design-map/README.md#화면-수정-시-갱신)를 확인한다.
+2026-12-23 [Life 고정 습관 수정 시안](life-habit-pins-redesign.html)은 날짜 바로 아래에 기존 고정 습관 행을 표시한다. 고정 없음은 기존 안내 문구만 표시하며, 모든 습관 유형은 기존 기록 화면으로 진입한다. 카페인·수분 카드와 식사 기록은 아래에 이어진다.
+
+2026-12-22 [Life 빠른 기록 균형 배치와 수분·카페인 추이 시안](life-intake-trends-proposal.html)은 시간형 고정 습관(예시 독서), 카페인, 수분에 동일한 시각적 비중을 주고, 수분·카페인 상세를 기간별 그래프와 일별 섭취 내역으로 연결하는 Astra의 초기 디자인 제안이다. 시간형 고정 습관 카드의 배치는 위 후속 시안에서 정정했다. 이전에 기록한 물과 카페인 양을 iPhone·Watch에서 한 번의 탭으로 다시 기록하는 흐름을 포함한다. 예시 수치는 합성 데이터이며 [기존 iPhone 화면](../phone-design-map/actual/coffee-intake-2026-12-13/index.html)과 [기존 Watch 화면](../phone-design-map/actual/watch-home-intake-2026-12-16/index.html)에서 이전 상태를 비교한다. [네이티브 배치 및 동기화 계약](life-intake-watch.md#수분카페인-추이-및-최근량-다시-기록)과 [검증 상태](../phone-design-map/README.md#화면-수정-시-갱신)를 확인한다.
 
 2026-12-21 사용자 승인 [H06 신체 기록](body-records-redesign-proposal.html)과 [H21 인바디 결과](inbody-detail-redesign-proposal.html)는 측정 이벤트·출처와 지표별 추이, 결과지 전체의 시각화 계약을 보존한다. 예시는 합성 데이터로 실제 앱 캡처와 구분한다.
 

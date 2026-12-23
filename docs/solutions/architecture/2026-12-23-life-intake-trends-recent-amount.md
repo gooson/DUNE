@@ -14,6 +14,10 @@ related_files:
 
 # Preserve confirmed intake amounts across calendar gaps and devices
 
+## L01 follow-up
+
+The user approved a correction to the pinned-habit placement. The existing `LifeJournalPins` UUID selection now renders every eligible pinned habit as a normal record row immediately below the date. The duration-only card and its separate replay input were removed. Existing recorded habit values and pin IDs keep their original storage. The earlier duration UI evidence below describes the initial revision. The [follow-up actual gallery](../../design/phone-design-map/actual/life-habit-pins-2026-12-23/index.html) records nine passing native UI cases and 25 captures. The count regression test now confirms that unchanged Save is disabled, adds an amount, reopens the saved total, and confirms the pin after relaunch.
+
 ## Problem
 
 Life previously had selected-day totals and a list but limited visibility of day-to-day water and caffeine trends. The Watch snapshot retained only today and yesterday. A recommendation based on that window lost the last serving after a recording gap. A caffeine entry can also include a beverage volume in hydration, which must remain part of the same entry when the user repeats it.

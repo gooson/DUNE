@@ -29,11 +29,9 @@ struct LifeJournalSection: View {
     @Binding var isSelectingPins: Bool
     let receipt: LifeQuickRecordReceipt?
     let onRecord: (HabitDefinition, Date) -> Void
-    let onRepeatDuration: (HabitDefinition, Date, Double) -> Void
     let onOpenReceipt: (LifeQuickRecordReceipt) -> Void
 
     @AppStorage(LifeJournalPins.key) private var pinnedHabitIDs = ""
-    @AppStorage(LifeDurationRecentInput.key) private var recentDurationAdditions = Data()
     @State private var selectedDate = Calendar.current.startOfDay(for: Date())
     @State private var draftPinnedIDs = Set<UUID>()
 
@@ -47,14 +45,6 @@ struct LifeJournalSection: View {
 
     private var pinnedHabits: [HabitDefinition] {
         eligibleHabits.filter { pinnedIDs.contains($0.id) }
-    }
-
-    private var durationHabit: HabitDefinition? {
-        pinnedHabits.first { $0.habitType == .duration }
-    }
-
-    private var otherPinnedHabits: [HabitDefinition] {
-        pinnedHabits.filter { $0.id != durationHabit?.id }
     }
 
     private var latestDate: Date { Calendar.current.startOfDay(for: Date()) }
@@ -86,22 +76,17 @@ struct LifeJournalSection: View {
                 .datePickerStyle(.compact)
                 .accessibilityIdentifier("life-journal-date")
 
-            LifeIntakeSection(selectedDate: $selectedDate) {
-                durationCard
-            }
-            LifeMealSection(selectedDate: $selectedDate)
-
             if pinnedHabits.isEmpty {
                 Text("Pin a habit to record it here.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("life-journal-no-pins")
-            } else if !otherPinnedHabits.isEmpty {
+            } else {
                 VStack(spacing: 0) {
-                    ForEach(otherPinnedHabits, id: \.id) { habit in
+                    ForEach(pinnedHabits, id: \.id) { habit in
                         quickRow(for: habit, logs: dayLogs[habit.id] ?? [])
-                        if habit.id != otherPinnedHabits.last?.id { Divider() }
+                        if habit.id != pinnedHabits.last?.id { Divider() }
                     }
                 }
                 .padding(.horizontal, DS.Spacing.lg)
@@ -113,101 +98,13 @@ struct LifeJournalSection: View {
                receipt.matches(habit, including: logs) {
                 receipt.label(for: habit) { onOpenReceipt(receipt) }
             }
+            LifeIntakeSection(selectedDate: $selectedDate)
+            LifeMealSection(selectedDate: $selectedDate)
             automaticRecords
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .sheet(isPresented: $isSelectingPins) {
             pinSelector.onAppear { draftPinnedIDs = pinnedIDs }
-        }
-    }
-
-    @ViewBuilder
-    private var durationCard: some View {
-        if let habit = durationHabit {
-            let values = durationValues(for: habit)
-            let isBeforeStart = selectedDate < Calendar.current.startOfDay(for: habit.createdAt)
-            let record = { if !isBeforeStart { onRecord(habit, selectedDate) } }
-            let recentAmount = LifeDurationRecentInput.amount(for: habit.id, in: recentDurationAdditions)
-            LifeJournalMetricCard(
-                color: habit.iconCategory.themeColor, icon: habit.iconCategory.iconName,
-                values: values, open: record, add: record,
-                identifier: "life-journal-quick-\(habit.id.uuidString)",
-                addIdentifier: "life-intake-duration-add",
-                addLabel: Text("Add amount")
-            ) {
-                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                    Text(habit.name)
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(habit.iconCategory.themeColor)
-                    status(for: habit, logs: selectedDayLogsByHabit[habit.id] ?? [], isBeforeStart: isBeforeStart)
-                        .font(.system(.title3, design: .rounded, weight: .bold))
-                }
-            } action: {
-                Button {
-                    if let recentAmount {
-                        onRepeatDuration(habit, selectedDate, recentAmount)
-                    } else {
-                        record()
-                    }
-                } label: {
-                    HStack {
-                        Label(recentAmount == nil ? "Add amount" : "Confirm amount to add", systemImage: "clock")
-                        Spacer(minLength: DS.Spacing.xs)
-                        if let recentAmount {
-                            Text(verbatim: "+ \(recentAmount.formatted(.number.precision(.fractionLength(0...2)))) \(String(localized: "min"))")
-                                .monospacedDigit()
-                                .foregroundStyle(habit.iconCategory.themeColor)
-                        }
-                    }
-                    .font(.subheadline.weight(.semibold))
-                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("life-intake-duration-edit")
-            }
-            .disabled(isBeforeStart)
-        } else {
-            LifeJournalMetricCard(
-                color: DS.Color.vitals, icon: "clock",
-                values: [], open: { isSelectingPins = true }, add: { isSelectingPins = true },
-                identifier: "life-intake-duration-pin", addIdentifier: "life-intake-duration-add",
-                addLabel: Text("Pins")
-            ) {
-                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                    Text("Duration")
-                        .font(.subheadline.weight(.semibold))
-                    Text("—")
-                        .font(.headline)
-                        .foregroundStyle(.secondary)
-                }
-            } action: {
-                Button("Pin a habit") { isSelectingPins = true }
-                    .font(.subheadline.weight(.semibold))
-                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                    .accessibilityIdentifier("life-intake-duration-edit")
-            }
-        }
-    }
-
-    private func durationValues(for habit: HabitDefinition) -> [Double?] {
-        let calendar = Calendar.current
-        let day = calendar.startOfDay(for: selectedDate)
-        let firstDay = calendar.date(byAdding: .day, value: -6, to: day) ?? day
-        let start = calendar.startOfDay(for: habit.createdAt)
-        let matches = (logs.filter { $0.habitDefinition?.id == habit.id } + (habit.logs ?? [])).filter {
-            !$0.isAutoCompleted && $0.date >= max(start, firstDay) &&
-            calendar.startOfDay(for: $0.date) <= day
-        }
-        let unique = Dictionary(matches.map { ($0.id, $0) }, uniquingKeysWith: { _, last in last })
-        let resolved = HabitLogResolution.resolve(Array(unique.values), habitID: habit.id)
-        let grouped = Dictionary(grouping: resolved) { calendar.startOfDay(for: $0.date) }
-        return (0..<7).map { offset in
-            guard let date = calendar.date(byAdding: .day, value: offset, to: firstDay),
-                  let entries = grouped[date] else { return nil }
-            if entries.contains(where: HabitLogResolution.isExplicitlyNotDone) { return 0 }
-            let values = entries.map(\.value).filter { $0.isFinite && $0 > 0 }
-            return values.isEmpty ? nil : values.reduce(0, +)
         }
     }
 
@@ -390,7 +287,7 @@ struct LifeJournalSection: View {
                     }
                 }
             }
-            .englishNavigationTitle("Pinned Habits")
+            .navigationTitle("Pinned Habits")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

@@ -375,12 +375,25 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         app.buttons["Set daily total"].firstMatch.auditTap()
         let totalInput = app.textFields["life-quick-record-amount"].firstMatch
         XCTAssertEqual(totalInput.value as? String, "1250")
+        let save = app.buttons["life-quick-record-save"].firstMatch
+        XCTAssertFalse(save.isEnabled, "An unchanged daily total should not be submitted")
         capture("L01-Life-journal-milliliter-unchanged-edit")
-        app.buttons["life-quick-record-save"].firstMatch.auditTap()
+
+        app.buttons["Add amount"].firstMatch.auditTap()
+        XCTAssertTrue(app.fillTextInput("life-quick-record-amount", with: "25", clearExisting: false))
+        XCTAssertTrue(save.isEnabled, "A changed daily total should be saveable")
+        let keyboard = app.keyboards.firstMatch
+        if keyboard.exists { restoreJournalSaveToolbar(save, keyboard: keyboard) }
+        save.auditTap()
         XCTAssertTrue(element("life-quick-record-hero").waitForNonExistence(timeout: 5),
-                      "Saving an unchanged existing total should close the sheet")
-        XCTAssertTrue(reveal(quickID).label.contains("1,250"))
-        capture("L01-Life-journal-milliliter-unchanged-saved")
+                      "Saving the changed total should close the sheet")
+        XCTAssertTrue(reveal(quickID).label.contains("1,275"))
+        capture("L01-Life-journal-milliliter-updated-saved")
+        reveal(quickID).auditTap()
+        XCTAssertTrue(currentTotal.waitForExistence(timeout: 5))
+        XCTAssertEqual(currentTotal.label.filter(\.isNumber), "1275", "Reopening must read the saved total")
+        capture("L01-Life-journal-milliliter-updated-reopened")
+        app.buttons["life-quick-record-cancel"].firstMatch.auditTap()
 
         let healthWorkout = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-journal-workout-"))
