@@ -1,0 +1,1118 @@
+{
+  "version": "1.4.0",
+  "sourceRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6",
+  "baseRevision": "30971f56ac5cb254f4fb4933caf97c930b689f9c",
+  "verification": {
+    "unit": "20/20 (WhatsNewManager, WhatsNewStore)",
+    "iphone": "14/14 (18 media controls, current and historical release, max accessibility)",
+    "ipad": "3/3 (notifications, feature detail, release history, max accessibility)",
+    "duo-folded": "2/2 plus 1/1 expanded history recapture, LCD active before/after, 1398x2034",
+    "duo-open": "2/2, LCD-1 active before/after, native 2007x2853"
+  },
+  "captures": [
+    {
+      "file": "iphone-T11.png",
+      "screen": "T11",
+      "state": "T11 current release 1.4.0 in News",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "ko",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "4b8dca30926a26312df86cb0d7a62a158902b1c55ec3a543ec6ecf0a9fa977f7",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "checkpoint": "T11 current release 1.4.0 in News",
+        "attachment": "screen-0-1320x2868-T11 current release 1.4.0 in News_0_104C1AC8-43F8-409A-A85E-DD1385E4B015.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S05.png",
+      "screen": "S05",
+      "state": "S05 public release",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "ko",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "ed92733641a921c9e7ddc7af6957127d211737bcc751d0b80eca8342dff60e9a",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "checkpoint": "S05 public release",
+        "attachment": "screen-0-1320x2868-S05 public release_0_3699CEE2-CCF2-40F3-B90E-08910BB5BB03.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06.png",
+      "screen": "S06",
+      "state": "S06 public release feature",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "ko",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "0d52555a8bbac4b54d58f575de360cba4aa7e56391c82d05ddcf336806ab88fc",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "checkpoint": "S06 public release feature",
+        "attachment": "screen-0-1320x2868-S06 public release feature_0_6DB7FAFC-B098-45EA-842E-0C087DF5A889.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-meal-hero.png",
+      "screen": "S06",
+      "state": "S06 public release mealNutrition full resolution",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "ko",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "f91716b4eadfb5b9ab7b751e3c25e22ddeb22d4184b4c539afdc60e5f0e4f9b5",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "checkpoint": "S06 public release mealNutrition full resolution",
+        "attachment": "screen-0-1320x2868-S06 public release mealNutrition full resolution_0_D693372D-13D6-4C2F-BD9C-CE966B035683.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-meal-path.png",
+      "screen": "S06",
+      "state": "S06 public release feature path",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "ko",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "59d408c0eede3b54c2dcd2864f22c1e6d9aee80cfa4e9bd29f15a93fa66977c0",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "checkpoint": "S06 public release feature path",
+        "attachment": "screen-0-1320x2868-S06 public release feature path_0_41E89BAB-C015-459D-994A-B630057C2DDE.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S10.png",
+      "screen": "S10",
+      "state": "S10 Release history 1.4.0",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "bf3e5afa0c19c77554a324415626b0fd1a1268ef7eab3aa1621ba4c681a637be",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+        "checkpoint": "tap whatsnew-history-link",
+        "attachment": "screen-0-1320x2868-tap whatsnew-history-link_0_9C80594B-D99F-4337-9FF0-A39BB624A415.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S10-1.3.0.png",
+      "screen": "S10",
+      "state": "S10 Expanded release 1.3.0",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "6e93458c1f4cc87a9cf33462116548f918db21a5ef6af1c290b827a659d118c3",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+        "checkpoint": "tap BackButton after 1.3.0 detail",
+        "attachment": "screen-0-1320x2868-tap BackButton_0_645AF4B0-7B94-4B60-BCDA-E8FB63434B71.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-mealNutrition-detail.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 mealNutrition detail",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "62233d2f39009c7e3bfc8c583ab73029435bac44fee4cec27d36a9477084f204",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testMealNutritionAnnouncement()",
+        "checkpoint": "S06 1.4.0 mealNutrition detail",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 mealNutrition detail_0_41C65ABB-6612-417C-B37E-9573D9C1D28D.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-mealNutrition-hero.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 mealNutrition full resolution hero",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "e05d99ac81dc93955b89ae6c3ba939baa302ed59207037914b3adfa2d26a6292",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testMealNutritionAnnouncement()",
+        "checkpoint": "S06 1.4.0 mealNutrition full resolution hero",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 mealNutrition full resolution hero_0_9E66485C-FCBC-4F59-85FD-D743122537F9.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-mealNutrition-step-2.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 mealNutrition full resolution step-2",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "b4a7db2be524045c074aac0be4bed74cd6401fcb3b5cb08d1789957293c14c42",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testMealNutritionAnnouncement()",
+        "checkpoint": "S06 1.4.0 mealNutrition full resolution step-2",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 mealNutrition full resolution step-2_0_74ACA5BF-01EB-468D-9112-785BD2D6EF81.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-mealNutrition-step-3.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 mealNutrition full resolution step-3",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "3b4c03a93119e9f66dacfaaeae677d5818b2b5a3e7af4d3dee930c9776c65333",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testMealNutritionAnnouncement()",
+        "checkpoint": "S06 1.4.0 mealNutrition full resolution step-3",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 mealNutrition full resolution step-3_0_1574CAFE-E3E0-4817-A7B1-87ACC79D7029.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-dailyCheckIn-detail.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 dailyCheckIn detail",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "7e396da6b39cac48b4b6540180530849b4c49a912f1a2ebb0092ea84ff105df3",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testDailyCheckInAnnouncement()",
+        "checkpoint": "S06 1.4.0 dailyCheckIn detail",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 dailyCheckIn detail_0_A96D5BAD-B3DB-4138-9DAB-51D096712871.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-dailyCheckIn-hero.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 dailyCheckIn full resolution hero",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "b7fabcb11e08ff9aad8a222e2c975ee14dd77353cc1689e12b00d87c8b8d877a",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testDailyCheckInAnnouncement()",
+        "checkpoint": "S06 1.4.0 dailyCheckIn full resolution hero",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 dailyCheckIn full resolution hero_0_599D88DB-A50D-465E-9E96-B2D77EB56762.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-dailyCheckIn-step-2.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 dailyCheckIn full resolution step-2",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "0e84e77ff157e400d0c7007ae682edc573fe1fdefe12b99da74cee0d8f889988",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testDailyCheckInAnnouncement()",
+        "checkpoint": "S06 1.4.0 dailyCheckIn full resolution step-2",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 dailyCheckIn full resolution step-2_0_AAC83096-0B45-4FA4-89E5-9661BBC9349E.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-briefingArchive-detail.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 briefingArchive detail",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "2ffe1e55e06e4e1dffc4ff5aabbfc44a83eecb686b2530ac10306f9506bb7acf",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testBriefingArchiveAnnouncement()",
+        "checkpoint": "S06 1.4.0 briefingArchive detail",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 briefingArchive detail_0_004F0569-1378-46D1-B762-FCC1D991F901.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-briefingArchive-hero.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 briefingArchive full resolution hero",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "8e8a5cf1a40f4e9451a0d8ece6c8a658ed7a0d6c6d3bcbb4d360054a1c2f20d2",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testBriefingArchiveAnnouncement()",
+        "checkpoint": "S06 1.4.0 briefingArchive full resolution hero",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 briefingArchive full resolution hero_0_ACDE9B06-1243-4A21-9FA1-F168F0ABC796.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-briefingArchive-step-2.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 briefingArchive full resolution step-2",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "5aade26d44c39b812238f4058a855b7cee88409949b2f260ff29a4d312aa8703",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testBriefingArchiveAnnouncement()",
+        "checkpoint": "S06 1.4.0 briefingArchive full resolution step-2",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 briefingArchive full resolution step-2_0_A9C3819C-E47F-48C2-AE52-334D1E841CD9.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-intakeTrends-detail.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 intakeTrends detail",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "f9cc0626fdcf421c08936dc578b33794a416056ec2450d857673caa8e8d0e31b",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testIntakeTrendsAnnouncement()",
+        "checkpoint": "S06 1.4.0 intakeTrends detail",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 intakeTrends detail_0_B68AE89F-59FD-4844-B6C3-56C2F7A8EE2E.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-intakeTrends-hero.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 intakeTrends full resolution hero",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "dafcbd098abedd4ee41e4cabf99d2eb816ada7b2030450817efbe6b9d56942d4",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testIntakeTrendsAnnouncement()",
+        "checkpoint": "S06 1.4.0 intakeTrends full resolution hero",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 intakeTrends full resolution hero_0_51CDB542-AC80-4C64-902D-82357DA98C62.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-intakeTrends-step-2.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 intakeTrends full resolution step-2",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "8d576759887cc95f2dff6327c6d16fb4cb9eaab155b2e36a74b722d7cb1a568e",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testIntakeTrendsAnnouncement()",
+        "checkpoint": "S06 1.4.0 intakeTrends full resolution step-2",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 intakeTrends full resolution step-2_0_4F62C680-B0FD-4CE4-A0A0-763F97C100C7.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-repeatDrinkIntake-detail.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 repeatDrinkIntake detail",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "6c5a47d8dabbe0c27fa8affe566a2f040c4053765099ee49d0a287e628791535",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testRepeatDrinkIntakeAnnouncement()",
+        "checkpoint": "S06 1.4.0 repeatDrinkIntake detail",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 repeatDrinkIntake detail_0_0B7A8701-1B7C-4E1D-81A2-3F0C3C402D0D.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-repeatDrinkIntake-hero.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 repeatDrinkIntake full resolution hero",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "87ffc67f8b0c302f0a8e6cb310c1a1752c7a2b3b8c8d935c62404151c8ac319f",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testRepeatDrinkIntakeAnnouncement()",
+        "checkpoint": "S06 1.4.0 repeatDrinkIntake full resolution hero",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 repeatDrinkIntake full resolution hero_0_283E686F-8A9A-43CC-AB9E-E58E7A175897.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-repeatDrinkIntake-step-2.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 repeatDrinkIntake full resolution step-2",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "8375cd9dc3c5e31fabe43074aa39c51d248fe6ba9eca42ba37af1d004d759a2c",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testRepeatDrinkIntakeAnnouncement()",
+        "checkpoint": "S06 1.4.0 repeatDrinkIntake full resolution step-2",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 repeatDrinkIntake full resolution step-2_0_08A60A76-427F-4AAD-AE14-436B55595E40.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-repeatDrinkIntake-step-3.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 repeatDrinkIntake full resolution step-3",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "4e5700f074c1c508fd0d97f16641fb661a8b28fe0c94fdc84fba776489a855a1",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testRepeatDrinkIntakeAnnouncement()",
+        "checkpoint": "S06 1.4.0 repeatDrinkIntake full resolution step-3",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 repeatDrinkIntake full resolution step-3_0_7324558E-C955-4558-BC7B-F4AA72CD3364.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-habitQuickPins-detail.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 habitQuickPins detail",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "a1ac14f9a394a23da2f9067f5d53455f241e20fbebd5b49b6d3a6ff53c55c540",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testHabitQuickPinsAnnouncement()",
+        "checkpoint": "S06 1.4.0 habitQuickPins detail",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 habitQuickPins detail_0_7864130C-2BB2-4763-85DB-E24B333C4D82.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-habitQuickPins-hero.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 habitQuickPins full resolution hero",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "4bb2969d56a8ccadf187b59edfc4a896aea563696e85b81723c7f0e83725ef15",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testHabitQuickPinsAnnouncement()",
+        "checkpoint": "S06 1.4.0 habitQuickPins full resolution hero",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 habitQuickPins full resolution hero_0_CF7D55DF-C663-4058-A6B9-2759522BCDDC.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-habitQuickPins-step-2.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 habitQuickPins full resolution step-2",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "786ff8e34416ad3d6ee7509541d724a01b3701e0ac4dfae2c9e5cb1a1fad2573",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testHabitQuickPinsAnnouncement()",
+        "checkpoint": "S06 1.4.0 habitQuickPins full resolution step-2",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 habitQuickPins full resolution step-2_0_2B4AB308-FAB5-4D7B-872A-125030B0763F.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-badgeCollectionPosters-detail.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 badgeCollectionPosters detail",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "1eb2dbe8d005c1095061cedfd1a41687160e90e360d7056a329a4371576b7982",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testBadgeCollectionPostersAnnouncement()",
+        "checkpoint": "S06 1.4.0 badgeCollectionPosters detail",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 badgeCollectionPosters detail_0_98F9F046-C1EC-45E5-AFCF-4D48ACEDEB53.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-badgeCollectionPosters-hero.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 badgeCollectionPosters full resolution hero",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "062fb87c00f048b0234428dcf9df5bed89cdfd6ade5a5c299e0764d759f75bff",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testBadgeCollectionPostersAnnouncement()",
+        "checkpoint": "S06 1.4.0 badgeCollectionPosters full resolution hero",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 badgeCollectionPosters full resolution hero_0_02024F01-1F01-4C0A-9039-331FCE0F65EE.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-badgeCollectionPosters-step-2.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 badgeCollectionPosters full resolution step-2",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "04f0664cc09881eb191d1e65c40a30222d72f99006d0b5e2ccb6ccc3e46170fc",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testBadgeCollectionPostersAnnouncement()",
+        "checkpoint": "S06 1.4.0 badgeCollectionPosters full resolution step-2",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 badgeCollectionPosters full resolution step-2_0_A9BAB996-441E-40B9-AB2C-622C39092803.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-leagueRankingUpdates-detail.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 leagueRankingUpdates detail",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "34b8fdad7b8d953f29e21fba6f011cb7bb6a94e0f8682426d4ff997b11d33eea",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testLeagueRankingUpdatesAnnouncement()",
+        "checkpoint": "S06 1.4.0 leagueRankingUpdates detail",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 leagueRankingUpdates detail_0_A3237385-8DA9-4311-8D4A-39C1E85A9F3B.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-leagueRankingUpdates-hero.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 leagueRankingUpdates full resolution hero",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "907f8416725e5a4109f05e59f5b74bf0f8f365fd121413cd7b3edd99d476113d",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testLeagueRankingUpdatesAnnouncement()",
+        "checkpoint": "S06 1.4.0 leagueRankingUpdates full resolution hero",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 leagueRankingUpdates full resolution hero_0_D8A63FFD-31B1-4848-ACCC-203082CBAB55.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-leagueRankingUpdates-step-2.png",
+      "screen": "S06",
+      "state": "S06 1.4.0 leagueRankingUpdates full resolution step-2",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "271a85a99ab47114c8e47d91adc8964989ffeb340fd1baa462bdc3eee03981f7",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testLeagueRankingUpdatesAnnouncement()",
+        "checkpoint": "S06 1.4.0 leagueRankingUpdates full resolution step-2",
+        "attachment": "screen-0-1320x2868-S06 1.4.0 leagueRankingUpdates full resolution step-2_0_3ECCA027-CF3B-4810-93DF-E31682CA2BE8.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S05-MAX.png",
+      "screen": "S05",
+      "state": "S05 MAX feature row",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "d1209cef0d8b6ce5422f5234827316c2c70e0a1700a6aca3bad4b3594ad67598",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "checkpoint": "S05 MAX feature row",
+        "attachment": "screen-0-1320x2868-S05 MAX feature row_0_C6683827-BBCD-450A-AB3E-86F8F54B551D.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "iphone-S06-MAX.png",
+      "screen": "S06",
+      "state": "S06 MAX readable summary",
+      "device": "iPhone 18 Pro Max",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "867689d0e958ee10e475b046e586c01223d6a429c949e3443bfea176f089f5a4",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-05-42-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "checkpoint": "S06 MAX readable summary",
+        "attachment": "screen-0-1320x2868-S06 MAX readable summary_0_82F16945-778A-4E4F-847C-A8E1F6A53C0D.png",
+        "deviceId": "FC348F66-5151-4D5D-BBF4-EF056115AD67",
+        "testRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6"
+      }
+    },
+    {
+      "file": "ipad-T11.png",
+      "screen": "T11",
+      "state": "T11 current release 1.4.0 in News",
+      "device": "iPad Pro 13-inch (M5)",
+      "runtime": "iOS 27.3",
+      "language": "ko",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "956c707467f16f21c7a7cdf6deca9694ec4dab9ec30c309870653b99b46b1d34",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-31-43-+0900.xcresult",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "checkpoint": "T11 current release 1.4.0 in News",
+        "attachment": "T11 current release 1.4.0 in News_0_CC7123AD-FE33-4499-B336-32E0BF8BA1EE.png",
+        "deviceId": "A617F940-7EB5-471E-871F-D0288F84583A",
+        "testRevision": "ff92f04680c4ed59b2a62472f1ec6a866c783620"
+      }
+    },
+    {
+      "file": "ipad-S05.png",
+      "screen": "S05",
+      "state": "S05 public release",
+      "device": "iPad Pro 13-inch (M5)",
+      "runtime": "iOS 27.3",
+      "language": "ko",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "03d916407736382ba1332bf32befc4b01ff4325a8f8fe3a2b5e718348703f6c4",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-31-43-+0900.xcresult",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "checkpoint": "S05 public release",
+        "attachment": "S05 public release_0_5F726EC8-A1AD-4846-95DE-16CBCEA50074.png",
+        "deviceId": "A617F940-7EB5-471E-871F-D0288F84583A",
+        "testRevision": "ff92f04680c4ed59b2a62472f1ec6a866c783620"
+      }
+    },
+    {
+      "file": "ipad-S06.png",
+      "screen": "S06",
+      "state": "S06 public release feature",
+      "device": "iPad Pro 13-inch (M5)",
+      "runtime": "iOS 27.3",
+      "language": "ko",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "6512dcc3b99c23776692e52363c3adc2be62f811dadda5b8125b1fdfd668228a",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-31-43-+0900.xcresult",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "checkpoint": "S06 public release feature",
+        "attachment": "S06 public release feature_0_A65659F8-0F59-4B56-9370-550BE5198428.png",
+        "deviceId": "A617F940-7EB5-471E-871F-D0288F84583A",
+        "testRevision": "ff92f04680c4ed59b2a62472f1ec6a866c783620"
+      }
+    },
+    {
+      "file": "ipad-S06-meal-hero.png",
+      "screen": "S06",
+      "state": "S06 public release mealNutrition full resolution",
+      "device": "iPad Pro 13-inch (M5)",
+      "runtime": "iOS 27.3",
+      "language": "ko",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "8535ff46a07cc2e04d0a37118eded72c14925c809c1c715edefc5faf96343ada",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-31-43-+0900.xcresult",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "checkpoint": "S06 public release mealNutrition full resolution",
+        "attachment": "S06 public release mealNutrition full resolution_0_3E786414-0444-4CE8-911A-3513EB2ED5A4.png",
+        "deviceId": "A617F940-7EB5-471E-871F-D0288F84583A",
+        "testRevision": "ff92f04680c4ed59b2a62472f1ec6a866c783620"
+      }
+    },
+    {
+      "file": "ipad-S06-meal-path.png",
+      "screen": "S06",
+      "state": "S06 public release feature path",
+      "device": "iPad Pro 13-inch (M5)",
+      "runtime": "iOS 27.3",
+      "language": "ko",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "2bdbece07ac2b361354485d8780566d2010a80e4fe54f24de781856c3c6356c7",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-31-43-+0900.xcresult",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "checkpoint": "S06 public release feature path",
+        "attachment": "S06 public release feature path_0_2F1808EA-A808-4B1C-93C3-2BA486647185.png",
+        "deviceId": "A617F940-7EB5-471E-871F-D0288F84583A",
+        "testRevision": "ff92f04680c4ed59b2a62472f1ec6a866c783620"
+      }
+    },
+    {
+      "file": "ipad-S10.png",
+      "screen": "S10",
+      "state": "S10 Release history 1.4.0",
+      "device": "iPad Pro 13-inch (M5)",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "0bc27755f01ae30bd78a5f0aeb2c9a8c706fc9e3dd19c3889c2219c9d061a136",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-31-43-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+        "checkpoint": "S10 Release history 1.4.0",
+        "attachment": "S10 Release history 1.4_0_E41AD71B-8902-4C6F-AB1E-95F5476E6260.0",
+        "deviceId": "A617F940-7EB5-471E-871F-D0288F84583A",
+        "testRevision": "ff92f04680c4ed59b2a62472f1ec6a866c783620"
+      }
+    },
+    {
+      "file": "ipad-S10-1.3.0.png",
+      "screen": "S10",
+      "state": "S10 Expanded release 1.3.0",
+      "device": "iPad Pro 13-inch (M5)",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "1f8adc6e437c9c75ae4e6088d8e9c79abf13c7b3f8395d75fc63fd59cfbbf098",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-31-43-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+        "checkpoint": "S10 Expanded release 1.3.0",
+        "attachment": "S10 Expanded release 1.3_0_A7EB91D2-E783-4ED6-8FAA-175197680726.0",
+        "deviceId": "A617F940-7EB5-471E-871F-D0288F84583A",
+        "testRevision": "ff92f04680c4ed59b2a62472f1ec6a866c783620"
+      }
+    },
+    {
+      "file": "ipad-S05-MAX.png",
+      "screen": "S05",
+      "state": "S05 MAX feature row",
+      "device": "iPad Pro 13-inch (M5)",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "33d59ced9c97c4d6ac24d8cdf7975364f1df4d4d49d6ea83d9d539f3ad796ec7",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-31-43-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "checkpoint": "S05 MAX feature row",
+        "attachment": "S05 MAX feature row_0_22DD700F-F316-422A-BF7F-12EFAFD03A30.png",
+        "deviceId": "A617F940-7EB5-471E-871F-D0288F84583A",
+        "testRevision": "ff92f04680c4ed59b2a62472f1ec6a866c783620"
+      }
+    },
+    {
+      "file": "ipad-S06-MAX.png",
+      "screen": "S06",
+      "state": "S06 MAX readable summary",
+      "device": "iPad Pro 13-inch (M5)",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "446a01197e0f22894e34a3da7bf44ef5111d72ad0db97e3b5e119b59fd3f3e65",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-31-43-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "checkpoint": "S06 MAX readable summary",
+        "attachment": "S06 MAX readable summary_0_80027AFA-574E-4354-B2E8-738574B21943.png",
+        "deviceId": "A617F940-7EB5-471E-871F-D0288F84583A",
+        "testRevision": "ff92f04680c4ed59b2a62472f1ec6a866c783620"
+      }
+    },
+    {
+      "file": "duo-folded-T11.png",
+      "screen": "T11",
+      "state": "T11 current release 1.4.0 in News",
+      "device": "iPhone Duo folded",
+      "runtime": "iOS 27.3",
+      "language": "ko",
+      "width": 1398,
+      "height": 2034,
+      "sha256": "c109cf4d9b4ef8df4074ffd80899380a5f4b9e6a6c52e1b19503fc15b1108c07",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-35-55-+0900.xcresult",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "checkpoint": "T11 current release 1.4.0 in News",
+        "attachment": "T11 current release 1.4.0 in News_0_54D2119C-DED6-4A1A-BC36-1D5119FCD373.png",
+        "deviceId": "ADAA1375-15D8-49F9-8277-8B1D4DAEC7F3",
+        "testRevision": "ff92f04680c4ed59b2a62472f1ec6a866c783620"
+      }
+    },
+    {
+      "file": "duo-folded-S05.png",
+      "screen": "S05",
+      "state": "S05 public release",
+      "device": "iPhone Duo folded",
+      "runtime": "iOS 27.3",
+      "language": "ko",
+      "width": 1398,
+      "height": 2034,
+      "sha256": "6e932fe4459804c6fe59f147c75ce190bf92c38e96701afc2e71c316347a2063",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-35-55-+0900.xcresult",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "checkpoint": "S05 public release",
+        "attachment": "S05 public release_0_376BC11F-4EC5-4914-836F-5DA59911BD2A.png",
+        "deviceId": "ADAA1375-15D8-49F9-8277-8B1D4DAEC7F3",
+        "testRevision": "ff92f04680c4ed59b2a62472f1ec6a866c783620"
+      }
+    },
+    {
+      "file": "duo-folded-S06.png",
+      "screen": "S06",
+      "state": "S06 public release feature",
+      "device": "iPhone Duo folded",
+      "runtime": "iOS 27.3",
+      "language": "ko",
+      "width": 1398,
+      "height": 2034,
+      "sha256": "8fd9be47d3c251fd6304be214a4732fab97a435f7e71cc8f2e076bf84ec8ece3",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-35-55-+0900.xcresult",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "checkpoint": "S06 public release feature",
+        "attachment": "S06 public release feature_0_D81C5AC5-1D23-4EB8-8F3C-5E91A0F35384.png",
+        "deviceId": "ADAA1375-15D8-49F9-8277-8B1D4DAEC7F3",
+        "testRevision": "ff92f04680c4ed59b2a62472f1ec6a866c783620"
+      }
+    },
+    {
+      "file": "duo-folded-S06-meal-hero.png",
+      "screen": "S06",
+      "state": "S06 public release mealNutrition full resolution",
+      "device": "iPhone Duo folded",
+      "runtime": "iOS 27.3",
+      "language": "ko",
+      "width": 1398,
+      "height": 2034,
+      "sha256": "4359e4dd348d4ad69b486769e3f6237e031938261f1d26de23adeff84832f74a",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-35-55-+0900.xcresult",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "checkpoint": "S06 public release mealNutrition full resolution",
+        "attachment": "S06 public release mealNutrition full resolution_0_A17CBD0B-0589-4DAD-BEC4-27F883C3F2F7.png",
+        "deviceId": "ADAA1375-15D8-49F9-8277-8B1D4DAEC7F3",
+        "testRevision": "ff92f04680c4ed59b2a62472f1ec6a866c783620"
+      }
+    },
+    {
+      "file": "duo-folded-S06-meal-path.png",
+      "screen": "S06",
+      "state": "S06 public release feature path",
+      "device": "iPhone Duo folded",
+      "runtime": "iOS 27.3",
+      "language": "ko",
+      "width": 1398,
+      "height": 2034,
+      "sha256": "ffcb540998bef33281d0722fa107131297a651562950458b310d8a81e07396b6",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-35-55-+0900.xcresult",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "checkpoint": "S06 public release feature path",
+        "attachment": "S06 public release feature path_0_D5CCF528-2FDE-41F3-9C47-084787E39347.png",
+        "deviceId": "ADAA1375-15D8-49F9-8277-8B1D4DAEC7F3",
+        "testRevision": "ff92f04680c4ed59b2a62472f1ec6a866c783620"
+      }
+    },
+    {
+      "file": "duo-folded-S10.png",
+      "screen": "S10",
+      "state": "S10 Release history 1.4.0",
+      "device": "iPhone Duo folded",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1398,
+      "height": 2034,
+      "sha256": "e8dc9aa57be5065a63601da4f25b4af079ecfe4ad30345a190a46c8e828cfa04",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-35-55-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+        "checkpoint": "S10 Release history 1.4.0",
+        "attachment": "S10 Release history 1.4_0_EAF2A229-1484-4672-B625-54D8E29042CC.0",
+        "deviceId": "ADAA1375-15D8-49F9-8277-8B1D4DAEC7F3",
+        "testRevision": "ff92f04680c4ed59b2a62472f1ec6a866c783620"
+      }
+    },
+    {
+      "file": "duo-folded-S10-1.3.0.png",
+      "screen": "S10",
+      "state": "S10 Expanded release 1.3.0",
+      "device": "iPhone Duo folded",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1398,
+      "height": 2034,
+      "sha256": "e215250c46abc5368c6bae8c0b9c9dd6f095ead8b089610f813f38c6b4c41fb6",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-42-28-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+        "checkpoint": "S10 Expanded release 1.3.0",
+        "attachment": "S10 Expanded release 1.3_0_9ABCBD60-8D43-4A07-8C8D-BE2BDAB15344.0",
+        "deviceId": "ADAA1375-15D8-49F9-8277-8B1D4DAEC7F3",
+        "testRevision": "560b0d72153217c38389e1b9168ded5710f9bdfe"
+      }
+    },
+    {
+      "file": "duo-open-T11.png",
+      "screen": "T11",
+      "state": "T11 current release 1.4.0 in News",
+      "device": "iPhone Duo unfolded",
+      "runtime": "iOS 27.3",
+      "language": "ko",
+      "width": 2006,
+      "height": 2852,
+      "sha256": "431f2b514edfbb90444f97cd7ba47d899b119be95fb06181b6caa2d54de6acf5",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-39-11-+0900.xcresult",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "checkpoint": "T11 current release 1.4.0 in News",
+        "attachment": "T11 current release 1.4.0 in News_0_EB8CD6E2-8294-4222-A84D-48C1AF989FFC.png",
+        "deviceId": "ADAA1375-15D8-49F9-8277-8B1D4DAEC7F3",
+        "testRevision": "ff92f04680c4ed59b2a62472f1ec6a866c783620"
+      }
+    },
+    {
+      "file": "duo-open-S05.png",
+      "screen": "S05",
+      "state": "S05 public release",
+      "device": "iPhone Duo unfolded",
+      "runtime": "iOS 27.3",
+      "language": "ko",
+      "width": 2006,
+      "height": 2852,
+      "sha256": "1bc9230b754848c069f82cd12036695f3f4252ee2083e35f09a408e93d772c40",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-39-11-+0900.xcresult",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "checkpoint": "S05 public release",
+        "attachment": "S05 public release_0_8CF777EA-07F3-416F-98AB-839F2790459F.png",
+        "deviceId": "ADAA1375-15D8-49F9-8277-8B1D4DAEC7F3",
+        "testRevision": "ff92f04680c4ed59b2a62472f1ec6a866c783620"
+      }
+    },
+    {
+      "file": "duo-open-S06.png",
+      "screen": "S06",
+      "state": "S06 public release feature",
+      "device": "iPhone Duo unfolded",
+      "runtime": "iOS 27.3",
+      "language": "ko",
+      "width": 2006,
+      "height": 2852,
+      "sha256": "23fe34461e47cb30c62bab2d7df92c07b3a9e264d86a9eeb1b0f15e69779b2a6",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-39-11-+0900.xcresult",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "checkpoint": "S06 public release feature",
+        "attachment": "S06 public release feature_0_0792FDCD-ABB3-4F94-8347-328D5D2C3CFC.png",
+        "deviceId": "ADAA1375-15D8-49F9-8277-8B1D4DAEC7F3",
+        "testRevision": "ff92f04680c4ed59b2a62472f1ec6a866c783620"
+      }
+    },
+    {
+      "file": "duo-open-S06-meal-hero.png",
+      "screen": "S06",
+      "state": "S06 public release mealNutrition full resolution",
+      "device": "iPhone Duo unfolded",
+      "runtime": "iOS 27.3",
+      "language": "ko",
+      "width": 2006,
+      "height": 2852,
+      "sha256": "9b7640683eabdb1ddafe36fb14886e9b2b963e4129af19009ae0916e11057d6c",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-39-11-+0900.xcresult",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "checkpoint": "S06 public release mealNutrition full resolution",
+        "attachment": "S06 public release mealNutrition full resolution_0_3F5EDCA9-BAFD-4B25-9B16-6719073068B1.png",
+        "deviceId": "ADAA1375-15D8-49F9-8277-8B1D4DAEC7F3",
+        "testRevision": "ff92f04680c4ed59b2a62472f1ec6a866c783620"
+      }
+    },
+    {
+      "file": "duo-open-S06-meal-path.png",
+      "screen": "S06",
+      "state": "S06 public release feature path",
+      "device": "iPhone Duo unfolded",
+      "runtime": "iOS 27.3",
+      "language": "ko",
+      "width": 2006,
+      "height": 2852,
+      "sha256": "c6cafeea11c9bbfa391fea431124c742f53cb609ba719e8cab3fd4f413e43043",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-39-11-+0900.xcresult",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "checkpoint": "S06 public release feature path",
+        "attachment": "S06 public release feature path_0_65FCB3F2-20A2-46C9-924C-1B4413C0F804.png",
+        "deviceId": "ADAA1375-15D8-49F9-8277-8B1D4DAEC7F3",
+        "testRevision": "ff92f04680c4ed59b2a62472f1ec6a866c783620"
+      }
+    },
+    {
+      "file": "duo-open-S10.png",
+      "screen": "S10",
+      "state": "S10 Release history 1.4.0",
+      "device": "iPhone Duo unfolded",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 2006,
+      "height": 2852,
+      "sha256": "0ca0ad0dd9ab4d06bafc2b645755d38139e09ab567a997723cf838a1e6761d51",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-39-11-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+        "checkpoint": "S10 Release history 1.4.0",
+        "attachment": "S10 Release history 1.4_0_F92EB7E0-1863-4849-852B-8DF7000BECE1.0",
+        "deviceId": "ADAA1375-15D8-49F9-8277-8B1D4DAEC7F3",
+        "testRevision": "ff92f04680c4ed59b2a62472f1ec6a866c783620"
+      }
+    },
+    {
+      "file": "duo-open-S10-1.3.0.png",
+      "screen": "S10",
+      "state": "S10 Expanded release 1.3.0",
+      "device": "iPhone Duo unfolded",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 2006,
+      "height": 2852,
+      "sha256": "e082bea4307d36427b92e28f87fde34a9b873e88714eef80211a5678a006443c",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.23_12-39-11-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+        "checkpoint": "S10 Expanded release 1.3.0",
+        "attachment": "S10 Expanded release 1.3_0_F9D888E9-9C3D-44D8-B9F8-4685179582B2.0",
+        "deviceId": "ADAA1375-15D8-49F9-8277-8B1D4DAEC7F3",
+        "testRevision": "ff92f04680c4ed59b2a62472f1ec6a866c783620"
+      }
+    }
+  ],
+  "missing": [],
+  "duoDisplayVerification": "duo-display-verification.json"
+}

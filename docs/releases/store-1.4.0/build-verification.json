@@ -1,0 +1,81 @@
+{
+  "sourceRevision": "1ca03f4bfec276f08e01cb064be7a79017938df6",
+  "version": "1.4.0",
+  "build": "1",
+  "archiveCodeSignVerified": true,
+  "archiveBytes": 378729774,
+  "bundles": [
+    {
+      "bundle": "DUNE.app",
+      "identifier": "com.raftel.dailve",
+      "version": "1.4.0",
+      "build": "1",
+      "gameCenter": true,
+      "getTaskAllow": true
+    },
+    {
+      "bundle": "DUNEWidget.appex",
+      "identifier": "com.raftel.dailve.widget",
+      "version": "1.4.0",
+      "build": "1",
+      "gameCenter": false,
+      "getTaskAllow": true
+    },
+    {
+      "bundle": "DUNEWatch.app",
+      "identifier": "com.raftel.dailve.watchkitapp",
+      "version": "1.4.0",
+      "build": "1",
+      "gameCenter": true,
+      "getTaskAllow": true
+    },
+    {
+      "bundle": "DUNEWatchWidget.appex",
+      "identifier": "com.raftel.dailve.watchkitapp.widget",
+      "version": "1.4.0",
+      "build": "1",
+      "gameCenter": false,
+      "getTaskAllow": true
+    }
+  ],
+  "releaseCatalogMatches": true,
+  "releaseMediaMatches": 18,
+  "ipaCodeSignVerified": true,
+  "ipaBytes": 159480000,
+  "ipaSha256": "c59e417a567698bb169d1d9061cfe1bd48b04084d820a4a919958072176f3ec0",
+  "distributionBundles": [
+    {
+      "bundle": "DUNE.app",
+      "version": "1.4.0",
+      "build": "1",
+      "distributionSigned": true,
+      "gameCenter": true,
+      "getTaskAllow": false
+    },
+    {
+      "bundle": "DUNEWidget.appex",
+      "version": "1.4.0",
+      "build": "1",
+      "distributionSigned": true,
+      "gameCenter": false,
+      "getTaskAllow": false
+    },
+    {
+      "bundle": "DUNEWatch.app",
+      "version": "1.4.0",
+      "build": "1",
+      "distributionSigned": true,
+      "gameCenter": true,
+      "getTaskAllow": false
+    },
+    {
+      "bundle": "DUNEWatchWidget.appex",
+      "version": "1.4.0",
+      "build": "1",
+      "distributionSigned": true,
+      "gameCenter": false,
+      "getTaskAllow": false
+    }
+  ],
+  "uploaded": false
+}

@@ -1,6 +1,6 @@
 # DUNE 1.4.0 App Store 업데이트 설명
 
-[새 소식 초안](whats-new.json)의 `localizations`에 한국어(ko), 미국 영어(en-US), 일본어(ja), 스페인어(es-ES), 간체 중국어(zh-Hans), 번체 중국어(zh-Hant) 문구를 준비했다. 각 언어의 `whatsNew`는 같은 순서로 여덟 가지 변경을 설명한다. 버전은 1.4.0 (1)로 준비하며 App Store Connect 저장·바이너리 업로드·심사 제출은 아직 진행하지 않았다.
+[새 소식 초안](whats-new.json)의 `localizations`에 한국어(ko), 미국 영어(en-US), 일본어(ja), 스페인어(es-ES), 간체 중국어(zh-Hans), 번체 중국어(zh-Hant) 문구를 준비했다. 각 언어의 `whatsNew`는 같은 순서로 여덟 가지 변경을 설명한다. [App Store Connect의 iOS 1.4.0 초안](https://appstoreconnect.apple.com/apps/6759668686/distribution/ios/version/inflight)을 `PREPARE_FOR_SUBMISSION`으로 생성하고 6개 언어의 새 소식을 저장했다. 모두 원문과 일치하고 1.3.0 메타데이터 및 1.4.0의 다른 지역별 메타데이터는 유지됐음을 [재조회 기록](app-store-connect-verification.json)으로 확인했다. 1.3.0의 출시 유형 `AFTER_APPROVAL`을 이어받으며 두 버전에서 Game Center가 활성화된 상태도 확인했다. 1.4.0 (1) 바이너리 업로드 및 심사 제출은 아직 진행하지 않았다.
 
 [1.3.0 출시 설정](../game-center-competition-release.md) 후속 커밋 `51be14bc8`(#1228)부터 `30971f56a`(#1249)까지의 [변경 범위](https://github.com/gooson/DUNE/compare/51be14bc8...30971f56a)를 검토했다. 인앱 공지와 스토어 문구의 기능별 사용 경로, 출처, PR 및 검증 상태는 [1.4.0 공지 자료](../whats-new-media-1.4.0.md)에 기록한다. 사진별 원본과 변환 정보는 [미디어 출처](media-provenance.json)에서 확인한다.
 
@@ -18,3 +18,7 @@
 | 운동 리그 순위 | Today·Activity의 운동 리그에서 5K 타임·세계·친구 순위를 확인한다. Game Center 연결, 종목별 게시 동의 및 인정 기준에 맞는 운동·거리 기록이 필요하다. 순위 조회와 점수 게시 결과는 각각 확인한다. 친구 필터에서도 동의한 종목의 점수는 전 세계 순위표에 공개된다. |
 
 기능 도입 단계의 실제 화면은 공개 가능한 합성 테스트 기록으로 구성했다. 해당 단계에서의 검증은 통합 1.4.0 (1)의 재검증과 구분한다. 실제 사용자의 기록·계정으로 식품 인식, 건강 앱 데이터 읽기·쓰기, 시스템 체크인 알림 배너, Watch 간 섭취 기록 전달 및 Game Center 점수 게시를 검증한 범위는 [공지 자료의 검증 기록](../whats-new-media-1.4.0.md#공개-전-확인)에서 확인한다.
+
+## 배포 아카이브
+
+Release 아카이브와 App Store 목적의 로컬 서명 IPA를 생성했다. 1.4.0 (1)의 4개 앱·확장 번들과 Apple Distribution 서명, Game Center entitlement 및 공지 리소스를 확인했다. [검증 기록](build-verification.json)에 아카이브 크기, IPA 크기·해시와 각 번들의 상태를 보존한다.

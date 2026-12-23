@@ -62,7 +62,7 @@ Today → 알림 → 새 소식에서 식사·영양을 대표 기능으로 안�
 
 ## 공개 전 확인
 
-- 1.4.0 (1) 배포 대상 공통 버전, Release 빌드, 번들 내 공지·미디어, 기존 버전 바이트 보존 및 문자열 카탈로그 확인은 진행 중이다.
-- 최신 알림 T11, 새 소식 목록 S05, 상세 S06, 이력 S10의 1.4.0 실제 화면 및 큰 글씨, 각 카드의 사진 확대·복귀·시작 경로 검증은 진행 중이다. iPhone, iPad, Duo 접힘·펼침별 실행 결과와 새 캡처의 범위를 기록한다.
-- Watch 공지 목록은 없으며 Watch 앱·확장의 버전과 리소스는 빌드로 확인한다.
-- App Store Connect 메타데이터 저장, 업로드 및 심사 제출은 수행하지 않았다.
+- 1.4.0 (1) Release 아카이브 및 App Store 배포용 로컬 IPA 내보내기가 통과했다. 아카이브와 배포용 IPA의 iOS 앱·iOS 위젯·Watch 앱·Watch 위젯 4개 버전이 모두 일치하고 공지 JSON·HEIC 18장의 원본 해시를 확인했다. 배포용 IPA는 152.09 MiB이며 네 번들의 Apple Distribution 서명, `get-task-allow=false`, 본 앱과 Watch의 Game Center entitlement 및 중첩 코드 서명을 검증했다. [빌드 검증 결과](store-1.4.0/build-verification.json). 기존 버전 JSON 바이트 보존, 69개 누적 ID, 63개 필수 문자열 키 및 118개 실제 원본 시안 링크, en·ko·ja와 문자열 카탈로그 포맷도 통과했다.
+- 전용 iPhone 18 Pro Max의 선택 UI 14/14와 `WhatsNewManagerTests`·`WhatsNewStoreTests` 단위 20/20이 통과했다. 알림 T11, 목록 S05, 상세 S06의 8개 공지·18장 사진 확대와 복귀, 이력 S10 및 최대 글씨를 확인했다. iPad Pro 13형(M5) 3/3, Duo 접힘·펼침 각 2/2의 대표 경로도 통과했다. Duo 접힘 이력 펼침 캡처는 복귀 후 상태 확인을 추가해 1/1로 재촬영했다. 총 실제 화면 58장을 보존했고 6건의 활성 패널 readback에서 접힘 LCD, 펼침 LCD-1을 확인했다. 수치 힌지각은 측정하지 않았다. [실제 화면 및 출처](../design/phone-design-map/actual/whats-new-1.4.0/index.html).
+- Watch 공지 목록은 없으며 Watch 앱·확장의 버전과 서명은 실제 배포용 IPA에서 확인했다. 실기기와 연결된 Watch의 섭취 전송 및 실제 Game Center 점수 게시는 이번 릴리스 공지 검증에서 수행하지 않았다.
+- App Store Connect iOS 1.4.0 제출 준비 초안과 6개 언어 새 소식을 저장했다. 6개 저장값의 일치와 1.3.0 메타데이터 보존을 [재조회 기록](store-1.4.0/app-store-connect-verification.json)에서 확인했다. 바이너리 업로드 및 심사 제출은 수행하지 않았다.

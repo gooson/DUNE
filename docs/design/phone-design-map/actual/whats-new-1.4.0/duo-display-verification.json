@@ -1,0 +1,108 @@
+{
+  "numericHingeAngleMeasured": false,
+  "postureSetterSourceRevision": "7acb090dd7d28fb0aea8e1907211ceff15aa450e",
+  "states": [
+    {
+      "pose": "folded",
+      "stage": "before",
+      "deviceId": "ADAA1375-15D8-49F9-8277-8B1D4DAEC7F3",
+      "activeDisplay": {
+        "displayId": 1,
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "backlightState": "activeOn",
+        "active": true
+      },
+      "source": "xcrun devicectl device info displays"
+    },
+    {
+      "pose": "folded",
+      "stage": "after",
+      "deviceId": "ADAA1375-15D8-49F9-8277-8B1D4DAEC7F3",
+      "activeDisplay": {
+        "displayId": 1,
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "backlightState": "activeOn",
+        "active": true
+      },
+      "source": "xcrun devicectl device info displays"
+    },
+    {
+      "pose": "open",
+      "stage": "before",
+      "deviceId": "ADAA1375-15D8-49F9-8277-8B1D4DAEC7F3",
+      "activeDisplay": {
+        "displayId": 3,
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "backlightState": "activeOn",
+        "active": true
+      },
+      "source": "xcrun devicectl device info displays"
+    },
+    {
+      "pose": "open",
+      "stage": "after",
+      "deviceId": "ADAA1375-15D8-49F9-8277-8B1D4DAEC7F3",
+      "activeDisplay": {
+        "displayId": 3,
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "backlightState": "activeOn",
+        "active": true
+      },
+      "source": "xcrun devicectl device info displays"
+    },
+    {
+      "pose": "folded-history-recapture",
+      "stage": "before",
+      "deviceId": "ADAA1375-15D8-49F9-8277-8B1D4DAEC7F3",
+      "activeDisplay": {
+        "displayId": 1,
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "backlightState": "activeOn",
+        "active": true
+      },
+      "source": "xcrun devicectl device info displays"
+    },
+    {
+      "pose": "folded-history-recapture",
+      "stage": "after",
+      "deviceId": "ADAA1375-15D8-49F9-8277-8B1D4DAEC7F3",
+      "activeDisplay": {
+        "displayId": 1,
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "backlightState": "activeOn",
+        "active": true
+      },
+      "source": "xcrun devicectl device info displays"
+    }
+  ]
+}
