@@ -115,7 +115,7 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
     }
 
     private func checkSurfaceShare(title: String, range: String? = nil, summary: String,
-                                   shareButton: XCUIElement? = nil) {
+                                   shareButton: XCUIElement? = nil, expectedDetails: [String] = []) {
         let button = shareButton ?? app.buttons["period-share-button"].firstMatch
         if shareButton == nil {
             XCTAssertTrue(app.scrollToHittableElementIfNeeded("period-share-button", maxSwipes: 12))
@@ -128,6 +128,7 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("hero-share-image").waitForExistence(timeout: 15))
         waitForValue("hero-share-image", containing: title)
         waitForValue("hero-share-image", containing: summary)
+        for detail in expectedDetails { waitForValue("hero-share-image", containing: detail) }
         if let range { waitForValue("hero-share-image", containing: range) }
         else { waitForValue("hero-share-image", containing: " – ") }
         assertLayouts(metric: title.lowercased().replacingOccurrences(of: " ", with: "-"))
@@ -183,7 +184,10 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
         XCTAssertTrue(element(AXID.activityWeeklyStatsDetailScreen).waitForExistence(timeout: 15))
         let range = element(AXID.weeklyStatsChartVisibleRange)
         XCTAssertTrue(range.waitForExistence(timeout: 15))
-        checkSurfaceShare(title: "Daily Breakdown", range: range.label, summary: "Total")
+        let endpoints = range.label.components(separatedBy: " – ")
+        XCTAssertEqual(endpoints.count, 2, "Chart exposes both selected range endpoints")
+        // Export includes the year for each endpoint. Verify both dates against the live card.
+        checkSurfaceShare(title: "Daily Breakdown", summary: "Total", expectedDetails: endpoints)
     }
 
     func testWellnessScoreSharesVisiblePeriod() {
@@ -249,9 +253,19 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("activity-section-pr", maxSwipes: 12))
         app.buttons["activity-section-pr"].firstMatch.auditTap()
         XCTAssertTrue(element("activity-personal-records-detail-screen").waitForExistence(timeout: 15))
+        let pace = app.buttons["activity-personal-records-kind-fastestPace"].firstMatch
+        let chipBar = app.scrollViews["activity-personal-records-chip-bar"].firstMatch
+        XCTAssertTrue(pace.waitForExistence(timeout: 10))
+        for _ in 0..<6 where !pace.isHittable { chipBar.swipeLeft() }
+        XCTAssertTrue(pace.isHittable)
+        pace.auditTap()
+        XCTAssertTrue(pace.isSelected)
         let range = app.staticTexts["activity-personal-records-chart-range"].firstMatch
+        let unit = app.staticTexts["activity-personal-records-chart-unit"].firstMatch
         XCTAssertTrue(range.waitForExistence(timeout: 15))
-        checkSurfaceShare(title: "PR Timeline", range: range.label, summary: "Latest Record")
+        XCTAssertTrue(unit.waitForExistence(timeout: 15))
+        checkSurfaceShare(title: "Pace History", range: range.label, summary: "Latest Record",
+                          expectedDetails: ["Fastest Pace", unit.label])
     }
 
     func testBodyHistorySharesSelectedMetricAndSource() {
@@ -295,7 +309,7 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
 
     func testHRVMonthHistoricalLayouts() {
         var configuration = launchConfiguration
-        configuration.additionalArguments = fixtureArguments(metric: "hrv")
+        configuration.additionalArguments = fixtureArguments(metric: "hrv") + ["--ui-health-trend-fixture"]
         launchApp(with: configuration)
         XCTAssertTrue(element("metric-detail-screen-hrv").waitForExistence(timeout: 15))
         selectPeriod("M", basis: "Daily averages")
