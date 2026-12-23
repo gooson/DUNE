@@ -21978,6 +21978,29 @@
         }
       }
     },
+    "Compare global and friends rankings with eligible indoor and outdoor 5K runs. Sharing an event publishes scores to the worldwide leaderboard. Friends filters the ranking view." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compare global and friends rankings with eligible indoor and outdoor 5K runs. Sharing an event publishes scores to the worldwide leaderboard. Friends filters the ranking view."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "条件を満たす屋内・屋外の5Kランで世界と友達のランキングを比較できます。種目の公開に同意すると世界ランキングにスコアが掲載されます。友達タブで表示範囲を絞ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "조건을 충족한 실내·실외 5K 러닝으로 전 세계와 친구 순위를 비교해요. 종목 공개에 동의하면 전 세계 순위표에 기록이 게시돼요. 친구 탭은 순위 표시 범위를 선택해요."
+          }
+        }
+      }
+    },
     "Compare intake" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -22272,29 +22295,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "최근 5일과 이전 평균을 비교하세요."
-          }
-        }
-      }
-    },
-    "Compare the recognized text with the package before reviewing the results." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compare the recognized text with the package before reviewing the results."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "認識した文字をパッケージと照らし合わせてから結果を確認します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "인식한 문구를 포장지와 비교한 뒤 결과를 검토하세요."
           }
         }
       }
@@ -34529,29 +34529,6 @@
         }
       }
     },
-    "Example nutrition label and recognized text awaiting review" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Example nutrition label and recognized text awaiting review"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "確認前の栄養成分表示の例と認識された文字"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "검토 전 영양표 예시와 인식된 문구"
-          }
-        }
-      }
-    },
     "Example Record" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -37974,6 +37951,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "음식과 분량"
+          }
+        }
+      }
+    },
+    "Food and amount review with package photo, recognized nutrition label text and food name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Food and amount review with package photo, recognized nutrition label text and food name"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パッケージ写真、認識された栄養成分表示の文字と食品名を表示した食品と量の確認画面"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "포장지 사진, 인식된 영양표 문구와 음식 이름을 표시한 음식·분량 검토"
           }
         }
       }
@@ -63856,25 +63856,25 @@
         }
       }
     },
-    "Open Check-in in Today. Choose a reminder schedule or open today’s check-in to review and save your reflection." : {
+    "Open Check-in in Today. Choose a reminder schedule and allow notifications, or open today’s check-in to review and save your reflection." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Check-in in Today. Choose a reminder schedule or open today’s check-in to review and save your reflection."
+            "value" : "Open Check-in in Today. Choose a reminder schedule and allow notifications, or open today’s check-in to review and save your reflection."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todayのチェックインでリマインダーの予定を設定するか、今日のチェックインを開いて記録を確認し、感想を保存します。"
+            "value" : "Todayのチェックインでリマインダーの予定を設定し、通知を許可します。今日のチェックインを開いて感想を保存することもできます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Today의 체크인에서 알림 일정을 정하거나 오늘 체크인을 열어 기록을 확인하고 회고를 저장하세요."
+            "value" : "Today의 체크인에서 알림 일정을 정하고 알림 권한을 허용하거나 오늘 체크인을 열어 회고를 저장하세요."
           }
         }
       }
@@ -64927,13 +64927,13 @@
         }
       }
     },
-    "Open the workout league in Activity, connect Game Center and choose an event to share. Open its ranking and switch between Global and Friends." : {
+    "Open the workout league in Activity, connect Game Center and choose an event to share. Open its ranking and switch between Worldwide and Friends." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open the workout league in Activity, connect Game Center and choose an event to share. Open its ranking and switch between Global and Friends."
+            "value" : "Open the workout league in Activity, connect Game Center and choose an event to share. Open its ranking and switch between Worldwide and Friends."
           }
         },
         "ja" : {
@@ -70654,6 +70654,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "고정한 습관과 그 아래 카페인·수분 카드가 표시된 빠른 기록"
+          }
+        }
+      }
+    },
+    "Quick Journal with water and coffee record-again actions and water presets" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick Journal with water and coffee record-again actions and water presets"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水分とコーヒーの再記録ボタンと水分のクイック入力を表示したクイック記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "물과 커피 다시 기록 버튼 및 수분 빠른 입력이 표시된 빠른 기록"
           }
         }
       }
@@ -77319,6 +77342,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "러닝 구간별 페이스를 확인해요."
+          }
+        }
+      }
+    },
+    "Review the recognized label text and confirm the food before saving." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review the recognized label text and confirm the food before saving."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "認識した栄養成分表示の文字と食品を確認してから保存します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인식한 영양표 문구와 음식을 확인한 뒤 저장하세요."
           }
         }
       }
@@ -91434,29 +91480,6 @@
         }
       }
     },
-    "Switch between global and friends rankings, and review eligible indoor and outdoor 5K runs. Scores depend on verified distance records and Game Center availability." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Switch between global and friends rankings, and review eligible indoor and outdoor 5K runs. Scores depend on verified distance records and Game Center availability."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "世界と友達のランキングを切り替え、条件を満たす屋内・屋外の5Kランを確認できます。スコアの表示は確認可能な距離記録とGame Centerの利用状況によって変わります。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "전 세계와 친구 순위를 오가며 비교하고, 조건을 충족한 실내·실외 5K 러닝 기록을 확인해요. 확인 가능한 거리 기록과 Game Center 연결 상태에 따라 점수가 표시돼요."
-          }
-        }
-      }
-    },
     "Switch camera" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -92293,6 +92316,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수면 부채 옆의 정보 버튼을 누르세요."
+          }
+        }
+      }
+    },
+    "Tap the recent amount on the water or caffeine card." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the recent amount on the water or caffeine card."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水分またはカフェインのカードで直近の量をタップして再記録します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수분 또는 카페인 카드에서 최근 섭취량을 눌러 다시 기록하세요."
           }
         }
       }
@@ -108851,25 +108897,25 @@
         }
       }
     },
-    "Your first opened morning briefing for each day is saved. Revisit the original and compare its measurements with currently available records." : {
+    "Your first opened morning briefing for each day is saved on this device. Revisit the original and compare its measurements with currently available records." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your first opened morning briefing for each day is saved. Revisit the original and compare its measurements with currently available records."
+            "value" : "Your first opened morning briefing for each day is saved on this device. Revisit the original and compare its measurements with currently available records."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "毎日、最初に開いた朝のブリーフィングを保存します。当時の内容を振り返り、現在確認できる測定値と比較できます。"
+            "value" : "毎日、最初に開いた朝のブリーフィングをこのデバイスに保存します。当時の内容を振り返り、現在確認できる測定値と比較できます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "하루에 처음 연 아침 브리핑을 보관해요. 당시 브리핑을 다시 열고 현재 확인 가능한 측정 기록과 비교해 보세요."
+            "value" : "하루에 처음 연 아침 브리핑을 이 기기에 보관해요. 당시 브리핑을 다시 열고 현재 확인 가능한 측정 기록과 비교해 보세요."
           }
         }
       }

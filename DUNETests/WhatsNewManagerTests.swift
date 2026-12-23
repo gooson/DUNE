@@ -208,7 +208,7 @@ struct WhatsNewManagerTests {
         #expect(recent.map(\.id) ==
                 ["mealNutrition", "dailyCheckIn", "briefingArchive", "intakeTrends",
                  "repeatDrinkIntake", "habitQuickPins", "badgeCollectionPosters", "leagueRankingUpdates"])
-        #expect(recent.map { $0.media.count } == [3, 2, 2, 2, 2, 2, 2, 2])
+        #expect(recent.map { $0.media.count } == [3, 2, 2, 2, 3, 2, 2, 2])
         #expect(Set(release.features.map(\.id)).count == release.features.count)
         let previous = try #require(WhatsNewManager.shared.currentRelease(for: "1.0.0"))
         let patch = try #require(WhatsNewManager.shared.currentRelease(for: "1.0.1"))

@@ -562,7 +562,7 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
     }
 
     func testRepeatDrinkIntakeAnnouncement() throws {
-        assertAnnouncement("repeatDrinkIntake", mediaCount: 2)
+        assertAnnouncement("repeatDrinkIntake", mediaCount: 3)
     }
 
     func testHabitQuickPinsAnnouncement() throws {
