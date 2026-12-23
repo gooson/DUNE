@@ -6,7 +6,9 @@
   "verification": {
     "unit": "20/20",
     "iphone": "6/6",
-    "ipad": "2/2"
+    "ipad": "2/2",
+    "duo-folded": "not run — repository simulator lock held by another worktree; Ship continued after iPhone/iPad core UI passed",
+    "duo-open": "not run — repository simulator lock held by another worktree; Ship continued after iPhone/iPad core UI passed"
   },
   "captures": [
     {
@@ -656,5 +658,27 @@
       }
     }
   ],
-  "missing": []
+  "missing": [],
+  "uncaptured": [
+    {
+      "device": "iPhone Duo folded",
+      "screenIDs": [
+        "T11",
+        "S05",
+        "S06",
+        "S10"
+      ],
+      "reason": "Repository simulator execution lock was held by another worktree; the latest build capture attempt remained queued and was canceled at Ship. Previous 1.4.0 (1) gallery is historical evidence."
+    },
+    {
+      "device": "iPhone Duo unfolded",
+      "screenIDs": [
+        "T11",
+        "S05",
+        "S06",
+        "S10"
+      ],
+      "reason": "Repository simulator execution lock was held by another worktree; the latest build capture attempt remained queued and was canceled at Ship. Previous 1.4.0 (1) gallery is historical evidence."
+    }
+  ]
 }

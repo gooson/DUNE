@@ -76,7 +76,7 @@ Today → 알림 → 새 소식에서 식사·영양을 대표 기능으로 안�
 
 - 1.4.0 (2) Release 아카이브 및 App Store 배포용 로컬 IPA를 생성했다. 4개 번들 버전과 서명, Game Center 권한, 공지 JSON 및 사진 25장 원본 일치를 확인했다. [최신 빌드 검증 기록](store-1.4.0/build-verification-2.json).
 
-- 전용 iPhone 18 Pro Max의 선택 UI 6/6, iPad Pro 13형(M5) 대표 UI 2/2, 새 소식 단위 20/20이 통과했다. 실제 캡처 34장을 [최신 갤러리](../design/phone-design-map/actual/whats-new-1.4.0-latest/index.html)에 보존한다. Duo의 이번 빌드 대표 검증은 저장소의 시뮬레이터 실행권 확보 후 기록한다.
+- 전용 iPhone 18 Pro Max의 선택 UI 6/6, iPad Pro 13형(M5) 대표 UI 2/2, 새 소식 단위 20/20이 통과했다. 실제 캡처 34장을 [최신 갤러리](../design/phone-design-map/actual/whats-new-1.4.0-latest/index.html)에 보존한다. Duo 접힘·펼침은 다른 worktree의 저장소 시뮬레이터 실행권 점유로 이번 빌드 UI 및 T11·S05·S06·S10 캡처를 실행하지 못했다. 이전 빌드의 검증 기록은 아래에 보존한다.
 
 ## 1.4.0 (1) 공개 준비 기록
 
