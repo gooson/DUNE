@@ -1,0 +1,155 @@
+Attributes: Application, 0x104a9b700, pid: 25154, label: 'Dune'
+Element subtree:
+ →Application, 0x104a9b700, pid: 25154, label: 'Dune'
+    Window (Main), 0x104a9b200, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x104a9abc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x104a9af80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x104a9ae40, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x104a9ad00, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x104a9b0c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x104a9b480, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x104a9b5c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x104a9b840, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x104a9b980, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x104bfb980, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x104bf8c80, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x104bf9400, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x104bf9b80, {{0.0, 62.0}, {402.0, 106.0}}, identifier: 'Heart Rate Variability'
+                              Button, 0x104bfbe80, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+                              StaticText, 0x104bfb5c0, {{16.0, 119.7}, {333.7, 40.7}}, label: 'Heart Rate Variability'
+                            Other, 0x104bfbc00, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x104bfbac0, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x104bfb840, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x104bfa6c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Image, 0x104bfa1c0, {{-35.3, 0.0}, {472.7, 874.0}}
+                                    ScrollView, 0x104bf9cc0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'metric-detail-screen-hrv'
+                                      Other, 0x104bfa080, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x104bf9680, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x104bf9a40, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x104bf9540, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x104bf97c0, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x104bf92c0, {{0.0, 168.0}, {402.0, 1196.3}}
+                                        StaticText, 0x104bf8dc0, {{-38.7, 184.0}, {479.3, 191.7}}, identifier: 'metric-summary-header', label: 'Heart Rate Variability, 75 ms', value: Updated 13 seconds...
+                                          Image, 0x107bfbd40, {{-38.7, 184.0}, {479.3, 191.7}}
+                                          Image, 0x107bfb480, {{36.0, 204.0}, {44.0, 44.0}}, identifier: 'waveform.path.ecg', label: 'Ecg Waveform Path'
+                                          StaticText, 0x107bfb340, {{92.0, 217.0}, {151.7, 18.0}}, label: 'Heart Rate Variability'
+                                          StaticText, 0x107bf8dc0, {{36.0, 264.0}, {66.3, 62.3}}, label: '75'
+                                          StaticText, 0x107bf8140, {{110.3, 294.7}, {27.3, 24.0}}, label: 'ms'
+                                          StaticText, 0x107bf8280, {{36.0, 342.3}, {69.7, 13.3}}, label: 'Updated 13 seconds ago'
+                                        Button, 0x107bf83c0, {{16.0, 395.7}, {132.3, 15.3}}, identifier: 'trend-alert-settings-link', label: 'Trend alert settings'
+                                          StaticText, 0x107bf8500, {{16.0, 395.7}, {132.3, 15.3}}, label: 'Trend alert settings'
+                                          Image, 0x107bf8640, {{17.3, 396.7}, {11.7, 13.0}}, identifier: 'bell.badge', label: 'Bell With A Notification Badge'
+                                        StaticText, 0x107bf8780, {{32.0, 447.0}, {67.0, 24.0}}, label: 'History'
+                                        Button, 0x107bf88c0, {{32.0, 475.0}, {68.0, 44.0}}, label: 'Trend'
+                                          Image, 0x107bf8a00, {{41.3, 491.7}, {12.7, 11.0}}, identifier: 'chart.line.uptrend.xyaxis', label: 'Chart Line'
+                                          StaticText, 0x107bf8b40, {{59.3, 489.8}, {32.7, 14.3}}, label: 'Trend'
+                                        Button, 0x107bf8c80, {{112.0, 489.8}, {91.0, 14.3}}, identifier: 'trend-mode-compare', label: 'Period averages'
+                                        SegmentedControl, 0x107bfa940, {{32.0, 535.0}, {338.0, 31.0}}
+                                          Button, 0x107bfae40, {{32.0, 535.0}, {67.6, 32.0}}, label: 'D'
+                                          Button, 0x107bfaf80, {{99.6, 535.0}, {67.6, 32.0}}, label: 'W'
+                                          Button, 0x107bfb0c0, {{167.2, 535.0}, {67.6, 32.0}}, label: 'M', Selected
+                                          Button, 0x107bfb200, {{234.8, 535.0}, {67.6, 32.0}}, label: '6M'
+                                          Button, 0x107bfb840, {{302.4, 535.0}, {67.6, 32.0}}, label: 'Y'
+                                        Button, 0x107bf8000, {{48.7, 596.7}, {8.3, 14.7}}, identifier: 'detail-chart-previous-period', label: 'Previous period'
+                                        StaticText, 0x107bfbe80, {{98.8, 595.0}, {204.3, 18.0}}, identifier: 'detail-chart-visible-range', label: 'Oct 24, 2026 – Nov 23, 2026'
+                                        Button, 0x107bfb980, {{345.0, 596.7}, {8.3, 14.7}}, identifier: 'detail-chart-next-period', label: 'Next period'
+                                        Other, 0x107bfbc00, {{32.0, 642.0}, {338.0, 220.0}}, identifier: 'detail-chart-surface', label: 'Heart Rate Variability Detail Chart', value: Oct 24, 2026 – Nov...
+                                        Other, 0x107bfbac0, {{32.0, 642.0}, {338.0, 220.0}}, identifier: 'chart-trend-probe', label: 'trend-endpoints:none'
+                                        Other, 0x107bfb700, {{32.0, 642.0}, {338.0, 220.0}}, identifier: 'chart-selection-probe', label: 'none'
+                                        Other, 0x107bfaa80, {{32.0, 642.0}, {338.0, 220.0}}
+                                        ScrollView, 0x107bfad00, {{51.0, 642.0}, {319.0, 202.0}}
+                                          Other, 0x107bfabc0, {{-576.7, 642.0}, {1265.7, 202.0}}
+                                            Other, 0x107bfa6c0, {{-624.7, 592.0}, {1361.7, 302.0}}
+                                              Other, 0x107bfb5c0, {{277.4, 650.0}, {144.1, 186.0}}, label: 'Nov 15, 2026 to Nov 29, 2026', value: 52 the entire time...
+                                              Other, 0x107bf9180, {{421.5, 650.0}, {144.1, 186.0}}, label: 'Nov 29, 2026 to Dec 13, 2026', value: 52 the entire time...
+                                              Other, 0x107bf92c0, {{565.6, 650.0}, {144.1, 186.0}}, label: 'Dec 13, 2026 to Dec 27, 2026', value: starts at 52, vari...
+                                        Other, 0x107bf9400, {{32.0, 878.0}, {280.3, 80.0}}, identifier: 'detail-chart-visible-summary'
+                                          StaticText, 0x107bf9540, {{32.0, 878.0}, {82.7, 14.3}}, identifier: 'detail-chart-summary-basis', label: 'Daily averages'
+                                          StaticText, 0x107bf9680, {{33.7, 905.7}, {45.3, 52.0}}, identifier: 'detail-chart-summary-average', label: 'Avg, 52, ms'
+                                            Image, 0x107bf97c0, {{33.7, 905.7}, {18.7, 15.3}}, identifier: 'chart.bar.xaxis', label: 'Bar Chart With An X Axis'
+                                            StaticText, 0x107bf9900, {{58.0, 908.0}, {21.0, 14.3}}, label: 'Avg'
+                                            StaticText, 0x107bf9a40, {{58.0, 924.3}, {19.3, 18.0}}, label: '52'
+                                            StaticText, 0x107bf9b80, {{58.0, 944.3}, {15.7, 13.3}}, label: 'ms'
+                                          StaticText, 0x107bf9cc0, {{152.0, 905.7}, {42.0, 52.3}}, identifier: 'detail-chart-summary-minimum', label: 'Min, 52, ms'
+                                            Image, 0x107bf9e00, {{152.0, 905.7}, {12.7, 16.0}}, identifier: 'arrow.down', label: 'Down'
+                                            StaticText, 0x107bfa300, {{173.3, 908.3}, {20.7, 14.3}}, label: 'Min'
+                                            StaticText, 0x107bfa440, {{173.3, 924.7}, {19.3, 18.0}}, label: '52'
+                                            StaticText, 0x107bfa580, {{173.3, 944.7}, {15.7, 13.3}}, label: 'ms'
+                                          StaticText, 0x107bf9f40, {{267.3, 905.7}, {45.0, 52.3}}, identifier: 'detail-chart-summary-maximum', label: 'Max, 52, ms'
+                                            Image, 0x107bfa1c0, {{267.3, 905.7}, {12.7, 16.0}}, identifier: 'arrow.up', label: 'Up'
+                                            StaticText, 0x107bfa080, {{288.7, 908.3}, {23.7, 14.3}}, label: 'Max'
+                                            StaticText, 0x107bf9040, {{288.7, 924.7}, {19.3, 18.0}}, label: '52'
+                                            StaticText, 0x107be0000, {{288.7, 944.7}, {15.7, 13.3}}, label: 'ms'
+                                        Button, 0x107be0140, {{322.0, 979.0}, {48.0, 44.0}}, identifier: 'period-share-button', label: 'Share Image'
+                                        Other, 0x107be0280, {{16.0, 1059.0}, {370.0, 217.0}}, identifier: 'metric-highlights'
+                                          StaticText, 0x107be03c0, {{16.0, 1059.0}, {73.3, 18.0}}, label: 'Highlights'
+                                          Other, 0x107be0500, {{16.0, 1085.0}, {370.0, 58.3}}, identifier: 'metric-highlight-row-high'
+                                            Other, 0x107be0640, {{16.0, 1085.0}, {370.0, 58.3}}
+                                            StaticText, 0x107be0780, {{64.0, 1097.0}, {44.0, 14.3}}, label: 'Highest'
+                                            Image, 0x107be08c0, {{32.7, 1106.7}, {15.0, 15.0}}, identifier: 'arrow.up.circle.fill', label: 'Arrow Up Circle'
+                                            StaticText, 0x107be0a00, {{64.0, 1113.3}, {43.3, 18.0}}, identifier: 'metric-highlight-value-high', label: '52 ms'
+                                            StaticText, 0x107be0b40, {{333.3, 1107.0}, {40.7, 14.3}}, label: 'Nov 24'
+                                          Other, 0x107be0c80, {{16.0, 1151.3}, {370.0, 58.3}}, identifier: 'metric-highlight-row-low'
+                                            Other, 0x107be0dc0, {{16.0, 1151.3}, {370.0, 58.3}}
+                                            StaticText, 0x107be0f00, {{64.0, 1163.3}, {40.0, 14.3}}, label: 'Lowest'
+                                            Image, 0x107be1040, {{32.7, 1173.0}, {15.0, 15.0}}, identifier: 'arrow.down.circle.fill', label: 'Arrow Down Circle'
+                                            StaticText, 0x107be1180, {{64.0, 1179.7}, {44.0, 18.0}}, identifier: 'metric-highlight-value-low', label: '39 ms'
+                                            StaticText, 0x107be12c0, {{335.0, 1173.3}, {39.0, 14.3}}, label: 'Dec 19'
+                                          Other, 0x107be1400, {{16.0, 1217.7}, {370.0, 58.3}}, identifier: 'metric-highlight-row-trend'
+                                            Other, 0x107be1540, {{16.0, 1217.7}, {370.0, 58.3}}
+                                            StaticText, 0x107be1680, {{64.0, 1229.7}, {83.7, 14.3}}, label: 'Trending down'
+                                            Image, 0x107be17c0, {{32.0, 1240.0}, {16.0, 13.7}}, identifier: 'chart.line.uptrend.xyaxis', label: 'Chart Line'
+                                            StaticText, 0x107be1900, {{64.0, 1246.0}, {41.7, 18.0}}, identifier: 'metric-highlight-value-trend', label: '-9 ms'
+                                            StaticText, 0x107be1a40, {{333.3, 1239.7}, {40.7, 14.3}}, label: 'Dec 24'
+                                        Button, 0x107be1b80, {{16.0, 1296.0}, {370.0, 52.3}}, identifier: 'metric-detail-show-all-data', label: 'Show All Data'
+                                          StaticText, 0x107be1cc0, {{32.0, 1312.0}, {105.3, 20.3}}, label: 'Show All Data'
+                                          Image, 0x107be1e00, {{363.3, 1317.0}, {6.0, 10.3}}, identifier: 'chevron.right', label: 'Forward'
+                                      Other, 0x107be1f40, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                                        Other, 0x107be2080, {{396.0, 119.0}, {3.0, 515.0}}
+                                      Other, 0x107be21c0, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                                        Other, 0x107be2300, {{396.0, 119.0}, {3.0, 515.0}}
+                            Toolbar, 0x107be2440, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x107be2580, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x107be26c0, {{201.0, 426.7}, {0.0, 0.0}}
+                Other, 0x107be2800, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x107be2940, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x107be2a80, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x107be2bc0, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x107be2d00, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x107be2e40, {{21.0, 791.0}, {95.0, 54.0}}
+                          Other, 0x107be2f80, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x107be30c0, {{25.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-today', label: 'Today', Selected
+                              Image, 0x107be3200, {{60.0, 798.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                            Button, 0x107be3340, {{110.7, 795.0}, {95.0, 54.0}}, identifier: 'tab-activity', label: 'Activity'
+                              Image, 0x107be3480, {{146.7, 799.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                            Button, 0x107be35c0, {{196.3, 795.0}, {95.0, 54.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                              Image, 0x107be3700, {{229.7, 802.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                            Button, 0x107be3840, {{282.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-life', label: 'Life'
+                              Image, 0x107be3980, {{313.7, 801.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                          Other, 0x107be3ac0, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x107be3c00, {{25.0, 795.0}, {95.0, 54.0}}
+                            Other, 0x107be3d40, {{25.0, 795.0}, {95.0, 54.0}}
+                              Other, 0x107be3e80, {{25.0, 795.0}, {95.0, 54.0}}
+                              Other, 0x107be4000, {{25.0, 795.0}, {95.0, 54.0}}
+                                Other, 0x107be4140, {{25.0, 795.0}, {95.0, 54.0}}
+                                  Other, 0x107be4280, {{25.0, 795.0}, {95.0, 54.0}}
+                                    Other, 0x107be43c0, {{25.0, 795.0}, {95.0, 54.0}}
+                                  Other, 0x107be4500, {{25.0, 795.0}, {95.0, 54.0}}
+                                Other, 0x107be4640, {{25.0, 795.0}, {95.0, 54.0}}
+                    Other, 0x107be4780, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x107be48c0, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x107be4a00, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x107be4b40, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x107be4c80, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x107be4dc0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x107be4f00, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x107be5040, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x107be5180, {{0.0, 62.0}, {402.0, 778.0}}
+              Other, 0x107be52c0, {{201.0, 451.0}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x104a9b700, pid: 25154, label: 'Dune'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x107be5400, pid: 25154, label: 'Dune'
+  }

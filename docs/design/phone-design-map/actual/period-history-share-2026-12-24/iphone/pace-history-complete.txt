@@ -1,0 +1,257 @@
+Attributes: Application, 0x107be4000, pid: 25356, label: 'Dune'
+Element subtree:
+ →Application, 0x107be4000, pid: 25356, label: 'Dune'
+    Window (Main), 0x107be4140, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x107be4280, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x107be43c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x107be4500, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x107be4640, {{-402.0, -874.0}, {1206.0, 2622.0}}
+          Other, 0x107be4780, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x107be48c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x107be7200, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x107be7340, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x107be7480, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x107be75c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x107be7700, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x107be7840, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x107be7980, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x107be7ac0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Personal Records'
+                              Button, 0x107be7c00, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+                              StaticText, 0x107be7d40, {{131.7, 73.7}, {138.7, 20.7}}, label: 'Personal Records'
+                            Other, 0x107be7e80, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x107be2580, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x107be2440, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x104a9abc0, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Image, 0x104a9b5c0, {{-35.3, 0.0}, {472.7, 874.0}}
+                                    ScrollView, 0x104a9b700, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'activity-personal-records-detail-screen'
+                                      Other, 0x104a9b0c0, {{0.0, -497.0}, {402.0, 2185.7}}
+                                        ScrollView, 0x104a9ae40, {{16.0, -481.0}, {370.0, 34.0}}, identifier: 'activity-personal-records-chip-bar'
+                                          Other, 0x104a9af80, {{16.0, -481.0}, {645.3, 34.0}}
+                                            Button, 0x1093e0000, {{24.0, -481.0}, {133.0, 34.0}}, identifier: 'activity-personal-records-kind-fastestPace', label: 'Fastest Pace', Selected
+                                              Image, 0x1093e0140, {{37.0, -470.0}, {12.0, 12.0}}, identifier: 'speedometer', label: 'Speed'
+                                              StaticText, 0x1093e0280, {{54.0, -473.0}, {91.0, 18.0}}, label: 'Fastest Pace'
+                                            Button, 0x1093e03c0, {{165.0, -481.0}, {160.0, 34.0}}, identifier: 'activity-personal-records-kind-longestDistance', label: 'Longest Distance'
+                                              Image, 0x1093e0500, {{178.3, -470.3}, {10.3, 13.0}}, identifier: 'point.topleft.down.to.point.bottomright.curvepath.fill', label: 'Downward Point At The Top-Left Corner Of To Point At The Bottom-Right Corner Of Curvepath, Filled'
+                                              StaticText, 0x1093e0640, {{194.0, -473.0}, {119.0, 18.0}}, label: 'Longest Distance'
+                                            Button, 0x1093e0780, {{333.0, -481.0}, {159.7, 34.0}}, identifier: 'activity-personal-records-kind-longestDuration', label: 'Longest Duration'
+                                              Image, 0x1093e08c0, {{346.0, -470.0}, {12.0, 12.0}}, identifier: 'timer', label: 'Timer'
+                                              StaticText, 0x1093e0a00, {{363.0, -473.0}, {117.7, 18.0}}, label: 'Longest Duration'
+                                            Button, 0x1093e0b40, {{500.7, -481.0}, {152.7, 34.0}}, identifier: 'activity-personal-records-kind-highestCalories', label: 'Highest Calories'
+                                              Image, 0x1093e0c80, {{513.7, -470.3}, {10.0, 13.0}}, identifier: 'flame.fill', label: 'Flame'
+                                              StaticText, 0x1093e0dc0, {{528.7, -473.0}, {112.7, 18.0}}, label: 'Highest Calories'
+                                        Other, 0x1093e0f00, {{16.0, -431.0}, {370.0, 298.0}}, identifier: 'activity-personal-records-current-best'
+                                          Image, 0x1093e1040, {{36.0, -411.0}, {44.0, 44.0}}, identifier: 'speedometer', label: 'Speed'
+                                          StaticText, 0x1093e1180, {{88.0, -399.2}, {101.0, 20.3}}, label: 'Current Best'
+                                          StaticText, 0x1093e12c0, {{36.0, -351.0}, {172.0, 62.3}}, identifier: 'activity-personal-records-best-value', label: '13'00"'
+                                          StaticText, 0x1093e1400, {{216.0, -320.3}, {33.7, 24.0}}, identifier: 'activity-personal-records-best-unit', label: '/km'
+                                          StaticText, 0x1093e1540, {{36.0, -272.7}, {57.0, 18.0}}, label: 'Walking'
+                                          StaticText, 0x1093e1680, {{36.0, -250.7}, {72.0, 14.3}}, label: 'Fastest Pace'
+                                          StaticText, 0x1093e17c0, {{36.0, -232.3}, {106.0, 14.3}}, identifier: 'activity-personal-records-best-date', label: 'December 4, 2026'
+                                          Other, 0x1093e1900, {{16.0, -190.3}, {370.0, 57.3}}
+                                          Button, 0x1093e1a40, {{318.0, -197.0}, {48.0, 44.0}}, identifier: 'activity-personal-records-share-button', label: 'Share PR'
+                                        Other, 0x1093e1b80, {{16.0, -117.0}, {370.0, 528.3}}, identifier: 'activity-personal-records-timeline-chart'
+                                          StaticText, 0x1093e1cc0, {{28.0, -105.0}, {91.0, 18.0}}, label: 'Pace History'
+                                          SegmentedControl, 0x1093e1e00, {{28.0, -79.0}, {346.0, 31.0}}, identifier: 'activity-personal-records-period-picker'
+                                            Button, 0x1093e1f40, {{28.0, -79.0}, {69.2, 32.0}}, identifier: 'activity-personal-records-period-D', label: 'D'
+                                            Button, 0x1093e2080, {{97.2, -79.0}, {69.2, 32.0}}, identifier: 'activity-personal-records-period-W', label: 'W'
+                                            Button, 0x1093e21c0, {{166.4, -79.0}, {69.2, 32.0}}, identifier: 'activity-personal-records-period-M', label: 'M'
+                                            Button, 0x1093e2300, {{235.6, -79.0}, {69.2, 32.0}}, identifier: 'activity-personal-records-period-6M', label: '6M', Selected
+                                            Button, 0x1093e2440, {{304.8, -79.0}, {69.2, 32.0}}, identifier: 'activity-personal-records-period-Y', label: 'Y'
+                                          StaticText, 0x1093e2580, {{28.0, -40.0}, {125.7, 14.3}}, identifier: 'activity-personal-records-chart-range', label: 'Jun 24 – Dec 24, 2026'
+                                          StaticText, 0x1093e26c0, {{28.0, -17.7}, {19.3, 13.3}}, identifier: 'activity-personal-records-chart-unit', label: '/km'
+                                          Image, 0x1093e2800, {{43.7, 17.3}, {18.3, 18.3}}, identifier: 'speedometer', label: 'Speed'
+                                          StaticText, 0x1093e2940, {{74.0, 15.7}, {82.0, 14.3}}, label: 'Latest Record'
+                                          StaticText, 0x1093e2a80, {{74.0, 34.0}, {71.7, 18.0}}, identifier: 'personal-records-timeline-latest-value', label: '4'42" /km'
+                                          StaticText, 0x1093e2bc0, {{74.0, 56.0}, {113.0, 14.3}}, identifier: 'personal-records-timeline-latest-date', label: 'December 23, 2026'
+                                          Other, 0x1093e2d00, {{28.0, 106.3}, {346.0, 236.0}}, identifier: 'activity-personal-records-timeline-plot'
+                                            Other, 0x1093e2e40, {{296.2, 106.3}, {52.0, 218.0}}, label: 'Dec 1, 2026 to Jan 1, 2027', value: starts at 658, var...
+                                          Button, 0x1093e2f80, {{326.0, 355.3}, {48.0, 44.0}}, identifier: 'period-share-button', label: 'Share Image'
+                                        Other, 0x1093e30c0, {{16.0, 427.3}, {370.0, 401.0}}, identifier: 'activity-personal-records-reward-progress'
+                                          Button, 0x1093e3200, {{330.0, 439.3}, {44.0, 44.0}}, identifier: 'activity-personal-records-reward-info', label: 'How Rewards Work'
+                                          StaticText, 0x1093e3340, {{28.0, 452.3}, {121.3, 18.0}}, label: 'Reward Progress'
+                                          Image, 0x1093e3480, {{39.5, 506.8}, {53.0, 53.0}}, identifier: 'star.circle.fill', label: 'Favorite'
+                                          StaticText, 0x1093e35c0, {{100.0, 507.3}, {150.0, 20.3}}, identifier: 'activity-personal-records-reward-level', label: 'Level 2 — Beginner'
+                                          StaticText, 0x1093e3700, {{100.0, 529.7}, {56.0, 18.0}}, identifier: 'activity-personal-records-reward-points', label: '340 pts'
+                                          StaticText, 0x1093e3840, {{40.0, 571.3}, {230.0, 14.3}}, label: 'Next: Level 5 — Dedicated (60 pts to go)'
+                                          ProgressIndicator, 0x1093e3980, {{40.0, 597.7}, {322.0, 4.0}}, identifier: 'activity-personal-records-level-progress', label: 'Level progress', value: 140 of 200 points
+                                            ProgressIndicator, 0x1093e3ac0, {{40.0, 587.7}, {322.0, 24.0}}, value: 70%
+                                          ScrollView, 0x1093e3c00, {{40.0, 613.7}, {322.0, 27.7}}
+                                            Other, 0x1093e3d40, {{40.0, 613.7}, {543.3, 27.7}}
+                                              Image, 0x1093e3e80, {{49.3, 619.0}, {17.0, 17.0}}, identifier: 'checkmark.circle.fill', label: 'Selected', Selected
+                                              StaticText, 0x1093ec000, {{69.7, 620.3}, {53.0, 14.3}}, label: 'Beginner'
+                                              Image, 0x1093ec140, {{148.0, 619.0}, {17.0, 17.0}}, identifier: 'circle', label: 'Circle'
+                                              StaticText, 0x1093ec280, {{168.3, 620.3}, {58.0, 14.3}}, label: 'Dedicated'
+                                              Image, 0x1093ec3c0, {{251.7, 619.0}, {17.0, 17.0}}, identifier: 'circle', label: 'Circle'
+                                              StaticText, 0x1093ec500, {{272.0, 620.3}, {45.7, 14.3}}, label: 'Ironclad'
+                                              Image, 0x1093ec640, {{343.0, 619.0}, {17.0, 17.0}}, identifier: 'circle', label: 'Circle'
+                                              StaticText, 0x1093ec780, {{363.3, 620.3}, {28.7, 14.3}}, label: 'Titan'
+                                              Image, 0x1093ec8c0, {{417.3, 619.0}, {17.0, 17.0}}, identifier: 'circle', label: 'Circle'
+                                              StaticText, 0x1093eca00, {{437.7, 620.3}, {42.0, 14.3}}, label: 'Legend'
+                                              Image, 0x1093ecb40, {{505.0, 619.0}, {17.0, 17.0}}, identifier: 'circle', label: 'Circle'
+                                              StaticText, 0x1093ecc80, {{525.3, 620.3}, {50.0, 14.3}}, label: 'Immortal'
+                                          Button, 0x1093ecdc0, {{246.7, 665.3}, {127.3, 44.0}}, identifier: 'badge-collection-personal-records-entry', label: 'View All Badges'
+                                            StaticText, 0x1093ecf00, {{246.7, 665.3}, {127.3, 44.0}}, label: 'View All Badges'
+                                            Image, 0x1093ed040, {{367.3, 682.3}, {6.0, 10.3}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x1093ed180, {{28.0, 680.2}, {83.0, 14.3}}, label: 'Badges (3/16)'
+                                          ScrollView, 0x1093ed2c0, {{28.0, 717.3}, {346.0, 99.0}}, identifier: 'activity-personal-records-badges-scroll'
+                                            Other, 0x1093ed400, {{28.0, 717.3}, {1656.0, 99.0}}
+                                              StaticText, 0x1093ed540, {{53.5, 802.0}, {45.0, 14.3}}, identifier: 'activity-personal-records-badge-name-badge-first-pr', label: 'First PR', value: Earned. Achieve yo...
+                                              StaticText, 0x1093ed680, {{144.0, 802.0}, {72.0, 14.3}}, identifier: 'activity-personal-records-badge-name-badge-10-prs', label: 'PR Collector', value: Locked. Achieve 10...
+                                              StaticText, 0x1093ed7c0, {{254.3, 802.0}, {59.3, 14.3}}, identifier: 'activity-personal-records-badge-name-badge-50-prs', label: 'PR Master', value: Locked. Achieve 50...
+                                              StaticText, 0x1093ed900, {{353.3, 802.0}, {69.3, 14.3}}, identifier: 'activity-personal-records-badge-name-badge-all-kinds', label: 'All-Rounder', value: Locked. Set a PR i...
+                                              StaticText, 0x1093eda40, {{470.0, 802.0}, {44.0, 14.3}}, identifier: 'activity-personal-records-badge-name-badge-1k-volume', label: '1K Club', value: Earned. Lift 1,000...
+                                              StaticText, 0x1093edb80, {{570.2, 802.0}, {51.7, 14.3}}, identifier: 'activity-personal-records-badge-name-badge-10k-volume', label: '10K Club', value: Locked. Lift 10,00...
+                                              StaticText, 0x1093edcc0, {{663.8, 802.0}, {72.3, 14.3}}, identifier: 'activity-personal-records-badge-name-badge-100k-volume', label: 'Iron Century', value: Locked. Lift 100,0...
+                                              StaticText, 0x1093ede00, {{764.8, 802.0}, {78.3, 14.3}}, identifier: 'activity-personal-records-badge-name-badge-7-streak', label: 'Week Warrior', value: Locked. 7-day work...
+                                              StaticText, 0x1093edf40, {{862.8, 802.0}, {90.3, 14.3}}, identifier: 'activity-personal-records-badge-name-badge-30-streak', label: 'Monthly Master', value: Locked. 30-day wor...
+                                              StaticText, 0x1093ee080, {{968.3, 802.0}, {87.3, 14.3}}, identifier: 'activity-personal-records-badge-name-badge-100-streak', label: 'Century Streak', value: Locked. 100-day wo...
+                                              StaticText, 0x1093ee1c0, {{1088.0, 802.0}, {56.0, 14.3}}, identifier: 'activity-personal-records-badge-name-badge-first-workout', label: 'First Step', value: Earned. Complete y...
+                                              StaticText, 0x1093ee300, {{1191.3, 802.0}, {57.3, 14.3}}, identifier: 'activity-personal-records-badge-name-badge-100-workouts', label: 'Centurion', value: Locked. Complete 1...
+                                              StaticText, 0x1093ee440, {{1290.0, 802.0}, {68.0, 14.3}}, identifier: 'activity-personal-records-badge-name-badge-365-days', label: 'Year Strong', value: Locked. 1 year of ...
+                                              StaticText, 0x1093ee580, {{1402.2, 802.0}, {51.7, 14.3}}, identifier: 'activity-personal-records-badge-name-badge-10pct-improve', label: 'Progress', value: Locked. 10% improv...
+                                              StaticText, 0x1093ee6c0, {{1501.7, 802.0}, {60.7, 14.3}}, identifier: 'activity-personal-records-badge-name-badge-double-lift', label: 'Double Up', value: Locked. Double you...
+                                              StaticText, 0x1093ee800, {{1595.5, 802.0}, {81.0, 14.3}}, identifier: 'activity-personal-records-badge-name-badge-sub5-pace', label: 'Speed Demon', value: Locked. Sub 5-min/...
+                                        StaticText, 0x1093ee940, {{16.0, 844.3}, {176.0, 18.0}}, label: 'All Fastest Pace Records'
+                                        Other, 0x1093eea80, {{24.0, 878.3}, {111.7, 120.0}}
+                                          Image, 0x1093eebc0, {{25.0, 880.0}, {11.0, 11.0}}, identifier: 'speedometer', label: 'Speed'
+                                          StaticText, 0x1093eed00, {{39.0, 878.3}, {46.0, 14.3}}, label: 'Walking'
+                                          StaticText, 0x1093eee40, {{24.0, 896.6}, {67.0, 13.3}}, label: 'Fastest Pace'
+                                          StaticText, 0x1093eef80, {{24.0, 914.0}, {89.0, 33.7}}, label: '13'00"'
+                                          StaticText, 0x1093ef0c0, {{115.0, 929.3}, {20.7, 14.3}}, label: '/km'
+                                          StaticText, 0x1093ef200, {{24.0, 985.0}, {98.0, 13.3}}, label: 'December 4, 2026'
+                                        Other, 0x1093ef340, {{16.0, 1022.3}, {370.0, 650.3}}, identifier: 'activity-personal-records-achievement-history'
+                                          StaticText, 0x1093ef480, {{28.0, 1034.3}, {149.0, 18.0}}, label: 'Achievement History'
+                                          StaticText, 0x1093ef5c0, {{28.0, 1064.3}, {95.0, 14.3}}, label: 'December 2026'
+                                          StaticText, 0x1093ef700, {{28.0, 1084.6}, {28.7, 26.3}}, identifier: 'activity-personal-records-achievement-day-1797951600.0', label: '23'
+                                          Other, 0x1093ef840, {{83.5, 1084.2}, {291.0, 83.7}}, identifier: 'activity-personal-records-achievement-day-1797951600.0'
+                                            Image, 0x1093ef980, {{95.5, 1096.2}, {45.0, 45.0}}, identifier: 'flag.checkered.circle.fill', label: 'Checkered Flag In A Filled Circle'
+                                            StaticText, 0x1093efac0, {{148.0, 1096.6}, {135.7, 18.0}}, identifier: 'activity-personal-records-achievement-title-milestone-ui-test-activity-workout-running-distanceMeters-tier-1', label: 'Milestone Reached'
+                                            StaticText, 0x1093efc00, {{148.0, 1118.6}, {68.7, 14.3}}, identifier: 'activity-personal-records-achievement-detail-milestone-ui-test-activity-workout-running-distanceMeters-tier-1', label: 'Running: 5K'
+                                            StaticText, 0x1093efd40, {{156.0, 1139.0}, {46.0, 14.3}}, label: '+40 pts'
+                                          StaticText, 0x1093efe80, {{28.0, 1111.0}, {23.7, 13.3}}, identifier: 'activity-personal-records-achievement-day-1797951600.0', label: 'Wed'
+                                          Other, 0x10b5f0000, {{83.5, 1170.8}, {291.0, 69.0}}, identifier: 'activity-personal-records-achievement-day-1797951600.0'
+                                            Image, 0x10b5f0140, {{95.5, 1182.8}, {45.0, 45.0}}, identifier: 'medal.fill', label: 'Medal, Filled'
+                                            StaticText, 0x10b5f0280, {{148.0, 1183.3}, {152.3, 18.0}}, identifier: 'activity-personal-records-achievement-title-badge-ui-test-activity-workout-running-milestone-running-distanceMeters-tier-1', label: 'New Badge Unlocked'
+                                            StaticText, 0x10b5f03c0, {{148.0, 1205.3}, {68.7, 14.3}}, identifier: 'activity-personal-records-achievement-detail-badge-ui-test-activity-workout-running-milestone-running-distanceMeters-tier-1', label: 'Running: 5K'
+                                          Other, 0x10b5f0500, {{83.5, 1242.8}, {291.0, 83.7}}, identifier: 'activity-personal-records-achievement-day-1797951600.0'
+                                            Image, 0x10b5f0640, {{95.5, 1254.8}, {45.0, 45.0}}, identifier: 'trophy.fill', label: 'Trophy Cup, Filled'
+                                            StaticText, 0x10b5f0780, {{148.0, 1255.3}, {182.3, 18.0}}, identifier: 'activity-personal-records-achievement-title-pr-ui-test-activity-workout-running-fastestPace', label: 'Personal Record Updated'
+                                            StaticText, 0x10b5f08c0, {{148.0, 1277.3}, {125.3, 14.3}}, identifier: 'activity-personal-records-achievement-detail-pr-ui-test-activity-workout-running-fastestPace', label: 'Running: Fastest Pace'
+                                            StaticText, 0x10b5f0a00, {{156.0, 1297.6}, {46.0, 14.3}}, label: '+60 pts'
+                                          Other, 0x10b5f0b40, {{83.5, 1329.5}, {291.0, 69.0}}, identifier: 'activity-personal-records-achievement-day-1797951600.0'
+                                            Image, 0x10b5f0c80, {{95.5, 1341.5}, {45.0, 45.0}}, identifier: 'medal.fill', label: 'Medal, Filled'
+                                            StaticText, 0x10b5f0dc0, {{148.0, 1342.0}, {152.3, 18.0}}, identifier: 'activity-personal-records-achievement-title-badge-pr-ui-test-activity-workout-running-fastestPace', label: 'New Badge Unlocked'
+                                            StaticText, 0x10b5f0f00, {{148.0, 1364.0}, {197.7, 14.3}}, identifier: 'activity-personal-records-achievement-detail-badge-pr-ui-test-activity-workout-running-fastestPace', label: 'Running: 1 new PR badge unlocked'
+                                          StaticText, 0x10b5f1040, {{28.0, 1402.0}, {14.3, 26.3}}, identifier: 'activity-personal-records-achievement-day-1796310000.0', label: '4'
+                                          Other, 0x10b5f1180, {{83.5, 1401.5}, {291.0, 115.7}}, identifier: 'activity-personal-records-achievement-day-1796310000.0'
+                                            Image, 0x10b5f12c0, {{95.5, 1413.5}, {45.0, 45.0}}, identifier: 'trophy.fill', label: 'Trophy Cup, Filled'
+                                            StaticText, 0x10b5f1400, {{148.0, 1414.0}, {182.3, 18.0}}, identifier: 'activity-personal-records-achievement-title-pr-ui-test-recommendation-walking-20-fastestPace-highestCalories-longestDistance-longestDuration', label: 'Personal Record Updated'
+                                            StaticText, 0x10b5f1540, {{148.0, 1436.0}, {207.0, 46.3}}, identifier: 'activity-personal-records-achievement-detail-pr-ui-test-recommendation-walking-20-fastestPace-highestCalories-longestDistance-longestDuration', label: 'Walking: Fastest Pace, Highest Calories, Longest Distance, Longest Duration'
+                                            StaticText, 0x10b5f1680, {{156.0, 1488.3}, {53.7, 14.3}}, label: '+240 pts'
+                                          StaticText, 0x10b5f17c0, {{28.0, 1428.3}, {13.7, 13.3}}, identifier: 'activity-personal-records-achievement-day-1796310000.0', label: 'Fri'
+                                          Other, 0x10b5f1900, {{83.5, 1520.2}, {291.0, 69.0}}, identifier: 'activity-personal-records-achievement-day-1796310000.0'
+                                            Image, 0x10b5f1a40, {{95.5, 1532.2}, {45.0, 45.0}}, identifier: 'medal.fill', label: 'Medal, Filled'
+                                            StaticText, 0x10b5f1b80, {{148.0, 1532.6}, {152.3, 18.0}}, identifier: 'activity-personal-records-achievement-title-badge-pr-ui-test-recommendation-walking-20-fastestPace-highestCalories-longestDistance-longestDuration', label: 'New Badge Unlocked'
+                                            StaticText, 0x10b5f1cc0, {{148.0, 1554.6}, {204.7, 14.3}}, identifier: 'activity-personal-records-achievement-detail-badge-pr-ui-test-recommendation-walking-20-fastestPace-highestCalories-longestDistance-longestDuration', label: 'Walking: 4 new PR badges unlocked'
+                                          Other, 0x10b5f1e00, {{83.5, 1592.2}, {291.0, 69.0}}, identifier: 'activity-personal-records-achievement-day-1796310000.0'
+                                            Image, 0x10b5f1f40, {{95.5, 1604.2}, {45.0, 45.0}}, identifier: 'star.circle.fill', label: 'Favorite'
+                                            StaticText, 0x10b5f2080, {{148.0, 1604.6}, {66.3, 18.0}}, identifier: 'activity-personal-records-achievement-title-level-ui-test-recommendation-walking-20-2', label: 'Level Up!'
+                                            StaticText, 0x10b5f21c0, {{148.0, 1626.6}, {92.7, 14.3}}, identifier: 'activity-personal-records-achievement-detail-level-ui-test-recommendation-walking-20-2', label: 'Reached Level 2'
+                                      Other, 0x10b5f2300, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x10b5f2440, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x10b5f2580, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x10b5f26c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x10b5f2800, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x10b5f2940, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x10b5f2a80, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 4 pages', value: 41%
+                                        Other, 0x10b5f2bc0, {{396.0, 291.0}, {3.0, 245.3}}
+                                      Other, 0x10b5f2d00, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 4 pages', value: 41%
+                                        Other, 0x10b5f2e40, {{396.0, 291.0}, {3.0, 245.3}}
+                            Toolbar, 0x10b5f2f80, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x10b5f30c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10b5f3200, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10b5f3340, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x10b5f3480, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x10b5f35c0, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x10b5f3700, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x10b5f3840, {{21.0, 791.0}, {95.0, 54.0}}
+                          Other, 0x10b5f3980, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x10b5f3ac0, {{25.0, 795.0}, {95.0, 54.0}}, label: 'Today'
+                              Image, 0x10b5f3c00, {{60.0, 798.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                            Button, 0x10b5f3d40, {{110.7, 795.0}, {95.0, 54.0}}, label: 'Activity', Selected
+                              Image, 0x10b5f3e80, {{146.7, 799.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                            Button, 0x10b5f4000, {{196.3, 795.0}, {95.0, 54.0}}, label: 'Wellness'
+                              Image, 0x10b5f4140, {{229.7, 802.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                            Button, 0x10b5f4280, {{282.0, 795.0}, {95.0, 54.0}}, label: 'Life'
+                              Image, 0x10b5f43c0, {{313.7, 801.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                          Other, 0x10b5f4500, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x10b5f4640, {{110.7, 795.0}, {95.0, 54.0}}
+                            Other, 0x10b5f4780, {{110.7, 795.0}, {95.0, 54.0}}
+                              Other, 0x10b5f48c0, {{110.7, 795.0}, {95.0, 54.0}}
+                              Other, 0x10b5f4a00, {{110.7, 795.0}, {95.0, 54.0}}
+                                Other, 0x10b5f4b40, {{110.7, 795.0}, {95.0, 54.0}}
+                                  Other, 0x10b5f4c80, {{110.7, 795.0}, {95.0, 54.0}}
+                                    Other, 0x10b5f4dc0, {{110.7, 795.0}, {95.0, 54.0}}
+                                  Other, 0x10b5f4f00, {{110.7, 795.0}, {95.0, 54.0}}
+                                Other, 0x10b5f5040, {{110.7, 795.0}, {95.0, 54.0}}
+                    Other, 0x10b5f5180, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x10b5f52c0, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x10b5f5400, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x10b5f5540, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x10b5f5680, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x10b5f57c0, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x10b5f5900, {{0.0, 62.0}, {402.0, 778.0}}
+              Other, 0x10b5f5a40, {{201.0, 451.0}, {0.0, 0.0}}
+      Other, 0x10b5f5b80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10b5f5cc0, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x10b5f5e00, {{0.0, 62.0}, {402.0, 812.0}}
+          Other, 0x10b5f5f40, {{0.0, 62.0}, {402.0, 812.0}}
+            Other, 0x10b5f6080, {{0.0, 62.0}, {402.0, 812.0}}
+              Other, 0x10b5f61c0, {{0.0, 62.0}, {402.0, 812.0}}
+                Other, 0x10b5f6300, {{0.0, 62.0}, {402.0, 812.0}}
+                  NavigationBar, 0x10b5f6440, {{0.0, 78.0}, {402.0, 54.0}}, identifier: 'Pace History · Fastest Pace'
+                    Other, 0x10b5f6580, {{20.0, 82.0}, {68.3, 36.0}}
+                      Other, 0x10b5f66c0, {{20.0, 82.0}, {68.3, 36.0}}
+                        Button, 0x10b5f6800, {{20.0, 82.0}, {68.3, 36.0}}, identifier: 'hero-share-close', label: 'Close'
+                    StaticText, 0x10b5f6940, {{104.3, 89.7}, {215.3, 20.7}}, label: 'Pace History · Fastest Pace'
+                  Other, 0x10b5f6a80, {{0.0, 62.0}, {402.0, 812.0}}
+                    Other, 0x10b5f6bc0, {{0.0, 62.0}, {402.0, 812.0}}
+                      Other, 0x10b5f6d00, {{0.0, 62.0}, {402.0, 812.0}}
+                        Other, 0x10b5f6e40, {{0.0, 62.0}, {402.0, 812.0}}
+                          ScrollView, 0x10b5f6f80, {{0.0, 62.0}, {402.0, 812.0}}, identifier: 'hero-share-preview'
+                            Other, 0x10b5f70c0, {{0.0, 62.0}, {402.0, 812.0}}
+                              Other, 0x10b5f7200, {{0.0, 62.0}, {402.0, 110.0}}
+                            Other, 0x10b5f7340, {{0.0, 62.0}, {402.0, 812.0}}
+                            Other, 0x10b5f7480, {{0.0, 132.0}, {402.0, 807.3}}
+                              Button, 0x10b5f75c0, {{29.0, 148.0}, {344.0, 430.0}}, identifier: 'hero-share-image', label: 'Pace History · Fastest Pace', value: Pace History · Fas...
+                              SegmentedControl, 0x10b5f7700, {{16.0, 594.0}, {370.0, 31.0}}, identifier: 'period-share-layout'
+                                Button, 0x10b5f7840, {{16.0, 594.0}, {185.0, 32.0}}, label: 'Complete history', Selected
+                                Button, 0x10b5f7980, {{201.0, 594.0}, {185.0, 32.0}}, label: 'Chart focus'
+                              SegmentedControl, 0x10b5f7ac0, {{16.0, 637.0}, {370.0, 31.0}}, identifier: 'hero-share-format'
+                                Button, 0x10b5f7c00, {{16.0, 637.0}, {185.0, 32.0}}, label: 'Feed 4:5', Selected
+                                Button, 0x10b5f7d40, {{201.0, 637.0}, {185.0, 32.0}}, label: 'Story 9:16'
+                              Button, 0x10b5f7e80, {{16.0, 680.0}, {370.0, 34.3}}, identifier: 'hero-share-theme', label: 'Theme, Theme, Desert Warm'
+                                StaticText, 0x108274000, {{257.3, 687.0}, {100.0, 20.3}}, label: 'Desert Warm'
+                              SegmentedControl, 0x108274140, {{16.0, 726.3}, {370.0, 31.0}}, identifier: 'hero-share-appearance'
+                                Button, 0x108274280, {{16.0, 726.3}, {185.0, 32.0}}, label: 'Light appearance', Selected
+                                Button, 0x1082743c0, {{201.0, 726.3}, {185.0, 32.0}}, label: 'Dark appearance'
+                              Switch, 0x108274500, {{16.0, 769.3}, {370.0, 28.0}}, identifier: 'hero-share-qr', label: 'Show app QR code', value: 1
+                                StaticText, 0x108274640, {{16.0, 773.2}, {145.3, 20.3}}, label: 'Show app QR code'
+                                Switch, 0x108274780, {{325.0, 769.3}, {63.0, 28.0}}, value: 1
+                              Button, 0x1082748c0, {{16.0, 813.3}, {370.0, 58.0}}, identifier: 'hero-share-send', label: 'Share Image'
+                                StaticText, 0x108274a00, {{16.0, 813.3}, {370.0, 58.0}}, label: 'Share Image'
+                                Image, 0x108274b40, {{142.0, 832.3}, {15.0, 20.0}}, identifier: 'square.and.arrow.up', label: 'Share'
+                              Button, 0x108274c80, {{125.7, 891.3}, {150.7, 20.3}}, identifier: 'hero-share-copy-link', label: 'Copy App Store link'
+                            Other, 0x108274dc0, {{369.0, 132.0}, {30.0, 680.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x108274f00, {{396.0, 431.7}, {3.0, 377.3}}
+                            Other, 0x108275040, {{369.0, 132.0}, {30.0, 680.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x108275180, {{396.0, 431.7}, {3.0, 377.3}}
+                  Toolbar, 0x1082752c0, {{0.0, 62.0}, {402.0, 812.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x108275400, {{0.0, 62.0}, {402.0, 812.0}}
+Path to element:
+ →Application, 0x107be4000, pid: 25356, label: 'Dune'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x108275540, pid: 25356, label: 'Dune'
+  }
