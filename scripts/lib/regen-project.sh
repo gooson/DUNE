@@ -40,7 +40,12 @@ normalize_watch_xcscheme() {
         }
         s{(<BuildAction\b[^>]*>)}{
             my $tag = $1;
-            $tag =~ s/\n[ \t]+(?:buildArchitectures = "Automatic"|runPostActionsOnFailure = "NO")//g;
+            $tag =~ s/\n[ \t]+runPostActionsOnFailure = "NO"//g;
+            # Xcode 27.3 writes the default architecture policy explicitly.
+            # Older generated schemes may omit it; keep explicit alternatives.
+            if ($tag !~ /\bbuildArchitectures\s*=/) {
+                $tag =~ s{(\n[ \t]+buildImplicitDependencies = "[^"]+")}{${1}\n      buildArchitectures = "Automatic"};
+            }
             $tag;
         }ge;
         s{(<TestAction\b[^>]*>)}{
