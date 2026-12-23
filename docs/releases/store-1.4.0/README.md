@@ -4,6 +4,10 @@
 
 [1.3.0 출시 설정](../game-center-competition-release.md) 후속 커밋 `51be14bc8`(#1228)부터 `7d260e984`(#1254)까지의 [변경 범위](https://github.com/gooson/DUNE/compare/51be14bc8...7d260e984)를 검토했다. 인앱 공지와 스토어 문구의 기능별 사용 경로, 출처, PR 및 검증 상태는 [1.4.0 공지 자료](../whats-new-media-1.4.0.md)에 기록한다. 사진별 원본과 변환 정보는 [미디어 출처](media-provenance.json)에서 확인한다.
 
+## App Store Connect 로컬 인증
+
+재사용할 API 인증 설정은 사용자 홈의 `~/.config/dune/appstoreconnect.env`에 `ASC_ISSUER_ID`와 `ASC_PRIVATE_KEY_PATH`로 보관하며 파일 권한은 `0600`으로 설정한다. 공개 저장소에는 인증값 및 개인 키를 포함하지 않는다.
+
 ## 공개 시 표현과 조건
 
 | 기능 | 사용 경로 및 제공 조건 |
@@ -26,3 +30,5 @@
 ## 배포 아카이브
 
 최초 1.4.0 (1) Release 아카이브와 App Store 목적의 로컬 서명 IPA를 생성했다. 1.4.0 (1)의 4개 앱·확장 번들과 Apple Distribution 서명, Game Center entitlement 및 공지 리소스를 확인했다. [검증 기록](build-verification.json)에 아카이브 크기, IPA 크기·해시와 각 번들의 상태를 보존한다.
+
+최신 1.4.0 (2)의 Release 아카이브와 App Store 배포용 IPA를 생성했다. 4개 번들의 버전 및 서명, Game Center 권한, 공지 JSON과 사진 25장 일치를 [빌드 검증 기록](build-verification-2.json)으로 확인했다. 배포용 IPA는 약 153.57 MiB이며 업로드 및 심사 제출은 진행하지 않았다.

@@ -74,6 +74,10 @@ Today → 알림 → 새 소식에서 식사·영양을 대표 기능으로 안�
 
 - App Store Connect의 최신 새 소식 6개 언어를 저장했으며 모두 원문과 일치하고 이전 출시 메타데이터가 보존됐다. [최신 재조회 기록](store-1.4.0/app-store-connect-verification-2.json).
 
+- 1.4.0 (2) Release 아카이브 및 App Store 배포용 로컬 IPA를 생성했다. 4개 번들 버전과 서명, Game Center 권한, 공지 JSON 및 사진 25장 원본 일치를 확인했다. [최신 빌드 검증 기록](store-1.4.0/build-verification-2.json).
+
+- 전용 iPhone 18 Pro Max의 선택 UI 6/6, iPad Pro 13형(M5) 대표 UI 2/2, 새 소식 단위 20/20이 통과했다. 실제 캡처 34장을 [최신 갤러리](../design/phone-design-map/actual/whats-new-1.4.0-latest/index.html)에 보존한다. Duo의 이번 빌드 대표 검증은 저장소의 시뮬레이터 실행권 확보 후 기록한다.
+
 ## 1.4.0 (1) 공개 준비 기록
 
 - 1.4.0 (1) Release 아카이브 및 App Store 배포용 로컬 IPA 내보내기가 통과했다. 아카이브와 배포용 IPA의 iOS 앱·iOS 위젯·Watch 앱·Watch 위젯 4개 버전이 모두 일치하고 공지 JSON·HEIC 18장의 원본 해시를 확인했다. 배포용 IPA는 152.09 MiB이며 네 번들의 Apple Distribution 서명, `get-task-allow=false`, 본 앱과 Watch의 Game Center entitlement 및 중첩 코드 서명을 검증했다. [빌드 검증 결과](store-1.4.0/build-verification.json). 기존 버전 JSON 바이트 보존, 69개 누적 ID, 63개 필수 문자열 키 및 118개 실제 원본 시안 링크, en·ko·ja와 문자열 카탈로그 포맷도 통과했다.
