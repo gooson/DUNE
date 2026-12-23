@@ -204,8 +204,8 @@ targets:
         CODE_SIGN_ENTITLEMENTS: Resources/DUNE.entitlements
         PRODUCT_BUNDLE_IDENTIFIER: com.raftel.dailve
         PRODUCT_NAME: DUNE
-        CURRENT_PROJECT_VERSION: &currentProjectVersion "3"
-        MARKETING_VERSION: &marketingVersion "1.3.0"
+        CURRENT_PROJECT_VERSION: &currentProjectVersion "1"
+        MARKETING_VERSION: &marketingVersion "1.4.0"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: "AppIcon-ocean-desertWarm AppIcon-flow-desertWarm"
         GENERATE_INFOPLIST_FILE: true

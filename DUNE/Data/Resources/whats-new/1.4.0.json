@@ -1,0 +1,187 @@
+{
+  "version": "1.4.0",
+  "features": [
+    {
+      "id": "mealNutrition",
+      "titleKey": "Meal and nutrition records",
+      "summaryKey": "Log meals by searching for foods, entering them yourself or reviewing scanned labels and photos. See recorded nutrients and available blood glucose in Wellness.",
+      "symbolName": "fork.knife",
+      "area": "life",
+      "pathKey": "In Life, open Meals and add food. Review the food, amount and nutrition before saving. Open Nutrition in Wellness to see your totals.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/Release140/MealSearch",
+          "captionKey": "Search for a food to add to your meal.",
+          "altKey": "Food search results with energy per reference amount"
+        },
+        {
+          "assetName": "WhatsNew/Release140/MealReview",
+          "captionKey": "Compare the recognized text with the package before reviewing the results.",
+          "altKey": "Example nutrition label and recognized text awaiting review"
+        },
+        {
+          "assetName": "WhatsNew/Release140/NutritionDetail",
+          "captionKey": "Review daily or seven-day recorded nutrition and available glucose data.",
+          "altKey": "Nutrition detail with recorded energy, macronutrients and evidence status"
+        }
+      ],
+      "isFeatured": true
+    },
+    {
+      "id": "dailyCheckIn",
+      "titleKey": "Daily check-in",
+      "summaryKey": "Set a daily or weekly reminder, review your activity and habits, and save an optional reflection about your day.",
+      "symbolName": "checkmark.circle",
+      "area": "today",
+      "pathKey": "Open Check-in in Today. Choose a reminder schedule or open today’s check-in to review and save your reflection.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/Release140/CheckInSchedule",
+          "captionKey": "Choose when your reminder appears.",
+          "altKey": "Check-in settings with weekly repeat, weekday and time picker"
+        },
+        {
+          "assetName": "WhatsNew/Release140/CheckInReflection",
+          "captionKey": "Review your day and save how it went.",
+          "altKey": "Today’s check-in with activity, habit status and reflection options"
+        }
+      ]
+    },
+    {
+      "id": "briefingArchive",
+      "titleKey": "Past briefings",
+      "summaryKey": "Your first opened morning briefing for each day is saved. Revisit the original and compare its measurements with currently available records.",
+      "symbolName": "archivebox",
+      "area": "today",
+      "pathKey": "Open Past Briefings in Today, choose a saved day, and open Compare Measurements.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/Release140/BriefingList",
+          "captionKey": "Choose a day with a saved briefing.",
+          "altKey": "Past briefings arranged by date with saved and missing entries"
+        },
+        {
+          "assetName": "WhatsNew/Release140/BriefingCompare",
+          "captionKey": "Compare measurements from the saved briefing with current records.",
+          "altKey": "Comparison of saved and current sleep, resting heart rate and HRV measurements"
+        }
+      ]
+    },
+    {
+      "id": "intakeTrends",
+      "titleKey": "Water and caffeine trends",
+      "summaryKey": "Explore 7-, 30- and 90-day intake trends, your recorded-day average, goals and last caffeine time. Days without a record appear as gaps.",
+      "symbolName": "chart.bar.xaxis",
+      "area": "life",
+      "pathKey": "Open the water or caffeine card in Life. Select a period and tap a date to review its records.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/Release140/WaterTrend",
+          "captionKey": "See the daily goal and days with water records.",
+          "altKey": "Seven-day water trend with a missing day, record-day average and goal"
+        },
+        {
+          "assetName": "WhatsNew/Release140/CaffeineTrend",
+          "captionKey": "Select a recorded day to see the caffeine amount and last intake time.",
+          "altKey": "Caffeine trend with a selected date and its recorded amount"
+        }
+      ]
+    },
+    {
+      "id": "repeatDrinkIntake",
+      "titleKey": "Record a recent drink again",
+      "summaryKey": "Reuse the last confirmed water amount or coffee serving on iPhone, iPad and Apple Watch. Each action creates a new intake record that you can undo.",
+      "symbolName": "arrow.clockwise",
+      "area": "life",
+      "pathKey": "In Life or Apple Watch Intake, tap the record-again option when a recent confirmed amount is available. For past dates, confirm the time before saving.",
+      "platformKey": "iPhone · iPad · Apple Watch",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/Release140/RepeatDrink",
+          "captionKey": "Check the newly saved drink in intake history.",
+          "altKey": "Coffee intake history and undo for the saved record"
+        },
+        {
+          "assetName": "WhatsNew/Release140/WatchRepeat",
+          "captionKey": "Use your recent water or coffee amount on Apple Watch.",
+          "altKey": "Apple Watch Intake with separate water and coffee record-again buttons"
+        }
+      ]
+    },
+    {
+      "id": "habitQuickPins",
+      "titleKey": "Pinned habits in Life",
+      "summaryKey": "Choose the habits you want to record from Quick Journal. Your pinned habits appear together above intake, with the selected date’s records and quick actions.",
+      "symbolName": "pin.fill",
+      "area": "life",
+      "pathKey": "In Life, tap Pins beside Quick Journal, select your habits and save. Tap a pinned habit to record or edit your entry for the selected date.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/Release140/HabitPinEditor",
+          "captionKey": "Select the habits to show in Quick Journal.",
+          "altKey": "Pinned Habits editor with selectable manual habits"
+        },
+        {
+          "assetName": "WhatsNew/Release140/HabitPinned",
+          "captionKey": "Record pinned habits above the water and caffeine cards.",
+          "altKey": "Quick Journal with pinned habits followed by caffeine and water"
+        }
+      ]
+    },
+    {
+      "id": "badgeCollectionPosters",
+      "titleKey": "Badge collection posters",
+      "summaryKey": "Bring your earned badges together in one image with Celestial Crown or Hall of Honor. Choose a theme, feed or story format, and optional date and QR code.",
+      "symbolName": "medal.fill",
+      "area": "activity",
+      "pathKey": "Open Badge Collection, tap Share Collection, choose a poster style and customize the preview before sharing.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/Release140/BadgeCrown",
+          "captionKey": "Choose Celestial Crown to display earned badges around the crown.",
+          "altKey": "Celestial Crown collection poster in the Sakura theme"
+        },
+        {
+          "assetName": "WhatsNew/Release140/BadgeHall",
+          "captionKey": "Choose Hall of Honor for a gallery of your earned medals.",
+          "altKey": "Hall of Honor collection poster in the Red Breath theme"
+        }
+      ]
+    },
+    {
+      "id": "leagueRankingUpdates",
+      "titleKey": "Workout league rankings",
+      "summaryKey": "Switch between global and friends rankings, and review eligible indoor and outdoor 5K runs. Scores depend on verified distance records and Game Center availability.",
+      "symbolName": "trophy.fill",
+      "area": "activity",
+      "pathKey": "Open the workout league in Activity, connect Game Center and choose an event to share. Open its ranking and switch between Global and Friends.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/Release140/LeagueGlobal",
+          "captionKey": "Compare your 5K time with the global ranking.",
+          "altKey": "Example global 5K leaderboard with rank, time and podium"
+        },
+        {
+          "assetName": "WhatsNew/Release140/LeagueFriends",
+          "captionKey": "Switch to Friends to see the available friend scores.",
+          "altKey": "Example friends 5K ranking with the selected Friends scope"
+        }
+      ]
+    }
+  ]
+}
