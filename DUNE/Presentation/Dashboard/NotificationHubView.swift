@@ -531,6 +531,7 @@ struct NotificationHubView: View {
                                     .foregroundStyle(.primary)
                             }
                         }
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     .contentShape(Rectangle())
                 }
@@ -729,6 +730,7 @@ struct NotificationHubView: View {
                                 .foregroundStyle(.primary)
                         }
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     if !dynamicTypeSize.isAccessibilitySize {
                         notificationPreview(for: item)
                     }
@@ -748,6 +750,7 @@ struct NotificationHubView: View {
                         .foregroundStyle(.tertiary)
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .overlay {
             RoundedRectangle(cornerRadius: DS.Radius.sm)

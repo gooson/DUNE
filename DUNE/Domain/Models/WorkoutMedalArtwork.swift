@@ -98,4 +98,3 @@ struct WorkoutMedalArtwork: Equatable, Sendable {
         }
     }
 }
-
