@@ -215,9 +215,10 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
     }
 
     func testActivityHealthKitWorkoutShowsPeriodHistory() {
-        launchSurface(tab: "train", scenario: .activityExerciseSeeded)
+        // This fixture is used by both the Activity list and WorkoutQueryService.
+        launchSurface(tab: "train", arguments: ["--ui-workout-name-audit"], scenario: .activityExerciseSeeded)
         navigateToActivity()
-        let row = "activity-recent-workout-mock-workout-running-tempo"
+        let row = "activity-recent-workout-ui-name-audit-running"
         let target = element(row)
         let root = app.scrollViews[AXID.activityRootScroll].firstMatch
         if !target.exists {
