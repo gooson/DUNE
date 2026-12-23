@@ -189,6 +189,77 @@
       ]
     },
     {
+      "id": "weeklyIronTotal",
+      "titleKey": "Weekly Iron Total",
+      "summaryKey": "See your weekly lifting volume calculated from the recorded weight and repetitions of completed sets. Public rankings require Game Center availability and consent for this event.",
+      "symbolName": "dumbbell.fill",
+      "area": "activity",
+      "pathKey": "Open the workout league in Activity and select Iron Total. Open the score detail to see the contributing exercises and sets.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/Release140/IronTotal",
+          "captionKey": "See this week’s total from your recorded sets.",
+          "altKey": "Iron Total league card with local weekly weight and participation option"
+        },
+        {
+          "assetName": "WhatsNew/Release140/IronEvidence",
+          "captionKey": "Open score details to review the exercises and weight multiplied by repetitions.",
+          "altKey": "Iron Total score detail showing contributing exercise totals and completed sets"
+        }
+      ]
+    },
+    {
+      "id": "allRunningHistory",
+      "titleKey": "All running sessions",
+      "summaryKey": "Review available runs from Apple Health and DUNE, including older sessions. See the session count, recorded total distance, time and pace, with linked duplicates combined.",
+      "symbolName": "figure.run",
+      "area": "activity",
+      "pathKey": "Open a running workout in Activity and tap View All Sessions. Select a session to reopen its detail.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/Release140/RunningEntry",
+          "captionKey": "Open View All Sessions from a running workout.",
+          "altKey": "Running workout detail with View All Sessions below weather and heart rate zones"
+        },
+        {
+          "assetName": "WhatsNew/Release140/RunningHistory",
+          "captionKey": "Review the recorded distance and older sessions, then open a workout.",
+          "altKey": "Running History list with session count, total distance, dates, durations and pace"
+        }
+      ]
+    },
+    {
+      "id": "adaptiveNotificationDetails",
+      "titleKey": "More informative notifications",
+      "summaryKey": "Alerts use available measured values, schedules and achievements. Review supported metric and badge previews, and choose whether daily digest health values can appear in notifications.",
+      "symbolName": "bell.badge",
+      "area": "today",
+      "pathKey": "Open Notifications from Today to review health alerts and achievements. In Settings, open Other Alerts and choose Show Daily Digest Values if you want to include them.",
+      "platformKey": "iPhone · iPad · Apple Watch",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/Release140/NotificationPreview",
+          "captionKey": "Open an achievement or supported metric directly from its notification.",
+          "altKey": "Health notification inbox with earned badge artwork and recorded step count preview"
+        },
+        {
+          "assetName": "WhatsNew/Release140/NotificationPrivacy",
+          "captionKey": "Choose whether daily digest notifications include health values.",
+          "altKey": "Other Alerts settings with optional Show Daily Digest Values switch"
+        },
+        {
+          "assetName": "WhatsNew/Release140/WatchNotification",
+          "captionKey": "See an actual recorded achievement in a supported Apple Watch alert.",
+          "altKey": "Apple Watch achievement notification showing recorded steps and a celebration image"
+        }
+      ]
+    },
+    {
       "id": "badgeUniverse",
       "titleKey": "Discover your Badge Collection",
       "summaryKey": "Collect milestones from workouts, sleep, health and daily habits. See when you first earned a badge, your current best and the next goal when records are available.",

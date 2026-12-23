@@ -86,12 +86,12 @@ struct WhatsNewManagerTests {
         let current = try #require(manager.currentRelease(for: "1.4.0"))
         let history = manager.previousAnnouncements(before: current)
 
-        #expect(manager.announcement(for: current).features.count == 8)
+        #expect(manager.announcement(for: current).features.count == 11)
         #expect(history.map(\.version) == ["1.3.0", "1.2.0", "1.1.0", "1.0.0"])
         #expect(history.map { $0.features.count } == [7, 17, 32, 21])
         #expect(history.allSatisfy { Set($0.features.map(\.id)).count == $0.features.count })
         let allIDs = Set(([manager.announcement(for: current)] + history).flatMap { $0.features.map(\.id) })
-        #expect(allIDs.count == 69)
+        #expect(allIDs.count == 72)
         #expect(allIDs == Set(current.features.map(\.id)))
 
         let patch = try #require(manager.currentRelease(for: "1.0.1"))
@@ -207,8 +207,9 @@ struct WhatsNewManagerTests {
         let recent = release.features.filter(\.isRecent)
         #expect(recent.map(\.id) ==
                 ["mealNutrition", "dailyCheckIn", "briefingArchive", "intakeTrends",
-                 "repeatDrinkIntake", "habitQuickPins", "badgeCollectionPosters", "leagueRankingUpdates"])
-        #expect(recent.map { $0.media.count } == [3, 2, 2, 2, 3, 2, 2, 2])
+                 "repeatDrinkIntake", "habitQuickPins", "badgeCollectionPosters", "leagueRankingUpdates",
+                 "weeklyIronTotal", "allRunningHistory", "adaptiveNotificationDetails"])
+        #expect(recent.map { $0.media.count } == [3, 2, 2, 2, 3, 2, 2, 2, 2, 2, 3])
         #expect(Set(release.features.map(\.id)).count == release.features.count)
         let previous = try #require(WhatsNewManager.shared.currentRelease(for: "1.0.0"))
         let patch = try #require(WhatsNewManager.shared.currentRelease(for: "1.0.1"))
