@@ -31,6 +31,9 @@ final class GameCenterCompetitionService: CompetitionClient {
     private var needsNewHandler = false
     private var interactive = false
     private var timeout: Task<Void, Never>?
+    #if DEBUG
+    private var inspectedRegularSchedule = false
+    #endif
     var onPlayerChange: (() -> Void)?
 
     convenience init() {
@@ -247,6 +250,10 @@ final class GameCenterCompetitionService: CompetitionClient {
         var observed: GKLeaderboard?
         do {
             try validate()
+            #if DEBUG
+            await inspectRegularScheduleIfRequested()
+            try validate()
+            #endif
             guard target.start >= CompetitionPreseason.week.start, target.start <= Date() else {
                 throw CompetitionError.unavailable
             }
@@ -290,6 +297,34 @@ final class GameCenterCompetitionService: CompetitionClient {
         guard board.type == .recurring, let start = board.startDate else { return false }
         return target.matchesOccurrence(start: start, duration: board.duration)
     }
+
+    #if DEBUG
+    /// Read-only verification of the effective GameKit schedule before the regular season starts.
+    private func inspectRegularScheduleIfRequested() async {
+        guard !inspectedRegularSchedule,
+              ProcessInfo.processInfo.arguments.contains("--competition-inspect-regular-schedule") else { return }
+        inspectedRegularSchedule = true
+        let ids = CompetitionEvent.allCases.map(\.leaderboardID) + [WeeklyActivityChallenge.leaderboardID]
+        var snapshot: [String: Any] = ["checkedAt": Date()]
+        do {
+            let boards = try await GKLeaderboard.loadLeaderboards(IDs: ids)
+            try Task.checkCancellation()
+            var occurrences: [String: [String: Any]] = [:]
+            for board in boards where ids.contains(board.baseLeaderboardID) {
+                var metadata: [String: Any] = ["type": board.type.rawValue, "duration": board.duration]
+                metadata["start"] = board.startDate
+                metadata["nextStart"] = board.nextStartDate
+                occurrences[board.baseLeaderboardID] = metadata
+            }
+            snapshot["leaderboards"] = occurrences
+        } catch {
+            let nsError = error as NSError
+            snapshot["domain"] = nsError.domain
+            snapshot["code"] = nsError.code
+        }
+        UserDefaults.standard.set(snapshot, forKey: "competition.regularLeaderboardSchedule")
+    }
+    #endif
 
 }
 

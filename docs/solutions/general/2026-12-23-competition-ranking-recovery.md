@@ -6,7 +6,7 @@ date: 2026-12-23
 
 # Competition ranking recovery
 
-All six configured Game Center leaderboard versions were LIVE when checked, while the reporting participant had enabled both events and the device had no saved submission receipt. The user's in-app world ranking reported unavailable. The Apple Games application additionally excluded DUNE's Health & Fitness/Lifestyle listing. The actual GameKit error code from the installed development build was unavailable because collecting the device service logs required administrator access.
+All six configured Game Center leaderboard versions were LIVE when checked. The in-app world ranking nevertheless reported unavailable, and the first submission was blocked before reaching GameKit. The Apple Games application separately excludes the Health & Fitness/Lifestyle listing. A bounded developer diagnostic allows the application to identify its failing GameKit stage without accessing device service logs.
 
 The GameKit adapter now queries a player's own score before the first submission, maps the explicit `scoreNotSet` condition to a missing personal score, and verifies the active recurring board's start/end interval independently of the next occurrence. Unknown or other GameKit errors still block potentially destructive score replacement. The ranked-list query preserves an existing result if a request fails; an unset personal score never becomes an invented global participant count.
 
@@ -19,3 +19,7 @@ Verification completed: 45 isolated core tests passed, changed production source
 ## Physical-device root cause
 
 The developer build's GameKit diagnostics showed that the active preseason instance retained an older interval: December 21 at 14:00 UTC, lasting 554,400 seconds (through December 28 at 00:00 UTC). App Store Connect describes the intended DUNE preseason as December 21 at 18:01 UTC through December 27 at 15:00 UTC. Requiring identical bounds rejected the live leaderboard before the first score could be submitted. The dedicated preseason leaderboard may therefore use a containing server instance no longer than seven days. DUNE continues to compute and submit only within the configured logical dates. Regular rounds still require matching occurrence bounds.
+
+## Regular-season boundary
+
+The three public regular leaderboard schedules are configured for December 27 at 15:00 UTC (December 28 at 00:00 KST), with a 168-hour duration and seven-day restart interval. The pre-start GameKit schedule reports the same next start for all three dedicated regular boards. Before activation GameKit reports the duration as zero and omits the current start date; the 168-hour duration is the App Store Connect configuration. The regular rollover regression confirms the first regular week uses only its own measured workouts, keeps consent, submits each new occurrence once, and leaves an empty subsequent week unpublished. The independent core suite passed 47 tests. The debug-only `--competition-inspect-regular-schedule` argument reads schedule metadata for future boundary checks; it does not access player scores.

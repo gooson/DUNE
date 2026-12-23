@@ -309,6 +309,51 @@ struct CompetitionModelTests {
         #expect(!CompetitionWeek.containing(week.end).matchesOccurrence(start: serverStart, duration: duration))
     }
 
+    @Test("A participating runner rolls into the first regular week without carrying yesterday's score")
+    func regularWeekAfterPreseason() async throws {
+        let client = Client()
+        let preseason = CompetitionPreseason.week
+        let regular = CompetitionWeek.containing(preseason.end)
+        func run(start: Date, sampleSeconds: TimeInterval) -> CompetitionScoreCalculator.Workout {
+            let samples = (0..<25).map { index in
+                CardioWorkoutDetail.DistanceSample(
+                    interval: DateInterval(start: start.addingTimeInterval(Double(index) * sampleSeconds), duration: sampleSeconds),
+                    meters: 200
+                )
+            }
+            return .init(id: UUID(), interval: DateInterval(start: start, duration: 25 * sampleSeconds),
+                         activeSeconds: 25 * sampleSeconds, runningDistances: samples)
+        }
+        client.recordedWorkouts = [run(start: preseason.start.addingTimeInterval(3_600), sampleSeconds: 48),
+                                   run(start: regular.start.addingTimeInterval(3_600), sampleSeconds: 52)]
+        client.date = preseason.start.addingTimeInterval(86_400)
+        let model = client.model()
+        await model.connect()
+        await model.updateConsent(events: [.weeklyActivity, .fiveK], preview: model.localScores)
+        #expect(client.published[.fiveK] == 1_200)
+        #expect(client.store.state?.receipts[CompetitionEvent.fiveK.leaderboardID]?.start == preseason.start)
+
+        // The regular leaderboard is a new occurrence, with its own remote score.
+        client.date = regular.start.addingTimeInterval(86_400)
+        client.published.removeAll()
+        await model.refreshIfParticipating()
+        #expect(model.localScores?.week == regular)
+        #expect(model.localScores?.fiveKSeconds == 1_300)
+        #expect(client.published[.fiveK] == 1_300)
+        #expect(client.store.state?.receipts[CompetitionEvent.fiveK.leaderboardID]?.start == regular.start)
+        #expect(client.store.state?.receipts[CompetitionEvent.weeklyActivity.leaderboardID]?.start == regular.start)
+        #expect(client.store.state?.events == [.weeklyActivity, .fiveK])
+        #expect(client.sent.count == 4)
+        await model.refreshIfParticipating()
+        #expect(client.sent.count == 4)
+
+        client.date = regular.end.addingTimeInterval(60)
+        client.published.removeAll()
+        await model.refreshIfParticipating()
+        #expect(model.localScores?.fiveKSeconds == nil)
+        #expect(client.sent.count == 4)
+    }
+
     @Test("A failed automatic sign-in preserves consent and receipts for the same account")
     func silentFailure() async throws {
         let client = Client()
