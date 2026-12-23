@@ -24,6 +24,8 @@ status: in-progress
 
 # DUNE 전체 디자인맵
 
+2026-12-24 [최신 1.4.0 (2) 새 소식](actual/whats-new-1.4.0-latest/index.html)은 공지 11개 및 신규 이미지 7장을 반영한다. iPhone 18 Pro Max에서 신규 공지 3개, 전체 목록, 알림 진입과 이전 버전 이력의 선택 UI 6개가 통과했다. iPad Pro 13형(M5)에서 대표 진입과 알림 공지 2개가 통과했다. 현재 실제 화면 34장의 개별 출처는 [캡처 인덱스](actual/whats-new-1.4.0-latest/capture-index.json)에 기록한다. Duo 접힘·펼침의 T11·S05·S06·S10은 다른 worktree가 저장소의 시뮬레이터 실행권을 사용해 이번 빌드 재캡처를 실행하지 못했다. 이전 빌드의 Duo 기록은 이전 갤러리에 보존한다.
+
 2026-12-23 [1.4.0 새 소식](actual/whats-new-1.4.0/index.html)에 T11·S05·S06·S10 실제 화면 58장을 추가했다. 전용 iPhone 18 Pro Max에서 공지 8개, 사진 18장 확대·복귀, 이력과 최대 글씨를 확인했다. iPad Pro 13형(M5), Duo 접힘·펼침에서 대표 공지 및 이력을 확인하고 선택 테스트 14·3·2·2개가 통과했다. Duo 접힘 펼쳐진 이력 화면은 상태 확인 후 1개 테스트로 결과를 재촬영했다. [활성 패널 읽기](actual/whats-new-1.4.0/duo-display-verification.json)와 [캡처 출처](actual/whats-new-1.4.0/capture-index.json)를 보존한다.
 
 2026-12-21 [P02 실시간 분석 촬영 버튼 정렬](actual/posture-camera-controls-2026-12-21/index.html)에 앨범·녹화·리포트 배치와 상단 Watch 연결의 한국어 실제 화면 및 기기별 검증 상태를 등록했다. 원본 캡처와 공식 Duo 디스플레이 출처는 갤러리의 evidence.json에 기록한다.

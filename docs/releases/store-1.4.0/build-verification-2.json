@@ -1,0 +1,85 @@
+{
+  "sourceRevision": "72bd16142f5e98ead8d630bf1626e3b175695cd3",
+  "version": "1.4.0",
+  "build": "2",
+  "archiveCodeSignVerified": true,
+  "archiveBytes": 382199141,
+  "bundles": [
+    {
+      "bundle": "DUNE.app",
+      "identifier": "com.raftel.dailve",
+      "version": "1.4.0",
+      "build": "2",
+      "gameCenter": true,
+      "getTaskAllow": true
+    },
+    {
+      "bundle": "DUNEWidget.appex",
+      "identifier": "com.raftel.dailve.widget",
+      "version": "1.4.0",
+      "build": "2",
+      "gameCenter": false,
+      "getTaskAllow": true
+    },
+    {
+      "bundle": "DUNEWatch.app",
+      "identifier": "com.raftel.dailve.watchkitapp",
+      "version": "1.4.0",
+      "build": "2",
+      "gameCenter": true,
+      "getTaskAllow": true
+    },
+    {
+      "bundle": "DUNEWatchWidget.appex",
+      "identifier": "com.raftel.dailve.watchkitapp.widget",
+      "version": "1.4.0",
+      "build": "2",
+      "gameCenter": false,
+      "getTaskAllow": true
+    }
+  ],
+  "releaseCatalogMatches": true,
+  "releaseMediaMatches": 25,
+  "ipaCodeSignVerified": true,
+  "ipaBytes": 161029902,
+  "ipaSha256": "6e57d8263055548ede4489022688073313b4cd79dd17f3e6c464d76e69bcd6ad",
+  "distributionBundles": [
+    {
+      "bundle": "DUNE.app",
+      "identifier": "com.raftel.dailve",
+      "version": "1.4.0",
+      "build": "2",
+      "gameCenter": true,
+      "getTaskAllow": false,
+      "distributionSigned": true
+    },
+    {
+      "bundle": "DUNEWidget.appex",
+      "identifier": "com.raftel.dailve.widget",
+      "version": "1.4.0",
+      "build": "2",
+      "gameCenter": false,
+      "getTaskAllow": false,
+      "distributionSigned": true
+    },
+    {
+      "bundle": "DUNEWatch.app",
+      "identifier": "com.raftel.dailve.watchkitapp",
+      "version": "1.4.0",
+      "build": "2",
+      "gameCenter": true,
+      "getTaskAllow": false,
+      "distributionSigned": true
+    },
+    {
+      "bundle": "DUNEWatchWidget.appex",
+      "identifier": "com.raftel.dailve.watchkitapp.widget",
+      "version": "1.4.0",
+      "build": "2",
+      "gameCenter": false,
+      "getTaskAllow": false,
+      "distributionSigned": true
+    }
+  ],
+  "uploaded": false
+}

@@ -1,6 +1,6 @@
 {
   "version": "1.4.0",
-  "sourceHead": "30971f56a",
+  "sourceHead": "7d260e98473b4cdc2331e9358a3db51ce140d8ad",
   "media": [
     {
       "asset": "WhatsNew/Release140/MealSearch",
@@ -342,6 +342,139 @@
       "locale": "ko",
       "appearance": "dark",
       "sourceEvidence": "docs/design/phone-design-map/actual/competition-ranking-recovery-2026-12-23/capture-index.json",
+      "syntheticData": true
+    },
+    {
+      "asset": "WhatsNew/Release140/IronTotal",
+      "source": "docs/design/phone-design-map/actual/competition-iron-total-2026-12-23/images/iphone-A25-iron-total-unjoined.png",
+      "sha256": "ca373c8a88fec694711fa42aec65ce1a7944eb423e088e308a19594cba458891",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "imageSha256": "3c072fa147dc520c6fd962e6cf376d0a51c8ddfb659a188f292cef43c6b8ce45",
+      "crop": "full frame",
+      "sourceRevision": "11b6ec4f01ecdc52244f9c34fe2475a01995813f",
+      "screenID": "A25",
+      "device": "iPhone 18 Pro Max (iOS-27-3, iPhone-18-Pro-Max)-wt-DUNE-ios-2b95740b-27c8-46b4-b343-0f2fc6a616d2-04ac3be32892",
+      "test": "CompetitionUITests/testIronTotalConsentPersists()",
+      "locale": "ko",
+      "appearance": "light",
+      "sourceEvidence": "docs/design/phone-design-map/actual/competition-iron-total-2026-12-23/capture-index.json",
+      "syntheticData": true
+    },
+    {
+      "asset": "WhatsNew/Release140/IronEvidence",
+      "source": "docs/design/phone-design-map/actual/competition-iron-total-2026-12-23/images/iphone-A28-iron-total.png",
+      "sha256": "611261ecd065a90edfd8060ab7560c79a2664fc6a7b54797c7edf70b82324b40",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "imageSha256": "0791a322610b8eef204a511901d5807f23052456f642612aaab08ceba71db283",
+      "crop": "full frame",
+      "sourceRevision": "11b6ec4f01ecdc52244f9c34fe2475a01995813f",
+      "screenID": "A28",
+      "device": "iPhone 18 Pro Max (iOS-27-3, iPhone-18-Pro-Max)-wt-DUNE-ios-2b95740b-27c8-46b4-b343-0f2fc6a616d2-04ac3be32892",
+      "test": "CompetitionUITests/testIronTotalScoreAndSetDetails()",
+      "locale": "ko",
+      "appearance": "light",
+      "sourceEvidence": "docs/design/phone-design-map/actual/competition-iron-total-2026-12-23/capture-index.json",
+      "syntheticData": true
+    },
+    {
+      "asset": "WhatsNew/Release140/RunningEntry",
+      "source": "docs/design/phone-design-map/actual/running-history-2026-12-23/iphone-post-review/W28-running-history-link.png",
+      "sha256": "717eb021c3cdb918c1f225b023b7827f3cdd88331f2f604c5b69d0e91b9386c1",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "imageSha256": "8880f9f491e2accde283c8a0bf9baf4c30d79e4eb73c9a34748b8175adc52e54",
+      "crop": "full frame",
+      "sourceRevision": "28da96565347df97c9f7c8e1413fcf8da6fc5ce8",
+      "screenID": "W28",
+      "device": "iPhone 17 · iOS 27.3",
+      "test": "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()",
+      "locale": "en",
+      "appearance": "light",
+      "sourceEvidence": "docs/design/phone-design-map/actual/running-history-2026-12-23/capture-index.json",
+      "syntheticData": true
+    },
+    {
+      "asset": "WhatsNew/Release140/RunningHistory",
+      "source": "docs/design/phone-design-map/actual/running-history-2026-12-23/iphone-post-review/W26-running-older-sessions.png",
+      "sha256": "3baf245674e306e336c28f203b6dc7aa89090381cacedc8349a9e12cd48123cc",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "imageSha256": "43c9178fb693c67fea44419b792405a31f5c17a269a3aadab11fb216d37c0066",
+      "crop": "full frame",
+      "sourceRevision": "28da96565347df97c9f7c8e1413fcf8da6fc5ce8",
+      "screenID": "W26",
+      "device": "iPhone 17 · iOS 27.3",
+      "test": "CardioWorkoutDetailUITests/testAllRunningSessionsIncludeOlderAndLocalRecordsWithoutDuplicates()",
+      "locale": "en",
+      "appearance": "light",
+      "sourceEvidence": "docs/design/phone-design-map/actual/running-history-2026-12-23/capture-index.json",
+      "syntheticData": true
+    },
+    {
+      "asset": "WhatsNew/Release140/NotificationPreview",
+      "source": "docs/design/phone-design-map/actual/adaptive-notification-copy-2026-12-24/iphone-t11-adaptive-metric-preview.png",
+      "sha256": "fe1fdb6e7b72cee07a99fe4ae0317e7f1fd0f09f629d4da70178ec0d719523a6",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "imageSha256": "a351be3ce2695be033f836aa77f1a97a810f65684d345cd376069efd00e51ec2",
+      "crop": "full frame",
+      "sourceRevision": "74881be016126cdd6b9236a6b6862d8bdbf0b336",
+      "screenID": "T11",
+      "device": "iPhone 17 (iOS-27-3, iPhone-17)-wt-DUNE-ios-6ab23919-8346-489f-9840-4343bd910043-146317f2a9f0",
+      "test": "AdaptiveNotificationInboxUITests/testMetricPreviewOpensStepDetail()",
+      "locale": "en",
+      "appearance": "light",
+      "sourceEvidence": "docs/design/phone-design-map/actual/adaptive-notification-copy-2026-12-24/capture-index.json",
+      "syntheticData": true
+    },
+    {
+      "asset": "WhatsNew/Release140/NotificationPrivacy",
+      "source": "docs/design/phone-design-map/actual/adaptive-notification-copy-2026-12-24/iphone-s01-daily-digest-preview-on-persisted.png",
+      "sha256": "293baa6a3944c654e368366e19f37b36b96dc65970c3e3405f6b974c53bde3af",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "imageSha256": "2eddadf961cde70519c560c896b5688bc05f9cb116df67af07a2b3ac302ece87",
+      "crop": "full frame",
+      "sourceRevision": "2299701c1a76ffef770588c91e0b98ca6a97ad74",
+      "screenID": "S01",
+      "device": "iPhone 17 (iOS-27-3, iPhone-17)-wt-DUNE-ios-6ab23919-8346-489f-9840-4343bd910043-146317f2a9f0",
+      "test": "DailyDigestPreviewSettingsUITests/testDailyDigestPreviewValuesPersistAndDisableWithDigest()",
+      "locale": "en",
+      "appearance": "light",
+      "sourceEvidence": "docs/design/phone-design-map/actual/adaptive-notification-copy-2026-12-24/capture-index.json",
+      "syntheticData": true
+    },
+    {
+      "asset": "WhatsNew/Release140/WatchNotification",
+      "source": "docs/design/phone-design-map/actual/adaptive-notification-copy-2026-12-24/watch-watch-celebration-system-alert-ko.png",
+      "sha256": "2978491f2ab157c4725abd2f635463bda52d113c3984a475ca42f93a0f74c123",
+      "pixels": [
+        416,
+        496
+      ],
+      "imageSha256": "880532d44efc2d0a902b7f305e04f90b795420a73a720570241c1f8bb899dfef",
+      "crop": "full frame",
+      "sourceRevision": "2299701c1a76ffef770588c91e0b98ca6a97ad74",
+      "screenID": "WN02",
+      "device": "Apple Watch Series 12 (46mm) (watchOS-27-3, Apple-Watch-Series-12-46mm)-wt-DUNE-ios-6ab23919-8346-489f-9840-4343bd910043-146317f2a9f0",
+      "test": "WatchCelebrationUITests/testSystemCelebrationNotification()",
+      "locale": "ko",
+      "appearance": "dark",
+      "sourceEvidence": "docs/design/phone-design-map/actual/adaptive-notification-copy-2026-12-24/capture-index.json",
       "syntheticData": true
     }
   ]
