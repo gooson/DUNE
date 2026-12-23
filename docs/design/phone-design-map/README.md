@@ -132,6 +132,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-23 [달리기 전체 이력과 운동 상세 하단 여백 실제 화면](actual/running-history-2026-12-23/index.html)에 W26·W27·W28의 원본 PNG 21장을 등록했다. Apple 건강 및 DUNE 합성 기록의 90일 이상 이력, 연결 중복, 누적 거리·세션 수, 개별 상세 진입과 Activity 탭 하단 간격을 iPhone 3개, iPad 2개, Duo 접힘·펼침 각각 2개 선택 UI에서 확인했다. Duo 활성 LCD·LCD-1 전후 판독과 초기 검사 보완은 [캡처 출처](actual/running-history-2026-12-23/capture-index.json)에 보존했다. 실계정·물리 기기는 미검증이다.
+
 2026-12-23 [운동 리그 순위표 복구 실제 화면](actual/competition-ranking-recovery-2026-12-23/index.html)에서 A26 전 세계 5K 순위, 친구 조회 오류 및 친구 다크 모드 순위를 iPhone 17(iOS 27.3)에서 검증했다. 관련 UI 2개 통과와 원본 화면 3장·AX를 [촬영 출처](actual/competition-ranking-recovery-2026-12-23/capture-index.json)에 보존한다. iPad·Duo 및 실제 Game Center 계정은 미검증이다.
 
 2026-12-23 [Life 고정 습관 수정 실제 화면](actual/life-habit-pins-2026-12-23/index.html)에서 L01 날짜 바로 아래에 실제 고정한 습관만 기존 기록 행으로 표시하는 배치를 확인했다. iPhone 6개, iPad 및 Duo 접힘·펼침 각 1개 UI 검사와 실제 PNG 25장을 보존했다. 고정 편집 저장·취소·해제·재실행 복원과 체크형·시간형·수치형 기록, Today 진입을 검증했다. Duo는 LCD/LCD-1 실행 전후 활성 패널을 확인했다. [검증 결과](actual/life-habit-pins-2026-12-23/verification.json)와 [승인 시안](../layout-map/life-habit-pins-redesign.html)을 참고한다.
