@@ -247,9 +247,16 @@ struct CardioAtlasSection: View {
         NavigationStack {
             destinationContent(destination)
                 .toolbar {
-                    ToolbarItem(placement: .confirmationAction) {
-                        Button("Done") { self.destination = nil }
-                            .accessibilityIdentifier("cardio-atlas-destination-close")
+                    if case .editions = destination {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Close") { self.destination = nil }
+                                .accessibilityIdentifier("cardio-atlas-destination-close")
+                        }
+                    } else {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button("Done") { self.destination = nil }
+                                .accessibilityIdentifier("cardio-atlas-destination-close")
+                        }
                     }
                 }
         }
@@ -259,7 +266,7 @@ struct CardioAtlasSection: View {
     private func destinationContent(_ destination: Destination) -> some View {
         switch destination {
         case .editions:
-            CardioEditionShareView(
+            CardioEditionPreview(
                 session: session,
                 metrics: shareMetrics.resolved(
                     for: session, linkedWorkout: workouts.first { $0.id == healthKitWorkoutID }

@@ -82,6 +82,13 @@ Claude skill 문서를 그대로 유지하면서 Codex에서 실행 semantics를
 | compound, retrospective, changelog, onboard, cleanup | 문서·정리 작업에 앱 테스트를 추가하지 않는다. 실제 실행 도구를 변경한 경우에만 해당 계약을 검증한다. |
 | code-style, copy-voice, design-system, agent-architecture | 변경한 코드/문구/디자인/지침의 영향 범위를 따른다. 화면 변경의 실제 디자인맵 의무는 유지하되 무관한 화면·기기는 실행하지 않는다. |
 
+#### 실기기 검증 기준
+
+- 모든 Codex 스킬과 agent는 검증 항목별로 현재 worktree의 [전용 시뮬레이터](#전용-시뮬레이터-사용)에서 성공 조건을 확인할 수 있는지 판단한다. 시뮬레이터에서 확인 가능한 항목은 그 결과로 검증을 마치고 실기기에서 반복하지 않는다.
+- 실기기는 시뮬레이터가 필요한 기능을 지원하지 않거나 실제 하드웨어의 동작을 확인해야 하는 항목에만 사용한다. 카메라·센서·HealthKit 변경도 같은 기준을 적용한다. 예를 들어 카메라 권한 안내와 오류 화면은 시뮬레이터에서 확인하고, 실제 렌즈의 초점 조절은 실기기에서 확인한다. 이 기준은 `.claude/rules/performance-patterns.md`와 원본 스킬의 일괄 실기기 요구보다 우선한다.
+- 시뮬레이터 실행 실패나 재현 실패만으로 실기기로 전환하지 않는다. 환경 문제는 [UI 실행 환경 진단](ui-execution.md)과 아래 재시도 기준을 따른다. 실기기가 필요한 항목과 시뮬레이터의 구체적 한계, 기기별 결과와 미검증 범위를 기록한다.
+- 사용자가 실기기 검증을 명시하면 지정한 항목에 한해 그 요청을 따른다. 실기기 사용 시 기존 기기 보호·권한 규칙을 적용하고 필수 검증이 남으면 해당 머지 조건을 유지한다.
+
 ### 재시도와 범위 확장 제한
 
 사용자가 요청한 무의미한 재시도 방지 규칙이다. Claude 원본의 반복 실행 지시보다 이 Codex 실행 한도를 우선한다.
@@ -135,7 +142,7 @@ Claude skill 문서를 그대로 유지하면서 Codex에서 실행 semantics를
    - 매핑된 feature 화면/ViewModel: 관련 UI class/method를 선택한다. 공통 탐색에 영향이 있을 때만 `--smoke`를 합친다. CLI는 디렉터리명이 아닌 실제 class/method selector를 받는다.
    - App/Domain/Data/Shared, 내비게이션/전역 테마/저장/프로젝트 설정, 공유 test helper 또는 미매핑 변경: `full` 경고를 바탕으로 소비자와 플랫폼을 조사해 핵심 selector를 정한다. watch·widget·visionOS 등 실제 영향 target만 별도 검증한다. 공유 폴더라는 이유만으로 모든 플랫폼 전체 회귀를 실행하지 않는다.
    - 화면 영향이 없는 순수 계산 로직: 호출부 분석과 관련 단위 테스트 통과를 기록하고 UI `skipped`로 판단할 수 있다. 근거가 부족하면 관련 소비자의 UI selector를 보완한다.
-   - CI/nightly의 기존 전체 회귀는 유지한다. 로컬 릴리스 점검도 사용자 요청 범위를 따른다. HealthKit 권한 등 Simulator로 검증할 수 없는 필수 동작은 별도 실제 기기 검증으로 기록한다.
+   - CI/nightly의 기존 전체 회귀는 유지한다. 로컬 릴리스 점검도 사용자 요청 범위를 따른다. 실기기 검증 범위는 [실기기 검증 기준](#실기기-검증-기준)에 따라 항목별로 정한다.
 4. `--smoke`만 실행해서 변경 기능 검증을 대체하지 않는다. 테스트 선택이 새 동작 커버리지를 증명하지 않는다. 제스처/차트의 seeded lifecycle, 번역/Dynamic Type/iPad/watch 등 해당 변경의 기존 검증 의무를 유지한다.
 5. 완료 증빙: 변경 경로/판정 이유, 실제 명령·plan·기기, 결과 로그, 수행/skip 수, 관련 suite 실행 여부를 기록한다. UI가 필요한데 미실행/0개/unknown count/필수 suite 누락/실패면 게이트 실패다. 정당한 UI 면제는 `skipped`로 기록하고 “UI 통과/레이아웃 확인 완료”라고 보고하지 않는다.
 6. 수정 중에는 실패 관련 테스트부터 확인한다. 최종 변경 상태에 필요한 범위가 모두 통과해야 Review/Ship로 진행한다. 동일 성공 증거 재사용은 `.codex/token-efficiency.md` 조건을 따르며 targeted 성공을 full 증거로 승격하지 않는다.
@@ -219,11 +226,18 @@ Codex가 iOS·iPadOS·Duo·watchOS의 보이는 화면 배치, 글자, 상태, �
 3. 권한 검토 요청에 원래 사용자 호출, 저장소와 공개 범위, 작업 브랜치와 고정한 SHA, 공개할 변경 내용을 적는다. 확인한 SHA 하나를 같은 이름의 원격 작업 브랜치에 일반 푸시한다. 예시는 `git push --no-follow-tags --recurse-submodules=no origin <SHA>:refs/heads/<작업 브랜치>`이다. 원격 ref의 SHA가 일치하는지 확인하고 첫 푸시의 upstream이 필요하면 해당 로컬 브랜치에 설정한다.
 4. PR 생성·갱신에는 같은 저장소와 작업 브랜치, `main` base를 전달한다. 새 PR과 기존 PR 모두 머지 직전에 head와 base가 `gooson/DUNE` 소속이고 base가 `main`이며, head 브랜치와 SHA가 검증한 작업 브랜치와 커밋인지 대조한다. 모두 일치할 때 PR 번호와 검증한 head SHA를 지정해 일반 머지한다. GitHub CLI를 사용할 때는 `gh pr merge <PR번호> --repo gooson/DUNE --merge --match-head-commit <SHA>`를 사용한다. origin, 대상, head SHA가 바뀌면 해당 항목과 기존 검증의 유효성을 다시 확인한다. 실제 거절은 명령·대상·SHA·사유를 기록하고 거절된 동작은 런타임의 승인 절차를 따른다.
 
+#### 머지 후 원격 브랜치 삭제
+
+1. `$run`, `$review-ship`, `$ship` 호출 자체를 해당 실행에서 머지한 PR의 원격 작업 브랜치 하나에 대한 삭제 승인으로 적용한다. 사용자가 보존을 지정했거나 PR 생성까지만 요청한 경우에는 보존한다. 별도 정리 요청에는 [cleanup](#cleanup)의 승인 기준을 적용한다.
+2. GitHub에서 `gooson/DUNE`의 해당 PR이 `main`에 일반 머지된 상태인지 확인한다. 최신 `origin/main`에 머지 커밋이 포함되고 그 두 번째 부모가 검증한 PR head SHA와 일치해야 한다. PR의 head 저장소·브랜치와 실제 푸시 대상도 대조한다. 보호 브랜치, 다른 작업이 사용하는 브랜치, 소유권이나 SHA가 불명확한 브랜치는 보존한다.
+3. 원격 ref가 이미 없으면 삭제 확인만 기록한다. 남아 있으면 현재 SHA가 PR head와 일치할 때만 `git push --force-with-lease=refs/heads/<branch>:<head> origin :refs/heads/<branch>`로 해당 ref 하나를 삭제한다. 권한 검토 요청에는 실제 사용자 호출, [승인 근거](../AGENTS.md#dune-원격-출시-승인-범위), 저장소, PR 번호, 머지 SHA, 삭제할 전체 ref와 head SHA를 명시한다.
+4. 원격 ref 부재를 재조회하고 `remote-branch` 결과를 기록한다. 자동 권한 검토가 거절하면 삭제를 보류하고 사유를 보고한다. 로컬 정리와 분리해 처리한다.
+
 #### Ship의 로컬 정리
 
 - Step 1에서 `git worktree list --porcelain`으로 대상 checkout의 절대 경로, HEAD, 브랜치, primary checkout과 main checkout을 기록한다. 원격 머지가 실패하면 로컬 자원을 보존한다.
 - linked worktree에서는 Step 3의 일반 머지를 앞 절의 head SHA 고정 명령으로 실행하고 로컬 브랜치 정리를 뒤로 미룬다. 사용자가 지정한 다른 머지 방식은 유지한다. 원격 머지를 확인한 뒤 깨끗한 main checkout에서 `DUNE_AUTO_CLEANUP_RUNNING=1 git pull --ff-only`를 실행하고 해당 PR의 머지 커밋이 main에 포함됐는지 확인한다. primary가 기존 변경으로 dirty이면 이를 보존하고 `main-sync`와 필요한 `project-regen`을 deferred로 기록한다. 원격 머지와 `origin/main` 갱신을 확인한 뒤 `codex-ship.py cleanup-check --branch <작업 브랜치>`로 실제 일반 merge의 두 번째 부모가 저장한 head와 일치하고 머지 커밋이 최신 origin/main에 포함되며 소유 대상 ref/checkout이 그대로인지 검증한다. 이 조건과 아래 종료 절차가 모두 충족된 현재 작업의 own linked worktree는 primary를 수정하지 않고 정리할 수 있다. 원격/로컬 proof 또는 소유·잠금·자원 확인이 실패하면 해당 자원과 복구 자료를 보존한다.
-- 이후 아래 **워크트리 종료 절차**를 따른다. linked worktree 내부의 빌드 산출물은 해당 worktree와 함께 제거되므로 main에서 원본 Step 5의 캐시 삭제를 실행하지 않는다. Ship에서 삭제하기로 한 원격 브랜치가 남아 있으면 PR head와 현재 ref가 일치하는지 확인하고 해당 SHA를 lease로 지정해 삭제한다. 원격 ref를 다시 확인하고 갱신된 main에서 Step 6 프로젝트 재생성을 수행한다. primary checkout에서 브랜치만 정리하는 경우 외부 캐시와 primary의 빌드 캐시는 보존한다. primary의 기존 변경이나 `.claude/**`를 자동 커밋하지 않는다.
+- 이후 아래 **워크트리 종료 절차**를 따른다. linked worktree 내부의 빌드 산출물은 해당 worktree와 함께 제거되므로 main에서 원본 Step 5의 캐시 삭제를 실행하지 않는다. 원격 정리는 [머지 후 원격 브랜치 삭제](#머지-후-원격-브랜치-삭제)를 따르고 갱신된 main에서 Step 6 프로젝트 재생성을 수행한다. primary checkout에서 브랜치만 정리하는 경우 외부 캐시와 primary의 빌드 캐시는 보존한다. primary의 기존 변경이나 `.claude/**`를 자동 커밋하지 않는다.
 
 ### /cleanup
 
