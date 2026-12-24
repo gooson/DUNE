@@ -226,9 +226,17 @@ final class MealNutritionUITests: UITestBaseCase {
 
     private func portionControl(_ identifier: String) -> XCUIElement {
         // The presenting meal has its own stepper behind the active portion sheet.
-        let form = activeForm(containing: "meal-item-piece-weight")
+        let form = activeForm(containing: "meal-item-piece-energy") ?? activeForm(containing: "meal-item-piece-weight")
         let control = form?.buttons[identifier].firstMatch ?? app.buttons[identifier].firstMatch
         XCTAssertTrue(control.waitForExistence(timeout: 5))
+        let top = element("meal-item-confirm").frame.maxY
+        if let form, control.frame.minY < top {
+            let start = form.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.44))
+            let end = form.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.68))
+            start.press(forDuration: 0.1, thenDragTo: end)
+        }
+        XCTAssertTrue(control.isHittable)
+        XCTAssertGreaterThanOrEqual(control.frame.minY, top)
         return control
     }
 
@@ -287,10 +295,11 @@ final class MealNutritionUITests: UITestBaseCase {
 
     func testKoreanSaltBreadPiecesReadback() {
         addSaltBreadPiece()
-        tap("meal-piece-plus")
+        portionControl("meal-piece-plus").tap()
+        XCTAssertTrue(waitForLabel(element("meal-piece-count"), containing: "2"))
         XCTAssertEqual(reveal("meal-item-pieces").value as? String, "2")
-        XCTAssertTrue(waitForLabel(element("meal-item-piece-energy"), containing: "413.4 kcal"))
-        tap("meal-piece-minus")
+        XCTAssertTrue(waitForLabel(reveal("meal-item-piece-energy"), containing: "413.4 kcal"))
+        portionControl("meal-piece-minus").tap()
         XCTAssertEqual(reveal("meal-item-pieces").value as? String, "1")
         tap("meal-item-confirm")
         assertBreadPortion("65", energy: "206.7")
@@ -305,7 +314,6 @@ final class MealNutritionUITests: UITestBaseCase {
         enter("meal-item-piece-weight", "80")
         XCTAssertTrue(waitForLabel(reveal("meal-item-piece-energy"), containing: "254.4 kcal"))
         let decrease = portionControl("meal-piece-minus")
-        XCTAssertTrue(decrease.isHittable)
         decrease.tap()
         XCTAssertEqual(reveal("meal-item-pieces").value as? String, "0.5")
         XCTAssertFalse(decrease.isEnabled)
