@@ -276,6 +276,11 @@ final class CardioEditionUITests: ActivityExerciseSeededUITestBaseCase {
 
     private func closeEditor() {
         let close = app.buttons["cardio-atlas-destination-close"].firstMatch
+        // The compact Duo collapses its navigation bar after scrolling down.
+        let scroll = app.scrollViews.containing(.any, identifier: "edition-image").firstMatch
+        for _ in 0..<3 where !close.exists || !close.isHittable {
+            scroll.swipeDown()
+        }
         XCTAssertTrue(close.waitForExistence(timeout: 5) && close.isHittable)
         close.tap()
         XCTAssertTrue(item("edition-image").waitForNonExistence(timeout: 8))
