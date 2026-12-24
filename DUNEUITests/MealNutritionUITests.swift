@@ -213,6 +213,11 @@ final class MealNutritionUITests: UITestBaseCase {
     private func searchSaltBread() {
         tap("meal-editor-search")
         let search = app.searchFields.firstMatch
+        if !search.waitForExistence(timeout: 2) {
+            let collapsed = app.buttons["검색"].firstMatch
+            XCTAssertTrue(collapsed.waitForExistence(timeout: 5))
+            collapsed.tap()
+        }
         XCTAssertTrue(search.waitForExistence(timeout: 5))
         search.tap()
         search.typeText("소금빵")
