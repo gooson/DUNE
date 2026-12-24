@@ -239,8 +239,8 @@ final class MealNutritionUITests: UITestBaseCase {
         tap("meal-item-use-pieces")
         XCTAssertEqual(reveal("meal-item-piece-weight").value as? String, "65")
         XCTAssertEqual(reveal("meal-item-pieces").value as? String, "1")
-        XCTAssertTrue(app.staticTexts["206.7 kcal"].waitForExistence(timeout: 5))
         captureMeal("meal-L29-ediya-one-piece")
+        XCTAssertTrue(waitForLabel(element("meal-item-piece-energy"), containing: "206.7 kcal"))
     }
 
     private func assertBreadPortion(_ grams: String, energy: String) {
@@ -280,7 +280,7 @@ final class MealNutritionUITests: UITestBaseCase {
         addSaltBreadPiece()
         tap("meal-piece-plus")
         XCTAssertEqual(reveal("meal-item-pieces").value as? String, "2")
-        XCTAssertTrue(app.staticTexts["413.4 kcal"].exists)
+        XCTAssertTrue(waitForLabel(element("meal-item-piece-energy"), containing: "413.4 kcal"))
         tap("meal-piece-minus")
         XCTAssertEqual(reveal("meal-item-pieces").value as? String, "1")
         tap("meal-item-confirm")
@@ -294,11 +294,11 @@ final class MealNutritionUITests: UITestBaseCase {
         assertBreadPortion("65", energy: "206.7")
         tap("meal-editor-piece-weight")
         enter("meal-item-piece-weight", "80")
-        XCTAssertTrue(app.staticTexts["254.4 kcal"].exists)
+        XCTAssertTrue(waitForLabel(element("meal-item-piece-energy"), containing: "254.4 kcal"))
         tap("meal-piece-minus")
         XCTAssertEqual(reveal("meal-item-pieces").value as? String, "0.5")
         XCTAssertFalse(element("meal-piece-minus").isEnabled)
-        XCTAssertTrue(app.staticTexts["127.2 kcal"].exists)
+        XCTAssertTrue(waitForLabel(element("meal-item-piece-energy"), containing: "127.2 kcal"))
         captureMeal("meal-L29-ediya-half-piece")
         tap("meal-item-confirm")
         assertBreadPortion("40", energy: "127.2")

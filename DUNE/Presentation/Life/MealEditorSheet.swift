@@ -432,20 +432,34 @@ struct MealItemEditorSheet: View {
                         Text("Amount unknown").foregroundStyle(.secondary)
                     } else {
                     if usesPieces {
-                        TextField("Weight per piece (g)", value: $pieceWeight, format: .number)
-                            .keyboardType(.decimalPad)
-                            .focused($textFocused, equals: "pieceWeight")
-                            .accessibilityIdentifier("meal-item-piece-weight")
-                        TextField("Pieces", value: $pieces, format: .number)
-                            .keyboardType(.decimalPad)
-                            .focused($textFocused, equals: "pieces")
-                            .accessibilityIdentifier("meal-item-pieces")
+                        HStack {
+                            Text("Weight per piece (g)")
+                            TextField("Weight per piece (g)", value: $pieceWeight, format: .number)
+                                .multilineTextAlignment(.trailing)
+                                .keyboardType(.decimalPad)
+                                .focused($textFocused, equals: "pieceWeight")
+                                .accessibilityIdentifier("meal-item-piece-weight")
+                        }
+                        HStack {
+                            Text("Pieces")
+                            TextField("Pieces", value: $pieces, format: .number)
+                                .multilineTextAlignment(.trailing)
+                                .keyboardType(.decimalPad)
+                                .focused($textFocused, equals: "pieces")
+                                .accessibilityIdentifier("meal-item-pieces")
+                        }
                         if let portion, let count = portion.pieceCount, let weight = portion.gramsPerPiece {
                             PieceControls(count: count, canIncrease: portion.withPieces(count + 1, grams: weight) != nil) {
                                 pieces = $0
                             }
                             LabeledContent("Amount", value: MealDisplay.amount(portion))
-                            LabeledContent("Energy", value: MealDisplay.energy(portion.consumedNutrients.energyKcal))
+                            HStack {
+                                Text("Energy")
+                                Spacer()
+                                Text(verbatim: MealDisplay.energy(portion.consumedNutrients.energyKcal))
+                                    .foregroundStyle(.secondary)
+                                    .accessibilityIdentifier("meal-item-piece-energy")
+                            }
                         } else {
                             Text("Enter a positive weight and a count in half pieces.").foregroundStyle(.secondary)
                         }
@@ -562,6 +576,7 @@ struct MealItemEditorSheet: View {
             }
             .onAppear {
                 isFavorite = (try? store.favorites().contains { $0.favoriteKey == item.favoriteKey }) ?? false
+                if item.sourceID != nil { item.name = MealDisplay.name(item.name) }
                 usesPieces = item.gramsPerPiece != nil
                 pieceWeight = item.gramsPerPiece
                 pieces = item.pieceCount
