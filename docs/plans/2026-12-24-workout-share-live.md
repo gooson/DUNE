@@ -1,7 +1,7 @@
 ---
 topic: workout-share-live
 date: 2026-12-24
-status: approved
+status: implemented
 confidence: high
 related_solutions: [2026-12-12-workout-share-editions, 2026-12-21-share-poster-visual-redesign]
 related_brainstorms: [2026-12-15-social-share-cards]
@@ -35,7 +35,7 @@ HeroSharePreview의 편집 순서와 SharePosterImage를 재사용한다. 별도
 
 1. 독립적인 장소와 경로 선택을 추가하고 필터링 단위 테스트로 확인한다.
 2. 기존 미리보기에서 실시간 편집을 제공하고 이전 결과의 저장·공유를 차단한다. 누락 및 지도 오류를 표시한다.
-3. 선택 가능한 UI 경로와 새 캡처를 검증하고 맵을 등록한다. 기능 공지 대상은 기존 공유 편집 개선으로 분류한다.
+3. 선택 가능한 UI 경로와 새 캡처를 검증하고 맵을 등록한다. 기존 공유 편집 개선을 공지 후보로 등록한다.
 
 ## Edge Cases
 
@@ -52,3 +52,10 @@ CardioEditionTests의 PNG, 접근성, 공개 조합을 검증한다. 전용 시�
 ## Confidence Assessment
 
 높음. 기존 렌더러 및 보호 경로 계산을 유지한다. 지도 응답과 기기별 레이아웃은 실제 실행에서 확인한다.
+
+
+## 구현 및 검증
+
+[실제 화면과 접근성 정보](../design/phone-design-map/actual/workout-share-live-2026-12-24/index.html)에 기기·선택 상태별 PNG를 보관했다. iOS 빌드와 CardioEditionTests 7개를 통과했다. iPad Pro 및 Duo의 접힘·펼침에서 W27·W28 각각 2개 경로가 통과했다. iPhone에서는 날짜·QR, 비율·테마·밝기, 시스템 공유·저장 창 열기와 취소가 통과했다. 표시 항목의 식별자 수정 뒤 iPhone 재실행은 사용자 요청으로 보류했다. 실제 전송이나 파일 기록은 수행하지 않았다.
+
+공지 후보 제목은 ‘운동 이미지를 보면서 편집해요’다. Activity에서 운동 상세의 공유를 누르고 표시 항목을 펼친다. 장소 이름과 운동 경로를 각각 선택하고 이미지 하단에서 결과를 확인한다. 기기별 시작 화면과 편집 결과는 위 갤러리에서 확인할 수 있다. 대상 버전과 iPhone 최종 캡처 확인 후 공개한다.
