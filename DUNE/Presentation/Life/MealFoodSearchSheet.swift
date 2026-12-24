@@ -22,8 +22,11 @@ struct MealFoodSearchSheet: View {
 
     private var trimmedQuery: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var recentMatches: [RecentMealFood] { recents.filter { $0.matches(trimmedQuery) } }
+    private var visibleRecents: ArraySlice<RecentMealFood> {
+        recentMatches.prefix(showAllRecents || !trimmedQuery.isEmpty ? 20 : 3)
+    }
     private var catalogMatches: [FoodCatalogEntry] {
-        let recentIDs = Set(recentMatches.compactMap { $0.item.sourceID })
+        let recentIDs = Set(visibleRecents.compactMap { $0.item.sourceID })
         return results.filter { !recentIDs.contains($0.id) }
     }
 
@@ -33,7 +36,7 @@ struct MealFoodSearchSheet: View {
                 let recent = recentMatches
                 if !recent.isEmpty {
                     Section {
-                        ForEach(recent.prefix(showAllRecents || !trimmedQuery.isEmpty ? 20 : 3)) { food in
+                        ForEach(visibleRecents) { food in
                             itemRow(food.item, date: food.consumedAt, identifier: "meal-search-recent")
                         }
                     } header: {

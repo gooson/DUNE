@@ -99,7 +99,7 @@ struct MealItem: Codable, Equatable, Identifiable, Sendable {
     var isReusable: Bool { hasAbsoluteNutrients != true && importedEvidence == nil }
 
     var supportsPieces: Bool {
-        unit == .grams && isReusable && (gramsPerPiece != nil || name.contains("빵"))
+        unit == .grams && isReusable
     }
 
     var pieceCount: Double? {
@@ -119,19 +119,20 @@ struct MealItem: Codable, Equatable, Identifiable, Sendable {
         return updated.isValid ? updated : nil
     }
 
-    func addingPieces(from other: Self) -> Self? {
+    func addingPieces(from other: Self, allowLegacy: Bool = false) -> Self? {
         guard supportsPieces, let sourceID, sourceID == other.sourceID,
               !isEstimated, !other.isEstimated, let quantity, let otherQuantity = other.quantity else { return nil }
+        let legacyWeight = allowLegacy && name.contains("빵") ? packageAmount : nil
+        guard let weight = gramsPerPiece ?? legacyWeight,
+              weight == (other.gramsPerPiece ?? legacyWeight),
+              gramsPerPiece != nil || quantity == weight,
+              other.gramsPerPiece != nil || otherQuantity == weight else { return nil }
         var reference = other
         reference.id = id
         reference.quantity = quantity
         reference.gramsPerPiece = gramsPerPiece
         guard reference == self else { return nil }
-        let weight = gramsPerPiece ?? quantity
-        guard (other.gramsPerPiece ?? otherQuantity) == weight,
-              let count = withPieces(quantity / weight, grams: weight)?.pieceCount,
-              let added = other.withPieces(otherQuantity / weight, grams: weight)?.pieceCount else { return nil }
-        return withPieces(count + added, grams: weight)
+        return withPieces((pieceCount ?? 1) + (other.pieceCount ?? 1), grams: weight)
     }
 
     var consumedNutrients: MealNutrients {
@@ -175,12 +176,12 @@ struct MealRecord: Codable, Equatable, Identifiable, Sendable {
         guard importedHealthID == nil else { return items }
         var grouped: [MealItem] = []
         for item in items {
-            guard let index = grouped.firstIndex(where: { $0.addingPieces(from: item) != nil }),
-                  let combined = grouped[index].addingPieces(from: item) else {
+            if let index = grouped.firstIndex(where: { $0.addingPieces(from: item, allowLegacy: true) != nil }),
+               let combined = grouped[index].addingPieces(from: item, allowLegacy: true) {
+                grouped[index] = combined
+            } else {
                 grouped.append(item)
-                continue
             }
-            grouped[index] = combined
         }
         return grouped
     }

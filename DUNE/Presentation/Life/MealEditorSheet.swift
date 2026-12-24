@@ -42,7 +42,7 @@ struct MealEditorSheet: View {
     init(record: MealRecord, store: MealStore) {
         var draft = record
         draft.items = record.groupedItems
-        original = draft
+        original = record
         _record = State(initialValue: draft)
         self.store = store
     }
@@ -51,7 +51,11 @@ struct MealEditorSheet: View {
     private var isImported: Bool { record.importedHealthID != nil }
     private var hasExport: Bool { (try? store.exportJob(for: record.id)) != nil }
     private var canExport: Bool { record.canExportToHealth }
-    private var isDirty: Bool { record != original }
+    private var isDirty: Bool {
+        var draft = original
+        draft.items = original.groupedItems
+        return record != draft
+    }
     private var canSave: Bool { record.isValid && record.items.allSatisfy { !$0.isEstimated } && record.consumedAt <= Date.now && !isSaving }
 
     var body: some View {
@@ -193,7 +197,8 @@ struct MealEditorSheet: View {
                     var item = item
                     item.id = replacement.id
                     if replacement.unit == item.unit { item.quantity = replacement.quantity }
-                    item.gramsPerPiece = nil
+                    item.gramsPerPiece = replacement.sourceID != nil && replacement.sourceID == item.sourceID
+                        && replacement.unit == item.unit ? replacement.gramsPerPiece : nil
                     item.isEstimated = true
                     pendingItem = item
                 } else {
@@ -210,7 +215,7 @@ struct MealEditorSheet: View {
             discardUnusedCaptureContexts()
         }) { request in
             MealItemEditorSheet(item: request.item, saved: record.items.contains { $0.id == request.item.id }, store: store,
-                                captureContext: request.captureContext, onSave: upsert, onRemove: { remove(request.item.id) },
+                                allowPieces: !isImported, captureContext: request.captureContext, onSave: upsert, onRemove: { remove(request.item.id) },
                                 onChooseFood: { replacement = $0; chooseFoodAfterEdit = true })
         }
         .confirmationDialog("Choose barcode", isPresented: Binding(get: { !barcodeChoices.isEmpty }, set: { if !$0 { barcodeChoices = [] } })) {
@@ -282,6 +287,10 @@ struct MealEditorSheet: View {
 
     private func save() async {
         guard canSave else { return }
+        if isExisting && !isDirty && !exportRequested {
+            dismiss()
+            return
+        }
         isSaving = true
         defer { isSaving = false }
         do {
@@ -343,6 +352,7 @@ struct MealItemEditorSheet: View {
     @State var item: MealItem
     let saved: Bool
     let store: MealStore
+    let allowPieces: Bool
     let captureContext: MealItemCaptureContext?
     let onSave: (MealItem) -> Void
     let onRemove: () -> Void
@@ -353,9 +363,9 @@ struct MealItemEditorSheet: View {
     @State private var showReviewPhoto = false
     @State private var showRecognizedText = false
     @State private var pieceWeight: Double?
+    @State private var usesPieces = false
     @State private var pieces: Double?
 
-    private var usesPieces: Bool { pieceWeight != nil || pieces != nil }
     private var portion: MealItem? {
         guard usesPieces else { return item }
         guard let pieces, let pieceWeight else { return nil }
@@ -363,8 +373,10 @@ struct MealItemEditorSheet: View {
     }
 
     private func useWeight() {
-        if let portion { item.quantity = portion.quantity }
+        guard let portion else { return }
+        item.quantity = portion.quantity
         item.gramsPerPiece = nil
+        usesPieces = false
         pieceWeight = nil
         pieces = nil
     }
@@ -380,9 +392,11 @@ struct MealItemEditorSheet: View {
                         .accessibilityIdentifier("meal-item-name")
                     if item.hasAbsoluteNutrients != true {
                     Button("Choose food from catalog", systemImage: "magnifyingglass") {
+                        guard let portion else { return }
                         dismiss()
-                        onChooseFood(item)
+                        onChooseFood(portion)
                     }
+                    .disabled(portion == nil)
                     .accessibilityIdentifier("meal-item-catalog")
                     Button(isFavorite ? "Remove favorite" : "Add favorite", systemImage: isFavorite ? "star.fill" : "star") {
                         guard let portion else { return }
@@ -431,11 +445,13 @@ struct MealItemEditorSheet: View {
                             Text("Enter a positive weight and a count in half pieces.").foregroundStyle(.secondary)
                         }
                         Button("Enter weight") { useWeight() }
+                            .disabled(portion == nil)
                             .accessibilityIdentifier("meal-item-use-weight")
                     } else {
-                    if item.supportsPieces {
-                        let weight = item.packageAmount ?? item.servingAmount ?? item.quantity
+                    if allowPieces && item.supportsPieces {
+                        let weight = item.name.contains("빵") ? item.packageAmount ?? item.servingAmount ?? item.quantity : nil
                         Button {
+                            usesPieces = true
                             pieceWeight = weight
                             pieces = 1
                         } label: {
@@ -541,6 +557,7 @@ struct MealItemEditorSheet: View {
             }
             .onAppear {
                 isFavorite = (try? store.favorites().contains { $0.favoriteKey == item.favoriteKey }) ?? false
+                usesPieces = item.gramsPerPiece != nil
                 pieceWeight = item.gramsPerPiece
                 pieces = item.pieceCount
             }

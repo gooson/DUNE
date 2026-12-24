@@ -14,6 +14,7 @@ struct MealNutritionTests {
         var bread = food(amount: 65)
         bread.name = "소금빵"
         bread.sourceID = "salt-bread"
+        bread.packageAmount = 65
         bread.basisNutrients = MealNutrients(energyKcal: 318, proteinG: 9.23)
         let original = MealRecord(consumedAt: .now, kind: .snack, items: (0..<4).map { _ in bread.newItem() })
         let legacy = try JSONDecoder().decode(MealRecord.self, from: JSONEncoder().encode(original))
@@ -42,15 +43,23 @@ struct MealNutritionTests {
         var bread = food(amount: 65)
         bread.name = "소금빵"
         bread.sourceID = "bread"
+        bread.packageAmount = 65
         var other = bread.newItem()
-        other.quantity = 70
         #expect(bread.addingPieces(from: other) == nil)
+        #expect(bread.addingPieces(from: other, allowLegacy: true)?.pieceCount == 2)
+        if let three = bread.withPieces(3, grams: 0.1), let one = bread.withPieces(1, grams: 0.1) {
+            #expect(three.addingPieces(from: one)?.pieceCount == 4)
+        } else {
+            Issue.record("Expected a valid fractional weight")
+        }
+        other.quantity = 70
+        #expect(bread.addingPieces(from: other, allowLegacy: true) == nil)
         other.quantity = 65
         other.sourceID = "other"
-        #expect(bread.addingPieces(from: other) == nil)
+        #expect(bread.addingPieces(from: other, allowLegacy: true) == nil)
         other.sourceID = bread.sourceID
         other.basisNutrients.energyKcal = 200
-        #expect(bread.addingPieces(from: other) == nil)
+        #expect(bread.addingPieces(from: other, allowLegacy: true) == nil)
         other.unit = .milliliters
         #expect(other.withPieces(2, grams: 65) == nil)
         other.hasAbsoluteNutrients = true
@@ -63,6 +72,7 @@ struct MealNutritionTests {
         item.name = "소금빵 소금빵"
         item.source = "식품의약품안전처 · 이디야"
         item.sourceID = "bread"
+        item.packageAmount = 65
         let date = Date.now.addingTimeInterval(-120)
         let latest = MealRecord(consumedAt: date, kind: .snack, items: [item, item.newItem()])
         try store.save(latest)
