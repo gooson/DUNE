@@ -176,7 +176,8 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
             metric.auditTap()
             app.buttons["Sessions"].firstMatch.auditTap()
             XCTAssertTrue(card.staticTexts["workout-period-total"].firstMatch.waitForExistence(timeout: 5))
-            XCTAssertFalse(card.staticTexts["workout-period-total"].firstMatch.label.contains("min"))
+            XCTAssertTrue(metric.label.contains("Sessions"))
+            XCTAssertEqual(total.label, "1")
             metric.auditTap()
             app.buttons["Duration"].firstMatch.auditTap()
             XCTAssertTrue(total.label.hasSuffix(" min"))
@@ -200,7 +201,7 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
     }
 
     func testActivityManualWorkoutShowsPeriodHistory() {
-        launchSurface(tab: "train", scenario: .activityExerciseSeeded)
+        launchSurface(tab: "train", arguments: ["-com.raftel.dailve.weightUnit", "kg"], scenario: .activityExerciseSeeded)
         navigateToActivity()
         let row = app.buttons.matching(NSPredicate(format: "identifier MATCHES %@",
             "activity-recent-workout-[0-9A-Fa-f-]{36}")).firstMatch
@@ -214,7 +215,7 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
     }
 
     func testActivityAllWorkoutsShowsPeriodHistory() {
-        launchSurface(tab: "train", scenario: .activityExerciseSeeded)
+        launchSurface(tab: "train", arguments: ["-com.raftel.dailve.weightUnit", "kg"], scenario: .activityExerciseSeeded)
         navigateToActivity()
         let seeAll = app.buttons[AXID.activityRecentSeeAll].firstMatch
         let root = app.scrollViews[AXID.activityRootScroll].firstMatch

@@ -100,6 +100,21 @@ enum WorkoutPeriodHistoryMetric: String, CaseIterable, Identifiable {
 
     var id: Self { self }
 
+    static func initial(for record: ExerciseRecord, activity: WorkoutActivityType) -> Self {
+        let resolved = activity == .other ? ExerciseListItem.manualActivityType(
+            for: record,
+            definition: record.exerciseDefinitionID.flatMap { ExerciseLibraryService.shared.exercise(byID: $0) }
+        ) : activity
+
+        if resolved == .other || resolved == .mixedCardio {
+            let observation = WorkoutPeriodHistoryObservation(record: record)
+            if resolved == .other, observation.volume != nil { return .volume }
+            if observation.distance != nil { return .distance }
+        }
+
+        return initial(for: resolved, duration: record.duration)
+    }
+
     static func initial(for activity: WorkoutActivityType, duration: TimeInterval) -> Self {
         if activity.isDistanceBased { return .distance }
         if activity.category == .strength { return .volume }
