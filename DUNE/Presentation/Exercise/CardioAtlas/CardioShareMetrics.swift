@@ -48,12 +48,12 @@ struct CardioShareMetrics: Equatable {
 }
 
 struct CardioEditionOptions {
-    var layout = CardioShareLayout.record
     var theme = AppTheme.desertWarm
     var weather = true
     var pace = true
-    var heart = false
-    var location = false
+    var heart = true
+    var place = true
+    var route = true
 
     func publishedMetrics(_ source: CardioShareMetrics) -> CardioShareMetrics {
         CardioShareMetrics(
@@ -63,6 +63,14 @@ struct CardioEditionOptions {
     }
 
     func publishedLocation(_ source: WorkoutLocationPayload) -> WorkoutLocationPayload {
-        source.shareLocation(showPlace: location, trimDistanceMeters: 300)
+        let trimmed = route ? source.shareLocation(showPlace: true, trimDistanceMeters: 300) : source
+        return selection(from: trimmed)
+    }
+
+    func selection(from trimmed: WorkoutLocationPayload) -> WorkoutLocationPayload {
+        var selection = trimmed
+        if !route { selection.route = [] }
+        if !place || selection.place?.name.isEmpty == true { selection.place = nil }
+        return selection
     }
 }

@@ -1,116 +1,65 @@
 import SwiftUI
 
-struct CardioEditionShareView: View {
-    let session: CardioAtlasSession
+struct CardioEditionFields: View {
     let metrics: CardioShareMetrics
     let location: WorkoutLocationPayload
+    let hasRoute: Bool
+    let routeVisible: Bool
 
-    @Environment(\.appTheme) private var appTheme
-    @Environment(\.dynamicTypeSize) private var typeSize
-    @State private var options = CardioEditionOptions(heart: true, location: true)
-    @State private var trimmed = WorkoutLocationPayload()
-    @State private var preview: CardioEditionPreview.Input?
-
-    private var accent: Color { options.theme.accentColor }
-    private var choices: AnyLayout {
-        typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(spacing: DS.Spacing.sm))
-            : AnyLayout(HStackLayout(spacing: DS.Spacing.sm))
-    }
+    @Binding var options: CardioEditionOptions
+    @State private var expanded = false
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: DS.Spacing.lg) {
-                choices {
-                    styleButton(.record, "Record Card", icon: "sun.max")
-                    styleButton(.poster, "Route Poster", icon: "moon.stars")
-                }
-
-                VStack(spacing: DS.Spacing.sm) {
-                    metric("Workout Weather", value: metrics.weather, enabled: $options.weather, id: "edition-weather")
-                    Divider()
-                    metric("Average Pace", value: metrics.pace.map {
-                        CardioEditionCard.paceValue($0) + " /km"
-                    }, enabled: $options.pace, id: "edition-pace")
-                    Divider()
-                    metric("Average Heart Rate", value: metrics.heartRate.map {
-                        $0.formatted(.number.precision(.fractionLength(0))) + " bpm"
-                    }, enabled: $options.heart, id: "edition-heart")
-                }
-                .padding(DS.Spacing.md)
-                .background(panel)
-
-                VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                    Toggle("Share Location", isOn: $options.location)
-                        .disabled(location.route.isEmpty && location.place == nil)
-                        .accessibilityIdentifier("edition-location")
-                        .padding(DS.Spacing.md)
-                        .background(panel)
-                    Text(locationHint)
+        Button {
+            expanded.toggle()
+        } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    Text("Visible items").font(.body.weight(.semibold))
+                    Text(summary)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
                 }
-                VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                    Text("Card Theme").font(.subheadline.weight(.semibold))
-                    choices {
-                        themeButton(.desertWarm, "Dune", id: "edition-dune")
-                        themeButton(.contourAtlas, "Contour", id: "edition-contour")
-                    }
-                }
+                Spacer()
+                Image(systemName: expanded ? "chevron.down" : "chevron.right")
+                    .accessibilityHidden(true)
             }
-            .font(.body.weight(.medium))
-            .frame(maxWidth: 500)
-            .padding(DS.Spacing.lg)
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
         }
-        .safeAreaInset(edge: .bottom) {
-            Button {
-                preview = CardioEditionPreview.Input(
-                    session: session, metrics: options.publishedMetrics(metrics),
-                    layout: options.layout, theme: options.theme,
-                    location: options.location ? trimmed : WorkoutLocationPayload()
-                )
-            } label: {
-                Label("Image Preview", systemImage: "chevron.forward")
-                    .frame(maxWidth: 460, minHeight: 36)
+        .buttonStyle(.plain)
+        .accessibilityValue(expanded ? Text("Expanded") : Text("Collapsed"))
+        .accessibilityIdentifier("edition-items")
+
+        if expanded {
+            metric("Average Pace", value: metrics.pace.map {
+                CardioEditionCard.paceValue($0) + " /km"
+            }, enabled: $options.pace, id: "edition-pace")
+            metric("Average Heart Rate", value: metrics.heartRate.map {
+                $0.formatted(.number.precision(.fractionLength(0))) + " bpm"
+            }, enabled: $options.heart, id: "edition-heart")
+            metric("Workout Weather", value: metrics.weather, enabled: $options.weather, id: "edition-weather")
+            if let name = location.place?.name, !name.isEmpty {
+                metric("Place name", value: name, enabled: $options.place, id: "edition-place")
             }
-            .buttonStyle(.bordered)
-            .accessibilityIdentifier("edition-preview")
-            .padding(DS.Spacing.lg)
-            .background(.regularMaterial)
-        }
-        .tint(accent)
-        .navigationTitle("Share Card")
-        .navigationBarTitleDisplayMode(.inline)
-        .navigationDestination(item: $preview) { input in
-            CardioEditionPreview(input: input)
-        }
-        .onChange(of: options.location ? location : nil, initial: true) { _, source in
-            trimmed = source.map { options.publishedLocation($0) } ?? WorkoutLocationPayload()
-        }
-        .onChange(of: appTheme, initial: true) {
-            options.theme = appTheme == .contourAtlas ? .contourAtlas : .desertWarm
+            if hasRoute {
+                Toggle("Workout route", isOn: $options.route)
+                    .accessibilityIdentifier("edition-route")
+                Text("The first and last 300 m of the route stay hidden.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 
-    private var panel: some View {
-        RoundedRectangle(cornerRadius: DS.Radius.lg)
-            .fill(options.theme.cardBackground)
-            .stroke(accent.opacity(0.22), lineWidth: 1)
-    }
-
-    private var locationHint: String {
-        if location.route.isEmpty {
-            return location.place == nil
-                ? String(localized: "Location not recorded")
-                : String(localized: "Only the place name will appear when enabled.")
-        }
-        if options.location, trimmed.route.isEmpty {
-            return location.place == nil
-                ? String(localized: "Route hidden by endpoint trimming")
-                : String(localized: "The route is too short. Only the place name will appear.")
-        }
-        return String(localized: "Show the recorded location and map. The first and last 300 m stay hidden.")
+    private var summary: String {
+        var items: [String] = []
+        if options.pace, metrics.pace != nil { items.append(String(localized: "Pace")) }
+        if options.heart, metrics.heartRate != nil { items.append(String(localized: "Heart Rate")) }
+        if options.weather, metrics.weather != nil { items.append(String(localized: "Weather")) }
+        if options.place, let name = location.place?.name, !name.isEmpty { items.append(String(localized: "Place")) }
+        if options.route, routeVisible, !location.route.isEmpty { items.append(String(localized: "Route")) }
+        return items.isEmpty ? String(localized: "Basic workout details") : items.joined(separator: " · ")
     }
 
     private func metric(_ title: LocalizedStringKey, value: String?, enabled: Binding<Bool>, id: String) -> some View {
@@ -123,45 +72,6 @@ struct CardioEditionShareView: View {
             }
         }
         .disabled(value == nil)
-        .accessibilityIdentifier(id)
-    }
-
-    private func styleButton(_ layout: CardioShareLayout, _ title: LocalizedStringKey, icon: String) -> some View {
-        choice(selected: options.layout == layout, id: "edition-" + layout.rawValue) {
-            options.layout = layout
-        } label: {
-            Label(title, systemImage: icon)
-        }
-    }
-
-    private func themeButton(_ theme: AppTheme, _ title: String, id: String) -> some View {
-        choice(selected: options.theme == theme, id: id) {
-            options.theme = theme
-        } label: {
-            HStack(spacing: DS.Spacing.sm) {
-                Circle().fill(theme.accentColor).frame(width: 12, height: 12)
-                Text(verbatim: title)
-            }
-        }
-    }
-
-    private func choice<Content: View>(
-        selected: Bool, id: String, action: @escaping () -> Void, @ViewBuilder label: () -> Content
-    ) -> some View {
-        Button(action: action) {
-            label()
-                .font(.subheadline.weight(.semibold))
-                .padding(.horizontal, DS.Spacing.sm)
-                .padding(.vertical, DS.Spacing.xs)
-                .frame(maxWidth: .infinity, minHeight: 48)
-                .background(accent.opacity(selected ? 0.14 : 0.03), in: .rect(cornerRadius: DS.Radius.md))
-                .overlay {
-                    RoundedRectangle(cornerRadius: DS.Radius.md)
-                        .strokeBorder(accent.opacity(selected ? 1 : 0.25), lineWidth: selected ? 2 : 1)
-                }
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityIdentifier(id)
     }
 }

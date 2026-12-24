@@ -1172,6 +1172,17 @@
       }
     },
     {
+      "id": "workout-share-live",
+      "name": "운동 공유 편집",
+      "title": "이미지 미리보기와 공개 범위",
+      "file": "workout-share-live.html",
+      "detail": "운동 공유 화면에서 테마와 표시 항목을 바꾸며 심박수, 장소 이름, 경로의 공개 범위를 비교하는 브라우저 시안이다.",
+      "implementation": {
+        "layout": "../layout-map/workout-share-editions.md",
+        "status": "proposal"
+      }
+    },
+    {
       "id": "workout-share-editions",
       "name": "운동 이미지 공유",
       "title": "기록 카드와 경로 포스터",

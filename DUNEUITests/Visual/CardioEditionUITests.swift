@@ -11,21 +11,99 @@ final class CardioEditionUITests: ActivityExerciseSeededUITestBaseCase {
     }
 
     func testRecordedWorkoutEditionGallery() {
-        openWorkout(row: "exercise-row-running", detail: "exercise-session-detail-scroll")
-        verifyEdition(route: "W27")
+        openEditor("W27")
+        verifyDefaults("W27", enabled: ["pace", "route"], disabled: ["heart", "weather"])
+        XCTAssertFalse(item("edition-place").exists)
+        toggle("pace", route: "W27")
+        toggle("route", route: "W27")
+        XCTAssertTrue(item("edition-status").label.contains("경로 양 끝 300m씩 제외"))
+        closeEditor()
     }
 
     func testImportedWorkoutEditionGallery() {
-        openWorkout(row: AXID.exerciseRow("mock-workout-running-tempo"),
-                    detail: "healthkit-workout-detail-screen")
-        verifyEdition(route: "W28")
+        openEditor("W28")
+        verifyDefaults("W28", enabled: ["pace", "heart", "weather", "place", "route"])
+        for field in ["pace", "heart", "weather", "place", "route"] {
+            toggle(field, route: "W28")
+        }
+        reveal("edition-place")
+        item("edition-place").tap()
+        reveal("edition-route")
+        item("edition-route").tap()
+        waitForImageValue("위치 제외")
+        XCTAssertEqual(item("edition-status").label, "위치 제외")
+        XCTAssertFalse(item("edition-image").label.contains("서울숲"))
+        closeEditor()
+    }
+
+    func testPlaceOnly() {
+        openEditor("W27-place", record: "elliptical")
+        verifyDefaults("W27-place", enabled: ["place"], disabled: ["pace", "heart", "weather"])
+        XCTAssertFalse(item("edition-route").exists)
+        XCTAssertEqual(item("edition-status").label, "Atlas Indoor Gym (UI Fixture)")
+        toggle("place", route: "W27-place")
+        closeEditor()
+    }
+
+    func testNoOptionalData() {
+        openEditor("W27-empty", record: "rowing-machine")
+        verifyDefaults("W27-empty", enabled: [], disabled: ["pace", "heart", "weather"])
+        XCTAssertFalse(item("edition-route").exists)
+        XCTAssertFalse(item("edition-place").exists)
+        XCTAssertEqual(item("edition-status").label, "위치 제외")
+        closeEditor()
+    }
+
+    func testFormatThemeAndAppearance() {
+        openEditor("W28", captureEntry: false)
+        let feed = app.buttons["피드 4:5"].firstMatch
+        let story = app.buttons["스토리 9:16"].firstMatch
+        let light = app.buttons["밝게"].firstMatch
+        let dark = app.buttons["어둡게"].firstMatch
+        XCTAssertTrue(feed.isSelected)
+        XCTAssertTrue(light.isSelected)
+        let original = poster()
+        let feedWidth = item("edition-image").frame.width
+        select(story, picker: "edition-format")
+        waitForImageValue("스토리 9:16")
+        XCTAssertNotEqual(poster(), original)
+        XCTAssertLessThan(item("edition-image").frame.width, feedWidth)
+        captureEdition("W28-story")
+
+        let beforeTheme = poster()
+        tapWhenVisible("edition-theme")
+        let contour = app.buttons["컨투어 아틀라스"].firstMatch
+        XCTAssertTrue(contour.waitForExistence(timeout: 5) && contour.isHittable)
+        contour.tap()
+        waitForImageValue("컨투어 아틀라스")
+        XCTAssertNotEqual(poster(), beforeTheme)
+        captureEdition("W28-story-contour")
+
+        let beforeDark = poster()
+        select(dark, picker: "edition-appearance")
+        waitForImageValue("어둡게")
+        XCTAssertNotEqual(poster(), beforeDark)
+        captureEdition("W28-story-contour-dark")
+        select(light, picker: "edition-appearance")
+        waitForImageValue("밝게")
+        select(feed, picker: "edition-format")
+        waitForImageValue("피드 4:5")
+        XCTAssertEqual(item("edition-image").frame.width, feedWidth, accuracy: 1)
+        closeEditor()
+    }
+
+    func testDateAndQR() {
+        openEditor("W27", captureEntry: false)
+        let initial = item("edition-image").label
+        toggle("date", route: "W27")
+        XCTAssertEqual(item("edition-image").label, initial)
+        toggle("qr", route: "W27")
+        XCTAssertEqual(item("edition-image").label, initial)
+        closeEditor()
     }
 
     func testShareAndSaveDestinations() {
-        openWorkout(row: "exercise-row-running", detail: "exercise-session-detail-scroll")
-        tapWhenVisible("edition-open")
-        tapWhenVisible("edition-preview")
-        XCTAssertTrue(item("edition-image").waitForExistence(timeout: 12))
+        openEditor("W27", captureEntry: false)
         tapWhenVisible("edition-share")
         XCTAssertTrue(item("ActivityListView").waitForExistence(timeout: 20))
         let dismiss = app.buttons["header.closeButton"].firstMatch
@@ -48,20 +126,21 @@ final class CardioEditionUITests: ActivityExerciseSeededUITestBaseCase {
         let cancel = app.buttons.matching(NSPredicate(format: "label IN %@", ["Cancel", "취소", "キャンセル"])).firstMatch
         XCTAssertTrue(cancel.waitForExistence(timeout: 15))
         cancel.tap()
-        XCTAssertTrue(item("edition-image").waitForExistence(timeout: 8))
+        waitForImage()
+        closeEditor()
     }
 
-    private func openWorkout(row: String, detail: String) {
+    private func openEditor(_ route: String, record: String = "running", captureEntry: Bool = true) {
+        let imported = route == "W28"
+        let row = imported ? AXID.exerciseRow("mock-workout-running-tempo") : "exercise-row-\(record)"
+        let detail = imported ? "healthkit-workout-detail-screen" : "exercise-session-detail-scroll"
         navigateToActivity()
         tapWhenVisible(AXID.activityRecentSeeAll, maxSwipes: 20)
         XCTAssertTrue(item(AXID.exerciseViewScreen).waitForExistence(timeout: 10))
         tapWhenVisible(row, maxSwipes: 20)
         XCTAssertTrue(item(detail).waitForExistence(timeout: 10), detail)
         XCTAssertTrue(item("cardio-atlas-map").waitForExistence(timeout: 10))
-    }
-
-    private func verifyEdition(route: String) {
-        captureEdition(route)
+        if captureEntry { captureEdition(route) }
         let open = app.buttons["edition-open"].firstMatch
         if open.waitForExistence(timeout: 3), open.isHittable {
             open.tap()
@@ -70,7 +149,7 @@ final class CardioEditionUITests: ActivityExerciseSeededUITestBaseCase {
             let more = app.buttons["BottomOverflowBarButtonItem"].firstMatch
             XCTAssertTrue(more.waitForExistence(timeout: 5) && more.isHittable)
             more.tap()
-            captureEdition(route + "-overflow")
+            if captureEntry { captureEdition(route + "-overflow") }
             if open.exists && open.isHittable {
                 open.tap()
             } else {
@@ -82,104 +161,130 @@ final class CardioEditionUITests: ActivityExerciseSeededUITestBaseCase {
             }
         }
 
-        let location = item("edition-location")
-        let heart = item("edition-heart")
-        let weather = item("edition-weather")
-        let pace = item("edition-pace")
-        for toggle in [location, heart, weather, pace] {
-            XCTAssertTrue(toggle.waitForExistence(timeout: 8), toggle.identifier)
+        waitForImage()
+        XCTAssertFalse(item("edition-preview").exists)
+        XCTAssertFalse(item("edition-pace").exists)
+        for id in ["edition-format", "edition-theme", "edition-appearance", "edition-items",
+                   "edition-save", "edition-share"] {
+            XCTAssertTrue(item(id).exists, id)
         }
-        let locationReady = XCTNSPredicateExpectation(
-            predicate: NSPredicate(format: "enabled == true"), object: location
-        )
-        XCTAssertEqual(XCTWaiter.wait(for: [locationReady], timeout: 10), .completed,
-                       "The seeded route should be available before checking privacy choices")
-        XCTAssertEqual(location.value as? String, "1", "Available location should start enabled")
-        XCTAssertEqual(heart.value as? String, route == "W28" ? "1" : "0", "Only available heart rate starts enabled")
-        XCTAssertEqual(weather.isEnabled, route == "W28", "Only the imported fixture has recorded weather")
-        XCTAssertEqual(heart.isEnabled, route == "W28", "Only the imported fixture has heart-rate samples")
-        if weather.isEnabled {
-            XCTAssertEqual(weather.value as? String, "1", "Available weather should start enabled")
+        for id in ["edition-date", "edition-qr"] {
+            XCTAssertEqual(item(id).value as? String, "1", id)
         }
-        XCTAssertEqual(pace.value as? String, "1", "Available pace should start enabled")
-        XCTAssertTrue(item("edition-record").exists)
-        XCTAssertTrue(item("edition-poster").exists)
-        XCTAssertTrue(item("edition-dune").exists)
-        XCTAssertTrue(item("edition-contour").exists)
-        assertFitsViewport("edition-record")
-        captureEdition("\(route)S")
-
-        tapWhenVisible("edition-preview")
-        let image = item("edition-image")
-        XCTAssertTrue(image.waitForExistence(timeout: 15))
-        let qr = app.switches["edition-qr"].firstMatch
-        XCTAssertTrue(qr.waitForExistence(timeout: 5))
-        XCTAssertEqual(qr.value as? String, "1")
-        XCTAssertEqual(app.switches["edition-date"].firstMatch.value as? String, "1")
+        if record == "running" {
+            XCTAssertTrue(item("edition-status").label.contains("경로 양 끝 300m씩 제외"))
+            XCTAssertEqual(item("edition-image").label.contains("서울숲"), imported)
+        }
         assertFitsViewport("edition-image")
-        XCTAssertTrue(item("edition-save").exists)
-        XCTAssertTrue(item("edition-share").exists)
-        captureEdition("\(route)P")
+        if captureEntry { captureEdition(route + "-editor") }
+    }
 
-        tapWhenVisible("edition-qr")
-        XCTAssertEqual(qr.value as? String, "0")
-        XCTAssertTrue(image.waitForExistence(timeout: 15))
-        captureEdition("\(route)P-qr-off")
-
-        goBackToSettings()
-        XCTAssertEqual(location.value as? String, "1")
-        tapWhenVisible("edition-location")
-        XCTAssertEqual(location.value as? String, "0")
-        tapWhenVisible("edition-pace")
-        XCTAssertEqual(pace.value as? String, "0")
-        tapWhenVisible("edition-pace")
-        XCTAssertEqual(pace.value as? String, "1")
-        if weather.isEnabled {
-            tapWhenVisible("edition-weather")
-            XCTAssertEqual(weather.value as? String, "0")
-            tapWhenVisible("edition-weather")
-            XCTAssertEqual(weather.value as? String, "1")
+    private func verifyDefaults(_ route: String, enabled: [String], disabled: [String] = []) {
+        reveal("edition-items")
+        item("edition-items").tap()
+        XCTAssertTrue(item("edition-pace").waitForExistence(timeout: 5))
+        for field in enabled + disabled {
+            let id = "edition-\(field)"
+            if enabled.contains(field) { reveal(id) }
+            XCTAssertEqual(item(id).isEnabled, enabled.contains(field), id)
+            XCTAssertEqual(item(id).value as? String, enabled.contains(field) ? "1" : "0", id)
         }
-        if route == "W28" {
-            tapWhenVisible("edition-poster")
-            tapWhenVisible("edition-contour")
-            XCTAssertTrue(item("edition-poster").isSelected)
-            XCTAssertTrue(item("edition-contour").isSelected)
+        captureEdition(route + "-expanded")
+        if !enabled.isEmpty {
+            reveal("edition-items")
+            item("edition-items").tap()
+            XCTAssertTrue(item("edition-pace").waitForNonExistence(timeout: 5))
+            item("edition-items").tap()
+            XCTAssertTrue(item("edition-pace").waitForExistence(timeout: 5))
         }
-        tapWhenVisible("edition-location")
-        XCTAssertEqual(location.value as? String, "1")
-        let edition = route == "W28" ? "poster" : "record"
-        captureEdition("\(route)S-\(edition)-location")
-        tapWhenVisible("edition-preview")
-        XCTAssertTrue(image.waitForExistence(timeout: 15))
-        assertFitsViewport("edition-image")
-        captureEdition("\(route)P-\(edition)-location")
+    }
 
-        goBackToSettings()
-        tapWhenVisible("edition-location")
-        XCTAssertEqual(location.value as? String, "0", "Turning location off must restore privacy")
-        if heart.isEnabled {
-            XCTAssertEqual(heart.value as? String, "1")
-            tapWhenVisible("edition-heart")
-            XCTAssertEqual(heart.value as? String, "0")
-            tapWhenVisible("edition-heart")
-            XCTAssertEqual(heart.value as? String, "1")
+    private func toggle(_ field: String, route: String) {
+        let id = "edition-\(field)"
+        let summary = item("edition-image").label
+        let status = item("edition-status").label
+        let previousValue = item("edition-image").value as? String
+        for enabled in [false, true] {
+            reveal(id)
+            item(id).tap()
+            XCTAssertEqual(item(id).value as? String, enabled ? "1" : "0", id)
+            if field != "route" && field != "qr" {
+                let format = enabled ? "label == %@" : "exists == true AND label != %@"
+                let updated = XCTNSPredicateExpectation(predicate: NSPredicate(format: format, summary),
+                                                        object: item("edition-image"))
+                XCTAssertEqual(XCTWaiter.wait(for: [updated], timeout: 15), .completed, id)
+            }
+            if field == "qr" {
+                waitForImageValue("앱 QR 코드 표시", present: enabled)
+            }
+            if field == "route" || field == "place" {
+                let place = route == "W28" ? "서울숲" : "Atlas Indoor Gym (UI Fixture)"
+                let expected = field == "route" ? (route == "W28" ? place : "위치 제외")
+                    : (route == "W28" ? "경로 양 끝 300m씩 제외" : "위치 제외")
+                let updated = XCTNSPredicateExpectation(
+                    predicate: NSPredicate(format: "label == %@", enabled ? status : expected),
+                    object: item("edition-status")
+                )
+                XCTAssertEqual(XCTWaiter.wait(for: [updated], timeout: 15), .completed, id)
+            }
+            waitForImage()
+            if field == "route" || field == "qr" || enabled {
+                XCTAssertEqual(item("edition-image").label, summary, id)
+            } else {
+                XCTAssertNotEqual(item("edition-image").label, summary, id)
+            }
+            if !enabled {
+                if field == "qr" || field == "route" {
+                    XCTAssertNotEqual(item("edition-image").value as? String, previousValue, id)
+                }
+                reveal("edition-image")
+                captureEdition("\(route)-\(field)-off")
+            }
         }
-        tapWhenVisible("edition-dune")
-        tapWhenVisible("edition-record")
-        XCTAssertTrue(item("edition-dune").isSelected)
-        XCTAssertTrue(item("edition-record").isSelected)
-        captureEdition("\(route)S-record-heart-private")
-        tapWhenVisible("edition-preview")
-        XCTAssertTrue(image.waitForExistence(timeout: 15))
-        captureEdition("\(route)P-record-heart-private")
-        goBackToSettings()
+    }
 
+    private func waitForImageValue(_ text: String, present: Bool = true) {
+        let format = present ? "value CONTAINS %@" : "value != nil AND NOT (value CONTAINS %@)"
+        let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: format, text),
+                                                    object: item("edition-image"))
+        XCTAssertEqual(XCTWaiter.wait(for: [expectation], timeout: 15), .completed, text)
+    }
+
+    private func waitForImage() {
+        XCTAssertTrue(item("edition-image").waitForExistence(timeout: 15))
+        XCTAssertTrue(item("edition-status").waitForExistence(timeout: 5))
+    }
+
+    private func poster() -> Data {
+        waitForImage()
+        reveal("edition-image")
+        return item("edition-image").screenshot().pngRepresentation
+    }
+
+    private func reveal(_ identifier: String) {
+        let scroll = app.scrollViews.containing(.any, identifier: "edition-image").firstMatch
+        XCTAssertTrue(app.revealFullyVisible(identifier, in: scroll), identifier)
+    }
+
+    private func select(_ button: XCUIElement, picker: String) {
+        reveal(picker)
+        XCTAssertTrue(button.isHittable)
+        button.tap()
+        XCTAssertTrue(button.isSelected)
+        waitForImage()
+    }
+
+    private func closeEditor() {
         let close = app.buttons["cardio-atlas-destination-close"].firstMatch
+        // The compact Duo collapses its navigation bar after scrolling down.
+        let scroll = app.scrollViews.containing(.any, identifier: "edition-image").firstMatch
+        for _ in 0..<3 where !close.exists || !close.isHittable {
+            scroll.swipeDown()
+        }
         XCTAssertTrue(close.waitForExistence(timeout: 5) && close.isHittable)
         close.tap()
-        XCTAssertTrue(item("edition-preview").waitForNonExistence(timeout: 8))
-        XCTAssertTrue(item("cardio-atlas-section").exists, "Close should return to the same workout")
+        XCTAssertTrue(item("edition-image").waitForNonExistence(timeout: 8))
+        XCTAssertTrue(item("cardio-atlas-section").exists)
     }
 
     private func captureEdition(_ name: String) {
@@ -200,14 +305,6 @@ final class CardioEditionUITests: ActivityExerciseSeededUITestBaseCase {
         let target = item(identifier)
         XCTAssertTrue(target.isHittable, identifier)
         target.tap()
-    }
-
-    private func goBackToSettings() {
-        let back = app.buttons.matching(identifier: "BackButton").allElementsBoundByIndex
-            .last(where: { $0.isHittable }) ?? app.navigationBars.buttons.firstMatch
-        XCTAssertTrue(back.waitForExistence(timeout: 5) && back.isHittable)
-        back.tap()
-        XCTAssertTrue(item("edition-preview").waitForExistence(timeout: 8))
     }
 
     private func assertFitsViewport(_ identifier: String, file: StaticString = #filePath, line: UInt = #line) {
