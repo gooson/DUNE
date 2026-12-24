@@ -76,10 +76,10 @@ struct CardioEditionTests {
             UIColor.systemBlue.setFill()
             context.fill(CGRect(x: 0, y: 0, width: 80, height: 50))
         }
-        func input(show: Bool) -> CardioEditionPreview.Input {
+        func input(place: Bool, route: Bool) -> CardioEditionPreview.Input {
             var options = CardioEditionOptions()
-            options.place = show
-            options.route = show
+            options.place = place
+            options.route = route
             return CardioEditionPreview.Input(
                 session: session, metrics: .init(), layout: .poster, theme: .contourAtlas,
                 location: options.publishedLocation(source)
@@ -88,8 +88,10 @@ struct CardioEditionTests {
         func png(_ selection: CardioEditionPreview.Input, map: UIImage?) throws -> Data {
             try #require(CardioEditionPreview.render(selection, map: map, locale: Locale(identifier: "ko"))?.pngData())
         }
-        let hidden = input(show: false)
-        let visible = input(show: true)
+        let hidden = input(place: false, route: false)
+        let visible = input(place: true, route: true)
+        let nameOnly = input(place: true, route: false)
+        let routeOnly = input(place: false, route: true)
         let points = WorkoutLocationPayload.normalizedRoute(visible.location.route, limit: 720)
         #expect(points.count == 720)
         #expect(points.filter(\.startsNewSegment).count == 2)
@@ -102,6 +104,14 @@ struct CardioEditionTests {
         #expect(hiddenImage == unexpectedMap)
         #expect(offlineImage != hiddenImage)
         #expect(mapped != offlineImage)
+        let nameImage = try png(nameOnly, map: map)
+        let routeWithoutMap = try png(routeOnly, map: nil)
+        let routeImage = try png(routeOnly, map: map)
+        #expect(nameImage == offlineImage)
+        #expect(routeWithoutMap == hiddenImage)
+        #expect(routeImage != mapped)
+        #expect(routeImage != hiddenImage)
+        #expect(!routeOnly.card(map: map).spokenSummary.contains(place.name))
     }
 
     @Test func rendersBothPrintsInEachPaletteWithoutLocation() async throws {
