@@ -262,6 +262,7 @@
 		1F0F4FB7F4F7CB50F224E92C /* VisionImmersiveSceneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 117BF4F88D60A123ABF3B607 /* VisionImmersiveSceneView.swift */; };
 		1F57C5722EC1FF9FBF02499B /* HealthSnapshotMirroring.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64B929FD810C16E46A874B5E /* HealthSnapshotMirroring.swift */; };
 		1FC0FA2B496EC5A681472928 /* CardioSessionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F752F88D2EE6A55A44F41B4E /* CardioSessionViewModel.swift */; };
+		1FCCC3C4F001A8B959D2934F /* NightSleepInsightsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19DD838043A93A832159E54D /* NightSleepInsightsTests.swift */; };
 		1FE09C2B6734541052D9979F /* NightSleepTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B8BA6B6B28C1713D6F7D72C /* NightSleepTimeline.swift */; };
 		1FF414CB22F3FF5D948BE707 /* AppTheme+View.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3DDB31A0243DFD8BEA530BE /* AppTheme+View.swift */; };
 		20338D03016354F54E5CECCD /* ExerciseLibraryQuerying.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ABA7524835155B2BC690B31 /* ExerciseLibraryQuerying.swift */; };
@@ -305,6 +306,7 @@
 		245E44F1999A717C332CFFA6 /* SleepPredictionCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42B8DD1902CA8C47B7E6CD3E /* SleepPredictionCard.swift */; };
 		246CD35A56F5E53B1D7CEBEA /* WidgetSurfaceAccessibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B61F201B0EA208C0C4A3EA0 /* WidgetSurfaceAccessibility.swift */; };
 		24A83072AAE82255223DF204 /* ScoreRefreshService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13C5C287D12A6B0DA6836470 /* ScoreRefreshService.swift */; };
+		24ADA420CC06362E31C32118 /* NightSleepVitalsCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3543793F46AA2B8C0C759AAD /* NightSleepVitalsCard.swift */; };
 		24C33C9EF2113E44228C7140 /* VisionSpatialViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 494CE79F8D2DCEBE5778BA47 /* VisionSpatialViewModel.swift */; };
 		24EE7510B0D82824D1B5CE3D /* WorkoutManagerSessionRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 925C761A92F706364E7CCD3D /* WorkoutManagerSessionRecoveryTests.swift */; };
 		2505271C0C45BBBDAACF6340 /* HourlyScoreSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1089C74FBD124014ECD8FD70 /* HourlyScoreSnapshot.swift */; };
@@ -627,6 +629,7 @@
 		4D74E7852FD8B18E48667B91 /* TrainingReadiness+View.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67FD8D7F7DA368FF8FACDBB3 /* TrainingReadiness+View.swift */; };
 		4DC6447FF34162AE545D2B99 /* InfoSheetHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15DC9AFE33CEA1E8EFA52F3C /* InfoSheetHelpers.swift */; };
 		4DD27E882CE000CE7F5F403B /* TodayHeroShareSnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E21EA369B8B1E4085EE712E5 /* TodayHeroShareSnapshotTests.swift */; };
+		4E05E75C8306368E126BC491 /* NightSleepInsightsQueryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6607FFA902379670EA505AA /* NightSleepInsightsQueryService.swift */; };
 		4E17DB0F16138434004B0364 /* PersonalRecordService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 149A199F3C1C9D57D9D0B2FE /* PersonalRecordService.swift */; };
 		4E372C177461A6004BF1DA50 /* InBodyMeasurementRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FF6F444407BAF1B01FA4D13 /* InBodyMeasurementRecord.swift */; };
 		4E6A7116D6A50AEBFF45F70E /* PeriodComparisonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E6C7C5B1170C93529074C33 /* PeriodComparisonTests.swift */; };
@@ -964,6 +967,7 @@
 		7C43992D7AA4E482F38B15CD /* TodayHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = D417287A3094C3C6FFF77F30 /* TodayHistory.swift */; };
 		7C6A778BA3263EB1C222BB10 /* WidgetSurfaceAccessibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B61F201B0EA208C0C4A3EA0 /* WidgetSurfaceAccessibility.swift */; };
 		7C8F154EC7067557DF45B135 /* ExerciseFormVideoService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ACCC47F51FE042E59504007 /* ExerciseFormVideoService.swift */; };
+		7CA6851471B1ECD06B649D3F /* NightSleepTrendCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66BF10B45315CB63FD8C1C50 /* NightSleepTrendCard.swift */; };
 		7CE956F9945533DCA98D0A3D /* HabitReminderSyncStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76B953144D3D9B2D93E36F43 /* HabitReminderSyncStateTests.swift */; };
 		7CF0B76EE2FBDE5583250AB8 /* CorrelateSleepExerciseUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F99608D605707AD556DC674 /* CorrelateSleepExerciseUseCaseTests.swift */; };
 		7CFF578131ABC68977F6D929 /* CardioAtlasPlaceSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FF8850DFD6D7F1108384C82 /* CardioAtlasPlaceSearch.swift */; };
@@ -1422,6 +1426,7 @@
 		B7606BBE651EF0032CB60817 /* InsightCategory+View.swift in Sources */ = {isa = PBXBuildFile; fileRef = D994A392672AE7C4C51F5579 /* InsightCategory+View.swift */; };
 		B76F1D337E8ED37EF4433E09 /* WatchPostureSummaryCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 886D82231DCA9949B3C1B055 /* WatchPostureSummaryCard.swift */; };
 		B77564E8520C074F01830D3B /* LifeSmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E37E4D6D8BA8C8B0A76CA57 /* LifeSmokeTests.swift */; };
+		B79357699EB7227C193DC9DC /* NightSleepInsights.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1476439C5AC4E5FCF28D029 /* NightSleepInsights.swift */; };
 		B7BDAE4185073979EDE45DCB /* AppSchemaVersions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58514E1E986A1EEBF81E6549 /* AppSchemaVersions.swift */; };
 		B7BF6D8C285FC8702EEFB316 /* MealRecognitionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 078C431654ED14F64F097A9F /* MealRecognitionTests.swift */; };
 		B7C6FDE69AAEDC914A63F636 /* PersonalRecordsInfoSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31EAF2A3A059B4BDC5773C2E /* PersonalRecordsInfoSheet.swift */; };
@@ -1582,6 +1587,7 @@
 		CB804E8319190CAF0D1A6AE7 /* WatchPlankTimerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F677006AE88ADC5D2818314 /* WatchPlankTimerTests.swift */; };
 		CB8441BEF91C1A514252A476 /* HabitManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC6E1C2A562F13B576BFBB3F /* HabitManagementView.swift */; };
 		CBB0FCCCAA41C300B4117F82 /* HealthKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95B20E679BF7D5A033E6F70A /* HealthKitManager.swift */; };
+		CBF629815DAADC02442D78C8 /* NightSleepInsightsQueryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6607FFA902379670EA505AA /* NightSleepInsightsQueryService.swift */; };
 		CC15BB6715F66698E3C4B2C2 /* DailySample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89B8B2B8595BF9DB1E235A06 /* DailySample.swift */; };
 		CC4BF05FBC6564DC83923C2C /* DashboardSupportCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94E657975A2909B3478FC7D1 /* DashboardSupportCard.swift */; };
 		CC7FA44371C094C21E96BD8B /* WeeklyHeroTrendPoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46A29FD286A69B5FCDB300B0 /* WeeklyHeroTrendPoint.swift */; };
@@ -1726,6 +1732,7 @@
 		DC3C14237E1C59B8F355C33B /* ConditionInsightSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FE98F15266CFB70975BFB8F /* ConditionInsightSection.swift */; };
 		DC43E9F95493CFAE4EF21ACF /* CoachingMessageEnhancing.swift in Sources */ = {isa = PBXBuildFile; fileRef = B495F6AD03D8A874FD60D067 /* CoachingMessageEnhancing.swift */; };
 		DC789500368A14774F2FAF5C /* CalculateTodayEnergyUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78D6EAAEE257F3F9ED9FC7DE /* CalculateTodayEnergyUseCaseTests.swift */; };
+		DC7E7479B2BB3B16A1FE707A /* NightSleepInsights.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1476439C5AC4E5FCF28D029 /* NightSleepInsights.swift */; };
 		DC82A69C26F6318B049160CD /* BodyFatSurveyReference.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D938255CF817AA392ADCA81 /* BodyFatSurveyReference.swift */; };
 		DCD145171562C768531A501E /* WatchWorkoutAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33969115EAE46D431AB9EE32 /* WatchWorkoutAttributes.swift */; };
 		DCDE68034AFAD34DB8BD1DF0 /* BodyPeerReferenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54E9335EB86C042776FD22D7 /* BodyPeerReferenceTests.swift */; };
@@ -2290,6 +2297,7 @@
 		1986B90781DC55AF9335AF20 /* ControlsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlsView.swift; sourceTree = "<group>"; };
 		198B63763BBF8AFC7E187C89 /* MealHealthSheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealHealthSheets.swift; sourceTree = "<group>"; };
 		198E0083EC92E5CE47A3978C /* WatchSetInputPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSetInputPolicyTests.swift; sourceTree = "<group>"; };
+		19DD838043A93A832159E54D /* NightSleepInsightsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightSleepInsightsTests.swift; sourceTree = "<group>"; };
 		19E1AED3F9008DBA1F7BDD7D /* WhatsNewManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsNewManagerTests.swift; sourceTree = "<group>"; };
 		1A026475D4B838795DE2CD49 /* CustomExercise.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomExercise.swift; sourceTree = "<group>"; };
 		1A21EDA63995292F9DA82508 /* DailyWorkoutLoadUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyWorkoutLoadUITests.swift; sourceTree = "<group>"; };
@@ -2452,6 +2460,7 @@
 		3506F2A1942FF5844DF93BE9 /* ExerciseCategory+View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ExerciseCategory+View.swift"; sourceTree = "<group>"; };
 		35188BAFF53DD62C3CF9841E /* ExerciseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseView.swift; sourceTree = "<group>"; };
 		35362CB4C7EF0710F453D9E8 /* InjuryViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InjuryViewModelTests.swift; sourceTree = "<group>"; };
+		3543793F46AA2B8C0C759AAD /* NightSleepVitalsCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightSleepVitalsCard.swift; sourceTree = "<group>"; };
 		35A64F03099BABB3C46192E2 /* WorkoutProgressionRegressionUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutProgressionRegressionUITests.swift; sourceTree = "<group>"; };
 		35BEF5C84A4B3AAD54248549 /* HabitComparisonTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitComparisonTests.swift; sourceTree = "<group>"; };
 		362F13A07A81BCE82972A944 /* PredictSleepQualityUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PredictSleepQualityUseCaseTests.swift; sourceTree = "<group>"; };
@@ -2768,6 +2777,7 @@
 		6665E53E756340D4563F5987 /* ExerciseMix.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseMix.swift; sourceTree = "<group>"; };
 		66A02A64E77D11154BAD5811 /* WidgetSurfaceAccessibilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSurfaceAccessibilityTests.swift; sourceTree = "<group>"; };
 		66B37386465C3ABBAFC267A8 /* ActivityDetailDestination.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityDetailDestination.swift; sourceTree = "<group>"; };
+		66BF10B45315CB63FD8C1C50 /* NightSleepTrendCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightSleepTrendCard.swift; sourceTree = "<group>"; };
 		66D12CB4E2F66392F5692757 /* CumulativeStressDayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CumulativeStressDayTests.swift; sourceTree = "<group>"; };
 		66E080D3A3A0989BFE828457 /* AppIconStyle+View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppIconStyle+View.swift"; sourceTree = "<group>"; };
 		67240024743A9A4E532E960C /* WorkoutLocationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutLocationTests.swift; sourceTree = "<group>"; };
@@ -3541,6 +3551,7 @@
 		E0E2C0BBB1A66B6D276B90E2 /* HourlyScoreSnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HourlyScoreSnapshotTests.swift; sourceTree = "<group>"; };
 		E126B0B7C372EFE317A10137 /* BadgeUniverseWorkoutEvidence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeUniverseWorkoutEvidence.swift; sourceTree = "<group>"; };
 		E138D71BB120D6665B85D8E7 /* 0.8.0.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = 0.8.0.json; sourceTree = "<group>"; };
+		E1476439C5AC4E5FCF28D029 /* NightSleepInsights.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightSleepInsights.swift; sourceTree = "<group>"; };
 		E14E3722A332E58612ECF22F /* CheckInjuryConflictUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckInjuryConflictUseCaseTests.swift; sourceTree = "<group>"; };
 		E1D9B682651B7C92909F9638 /* WeeklyHeroTrendPointTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyHeroTrendPointTests.swift; sourceTree = "<group>"; };
 		E1FC796A3D698ED0E002D8B4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -3570,6 +3581,7 @@
 		E5AD46D9F67C8CF39A23CDDB /* StreakHistoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakHistoryTests.swift; sourceTree = "<group>"; };
 		E5BBC1857C44280DED54964E /* VisionSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionSettingsView.swift; sourceTree = "<group>"; };
 		E5CFE27CB18DC8E8A21F79E8 /* TrainingVolumeAnalysisService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingVolumeAnalysisService.swift; sourceTree = "<group>"; };
+		E6607FFA902379670EA505AA /* NightSleepInsightsQueryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightSleepInsightsQueryService.swift; sourceTree = "<group>"; };
 		E66376C768CB29D535AF4CF3 /* ActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityView.swift; sourceTree = "<group>"; };
 		E6811AA01C423F8F866EB7FB /* CalorieBackfillMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalorieBackfillMigration.swift; sourceTree = "<group>"; };
 		E688F9055FCF409435143C3C /* DailyDigestNotificationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyDigestNotificationView.swift; sourceTree = "<group>"; };
@@ -5587,6 +5599,8 @@
 			children = (
 				06E5DB1AE5D63F3484D32155 /* BreathingDisturbanceCard.swift */,
 				B5FF5944B290D1438338F979 /* NapDetectionCard.swift */,
+				66BF10B45315CB63FD8C1C50 /* NightSleepTrendCard.swift */,
+				3543793F46AA2B8C0C759AAD /* NightSleepVitalsCard.swift */,
 				D5D047867A59D9C623B0E918 /* NocturnalVitalsChartView.swift */,
 				F326023BC8A9578FCA77DB1F /* SleepDataPlaceholder.swift */,
 				02FC990DCAD96679D0E01851 /* SleepDebtRecoveryCard.swift */,
@@ -5799,6 +5813,7 @@
 				E74345F22E69EDACD4D70A82 /* MuscleGroup.swift */,
 				40F1C7D985CBE9A1A2707165 /* NapAnalysis.swift */,
 				C3D1B970F3909EEDEF836058 /* NightlyBedtimePlan.swift */,
+				E1476439C5AC4E5FCF28D029 /* NightSleepInsights.swift */,
 				5B8BA6B6B28C1713D6F7D72C /* NightSleepTimeline.swift */,
 				CFDCFBF2BF3F6DEB666E3FCD /* NocturnalVitalsSnapshot.swift */,
 				91943711B69E65E3D7576E0B /* NotificationInboxItem.swift */,
@@ -5961,6 +5976,7 @@
 				A00DE0A68C86B26F11D43F77 /* MealHealthWriter.swift */,
 				A4B05EF5BDDE8FC9E990C8EF /* MetricHistoryQueryService.swift */,
 				C0284C623472C1257372A0E0 /* NightlyHRVNotificationResolver.swift */,
+				E6607FFA902379670EA505AA /* NightSleepInsightsQueryService.swift */,
 				98D4C3C369311882F00F297F /* SeasonalMissionEvidenceService.swift */,
 				12E25658726A7A060F0E920A /* SleepQueryService.swift */,
 				2E01EB478D7BE7386D57FEBF /* StepsQueryService.swift */,
@@ -6220,6 +6236,7 @@
 				3F7C63958E1253FCA5F4C794 /* NightlyBedtimePlanTests.swift */,
 				E6CB21BE88A87456A8B3E58B /* NightlyBedtimeReminderTests.swift */,
 				6A0065C8F6D14FB1D6CF0B2E /* NightlyHRVAlertTests.swift */,
+				19DD838043A93A832159E54D /* NightSleepInsightsTests.swift */,
 				589DC23AA5B721D98C1ED4F6 /* NightSleepTimelineTests.swift */,
 				F42FA08F3EBC0232355BD823 /* NotificationActivityDestinationTests.swift */,
 				7C92728229474AF34F191464 /* NotificationCenterMainThreadPublisherTests.swift */,
@@ -7355,7 +7372,11 @@
 				BFEF26C0EF43EEDAEB9BE10C /* NearbyWorkoutTransfer.swift in Sources */,
 				27B36E0C91B2C0E758F2840D /* NightSleepDetailView.swift in Sources */,
 				4A975E9CDE333192042AC5F2 /* NightSleepFlowFixture.swift in Sources */,
+				DC7E7479B2BB3B16A1FE707A /* NightSleepInsights.swift in Sources */,
+				CBF629815DAADC02442D78C8 /* NightSleepInsightsQueryService.swift in Sources */,
 				1FE09C2B6734541052D9979F /* NightSleepTimeline.swift in Sources */,
+				7CA6851471B1ECD06B649D3F /* NightSleepTrendCard.swift in Sources */,
+				24ADA420CC06362E31C32118 /* NightSleepVitalsCard.swift in Sources */,
 				102A34CFCDC026E1A0157325 /* NightlyBedtimePlan.swift in Sources */,
 				34EC4275E0C70761D4DA0C7D /* NightlyBedtimePlanView.swift in Sources */,
 				8044BF22C652C504435385C5 /* NightlyBedtimeReminder.swift in Sources */,
@@ -7964,6 +7985,8 @@
 				16AF1C9F1C2BA547B7A090F0 /* NapAnalysis.swift in Sources */,
 				5E713DA82804F603ABA0218B /* NaturalLanguageWorkoutGenerating.swift in Sources */,
 				DBF4788ADAC7652415D6AF45 /* NearbyWorkoutHistory.swift in Sources */,
+				B79357699EB7227C193DC9DC /* NightSleepInsights.swift in Sources */,
+				4E05E75C8306368E126BC491 /* NightSleepInsightsQueryService.swift in Sources */,
 				7EF272475FB4DB64D87034C8 /* NightSleepTimeline.swift in Sources */,
 				A561848DE53B462084A5E85F /* NightlyBedtimePlan.swift in Sources */,
 				3D3BFCFB5E403E831765FAE8 /* NightlyBedtimeReminder.swift in Sources */,
@@ -8493,6 +8516,7 @@
 				9FE5E83B6D65AF306947F5EE /* MuscleMapDetailViewModelTests.swift in Sources */,
 				09AC6F8043EC3F65ADEA63E6 /* MuscleMapEvidenceTests.swift in Sources */,
 				522BD29F975CDF527349EA78 /* NearbyWorkoutRestoreTests.swift in Sources */,
+				1FCCC3C4F001A8B959D2934F /* NightSleepInsightsTests.swift in Sources */,
 				01AB542F89642F5E003A7813 /* NightSleepTimelineTests.swift in Sources */,
 				43EF2BAB22A43D0658CDB255 /* NightlyBedtimePlanTests.swift in Sources */,
 				3EE898EEEC10B162382A55AE /* NightlyBedtimeReminderTests.swift in Sources */,

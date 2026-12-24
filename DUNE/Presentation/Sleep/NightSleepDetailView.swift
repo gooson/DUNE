@@ -60,6 +60,8 @@ struct NightSleepDetailView: View {
     @State private var lastLoad: LoadIdentity?
     @State private var state = LoadState.loading
     @State private var selected: NightSleepTimeline.Segment.ID?
+    @State private var insights: NightSleepInsights?
+    @State private var showStageDetails = false
 
     private struct LoadIdentity: Equatable {
         let day: Date
@@ -69,62 +71,19 @@ struct NightSleepDetailView: View {
     private var loadIdentity: LoadIdentity { .init(day: wakeDay, revision: refreshRevision) }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: DS.Spacing.lg) {
-                switch state {
-                case .loading:
-                    ProgressView().frame(maxWidth: .infinity, minHeight: 160)
-                case .timeline(let timeline):
-                    timelineCard(timeline)
-                        .onAppear(perform: onDataViewed)
-                case .totalOnly(let duration):
-                    StandardCard {
-                        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                            totalLabel(duration)
-                            Text("This record contains sleep time only. Sleep stages and awakenings are unavailable.")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                    .accessibilityIdentifier("night-sleep-total-only")
-                    .onAppear(perform: onDataViewed)
-                case .empty:
-                    StandardCard {
-                        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                            Text("There’s no sleep record for last night yet.")
-                            Text("Check your sleep records and DUNE’s access in Apple Health.")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                    .accessibilityIdentifier("night-sleep-empty")
-                case .failed:
-                    StandardCard {
-                        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                            Text("Couldn’t load last night’s sleep.")
-                            Button("Try Again") { Task { await load() } }
-                                .frame(minHeight: 44)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                }
-
-                StandardCard {
-                    NightSleepNavigationRow.planFromDetail
+        ScrollViewReader { proxy in
+            ScrollView {
+                content {
+                    proxy.scrollTo("night-sleep-stages", anchor: .top)
                 }
             }
-            .frame(maxWidth: 680)
-            .padding(DS.Spacing.lg)
-            .frame(maxWidth: .infinity)
+            .accessibilityIdentifier("night-sleep-screen")
         }
         .background {
             DetailWaveBackground()
                 .environment(\.waveColor, DS.Color.sleep)
         }
         .englishNavigationTitle("Last Night’s Sleep")
-        .accessibilityIdentifier("night-sleep-screen")
         .task(id: loadIdentity) {
             if lastLoad != loadIdentity { await load() }
         }
@@ -139,6 +98,78 @@ struct NightSleepDetailView: View {
         }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: .NSSystemTimeZoneDidChange)) { _ in
             updateWakeDay()
+            refreshRevision += 1
+        }
+    }
+
+    private func content(scrollToStages: @escaping () -> Void) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.lg) {
+            switch state {
+            case .loading:
+                ProgressView().frame(maxWidth: .infinity, minHeight: 160)
+            case .timeline(let timeline):
+                timelineCard(timeline)
+                    .id("night-sleep-stages")
+                    .onAppear(perform: onDataViewed)
+            case .totalOnly(let duration):
+                StandardCard {
+                    VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                        totalLabel(duration)
+                        Text("This record contains sleep time only. Sleep stages and awakenings are unavailable.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .accessibilityIdentifier("night-sleep-total-only")
+                .onAppear(perform: onDataViewed)
+            case .empty:
+                StandardCard {
+                    VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                        Text("There’s no sleep record for last night yet.")
+                        Text("Check your sleep records and DUNE’s access in Apple Health.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .accessibilityIdentifier("night-sleep-empty")
+            case .failed:
+                StandardCard {
+                    VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                        Text("Couldn’t load last night’s sleep.")
+                        Button("Try Again") { Task { await load() } }
+                            .frame(minHeight: 44)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+
+            if let insights {
+                NightSleepVitalsCard(vitals: insights.vitals)
+                NightSleepTrendCard(trend: insights.trend)
+            } else if showInsightLoading {
+                ProgressView("Loading sleep insights…")
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            }
+
+            if case .timeline(let timeline) = state {
+                stageDetails(timeline, scrollToStages: scrollToStages)
+            }
+
+            StandardCard {
+                NightSleepNavigationRow.planFromDetail
+            }
+        }
+        .frame(maxWidth: 680)
+        .padding(DS.Spacing.lg)
+        .frame(maxWidth: .infinity)
+    }
+
+    private var showInsightLoading: Bool {
+        switch state {
+        case .loading, .failed: false
+        case .timeline, .totalOnly, .empty: true
         }
     }
 
@@ -152,6 +183,8 @@ struct NightSleepDetailView: View {
         if lastLoad?.day != loadingDay {
             state = .loading
             selected = nil
+            insights = nil
+            showStageDetails = false
         }
         do {
             let stages: [SleepStage]
@@ -162,14 +195,15 @@ struct NightSleepDetailView: View {
             }
             try Task.checkCancellation()
             guard request == loadIdentity else { return }
-            lastLoad = request
-            if let timeline = NightSleepTimeline.primary(stages: stages) {
+            let timeline = NightSleepTimeline.primary(stages: stages)
+            let sleepMinutes: Double?
+            if let timeline {
+                sleepMinutes = timeline.sleepDuration / 60
                 if timeline.segments.allSatisfy({ $0.stage == .unspecified }) {
                     state = .totalOnly(timeline.sleepDuration)
                 } else {
                     if !timeline.segments.contains(where: { $0.id == selected }) {
-                        selected = timeline.segments.filter { $0.stage == .awake }
-                            .max { $0.duration < $1.duration }?.id ?? timeline.segments.first?.id
+                        selected = nil
                     }
                     state = .timeline(timeline)
                 }
@@ -177,15 +211,30 @@ struct NightSleepDetailView: View {
                       let total = recentSleep.first(where: {
                           calendar.isDate($0.date, inSameDayAs: loadingDay) && $0.minutes.isFinite && $0.minutes > 0
                       }) {
+                sleepMinutes = total.minutes
                 state = .totalOnly(total.minutes * 60)
             } else {
+                sleepMinutes = nil
                 state = .empty
             }
+            let result: NightSleepInsights
+            if let scenario = NightSleepFlowFixture.scenario {
+                result = NightSleepFlowFixture.insights(scenario: scenario, day: loadingDay, calendar: calendar,
+                                                        sleepMinutes: sleepMinutes)
+            } else {
+                result = await NightSleepInsightsQueryService().fetch(day: loadingDay, calendar: calendar,
+                                                                      timeline: timeline, sleepMinutes: sleepMinutes)
+            }
+            try Task.checkCancellation()
+            guard request == loadIdentity else { return }
+            insights = result
+            lastLoad = request
         } catch is CancellationError {
             return
         } catch {
             guard request == loadIdentity else { return }
             AppLogger.healthKit.warning("Night sleep stages could not be loaded")
+            insights = nil
             state = .failed
         }
     }
@@ -213,11 +262,41 @@ struct NightSleepDetailView: View {
                 if let segment = timeline.segments.first(where: { $0.id == selected }) {
                     segmentDetail(segment)
                 }
-                stageTotals(timeline)
-                awakeningSummary(timeline)
-                Text("Recorded sleep includes unclassified sleep. Awake time and recording gaps are separate.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private func stageDetails(_ timeline: NightSleepTimeline, scrollToStages: @escaping () -> Void) -> some View {
+        StandardCard {
+            VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                Button {
+                    showStageDetails.toggle()
+                } label: {
+                    HStack {
+                        Text("Stage Totals and Awakenings").font(.headline)
+                        Spacer()
+                        Image(systemName: showStageDetails ? "chevron.up" : "chevron.down")
+                            .font(.caption.weight(.semibold))
+                            .accessibilityHidden(true)
+                    }
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityValue(showStageDetails ? Text("Expanded") : Text("Collapsed"))
+                .accessibilityIdentifier("night-sleep-stage-totals-toggle")
+
+                if showStageDetails {
+                    VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                        stageTotals(timeline)
+                        awakeningSummary(timeline, scrollToStages: scrollToStages)
+                        Text("Recorded sleep includes unclassified sleep. Awake time and recording gaps are separate.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("night-sleep-stage-totals-content")
+                }
             }
         }
     }
@@ -315,7 +394,7 @@ struct NightSleepDetailView: View {
     }
 
     @ViewBuilder
-    private func awakeningSummary(_ timeline: NightSleepTimeline) -> some View {
+    private func awakeningSummary(_ timeline: NightSleepTimeline, scrollToStages: @escaping () -> Void) -> some View {
         let awakenings = timeline.segments.filter { $0.stage == .awake && $0.duration >= 300 }
         if let longest = awakenings.max(by: { $0.duration < $1.duration }) {
             Divider()
@@ -325,18 +404,18 @@ struct NightSleepDetailView: View {
                 .font(.subheadline)
             Button {
                 selected = longest.id
+                scrollToStages()
             } label: {
                 LabeledContent("Longest Awakening", value: formattedDuration(longest.duration))
                     .frame(minHeight: 44)
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("night-sleep-longest-awakening")
         }
     }
 
     private func formattedDuration(_ seconds: TimeInterval) -> String {
-        let minutes = max(0, Int((seconds / 60).rounded()))
-        if minutes < 60 { return String(localized: "\(minutes) min") }
-        return String(localized: "\(minutes / 60)h \(minutes % 60)min")
+        NightSleepDuration.formatted(minutes: seconds / 60)
     }
 }
 

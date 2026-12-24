@@ -41,6 +41,37 @@ class NightSleepFixtureUITestBaseCase: SeededUITestBaseCase {
         }
     }
 
+    func nightElement(_ identifier: String) -> XCUIElement {
+        app.descendants(matching: .any)[identifier].firstMatch
+    }
+
+    @discardableResult
+    func revealNightElement(_ identifier: String, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
+        let scroll = app.scrollViews["night-sleep-screen"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible(identifier, in: scroll), identifier, file: file, line: line)
+        return nightElement(identifier)
+    }
+
+    func assertNightReading(
+        _ element: XCUIElement,
+        contains fragments: String...,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        XCTAssertTrue(element.waitForExistence(timeout: 5), element.identifier, file: file, line: line)
+        let reading = [element.label, element.value as? String].compactMap { $0 }.joined(separator: " ")
+        for fragment in fragments {
+            XCTAssertTrue(reading.localizedCaseInsensitiveContains(fragment),
+                          "Expected \(fragment) in \(reading)", file: file, line: line)
+        }
+    }
+
+    func selectTrendDay(_ index: Int) {
+        let chart = revealNightElement("night-sleep-trend-chart")
+        // The chart allocates one equal-width column to each recorded or missing day.
+        chart.coordinate(withNormalizedOffset: CGVector(dx: (Double(index) + 0.5) / 28, dy: 0.5)).auditTap()
+    }
+
     func goBackToLastNight() {
         let floating = app.buttons["BackButton"].firstMatch
         let back = floating.exists && floating.isHittable
@@ -54,6 +85,77 @@ class NightSleepFixtureUITestBaseCase: SeededUITestBaseCase {
 
 @MainActor
 final class NightSleepFullFlowUITests: NightSleepFixtureUITestBaseCase {
+    func testPartialVitalsShowEachSelectedMeasurementAndMissingState() {
+        openLastNight()
+        XCTAssertTrue(nightElement("night-sleep-vitals-card").waitForExistence(timeout: 5))
+        let status = revealNightElement("night-sleep-vitals-status")
+        assertNightReading(status, contains: "3 measured", "usual range")
+
+        let heartRate = revealNightElement("night-sleep-vital-heart-rate")
+        heartRate.auditTap()
+        assertNightReading(revealNightElement("night-sleep-vital-reading"), contains: "54 bpm", "usual range")
+        captureNightScreen(named: "H17-night-sleep-vitals")
+
+        let respiration = revealNightElement("night-sleep-vital-respiratory-rate")
+        respiration.auditTap()
+        assertNightReading(revealNightElement("night-sleep-vital-reading"),
+                           contains: "Respiratory Rate", "No measurement for this night")
+        captureNightScreen(named: "H17-night-sleep-vitals-partial")
+
+        revealNightElement("night-sleep-vital-oxygen-saturation").auditTap()
+        assertNightReading(revealNightElement("night-sleep-vital-reading"), contains: "97%", "usual range")
+
+        revealNightElement("night-sleep-vital-wrist-temperature").auditTap()
+        assertNightReading(revealNightElement("night-sleep-vital-reading"),
+                           contains: "Wrist Temperature", "No measurement for this night")
+
+        revealNightElement("night-sleep-vital-sleep-duration").auditTap()
+        assertNightReading(revealNightElement("night-sleep-vital-reading"), contains: "6h 42min", "usual range")
+    }
+
+    func testSleepTrendSelectsCurrentGapAndRecordedNight() {
+        openLastNight()
+        XCTAssertTrue(nightElement("night-sleep-trend-card").waitForExistence(timeout: 5))
+        let summary = revealNightElement("night-sleep-trend-summary")
+        assertNightReading(summary, contains: "Previous 23 Days", "Last 5 Days")
+
+        assertNightReading(revealNightElement("night-sleep-trend-reading"), contains: "Dec 13", "6h 42min")
+        selectTrendDay(10)
+        assertNightReading(revealNightElement("night-sleep-trend-reading"), contains: "Nov 26", "No record")
+        captureNightScreen(named: "H17-night-sleep-trend-gap")
+
+        selectTrendDay(26)
+        assertNightReading(revealNightElement("night-sleep-trend-reading"), contains: "Dec 12", "7h 40min")
+        selectTrendDay(27)
+        assertNightReading(revealNightElement("night-sleep-trend-reading"), contains: "Dec 13", "6h 42min")
+        captureNightScreen(named: "H17-night-sleep-trend")
+    }
+
+    func testStageTotalsExpandSelectLongestAwakeningAndCollapse() {
+        openLastNight()
+        let chart = revealNightElement("night-sleep-stage-chart")
+        // Fixture offsets 131...156 of 429 minutes are REM, the second of six lanes.
+        chart.coordinate(withNormalizedOffset: CGVector(dx: 143.5 / 429, dy: 1.5 / 6)).auditTap()
+        let interval = revealNightElement("night-sleep-selected-record")
+        assertNightReading(interval, contains: "REM", "1:49", "2:14", "25 min", "Apple Watch")
+
+        let toggle = revealNightElement("night-sleep-stage-totals-toggle")
+        let totals = nightElement("night-sleep-stage-totals-content")
+        XCTAssertFalse(totals.exists)
+
+        toggle.auditTap()
+        XCTAssertTrue(totals.waitForExistence(timeout: 5))
+        let awakening = revealNightElement("night-sleep-longest-awakening")
+        assertNightReading(awakening, contains: "12 min")
+        captureNightScreen(named: "H17-night-sleep-stage-totals")
+        awakening.auditTap()
+
+        let selected = revealNightElement("night-sleep-selected-record")
+        assertNightReading(selected, contains: "Awake", "12 min", "Apple Watch")
+        revealNightElement("night-sleep-stage-totals-toggle").auditTap()
+        XCTAssertFalse(totals.exists)
+    }
+
     func testSelectedGapAndTonightPlanEditSaveRevisit() {
         navigateToWellness()
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-night-sleep-link", maxSwipes: 10))
@@ -194,6 +296,38 @@ final class NightSleepScarceUITests: NightSleepFixtureUITestBaseCase {
         XCTAssertTrue(app.descendants(matching: .any)["night-sleep-empty"].firstMatch.waitForExistence(timeout: 5))
         XCTAssertFalse(app.descendants(matching: .any)["night-sleep-stage-chart"].firstMatch.exists)
         captureNightScreen(named: "H17-night-sleep-scarce")
+    }
+
+    func testSparseTrendKeepsTheOneRecordedNightAndOmitsComparison() {
+        openLastNight()
+        let status = revealNightElement("night-sleep-vitals-status")
+        assertNightReading(status, contains: "No measurements for this night")
+        captureNightScreen(named: "H17-night-sleep-scarce-vitals")
+
+        let summary = revealNightElement("night-sleep-trend-summary")
+        assertNightReading(summary, contains: "No comparison yet")
+        assertNightReading(revealNightElement("night-sleep-trend-reading"), contains: "Dec 13", "No record")
+        selectTrendDay(26)
+        assertNightReading(revealNightElement("night-sleep-trend-reading"), contains: "Dec 12", "7h 40min")
+        captureNightScreen(named: "H17-night-sleep-scarce-trend")
+    }
+}
+
+@MainActor
+final class NightSleepElevatedVitalsUITests: NightSleepFixtureUITestBaseCase {
+    nonisolated override var nightSleepScenario: String { "elevated" }
+
+    func testElevatedHeartRateShowsItsValueAndUsualRange() {
+        openLastNight()
+        let status = revealNightElement("night-sleep-vitals-status")
+        assertNightReading(status, contains: "Heart Rate", "above your usual range")
+
+        let heartRate = revealNightElement("night-sleep-vital-heart-rate")
+        heartRate.auditTap()
+        assertNightReading(heartRate, contains: "High")
+        let reading = revealNightElement("night-sleep-vital-reading")
+        assertNightReading(reading, contains: "67 bpm", "usual range", "49 bpm", "61 bpm")
+        captureNightScreen(named: "H17-night-sleep-vitals-elevated")
     }
 }
 
