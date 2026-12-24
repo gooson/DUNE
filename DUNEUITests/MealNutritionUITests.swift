@@ -299,6 +299,8 @@ final class MealNutritionUITests: UITestBaseCase {
     }
 
     func testKoreanSaltBreadPiecesReadback() {
+        // Compact Duo sheets can require several scrolls to reveal the confirmation toolbar.
+        executionTimeAllowance = 480
         addSaltBreadPiece()
         portionControl("meal-piece-plus").tap()
         XCTAssertTrue(waitForLabel(element("meal-piece-count"), containing: "2"))
