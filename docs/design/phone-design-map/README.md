@@ -140,7 +140,7 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
-2026-12-24 [운동 이미지 공유 편집](actual/workout-share-live-2026-12-24/index.html)에 한국어 합성 기록 캡처 39장과 접근성 정보를 등록했다. iPad와 Duo 접힘·펼침에서 앱 기록 및 건강 앱 기록 각각 2개 경로가 통과했다. Duo 외부 LCD와 내부 LCD-1은 실행 전후 활성 상태를 확인했다. iPhone 5장은 표시 항목 식별자 수정 전 통과한 경로의 화면이다. 최종 iPhone 재실행은 보류했다.
+2026-12-24 [운동 이미지 공유 편집](actual/workout-share-live-2026-12-24/index.html)에 한국어 합성 기록 캡처 55장과 접근성 정보를 등록했다. iPad와 Duo 접힘·펼침에서 앱 기록 및 건강 앱 기록 각각 2개 경로가 통과했다. Duo 외부 LCD와 내부 LCD-1은 실행 전후 활성 상태를 확인했다. iPhone 5장은 표시 항목 식별자 수정 전 통과한 경로의 화면이다. 식별자를 수정한 뒤 iPhone에서 앱 기록, 건강 앱 기록, 장소만 있는 운동, 기록이 부족한 운동의 4개 경로가 통과했고 16장을 추가했다.
 
 2026-12-24 [H17 지난밤 수면 실제 화면](actual/night-sleep-insights-2026-12-24/index.html)에 합성 기록 원본 19장을 등록했다. iPhone 12개 경로, iPad 2개, Duo 접힘·펼침 각 1개 UI 경로를 통과했다. 지표 선택과 평소 범위, 기준 부족, 추세 날짜 선택, 최장 각성 구간 이동, 앱 복귀 후 선택, 공유 수면 합계를 확인했다. Duo는 실행 전후 공식 조회에서 접힌 외부 LCD와 펼친 내부 LCD-1을 대조했다. [캡처 출처](actual/night-sleep-insights-2026-12-24/capture-index.json) · [Duo 디스플레이 조회](actual/night-sleep-insights-2026-12-24/duo-panels.json)
 
