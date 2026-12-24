@@ -274,6 +274,25 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertEqual(element("meal-summary-energy").label, energy)
     }
 
+    func testKoreanSaltBreadInvalidPortion() {
+        addSaltBreadPiece()
+        enter("meal-item-pieces", "1.2")
+        XCTAssertFalse(element("meal-item-confirm").isEnabled)
+        XCTAssertFalse(reveal("meal-item-catalog").isEnabled)
+        XCTAssertEqual(reveal("meal-item-pieces").value as? String, "1.2")
+        captureMeal("meal-L29-invalid-count")
+        enter("meal-item-pieces", "2")
+        XCTAssertTrue(element("meal-item-confirm").isEnabled)
+        XCTAssertTrue(reveal("meal-item-catalog").isEnabled)
+        tap("meal-item-catalog")
+        XCTAssertTrue(element("meal-search-packs").waitForExistence(timeout: 5))
+        app.buttons["취소"].firstMatch.tap()
+        XCTAssertEqual(reveal("meal-item-pieces").value as? String, "2")
+        XCTAssertEqual(reveal("meal-item-piece-weight").value as? String, "65")
+        tap("meal-item-confirm")
+        assertBreadPortion("130", energy: "413.4")
+    }
+
     func testKoreanSaltBreadLegacy() {
         navigateToLife()
         tap("life-meal-record")

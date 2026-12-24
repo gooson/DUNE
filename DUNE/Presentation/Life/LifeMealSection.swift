@@ -46,7 +46,7 @@ struct LifeMealSection: View {
                                 VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                                     Text(verbatim: "\(record.kind.title) · \(record.consumedAt.formatted(date: .omitted, time: .shortened))")
                                         .font(.subheadline.weight(.semibold))
-                                    Text(verbatim: record.items.map { MealDisplay.name($0.name) }.joined(separator: " · "))
+                                    Text(verbatim: record.items.map { $0.displayName }.joined(separator: " · "))
                                         .font(.caption).foregroundStyle(.secondary)
                                         .lineLimit(2)
                                 }

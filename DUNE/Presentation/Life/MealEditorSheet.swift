@@ -66,7 +66,7 @@ struct MealEditorSheet: View {
                         } label: {
                             HStack {
                                 VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                                    Text(verbatim: MealDisplay.name(item.name))
+                                    Text(verbatim: item.displayName)
                                         .font(.body.weight(.medium))
                                     if item.quantity != nil {
                                         Text(verbatim: MealDisplay.amount(item))
@@ -391,15 +391,20 @@ struct MealItemEditorSheet: View {
             Form {
                 if let captureContext { captureReview(captureContext) }
                 Section("Food") {
-                    TextField("Food name", text: $item.name)
+                    TextField("Food name", text: Binding(
+                        get: { item.displayName },
+                        set: { item.name = $0 }
+                    ))
                         .focused($textFocused, equals: "name")
                         .disabled(item.hasAbsoluteNutrients == true)
                         .accessibilityIdentifier("meal-item-name")
                     if item.hasAbsoluteNutrients != true {
                     Button("Choose food from catalog", systemImage: "magnifyingglass") {
+                        guard let portion else { return }
                         dismiss()
-                        onChooseFood(portion ?? item)
+                        onChooseFood(portion)
                     }
+                    .disabled(portion == nil)
                     .accessibilityIdentifier("meal-item-catalog")
                     Button(isFavorite ? "Remove favorite" : "Add favorite", systemImage: isFavorite ? "star.fill" : "star") {
                         guard let portion else { return }
@@ -575,7 +580,6 @@ struct MealItemEditorSheet: View {
                 isFavorite = (try? store.favorites().contains { $0.favoriteKey == item.favoriteKey }) ?? false
                 guard !didLoadPortion else { return }
                 didLoadPortion = true
-                if item.sourceID != nil { item.name = MealDisplay.name(item.name) }
                 usesPieces = item.gramsPerPiece != nil
                 pieceWeight = item.gramsPerPiece
                 pieces = item.pieceCount

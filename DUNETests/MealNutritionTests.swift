@@ -83,6 +83,11 @@ struct MealNutritionTests {
         item.sourceID = "bread"
         item.packageAmount = 65
         let date = Date.now.addingTimeInterval(-120)
+        #expect(item.displayName == "소금빵")
+        #expect(item.name == "소금빵 소금빵")
+        var manual = item
+        manual.sourceID = nil
+        #expect(manual.displayName == manual.name)
         let two = try #require(item.withPieces(2, grams: 65))
         let latest = MealRecord(consumedAt: date, kind: .snack, items: [two])
         try store.save(latest)
@@ -92,6 +97,8 @@ struct MealNutritionTests {
         let bread = try #require(recent.first)
         #expect(bread.consumedAt == date)
         #expect(bread.item.pieceCount == 2)
+        #expect(bread.item.name == item.name)
+        #expect(bread.item.addingPieces(from: two.newItem())?.pieceCount == 4)
         #expect(bread.matches(" 소 금 "))
         #expect(bread.matches("이디야 소금빵"))
         #expect(!bread.matches("12345678"))

@@ -108,7 +108,7 @@ struct MealFoodSearchSheet: View {
         } label: {
             HStack {
                 VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                    Text(verbatim: MealDisplay.name(item.name)).font(.body.weight(.medium))
+                    Text(verbatim: item.displayName).font(.body.weight(.medium))
                     Text(verbatim: item.source).font(.caption).foregroundStyle(.secondary)
                     if let date {
                         Text(verbatim: date.formatted(.dateTime.month().day().hour().minute()) + " · " + MealDisplay.amount(item))

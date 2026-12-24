@@ -21,8 +21,12 @@ extension MealKind {
 }
 
 extension MealItem {
+    var displayName: String {
+        sourceID == nil ? name : MealDisplay.name(name)
+    }
+
     static func fromCatalog(_ entry: FoodCatalogEntry, preserving item: MealItem? = nil) -> Self {
-        MealItem(id: item?.id ?? UUID(), name: MealDisplay.name(entry.name),
+        MealItem(id: item?.id ?? UUID(), name: entry.name,
                  quantity: item?.unit == entry.basisUnit ? item?.quantity : nil,
                  unit: entry.basisUnit, basisAmount: entry.basisAmount,
                  basisNutrients: entry.nutrients,
