@@ -18,8 +18,10 @@ struct MealNutritionTests {
         bread.basisNutrients = MealNutrients(energyKcal: 318, proteinG: 9.23)
         let original = MealRecord(consumedAt: .now, kind: .snack, items: (0..<4).map { _ in bread.newItem() })
         let legacy = try JSONDecoder().decode(MealRecord.self, from: JSONEncoder().encode(original))
-        let combined = try #require(legacy.groupedItems.first)
-        #expect(legacy.groupedItems.count == 1)
+        let group = try #require(legacy.legacyBreadGroup(for: legacy.items[0]))
+        let combined = group.combined
+        #expect(group.ids.count == 4)
+        #expect(legacy.legacyBreadGroup(for: legacy.items[1]) == nil)
         #expect(combined.pieceCount == 4)
         #expect(combined.quantity == 260)
         let energy = try #require(combined.consumedNutrients.energyKcal)
@@ -36,6 +38,10 @@ struct MealNutritionTests {
         #expect(three.withPieces(2, grams: 60_000) == nil)
         #expect(three.withPieces(0.25, grams: 65) == nil)
         let store = try MealStore(inMemory: true)
+        try store.save(original)
+        let reloaded = try #require(store.records(on: original.consumedAt).first)
+        #expect(reloaded.legacyBreadGroup(for: reloaded.items[0]) == nil)
+        #expect(reloaded.items.count == 4)
         var saved = original
         saved.items = [three]
         try store.save(saved)
@@ -77,7 +83,8 @@ struct MealNutritionTests {
         item.sourceID = "bread"
         item.packageAmount = 65
         let date = Date.now.addingTimeInterval(-120)
-        let latest = MealRecord(consumedAt: date, kind: .snack, items: [item, item.newItem()])
+        let two = try #require(item.withPieces(2, grams: 65))
+        let latest = MealRecord(consumedAt: date, kind: .snack, items: [two])
         try store.save(latest)
         try store.save(MealRecord(consumedAt: date.addingTimeInterval(-3600), kind: .lunch, items: [item.newItem(), food()]))
         let recent = try store.recentFoods()

@@ -21,19 +21,13 @@ struct MealFoodSearchSheet: View {
     }
 
     private var trimmedQuery: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
-    private var recentMatches: [RecentMealFood] { recents.filter { $0.matches(trimmedQuery) } }
-    private var visibleRecents: ArraySlice<RecentMealFood> {
-        recentMatches.prefix(showAllRecents || !trimmedQuery.isEmpty ? 20 : 3)
-    }
-    private var catalogMatches: [FoodCatalogEntry] {
-        let recentIDs = Set(visibleRecents.compactMap { $0.item.sourceID })
-        return results.filter { !recentIDs.contains($0.id) }
-    }
-
     var body: some View {
+        let recent = recents.filter { $0.matches(trimmedQuery) }
+        let visibleRecents = recent.prefix(showAllRecents || !trimmedQuery.isEmpty ? 20 : 3)
+        let recentIDs = Set(visibleRecents.compactMap { $0.item.sourceID })
+        let catalogMatches = results.filter { !recentIDs.contains($0.id) }
         NavigationStack {
             List {
-                let recent = recentMatches
                 if !recent.isEmpty {
                     Section {
                         ForEach(visibleRecents) { food in

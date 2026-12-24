@@ -40,10 +40,8 @@ struct MealEditorSheet: View {
     }
 
     init(record: MealRecord, store: MealStore) {
-        var draft = record
-        draft.items = record.groupedItems
         original = record
-        _record = State(initialValue: draft)
+        _record = State(initialValue: record)
         self.store = store
     }
 
@@ -51,11 +49,7 @@ struct MealEditorSheet: View {
     private var isImported: Bool { record.importedHealthID != nil }
     private var hasExport: Bool { (try? store.exportJob(for: record.id)) != nil }
     private var canExport: Bool { record.canExportToHealth }
-    private var isDirty: Bool {
-        var draft = original
-        draft.items = original.groupedItems
-        return record != draft
-    }
+    private var isDirty: Bool { record != original }
     private var canSave: Bool { record.isValid && record.items.allSatisfy { !$0.isEstimated } && record.consumedAt <= Date.now && !isSaving }
 
     var body: some View {
@@ -94,6 +88,17 @@ struct MealEditorSheet: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("meal-editor-item")
+                        if let group = record.legacyBreadGroup(for: item), let weight = item.quantity {
+                            Button {
+                                record.items.removeAll { $0.id != item.id && group.ids.contains($0.id) }
+                                upsert(group.combined)
+                            } label: {
+                                Text("Combine \(MealDisplay.value(Double(group.ids.count))) pieces · \(MealDisplay.value(weight)) g each")
+                                    .frame(minHeight: 44)
+                            }
+                            .buttonStyle(.borderless)
+                            .accessibilityIdentifier("meal-editor-combine")
+                        }
                         if !isImported, let count = item.pieceCount, let weight = item.gramsPerPiece {
                             HStack {
                                 Button { editItem(item) } label: {
@@ -196,7 +201,7 @@ struct MealEditorSheet: View {
                 if let replacement = request.replacement {
                     var item = item
                     item.id = replacement.id
-                    if replacement.unit == item.unit { item.quantity = replacement.quantity }
+                    item.quantity = replacement.unit == item.unit ? replacement.quantity : nil
                     item.gramsPerPiece = replacement.sourceID != nil && replacement.sourceID == item.sourceID
                         && replacement.unit == item.unit ? replacement.gramsPerPiece : nil
                     item.isEstimated = true

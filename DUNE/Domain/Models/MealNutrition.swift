@@ -123,7 +123,8 @@ struct MealItem: Codable, Equatable, Identifiable, Sendable {
         guard supportsPieces, let sourceID, sourceID == other.sourceID,
               !isEstimated, !other.isEstimated, let quantity, let otherQuantity = other.quantity else { return nil }
         let legacyWeight = allowLegacy && name.contains("빵") ? packageAmount : nil
-        guard let weight = gramsPerPiece ?? legacyWeight,
+        guard (gramsPerPiece == nil) == (other.gramsPerPiece == nil),
+              let weight = gramsPerPiece ?? legacyWeight,
               weight == (other.gramsPerPiece ?? legacyWeight),
               gramsPerPiece != nil || quantity == weight,
               other.gramsPerPiece != nil || otherQuantity == weight else { return nil }
@@ -169,22 +170,25 @@ struct MealRecord: Codable, Equatable, Identifiable, Sendable {
     var items: [MealItem]
     var modifiedAt = Date()
     var importedHealthID: UUID? = nil
+    var hasExplicitPortions: Bool? = nil
 
     var nutrients: MealNutrients { .sum(items.map(\.consumedNutrients)) }
 
-    var groupedItems: [MealItem] {
-        guard importedHealthID == nil else { return items }
-        var grouped: [MealItem] = []
-        for item in items {
-            if let index = grouped.firstIndex(where: { $0.addingPieces(from: item, allowLegacy: true) != nil }),
-               let combined = grouped[index].addingPieces(from: item, allowLegacy: true) {
-                grouped[index] = combined
-            } else {
-                grouped.append(item)
-            }
+    /// Only unmarked records can offer the legacy conversion. A user may have
+    /// deliberately entered the same number of grams several times.
+    func legacyBreadGroup(for item: MealItem) -> (combined: MealItem, ids: Set<UUID>)? {
+        guard importedHealthID == nil, hasExplicitPortions != true, item.gramsPerPiece == nil,
+              item.name.contains("빵"), let weight = item.packageAmount, weight == item.quantity,
+              let first = items.first(where: { $0.addingPieces(from: item, allowLegacy: true) != nil }),
+              first.id == item.id else { return nil }
+        var ids: Set<UUID> = [item.id]
+        for candidate in items where candidate.id != item.id {
+            if item.addingPieces(from: candidate, allowLegacy: true) != nil { ids.insert(candidate.id) }
         }
-        return grouped
+        guard ids.count > 1, let combined = item.withPieces(Double(ids.count), grams: weight) else { return nil }
+        return (combined, ids)
     }
+
     var isValid: Bool {
         consumedAt.timeIntervalSince1970.isFinite &&
         !items.isEmpty && items.count <= 100 && items.allSatisfy(\.isValid) &&

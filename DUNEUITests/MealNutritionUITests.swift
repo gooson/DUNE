@@ -15,6 +15,9 @@ final class MealNutritionUITests: UITestBaseCase {
         if koreanDark {
             arguments += ["--ui-test-style", "dark", "--ui-test-theme", "desertWarm"]
         }
+        if name.contains("testKoreanSaltBreadLegacy") {
+            arguments.append("--ui-test-legacy-bread")
+        }
         if name.contains("testCaptureUnavailable") {
             arguments.append("--ui-test-meal-capture-unavailable")
         }
@@ -247,6 +250,30 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertTrue(row.label.contains(grams + " g"))
         XCTAssertTrue(row.label.contains(energy + " kcal"))
         XCTAssertEqual(element("meal-summary-energy").label, energy)
+    }
+
+    func testKoreanSaltBreadLegacy() {
+        navigateToLife()
+        tap("life-meal-record")
+        XCTAssertTrue(element("meal-editor-combine").waitForExistence(timeout: 5))
+        let rows = app.buttons.matching(identifier: "meal-editor-item")
+        XCTAssertEqual(rows.count, 4)
+        captureMeal("meal-L27-legacy-before")
+        tap("meal-editor-combine")
+        XCTAssertEqual(rows.count, 1)
+        assertBreadPortion("260", energy: "826.8")
+        XCTAssertTrue(element("meal-piece-count").label.contains("4"))
+        captureMeal("meal-L27-legacy-four")
+        tap("meal-piece-minus")
+        assertBreadPortion("195", energy: "620.1")
+        XCTAssertTrue(element("meal-piece-count").label.contains("3"))
+        captureMeal("meal-L27-legacy-three")
+        saveMeal()
+        assertMeal("소금빵", energy: "620.1 kcal")
+        tap("life-meal-record")
+        assertBreadPortion("195", energy: "620.1")
+        XCTAssertEqual(rows.count, 1)
+        XCTAssertTrue(element("meal-piece-count").label.contains("3"))
     }
 
     func testKoreanSaltBreadPiecesReadback() {
