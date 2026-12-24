@@ -30,7 +30,7 @@ final class CardioEditionUITests: ActivityExerciseSeededUITestBaseCase {
         item("edition-place").tap()
         reveal("edition-route")
         item("edition-route").tap()
-        waitForImage()
+        waitForImageValue("위치 제외")
         XCTAssertEqual(item("edition-status").label, "위치 제외")
         XCTAssertFalse(item("edition-image").label.contains("서울숲"))
         closeEditor()
@@ -208,7 +208,12 @@ final class CardioEditionUITests: ActivityExerciseSeededUITestBaseCase {
             reveal(id)
             item(id).tap()
             XCTAssertEqual(item(id).value as? String, enabled ? "1" : "0", id)
-            waitForImage()
+            if field != "route" && field != "qr" {
+                let format = enabled ? "label == %@" : "exists == true AND label != %@"
+                let updated = XCTNSPredicateExpectation(predicate: NSPredicate(format: format, summary),
+                                                        object: item("edition-image"))
+                XCTAssertEqual(XCTWaiter.wait(for: [updated], timeout: 15), .completed, id)
+            }
             if field == "qr" {
                 waitForImageValue("앱 QR 코드 표시", present: enabled)
             }
@@ -216,8 +221,13 @@ final class CardioEditionUITests: ActivityExerciseSeededUITestBaseCase {
                 let place = route == "W28" ? "서울숲" : "Atlas Indoor Gym (UI Fixture)"
                 let expected = field == "route" ? (route == "W28" ? place : "위치 제외")
                     : (route == "W28" ? "경로 양 끝 300m씩 제외" : "위치 제외")
-                XCTAssertEqual(item("edition-status").label, enabled ? status : expected)
+                let updated = XCTNSPredicateExpectation(
+                    predicate: NSPredicate(format: "label == %@", enabled ? status : expected),
+                    object: item("edition-status")
+                )
+                XCTAssertEqual(XCTWaiter.wait(for: [updated], timeout: 15), .completed, id)
             }
+            waitForImage()
             if field == "route" || field == "qr" || enabled {
                 XCTAssertEqual(item("edition-image").label, summary, id)
             } else {
