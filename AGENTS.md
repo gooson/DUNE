@@ -140,6 +140,7 @@ A skill is a set of local instructions to follow that is stored in a `SKILL.md` 
 
 ### 브랜치 핵심 검증과 프로세스 점유
 
+- **모든 Codex 스킬과 agent는 시뮬레이터에서 검증할 수 없는 항목에만 실기기를 사용한다.** [실기기 검증 기준](.codex/skill-compat.md#실기기-검증-기준)은 카메라 변경에 일괄 실기기 테스트를 요구하는 원본 규칙보다 우선한다. 사용자가 실기기를 명시한 경우에는 지정한 범위를 따른다.
 - **`run`을 포함한 모든 스킬**에서 `.codex/skill-compat.md`의 **모든 스킬의 핵심 검증과 점유 예산**을 우선 적용한다. 원본의 무조건 전체 테스트·반복 재빌드 요구에 대한 명시적 사용자 예외다. 변경 동작·소비자·영향 플랫폼을 확인해 정확한 unit/UI selector만 실행하며, 로컬 전체 회귀는 사용자가 명시적으로 요청한 경우에만 실행한다. 요청하지 않은 full을 필수 미완료 게이트로 남기지 않는다.
 - 한 worktree의 build/unit/UI/capture는 한 번에 하나만 실행한다. 표준 실행기의 로컬 기본값은 build jobs 2·index store OFF·test 병렬 실행 OFF이며 CI 정책은 유지한다. build/unit에도 소유 프로세스 deadline을 적용하고, 동일 증거는 phase가 바뀌어도 재사용한다. 자세한 예산·종료·재시도·캐시 기준은 위 canonical 문서를 따른다.
 - **Mac 화면 잠금은 검증 중단 사유가 아니다.** 잠금 해제 요청이나 대기 전환 전에 `.codex/ui-execution.md`의 잠금 상태 성공 근거와 백그라운드 XCTest·guest PNG·필요한 CLI/readback 경로를 확인한다. 실제 실패 단계·명령/오류·미검증 범위 없이 “화면이 잠겨서 불가”라고 보고하지 않는다. 사용자 인증을 우회하거나 다른 작업의 기기를 조작하지 않는다.
