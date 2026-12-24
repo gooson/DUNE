@@ -63,8 +63,14 @@ struct CardioEditionOptions {
     }
 
     func publishedLocation(_ source: WorkoutLocationPayload) -> WorkoutLocationPayload {
-        let visible = source.shareLocation(showPlace: route, trimDistanceMeters: 300)
-        let name = source.place.flatMap { $0.name.isEmpty ? nil : $0 }
-        return WorkoutLocationPayload(isIndoor: source.isIndoor, route: visible.route, place: place ? name : nil)
+        let trimmed = route ? source.shareLocation(showPlace: true, trimDistanceMeters: 300) : source
+        return selection(from: trimmed)
+    }
+
+    func selection(from trimmed: WorkoutLocationPayload) -> WorkoutLocationPayload {
+        var selection = trimmed
+        if !route { selection.route = [] }
+        if !place || selection.place?.name.isEmpty == true { selection.place = nil }
+        return selection
     }
 }

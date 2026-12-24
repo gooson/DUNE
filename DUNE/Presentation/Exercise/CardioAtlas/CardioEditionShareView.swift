@@ -4,6 +4,7 @@ struct CardioEditionFields: View {
     let metrics: CardioShareMetrics
     let location: WorkoutLocationPayload
     let hasRoute: Bool
+    let routeVisible: Bool
 
     @Binding var options: CardioEditionOptions
     @State private var expanded = false
@@ -44,7 +45,7 @@ struct CardioEditionFields: View {
         if options.heart, metrics.heartRate != nil { items.append(String(localized: "Heart Rate")) }
         if options.weather, metrics.weather != nil { items.append(String(localized: "Weather")) }
         if options.place, let name = location.place?.name, !name.isEmpty { items.append(String(localized: "Place")) }
-        if options.route, !location.route.isEmpty { items.append(String(localized: "Route")) }
+        if options.route, routeVisible, !location.route.isEmpty { items.append(String(localized: "Route")) }
         return items.isEmpty ? String(localized: "Basic workout details") : items.joined(separator: " · ")
     }
 
