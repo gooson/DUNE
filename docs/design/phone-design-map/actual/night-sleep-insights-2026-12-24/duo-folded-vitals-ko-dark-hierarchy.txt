@@ -1,0 +1,170 @@
+Attributes: Application, 0x10a971b80, pid: 22925, label: '듄'
+Element subtree:
+ →Application, 0x10a971b80, pid: 22925, label: '듄'
+    Window (Main), 0x10a971f40, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x10a970000, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x10a972080, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x10a972580, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x10a970140, {{0.0, 0.0}, {466.0, 678.0}}
+            Other, 0x10a971e00, {{0.0, 0.0}, {466.0, 678.0}}
+              Other, 0x10a9721c0, {{0.0, 0.0}, {382.0, 644.0}}
+              Other, 0x10a971cc0, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x10a972300, {{0.0, 0.0}, {466.0, 678.0}}
+                  Other, 0x107299900, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x10dbb8140, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x10dbbbc00, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x10dbba800, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x10dbb8500, {{0.0, 0.0}, {466.0, 678.0}}
+                            Toolbar, 0x10dbbb5c0, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: '도구 막대'
+                              Other, 0x10dbbbd40, {{0.0, 0.0}, {466.0, 678.0}}
+                            NavigationBar, 0x10dbbb700, {{0.0, 24.0}, {466.0, 58.0}}, identifier: 'Last Night’s Sleep'
+                            Other, 0x10dbba580, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x10dbb8a00, {{0.0, 0.0}, {466.0, 678.0}}
+                                Other, 0x10dbbb200, {{0.0, 0.0}, {466.0, 678.0}}
+                                  Other, 0x10dbbb980, {{0.0, 0.0}, {466.0, 678.0}}
+                                    Image, 0x10dbb88c0, {{-13.3, 0.0}, {492.7, 678.0}}
+                                    ScrollView, 0x10dbbabc0, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'night-sleep-screen'
+                                      Other, 0x10dbbad00, {{0.0, -242.3}, {382.0, 1338.0}}
+                                        StaticText, 0x10dbbae40, {{32.0, -210.3}, {162.7, 63.0}}, identifier: 'night-sleep-duration', label: '기록된 수면, 6시간 42분'
+                                          StaticText, 0x10dbb8780, {{32.0, -210.3}, {77.7, 20.3}}, label: '기록된 수면'
+                                          StaticText, 0x10dbb8640, {{32.0, -188.0}, {162.7, 40.7}}, identifier: 'night-sleep-duration', label: '6시간 42분'
+                                        StaticText, 0x10dbb83c0, {{32.0, -135.3}, {142.0, 34.3}}, label: '잠든 시각, 12월 12일 오후 11:38'
+                                          StaticText, 0x10dbbb840, {{32.0, -135.3}, {45.0, 14.3}}, label: '잠든 시각'
+                                          StaticText, 0x10dbb8000, {{32.0, -119.0}, {142.0, 18.0}}, label: '12월 12일 오후 11:38'
+                                        StaticText, 0x10dbba6c0, {{217.3, -135.3}, {132.7, 34.3}}, label: '기상 시각, 12월 13일 오전 6:47'
+                                          StaticText, 0x10dbba940, {{217.3, -135.3}, {45.0, 14.3}}, label: '기상 시각'
+                                          StaticText, 0x10dbbbac0, {{217.3, -119.0}, {132.7, 18.0}}, label: '12월 13일 오전 6:47'
+                                        StaticText, 0x10dbb8280, {{32.0, -89.0}, {126.0, 20.3}}, label: '수면 단계 타임라인'
+                                        StaticText, 0x10dbbaa80, {{32.0, -56.7}, {21.0, 14.3}}, label: '자정'
+                                        StaticText, 0x10dbb8b40, {{57.0, -56.7}, {58.0, 14.3}}, label: '오전 12:00'
+                                        Other, 0x10dbb8c80, {{91.0, -38.3}, {259.0, 162.0}}, identifier: 'night-sleep-stage-chart', label: '수면 단계 타임라인'
+                                        StaticText, 0x10dbbaf80, {{91.0, 127.7}, {53.7, 13.3}}, label: '오후 11:38'
+                                        StaticText, 0x10dbbb0c0, {{303.3, 127.7}, {46.7, 13.3}}, label: '오전 6:47'
+                                        Button, 0x10dbbb340, {{32.0, 153.0}, {318.0, 44.0}}, identifier: 'night-sleep-segment-picker', label: '수면 구간 선택'
+                                          Button, 0x10dbbb480, {{32.0, 153.0}, {318.0, 44.0}}
+                                            StaticText, 0x10dbbbe80, {{32.0, 153.0}, {318.0, 44.0}}, label: '수면 구간 선택'
+                                            Image, 0x10dbb8dc0, {{337.3, 167.3}, {10.7, 15.3}}, identifier: 'chevron.up.chevron.down', label: 'V자형 위/아래'
+                                        Other, 0x10dbb7700, {{32.0, 257.0}, {318.0, 271.3}}, identifier: 'night-sleep-vitals-card'
+                                          Image, 0x10dbb7d40, {{33.7, 258.7}, {17.0, 18.0}}, identifier: 'waveform.path.ecg', label: '심전도 파형 경로'
+                                          StaticText, 0x10dbb5b80, {{33.7, 257.0}, {142.0, 20.3}}, label: '수면 중 활력 징후'
+                                          StaticText, 0x10dbb7980, {{272.7, 262.0}, {77.3, 14.3}}, label: '5개 중 3개 측정'
+                                          StaticText, 0x10dbb7e80, {{32.0, 290.0}, {204.0, 24.0}}, identifier: 'night-sleep-vitals-status', label: '측정한 3개 모두 평소 범위'
+                                          StaticText, 0x10dbb5cc0, {{32.0, 331.3}, {19.3, 13.3}}, label: '높음'
+                                          Button, 0x10dbb5e00, {{55.3, 326.0}, {55.7, 128.0}}, identifier: 'night-sleep-vital-heart-rate', label: '심박수', value: 54회/분, 평소
+                                            Other, 0x10dbb5f40, {{55.3, 326.0}, {55.7, 72.0}}
+                                            Image, 0x10dbb6d00, {{77.3, 403.0}, {12.0, 11.3}}, identifier: 'heart.fill', label: '좋아요'
+                                            StaticText, 0x10dbb7340, {{68.9, 419.3}, {28.7, 13.3}}, label: '심박수'
+                                            StaticText, 0x10dbb7200, {{73.5, 436.7}, {19.3, 13.3}}, label: '평소'
+                                          Button, 0x10dbb6f80, {{115.0, 326.0}, {55.7, 128.3}}, identifier: 'night-sleep-vital-respiratory-rate', label: '호흡수', value: 미측정, Selected
+                                            Other, 0x10dbb70c0, {{115.0, 326.0}, {55.7, 72.0}}
+                                            Image, 0x10dbb7480, {{134.3, 403.0}, {17.0, 11.7}}, identifier: 'lungs.fill', label: '폐, 채워짐'
+                                            StaticText, 0x10dbb6e40, {{133.3, 419.7}, {19.3, 13.3}}, label: '호흡'
+                                            StaticText, 0x10dbb7c00, {{128.6, 437.0}, {28.7, 13.3}}, label: '미측정'
+                                          Button, 0x10dbb7ac0, {{174.7, 326.0}, {56.0, 130.0}}, identifier: 'night-sleep-vital-wrist-temperature', label: '손목 온도', value: 미측정
+                                            Other, 0x1073ca080, {{174.7, 326.0}, {56.0, 72.0}}
+                                            Image, 0x1073c9cc0, {{199.3, 403.0}, {8.3, 13.3}}, identifier: 'thermometer.medium', label: '중간 온도의 온도계'
+                                            StaticText, 0x1073cbac0, {{182.0, 421.3}, {41.3, 13.3}}, label: '손목 온도'
+                                            StaticText, 0x1073cbe80, {{188.3, 438.7}, {28.7, 13.3}}, label: '미측정'
+                                          Button, 0x1073c8000, {{234.7, 326.0}, {55.7, 129.0}}, identifier: 'night-sleep-vital-oxygen-saturation', label: '혈중 산소', value: 97%, 평소
+                                            Other, 0x1073c83c0, {{234.7, 326.0}, {55.7, 72.0}}
+                                            Image, 0x1073cb840, {{258.0, 403.0}, {8.7, 12.3}}, identifier: 'drop.fill', label: '물방울'
+                                            StaticText, 0x1073cb480, {{241.7, 420.3}, {41.3, 13.3}}, label: '혈중 산소'
+                                            StaticText, 0x1073cad00, {{252.7, 437.7}, {19.3, 13.3}}, label: '평소'
+                                          Button, 0x1073cae40, {{294.3, 326.0}, {55.7, 127.0}}, identifier: 'night-sleep-vital-sleep-duration', label: '수면 시간', value: 6시간 42분, 평소
+                                            Other, 0x1073caa80, {{294.3, 326.0}, {55.7, 72.0}}
+                                            Image, 0x1073caf80, {{314.3, 403.0}, {15.3, 10.3}}, identifier: 'bed.double.fill', label: '취침 시간'
+                                            StaticText, 0x1073ca1c0, {{312.5, 418.3}, {19.3, 13.3}}, label: '수면'
+                                            StaticText, 0x1073cb0c0, {{312.5, 435.7}, {19.3, 13.3}}, label: '평소'
+                                          StaticText, 0x1073c9f40, {{32.0, 355.3}, {19.3, 13.3}}, label: '평소'
+                                          StaticText, 0x1073cbd40, {{32.0, 379.3}, {19.3, 13.3}}, label: '낮음'
+                                          StaticText, 0x1073ca580, {{32.0, 468.0}, {318.0, 60.3}}, identifier: 'night-sleep-vital-reading', label: '호흡수, 이날 밤의 측정 기록이 없어요'
+                                            Other, 0x10dbd0000, {{32.0, 468.0}, {318.0, 60.3}}
+                                            StaticText, 0x10dbd0140, {{44.0, 480.0}, {39.0, 18.0}}, label: '호흡수'
+                                            StaticText, 0x10dbd0280, {{44.0, 502.0}, {138.3, 14.3}}, label: '이날 밤의 측정 기록이 없어요'
+                                        Other, 0x10dbd03c0, {{32.0, 576.3}, {318.0, 303.3}}, identifier: 'night-sleep-trend-card'
+                                          StaticText, 0x10dbd0500, {{34.0, 576.3}, {125.3, 20.3}}, label: '수면 시간 추세'
+                                          Image, 0x10dbd0640, {{34.0, 578.3}, {18.7, 16.3}}, identifier: 'chart.xyaxis.line', label: '추세선이 있는 Xy 축'
+                                          StaticText, 0x10dbd0780, {{300.3, 581.3}, {49.7, 14.3}}, label: '최근 28일'
+                                          Other, 0x10dbd08c0, {{32.0, 608.7}, {267.0, 103.3}}, identifier: 'night-sleep-trend-summary'
+                                            StaticText, 0x10dbd0a00, {{32.0, 608.7}, {160.0, 24.0}}, identifier: 'night-sleep-trend-comparison', label: '하루 평균 30분 증가'
+                                            StaticText, 0x10dbd0b40, {{32.0, 644.7}, {100.0, 67.3}}, identifier: 'night-sleep-trend-period-previous', label: '이전 23일 평균, 6시간 35분, 11월 16일–12월 8일, 20일 기록'
+                                              StaticText, 0x10dbd0c80, {{32.0, 644.7}, {74.0, 14.3}}, label: '이전 23일 평균'
+                                              StaticText, 0x10dbd0dc0, {{32.0, 661.0}, {80.7, 20.3}}, label: '6시간 35분'
+                                              StaticText, 0x10dbd0f00, {{32.0, 683.3}, {100.0, 13.3}}, label: '11월 16일–12월 8일'
+                                              StaticText, 0x10dbd1040, {{32.0, 698.7}, {45.7, 13.3}}, label: '20일 기록'
+                                            StaticText, 0x10dbd1180, {{199.0, 644.7}, {100.0, 67.3}}, identifier: 'night-sleep-trend-period-recent', label: '최근 5일 평균, 7시간 5분, 12월 9일–12월 13일, 5일 기록'
+                                              StaticText, 0x10dbd12c0, {{199.0, 644.7}, {66.3, 14.3}}, label: '최근 5일 평균'
+                                              StaticText, 0x10dbd1400, {{199.0, 661.0}, {69.7, 20.3}}, label: '7시간 5분'
+                                              StaticText, 0x10dbd1540, {{199.0, 683.3}, {100.0, 13.3}}, label: '12월 9일–12월 13일'
+                                              StaticText, 0x10dbd1680, {{199.0, 698.7}, {38.7, 13.3}}, label: '5일 기록'
+                                          Other, 0x10dbd17c0, {{32.0, 724.0}, {318.0, 104.0}}, identifier: 'night-sleep-trend-chart', label: '일별 수면 시간 차트', value: 12월 13일 · 6시간 42분
+                                          StaticText, 0x10dbd1900, {{32.0, 840.0}, {50.3, 13.3}}, label: '11월 16일'
+                                          StaticText, 0x10dbd1a40, {{299.7, 840.0}, {50.3, 13.3}}, label: '12월 13일'
+                                          StaticText, 0x10dbd1b80, {{129.0, 865.3}, {124.0, 14.3}}, identifier: 'night-sleep-trend-reading', label: '12월 13일 · 6시간 42분'
+                                        Button, 0x10dbd1cc0, {{32.0, 927.7}, {318.0, 44.0}}, identifier: 'night-sleep-stage-totals-toggle', label: '수면 단계별 시간과 각성 기록', value: 접힘
+                                          StaticText, 0x10dbd1e00, {{32.0, 927.7}, {318.0, 44.0}}, label: '수면 단계별 시간과 각성 기록'
+                                          Image, 0x10dbd1f40, {{338.0, 946.7}, {10.7, 6.3}}, identifier: 'chevron.down', label: '아래로 이동'
+                                        Button, 0x10dbd2080, {{32.0, 1019.7}, {318.0, 44.0}}, identifier: 'night-sleep-plan-link', label: '오늘 밤 계획'
+                                          StaticText, 0x10dbd21c0, {{32.0, 1019.7}, {318.0, 44.0}}, label: '오늘 밤 계획'
+                                          Image, 0x10dbd2300, {{34.0, 1033.3}, {15.3, 16.3}}, identifier: 'moon.stars', label: '청명한 밤'
+                                          Image, 0x10dbd2440, {{342.7, 1036.3}, {6.7, 11.7}}, identifier: 'chevron.right', label: '앞으로'
+                                      Other, 0x10dbd2580, {{433.0, 82.0}, {30.0, 537.0}}, label: '수직 스크롤 막대, 3페이지', value: 37%
+                                        Other, 0x10dbd26c0, {{460.0, 184.7}, {3.0, 253.3}}
+                                      Other, 0x10dbd2800, {{433.0, 82.0}, {30.0, 537.0}}, label: '수직 스크롤 막대, 3페이지', value: 37%
+                                        Other, 0x10dbd2940, {{460.0, 184.7}, {3.0, 253.3}}
+                          Other, 0x10dbd2a80, {{191.0, 322.0}, {0.0, 0.0}}
+                Other, 0x10dbd2bc0, {{0.0, 0.0}, {466.0, 678.0}}
+                  Toolbar, 0x10dbd2d00, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: '도구 막대'
+                    Other, 0x10dbd2e40, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x10dbd2f80, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x10dbd30c0, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x10dbd3200, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x10dbd3340, {{394.0, 174.0}, {48.0, 48.0}}
+                              Other, 0x10dbd3480, {{394.0, 174.0}, {48.0, 48.0}}
+                                Other, 0x10dbd35c0, {{399.0, 179.0}, {38.0, 38.0}}
+                                  Other, 0x10dbd3700, {{399.0, 179.0}, {38.0, 38.0}}
+                                    Button, 0x10dbd3840, {{399.0, 179.0}, {38.0, 38.0}}, identifier: 'BackButton', label: '뒤로'
+                        Other, 0x10dbd3980, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x10dbd3ac0, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x10dbd3c00, {{394.0, 442.0}, {48.0, 212.0}}
+                              Other, 0x10dbd3d40, {{394.0, 442.0}, {48.0, 212.0}}
+                                Other, 0x10dbd3e80, {{394.0, 442.0}, {48.0, 212.0}}
+                                  Other, 0x10dbbc000, {{394.0, 442.0}, {48.0, 212.0}}
+                                    Other, 0x10dbbc140, {{394.0, 442.0}, {48.0, 212.0}}
+                                      Other, 0x10dbbc280, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x10dbbc3c0, {{394.0, 442.0}, {44.0, 58.0}}
+                                        Other, 0x10dbbc500, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Button, 0x10dbbc640, {{396.0, 444.0}, {44.0, 58.0}}, identifier: 'tab-today', label: 'Today'
+                                            Image, 0x10dbbc780, {{405.3, 456.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: '채워진 텍스트 클립보드에 있는 하트'
+                                          Button, 0x10dbbc8c0, {{396.0, 494.0}, {44.0, 58.0}}, identifier: 'tab-activity', label: 'Activity'
+                                            Image, 0x10dbbca00, {{406.3, 507.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: '불꽃'
+                                          Button, 0x10dbbcb40, {{396.0, 544.0}, {44.0, 58.0}}, identifier: 'tab-wellness', label: 'Wellness', Selected
+                                            Image, 0x10dbbcc80, {{403.7, 560.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: '나뭇잎'
+                                          Button, 0x10dbbcdc0, {{396.0, 594.0}, {44.0, 58.0}}, identifier: 'tab-life', label: 'Life'
+                                            Image, 0x10dbbcf00, {{402.0, 609.3}, {32.0, 27.3}}, identifier: 'checklist', label: '체크 표시가 있는 체크리스트'
+                                        Other, 0x10dbbd040, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x10dbbd180, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Other, 0x10dbbd2c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                            Other, 0x10dbbd400, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x10dbbd540, {{394.0, 442.0}, {48.0, 212.0}}
+                                                Other, 0x10dbbd680, {{394.0, 442.0}, {48.0, 212.0}}
+                                                  Other, 0x10dbbd7c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x10dbbd900, {{394.0, 442.0}, {48.0, 212.0}}
+                                                Other, 0x10dbbda40, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x10dbbdb80, {{396.0, 544.0}, {44.0, 58.0}}
+                                          Other, 0x10dbbdcc0, {{396.0, 544.0}, {44.0, 58.0}}
+                                            Other, 0x10dbbde00, {{396.0, 544.0}, {44.0, 58.0}}
+                                            Other, 0x10dbbdf40, {{396.0, 544.0}, {44.0, 58.0}}
+                                              Other, 0x10dbbe080, {{396.0, 544.0}, {44.0, 58.0}}
+                                                Other, 0x10dbbe1c0, {{396.0, 544.0}, {44.0, 58.0}}
+                                                  Other, 0x10dbbe300, {{396.0, 544.0}, {44.0, 58.0}}
+                                                Other, 0x10dbbe440, {{396.0, 544.0}, {44.0, 58.0}}
+                                              Other, 0x10dbbe580, {{396.0, 544.0}, {44.0, 58.0}}
+              Other, 0x10dbbe6c0, {{191.0, 322.0}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x10a971b80, pid: 22925, label: '듄'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10dbbe800, pid: 22925, label: '듄'
+  }

@@ -191,6 +191,30 @@ struct HeartRateQueryService: HeartRateQuerying, WorkoutZoneDistributionQuerying
         }
     }
 
+    /// Preserve individual timestamps for consumers whose windows cut across chart buckets.
+    func fetchRawHeartRateSamples(start: Date, end: Date) async throws -> [VitalSample] {
+        guard start < end else { return [] }
+        if let mockData = SimulatorAdvancedMockDataProvider.current() {
+            return mockData.heartRateHistory(start: start, end: end)
+                .filter { Self.hrValidRange.contains($0.value) }
+                .sorted { $0.date < $1.date }
+        }
+        guard manager.isAvailable else { return [] }
+        let type = HKQuantityType(.heartRate)
+        try await manager.ensureNotDenied(for: type)
+        let predicate = HKQuery.predicateForSamples(withStart: start, end: end, options: .strictStartDate)
+        let descriptor = HKSampleQueryDescriptor(
+            predicates: [.quantitySample(type: type, predicate: predicate)],
+            sortDescriptors: [SortDescriptor(\.startDate, order: .forward)]
+        )
+        let samples = try await manager.execute(descriptor)
+        return samples.compactMap { sample in
+            let bpm = sample.quantity.doubleValue(for: Self.bpmUnit)
+            guard Self.hrValidRange.contains(bpm) else { return nil }
+            return VitalSample(value: bpm, date: sample.startDate)
+        }
+    }
+
     func fetchHeartRateHistory(days: Int) async throws -> [VitalSample] {
         let calendar = Calendar.current
         let endDate = Date()

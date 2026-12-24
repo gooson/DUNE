@@ -122,6 +122,34 @@ struct VitalSourceQueryServiceTests {
         #expect(readings.isEmpty)
     }
 
+    @Test("A skipped midnight does not move the following sleep history days away from their starts")
+    func sleepHistoryUsesDayStartsAfterSkippedMidnight() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "America/Santiago"))
+        let start = try #require(calendar.date(from: DateComponents(year: 2026, month: 9, day: 5)))
+        let end = try #require(calendar.date(from: DateComponents(year: 2026, month: 9, day: 9)))
+        let days = SleepQueryService.sleepHistoryDays(start: start, end: end, calendar: calendar)
+
+        #expect(days.map { calendar.component(.day, from: $0) } == [5, 6, 7, 8])
+        #expect(days.map { calendar.component(.hour, from: $0) } == [0, 1, 0, 0])
+        #expect(days.allSatisfy { $0 == calendar.startOfDay(for: $0) })
+    }
+
+    @Test("Clipped sleep intervals preserve the source shown when a stage is selected")
+    func retainedSleepStagePreservesSourceName() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(secondsFromGMT: 0))
+        let day = try #require(calendar.date(from: DateComponents(year: 2026, month: 11, day: 1)))
+        let sample = sleepSample(start: day.addingTimeInterval(-3_600), end: day.addingTimeInterval(7 * 3_600))
+        let boundary = day.addingTimeInterval(3 * 3_600)
+        let retained = try SleepQueryService(manager: .shared).sourceStageDays(
+            from: [sample], start: day, end: day.addingTimeInterval(86_400), calendar: calendar, limitedStart: boundary
+        )
+        let stage = try #require(retained.first?.stages.first)
+        #expect(stage.startDate == boundary)
+        #expect(stage.sourceName == sample.sourceRevision.source.name)
+    }
+
     @Test("Limited sleep access retains only the visible part of a crossing interval")
     func limitedSleepInterval() throws {
         var calendar = Calendar(identifier: .gregorian)

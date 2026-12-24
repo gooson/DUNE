@@ -18,9 +18,8 @@ extension SleepQuerying {
 
 struct SleepQueryService: SleepQuerying, Sendable {
     private let manager: HealthKitManager
-    private static let sleepQueryStartOffsetHours = -12
-    private static let primarySleepWindowEndOffsetHours = 12
-    private static let extendedSleepWindowEndOffsetHours = 18
+    private static let primarySleepWindowEndHour = 12
+    private static let extendedSleepWindowEndHour = 18
     private static let lateWakeContinuationGap: TimeInterval = 90 * 60
 
     init(manager: HealthKitManager) {
@@ -66,22 +65,16 @@ struct SleepQueryService: SleepQuerying, Sendable {
         for date: Date,
         calendar: Calendar = .current
     ) -> (start: Date, primaryEnd: Date, extendedEnd: Date)? {
-        let startOfDay = calendar.startOfDay(for: date)
         guard
+            let previousDay = calendar.date(byAdding: .day, value: -1, to: date),
             let start = calendar.date(
-                byAdding: .hour,
-                value: Self.sleepQueryStartOffsetHours,
-                to: startOfDay
+                bySettingHour: Self.primarySleepWindowEndHour, minute: 0, second: 0, of: previousDay
             ),
             let primaryEnd = calendar.date(
-                byAdding: .hour,
-                value: Self.primarySleepWindowEndOffsetHours,
-                to: startOfDay
+                bySettingHour: Self.primarySleepWindowEndHour, minute: 0, second: 0, of: date
             ),
             let extendedEnd = calendar.date(
-                byAdding: .hour,
-                value: Self.extendedSleepWindowEndOffsetHours,
-                to: startOfDay
+                bySettingHour: Self.extendedSleepWindowEndHour, minute: 0, second: 0, of: date
             )
         else {
             return nil
@@ -473,7 +466,7 @@ struct SleepQueryService: SleepQuerying, Sendable {
                 guard stageStart < stageEnd else { return nil }
                 return TaggedSleepStage(sample: tagged.sample, stage: SleepStage(
                     stage: tagged.stage.stage, duration: stageEnd.timeIntervalSince(stageStart),
-                    startDate: stageStart, endDate: stageEnd
+                    startDate: stageStart, endDate: stageEnd, sourceName: tagged.stage.sourceName
                 ))
             }
             // An afternoon-only session belongs to the next noon-anchored day.
@@ -555,8 +548,10 @@ struct SleepQueryService: SleepQuerying, Sendable {
         var day = calendar.startOfDay(for: start)
         while day < end {
             days.append(day)
-            guard let next = calendar.date(byAdding: .day, value: 1, to: day), next > day else { break }
-            day = next
+            guard let next = calendar.date(byAdding: .day, value: 1, to: day) else { break }
+            let nextDay = calendar.startOfDay(for: next)
+            guard nextDay > day else { break }
+            day = nextDay
         }
         return days
     }

@@ -210,6 +210,43 @@ struct VitalsQueryService: VitalsQuerying, Sendable {
 
     // MARK: - Range-based collections
 
+    /// Sleep samples are assigned by endDate, even if the watch began measuring before sleep onset.
+    func fetchSleepSamples(
+        for kind: NightSleepInsights.Vital.Kind, start: Date, end: Date
+    ) async throws -> [VitalSample] {
+        guard start < end else { return [] }
+        // Include point samples exactly at wake in the half-open query. Apply exact bounds below.
+        let queryEnd = end.addingTimeInterval(1)
+        let mock = SimulatorAdvancedMockDataProvider.current()
+        let samples: [VitalSample]
+        switch kind {
+        case .respiratoryRate:
+            if let mock {
+                samples = mock.respiratoryRate(start: start, end: queryEnd)
+            } else {
+                samples = try await fetchCollection(type: .respiratoryRate, unit: Self.breathsPerMinUnit,
+                    start: start, end: queryEnd, validRange: Self.respRateRange, options: [])
+            }
+        case .oxygenSaturation:
+            if let mock {
+                samples = mock.oxygenSaturation(start: start, end: queryEnd)
+            } else {
+                samples = try await fetchCollection(type: .oxygenSaturation, unit: Self.percentUnit,
+                    start: start, end: queryEnd, validRange: Self.spo2Range, options: [])
+            }
+        case .wristTemperature:
+            if let mock {
+                samples = mock.wristTemperature(start: start, end: queryEnd)
+            } else {
+                samples = try await fetchCollection(type: .appleSleepingWristTemperature, unit: Self.celsiusUnit,
+                    start: start, end: queryEnd, validRange: Self.wristTempRange, options: [])
+            }
+        case .heartRate, .sleepDuration:
+            return []
+        }
+        return samples.filter { $0.date >= start && $0.date <= end }
+    }
+
     func fetchSpO2Collection(start: Date, end: Date) async throws -> [VitalSample] {
         if let mockData = SimulatorAdvancedMockDataProvider.current() {
             return mockData.oxygenSaturation(start: start, end: end)
@@ -357,7 +394,8 @@ struct VitalsQueryService: VitalsQuerying, Sendable {
         start: Date,
         end: Date,
         validRange: ClosedRange<Double>,
-        includeSource: Bool = false
+        includeSource: Bool = false,
+        options: HKQueryOptions = .strictStartDate
     ) async throws -> [VitalSample] {
         guard start < end else { return [] }
         let quantityType = HKQuantityType(identifier)
@@ -367,7 +405,7 @@ struct VitalsQueryService: VitalsQuerying, Sendable {
         let predicate = HKQuery.predicateForSamples(
             withStart: start,
             end: end,
-            options: .strictStartDate
+            options: options
         )
 
         let descriptor = HKSampleQueryDescriptor(
