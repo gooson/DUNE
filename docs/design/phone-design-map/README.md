@@ -140,7 +140,7 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
-2026-12-24 [식사 기록과 음식 검색](actual/meal-count-recents-2026-12-24/index.html)에 L01·L27·L28·L29의 실제 PNG 및 AX 55쌍을 등록했다. iPhone 17에서 10개, iPad Pro 13형과 Duo 접힘·펼침에서 각각 2개 경로를 확인했다. 각 상태의 [캡처 출처](actual/meal-count-recents-2026-12-24/capture-index.json)와 [Duo 활성 패널](actual/meal-count-recents-2026-12-24/duo-panels.json)을 기록했다. 개수 변경, 반 개와 g 전환, 저장 후 재조회, 최근 검색을 합성 기록으로 확인했다.
+2026-12-24 [식사 기록과 음식 검색](actual/meal-count-recents-2026-12-24/index.html)에 L01·L27·L28·L29의 실제 PNG 및 AX 67쌍을 등록했다. iPhone 17에서 11개, iPad Pro 13형과 Duo 접힘·펼침에서 각각 2개 경로를 확인했다. 각 상태의 [캡처 출처](actual/meal-count-recents-2026-12-24/capture-index.json)와 [Duo 활성 패널](actual/meal-count-recents-2026-12-24/duo-panels.json)을 기록했다. 개수 변경, 반 개와 g 전환, 저장 후 재조회, 최근 검색을 합성 기록으로 확인했다.
 
 2026-12-24 [운동 이미지 공유 편집](actual/workout-share-live-2026-12-24/index.html)에 한국어 합성 기록 캡처 55장과 접근성 정보를 등록했다. iPad와 Duo 접힘·펼침에서 앱 기록 및 건강 앱 기록 각각 2개 경로가 통과했다. Duo 외부 LCD와 내부 LCD-1은 실행 전후 활성 상태를 확인했다. iPhone 5장은 표시 항목 식별자 수정 전 통과한 경로의 화면이다. 식별자를 수정한 뒤 iPhone에서 앱 기록, 건강 앱 기록, 장소만 있는 운동, 기록이 부족한 운동의 4개 경로가 통과했고 16장을 추가했다.
 

@@ -2,7 +2,7 @@
 tags: [meal, search, quantity, nutrition]
 date: 2026-12-24
 category: plan
-status: approved
+status: implemented
 confidence: high
 related_solutions: [2026-12-23-meal-nutrition-catalog-and-source-integrity]
 related_brainstorms: []
@@ -35,7 +35,7 @@ related_brainstorms: []
 
 ## Implementation Steps
 
-1. 제품 ID, 기준 영양값, 무게가 같은 반복 항목을 통합한다. 개당 무게와 총량을 검증하고 저장 후 다시 읽는다.
+1. 제품 ID, 기준 영양값, 무게가 같은 개수 입력을 통합한다. 이전 기록은 사용자 확인 후 묶는다. 개당 무게와 총량을 검증하고 저장 후 다시 읽는다.
 2. 최근 기록을 식사 시각으로 정렬하고 검색어를 정규화한다. DB 결과와 중복을 제거하고 기존 즐겨찾기와 바코드 경로를 유지한다.
 3. 음식 편집에서 개수와 g를 전환하고 편집 목록에서 증감한다. 항목별 합계와 식사 합계를 검증한다.
 4. 영향을 받는 화면의 XCTest와 실제 캡처를 확인하고 디자인맵과 해결책을 갱신한다.
