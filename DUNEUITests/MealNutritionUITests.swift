@@ -247,8 +247,9 @@ final class MealNutritionUITests: UITestBaseCase {
         tap("meal-item-use-pieces")
         XCTAssertEqual(reveal("meal-item-piece-weight").value as? String, "65")
         XCTAssertEqual(reveal("meal-item-pieces").value as? String, "1")
+        let energy = reveal("meal-item-piece-energy")
         captureMeal("meal-L29-ediya-one-piece")
-        XCTAssertTrue(waitForLabel(element("meal-item-piece-energy"), containing: "206.7 kcal"))
+        XCTAssertTrue(waitForLabel(energy, containing: "206.7 kcal"))
     }
 
     private func assertBreadPortion(_ grams: String, energy: String) {
@@ -302,13 +303,13 @@ final class MealNutritionUITests: UITestBaseCase {
         assertBreadPortion("65", energy: "206.7")
         tap("meal-editor-piece-weight")
         enter("meal-item-piece-weight", "80")
-        XCTAssertTrue(waitForLabel(element("meal-item-piece-energy"), containing: "254.4 kcal"))
+        XCTAssertTrue(waitForLabel(reveal("meal-item-piece-energy"), containing: "254.4 kcal"))
         let decrease = portionControl("meal-piece-minus")
         XCTAssertTrue(decrease.isHittable)
         decrease.tap()
         XCTAssertEqual(reveal("meal-item-pieces").value as? String, "0.5")
         XCTAssertFalse(decrease.isEnabled)
-        XCTAssertTrue(waitForLabel(element("meal-item-piece-energy"), containing: "127.2 kcal"))
+        XCTAssertTrue(waitForLabel(reveal("meal-item-piece-energy"), containing: "127.2 kcal"))
         captureMeal("meal-L29-ediya-half-piece")
         tap("meal-item-confirm")
         assertBreadPortion("40", energy: "127.2")
