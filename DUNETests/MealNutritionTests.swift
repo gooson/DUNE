@@ -57,6 +57,29 @@ struct MealNutritionTests {
         #expect(other.withPieces(2, grams: 65) == nil)
     }
 
+    @Test func recentFoodsUseLastMealAndMatchNamesButNotBarcodes() throws {
+        let store = try MealStore(inMemory: true)
+        var item = food(amount: 65)
+        item.name = "소금빵 소금빵"
+        item.source = "식품의약품안전처 · 이디야"
+        item.sourceID = "bread"
+        let date = Date.now.addingTimeInterval(-120)
+        let latest = MealRecord(consumedAt: date, kind: .snack, items: [item, item.newItem()])
+        try store.save(latest)
+        try store.save(MealRecord(consumedAt: date.addingTimeInterval(-3600), kind: .lunch, items: [item.newItem(), food()]))
+        let recent = try store.recentFoods()
+        #expect(recent.count == 2)
+        let bread = try #require(recent.first)
+        #expect(bread.consumedAt == date)
+        #expect(bread.item.pieceCount == 2)
+        #expect(bread.matches(" 소 금 "))
+        #expect(bread.matches("이디야 소금빵"))
+        #expect(!bread.matches("12345678"))
+        #expect(!bread.matches("!"))
+        #expect(!bread.matches("Rice"))
+        #expect(recent[1].matches("rice"))
+    }
+
     @Test func scaleAndPartialSummary() {
         let item = food()
         #expect(item.consumedNutrients.energyKcal == 195)

@@ -53,6 +53,18 @@ extension MealItem {
 }
 
 enum MealDisplay {
+    static func name(_ name: String) -> String {
+        let words = name.split(separator: " ")
+        return words.count == 2 && words[0] == words[1] ? String(words[0]) : name
+    }
+
+    static func amount(_ item: MealItem) -> String {
+        guard let quantity = item.quantity else { return "—" }
+        let total = "\(value(quantity)) \(item.unit.symbol)"
+        guard let count = item.pieceCount else { return total }
+        return String(localized: "\(value(count)) pcs") + " · " + total
+    }
+
     static func value(_ value: Double?) -> String {
         guard let value else { return "—" }
         return value.formatted(.number.precision(.fractionLength(0...1)))

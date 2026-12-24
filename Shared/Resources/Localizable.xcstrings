@@ -1805,6 +1805,23 @@
     "%@ paired days" : {
       "extractionState" : "manual"
     },
+    "%@ pcs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@個"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@개"
+          }
+        }
+      }
+    },
     "%@ percent" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -75106,13 +75123,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最近の食品"
+            "value" : "最近の記録"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "최근 음식"
+            "value" : "최근 기록"
           }
         }
       }

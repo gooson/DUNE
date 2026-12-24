@@ -129,17 +129,26 @@ final class MealStore {
     }
 
     func recentItems() throws -> [MealItem] {
+        try recentFoods().map(\.item)
+    }
+
+    func recentFoods() throws -> [RecentMealFood] {
         _ = revision
         var descriptor = FetchDescriptor<MealRecordEntity>(
             predicate: #Predicate { $0.importedHealthID == nil },
             sortBy: [SortDescriptor(\.consumedAt, order: .reverse)]
         )
         descriptor.fetchLimit = 30
-        let items = try requiredContext().fetch(descriptor).flatMap {
-            try decode($0.payload, as: MealRecord.self).items
-        }
         var seen = Set<String>()
-        return Array(items.filter { $0.isReusable && seen.insert($0.favoriteKey).inserted }.prefix(20))
+        var recent: [RecentMealFood] = []
+        for entity in try requiredContext().fetch(descriptor) {
+            let record = try decode(entity.payload, as: MealRecord.self)
+            for item in record.groupedItems where item.isReusable && seen.insert(item.favoriteKey).inserted {
+                recent.append(RecentMealFood(item: item, consumedAt: record.consumedAt))
+                if recent.count == 20 { return recent }
+            }
+        }
+        return recent
     }
 
     func favorites() throws -> [MealItem] {
