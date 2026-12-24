@@ -116,7 +116,9 @@ struct MealItem: Codable, Equatable, Identifiable, Sendable {
         var updated = self
         updated.gramsPerPiece = weight
         updated.quantity = count * weight
-        return updated.isValid ? updated : nil
+        guard let total = updated.quantity, total.isFinite, total > 0, total <= 100_000,
+              updated.pieceCount != nil, updated.consumedNutrients.isValid else { return nil }
+        return updated
     }
 
     func addingPieces(from other: Self, allowLegacy: Bool = false) -> Self? {

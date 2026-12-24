@@ -43,6 +43,9 @@ struct MealFoodSearchSheet: View {
                                     .accessibilityIdentifier("meal-search-more")
                             }
                         }
+                        .padding(.horizontal, DS.Spacing.sm)
+                        .frame(minHeight: 44)
+                        .background(.regularMaterial, in: Capsule())
                     }
                 }
                 if trimmedQuery.isEmpty && !favorites.isEmpty {

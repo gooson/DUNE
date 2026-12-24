@@ -369,6 +369,7 @@ struct MealItemEditorSheet: View {
     @State private var showRecognizedText = false
     @State private var pieceWeight: Double?
     @State private var usesPieces = false
+    @State private var didLoadPortion = false
     @State private var pieces: Double?
 
     private var portion: MealItem? {
@@ -378,8 +379,7 @@ struct MealItemEditorSheet: View {
     }
 
     private func useWeight() {
-        guard let portion else { return }
-        item.quantity = portion.quantity
+        if let portion { item.quantity = portion.quantity }
         item.gramsPerPiece = nil
         usesPieces = false
         pieceWeight = nil
@@ -397,11 +397,9 @@ struct MealItemEditorSheet: View {
                         .accessibilityIdentifier("meal-item-name")
                     if item.hasAbsoluteNutrients != true {
                     Button("Choose food from catalog", systemImage: "magnifyingglass") {
-                        guard let portion else { return }
                         dismiss()
-                        onChooseFood(portion)
+                        onChooseFood(portion ?? item)
                     }
-                    .disabled(portion == nil)
                     .accessibilityIdentifier("meal-item-catalog")
                     Button(isFavorite ? "Remove favorite" : "Add favorite", systemImage: isFavorite ? "star.fill" : "star") {
                         guard let portion else { return }
@@ -464,7 +462,6 @@ struct MealItemEditorSheet: View {
                             Text("Enter a positive weight and a count in half pieces.").foregroundStyle(.secondary)
                         }
                         Button("Enter weight") { useWeight() }
-                            .disabled(portion == nil)
                             .accessibilityIdentifier("meal-item-use-weight")
                     } else {
                     if allowPieces && item.supportsPieces {
@@ -576,6 +573,8 @@ struct MealItemEditorSheet: View {
             }
             .onAppear {
                 isFavorite = (try? store.favorites().contains { $0.favoriteKey == item.favoriteKey }) ?? false
+                guard !didLoadPortion else { return }
+                didLoadPortion = true
                 if item.sourceID != nil { item.name = MealDisplay.name(item.name) }
                 usesPieces = item.gramsPerPiece != nil
                 pieceWeight = item.gramsPerPiece
