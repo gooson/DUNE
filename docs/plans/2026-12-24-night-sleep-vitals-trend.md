@@ -1,7 +1,7 @@
 ---
 topic: night-sleep-vitals-trend
 date: 2026-12-24
-status: approved
+status: implemented
 confidence: high
 ---
 
