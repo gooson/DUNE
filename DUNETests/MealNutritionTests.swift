@@ -10,6 +10,53 @@ struct MealNutritionTests {
                  source: "Fixture")
     }
 
+    @Test func pieceWeightAndLegacyRecords() throws {
+        var bread = food(amount: 65)
+        bread.name = "소금빵"
+        bread.sourceID = "salt-bread"
+        bread.basisNutrients = MealNutrients(energyKcal: 318, proteinG: 9.23)
+        let original = MealRecord(consumedAt: .now, kind: .snack, items: (0..<4).map { _ in bread.newItem() })
+        let legacy = try JSONDecoder().decode(MealRecord.self, from: JSONEncoder().encode(original))
+        let combined = try #require(legacy.groupedItems.first)
+        #expect(legacy.groupedItems.count == 1)
+        #expect(combined.pieceCount == 4)
+        #expect(combined.quantity == 260)
+        #expect(combined.consumedNutrients.energyKcal == 826.8)
+        let three = try #require(combined.withPieces(3, grams: 65))
+        #expect(three.quantity == 195)
+        #expect(three.consumedNutrients.energyKcal == 620.1)
+        #expect(three.consumedNutrients.proteinG?.rounded() == 18)
+        #expect(three.withPieces(0.5, grams: 65)?.quantity == 32.5)
+        #expect(three.withPieces(0, grams: 65) == nil)
+        #expect(three.withPieces(1, grams: .nan) == nil)
+        #expect(three.withPieces(2, grams: 60_000) == nil)
+        #expect(three.withPieces(0.25, grams: 65) == nil)
+        let store = try MealStore(inMemory: true)
+        var saved = original
+        saved.items = [three]
+        try store.save(saved)
+        #expect(try store.records(on: saved.consumedAt).first?.items.first?.pieceCount == 3)
+    }
+
+    @Test func distinctFoodsKeepTheirOwnAmounts() {
+        var bread = food(amount: 65)
+        bread.name = "소금빵"
+        bread.sourceID = "bread"
+        var other = bread.newItem()
+        other.quantity = 70
+        #expect(bread.addingPieces(from: other) == nil)
+        other.quantity = 65
+        other.sourceID = "other"
+        #expect(bread.addingPieces(from: other) == nil)
+        other.sourceID = bread.sourceID
+        other.basisNutrients.energyKcal = 200
+        #expect(bread.addingPieces(from: other) == nil)
+        other.unit = .milliliters
+        #expect(other.withPieces(2, grams: 65) == nil)
+        other.hasAbsoluteNutrients = true
+        #expect(other.withPieces(2, grams: 65) == nil)
+    }
+
     @Test func scaleAndPartialSummary() {
         let item = food()
         #expect(item.consumedNutrients.energyKcal == 195)

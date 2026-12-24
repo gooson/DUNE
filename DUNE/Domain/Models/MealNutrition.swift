@@ -89,6 +89,7 @@ struct MealItem: Codable, Equatable, Identifiable, Sendable {
     var sourceRelease: String? = nil
     var servingAmount: Double? = nil
     var packageAmount: Double? = nil
+    var gramsPerPiece: Double? = nil
     var isEstimated = false
     var hasAbsoluteNutrients: Bool? = nil
     var requiresBasisConfirmation: Bool? = nil
@@ -96,6 +97,42 @@ struct MealItem: Codable, Equatable, Identifiable, Sendable {
 
     // An imported quantity snapshot is not a reference food that can be reused.
     var isReusable: Bool { hasAbsoluteNutrients != true && importedEvidence == nil }
+
+    var supportsPieces: Bool {
+        unit == .grams && isReusable && (gramsPerPiece != nil || name.contains("빵"))
+    }
+
+    var pieceCount: Double? {
+        guard let weight = gramsPerPiece, weight.isFinite, weight > 0,
+              let quantity, quantity.isFinite, quantity > 0 else { return nil }
+        let count = quantity / weight
+        let rounded = (count * 2).rounded() / 2
+        return rounded >= 0.5 && abs(count - rounded) < 0.000001 ? rounded : nil
+    }
+
+    func withPieces(_ count: Double, grams weight: Double) -> Self? {
+        guard unit == .grams, isReusable, weight.isFinite, weight > 0, weight <= 100_000,
+              count.isFinite, count >= 0.5, count * 2 == (count * 2).rounded() else { return nil }
+        var updated = self
+        updated.gramsPerPiece = weight
+        updated.quantity = count * weight
+        return updated.isValid ? updated : nil
+    }
+
+    func addingPieces(from other: Self) -> Self? {
+        guard supportsPieces, let sourceID, sourceID == other.sourceID,
+              !isEstimated, !other.isEstimated, let quantity, let otherQuantity = other.quantity else { return nil }
+        var reference = other
+        reference.id = id
+        reference.quantity = quantity
+        reference.gramsPerPiece = gramsPerPiece
+        guard reference == self else { return nil }
+        let weight = gramsPerPiece ?? quantity
+        guard (other.gramsPerPiece ?? otherQuantity) == weight,
+              let count = withPieces(quantity / weight, grams: weight)?.pieceCount,
+              let added = other.withPieces(otherQuantity / weight, grams: weight)?.pieceCount else { return nil }
+        return withPieces(count + added, grams: weight)
+    }
 
     var consumedNutrients: MealNutrients {
         if hasAbsoluteNutrients == true { return basisNutrients }
@@ -109,6 +146,7 @@ struct MealItem: Codable, Equatable, Identifiable, Sendable {
             (quantity.map { $0.isFinite && $0 > 0 && $0 <= 100_000 } ?? true) &&
             (servingAmount.map { $0.isFinite && $0 > 0 && $0 <= 100_000 } ?? true) &&
             (packageAmount.map { $0.isFinite && $0 > 0 && $0 <= 100_000 } ?? true) &&
+            (gramsPerPiece == nil || (unit == .grams && isReusable && pieceCount != nil && (gramsPerPiece ?? 0) <= 100_000)) &&
             basisNutrients.isValid && consumedNutrients.isValid
     }
 
@@ -132,6 +170,20 @@ struct MealRecord: Codable, Equatable, Identifiable, Sendable {
     var importedHealthID: UUID? = nil
 
     var nutrients: MealNutrients { .sum(items.map(\.consumedNutrients)) }
+
+    var groupedItems: [MealItem] {
+        guard importedHealthID == nil else { return items }
+        var grouped: [MealItem] = []
+        for item in items {
+            guard let index = grouped.firstIndex(where: { $0.addingPieces(from: item) != nil }),
+                  let combined = grouped[index].addingPieces(from: item) else {
+                grouped.append(item)
+                continue
+            }
+            grouped[index] = combined
+        }
+        return grouped
+    }
     var isValid: Bool {
         consumedAt.timeIntervalSince1970.isFinite &&
         !items.isEmpty && items.count <= 100 && items.allSatisfy(\.isValid) &&
