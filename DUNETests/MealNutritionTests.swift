@@ -10,6 +10,103 @@ struct MealNutritionTests {
                  source: "Fixture")
     }
 
+    @Test func pieceWeightAndLegacyRecords() throws {
+        var bread = food(amount: 65)
+        bread.name = "소금빵"
+        bread.sourceID = "salt-bread"
+        bread.packageAmount = 65
+        bread.basisNutrients = MealNutrients(energyKcal: 318, proteinG: 9.23)
+        let original = MealRecord(consumedAt: .now, kind: .snack, items: (0..<4).map { _ in bread.newItem() })
+        let legacy = try JSONDecoder().decode(MealRecord.self, from: JSONEncoder().encode(original))
+        let group = try #require(legacy.legacyBreadGroup(for: legacy.items[0]))
+        let combined = group.combined
+        #expect(group.ids.count == 4)
+        #expect(legacy.legacyBreadGroup(for: legacy.items[1]) == nil)
+        #expect(combined.pieceCount == 4)
+        #expect(combined.quantity == 260)
+        let energy = try #require(combined.consumedNutrients.energyKcal)
+        #expect(abs(energy - 826.8) < 0.000001)
+        #expect(MealDisplay.value(energy) == MealDisplay.value(826.8))
+        let three = try #require(combined.withPieces(3, grams: 65))
+        #expect(three.quantity == 195)
+        let reducedEnergy = try #require(three.consumedNutrients.energyKcal)
+        #expect(abs(reducedEnergy - 620.1) < 0.000001)
+        #expect(three.consumedNutrients.proteinG?.rounded() == 18)
+        #expect(three.withPieces(0.5, grams: 65)?.quantity == 32.5)
+        #expect(three.withPieces(0, grams: 65) == nil)
+        #expect(three.withPieces(1, grams: .nan) == nil)
+        #expect(three.withPieces(2, grams: 60_000) == nil)
+        #expect(three.withPieces(0.25, grams: 65) == nil)
+        let store = try MealStore(inMemory: true)
+        try store.save(original)
+        let reloaded = try #require(store.records(on: original.consumedAt).first)
+        #expect(reloaded.legacyBreadGroup(for: reloaded.items[0]) == nil)
+        #expect(reloaded.items.count == 4)
+        var saved = original
+        saved.items = [three]
+        try store.save(saved)
+        #expect(try store.records(on: saved.consumedAt).first?.items.first?.pieceCount == 3)
+    }
+
+    @Test func distinctFoodsKeepTheirOwnAmounts() {
+        var bread = food(amount: 65)
+        bread.name = "소금빵"
+        bread.sourceID = "bread"
+        bread.packageAmount = 65
+        var other = bread.newItem()
+        #expect(bread.addingPieces(from: other) == nil)
+        #expect(bread.addingPieces(from: other, allowLegacy: true)?.pieceCount == 2)
+        if let three = bread.withPieces(3, grams: 0.1), let one = bread.withPieces(1, grams: 0.1) {
+            #expect(three.addingPieces(from: one)?.pieceCount == 4)
+        } else {
+            Issue.record("Expected a valid fractional weight")
+        }
+        other.quantity = 70
+        #expect(bread.addingPieces(from: other, allowLegacy: true) == nil)
+        other.quantity = 65
+        other.sourceID = "other"
+        #expect(bread.addingPieces(from: other, allowLegacy: true) == nil)
+        other.sourceID = bread.sourceID
+        other.basisNutrients.energyKcal = 200
+        #expect(bread.addingPieces(from: other, allowLegacy: true) == nil)
+        other.unit = .milliliters
+        #expect(other.withPieces(2, grams: 65) == nil)
+        other.hasAbsoluteNutrients = true
+        #expect(other.withPieces(2, grams: 65) == nil)
+    }
+
+    @Test func recentFoodsUseLastMealAndMatchNamesButNotBarcodes() throws {
+        let store = try MealStore(inMemory: true)
+        var item = food(amount: 65)
+        item.name = "소금빵 소금빵"
+        item.source = "식품의약품안전처 · 이디야"
+        item.sourceID = "bread"
+        item.packageAmount = 65
+        let date = Date.now.addingTimeInterval(-120)
+        #expect(item.displayName == "소금빵")
+        #expect(item.name == "소금빵 소금빵")
+        var manual = item
+        manual.sourceID = nil
+        #expect(manual.displayName == manual.name)
+        let two = try #require(item.withPieces(2, grams: 65))
+        let latest = MealRecord(consumedAt: date, kind: .snack, items: [two])
+        try store.save(latest)
+        try store.save(MealRecord(consumedAt: date.addingTimeInterval(-3600), kind: .lunch, items: [item.newItem(), food()]))
+        let recent = try store.recentFoods()
+        #expect(recent.count == 2)
+        let bread = try #require(recent.first)
+        #expect(bread.consumedAt == date)
+        #expect(bread.item.pieceCount == 2)
+        #expect(bread.item.name == item.name)
+        #expect(bread.item.addingPieces(from: two.newItem())?.pieceCount == 4)
+        #expect(bread.matches(" 소 금 "))
+        #expect(bread.matches("이디야 소금빵"))
+        #expect(!bread.matches("12345678"))
+        #expect(!bread.matches("!"))
+        #expect(!bread.matches("Rice"))
+        #expect(recent[1].matches("rice"))
+    }
+
     @Test func scaleAndPartialSummary() {
         let item = food()
         #expect(item.consumedNutrients.energyKcal == 195)
