@@ -1,10 +1,8 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// This screen owns a frozen, privacy-filtered selection. Editing it creates a new preview.
 struct CardioEditionPreview: View {
-    struct Input: Hashable {
-        private let id = UUID()
+    struct Input: Equatable {
         let session: CardioAtlasSession
         let metrics: CardioShareMetrics
         let layout: CardioShareLayout
@@ -18,60 +16,91 @@ struct CardioEditionPreview: View {
             )
         }
 
-        static func == (lhs: Self, rhs: Self) -> Bool { lhs.id == rhs.id }
-        func hash(into hasher: inout Hasher) { hasher.combine(id) }
+        static func == (lhs: Self, rhs: Self) -> Bool {
+            lhs.session.id == rhs.session.id && lhs.session.date == rhs.session.date
+                && lhs.session.activityType == rhs.session.activityType
+                && lhs.session.duration == rhs.session.duration && lhs.session.distanceMeters == rhs.session.distanceMeters
+                && lhs.metrics == rhs.metrics && lhs.layout == rhs.layout && lhs.theme == rhs.theme
+                && lhs.location == rhs.location
+        }
+    }
+
+    private struct Request: Equatable {
+        let input: Input
+        let source: WorkoutLocationPayload
+        let format: HeroShareFormat
+        let appearance: ColorScheme
+        let showsDate: Bool
+        let showsQR: Bool
+        let locale: Locale
+        let retry: Int
+    }
+
+    private struct MapKey: Equatable {
+        let route: [WorkoutRoutePoint]
+        let theme: AppTheme
+        let appearance: ColorScheme
     }
 
     private struct RenderResult {
-        let request: String
+        let request: Request
         let image: UIImage?
         let missingMap: Bool
     }
 
-    let input: Input
+    let session: CardioAtlasSession
+    let metrics: CardioShareMetrics
+    let location: WorkoutLocationPayload
+    @State private var options = CardioEditionOptions()
+    @Environment(\.appTheme) private var appTheme
+
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var format: HeroShareFormat = .feed
     @State private var showsDate = true
     @State private var showsQR = true
-    @State private var theme: AppTheme
-    @State private var appearance: ColorScheme
+    @State private var appearance: ColorScheme = .light
+    @State private var prepared: (source: WorkoutLocationPayload, trimmed: WorkoutLocationPayload)?
+    @State private var cachedMap: (key: MapKey, image: UIImage)?
     @State private var result: RenderResult?
     @State private var retry = 0
     @State private var saving = false
     @State private var exportImage: UIImage?
     @State private var saveFailed = false
 
-    init(input: Input) {
-        self.input = input
-        _theme = State(initialValue: input.theme)
-        _appearance = State(initialValue: input.layout == .record ? .light : .dark)
-    }
-
-    private var request: String {
-        "\(retry)|\(format.rawValue)|\(showsDate)|\(showsQR)|\(theme.rawValue)|\(appearance)|\(locale.identifier)"
-    }
-
-    private var currentResult: RenderResult? {
-        guard let result, result.request == request else { return nil }
-        return result
+    private var request: Request? {
+        guard let prepared, prepared.source == location else { return nil }
+        let trimmed = prepared.trimmed
+        let selection = WorkoutLocationPayload(
+            isIndoor: trimmed.isIndoor, route: options.route ? trimmed.route : [],
+            place: options.place ? trimmed.place : nil
+        )
+        let input = Input(
+            session: session, metrics: options.publishedMetrics(metrics),
+            layout: appearance == .light ? .record : .poster, theme: options.theme, location: selection
+        )
+        return Request(input: input, source: location, format: format, appearance: appearance, showsDate: showsDate,
+                       showsQR: showsQR, locale: locale, retry: retry)
     }
 
     var body: some View {
         let request = request
+        let currentResult = result?.request == request ? result : nil
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.md) {
                 if let currentResult, let image = currentResult.image {
+                    let input = currentResult.request.input
                     SharePosterImage(image: image, title: input.session.activityType.displayName)
                         .accessibilityLabel(input.card(map: nil, showsDate: showsDate).spokenSummary)
                         .accessibilityIdentifier("edition-image")
                     if currentResult.missingMap {
-                        Label(locationStatus(missingMap: true), systemImage: "exclamationmark.triangle")
+                        Label("Map unavailable. The image leaves out the map and route.", systemImage: "exclamationmark.triangle")
                             .font(.subheadline.weight(.semibold))
                         Button("Try again") { retry += 1 }
                             .buttonStyle(.bordered)
                     } else {
-                        Text(locationStatus(missingMap: false))
+                        Text(locationStatus(input.location))
+                            .accessibilityIdentifier("edition-status")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
@@ -93,7 +122,7 @@ struct CardioEditionPreview: View {
                 .pickerStyle(.segmented)
                 .accessibilityIdentifier("edition-format")
                 LabeledContent("Theme") {
-                    Picker("Theme", selection: $theme) {
+                    Picker("Theme", selection: $options.theme) {
                         ForEach(AppTheme.allCases, id: \.self) { choice in
                             Text(choice.displayNameResource).tag(choice)
                         }
@@ -111,6 +140,8 @@ struct CardioEditionPreview: View {
                     .accessibilityIdentifier("edition-date")
                 Toggle("Show app QR code", isOn: $showsQR)
                     .accessibilityIdentifier("edition-qr")
+                CardioEditionFields(metrics: metrics, location: prepared?.trimmed ?? .init(),
+                                    hasRoute: !location.route.isEmpty, options: $options)
                 if let currentResult, let image = currentResult.image {
                     actions(image)
                 }
@@ -119,22 +150,37 @@ struct CardioEditionPreview: View {
             .padding(DS.Spacing.lg)
             .frame(maxWidth: .infinity)
         }
-        .navigationTitle("Image Preview")
+        .navigationTitle("Share workout image")
         .navigationBarTitleDisplayMode(.inline)
-        .tint(theme.accentColor)
+        .tint(options.theme.accentColor)
+        .onChange(of: appTheme, initial: true) { options.theme = appTheme }
+        .onChange(of: location, initial: true) { _, source in
+            prepared = (source, CardioEditionOptions().publishedLocation(source))
+        }
         .task(id: request) {
+            // Never offer the previous image while a new selection is rendering.
             result = nil
-            let map = try? await CardioEditionMap.snapshot(
-                location: input.location, layout: input.layout, theme: theme, scheme: appearance
-            )
-            await Task.yield()
+            guard let request else { return }
+            let input = request.input
+            let key = MapKey(route: input.location.route, theme: input.theme, appearance: request.appearance)
+            let map: UIImage?
+            if key.route.isEmpty {
+                cachedMap = nil
+                map = nil
+            } else if let cachedMap, cachedMap.key == key {
+                map = cachedMap.image
+            } else {
+                map = try? await CardioEditionMap.snapshot(
+                    location: input.location, layout: input.layout, theme: key.theme, scheme: key.appearance
+                )
+                guard !Task.isCancelled, self.request == request else { return }
+                if let map { cachedMap = (key, map) }
+            }
             guard !Task.isCancelled, self.request == request else { return }
-            let missingMap = !input.location.route.isEmpty && map == nil
-            let image = Self.renderPoster(input, map: map, locale: locale,
-                                          format: format, showsDate: showsDate,
-                                          theme: theme, scheme: appearance, showsQR: showsQR)
-            guard !Task.isCancelled, self.request == request else { return }
-            result = RenderResult(request: request, image: image, missingMap: missingMap)
+            let image = Self.renderPoster(input, map: map, locale: request.locale,
+                                          format: request.format, showsDate: request.showsDate,
+                                          theme: key.theme, scheme: key.appearance, showsQR: request.showsQR)
+            result = RenderResult(request: request, image: image, missingMap: !key.route.isEmpty && map == nil)
         }
         .fileExporter(isPresented: $saving, item: exportImage.map { EditionPNG(image: $0) },
                       contentTypes: [.png], defaultFilename: "DUNE") { output in
@@ -146,16 +192,15 @@ struct CardioEditionPreview: View {
         }
     }
 
-    private func locationStatus(missingMap: Bool) -> String {
-        if missingMap {
-            return String(localized: "Map unavailable. The image leaves out the map and route.")
+    private func locationStatus(_ selection: WorkoutLocationPayload) -> String {
+        if options.route, !location.route.isEmpty, selection.route.isEmpty {
+            return String(localized: "Route hidden by endpoint trimming")
         }
-        if !input.location.route.isEmpty {
-            return String(localized: "Location shared · First and last 300 m hidden")
+        if !selection.route.isEmpty {
+            let route = String(localized: "Route · First and last 300 m hidden")
+            return [selection.place?.name, route].compactMap { $0 }.joined(separator: " · ")
         }
-        return input.location.place == nil
-            ? String(localized: "Location excluded")
-            : String(localized: "Only the place name is shown")
+        return selection.place?.name ?? String(localized: "Location excluded")
     }
 
     private func actions(_ image: UIImage) -> some View {
@@ -174,7 +219,7 @@ struct CardioEditionPreview: View {
             .accessibilityIdentifier("edition-save")
             ShareLink(
                 item: EditionPNG(image: image),
-                preview: SharePreview(input.session.activityType.displayName, image: Image(uiImage: image))
+                preview: SharePreview(session.activityType.displayName, image: Image(uiImage: image))
             ) {
                 Label("Share Image", systemImage: "square.and.arrow.up")
                     .frame(maxWidth: .infinity, minHeight: 44)

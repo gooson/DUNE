@@ -5,7 +5,7 @@ enum CardioShareLayout: String, Hashable {
 }
 
 /// Only workout-time measurements are eligible for publication.
-struct CardioShareMetrics: Hashable {
+struct CardioShareMetrics: Equatable {
     var pace: Double?
     var heartRate: Double?
     var weather: String?
@@ -48,7 +48,6 @@ struct CardioShareMetrics: Hashable {
 }
 
 struct CardioEditionOptions {
-    var layout = CardioShareLayout.record
     var theme = AppTheme.desertWarm
     var weather = true
     var pace = true
