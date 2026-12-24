@@ -13,17 +13,31 @@ struct NightSleepInsightsQueryService: Sendable {
         self.source = source
     }
 
+    /// Use the same wake-day ownership as history so a late wake never becomes tomorrow's nap.
+    /// A limited-access night may still contain readable stages for the selected day.
+    func fetchStages(day: Date, calendar: Calendar) async throws -> [SleepStage] {
+        let today = calendar.startOfDay(for: day)
+        if SimulatorAdvancedMockDataModeStore.isEnabled {
+            return try await SleepQueryService(manager: .shared).fetchSleepStages(for: today)
+        }
+        guard let tomorrow = calendar.dateInterval(of: .day, for: today)?.end else { return [] }
+        let days = try await source.history(start: today, end: tomorrow, calendar: calendar)
+        return days.first { calendar.isDate($0.source.day, inSameDayAs: today) }?.stages ?? []
+    }
+
     func fetch(
         day: Date, calendar: Calendar, timeline: NightSleepTimeline?, sleepMinutes: Double?
     ) async -> NightSleepInsights {
         let today = calendar.startOfDay(for: day)
-        let first = calendar.date(byAdding: .day, value: 1 - NightSleepInsights.Trend.dayCount, to: today) ?? today
+        let first = calendar.startOfDay(for: calendar.date(
+            byAdding: .day, value: 1 - NightSleepInsights.Trend.dayCount, to: today
+        ) ?? today)
         // Stop at midnight so yesterday's extended late-wake window is complete.
         // Never substitute a second HealthKit reading for the night already displayed.
         let history = (try? await source.history(start: first, end: today, calendar: calendar)) ?? []
         var nights: [Date: NightSleepTimeline] = [:]
         for entry in history where entry.isComplete {
-            let date = entry.source.day
+            let date = calendar.startOfDay(for: entry.source.day)
             guard !Task.isCancelled, date >= first, date < today,
                   let night = NightSleepTimeline.primary(stages: entry.stages),
                   night.end <= (timeline?.start ?? today),
@@ -66,7 +80,7 @@ struct NightSleepInsightsQueryService: Sendable {
             var total = 0.0
             while index < samples.count {
                 let sample = samples[index]
-                // HR buckets are timestamped at their start. Other samples use endDate,
+                // Heart rate uses raw startDate. Other samples use endDate,
                 // including wrist temperature records ending exactly at final wake.
                 if sample.date > night.end || (kind == .heartRate && sample.date == night.end) { break }
                 index += 1
@@ -91,21 +105,10 @@ struct NightSleepInsightsQueryService: Sendable {
         }
 
         func samples(for kind: Vital.Kind, start: Date, end: Date) async throws -> [VitalSample] {
-            let vitals = VitalsQueryService(manager: .shared)
-            switch kind {
-            case .heartRate:
-                return try await HeartRateQueryService(manager: .shared).fetchHeartRateHistory(
-                    start: start, end: end, interval: DateComponents(minute: 5)
-                )
-            case .respiratoryRate:
-                return try await vitals.fetchRespiratoryRateCollection(start: start, end: end)
-            case .wristTemperature:
-                return try await vitals.fetchWristTemperatureCollection(start: start, end: end)
-            case .oxygenSaturation:
-                return try await vitals.fetchSpO2Collection(start: start, end: end)
-            case .sleepDuration:
-                return []
+            if kind == .heartRate {
+                return try await HeartRateQueryService(manager: .shared).fetchRawHeartRateSamples(start: start, end: end)
             }
+            return try await VitalsQueryService(manager: .shared).fetchSleepSamples(for: kind, start: start, end: end)
         }
     }
 }

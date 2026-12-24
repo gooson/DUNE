@@ -473,7 +473,7 @@ struct SleepQueryService: SleepQuerying, Sendable {
                 guard stageStart < stageEnd else { return nil }
                 return TaggedSleepStage(sample: tagged.sample, stage: SleepStage(
                     stage: tagged.stage.stage, duration: stageEnd.timeIntervalSince(stageStart),
-                    startDate: stageStart, endDate: stageEnd
+                    startDate: stageStart, endDate: stageEnd, sourceName: tagged.stage.sourceName
                 ))
             }
             // An afternoon-only session belongs to the next noon-anchored day.
@@ -555,8 +555,10 @@ struct SleepQueryService: SleepQuerying, Sendable {
         var day = calendar.startOfDay(for: start)
         while day < end {
             days.append(day)
-            guard let next = calendar.date(byAdding: .day, value: 1, to: day), next > day else { break }
-            day = next
+            guard let next = calendar.date(byAdding: .day, value: 1, to: day) else { break }
+            let nextDay = calendar.startOfDay(for: next)
+            guard nextDay > day else { break }
+            day = nextDay
         }
         return days
     }

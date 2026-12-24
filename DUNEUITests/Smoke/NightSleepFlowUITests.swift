@@ -5,13 +5,15 @@
 @MainActor
 class NightSleepFixtureUITestBaseCase: SeededUITestBaseCase {
     nonisolated var nightSleepScenario: String { "full" }
+    nonisolated var nightSleepLanguage: String { "en" }
+    nonisolated var nightSleepLocale: String { "en_US" }
 
     override var initialTabSelectionArgument: String? { "wellness" }
 
     override var additionalLaunchArguments: [String] {
         [
             "--uitest-night-sleep-scenario", nightSleepScenario,
-            "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+            "-AppleLanguages", "(\(nightSleepLanguage))", "-AppleLocale", nightSleepLocale,
             "-morningBriefingDisabled", "YES"
         ]
     }
@@ -116,8 +118,10 @@ final class NightSleepFullFlowUITests: NightSleepFixtureUITestBaseCase {
     func testSleepTrendSelectsCurrentGapAndRecordedNight() {
         openLastNight()
         XCTAssertTrue(nightElement("night-sleep-trend-card").waitForExistence(timeout: 5))
-        let summary = revealNightElement("night-sleep-trend-summary")
-        assertNightReading(summary, contains: "Previous 23 Days", "Last 5 Days")
+        let previous = revealNightElement("night-sleep-trend-period-previous")
+        assertNightReading(previous, contains: "Previous 23 Days", "20 nights recorded")
+        let recent = revealNightElement("night-sleep-trend-period-recent")
+        assertNightReading(recent, contains: "Last 5 Days", "5 nights recorded")
 
         assertNightReading(revealNightElement("night-sleep-trend-reading"), contains: "Dec 13", "6h 42min")
         selectTrendDay(10)
@@ -150,7 +154,9 @@ final class NightSleepFullFlowUITests: NightSleepFixtureUITestBaseCase {
         captureNightScreen(named: "H17-night-sleep-stage-totals")
         awakening.auditTap()
 
-        let selected = revealNightElement("night-sleep-selected-record")
+        let selected = nightElement("night-sleep-selected-record")
+        XCTAssertTrue(selected.wait(for: \.isHittable, toEqual: true, timeout: 5),
+                      "Selecting the longest awakening should bring its readout into view")
         assertNightReading(selected, contains: "Awake", "12 min", "Apple Watch")
         revealNightElement("night-sleep-stage-totals-toggle").auditTap()
         XCTAssertFalse(totals.exists)
@@ -304,8 +310,12 @@ final class NightSleepScarceUITests: NightSleepFixtureUITestBaseCase {
         assertNightReading(status, contains: "No measurements for this night")
         captureNightScreen(named: "H17-night-sleep-scarce-vitals")
 
-        let summary = revealNightElement("night-sleep-trend-summary")
-        assertNightReading(summary, contains: "No comparison yet")
+        let comparison = revealNightElement("night-sleep-trend-comparison")
+        assertNightReading(comparison, contains: "No comparison yet")
+        let previous = revealNightElement("night-sleep-trend-period-previous")
+        assertNightReading(previous, contains: "Previous 23 Days", "Not enough records")
+        let recent = revealNightElement("night-sleep-trend-period-recent")
+        assertNightReading(recent, contains: "Last 5 Days", "7h 40min")
         assertNightReading(revealNightElement("night-sleep-trend-reading"), contains: "Dec 13", "No record")
         selectTrendDay(26)
         assertNightReading(revealNightElement("night-sleep-trend-reading"), contains: "Dec 12", "7h 40min")
@@ -328,6 +338,98 @@ final class NightSleepElevatedVitalsUITests: NightSleepFixtureUITestBaseCase {
         let reading = revealNightElement("night-sleep-vital-reading")
         assertNightReading(reading, contains: "67 bpm", "usual range", "49 bpm", "61 bpm")
         captureNightScreen(named: "H17-night-sleep-vitals-elevated")
+    }
+}
+
+@MainActor
+final class NightSleepCalibratingVitalsUITests: NightSleepFixtureUITestBaseCase {
+    nonisolated override var nightSleepScenario: String { "calibrating" }
+
+    func testMeasuredVitalsRemainReadableWhileUsualRangesAreLearning() {
+        openLastNight()
+        let status = revealNightElement("night-sleep-vitals-status")
+        assertNightReading(status, contains: "Learning your usual ranges")
+
+        for (identifier, value) in [
+            ("night-sleep-vital-heart-rate", "54 bpm"),
+            ("night-sleep-vital-oxygen-saturation", "97%"),
+            ("night-sleep-vital-sleep-duration", "6h 42min")
+        ] {
+            revealNightElement(identifier).auditTap()
+            let reading = revealNightElement("night-sleep-vital-reading")
+            assertNightReading(reading, contains: value, "More nights are needed to calculate your usual range")
+            if identifier == "night-sleep-vital-heart-rate" {
+                captureNightScreen(named: "H17-night-sleep-vitals-calibrating")
+            }
+        }
+
+        for (identifier, title) in [
+            ("night-sleep-vital-respiratory-rate", "Respiratory Rate"),
+            ("night-sleep-vital-wrist-temperature", "Wrist Temperature")
+        ] {
+            revealNightElement(identifier).auditTap()
+            let reading = revealNightElement("night-sleep-vital-reading")
+            assertNightReading(reading, contains: title, "No measurement for this night")
+        }
+
+        let comparison = revealNightElement("night-sleep-trend-comparison")
+        assertNightReading(comparison, contains: "No comparison yet")
+        assertNightReading(revealNightElement("night-sleep-trend-reading"), contains: "Dec 13", "6h 42min")
+    }
+}
+
+@MainActor
+final class NightSleepAccessibilityUITests: NightSleepFixtureUITestBaseCase {
+    override var additionalLaunchArguments: [String] {
+        super.additionalLaunchArguments + [
+            "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"
+        ]
+    }
+
+    func testMaximumDynamicTypeKeepsVitalReadoutAndTrendPeriodsVisible() throws {
+        try XCTSkipIf(app.isIPadLayout, "This test verifies the compact-width layout")
+        openLastNight()
+
+        let heartRate = revealNightElement("night-sleep-vital-heart-rate")
+        let scrollWidth = app.scrollViews["night-sleep-screen"].firstMatch.frame.width
+        XCTAssertGreaterThan(heartRate.frame.width, scrollWidth / 2,
+                             "Vital controls should occupy a row at maximum Dynamic Type")
+        revealNightElement("night-sleep-vital-sleep-duration").auditTap()
+        let reading = revealNightElement("night-sleep-vital-reading")
+        assertNightReading(reading, contains: "Sleep Duration", "6h 42min", "usual range")
+        captureNightScreen(named: "H17-night-sleep-vitals-max-ax")
+
+        let previous = revealNightElement("night-sleep-trend-period-previous")
+        assertNightReading(previous, contains: "Previous 23 Days", "6h 35min", "20 nights recorded")
+        captureNightScreen(named: "H17-night-sleep-trend-previous-max-ax")
+
+        let recent = revealNightElement("night-sleep-trend-period-recent")
+        assertNightReading(recent, contains: "Last 5 Days", "7h 5min", "5 nights recorded")
+        captureNightScreen(named: "H17-night-sleep-trend-recent-max-ax")
+    }
+}
+
+@MainActor
+final class NightSleepKoreanUITests: NightSleepFixtureUITestBaseCase {
+    nonisolated override var nightSleepLanguage: String { "ko" }
+    nonisolated override var nightSleepLocale: String { "ko_KR" }
+
+    override var additionalLaunchArguments: [String] {
+        super.additionalLaunchArguments + ["--ui-test-style", "dark"]
+    }
+
+    func testOvernightInsightsInKoreanDarkMode() {
+        openLastNight()
+        assertNightReading(revealNightElement("night-sleep-vitals-status"), contains: "측정한 3개 모두 평소 범위")
+        XCTAssertTrue(nightElement("night-sleep-vitals-card").staticTexts["수면 중 활력 징후"].exists)
+        revealNightElement("night-sleep-vital-respiratory-rate").auditTap()
+        assertNightReading(revealNightElement("night-sleep-vital-reading"), contains: "호흡수", "측정 기록이 없어요")
+        captureNightScreen(named: "H17-night-sleep-vitals-ko-dark")
+
+        assertNightReading(revealNightElement("night-sleep-trend-period-previous"), contains: "이전 23일 평균")
+        assertNightReading(revealNightElement("night-sleep-trend-period-recent"), contains: "최근 5일 평균")
+        assertNightReading(revealNightElement("night-sleep-trend-reading"), contains: "6시간 42분")
+        captureNightScreen(named: "H17-night-sleep-trend-ko-dark")
     }
 }
 

@@ -42,7 +42,6 @@ struct NightSleepNavigationRow: View {
 }
 
 struct NightSleepDetailView: View {
-    let recentSleep: [SleepDailySample]
     var onDataViewed: () -> Void = {}
 
     private enum LoadState {
@@ -62,6 +61,8 @@ struct NightSleepDetailView: View {
     @State private var selected: NightSleepTimeline.Segment.ID?
     @State private var insights: NightSleepInsights?
     @State private var showStageDetails = false
+    @State private var segmentJumpRevision = 0
+    @AccessibilityFocusState private var isSelectedSegmentFocused: Bool
 
     private struct LoadIdentity: Equatable {
         let day: Date
@@ -73,11 +74,13 @@ struct NightSleepDetailView: View {
     var body: some View {
         ScrollViewReader { proxy in
             ScrollView {
-                content {
-                    proxy.scrollTo("night-sleep-stages", anchor: .top)
-                }
+                content
             }
             .accessibilityIdentifier("night-sleep-screen")
+            .onChange(of: segmentJumpRevision) { _, _ in
+                proxy.scrollTo("night-sleep-segment-readout", anchor: .center)
+                isSelectedSegmentFocused = true
+            }
         }
         .background {
             DetailWaveBackground()
@@ -102,14 +105,13 @@ struct NightSleepDetailView: View {
         }
     }
 
-    private func content(scrollToStages: @escaping () -> Void) -> some View {
+    private var content: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.lg) {
             switch state {
             case .loading:
                 ProgressView().frame(maxWidth: .infinity, minHeight: 160)
             case .timeline(let timeline):
                 timelineCard(timeline)
-                    .id("night-sleep-stages")
                     .onAppear(perform: onDataViewed)
             case .totalOnly(let duration):
                 StandardCard {
@@ -154,7 +156,7 @@ struct NightSleepDetailView: View {
             }
 
             if case .timeline(let timeline) = state {
-                stageDetails(timeline, scrollToStages: scrollToStages)
+                stageDetails(timeline)
             }
 
             StandardCard {
@@ -187,14 +189,16 @@ struct NightSleepDetailView: View {
             showStageDetails = false
         }
         do {
+            let queryService = NightSleepInsightsQueryService()
             let stages: [SleepStage]
             if let fixture = NightSleepFlowFixture.scenario {
                 stages = NightSleepFlowFixture.stages(scenario: fixture, day: loadingDay, calendar: calendar)
             } else {
-                stages = try await SleepQueryService(manager: .shared).fetchSleepStages(for: loadingDay)
+                stages = try await queryService.fetchStages(day: loadingDay, calendar: calendar)
             }
             try Task.checkCancellation()
             guard request == loadIdentity else { return }
+            insights = nil
             let timeline = NightSleepTimeline.primary(stages: stages)
             let sleepMinutes: Double?
             if let timeline {
@@ -207,12 +211,6 @@ struct NightSleepDetailView: View {
                     }
                     state = .timeline(timeline)
                 }
-            } else if NightSleepFlowFixture.scenario == nil,
-                      let total = recentSleep.first(where: {
-                          calendar.isDate($0.date, inSameDayAs: loadingDay) && $0.minutes.isFinite && $0.minutes > 0
-                      }) {
-                sleepMinutes = total.minutes
-                state = .totalOnly(total.minutes * 60)
             } else {
                 sleepMinutes = nil
                 state = .empty
@@ -222,8 +220,8 @@ struct NightSleepDetailView: View {
                 result = NightSleepFlowFixture.insights(scenario: scenario, day: loadingDay, calendar: calendar,
                                                         sleepMinutes: sleepMinutes)
             } else {
-                result = await NightSleepInsightsQueryService().fetch(day: loadingDay, calendar: calendar,
-                                                                      timeline: timeline, sleepMinutes: sleepMinutes)
+                result = await queryService.fetch(day: loadingDay, calendar: calendar,
+                                                  timeline: timeline, sleepMinutes: sleepMinutes)
             }
             try Task.checkCancellation()
             guard request == loadIdentity else { return }
@@ -259,14 +257,18 @@ struct NightSleepDetailView: View {
                     .accessibilityAddTraits(.isHeader)
                 NightSleepHypnogram(timeline: timeline, selected: $selected)
                 segmentMenu(timeline)
-                if let segment = timeline.segments.first(where: { $0.id == selected }) {
-                    segmentDetail(segment)
+                VStack {
+                    if let segment = timeline.segments.first(where: { $0.id == selected }) {
+                        segmentDetail(segment)
+                            .accessibilityFocused($isSelectedSegmentFocused)
+                    }
                 }
+                .id("night-sleep-segment-readout")
             }
         }
     }
 
-    private func stageDetails(_ timeline: NightSleepTimeline, scrollToStages: @escaping () -> Void) -> some View {
+    private func stageDetails(_ timeline: NightSleepTimeline) -> some View {
         StandardCard {
             VStack(alignment: .leading, spacing: DS.Spacing.md) {
                 Button {
@@ -289,7 +291,7 @@ struct NightSleepDetailView: View {
                 if showStageDetails {
                     VStack(alignment: .leading, spacing: DS.Spacing.md) {
                         stageTotals(timeline)
-                        awakeningSummary(timeline, scrollToStages: scrollToStages)
+                        awakeningSummary(timeline)
                         Text("Recorded sleep includes unclassified sleep. Awake time and recording gaps are separate.")
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -394,7 +396,7 @@ struct NightSleepDetailView: View {
     }
 
     @ViewBuilder
-    private func awakeningSummary(_ timeline: NightSleepTimeline, scrollToStages: @escaping () -> Void) -> some View {
+    private func awakeningSummary(_ timeline: NightSleepTimeline) -> some View {
         let awakenings = timeline.segments.filter { $0.stage == .awake && $0.duration >= 300 }
         if let longest = awakenings.max(by: { $0.duration < $1.duration }) {
             Divider()
@@ -404,7 +406,7 @@ struct NightSleepDetailView: View {
                 .font(.subheadline)
             Button {
                 selected = longest.id
-                scrollToStages()
+                segmentJumpRevision += 1
             } label: {
                 LabeledContent("Longest Awakening", value: formattedDuration(longest.duration))
                     .frame(minHeight: 44)

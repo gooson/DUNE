@@ -2,7 +2,7 @@ import Foundation
 
 enum NightSleepFlowFixture {
     enum Scenario: String {
-        case full, aggregate, scarce, blocked, elevated
+        case full, aggregate, scarce, blocked, elevated, calibrating
     }
 
     @MainActor static var pendingReminder: Date?
@@ -63,6 +63,7 @@ enum NightSleepFlowFixture {
 
     static func insights(scenario: Scenario, day: Date, calendar: Calendar, sleepMinutes: Double?) -> NightSleepInsights {
         typealias Vital = NightSleepInsights.Vital
+        let isCalibrating = scenario == .calibrating
         let history: [Double?] = [
             384, 374, 395, 405, 380, nil, 366, 415, 392, 398, nil, 348, 360, 373,
             430, 423, 381, nil, 415, 384, 409, 420, 445, 460, 410, 395, 460
@@ -70,7 +71,7 @@ enum NightSleepFlowFixture {
         var minutesByDay: [Date: Double] = [:]
         for (index, minutes) in history.enumerated() {
             let offset = index - history.count
-            let recorded = scenario == .scarce ? (offset == -1 ? 460 : nil) : minutes
+            let recorded = scenario == .scarce || isCalibrating ? (offset == -1 ? 460 : nil) : minutes
             if let recorded, let date = calendar.date(byAdding: .day, value: offset, to: day) {
                 minutesByDay[calendar.startOfDay(for: date)] = recorded
             }
@@ -80,11 +81,11 @@ enum NightSleepFlowFixture {
         let elevated = scenario == .elevated
         let hasVitals = scenario != .scarce && scenario != .aggregate
         let vitals: [Vital] = [
-            .init(kind: .heartRate, value: hasVitals ? (elevated ? 67 : 54) : nil, range: 49...61),
+            .init(kind: .heartRate, value: hasVitals ? (elevated ? 67 : 54) : nil, range: isCalibrating ? nil : 49...61),
             .init(kind: .respiratoryRate, value: elevated ? 15.1 : nil, range: 13.5...16.5),
             .init(kind: .wristTemperature, value: elevated ? 0.2 : nil, range: -0.3...0.4),
-            .init(kind: .oxygenSaturation, value: hasVitals ? 97 : nil, range: 95...98),
-            .init(kind: .sleepDuration, value: sleepMinutes, range: 320...450)
+            .init(kind: .oxygenSaturation, value: hasVitals ? 97 : nil, range: isCalibrating ? nil : 95...98),
+            .init(kind: .sleepDuration, value: sleepMinutes, range: isCalibrating ? nil : 320...450)
         ]
         return NightSleepInsights(vitals: vitals, trend: .init(day: day, calendar: calendar, minutesByDay: minutesByDay))
     }

@@ -39,10 +39,13 @@ struct NightSleepTrendCard: View {
                 VStack(alignment: .leading, spacing: DS.Spacing.md) {
                     Text(comparison)
                         .font(.title3.weight(.semibold))
+                        .accessibilityIdentifier("night-sleep-trend-comparison")
                     ViewThatFits(in: .horizontal) {
                         HStack(alignment: .top, spacing: DS.Spacing.lg) {
-                            previous
-                            recent
+                            previous.fixedSize(horizontal: true, vertical: false)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            recent.fixedSize(horizontal: true, vertical: false)
+                                .frame(maxWidth: .infinity, alignment: .leading)
                         }
                         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                             previous
@@ -50,7 +53,7 @@ struct NightSleepTrendCard: View {
                         }
                     }
                 }
-                .accessibilityElement(children: .combine)
+                .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("night-sleep-trend-summary")
 
                 if !trend.days.isEmpty {
@@ -88,10 +91,12 @@ struct NightSleepTrendCard: View {
 
     private var previous: some View {
         period(trend.previous, title: "Previous 23 Days", tint: .secondary)
+            .accessibilityIdentifier("night-sleep-trend-period-previous")
     }
 
     private var recent: some View {
         period(trend.recent, title: "Last 5 Days", tint: DS.Color.sleep)
+            .accessibilityIdentifier("night-sleep-trend-period-recent")
     }
 
     private func period(_ summary: Trend.Summary, title: LocalizedStringKey, tint: Color) -> some View {
@@ -110,8 +115,7 @@ struct NightSleepTrendCard: View {
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         }
-        .fixedSize(horizontal: true, vertical: false)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
     }
 
     private var comparison: String {

@@ -84,10 +84,41 @@ struct NightSleepInsightsTests {
         #expect(measured.status == .high)
     }
 
+    @Test("A skipped midnight preserves the selected partial night and normalized history keys")
+    func skippedMidnight() async throws {
+        var local = calendar
+        local.timeZone = try #require(TimeZone(identifier: "America/Santiago"))
+        let midday = try #require(local.date(from: DateComponents(year: 2026, month: 9, day: 6, hour: 12)))
+        let day = local.startOfDay(for: midday)
+        #expect(local.component(.hour, from: day) == 1)
+        let previous = try #require(local.date(byAdding: .day, value: -1, to: day))
+        let prior = stage(previous, from: 0, to: 7)
+        let current = stage(day, from: 0, to: 6)
+        func entry(_ date: Date, stage: SleepStage, complete: Bool) -> SleepQueryService.SourceStageDay {
+            let source = VitalSourceDay(day: date, value: stage.duration / 60, measuredAt: stage.endDate,
+                                        adopted: [], overlaps: [])
+            return .init(source: source, stages: [stage], isComplete: complete)
+        }
+        let source = MockSource(days: [entry(previous, stage: prior, complete: true),
+                                       entry(day, stage: current, complete: false)], samples: [:])
+        let service = NightSleepInsightsQueryService(source: source)
+        let stages = try await service.fetchStages(day: midday, calendar: local)
+        #expect(stages.map(\.startDate) == [day])
+        let interval = try #require(await source.lastInterval)
+        #expect(interval.start == day)
+        #expect(interval.duration == 23 * 3_600)
+
+        let result = await service.fetch(day: midday, calendar: local, timeline: NightSleepTimeline.primary(stages: stages),
+                                         sleepMinutes: nil)
+        #expect(result.trend.days.suffix(2).map(\.minutes) == [420, 360])
+        #expect(await source.lastInterval?.start == result.trend.days.first?.date)
+    }
+
     @Test("One failed metric, a partial day, daytime samples and an isolated nap do not distort other nights")
     func bulkReads() async throws {
         let day = calendar.startOfDay(for: Date(timeIntervalSinceReferenceDate: 800_000_000))
-        let today = try #require(NightSleepTimeline.primary(stages: [stage(day, from: 1, to: 9)]))
+        let shifted = day.addingTimeInterval(120)
+        let today = try #require(NightSleepTimeline.primary(stages: [stage(shifted, from: 1, to: 9)]))
         var history: [SleepQueryService.SourceStageDay] = []
         var heart: [VitalSample] = []
         var temperatures: [VitalSample] = []
@@ -102,10 +133,14 @@ struct NightSleepInsightsTests {
             heart.append(VitalSample(value: 80, date: sleep.endDate.addingTimeInterval(-60)))
             temperatures.append(VitalSample(value: 35, date: sleep.endDate))
         }
-        heart.append(VitalSample(value: 57, date: today.start))
+        // Only 55 and 59 fall within the exact interval, which cuts across both five-minute buckets.
+        heart.append(VitalSample(value: 180, date: today.start.addingTimeInterval(-1)))
+        heart.append(VitalSample(value: 55, date: today.start))
         heart.append(VitalSample(value: .nan, date: today.start))
         heart.append(VitalSample(value: 301, date: today.start))
+        heart.append(VitalSample(value: 59, date: today.end.addingTimeInterval(-1)))
         heart.append(VitalSample(value: 120, date: today.end))
+        heart.append(VitalSample(value: 130, date: today.end.addingTimeInterval(1)))
         temperatures.append(VitalSample(value: 35.5, date: today.end))
         let source = MockSource(days: history, samples: [
             .heartRate: heart, .wristTemperature: temperatures,
@@ -167,6 +202,7 @@ struct NightSleepInsightsTests {
         let samplesByKind: [Vital.Kind: [VitalSample]]
         var queries: [Vital.Kind] = []
         var historyCalls = 0
+        var lastInterval: DateInterval?
 
         init(days: [SleepQueryService.SourceStageDay]?, samples: [Vital.Kind: [VitalSample]]) {
             self.days = days
@@ -175,6 +211,7 @@ struct NightSleepInsightsTests {
 
         func history(start: Date, end: Date, calendar: Calendar) async throws -> [SleepQueryService.SourceStageDay] {
             historyCalls += 1
+            lastInterval = DateInterval(start: start, end: end)
             guard let days else { throw Failure.unavailable }
             return days
         }

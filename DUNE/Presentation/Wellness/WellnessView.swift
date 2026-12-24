@@ -472,7 +472,7 @@ struct WellnessView: View {
         .navigationDestination(for: NightSleepDestination.self) { destination in
             switch destination {
             case .detail:
-                NightSleepDetailView(recentSleep: recentSleepForNightPlan, onDataViewed: onLastNightViewed)
+                NightSleepDetailView(onDataViewed: onLastNightViewed)
                     .onDisappear(perform: onLastNightClosed)
             case .plan: NightlyBedtimePlanView(recentSleep: recentSleepForNightPlan)
             }
