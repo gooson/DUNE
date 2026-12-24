@@ -40,8 +40,10 @@ struct MealEditorSheet: View {
     }
 
     init(record: MealRecord, store: MealStore) {
-        original = record
-        _record = State(initialValue: record)
+        var draft = record
+        draft.items = record.groupedItems
+        original = draft
+        _record = State(initialValue: draft)
         self.store = store
     }
 
@@ -60,15 +62,16 @@ struct MealEditorSheet: View {
                 }
                 Section("Foods") {
                     ForEach(record.items) { item in
+                        VStack(spacing: DS.Spacing.xs) {
                         Button {
                             editItem(item)
                         } label: {
                             HStack {
                                 VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                                    Text(verbatim: item.name)
+                                    Text(verbatim: MealDisplay.name(item.name))
                                         .font(.body.weight(.medium))
-                                    if let quantity = item.quantity {
-                                        Text(verbatim: "\(MealDisplay.value(quantity)) \(item.unit.symbol)")
+                                    if item.quantity != nil {
+                                        Text(verbatim: MealDisplay.amount(item))
                                             .font(.caption).foregroundStyle(.secondary)
                                     } else {
                                         Text("Amount unknown").font(.caption).foregroundStyle(.secondary)
@@ -87,6 +90,21 @@ struct MealEditorSheet: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("meal-editor-item")
+                        if !isImported, let count = item.pieceCount, let weight = item.gramsPerPiece {
+                            HStack {
+                                Button { editItem(item) } label: {
+                                    Text("One piece · \(MealDisplay.value(weight)) g")
+                                        .frame(minHeight: 44)
+                                }
+                                .accessibilityIdentifier("meal-editor-piece-weight")
+                                Spacer()
+                                PieceControls(count: count, canIncrease: item.withPieces(count + 1, grams: weight) != nil) { next in
+                                    if let updated = item.withPieces(next, grams: weight) { upsert(updated) }
+                                }
+                            }
+                            .buttonStyle(.borderless)
+                        }
+                        }
                         .swipeActions {
                             Button("Remove", role: .destructive) { remove(item.id) }
                         }
@@ -175,6 +193,7 @@ struct MealEditorSheet: View {
                     var item = item
                     item.id = replacement.id
                     if replacement.unit == item.unit { item.quantity = replacement.quantity }
+                    item.gramsPerPiece = nil
                     item.isEstimated = true
                     pendingItem = item
                 } else {
@@ -211,7 +230,10 @@ struct MealEditorSheet: View {
 
     private func upsert(_ item: MealItem) {
         if let index = record.items.firstIndex(where: { $0.id == item.id }) { record.items[index] = item }
-        else { record.items.append(item) }
+        else if let index = record.items.firstIndex(where: { $0.addingPieces(from: item) != nil }),
+                let combined = record.items[index].addingPieces(from: item) {
+            record.items[index] = combined
+        } else { record.items.append(item) }
     }
 
     private func remove(_ id: UUID) {
@@ -288,6 +310,34 @@ extension MealCaptureMode: Identifiable, Hashable {
     var id: Self { self }
 }
 
+private struct PieceControls: View {
+    let count: Double
+    let canIncrease: Bool
+    let change: (Double) -> Void
+
+    var body: some View {
+        HStack(spacing: DS.Spacing.xs) {
+            Button { change(max(0.5, count - 1)) } label: {
+                Image(systemName: "minus").frame(width: 44, height: 44).contentShape(Rectangle())
+            }
+            .disabled(count <= 0.5)
+            .accessibilityLabel("Decrease pieces")
+            .accessibilityIdentifier("meal-piece-minus")
+            Text("\(MealDisplay.value(count)) pcs")
+                .monospacedDigit()
+                .accessibilityIdentifier("meal-piece-count")
+            Button { change(count + 1) } label: {
+                Image(systemName: "plus").frame(width: 44, height: 44).contentShape(Rectangle())
+            }
+            .disabled(!canIncrease)
+            .accessibilityLabel("Increase pieces")
+            .accessibilityIdentifier("meal-piece-plus")
+        }
+        .buttonStyle(.borderless)
+        .background(.thinMaterial, in: Capsule())
+    }
+}
+
 struct MealItemEditorSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State var item: MealItem
@@ -302,6 +352,22 @@ struct MealItemEditorSheet: View {
     @State private var error = false
     @State private var showReviewPhoto = false
     @State private var showRecognizedText = false
+    @State private var pieceWeight: Double?
+    @State private var pieces: Double?
+
+    private var usesPieces: Bool { pieceWeight != nil || pieces != nil }
+    private var portion: MealItem? {
+        guard usesPieces else { return item }
+        guard let pieces, let pieceWeight else { return nil }
+        return item.withPieces(pieces, grams: pieceWeight)
+    }
+
+    private func useWeight() {
+        if let portion { item.quantity = portion.quantity }
+        item.gramsPerPiece = nil
+        pieceWeight = nil
+        pieces = nil
+    }
 
     var body: some View {
         NavigationStack {
@@ -319,9 +385,10 @@ struct MealItemEditorSheet: View {
                     }
                     .accessibilityIdentifier("meal-item-catalog")
                     Button(isFavorite ? "Remove favorite" : "Add favorite", systemImage: isFavorite ? "star.fill" : "star") {
-                        do { try store.toggleFavorite(item); isFavorite.toggle() } catch { self.error = true }
+                        guard let portion else { return }
+                        do { try store.toggleFavorite(portion); isFavorite.toggle() } catch { self.error = true }
                     }
-                    .disabled(!item.isValid)
+                    .disabled(portion?.isValid != true)
                     .accessibilityIdentifier("meal-item-favorite")
                     }
                     Text(verbatim: item.source)
@@ -345,6 +412,38 @@ struct MealItemEditorSheet: View {
                     if item.hasAbsoluteNutrients == true {
                         Text("Amount unknown").foregroundStyle(.secondary)
                     } else {
+                    if usesPieces {
+                        TextField("Weight per piece (g)", value: $pieceWeight, format: .number)
+                            .keyboardType(.decimalPad)
+                            .focused($textFocused, equals: "pieceWeight")
+                            .accessibilityIdentifier("meal-item-piece-weight")
+                        TextField("Pieces", value: $pieces, format: .number)
+                            .keyboardType(.decimalPad)
+                            .focused($textFocused, equals: "pieces")
+                            .accessibilityIdentifier("meal-item-pieces")
+                        if let portion, let count = portion.pieceCount, let weight = portion.gramsPerPiece {
+                            PieceControls(count: count, canIncrease: portion.withPieces(count + 1, grams: weight) != nil) {
+                                pieces = $0
+                            }
+                            LabeledContent("Amount", value: MealDisplay.amount(portion))
+                            LabeledContent("Energy", value: MealDisplay.energy(portion.consumedNutrients.energyKcal))
+                        } else {
+                            Text("Enter a positive weight and a count in half pieces.").foregroundStyle(.secondary)
+                        }
+                        Button("Enter weight") { useWeight() }
+                            .accessibilityIdentifier("meal-item-use-weight")
+                    } else {
+                    if item.supportsPieces {
+                        let weight = item.packageAmount ?? item.servingAmount ?? item.quantity
+                        Button {
+                            pieceWeight = weight
+                            pieces = 1
+                        } label: {
+                            if let weight { Text("One piece · \(MealDisplay.value(weight)) g") }
+                            else { Text("Enter pieces") }
+                        }
+                        .accessibilityIdentifier("meal-item-use-pieces")
+                    }
                     TextField("Amount", value: $item.quantity, format: .number)
                         .keyboardType(.decimalPad)
                         .focused($textFocused, equals: "amount")
@@ -375,6 +474,7 @@ struct MealItemEditorSheet: View {
                         set: { unknown in item.quantity = unknown ? nil : item.servingAmount ?? item.packageAmount ?? item.basisAmount }
                     ))
                     .accessibilityIdentifier("meal-item-unknown")
+                    }
                     if item.isEstimated {
                         Text("Confirm the food and amount before saving.").font(.caption).foregroundStyle(.secondary)
                     }
@@ -429,16 +529,21 @@ struct MealItemEditorSheet: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Confirm") {
-                        item.name = item.name.trimmingCharacters(in: .whitespacesAndNewlines)
-                        item.isEstimated = false
-                        onSave(item)
+                        guard var confirmed = portion else { return }
+                        confirmed.name = confirmed.name.trimmingCharacters(in: .whitespacesAndNewlines)
+                        confirmed.isEstimated = false
+                        onSave(confirmed)
                         dismiss()
                     }
-                    .disabled(!item.isValid)
+                    .disabled(portion?.isValid != true)
                     .accessibilityIdentifier("meal-item-confirm")
                 }
             }
-            .onAppear { isFavorite = (try? store.favorites().contains { $0.favoriteKey == item.favoriteKey }) ?? false }
+            .onAppear {
+                isFavorite = (try? store.favorites().contains { $0.favoriteKey == item.favoriteKey }) ?? false
+                pieceWeight = item.gramsPerPiece
+                pieces = item.pieceCount
+            }
             .sheet(isPresented: $showReviewPhoto) {
                 if let captureContext, let image = UIImage(data: captureContext.previewData) {
                     NavigationStack {
