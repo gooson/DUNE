@@ -224,6 +224,14 @@ final class MealNutritionUITests: UITestBaseCase {
                                          "meal-search-result", "소금빵", "이디야")).firstMatch
     }
 
+    private func portionControl(_ identifier: String) -> XCUIElement {
+        // The presenting meal has its own stepper behind the active portion sheet.
+        let form = activeForm(containing: "meal-item-piece-weight")
+        let control = form?.buttons[identifier].firstMatch ?? app.buttons[identifier].firstMatch
+        XCTAssertTrue(control.waitForExistence(timeout: 5))
+        return control
+    }
+
     private func addSaltBreadPiece() {
         addMeal()
         searchSaltBread()
@@ -295,9 +303,11 @@ final class MealNutritionUITests: UITestBaseCase {
         tap("meal-editor-piece-weight")
         enter("meal-item-piece-weight", "80")
         XCTAssertTrue(waitForLabel(element("meal-item-piece-energy"), containing: "254.4 kcal"))
-        tap("meal-piece-minus")
+        let decrease = portionControl("meal-piece-minus")
+        XCTAssertTrue(decrease.isHittable)
+        decrease.tap()
         XCTAssertEqual(reveal("meal-item-pieces").value as? String, "0.5")
-        XCTAssertFalse(element("meal-piece-minus").isEnabled)
+        XCTAssertFalse(decrease.isEnabled)
         XCTAssertTrue(waitForLabel(element("meal-item-piece-energy"), containing: "127.2 kcal"))
         captureMeal("meal-L29-ediya-half-piece")
         tap("meal-item-confirm")
