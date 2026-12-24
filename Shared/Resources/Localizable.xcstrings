@@ -1672,6 +1672,9 @@
         }
       }
     },
+    "%@ nights recorded" : {
+
+    },
     "%@ of %@ complete" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1712,6 +1715,16 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ of %2$@ earned"
+          }
+        }
+      }
+    },
+    "%@ of %@ measured" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@ measured"
           }
         }
       }
