@@ -191,6 +191,23 @@ struct NightSleepInsightsTests {
         #expect(await source.queries.isEmpty)
     }
 
+    @Test("Mirrored totals populate prior nights and the current duration without reading HealthKit")
+    func mirroredTotals() async throws {
+        let day = calendar.startOfDay(for: Date(timeIntervalSinceReferenceDate: 800_000_000))
+        let yesterday = try #require(calendar.date(byAdding: .day, value: -1, to: day))
+        let source = MockSource(days: nil, samples: [:])
+        let result = await NightSleepInsightsQueryService(source: source)
+            .fetch(day: day, calendar: calendar, timeline: nil, sleepMinutes: 320,
+                   mirroredMinutes: [yesterday: 400, day: 320])
+
+        #expect(result.vitals.dropLast().allSatisfy { $0.status == .unmeasured })
+        #expect(result.vitals.last?.value == 320)
+        #expect(result.trend.days.suffix(2).map(\.minutes) == [400, 320])
+        #expect(result.trend.recent.meanMinutes == 360)
+        #expect(await source.historyCalls == 0)
+        #expect(await source.queries.isEmpty)
+    }
+
     private func stage(_ day: Date, from: Double, to: Double) -> SleepStage {
         SleepStage(stage: .core, duration: (to - from) * 3_600,
                    startDate: day.addingTimeInterval(from * 3_600), endDate: day.addingTimeInterval(to * 3_600))

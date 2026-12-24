@@ -294,6 +294,25 @@ final class NightSleepAggregateUITests: NightSleepFixtureUITestBaseCase {
 }
 
 @MainActor
+final class NightSleepMirroredUITests: NightSleepFixtureUITestBaseCase {
+    nonisolated override var nightSleepScenario: String { "mirrored" }
+
+    func testMirroredTotalsPopulateBothCardsWithoutStages() {
+        openLastNight()
+        XCTAssertTrue(nightElement("night-sleep-total-only").waitForExistence(timeout: 5))
+        XCTAssertFalse(nightElement("night-sleep-stage-chart").exists)
+        XCTAssertFalse(nightElement("night-sleep-empty").exists)
+
+        revealNightElement("night-sleep-vital-sleep-duration").auditTap()
+        assertNightReading(revealNightElement("night-sleep-vital-reading"), contains: "Sleep Duration", "6h 42min")
+        assertNightReading(revealNightElement("night-sleep-trend-reading"), contains: "Dec 13", "6h 42min")
+        selectTrendDay(26)
+        assertNightReading(revealNightElement("night-sleep-trend-reading"), contains: "Dec 12", "7h 40min")
+        captureNightScreen(named: "H17-night-sleep-mirrored")
+    }
+}
+
+@MainActor
 final class NightSleepScarceUITests: NightSleepFixtureUITestBaseCase {
     nonisolated override var nightSleepScenario: String { "scarce" }
 

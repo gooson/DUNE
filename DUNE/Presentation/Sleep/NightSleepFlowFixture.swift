@@ -2,7 +2,7 @@ import Foundation
 
 enum NightSleepFlowFixture {
     enum Scenario: String {
-        case full, aggregate, scarce, blocked, elevated, calibrating, refresh
+        case full, aggregate, scarce, blocked, elevated, calibrating, refresh, mirrored
     }
 
     @MainActor static var pendingReminder: Date?

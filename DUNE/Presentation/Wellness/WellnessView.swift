@@ -74,6 +74,11 @@ struct WellnessView: View {
         NightSleepFlowFixture.recentSleep ?? viewModel.sleepDetailTrend
     }
 
+    private var mirroredSleepForNightDetail: [SleepDailySample]? {
+        guard viewModel.isMirroredReadOnlyMode || NightSleepFlowFixture.scenario == .mirrored else { return nil }
+        return recentSleepForNightPlan
+    }
+
     private var sleepMetric: HealthMetric? {
         comparisonMetrics.first { $0.category == .sleep }
     }
@@ -472,7 +477,7 @@ struct WellnessView: View {
         .navigationDestination(for: NightSleepDestination.self) { destination in
             switch destination {
             case .detail:
-                NightSleepDetailView(onDataViewed: onLastNightViewed)
+                NightSleepDetailView(mirroredSleep: mirroredSleepForNightDetail, onDataViewed: onLastNightViewed)
                     .onDisappear(perform: onLastNightClosed)
             case .plan: NightlyBedtimePlanView(recentSleep: recentSleepForNightPlan)
             }

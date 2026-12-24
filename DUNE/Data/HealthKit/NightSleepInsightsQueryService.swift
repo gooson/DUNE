@@ -26,9 +26,14 @@ struct NightSleepInsightsQueryService: Sendable {
     }
 
     func fetch(
-        day: Date, calendar: Calendar, timeline: NightSleepTimeline?, sleepMinutes: Double?
+        day: Date, calendar: Calendar, timeline: NightSleepTimeline?, sleepMinutes: Double?,
+        mirroredMinutes: [Date: Double]? = nil
     ) async -> NightSleepInsights {
         let today = calendar.startOfDay(for: day)
+        if let mirroredMinutes {
+            let trend = NightSleepInsights.Trend(day: today, calendar: calendar, minutesByDay: mirroredMinutes)
+            return Self.withoutOvernightSamples(trend)
+        }
         let first = calendar.startOfDay(for: calendar.date(
             byAdding: .day, value: 1 - NightSleepInsights.Trend.dayCount, to: today
         ) ?? today)
@@ -48,12 +53,9 @@ struct NightSleepInsightsQueryService: Sendable {
         var minutes = nights.mapValues { $0.sleepDuration / 60 }
         minutes[today] = sleepMinutes ?? timeline.map { $0.sleepDuration / 60 }
         let trend = NightSleepInsights.Trend(day: today, calendar: calendar, minutesByDay: minutes)
-        let duration = Vital(kind: .sleepDuration, current: trend.days.last?.minutes,
-                             history: trend.days.dropLast().compactMap(\.minutes))
         let kinds = Vital.Kind.allCases.filter { $0 != .sleepDuration }
         guard let timeline, !Task.isCancelled else {
-            let missing = kinds.map { Vital(kind: $0, value: nil, range: nil) }
-            return NightSleepInsights(vitals: missing + [duration], trend: trend)
+            return Self.withoutOvernightSamples(trend)
         }
 
         let windows = nights.values.sorted { $0.start < $1.start } + [timeline]
@@ -69,7 +71,19 @@ struct NightSleepInsightsQueryService: Sendable {
             for await vital in group { byKind[vital.kind] = vital }
             return kinds.compactMap { byKind[$0] }
         }
-        return NightSleepInsights(vitals: readings + [duration], trend: trend)
+        return NightSleepInsights(vitals: readings + [Self.durationVital(trend)], trend: trend)
+    }
+
+    private static func withoutOvernightSamples(_ trend: NightSleepInsights.Trend) -> NightSleepInsights {
+        let vitals = Vital.Kind.allCases.map { kind in
+            kind == .sleepDuration ? durationVital(trend) : Vital(kind: kind, value: nil, range: nil)
+        }
+        return NightSleepInsights(vitals: vitals, trend: trend)
+    }
+
+    private static func durationVital(_ trend: NightSleepInsights.Trend) -> Vital {
+        Vital(kind: .sleepDuration, current: trend.days.last?.minutes,
+              history: trend.days.dropLast().compactMap(\.minutes))
     }
 
     /// Both inputs are chronological. Consume each sample at most once, omitting daytime values.

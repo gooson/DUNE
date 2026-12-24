@@ -42,6 +42,7 @@ struct NightSleepNavigationRow: View {
 }
 
 struct NightSleepDetailView: View {
+    let mirroredSleep: [SleepDailySample]?
     var onDataViewed: () -> Void = {}
 
     private enum LoadState {
@@ -190,8 +191,14 @@ struct NightSleepDetailView: View {
         }
         do {
             let queryService = NightSleepInsightsQueryService()
+            let mirroredMinutes = mirroredSleep?.reduce(into: [Date: Double]()) { values, sample in
+                guard NightSleepInsights.Vital.Kind.sleepDuration.accepts(sample.minutes) else { return }
+                values[calendar.startOfDay(for: sample.date)] = sample.minutes
+            }
             let stages: [SleepStage]
-            if let fixture = NightSleepFlowFixture.scenario {
+            if mirroredMinutes != nil {
+                stages = []
+            } else if let fixture = NightSleepFlowFixture.scenario {
                 stages = NightSleepFlowFixture.stages(scenario: fixture, day: loadingDay, calendar: calendar)
             } else {
                 stages = try await queryService.fetchStages(day: loadingDay, calendar: calendar)
@@ -199,6 +206,7 @@ struct NightSleepDetailView: View {
             try Task.checkCancellation()
             guard request == loadIdentity else { return }
             let timeline = NightSleepTimeline.primary(stages: stages)
+            let sleepMinutes = timeline.map { $0.sleepDuration / 60 } ?? mirroredMinutes?[loadingDay]
             let nextState: LoadState
             if let timeline {
                 if timeline.segments.allSatisfy({ $0.stage == .unspecified }) {
@@ -206,15 +214,16 @@ struct NightSleepDetailView: View {
                 } else {
                     nextState = .timeline(timeline)
                 }
+            } else if let sleepMinutes {
+                nextState = .totalOnly(sleepMinutes * 60)
             } else {
                 nextState = .empty
             }
             // Show the stages on first load while the longer history query runs.
             // Same-day refreshes publish stages and insights together, keeping both cards mounted.
             if insights == nil { state = nextState }
-            let sleepMinutes = timeline.map { $0.sleepDuration / 60 }
             let result: NightSleepInsights
-            if let scenario = NightSleepFlowFixture.scenario {
+            if let scenario = NightSleepFlowFixture.scenario, mirroredMinutes == nil {
                 if scenario == .refresh, lastLoad?.day == loadingDay {
                     try await Task.sleep(for: .milliseconds(750))
                 }
@@ -222,7 +231,8 @@ struct NightSleepDetailView: View {
                                                         sleepMinutes: sleepMinutes)
             } else {
                 result = await queryService.fetch(day: loadingDay, calendar: calendar,
-                                                  timeline: timeline, sleepMinutes: sleepMinutes)
+                                                  timeline: timeline, sleepMinutes: sleepMinutes,
+                                                  mirroredMinutes: mirroredMinutes)
             }
             try Task.checkCancellation()
             guard request == loadIdentity else { return }
