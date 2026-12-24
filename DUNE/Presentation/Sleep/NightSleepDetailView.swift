@@ -140,7 +140,7 @@ struct NightSleepDetailView: View {
                 StandardCard {
                     VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                         Text("Couldn’t load last night’s sleep.")
-                        Button("Try Again") { Task { await load() } }
+                        Button("Try Again") { refreshRevision += 1 }
                             .frame(minHeight: 44)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -198,25 +198,26 @@ struct NightSleepDetailView: View {
             }
             try Task.checkCancellation()
             guard request == loadIdentity else { return }
-            insights = nil
             let timeline = NightSleepTimeline.primary(stages: stages)
-            let sleepMinutes: Double?
+            let nextState: LoadState
             if let timeline {
-                sleepMinutes = timeline.sleepDuration / 60
                 if timeline.segments.allSatisfy({ $0.stage == .unspecified }) {
-                    state = .totalOnly(timeline.sleepDuration)
+                    nextState = .totalOnly(timeline.sleepDuration)
                 } else {
-                    if !timeline.segments.contains(where: { $0.id == selected }) {
-                        selected = nil
-                    }
-                    state = .timeline(timeline)
+                    nextState = .timeline(timeline)
                 }
             } else {
-                sleepMinutes = nil
-                state = .empty
+                nextState = .empty
             }
+            // Show the stages on first load while the longer history query runs.
+            // Same-day refreshes publish stages and insights together, keeping both cards mounted.
+            if insights == nil { state = nextState }
+            let sleepMinutes = timeline.map { $0.sleepDuration / 60 }
             let result: NightSleepInsights
             if let scenario = NightSleepFlowFixture.scenario {
+                if scenario == .refresh, lastLoad?.day == loadingDay {
+                    try await Task.sleep(for: .milliseconds(750))
+                }
                 result = NightSleepFlowFixture.insights(scenario: scenario, day: loadingDay, calendar: calendar,
                                                         sleepMinutes: sleepMinutes)
             } else {
@@ -225,6 +226,10 @@ struct NightSleepDetailView: View {
             }
             try Task.checkCancellation()
             guard request == loadIdentity else { return }
+            if timeline?.segments.contains(where: { $0.id == selected }) != true {
+                selected = nil
+            }
+            state = nextState
             insights = result
             lastLoad = request
         } catch is CancellationError {
@@ -409,7 +414,8 @@ struct NightSleepDetailView: View {
                 segmentJumpRevision += 1
             } label: {
                 LabeledContent("Longest Awakening", value: formattedDuration(longest.duration))
-                    .frame(minHeight: 44)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("night-sleep-longest-awakening")

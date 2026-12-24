@@ -410,6 +410,28 @@ final class NightSleepAccessibilityUITests: NightSleepFixtureUITestBaseCase {
 }
 
 @MainActor
+final class NightSleepRefreshUITests: NightSleepFixtureUITestBaseCase {
+    nonisolated override var nightSleepScenario: String { "refresh" }
+
+    func testSelectionsSurviveSameDayRefresh() {
+        openLastNight()
+        revealNightElement("night-sleep-vital-oxygen-saturation").auditTap()
+        assertNightReading(revealNightElement("night-sleep-vital-reading"), contains: "Blood Oxygen", "97%")
+        selectTrendDay(26)
+        assertNightReading(revealNightElement("night-sleep-trend-reading"), contains: "Dec 12", "7h 40min")
+
+        XCUIDevice.shared.press(.home)
+        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 5))
+        app.activate()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 5))
+
+        assertNightReading(revealNightElement("night-sleep-trend-reading"), contains: "Dec 12", "7h 40min")
+        captureNightScreen(named: "H17-night-sleep-trend-resumed")
+        assertNightReading(revealNightElement("night-sleep-vital-reading"), contains: "Blood Oxygen", "97%")
+    }
+}
+
+@MainActor
 final class NightSleepKoreanUITests: NightSleepFixtureUITestBaseCase {
     nonisolated override var nightSleepLanguage: String { "ko" }
     nonisolated override var nightSleepLocale: String { "ko_KR" }

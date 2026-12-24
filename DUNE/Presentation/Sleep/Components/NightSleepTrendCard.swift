@@ -122,7 +122,7 @@ struct NightSleepTrendCard: View {
         guard let previous = trend.previous.meanMinutes, let recent = trend.recent.meanMinutes else {
             return String(localized: "No comparison yet")
         }
-        let difference = (recent - previous).rounded()
+        let difference = recent.rounded() - previous.rounded()
         guard difference != 0 else { return String(localized: "Daily average held steady") }
         let duration = NightSleepDuration.formatted(minutes: abs(difference))
         return difference > 0
