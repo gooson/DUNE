@@ -5,7 +5,7 @@ enum CardioShareLayout: String, Hashable {
 }
 
 /// Only workout-time measurements are eligible for publication.
-struct CardioShareMetrics: Equatable {
+struct CardioShareMetrics: Hashable {
     var pace: Double?
     var heartRate: Double?
     var weather: String?
@@ -52,8 +52,9 @@ struct CardioEditionOptions {
     var theme = AppTheme.desertWarm
     var weather = true
     var pace = true
-    var heart = false
-    var location = false
+    var heart = true
+    var place = true
+    var route = true
 
     func publishedMetrics(_ source: CardioShareMetrics) -> CardioShareMetrics {
         CardioShareMetrics(
@@ -63,6 +64,8 @@ struct CardioEditionOptions {
     }
 
     func publishedLocation(_ source: WorkoutLocationPayload) -> WorkoutLocationPayload {
-        source.shareLocation(showPlace: location, trimDistanceMeters: 300)
+        let visible = source.shareLocation(showPlace: route, trimDistanceMeters: 300)
+        let name = source.place.flatMap { $0.name.isEmpty ? nil : $0 }
+        return WorkoutLocationPayload(isIndoor: source.isIndoor, route: visible.route, place: place ? name : nil)
     }
 }

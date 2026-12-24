@@ -20,6 +20,8 @@ struct CardioEditionTests {
     @Test func onlySelectedMetricsAreIncluded() {
         let metrics = CardioShareMetrics(heartRate: 145, weather: "4 °C").resolved(for: session, linkedWorkout: nil)
         var options = CardioEditionOptions()
+        #expect(options.publishedMetrics(metrics) == CardioShareMetrics(pace: 300, heartRate: 145, weather: "4 °C"))
+        options.heart = false
         #expect(options.publishedMetrics(metrics) == CardioShareMetrics(pace: 300, weather: "4 °C"))
         options.weather = false
         options.pace = false
@@ -38,7 +40,7 @@ struct CardioEditionTests {
         #expect(CardioShareMetrics().resolved(for: noDistance, linkedWorkout: nil) == CardioShareMetrics())
     }
 
-    @Test func trimsBothEndsOnlyAfterConsent() throws {
+    @Test func placeAndRouteAreIndependentAndTrimmedByDefault() throws {
         let route = (0...10).compactMap { i in
             WorkoutRoutePoint(latitude: 37 + Double(i) / 1_000, longitude: 127,
                               timestamp: session.date.addingTimeInterval(Double(i * 30)))
@@ -46,11 +48,17 @@ struct CardioEditionTests {
         let place = try #require(WorkoutPlace(latitude: 37, longitude: 127, name: "Secret", source: .manual))
         let source = WorkoutLocationPayload(route: route, place: place)
         var options = CardioEditionOptions()
-        #expect(options.publishedLocation(source) == WorkoutLocationPayload())
-        options.location = true
         let result = options.publishedLocation(source)
         #expect(result.route.map(\.latitude) == route[3...7].map(\.latitude))
         #expect(result.place == place)
+        options.place = false
+        #expect(options.publishedLocation(source).place == nil)
+        #expect(options.publishedLocation(source).route == result.route)
+        options.route = false
+        #expect(options.publishedLocation(source) == WorkoutLocationPayload())
+        options.place = true
+        #expect(options.publishedLocation(source) == WorkoutLocationPayload(place: place))
+        options.route = true
         #expect(options.publishedLocation(WorkoutLocationPayload(route: Array(route.prefix(5)))).route.isEmpty)
         #expect(source.route.count == 11)
     }
@@ -70,7 +78,8 @@ struct CardioEditionTests {
         }
         func input(show: Bool) -> CardioEditionPreview.Input {
             var options = CardioEditionOptions()
-            options.location = show
+            options.place = show
+            options.route = show
             return CardioEditionPreview.Input(
                 session: session, metrics: .init(), layout: .poster, theme: .contourAtlas,
                 location: options.publishedLocation(source)

@@ -7,7 +7,7 @@ struct CardioEditionShareView: View {
 
     @Environment(\.appTheme) private var appTheme
     @Environment(\.dynamicTypeSize) private var typeSize
-    @State private var options = CardioEditionOptions(heart: true, location: true)
+    @State private var options = CardioEditionOptions()
     @State private var trimmed = WorkoutLocationPayload()
     @State private var preview: CardioEditionPreview.Input?
 
@@ -41,7 +41,7 @@ struct CardioEditionShareView: View {
                 .background(panel)
 
                 VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                    Toggle("Share Location", isOn: $options.location)
+                    Toggle("Share Location", isOn: $options.route)
                         .disabled(location.route.isEmpty && location.place == nil)
                         .accessibilityIdentifier("edition-location")
                         .padding(DS.Spacing.md)
@@ -68,7 +68,7 @@ struct CardioEditionShareView: View {
                 preview = CardioEditionPreview.Input(
                     session: session, metrics: options.publishedMetrics(metrics),
                     layout: options.layout, theme: options.theme,
-                    location: options.location ? trimmed : WorkoutLocationPayload()
+                    location: options.route ? trimmed : WorkoutLocationPayload()
                 )
             } label: {
                 Label("Image Preview", systemImage: "chevron.forward")
@@ -85,7 +85,7 @@ struct CardioEditionShareView: View {
         .navigationDestination(item: $preview) { input in
             CardioEditionPreview(input: input)
         }
-        .onChange(of: options.location ? location : nil, initial: true) { _, source in
+        .onChange(of: options.route ? location : nil, initial: true) { _, source in
             trimmed = source.map { options.publishedLocation($0) } ?? WorkoutLocationPayload()
         }
         .onChange(of: appTheme, initial: true) {
@@ -105,7 +105,7 @@ struct CardioEditionShareView: View {
                 ? String(localized: "Location not recorded")
                 : String(localized: "Only the place name will appear when enabled.")
         }
-        if options.location, trimmed.route.isEmpty {
+        if options.route, trimmed.route.isEmpty {
             return location.place == nil
                 ? String(localized: "Route hidden by endpoint trimming")
                 : String(localized: "The route is too short. Only the place name will appear.")
