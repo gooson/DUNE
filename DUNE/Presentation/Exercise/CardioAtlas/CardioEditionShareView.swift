@@ -10,7 +10,28 @@ struct CardioEditionFields: View {
     @State private var expanded = false
 
     var body: some View {
-        DisclosureGroup(isExpanded: $expanded) {
+        Button {
+            expanded.toggle()
+        } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    Text("Visible items").font(.body.weight(.semibold))
+                    Text(summary)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: expanded ? "chevron.down" : "chevron.right")
+                    .accessibilityHidden(true)
+            }
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityValue(expanded ? Text("Expanded") : Text("Collapsed"))
+        .accessibilityIdentifier("edition-items")
+
+        if expanded {
             metric("Average Pace", value: metrics.pace.map {
                 CardioEditionCard.paceValue($0) + " /km"
             }, enabled: $options.pace, id: "edition-pace")
@@ -28,15 +49,7 @@ struct CardioEditionFields: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
-        } label: {
-            VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                Text("Visible items").font(.body.weight(.semibold))
-                Text(summary)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
         }
-        .accessibilityIdentifier("edition-items")
     }
 
     private var summary: String {
