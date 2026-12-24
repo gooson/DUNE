@@ -234,7 +234,7 @@ final class MealNutritionUITests: UITestBaseCase {
         let form = activeForm(containing: "meal-item-piece-energy") ?? activeForm(containing: "meal-item-piece-weight")
         let control = form?.buttons[identifier].firstMatch ?? app.buttons[identifier].firstMatch
         XCTAssertTrue(control.waitForExistence(timeout: 5))
-        let top = element("meal-item-confirm").frame.maxY
+        let top = app.navigationBars["음식과 분량"].frame.maxY
         if let form, control.frame.minY < top {
             let start = form.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.44))
             let end = form.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.68))
