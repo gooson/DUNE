@@ -534,6 +534,23 @@
         }
       }
     },
+    "%@ · No record" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@・記録なし"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · 기록 없음"
+          }
+        }
+      }
+    },
     "%@ · Recovery Estimate" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -858,6 +875,23 @@
         }
       }
     },
+    "%@ breaths/min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@回/分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@회/분"
+          }
+        }
+      }
+    },
     "%@ completions" : {
       "extractionState" : "manual"
     },
@@ -1097,6 +1131,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "인바디 %@건"
+          }
+        }
+      }
+    },
+    "%@ is above your usual range" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@が普段の範囲より高めです"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@가 평소 범위보다 높아요"
+          }
+        }
+      }
+    },
+    "%@ is below your usual range" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@が普段の範囲より低めです"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@가 평소 범위보다 낮아요"
           }
         }
       }
@@ -3972,6 +4040,41 @@
         }
       }
     },
+    "%lld nights recorded" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld night recorded"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld nights recorded"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld日分の記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld일 기록"
+          }
+        }
+      }
+    },
     "%lld of %lld complete" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4086,6 +4189,23 @@
         }
       }
     },
+    "%lld of %lld measured" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$lld項目中%1$lld項目を測定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$lld개 중 %1$lld개 측정"
+          }
+        }
+      }
+    },
     "%lld of %lld steps" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4162,6 +4282,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "100점 중 %lld점"
+          }
+        }
+      }
+    },
+    "%lld outside your usual range" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld項目が普段の範囲外です"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld개 지표가 평소 범위를 벗어났어요"
           }
         }
       }
@@ -10436,6 +10573,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "전체 %@ 기록"
+          }
+        }
+      }
+    },
+    "All %lld measured in usual range" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定した%lld項目はすべて普段の範囲内"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정한 %lld개 모두 평소 범위"
           }
         }
       }
@@ -17538,6 +17692,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "아침"
+          }
+        }
+      }
+    },
+    "Breathing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "呼吸"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "호흡"
           }
         }
       }
@@ -29847,6 +30018,57 @@
         }
       }
     },
+    "Daily average down %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1日平均が%@減少"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하루 평균 %@ 감소"
+          }
+        }
+      }
+    },
+    "Daily average held steady" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1日平均の睡眠時間に変化はありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하루 평균 수면 시간이 비슷해요"
+          }
+        }
+      }
+    },
+    "Daily average up %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1日平均が%@増加"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하루 평균 %@ 증가"
+          }
+        }
+      }
+    },
     "Daily averages" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -30117,6 +30339,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "일별 점수 배지는 해당 날짜가 종료된 뒤 최초 기록 점수를 기준으로 평가해요."
+          }
+        }
+      }
+    },
+    "Daily sleep duration chart" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日ごとの睡眠時間グラフ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일별 수면 시간 차트"
           }
         }
       }
@@ -51285,6 +51524,23 @@
         }
       }
     },
+    "Last 5 Days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直近5日間の平均"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 5일 평균"
+          }
+        }
+      }
+    },
     "Last 7 days" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -51355,6 +51611,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "최근 7일 %@ (%@%@%%)"
+          }
+        }
+      }
+    },
+    "Last 28 Days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "過去28日間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 28일"
           }
         }
       }
@@ -52743,6 +53016,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "제지방량은 0~%lldkg 사이여야 해요"
+          }
+        }
+      }
+    },
+    "Learning" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "計算中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계산 중"
+          }
+        }
+      }
+    },
+    "Learning your usual ranges" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普段の範囲を計算中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "평소 범위를 알아가는 중"
           }
         }
       }
@@ -54290,6 +54597,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록을 불러오는 중"
+          }
+        }
+      }
+    },
+    "Loading sleep insights…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠の分析を読み込み中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수면 분석 불러오는 중…"
           }
         }
       }
@@ -58274,6 +58598,23 @@
         }
       }
     },
+    "More nights are needed to calculate your usual range" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普段の範囲を計算するには、さらに夜間の記録が必要です"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "평소 범위를 계산하려면 수면 기록이 더 필요해요"
+          }
+        }
+      }
+    },
     "More Options" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -61048,6 +61389,23 @@
         }
       }
     },
+    "No comparison yet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比較に必要な記録がまだありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 비교할 기록이 부족해요"
+          }
+        }
+      }
+    },
     "No complete repetitions detected" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -62283,6 +62641,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "아직 식사 기록이 없어요."
+          }
+        }
+      }
+    },
+    "No measurement for this night" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この夜の測定記録がありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이날 밤의 측정 기록이 없어요"
+          }
+        }
+      }
+    },
+    "No measurements for this night" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この夜の測定記録がありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이날 밤의 측정 기록이 없어요"
           }
         }
       }
@@ -64337,6 +64729,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "최근 기록 부족"
+          }
+        }
+      }
+    },
+    "Not enough records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録が不足しています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 부족"
           }
         }
       }
@@ -68754,6 +69163,23 @@
         }
       }
     },
+    "Overnight Vital Signs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠中のバイタルサイン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수면 중 활력 징후"
+          }
+        }
+      }
+    },
     "Overnight Vitals" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -68898,6 +69324,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "적갈 × 호박"
+          }
+        }
+      }
+    },
+    "Oxygen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "血中酸素"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "혈중 산소"
           }
         }
       }
@@ -72167,6 +72610,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이전 14일 · 평균 %@"
+          }
+        }
+      }
+    },
+    "Previous 23 Days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "その前の23日間の平均"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 23일 평균"
           }
         }
       }
@@ -89505,6 +89965,23 @@
         }
       }
     },
+    "Sleep Duration Trend" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠時間の傾向"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수면 시간 추세"
+          }
+        }
+      }
+    },
     "Sleep Ended" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -92073,6 +92550,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "안정"
+          }
+        }
+      }
+    },
+    "Stage Totals and Awakenings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠ステージ別の時間と覚醒記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수면 단계별 시간과 각성 기록"
           }
         }
       }
@@ -103513,6 +104007,23 @@
         }
       }
     },
+    "Unmeasured" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未測定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "미측정"
+          }
+        }
+      }
+    },
     "Unplanned" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -104638,6 +105149,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "실시간 심박수를 사용할 수 없을 때는 기준 RHR를 사용합니다."
+          }
+        }
+      }
+    },
+    "Usual" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普段"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "평소"
+          }
+        }
+      }
+    },
+    "Usual range %@–%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普段の範囲 %@〜%@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "평소 범위 %@–%@"
           }
         }
       }
@@ -112229,6 +112774,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "손목 온도"
+          }
+        }
+      }
+    },
+    "Wrist Temperature" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手首皮膚温"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "손목 온도"
+          }
+        }
+      }
+    },
+    "Wrist Temperature Change" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手首皮膚温の変化"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "손목 온도 변화"
           }
         }
       }

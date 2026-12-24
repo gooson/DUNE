@@ -33,6 +33,22 @@ struct SleepQueryServiceTests {
         #expect(window.extendedEnd >= lateWakeStageEnd)
     }
 
+    @Test("Sleep query noon and evening bounds stay at the same wall-clock time on DST days")
+    func sleepWindowUsesLocalHoursOnDSTDays() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "America/Los_Angeles"))
+
+        for (month, day) in [(3, 8), (11, 1)] {
+            let morning = try #require(makeDate(2026, month, day, 8, 0, calendar: calendar))
+            let window = try #require(SleepQueryService.sleepQueryWindow(for: morning, calendar: calendar))
+            #expect(window.primaryEnd == makeDate(2026, month, day, 12, 0, calendar: calendar))
+            #expect(window.extendedEnd == makeDate(2026, month, day, 18, 0, calendar: calendar))
+            #expect(calendar.component(.hour, from: window.start) == 12)
+            let previousDay = try #require(calendar.date(byAdding: .day, value: -1, to: morning))
+            #expect(calendar.isDate(window.start, inSameDayAs: previousDay))
+        }
+    }
+
     @Test("Late wake continuation keeps post-noon stages from the same session")
     func trimLateWakeContinuationKeepsContiguousStages() throws {
         var calendar = Calendar(identifier: .gregorian)
