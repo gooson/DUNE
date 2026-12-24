@@ -105,6 +105,16 @@ struct PeriodShareTests {
         #expect(line != range)
     }
 
+    @Test("Workout history defaults to the activity’s primary metric")
+    func workoutHistoryInitialMetric() {
+        #expect(WorkoutPeriodHistoryMetric.initial(for: .running, duration: 1_800) == .distance)
+        #expect(WorkoutPeriodHistoryMetric.initial(for: .cycling, duration: 0) == .distance)
+        #expect(WorkoutPeriodHistoryMetric.initial(for: .traditionalStrengthTraining, duration: 1_800) == .volume)
+        #expect(WorkoutPeriodHistoryMetric.initial(for: .functionalStrengthTraining, duration: 0) == .volume)
+        #expect(WorkoutPeriodHistoryMetric.initial(for: .stairClimbing, duration: 1_800) == .duration)
+        #expect(WorkoutPeriodHistoryMetric.initial(for: .other, duration: 0) == .sessions)
+    }
+
     @Test("Workout day, week and month are adjacent calendar windows containing the chosen session")
     func workoutHistoryWindows() throws {
         var calendar = Calendar(identifier: .gregorian)

@@ -135,7 +135,9 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
         closePreview()
     }
 
-    private func checkWorkoutPeriodHistory(detailID: String, captureName: String) {
+    private func checkWorkoutPeriodHistory(
+        detailID: String, captureName: String, initialMetric: String, unit: String
+    ) {
         let detail = app.scrollViews[detailID].firstMatch
         XCTAssertTrue(detail.waitForExistence(timeout: 15))
         let card = element("workout-period-history")
@@ -145,6 +147,13 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
         XCTAssertTrue(picker.isHittable)
         let range = card.staticTexts["workout-period-range"].firstMatch
         let weekRange = range.label
+        let metric = card.buttons["workout-period-metric"].firstMatch
+        let total = card.staticTexts["workout-period-total"].firstMatch
+        XCTAssertTrue(metric.waitForExistence(timeout: 10))
+        XCTAssertTrue(metric.label.contains(initialMetric))
+        XCTAssertTrue(total.waitForExistence(timeout: 15))
+        XCTAssertTrue(total.label.hasSuffix(" " + unit))
+        capture("workout-period-\(captureName)-initial")
         let periods = captureName == "all-workouts" ? ["D", "W", "6M", "Y", "M"] : ["D", "W", "M"]
         for period in periods {
             let option = picker.buttons[period].firstMatch
@@ -164,15 +173,17 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
             card.buttons["workout-period-next"].firstMatch.auditTap()
             XCTAssertEqual(range.label, selected)
             XCTAssertTrue(card.staticTexts["workout-period-total"].firstMatch.waitForExistence(timeout: 15))
-            let metric = card.buttons["workout-period-metric"].firstMatch
-            XCTAssertTrue(metric.waitForExistence(timeout: 5))
             metric.auditTap()
             app.buttons["Sessions"].firstMatch.auditTap()
             XCTAssertTrue(card.staticTexts["workout-period-total"].firstMatch.waitForExistence(timeout: 5))
             XCTAssertFalse(card.staticTexts["workout-period-total"].firstMatch.label.contains("min"))
             metric.auditTap()
             app.buttons["Duration"].firstMatch.auditTap()
-            XCTAssertTrue(card.staticTexts["workout-period-total"].firstMatch.label.contains("min"))
+            XCTAssertTrue(total.label.hasSuffix(" min"))
+            metric.auditTap()
+            app.buttons[initialMetric].firstMatch.auditTap()
+            XCTAssertTrue(metric.label.contains(initialMetric))
+            XCTAssertTrue(total.label.hasSuffix(" " + unit))
         }
         capture("workout-period-\(captureName)-history")
         let share = card.buttons["period-share-button"].firstMatch
@@ -182,6 +193,7 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
         share.auditTap()
         XCTAssertTrue(element("hero-share-image").waitForExistence(timeout: 15))
         waitForValue("hero-share-image", containing: selectedRange)
+        waitForValue("hero-share-image", containing: initialMetric)
         assertLayouts(metric: captureName)
         closePreview()
         XCTAssertTrue(card.segmentedControls["workout-period-picker"].firstMatch.buttons["M"].isSelected)
@@ -196,7 +208,9 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
         for _ in 0..<24 where !row.isHittable { root.swipeUp(velocity: .slow) }
         XCTAssertTrue(row.exists && row.isHittable)
         row.auditTap()
-        checkWorkoutPeriodHistory(detailID: "exercise-session-detail-scroll", captureName: "manual-workout")
+        checkWorkoutPeriodHistory(
+            detailID: "exercise-session-detail-scroll", captureName: "manual-workout", initialMetric: "Volume", unit: "kg"
+        )
     }
 
     func testActivityAllWorkoutsShowsPeriodHistory() {
@@ -211,7 +225,9 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
         let row = AXID.exerciseRow("barbell-bench-press")
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(row, maxSwipes: 12))
         element(row).auditTap()
-        checkWorkoutPeriodHistory(detailID: "exercise-session-detail-scroll", captureName: "all-workouts")
+        checkWorkoutPeriodHistory(
+            detailID: "exercise-session-detail-scroll", captureName: "all-workouts", initialMetric: "Volume", unit: "kg"
+        )
     }
 
     func testActivityHealthKitWorkoutShowsPeriodHistory() {
@@ -231,7 +247,9 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
         }
         XCTAssertTrue(target.exists && target.isHittable)
         target.auditTap()
-        checkWorkoutPeriodHistory(detailID: "healthkit-workout-detail-screen", captureName: "healthkit-workout")
+        checkWorkoutPeriodHistory(
+            detailID: "healthkit-workout-detail-screen", captureName: "healthkit-workout", initialMetric: "Distance", unit: "km"
+        )
     }
 
     func testTodayStepsCardSharesSelectedWeek() {

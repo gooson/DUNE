@@ -100,6 +100,12 @@ enum WorkoutPeriodHistoryMetric: String, CaseIterable, Identifiable {
 
     var id: Self { self }
 
+    static func initial(for activity: WorkoutActivityType, duration: TimeInterval) -> Self {
+        if activity.isDistanceBased { return .distance }
+        if activity.category == .strength { return .volume }
+        return duration > 0 ? .duration : .sessions
+    }
+
     var title: String {
         switch self {
         case .duration: String(localized: "Duration")

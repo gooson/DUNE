@@ -124,7 +124,7 @@ struct SimulatorAdvancedMockDataSet: Sendable {
         return cases.enumerated().map { index, fixture in
             WorkoutSummary(
                 id: "ui-name-audit-\(fixture.0)", type: fixture.1, activityType: fixture.2,
-                duration: 1_800, calories: 200, distance: nil,
+                duration: 1_800, calories: 200, distance: fixture.2 == .running ? 5_000 : nil,
                 date: referenceDate.addingTimeInterval(-Double(index + 1) * 3_600),
                 isFromThisApp: false, heartRateAvg: 130
             )
