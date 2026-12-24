@@ -105,6 +105,32 @@ struct PeriodShareTests {
         #expect(line != range)
     }
 
+    @Test("Workout history defaults to the activity’s primary metric")
+    func workoutHistoryInitialMetric() {
+        #expect(WorkoutPeriodHistoryMetric.initial(for: .running, duration: 1_800) == .distance)
+        #expect(WorkoutPeriodHistoryMetric.initial(for: .cycling, duration: 0) == .distance)
+        #expect(WorkoutPeriodHistoryMetric.initial(for: .traditionalStrengthTraining, duration: 1_800) == .volume)
+        #expect(WorkoutPeriodHistoryMetric.initial(for: .functionalStrengthTraining, duration: 0) == .volume)
+        #expect(WorkoutPeriodHistoryMetric.initial(for: .stairClimbing, duration: 1_800) == .duration)
+        #expect(WorkoutPeriodHistoryMetric.initial(for: .other, duration: 0) == .sessions)
+    }
+
+    @Test("Manual histories recover the primary metric from saved definitions and recorded values")
+    func manualWorkoutHistoryInitialMetric() {
+        let bench = ExerciseRecord(exerciseType: "Bench Press", duration: 1_800,
+                                   exerciseDefinitionID: "barbell-bench-press")
+        #expect(WorkoutPeriodHistoryMetric.initial(for: bench, activity: .other) == .volume)
+
+        let legacyStrength = ExerciseRecord(exerciseType: "Seal Press", duration: 600)
+        legacyStrength.sets = [WorkoutSet(setNumber: 1, weight: 30, reps: 8, isCompleted: true)]
+        #expect(WorkoutPeriodHistoryMetric.initial(for: legacyStrength, activity: .other) == .volume)
+
+        let cardio = ExerciseRecord(exerciseType: "Studio Cardio", duration: 600, distance: 2.5)
+        #expect(WorkoutPeriodHistoryMetric.initial(for: cardio, activity: .mixedCardio) == .distance)
+        cardio.distance = nil
+        #expect(WorkoutPeriodHistoryMetric.initial(for: cardio, activity: .mixedCardio) == .duration)
+    }
+
     @Test("Workout day, week and month are adjacent calendar windows containing the chosen session")
     func workoutHistoryWindows() throws {
         var calendar = Calendar(identifier: .gregorian)
