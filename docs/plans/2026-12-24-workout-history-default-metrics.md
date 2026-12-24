@@ -1,7 +1,7 @@
 ---
 topic: Workout history default metrics
 date: 2026-12-24
-status: in-progress
+status: completed
 related_solutions: [2026-12-24-activity-workout-period-history]
 ---
 
@@ -14,3 +14,5 @@ The running history opened on duration even when distance was the main workout m
 - Keep the existing missing-data state when a selected metric has no samples. Bodyweight workouts and imports without strength sets can still select another metric.
 - Extend the current period history unit suite and native iPhone selectors to verify first-open selection, the chart total, date controls, metric switching, and A/B sharing. Capture the affected W27 and W28 states in the actual design map.
 - Treat this selection change as an adjustment to the existing history feature without a standalone announcement.
+
+The final owned iPhone/UI run passed all three selected entry paths. PeriodShareTests passed all 16 tests. See [verification evidence](../design/phone-design-map/actual/workout-history-default-metrics-2026-12-24/verification.json).

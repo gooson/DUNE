@@ -1,0 +1,123 @@
+{
+  "captures": [
+    {
+      "screen": "W27",
+      "label": "전체 운동 · 벤치프레스 · 기본 지표",
+      "metric": "Volume",
+      "file": "all-workouts-initial.png",
+      "accessibility": "all-workouts-initial.txt",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "c1b32599c12e90381302e11ef928ead05d9d725582589646c44097684a743a89",
+      "device": "iPhone 18 Pro (iOS-27-3, iPhone-18-Pro)-wt-DUNE-dune-workout-default-8DHcmS-be255e4294fc",
+      "device_id": "56AADD1C-A27D-43F6-B763-2C674FC8E4DE",
+      "test": "PeriodHistoryShareUITests/testActivityAllWorkoutsShowsPeriodHistory()",
+      "source_revision": "feb70b986644ffde00221becb6b118af73aef589",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "W27",
+      "label": "최근 운동 · 벤치프레스 · 기본 지표",
+      "metric": "Volume",
+      "file": "manual-workout-initial.png",
+      "accessibility": "manual-workout-initial.txt",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "57c0653a1022730b8383b96c6cb0d4d7cf2f063aa6441a5a4d58a7506851b5b5",
+      "device": "iPhone 18 Pro (iOS-27-3, iPhone-18-Pro)-wt-DUNE-dune-workout-default-8DHcmS-be255e4294fc",
+      "device_id": "56AADD1C-A27D-43F6-B763-2C674FC8E4DE",
+      "test": "PeriodHistoryShareUITests/testActivityManualWorkoutShowsPeriodHistory()",
+      "source_revision": "feb70b986644ffde00221becb6b118af73aef589",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "W27",
+      "label": "최근 운동 · 벤치프레스 · A 기록 전체",
+      "metric": "Volume",
+      "file": "manual-workout-complete.png",
+      "accessibility": "manual-workout-complete.txt",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "ec60699409217210ab6fc7376a53ef9c81f778d8eaa9db82c745a0828d20e5d5",
+      "device": "iPhone 18 Pro (iOS-27-3, iPhone-18-Pro)-wt-DUNE-dune-workout-default-8DHcmS-be255e4294fc",
+      "device_id": "56AADD1C-A27D-43F6-B763-2C674FC8E4DE",
+      "test": "PeriodHistoryShareUITests/testActivityManualWorkoutShowsPeriodHistory()",
+      "source_revision": "feb70b986644ffde00221becb6b118af73aef589",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "W27",
+      "label": "최근 운동 · 벤치프레스 · B 그래프 중심",
+      "metric": "Volume",
+      "file": "manual-workout-chart.png",
+      "accessibility": "manual-workout-chart.txt",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "e0f187ca7e229740bbe360f315acb4b169a008aa6f5b808b14bfd299e5b69b73",
+      "device": "iPhone 18 Pro (iOS-27-3, iPhone-18-Pro)-wt-DUNE-dune-workout-default-8DHcmS-be255e4294fc",
+      "device_id": "56AADD1C-A27D-43F6-B763-2C674FC8E4DE",
+      "test": "PeriodHistoryShareUITests/testActivityManualWorkoutShowsPeriodHistory()",
+      "source_revision": "feb70b986644ffde00221becb6b118af73aef589",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "W28",
+      "label": "최근 운동 · Apple Health 달리기 · 기본 지표",
+      "metric": "Distance",
+      "file": "healthkit-workout-initial.png",
+      "accessibility": "healthkit-workout-initial.txt",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "d21a9642365ffd3d75b538f4dc144b242b0bc4d41dd5386f9b134e7c1c4a9de8",
+      "device": "iPhone 18 Pro (iOS-27-3, iPhone-18-Pro)-wt-DUNE-dune-workout-default-8DHcmS-be255e4294fc",
+      "device_id": "56AADD1C-A27D-43F6-B763-2C674FC8E4DE",
+      "test": "PeriodHistoryShareUITests/testActivityHealthKitWorkoutShowsPeriodHistory()",
+      "source_revision": "feb70b986644ffde00221becb6b118af73aef589",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "W28",
+      "label": "최근 운동 · Apple Health 달리기 · A 기록 전체",
+      "metric": "Distance",
+      "file": "healthkit-workout-complete.png",
+      "accessibility": "healthkit-workout-complete.txt",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "2b9c2ebb17b7b2bfc9f2a26666b59a084e0ddb29681c27203e8635b3c644ec82",
+      "device": "iPhone 18 Pro (iOS-27-3, iPhone-18-Pro)-wt-DUNE-dune-workout-default-8DHcmS-be255e4294fc",
+      "device_id": "56AADD1C-A27D-43F6-B763-2C674FC8E4DE",
+      "test": "PeriodHistoryShareUITests/testActivityHealthKitWorkoutShowsPeriodHistory()",
+      "source_revision": "feb70b986644ffde00221becb6b118af73aef589",
+      "fixture": "synthetic"
+    },
+    {
+      "screen": "W28",
+      "label": "최근 운동 · Apple Health 달리기 · B 그래프 중심",
+      "metric": "Distance",
+      "file": "healthkit-workout-chart.png",
+      "accessibility": "healthkit-workout-chart.txt",
+      "size": [
+        1206,
+        2622
+      ],
+      "sha256": "556be082147aa8034afbc65853b3bb1668c85d23f58f5ce7e5e1a8b64f370fa0",
+      "device": "iPhone 18 Pro (iOS-27-3, iPhone-18-Pro)-wt-DUNE-dune-workout-default-8DHcmS-be255e4294fc",
+      "device_id": "56AADD1C-A27D-43F6-B763-2C674FC8E4DE",
+      "test": "PeriodHistoryShareUITests/testActivityHealthKitWorkoutShowsPeriodHistory()",
+      "source_revision": "feb70b986644ffde00221becb6b118af73aef589",
+      "fixture": "synthetic"
+    }
+  ]
+}

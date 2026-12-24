@@ -1,0 +1,208 @@
+Attributes: Application, 0x1064c70c0, pid: 35316, label: 'Dune'
+Element subtree:
+ →Application, 0x1064c70c0, pid: 35316, label: 'Dune'
+    Window (Main), 0x1064c6bc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1064c4000, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1064c4280, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1064c43c0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1064c4640, {{-402.0, -874.0}, {1206.0, 2622.0}}
+          Other, 0x1064c4780, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1064c6080, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1064c61c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1064c6440, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1064c6580, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1064c66c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1064c6800, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x1064c6940, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x1064c6a80, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x1064c6300, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Running'
+                              Button, 0x1064c5f40, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+                              StaticText, 0x1064c5cc0, {{168.0, 73.7}, {65.7, 20.7}}, label: 'Running'
+                              Button, 0x1064c5e00, {{290.7, 66.0}, {36.7, 36.0}}, identifier: 'healthkit-workout-edit-title', label: 'Edit Title'
+                              Button, 0x1064c7700, {{343.3, 66.0}, {38.7, 36.0}}, identifier: 'edition-open', label: 'Share'
+                            Other, 0x1064c7840, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1064c7980, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x1064c7c00, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x1064c7d40, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Image, 0x1064c7e80, {{-35.3, 0.0}, {472.7, 874.0}}
+                                    ScrollView, 0x1064c7ac0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'healthkit-workout-detail-screen'
+                                      Other, 0x1064c6f80, {{0.0, -565.0}, {402.0, 1795.0}}
+                                        StaticText, 0x1064c7480, {{76.0, -549.0}, {82.7, 26.3}}, label: 'Running'
+                                        StaticText, 0x1064c7340, {{76.0, -520.7}, {137.0, 18.0}}, label: 'December 24, 2026'
+                                        StaticText, 0x1064c7200, {{76.0, -500.7}, {45.7, 14.3}}, label: '2:02 PM'
+                                        StaticText, 0x1064c75c0, {{32.0, -474.4}, {43.7, 24.0}}, label: '5.00'
+                                        StaticText, 0x1064c6e40, {{95.7, -474.4}, {59.0, 24.0}}, label: '30min'
+                                        StaticText, 0x1064c6d00, {{174.7, -474.4}, {38.0, 24.0}}, label: '200'
+                                        StaticText, 0x1064c4500, {{45.3, -448.4}, {17.0, 14.3}}, label: 'km'
+                                        StaticText, 0x1064c4140, {{101.0, -448.4}, {48.3, 14.3}}, label: 'Duration'
+                                        StaticText, 0x106b66e40, {{182.3, -448.4}, {22.7, 14.3}}, label: 'kcal'
+                                        Other, 0x106b66f80, {{16.0, -402.0}, {370.0, 578.0}}, identifier: 'workout-period-history'
+                                          Other, 0x106b64dc0, {{16.0, -402.0}, {370.0, 578.0}}
+                                          StaticText, 0x106b67c00, {{32.0, -386.0}, {58.0, 20.3}}, label: 'History'
+                                          SegmentedControl, 0x106b66d00, {{32.0, -353.7}, {338.0, 31.0}}, identifier: 'workout-period-picker'
+                                            Button, 0x106b66580, {{32.0, -353.7}, {67.6, 32.0}}, label: 'D'
+                                            Button, 0x106b652c0, {{99.6, -353.7}, {67.6, 32.0}}, label: 'W'
+                                            Button, 0x106b661c0, {{167.2, -353.7}, {67.6, 32.0}}, label: 'M', Selected
+                                            Button, 0x10a095680, {{234.8, -353.7}, {67.6, 32.0}}, label: '6M'
+                                            Button, 0x10a090000, {{302.4, -353.7}, {67.6, 32.0}}, label: 'Y'
+                                          Button, 0x10a090140, {{32.0, -310.7}, {44.0, 44.0}}, identifier: 'workout-period-previous', label: 'Previous period'
+                                          Button, 0x10a090280, {{326.0, -310.7}, {44.0, 44.0}}, identifier: 'workout-period-next', label: 'Next period', Disabled
+                                          StaticText, 0x10a0903c0, {{96.3, -297.7}, {209.3, 18.0}}, identifier: 'workout-period-range', label: 'Nov 25, 2026 – Dec 24, 2026'
+                                          Button, 0x10a090500, {{32.0, -254.7}, {107.0, 34.3}}, identifier: 'workout-period-metric', label: 'Metric, Distance'
+                                            StaticText, 0x10a090640, {{44.0, -247.7}, {66.7, 20.3}}, label: 'Distance'
+                                          StaticText, 0x10a090780, {{32.0, -208.4}, {63.0, 14.3}}, label: 'Daily totals'
+                                          Other, 0x10a0908c0, {{32.0, -182.0}, {338.0, 180.0}}, identifier: 'workout-period-plot', label: 'History', value: Nov 25, 2026 – Dec...
+                                          StaticText, 0x10a090a00, {{32.0, 10.0}, {27.7, 14.3}}, label: 'Total'
+                                          StaticText, 0x10a090b40, {{32.0, 26.3}, {71.3, 26.3}}, identifier: 'workout-period-total', label: '5.0 km'
+                                          StaticText, 0x10a090c80, {{32.0, 64.6}, {46.0, 14.3}}, label: 'Average'
+                                          StaticText, 0x10a090dc0, {{148.7, 64.6}, {20.7, 14.3}}, label: 'Min'
+                                          StaticText, 0x10a090f00, {{265.3, 64.6}, {23.7, 14.3}}, label: 'Max'
+                                          StaticText, 0x10a091040, {{32.0, 81.0}, {24.0, 18.0}}, label: '5.0'
+                                          StaticText, 0x10a091180, {{148.7, 81.0}, {24.0, 18.0}}, label: '5.0'
+                                          StaticText, 0x10a0912c0, {{265.3, 81.0}, {24.0, 18.0}}, label: '5.0'
+                                          Button, 0x10a091400, {{322.0, 116.0}, {48.0, 44.0}}, identifier: 'period-share-button', label: 'Share Image'
+                                        StaticText, 0x10a091540, {{28.0, 204.0}, {116.3, 20.3}}, identifier: 'cardio-detail-heading', label: 'Cardio Metrics'
+                                        StaticText, 0x10a091680, {{28.0, 232.3}, {346.0, 18.0}}, identifier: 'cardio-detail-metric-heartRate', label: 'Avg Heart Rate, 130 bpm'
+                                          StaticText, 0x10a0917c0, {{28.0, 232.3}, {102.7, 18.0}}, label: 'Avg Heart Rate'
+                                          StaticText, 0x10a091900, {{309.3, 232.3}, {64.7, 18.0}}, label: '130 bpm'
+                                        Button, 0x10a091a40, {{28.0, 266.7}, {346.0, 44.0}}, identifier: 'cardio-detail-button-segments', label: 'Splits and Intervals', value: Collapsed
+                                          StaticText, 0x10a091b80, {{28.0, 266.7}, {346.0, 44.0}}, label: 'Splits and Intervals'
+                                          Image, 0x10a091cc0, {{367.0, 283.3}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                        Button, 0x10a091e00, {{28.0, 318.7}, {346.0, 44.0}}, identifier: 'cardio-detail-button-edit', label: 'Edit Metric Order', value: Pace
+                                          StaticText, 0x10a091f40, {{28.0, 318.7}, {346.0, 44.0}}, label: 'Edit Metric Order'
+                                          Image, 0x10a092080, {{30.0, 332.3}, {19.7, 16.3}}, identifier: 'arrow.up.arrow.down', label: 'Sort'
+                                          Image, 0x10a0921c0, {{367.0, 335.3}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                        Other, 0x10a092300, {{16.0, 390.7}, {370.0, 152.3}}, identifier: 'cardio-detail-chart-heartRate'
+                                          StaticText, 0x10a092440, {{30.0, 402.6}, {112.3, 20.3}}, label: 'Heart Rate'
+                                          Image, 0x10a092580, {{30.0, 405.0}, {17.0, 16.0}}, identifier: 'heart.fill', label: 'Love'
+                                          Image, 0x10a0926c0, {{190.3, 458.3}, {21.7, 22.7}}, identifier: 'waveform.path.ecg', label: 'Ecg Waveform Path'
+                                          StaticText, 0x10a092800, {{149.5, 491.1}, {103.0, 14.3}}, label: 'No heart rate data'
+                                        Other, 0x10a092940, {{16.0, 559.0}, {370.0, 508.0}}, identifier: 'cardio-atlas-section'
+                                          StaticText, 0x10a092a80, {{34.3, 580.0}, {77.3, 24.0}}, label: 'Atlas'
+                                          Image, 0x10a092bc0, {{34.3, 582.3}, {20.7, 19.7}}, identifier: 'map', label: 'Show Map'
+                                          Button, 0x10a092d00, {{119.7, 575.0}, {86.3, 34.0}}, identifier: 'cardio-atlas-place', label: 'Place'
+                                            StaticText, 0x10a092e40, {{119.7, 575.0}, {86.3, 34.0}}, label: 'Place'
+                                            Image, 0x10a092f80, {{133.0, 583.3}, {14.0, 17.3}}, identifier: 'mappin.and.ellipse', label: 'Remove Map Pin'
+                                          Other, 0x10a0930c0, {{32.0, 625.0}, {338.0, 240.0}}, identifier: 'cardio-atlas-map'
+                                            StaticText, 0x10a093200, {{88.5, 690.7}, {225.0, 92.0}}, identifier: 'cardio-atlas-map-empty', label: 'Location not recorded'
+                                            Image, 0x10a093340, {{176.7, 690.7}, {49.0, 46.3}}, identifier: 'cardio-atlas-map-empty', label: 'Show Map'
+                                            StaticText, 0x10a093480, {{84.3, 785.6}, {233.3, 18.0}}, identifier: 'cardio-atlas-map-empty', label: 'Workout metrics are still available.'
+                                          Button, 0x10a0935c0, {{32.0, 881.0}, {338.0, 30.7}}, identifier: 'cardio-atlas-journey', label: 'Journey, 5.0 km / 20.0 km', value: 25%
+                                            StaticText, 0x10a093700, {{34.0, 881.3}, {78.3, 18.0}}, label: 'Journey'
+                                            Image, 0x10a093840, {{34.0, 882.3}, {13.0, 16.0}}, identifier: 'point.topleft.down.to.point.bottomright.curvepath', label: 'Downward Point At The Top-Left Corner Of To Point At The Bottom-Right Corner Of Curvepath'
+                                            StaticText, 0x10a093980, {{253.7, 881.3}, {116.3, 18.0}}, label: '5.0 km / 20.0 km'
+                                            ProgressIndicator, 0x10a093ac0, {{32.0, 907.7}, {338.0, 4.0}}, value: 25%
+                                              ProgressIndicator, 0x10a093c00, {{32.0, 897.7}, {338.0, 24.0}}, value: 25%
+                                          Button, 0x10a093d40, {{32.0, 936.0}, {338.0, 19.7}}, identifier: 'cardio-atlas-passport', label: 'Passport, 3 achievements'
+                                            Image, 0x10a093e80, {{33.7, 937.3}, {14.0, 17.0}}, identifier: 'medal', label: 'Medal With A Ribbon'
+                                            StaticText, 0x1064ac000, {{33.7, 936.9}, {84.3, 18.0}}, label: 'Passport'
+                                            StaticText, 0x1064ac140, {{245.0, 936.8}, {108.0, 18.0}}, label: '3 achievements'
+                                            Image, 0x1064ac280, {{363.3, 940.7}, {6.0, 10.3}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x1064ac3c0, {{32.0, 971.6}, {298.7, 14.3}}, label: 'Progress from available history through this workout.'
+                                          Button, 0x1064ac500, {{322.0, 1007.0}, {48.0, 44.0}}, identifier: 'cardio-atlas-share', label: 'Share Image'
+                                        Button, 0x1064ac640, {{16.0, 1164.0}, {370.0, 42.0}}, identifier: 'healthkit-workout-view-history', label: 'View All Sessions'
+                                          StaticText, 0x1064ac780, {{27.7, 1176.0}, {145.3, 18.0}}, label: 'View All Sessions'
+                                          Image, 0x1064ac8c0, {{27.7, 1177.7}, {16.7, 15.0}}, identifier: 'clock.arrow.circlepath', label: 'Clock With A Circular Arrow'
+                                          Image, 0x1064aca00, {{367.3, 1180.0}, {6.0, 10.3}}, identifier: 'chevron.right', label: 'Forward'
+                                        Other, 0x1064acb40, {{0.0, 0.0}, {0.0, 0.0}}
+                                      Other, 0x1064acc80, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x1064acdc0, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x1064acf00, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x1064ad040, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x1064ad180, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x1064ad2c0, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x1064ad400, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 3 pages', value: 61%
+                                        Other, 0x1064ad540, {{396.0, 347.3}, {3.0, 293.3}}
+                                      Other, 0x1064ad680, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 3 pages', value: 61%
+                                        Other, 0x1064ad7c0, {{396.0, 347.3}, {3.0, 293.3}}
+                            Toolbar, 0x1064ad900, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x1064ada40, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1064adb80, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1064adcc0, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x1064ade00, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x1064adf40, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x1064ae080, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x1064ae1c0, {{21.0, 791.0}, {95.0, 54.0}}
+                          Other, 0x1064ae300, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x1064ae440, {{25.0, 795.0}, {95.0, 54.0}}, label: 'Today'
+                              Image, 0x1064ae580, {{60.0, 798.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                            Button, 0x1064ae6c0, {{110.7, 795.0}, {95.0, 54.0}}, label: 'Activity', Selected
+                              Image, 0x1064ae800, {{146.7, 799.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                            Button, 0x1064ae940, {{196.3, 795.0}, {95.0, 54.0}}, label: 'Wellness'
+                              Image, 0x1064aea80, {{229.7, 802.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                            Button, 0x1064aebc0, {{282.0, 795.0}, {95.0, 54.0}}, label: 'Life'
+                              Image, 0x1064aed00, {{313.7, 801.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                          Other, 0x1064aee40, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x1064aef80, {{110.7, 795.0}, {95.0, 54.0}}
+                            Other, 0x1064af0c0, {{110.7, 795.0}, {95.0, 54.0}}
+                              Other, 0x1064af200, {{110.7, 795.0}, {95.0, 54.0}}
+                              Other, 0x1064af340, {{110.7, 795.0}, {95.0, 54.0}}
+                                Other, 0x1064af480, {{110.7, 795.0}, {95.0, 54.0}}
+                                  Other, 0x1064af5c0, {{110.7, 795.0}, {95.0, 54.0}}
+                                    Other, 0x1064af700, {{110.7, 795.0}, {95.0, 54.0}}
+                                  Other, 0x1064af840, {{110.7, 795.0}, {95.0, 54.0}}
+                                Other, 0x1064af980, {{110.7, 795.0}, {95.0, 54.0}}
+                    Other, 0x1064afac0, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x1064afc00, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x1064afd40, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1064afe80, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x1064b0000, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x1064b0140, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x1064b0280, {{0.0, 62.0}, {402.0, 778.0}}
+              Other, 0x1064b03c0, {{201.0, 451.0}, {0.0, 0.0}}
+      Other, 0x1064b0500, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1064b0640, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x1064b0780, {{0.0, 62.0}, {402.0, 812.0}}
+          Other, 0x1064b08c0, {{0.0, 62.0}, {402.0, 812.0}}
+            Other, 0x1064b0a00, {{0.0, 62.0}, {402.0, 812.0}}
+              Other, 0x1064b0b40, {{0.0, 62.0}, {402.0, 812.0}}
+                Other, 0x1064b0c80, {{0.0, 62.0}, {402.0, 812.0}}
+                  NavigationBar, 0x1064b0dc0, {{0.0, 78.0}, {402.0, 54.0}}, identifier: 'Running · Distance'
+                    Other, 0x1064b0f00, {{20.0, 82.0}, {68.3, 36.0}}
+                      Other, 0x1064b1040, {{20.0, 82.0}, {68.3, 36.0}}
+                        Button, 0x1064b1180, {{20.0, 82.0}, {68.3, 36.0}}, identifier: 'hero-share-close', label: 'Close'
+                    StaticText, 0x1064b12c0, {{126.7, 89.7}, {148.7, 20.7}}, label: 'Running · Distance'
+                  Other, 0x1064b1400, {{0.0, 62.0}, {402.0, 812.0}}
+                    Other, 0x1064b1540, {{0.0, 62.0}, {402.0, 812.0}}
+                      Other, 0x1064b1680, {{0.0, 62.0}, {402.0, 812.0}}
+                        Other, 0x1064b17c0, {{0.0, 62.0}, {402.0, 812.0}}
+                          ScrollView, 0x1064b1900, {{0.0, 62.0}, {402.0, 812.0}}, identifier: 'hero-share-preview'
+                            Other, 0x1064b1a40, {{0.0, 62.0}, {402.0, 812.0}}
+                              Other, 0x1064b1b80, {{0.0, 62.0}, {402.0, 110.0}}
+                            Other, 0x1064b1cc0, {{0.0, 62.0}, {402.0, 812.0}}
+                            Other, 0x1064b1e00, {{0.0, 132.0}, {402.0, 847.3}}
+                              Button, 0x1064b1f40, {{29.0, 148.0}, {344.0, 430.0}}, identifier: 'hero-share-image', label: 'Running · Distance', value: Running · Distance...
+                              SegmentedControl, 0x1064b2080, {{16.0, 594.0}, {370.0, 31.0}}, identifier: 'period-share-layout'
+                                Button, 0x1064b21c0, {{16.0, 594.0}, {185.0, 32.0}}, label: 'Complete history'
+                                Button, 0x1064b2300, {{201.0, 594.0}, {185.0, 32.0}}, label: 'Chart focus', Selected
+                              SegmentedControl, 0x1064b2440, {{16.0, 637.0}, {370.0, 31.0}}, identifier: 'hero-share-format'
+                                Button, 0x1064b2580, {{16.0, 637.0}, {185.0, 32.0}}, label: 'Feed 4:5', Selected
+                                Button, 0x1064b26c0, {{201.0, 637.0}, {185.0, 32.0}}, label: 'Story 9:16'
+                              Button, 0x1064b2800, {{16.0, 680.0}, {370.0, 34.3}}, identifier: 'hero-share-theme', label: 'Theme, Theme, Desert Warm'
+                                StaticText, 0x1064b2940, {{257.3, 687.0}, {100.0, 20.3}}, label: 'Desert Warm'
+                              SegmentedControl, 0x1064b2a80, {{16.0, 726.3}, {370.0, 31.0}}, identifier: 'hero-share-appearance'
+                                Button, 0x1064b2bc0, {{16.0, 726.3}, {185.0, 32.0}}, label: 'Light appearance', Selected
+                                Button, 0x1064b2d00, {{201.0, 726.3}, {185.0, 32.0}}, label: 'Dark appearance'
+                              Switch, 0x1064b2e40, {{16.0, 769.3}, {370.0, 28.0}}, identifier: 'hero-share-sources', label: 'Show sources', value: 1
+                                StaticText, 0x1064b2f80, {{16.0, 773.2}, {106.7, 20.3}}, label: 'Show sources'
+                                Switch, 0x1064b30c0, {{325.0, 769.3}, {63.0, 28.0}}, value: 1
+                              Switch, 0x1064b3200, {{16.0, 809.3}, {370.0, 28.0}}, identifier: 'hero-share-qr', label: 'Show app QR code', value: 1
+                                StaticText, 0x1064b3340, {{16.0, 813.2}, {145.3, 20.3}}, label: 'Show app QR code'
+                                Switch, 0x1064b3480, {{325.0, 809.3}, {63.0, 28.0}}, value: 1
+                              Button, 0x1064b35c0, {{16.0, 853.3}, {370.0, 58.0}}, identifier: 'hero-share-send', label: 'Share Image'
+                                StaticText, 0x1064b3700, {{16.0, 853.3}, {370.0, 58.0}}, label: 'Share Image'
+                                Image, 0x1064b3840, {{142.0, 872.3}, {15.0, 20.0}}, identifier: 'square.and.arrow.up', label: 'Share'
+                              Button, 0x1064b3980, {{125.7, 931.3}, {150.7, 20.3}}, identifier: 'hero-share-copy-link', label: 'Copy App Store link'
+                            Other, 0x1064b3ac0, {{369.0, 132.0}, {30.0, 680.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x1064b3c00, {{396.0, 135.0}, {3.0, 575.3}}
+                            Other, 0x1064b3d40, {{369.0, 132.0}, {30.0, 680.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x1064b3e80, {{396.0, 135.0}, {3.0, 575.3}}
+                  Toolbar, 0x10a2e4000, {{0.0, 62.0}, {402.0, 812.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10a2e4140, {{0.0, 62.0}, {402.0, 812.0}}
+Path to element:
+ →Application, 0x1064c70c0, pid: 35316, label: 'Dune'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10a2e4280, pid: 35316, label: 'Dune'
+  }

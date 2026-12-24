@@ -1,0 +1,75 @@
+{
+  "source_revision": "feb70b986644ffde00221becb6b118af73aef589",
+  "device": "iPhone 18 Pro (iOS 27.3)",
+  "fixture": "synthetic",
+  "unit": {
+    "selector": "DUNETests/PeriodShareTests",
+    "passed": 16
+  },
+  "ui": [
+    {
+      "selector": "DUNEUITests/PeriodHistoryShareUITests/testActivityAllWorkoutsShowsPeriodHistory",
+      "route": "Activity → All Workouts → Bench Press",
+      "default_metric": "Volume",
+      "passed": true,
+      "elapsed_seconds": 122.647
+    },
+    {
+      "selector": "DUNEUITests/PeriodHistoryShareUITests/testActivityManualWorkoutShowsPeriodHistory",
+      "route": "Activity → Recent Workouts → Manual Bench Press",
+      "default_metric": "Volume",
+      "passed": true,
+      "elapsed_seconds": 76.52
+    },
+    {
+      "selector": "DUNEUITests/PeriodHistoryShareUITests/testActivityHealthKitWorkoutShowsPeriodHistory",
+      "route": "Activity → Recent Workouts → Apple Health Running",
+      "default_metric": "Distance",
+      "passed": true,
+      "elapsed_seconds": 79.572
+    }
+  ],
+  "review": {
+    "branch": "codex/workout-history-default-metrics",
+    "timestamp": "2026-12-24T15:00:19+09:00",
+    "diff_lines": 258,
+    "reviewed_revision": "feb70b986644ffde00221becb6b118af73aef589",
+    "reviewers_run": [
+      "architecture/data integrity",
+      "SwiftUI/Apple UX/simplicity",
+      "performance/security/test quality"
+    ],
+    "reviewers_skipped": [
+      {
+        "name": "agent-native",
+        "reason": "No agent or skill changes"
+      }
+    ],
+    "findings": [
+      {
+        "priority": "P2",
+        "status": "Resolved",
+        "title": "Record-only or unclassified manual activity had the wrong default",
+        "commit": "feb70b986"
+      },
+      {
+        "priority": "P3",
+        "status": "Resolved",
+        "title": "Sessions selection assertion and weight-unit fixture isolation",
+        "commit": "feb70b986"
+      }
+    ],
+    "summary": {
+      "open_p1": 0,
+      "open_p2": 0,
+      "open_p3": 0
+    }
+  },
+  "capture_count": 7,
+  "prior_attempt": "Build interrupted before UI execution to apply review findings; subsumed by final build and results.",
+  "unverified": [
+    "iPad W27/W28",
+    "iPhone Duo folded/unfolded W27/W28",
+    "physical devices and real HealthKit data"
+  ]
+}
