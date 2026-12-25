@@ -88,7 +88,10 @@ actor HealthKitManager: HealthKitManaging {
     ]
 
     private var standardReadTypes: Set<HKObjectType> {
-        readTypes.union([HKObjectType.workoutType(), HKObjectType.activitySummaryType()])
+        var types = Set<HKObjectType>(readTypes)
+        types.insert(HKObjectType.workoutType())
+        types.insert(HKObjectType.activitySummaryType())
+        return types
     }
 
     func requestAuthorization() async throws {

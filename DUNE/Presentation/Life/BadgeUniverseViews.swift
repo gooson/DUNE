@@ -684,6 +684,8 @@ struct BadgeUniverseDetailView: View {
 }
 
 struct BadgeUniverseArtwork: View {
+    @Environment(\.appTheme) private var ringTheme
+    @Environment(\.colorScheme) private var ringScheme
     let model: BadgeUniverseModel
     let definition: BadgeUniverseDefinition
     let year: Int?
@@ -778,6 +780,17 @@ struct BadgeUniverseArtwork: View {
             ZStack {
                 if let name = model.artworkName(for: definition, year: year) {
                     Image(name).resizable().scaledToFit()
+                    if definition.isActivityRing {
+                        let palette = ActivityRingPalette(ringTheme, scheme: ringScheme)
+                        ForEach(0..<3, id: \.self) { index in
+                            Rectangle()
+                                .fill(palette.enamel[index])
+                                .frame(width: side * 0.053, height: side * 0.053)
+                                .rotationEffect(.degrees(45))
+                                .scaleEffect(x: 1, y: 0.46)
+                                .offset(x: CGFloat(index - 1) * side * 0.095, y: -side * 0.295)
+                        }
+                    }
                 } else {
                     if let template {
                         Image("BadgeUniverseTemplate-\(template)").resizable().scaledToFit()
