@@ -663,7 +663,8 @@ final class TodayNightSleepMirroredUITests: TodayNightSleepFixtureUITestBaseCase
         let disclosure = app.buttons["Sleep Records and Plan"].firstMatch
         XCTAssertTrue(disclosure.waitForExistence(timeout: 5))
         disclosure.auditTap()
-        XCTAssertTrue(app.staticTexts["7h 20min"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Recent Sleep Average, 7h 20min"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Sleep Debt, 1h 4min"].firstMatch.exists)
         captureToday("T03-H18-mirrored")
     }
 
@@ -770,5 +771,12 @@ final class TodayNightSleepShortUITests: TodayNightSleepFixtureUITestBaseCase {
         assertNightReading(revealToday("night-sleep-trend-reading"), contains: "Dec 12", "7h 40min")
         assertNightReading(revealToday("night-sleep-vital-reading"), contains: "Sleep Duration", "5h 5min")
         assertNightReading(revealToday("dashboard-recovery-last-sleep-value"), contains: "5h 5min")
+        var configuration = launchConfiguration
+        configuration.resetState = false
+        launchApp(with: configuration)
+        openRecoveryCard(duration: "5h 5min")
+        XCTAssertFalse(nightElement("dashboard-recovery-dismiss-sleep-short").exists)
+        XCTAssertFalse(nightElement("dashboard-recovery-sleep-card").staticTexts
+            .matching(NSPredicate(format: "label CONTAINS %@", "You only got 5h")).firstMatch.exists)
     }
 }

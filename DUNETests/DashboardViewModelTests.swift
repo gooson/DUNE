@@ -1187,7 +1187,10 @@ struct DashboardViewModelTests {
         let snapshot = SharedHealthSnapshot(
             hrvSamples: [], todayRHR: nil, yesterdayRHR: nil, latestRHR: nil, rhrCollection: [],
             todaySleepStages: stages, yesterdaySleepStages: [], latestSleepStages: nil,
-            sleepDailyDurations: [], conditionScore: nil, baselineStatus: nil,
+            sleepDailyDurations: [
+                .init(date: Date(), totalMinutes: 60, stageBreakdown: [:]),
+                .init(date: Date().addingTimeInterval(-86400), totalMinutes: 420, stageBreakdown: [:])
+            ], conditionScore: nil, baselineStatus: nil,
             recentConditionScores: [], failedSources: [], fetchedAt: Date()
         )
         let shared = MutableDashboardSharedHealthDataService(snapshot: snapshot)
@@ -1205,12 +1208,15 @@ struct DashboardViewModelTests {
         #expect(vm.sortedMetrics.contains { $0.category == .sleep })
         #expect(vm.latestSleepStages.first?.startDate == start)
         #expect(vm.recoveryNight?.minutes == 60)
+        #expect(vm.recoveryNight?.revision == snapshot.fetchedAt)
+        #expect(vm.recentSleepForPlan.map(\.minutes) == [420, 60])
 
         await shared.setSnapshot(makeEmptySharedSnapshot())
         await vm.loadData()
         #expect(!vm.sortedMetrics.contains { $0.category == .sleep })
         #expect(vm.latestSleepStages.isEmpty)
         #expect(vm.recoveryNight == nil)
+        #expect(vm.recentSleepForPlan.isEmpty)
     }
 
     @Test("Sleep falls back to latest when today is empty")

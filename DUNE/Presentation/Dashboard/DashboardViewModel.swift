@@ -66,11 +66,7 @@ final class DashboardViewModel {
     private(set) var sleepDeficitAnalysis: SleepDeficitAnalysis?
     private(set) var latestSleepStages: [SleepStage] = []
     private(set) var recoveryNight: RecoveryNight?
-    var recentSleepForPlan: [SleepDailySample] {
-        (sleepDeficitAnalysis?.dailyDeficits ?? []).suffix(7).map {
-            SleepDailySample(date: $0.date, minutes: $0.actualMinutes)
-        }
-    }
+    private(set) var recentSleepForPlan: [SleepDailySample] = []
     private var hasLoadedOnce = false
     private var conditionHourlySamples: [HRVSample] = []
     private var conditionHourlyRHR: [CalculateConditionScoreUseCase.Input.RHRDailyAverage] = []
@@ -84,6 +80,7 @@ final class DashboardViewModel {
         let metric: HealthMetric?
         let stages: [SleepStage]
         let failed: Bool
+        var recentSleep: [SleepDailySample] = []
     }
 
     /// Assembled briefing data for the morning briefing sheet.
@@ -307,7 +304,10 @@ final class DashboardViewModel {
         let canQueryHealthKit = (healthKitAvailable || canQueryMockBackedServices) && canLoadHealthKitData
         let canUseSharedSnapshot = canQueryMockBackedServices || !healthKitAvailable || canLoadHealthKitData
         isMirroredReadOnlyMode = !healthKitAvailable && !canQueryMockBackedServices
-        if !canUseSharedSnapshot { recoveryNight = nil }
+        if !canUseSharedSnapshot {
+            recoveryNight = nil
+            recentSleepForPlan = []
+        }
         errorMessage = nil
 
         // Optimistic update: only reset state on first load (skeleton display).
@@ -436,8 +436,9 @@ final class DashboardViewModel {
             sortedMetrics = allMetrics.sorted { $0.changeSignificance > $1.changeSignificance }
             if !sleepResult.failed || !canRetainHealthData {
                 latestSleepStages = sleepResult.metric == nil ? [] : sleepResult.stages
+                recentSleepForPlan = sleepResult.recentSleep
                 recoveryNight = makeRecoveryNight(metric: sleepResult.metric, snapshot: sharedSnapshot,
-                                                 revision: requestID)
+                                                 revision: sourceReadStartedAt)
                 if sleepResult.metric == nil {
                     sleepDeficitAnalysis = nil
                     baselineDeltasByMetricID["sleep"] = nil
@@ -660,7 +661,7 @@ final class DashboardViewModel {
     }
 
     private func makeRecoveryNight(metric: HealthMetric?, snapshot: SharedHealthSnapshot?,
-                                   revision: Int) -> RecoveryNight? {
+                                   revision: Date) -> RecoveryNight? {
         let calendar = Calendar.current
         let day = nowProvider()
         if let scenario = NightSleepFlowFixture.scenario, let now = NightSleepFlowFixture.now {
@@ -672,7 +673,7 @@ final class DashboardViewModel {
         let mirror = isMirroredReadOnlyMode ? snapshot?.sleepDailyDurations.map {
             SleepDailySample(date: $0.date, minutes: $0.totalMinutes)
         } : nil
-        return RecoveryNight(revision: revision, day: day, calendar: calendar, metricDate: metric?.date,
+        return RecoveryNight(revision: snapshot?.fetchedAt ?? revision, day: day, calendar: calendar, metricDate: metric?.date,
                              stages: latestSleepStages, mirroredSleep: mirror)
     }
 
@@ -693,7 +694,8 @@ final class DashboardViewModel {
             return SleepFetchResult(
                 metric: result.metric,
                 stages: result.stages,
-                failed: result.metric == nil && !snapshot.failedSources.isDisjoint(with: sleepRelatedSources)
+                failed: result.metric == nil && !snapshot.failedSources.isDisjoint(with: sleepRelatedSources),
+                recentSleep: result.recentSleep
             )
         }
         guard canQueryHealthKit else { return SleepFetchResult(metric: nil, stages: [], failed: false) }
@@ -1208,7 +1210,10 @@ final class DashboardViewModel {
             category: .sleep,
             isHistorical: isHistorical
         )
-        return SleepFetchResult(metric: metric, stages: stages, failed: false)
+        let recentSleep = recent14.sorted { $0.date < $1.date }.suffix(7).map {
+            SleepDailySample(date: $0.date, minutes: $0.totalMinutes)
+        }
+        return SleepFetchResult(metric: metric, stages: stages, failed: false, recentSleep: recentSleep)
     }
 
     private func fetchSleepData(from snapshot: SharedHealthSnapshot) -> SleepFetchResult {
@@ -1255,7 +1260,10 @@ final class DashboardViewModel {
             category: .sleep,
             isHistorical: sleepInput.isHistorical
         )
-        return SleepFetchResult(metric: metric, stages: sleepInput.stages, failed: false)
+        let recentSleep = recent14.sorted { $0.date < $1.date }.suffix(7).map {
+            SleepDailySample(date: $0.date, minutes: $0.totalMinutes)
+        }
+        return SleepFetchResult(metric: metric, stages: sleepInput.stages, failed: false, recentSleep: recentSleep)
     }
 
     private func fetchExerciseData() async throws -> [HealthMetric] {

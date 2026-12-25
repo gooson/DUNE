@@ -213,10 +213,10 @@ struct NightSleepInsightsTests {
         let day = calendar.startOfDay(for: Date(timeIntervalSinceReferenceDate: 800_000_000))
         let yesterday = try #require(calendar.date(byAdding: .day, value: -1, to: day))
         let stages = [stage(day, from: 1, to: 8), stage(day, from: 14, to: 15)]
-        let night = RecoveryNight(revision: 1, day: day, calendar: calendar, metricDate: day,
+        let night = RecoveryNight(revision: day, day: day, calendar: calendar, metricDate: day,
                                   stages: stages, mirroredSleep: nil)
         #expect(night?.minutes == 420)
-        #expect(RecoveryNight(revision: 1, day: day, calendar: calendar, metricDate: yesterday,
+        #expect(RecoveryNight(revision: day, day: day, calendar: calendar, metricDate: yesterday,
                               stages: stages, mirroredSleep: nil) == nil)
     }
 
@@ -224,7 +224,7 @@ struct NightSleepInsightsTests {
     func mirroredRecoveryNight() async throws {
         let day = calendar.startOfDay(for: Date(timeIntervalSinceReferenceDate: 800_000_000))
         let samples = [SleepDailySample(date: day, minutes: 375), SleepDailySample(date: day, minutes: .nan)]
-        let night = try #require(RecoveryNight(revision: 1, day: day, calendar: calendar, metricDate: day,
+        let night = try #require(RecoveryNight(revision: day, day: day, calendar: calendar, metricDate: day,
                                                stages: [stage(day, from: 1, to: 8)], mirroredSleep: samples))
         #expect(night.timeline == nil)
         let result = await night.load()

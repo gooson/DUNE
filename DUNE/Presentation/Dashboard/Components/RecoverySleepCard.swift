@@ -3,14 +3,14 @@ import Charts
 
 /// Keep the displayed total, sharing and overnight comparisons on the same wake day.
 struct RecoveryNight {
-    let revision: Int
+    let revision: Date
     let day: Date
     let calendar: Calendar
     let timeline: NightSleepTimeline?
     let mirroredSleep: [SleepDailySample]?
     let minutes: Double
 
-    init?(revision: Int, day: Date, calendar: Calendar, metricDate: Date?,
+    init?(revision: Date, day: Date, calendar: Calendar, metricDate: Date?,
           stages: [SleepStage], mirroredSleep: [SleepDailySample]?) {
         guard let metricDate, calendar.isDate(metricDate, inSameDayAs: day) else { return nil }
         let timeline = mirroredSleep == nil ? NightSleepTimeline.primary(stages: stages) : nil
@@ -49,7 +49,7 @@ struct RecoverySleepCard: View {
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var insights: NightSleepInsights?
-    @State private var loadedRevision: Int?
+    @State private var loadedRevision: Date?
     @State private var visible = false
 
     private var currentInsights: NightSleepInsights? {

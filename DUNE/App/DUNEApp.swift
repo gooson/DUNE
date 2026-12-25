@@ -336,6 +336,7 @@ struct DUNEApp: App {
 #if DEBUG
         if Self.shouldResetUITestState {
             TestDataSeeder.resetUserDefaults()
+            InsightCardDismissStore.shared.resetForUITesting()
             WorkoutSessionDraft.clear()
         }
 #endif
