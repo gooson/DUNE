@@ -262,9 +262,11 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
         navigateToDashboard()
         let row = "dashboard-workout-exercise-compact-run"
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(row, maxSwipes: 20))
+        let dashboard = app.scrollViews["dashboard-root-scroll"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible(row, in: dashboard))
         app.buttons[row].firstMatch.auditTap()
 
-        let scroll = app.scrollViews["metric-detail-screen-exercise"].firstMatch
+        let scroll = element("metric-detail-screen-exercise")
         XCTAssertTrue(scroll.waitForExistence(timeout: 10))
         let totals = element("exercise-period-totals")
         XCTAssertTrue(totals.waitForExistence(timeout: 15))
@@ -298,6 +300,7 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("body-history-metric-bodyMassIndex", maxSwipes: 8))
         bmi.auditTap()
         XCTAssertTrue(element("body-history-metric-detail").waitForExistence(timeout: 10))
+        element("body-history-metric-period-all").auditTap()
         XCTAssertTrue(element("body-history-metric-count").waitForExistence(timeout: 10))
     }
 

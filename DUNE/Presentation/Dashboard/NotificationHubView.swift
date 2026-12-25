@@ -1017,6 +1017,7 @@ private struct NotificationMessageDetailView: View {
                 }
             }
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("notification-message-measurements")
     }
 
