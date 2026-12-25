@@ -208,6 +208,31 @@ struct NightSleepInsightsTests {
         #expect(await source.queries.isEmpty)
     }
 
+    @Test("Today uses only the primary episode and rejects a historical fallback")
+    func recoveryNight() throws {
+        let day = calendar.startOfDay(for: Date(timeIntervalSinceReferenceDate: 800_000_000))
+        let yesterday = try #require(calendar.date(byAdding: .day, value: -1, to: day))
+        let stages = [stage(day, from: 1, to: 8), stage(day, from: 14, to: 15)]
+        let night = RecoveryNight(revision: day, day: day, calendar: calendar, metricDate: day,
+                                  stages: stages, mirroredSleep: nil)
+        #expect(night?.minutes == 420)
+        #expect(RecoveryNight(revision: day, day: day, calendar: calendar, metricDate: yesterday,
+                              stages: stages, mirroredSleep: nil) == nil)
+    }
+
+    @Test("The mirrored recovery card reads only valid totals on the selected day")
+    func mirroredRecoveryNight() async throws {
+        let day = calendar.startOfDay(for: Date(timeIntervalSinceReferenceDate: 800_000_000))
+        let samples = [SleepDailySample(date: day, minutes: 375), SleepDailySample(date: day, minutes: .nan)]
+        let night = try #require(RecoveryNight(revision: day, day: day, calendar: calendar, metricDate: day,
+                                               stages: [stage(day, from: 1, to: 8)], mirroredSleep: samples))
+        #expect(night.timeline == nil)
+        let result = await night.load()
+        #expect(result.trend.days.last?.minutes == night.minutes)
+        #expect(result.vitals.last?.value == 375)
+        #expect(result.vitals.dropLast().allSatisfy { $0.status == .unmeasured })
+    }
+
     private func stage(_ day: Date, from: Double, to: Double) -> SleepStage {
         SleepStage(stage: .core, duration: (to - from) * 3_600,
                    startDate: day.addingTimeInterval(from * 3_600), endDate: day.addingTimeInterval(to * 3_600))

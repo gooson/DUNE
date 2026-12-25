@@ -63,7 +63,9 @@ struct NightSleepInsightsQueryService: Sendable {
         let readings = await withTaskGroup(of: Vital.self) { group in
             for kind in kinds {
                 group.addTask { [source] in
+                    guard !Task.isCancelled else { return Vital(kind: kind, value: nil, range: nil) }
                     let samples = (try? await source.samples(for: kind, start: start, end: timeline.end)) ?? []
+                    guard !Task.isCancelled else { return Vital(kind: kind, value: nil, range: nil) }
                     return Self.vital(kind: kind, samples: samples, windows: windows)
                 }
             }

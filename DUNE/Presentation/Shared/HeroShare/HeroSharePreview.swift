@@ -130,6 +130,7 @@ struct HeroShareButton: View {
             selection = Selection(snapshot: snapshot, theme: theme, scheme: scheme)
         } label: {
             ShareCardIcon(tint: tint)
+                .dynamicTypeSize(...(snapshot.metric == .recovery ? .large : .accessibility5))
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Share Image")

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today · 회복 &amp; 수면 | DUNE</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f3ed;--ink:#231f1d;--muted:#706860;--rule:#27202023;--surface:#fffaf3ef;--accent:#8c5024;--sleep:#66549f;--violet:#8271bb;--green:#407754;--hot:#b14a28;--zone:#7160ac21;--sand:#ebd2b3;--mat:#ebe5dc;--frame:#f6efe3;--glaze:#fff9ee88;--sky:0;--w:402px;--size:16px;color-scheme:light}
+:root.dark{--paper:#181614;--ink:#fffaf5;--muted:#c2b8b2;--rule:#fff6ed28;--surface:#302923f5;--accent:#ffc486;--sleep:#bfadff;--violet:#ab99eb;--green:#9dd5a6;--hot:#ffae80;--zone:#ac9ff126;--sand:#663f24;--mat:#322e29;--frame:#251f1b;--glaze:#1a1411a6;--sky:.48;color-scheme:dark}
+:root.narrow{--w:320px}
+:root.large{--size:21px}
+body{background:var(--paper);color:var(--ink);margin:0;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.018em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button,a{color:inherit;touch-action:manipulation}
+button{display:flex;align-items:center;justify-content:center;gap:.35em;color:inherit;border:none;background:none;min-height:44px;min-width:44px;padding:0;font:inherit;letter-spacing:inherit;cursor:pointer;text-align:inherit}
+button:active{opacity:.64}
+:focus-visible{outline:3px solid var(--accent);outline-offset:1px;z-index:1}
+button,a,input{-webkit-tap-highlight-color:transparent}
+button svg{flex-shrink:0}
+svg{vertical-align:middle;width:1.18em;height:1.18em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+main{max-width:1220px;margin:auto;padding:0 28px 36px}
+.mast,.row,.line,.cap,.nav,.select,.pair,.vitals,.actions,.summaries,.buttons{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mast{height:68px;border-bottom:1px solid var(--rule);font-size:13px;color:var(--muted);margin-bottom:28px;flex-wrap:wrap}
+.brand{font-size:17px;letter-spacing:.29em;font-weight:760;color:var(--ink)}
+.brand svg{color:var(--accent);width:38px;height:26px;margin-right:9px}
+.grid{display:grid;grid-template-columns:minmax(244px,275px) repeat(2,minmax(0,var(--w)));gap:clamp(16px,2.5vw,38px);justify-content:center}
+aside{padding-top:28px;min-width:0}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(32px,3vw,42px);letter-spacing:-.058em;line-height:1.14;margin:10px 0 16px}
+p{color:var(--muted);line-height:1.65}
+.kicker{color:var(--accent);font-size:12px;letter-spacing:.13em;font-weight:680}
+.controls{margin:30px 0 24px;display:grid;gap:10px}
+.select,.buttons{padding:3px;background:var(--mat);border-radius:14px;gap:0}
+.select button,.buttons button{border-radius:11px;flex:1;font-size:13px;font-weight:590;color:var(--muted)}
+.select [aria-pressed=true],.buttons [aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px #24171118}
+.dark [data-value][aria-pressed=true]{background:#52483f;box-shadow:inset 0 0 0 1px #ffdfb522}
+.buttons{display:none}
+.help{border-top:1px solid var(--rule);padding:15px 0;font-size:14px}
+.help p{margin-top:5px}
+.help b{font-weight:650}
+small{color:var(--muted);font-size:.79em}
+.cap{font-size:14px;padding:0 5px 12px;font-weight:640}
+.cap small{font-weight:500;font-size:12px}
+.proposed .cap{color:var(--sleep)}
+figure{min-width:0}
+.app{background:var(--frame);border-radius:30px;padding:0 16px 16px;position:relative;box-shadow:0 10px 32px #31241510,0 0 0 1px var(--rule);isolation:isolate;font-size:var(--size);font-variant-numeric:tabular-nums;container-type:inline-size}
+.app:before{content:"";position:absolute;inset:0 0 auto;height:215px;z-index:-1;background:linear-gradient(transparent,var(--frame)),linear-gradient(rgb(0 0 0/var(--sky)),rgb(0 0 0/var(--sky))),url('../../../DUNE/Resources/ArtistEditions/desertWarm.jpg') center 90%/cover,var(--sand);border-radius:30px 30px 0 0}
+.nav{position:relative;justify-content:center;height:65px;font-weight:690;font-size:17px;letter-spacing:-.02em}
+.nav b{z-index:1}
+.nav .tools{display:flex;position:absolute;right:0;padding:9px 14px;gap:17px;background:var(--glaze);backdrop-filter:blur(20px);border:1px solid #fff5;border-radius:25px;color:var(--accent)}
+.nav .tools svg{width:21px;height:21px}
+.card{position:relative;background:var(--surface);box-shadow:0 1px 10px #3c240708,inset 0 0 0 1px var(--rule);border-radius:16px;padding:8px 16px 3px}
+.line{width:100%;font-weight:670;font-size:1.05em}
+.line span{display:flex;align-items:center;gap:.42em}
+.line span svg,.sub svg,.em,.vital[aria-pressed=true],.recent{color:var(--sleep)}
+.chev{width:1em;height:1em;stroke-width:2.5;color:var(--muted)}
+.pair{padding:6px 0 15px}
+.pair small{display:block;font-size:.85em}
+.duration{font-size:1.75em;font-weight:750;letter-spacing:-.045em;line-height:1.32;margin:3px 0}
+.debt{display:flex;align-items:center;gap:9px}
+.ring{width:40px;height:40px;position:relative;display:grid;place-items:center;color:var(--green)}
+.ring>svg:first-child{width:100%;height:100%;position:absolute;inset:0}
+.block{border-top:1px solid var(--rule);padding:13px 0 12px}
+.sub{display:flex;align-items:center;gap:6px;font-weight:650;font-size:.94em}
+.sub small{margin-left:auto;font-weight:500}
+.vitals{gap:0;margin:9px 0 5px;position:relative;align-items:stretch}
+.vital{display:flex;flex:1;flex-direction:column;min-width:44px;font-size:.74em;font-weight:550;gap:3px;border-radius:9px;padding-bottom:3px}
+.vital[aria-pressed=true]{background:var(--zone)}
+.vital span{display:flex;align-items:center;justify-content:center;height:3.7em;width:100%;background:linear-gradient(transparent 32%,var(--zone) 32% 68%,transparent 68%)}
+.vital i{width:12px;height:12px;border-radius:50%;border:3px solid var(--sleep);transform:translateY(var(--shift,0))}
+.vital .high i{background:var(--hot);border:none;transform:translateY(-1.22em);clip-path:polygon(50% 0,100% 96%,0 96%);border-radius:0}
+.vital .miss,.vital .wait{font-size:.92em;height:4.02em;background:transparent;color:var(--muted)}
+.vital svg{height:1.3em;width:1.3em}
+.readout{font-size:.83em;min-height:27px;flex-wrap:wrap;gap:3px 8px}
+.readout b{font-weight:640}
+.readout small{font-size:.94em}
+.summaries{margin:10px 0 11px;flex-wrap:wrap}
+.summaries b{display:block;font-size:1.08em;letter-spacing:-.03em}
+.summaries small{display:block}
+.plot{position:relative;height:74px;margin:0 2px 0 29px;border-bottom:1px solid var(--rule);border-top:1px solid var(--rule);background:linear-gradient(transparent 49%,var(--rule) 49% 50%,transparent 50%)}
+.plot .axis span{height:12px}
+.plot .bars{display:flex;align-items:flex-end;height:100%}
+.plot .bars span{height:100%;flex:1;position:relative;display:flex;align-items:flex-end;justify-content:center}
+.plot i{width:64%;max-width:34px;border-radius:2px 2px 0 0;background:var(--muted);opacity:.46}
+.plot .live i{background:var(--violet);opacity:.94}
+.plot .picked{background:var(--zone)}
+.plot .picked i{background:var(--sleep);opacity:1}
+.plot input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:crosshair;touch-action:pan-y}
+.plot:focus-within{outline:2px solid var(--accent)}
+.axis{position:absolute;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;top:-6px;bottom:-6px;right:calc(100% + 6px);line-height:12px;font-size:11px;color:var(--muted)}
+.dates{margin:5px 0 0 29px;color:var(--muted);font-size:.72em}
+.tick{position:absolute;height:2px;background:currentColor;box-shadow:0 0 0 1px var(--surface)}
+.earlier{color:var(--muted)}
+.old .plot{height:84px;margin-top:12px}
+.old .plot i{background:var(--sleep)}
+.old .dates{justify-content:space-around;gap:0}
+.callout{font-size:.84em;color:var(--muted);border-top:1px solid var(--rule);gap:5px;min-height:52px}
+.callout button{justify-content:flex-end;padding-right:3px}
+.callout>svg{color:var(--sleep);flex-shrink:0}
+.callout span{flex:1}
+.actions{border-top:1px solid var(--rule);color:var(--accent);font-weight:620;font-size:.94em;padding:2px 0}
+.actions button.share{margin-left:auto;justify-content:flex-end;padding-right:2px;color:var(--ink);font-size:1.12em}
+.actions .chev{color:inherit}
+.note{font-size:.82em;line-height:1.52;color:var(--muted);margin-top:8px}
+dialog{color:var(--ink);width:min(400px,calc(100% - 20px));padding:14px 18px 22px;border:none;box-shadow:0 20px 80px #0003;border-radius:25px;background:var(--frame);font-size:var(--size)}
+dialog::backdrop{background:#18120b66;backdrop-filter:blur(6px)}
+dialog h2{font-size:1.08em}
+dialog .block{margin-top:8px}
+dialog .card{margin-top:10px;padding-bottom:10px;container-type:inline-size}
+dialog .plot{height:100px}
+dialog .row button{color:var(--accent);font-size:.9em;font-weight:650}
+dialog .dates{font-size:.7em}
+dialog .note{margin-bottom:8px}
+footer{color:var(--muted);font-size:12px;line-height:1.65;margin:26px 0 0;padding-top:15px;border-top:1px solid var(--rule)}
+footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:16px;text-underline-offset:4px}
+.large .pair,.large .vitals,.large .summaries{flex-direction:column;align-items:stretch}
+.large .vital{flex-direction:row;justify-content:flex-start;gap:9px;font-size:.85em;min-height:44px;padding:4px}
+.large .vital span{height:40px;width:62px;font-size:14px}
+.large .vital .high i{transform:translateY(-13px)}
+.large .row,.large .sub,.large .actions{flex-wrap:wrap}
+.large .sub small{margin-left:0}
+.large .dates{font-size:13px}
+@container (max-width:310px){
+ .card{padding-left:12px;padding-right:12px}
+ .duration{font-size:1.46em}
+ .debt{gap:5px}
+ .ring{width:32px;height:32px}
+ .sub,.readout,.summaries,.pair{flex-wrap:wrap}
+ .vital{font-size:.72em}
+ .sub small{margin-left:0}
+}
+@media(max-width:1050px){
+ main{max-width:884px;padding:0 20px 24px}
+ .grid{grid-template-columns:repeat(2,minmax(0,var(--w)));gap:20px}
+ aside{grid-column:1/-1;padding:0}
+ .controls{margin:14px 0 2px;grid-template-columns:1.5fr 1fr 1fr}
+ .help{display:none}
+ .mast{height:54px;margin-bottom:18px}
+ h1{font-size:31px;margin:3px 0 7px}
+ .kicker{display:none}
+}
+@media(max-width:700px){
+ main{padding:0 8px 18px}
+ .grid{grid-template-columns:minmax(0,var(--w));gap:12px}
+ .mast,footer,aside{margin-inline:6px}
+ .brand{font-size:14px}
+ .brand svg{width:28px}
+ .mast{font-size:11px;margin-bottom:10px}
+ h1{font-size:25px}
+ aside p,.cap{font-size:13px}
+ .controls{grid-template-columns:1fr 1.2fr;gap:5px;margin-top:10px}
+ .select:first-child,.buttons{grid-column:1/-1}
+ .buttons{display:flex}
+ .cap,.old,.before .proposed{display:none}
+ .before .old{display:block}
+ .app{padding:0 9px 9px;border-radius:23px}
+}
+</style>
+<main>
+<header class="mast"><span class="brand"><svg viewBox="0 0 40 25"><path d="M1 17Q9 16 18 6Q28 18 39 17M1 21Q13 20 21 14Q30 21 39 21"/><circle cx="30" cy="6" r="3" fill="currentColor" stroke="none"/></svg>DUNE</span><span>Today · 구현 전 시안 · 예시 데이터</span></header>
+<div class="grid">
+<aside>
+<div class="kicker">TODAY &nbsp; / &nbsp; T03</div>
+<h1>회복 &amp; 수면</h1>
+<p>지난밤 활력 징후가 평소 범위에 들었는지, 최근 수면 시간은 어떻게 달라졌는지 한 카드에서 살펴보세요.</p>
+<div class="controls">
+<div class="select" role="group" aria-label="기록 상태" data-key="state"><button data-value="full">정상</button><button data-value="partial">일부 누락</button><button data-value="scarce">기록 부족</button></div>
+<div class="select" role="group" aria-label="밝기" data-key="theme"><button data-value="light">라이트</button><button data-value="dark">다크</button></div>
+<div class="select" role="group" aria-label="화면 크기" data-key="size"><button data-value="default">기본</button><button data-value="narrow">320px</button><button data-value="large">큰 글씨</button></div>
+<div class="buttons" data-key="view" role="group" aria-label="카드 비교"><button data-value="before">기존</button><button data-value="after">제안</button></div>
+</div>
+<div class="help"><b>평소 범위와 비교</b><p>지표를 누르면 지난밤 측정값과 개인별 범위가 표시돼요. 측정하지 못한 항목과 기준을 계산 중인 항목도 구분해요.</p></div>
+<div class="help"><b>28일을 한 그래프로</b><p>막대를 눌러 날짜별 기록을 읽어 보세요. 이전 23일과 최근 5일의 평균은 기록이 있는 날로만 계산해요.</p></div>
+<div class="help"><b>두 가지 상세 경로</b><p>카드 제목은 수면 지표로, 하단의 ‘지난밤 수면’은 활력 징후와 추세 상세로 이어져요.</p></div>
+</aside>
+<figure class="old"><figcaption class="cap">기존 <small>7일 기록</small></figcaption><div class="app" id="old"></div></figure>
+<figure class="proposed"><figcaption class="cap">제안 <small>활력 징후 · 28일 추세</small></figcaption><div class="app" id="new"></div></figure>
+</div>
+<footer>예시 기준일은 12월 25일이에요. 기존 카드도 현재 코드의 배치를 따라 같은 예시 값으로 재구성했어요. 상세와 공유는 시안 안의 미리보기이며 기록을 저장하거나 전송하지 않아요.<br>
+<a href="../full-redesign-map/review/today-reading-v2-2026-10-25/index.html">이전 Today 캡처</a>
+<a href="../phone-design-map/actual/night-sleep-insights-2026-12-24/index.html">지난밤 수면 실제 화면</a>
+<a href="index.html">레이아웃 맵</a></footer>
+</main>
+<dialog aria-labelledby="detailTitle"><div class="row"><h2 id="detailTitle"></h2><button id="close">닫기</button></div><div id="detail"></div></dialog>
+<script>
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const glyphs={
+ bed:'M2 19v-9h20v9M2 15h20M4 10V5h16v5M12 5v5',
+ heart:'M12 21 3 12C-2 4 8 0 12 7c4-7 14-3 9 5Z',
+ lungs:'M12 3v9m0-4-5 6m5-6 5 6M9 8C6 5 2 14 2 19c0 3 7 1 7-1Zm6 0c3-3 7 6 7 11 0 3-7 1-7-1Z',
+ temp:'M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0M12 9v8m6-11h2m-2 4h2',
+ drop:'M12 2C9 8 5 11 5 15a7 7 0 0 0 14 0C19 11 15 8 12 2Z',
+ moon:'M19 16A9 9 0 0 1 8 4a9 9 0 1 0 11 12Z',
+ pulse:'M1 12h5L9 3l5 18 4-13 2 4h3',trend:'M3 3v17h18M6 14l5-5 4 3 6-7m-5 0h5v5',
+ share:'M5 10H3v12h18V10h-2M12 15V2M7 7l5-5 5 5',
+ close:'M6 6l12 12M6 18 18 6',chev:'m9 5 7 7-7 7',
+ bell:'M4 17h16l-2-4V9a6 6 0 0 0-12 0v4ZM10 20a2 2 0 0 0 4 0M12 2v1',
+ gear:'M10 2h4l1 3 3 1 2-1 2 4-2 2v2l2 2-2 4-2-1-3 1-1 3h-4l-1-3-3-1-2 1-2-4 2-2v-2L2 9l2-4 2 1 3-1ZM16 12a4 4 0 1 0-8 0 4 4 0 1 0 8 0',
+};
+const icon=k=>`<svg class="${k}" aria-hidden="true" viewBox="0 0 24 24"><path d="${glyphs[k]}"/></svg>`;
+const mode={state:'full',theme:'light',size:'default',view:'after'};
+const params=new URLSearchParams(location.search);
+for(const button of $$('[data-value]')){
+ const k=button.parentElement.dataset.key,v=button.dataset.value;
+ if(params.get(k)===v)mode[k]=v;
+ button.onclick=()=>{mode[k]=v;if(k==='state')reset();render()};
+}
+const all=[385,436,369,420,350,402,392,455,375,407,395,362,399,420,415,365,411,389,428,462,390,351,387,425,463,391,443,438];
+const day=i=>i<3?'11월 '+(28+i)+'일':'12월 '+(i-2)+'일';
+const format=n=>n==null?'기록 없음':(n>=60?Math.floor(n/60)+'시간 ':'')+(n%60||!n?n%60+'분':'');
+function mean(vals){const present=vals.filter(Boolean);return present.length?Math.round(present.reduce((a,b)=>a+b,0)/present.length):null}
+let data,scarce,partial,selected,index,dismissed,debt,vitals;
+function reset(){
+ partial=mode.state==='partial';scarce=mode.state==='scarce';dismissed=false;selected=0;index=27;
+ data=all.map((n,i)=>scarce&&i<26||partial&&[2,6,14,19,24].includes(i)?null:n);
+ const recent=data.slice(-14).filter(Boolean),avg=recent.reduce((a,b)=>a+b)/recent.length;
+ debt=scarce?null:Math.round(data.slice(-7).reduce((sum,n)=>sum+(n?Math.max(0,avg-n):0),0));
+ vitals=[
+ ['heart','심박수','심박수',partial?'62 bpm':'54 bpm','49–58 bpm'],
+ ['lungs','호흡','호흡수','14회/분','13–16회/분'],
+ ['temp','손목 온도','손목 온도 변화',scarce||partial?'':'+0.1°C','−0.3~+0.3°C'],
+ ['drop','혈중 산소','혈중 산소','97%','95–99%'],
+ ['bed','수면','수면 시간',format(data[27]),'6시간 3분~7시간 38분']
+ ].map(([icon,label,name,value,range],i)=>({icon,label,name,value,range,state:scarce?'wait':partial?['high','miss','wait','ok','ok'][i]:'ok'}));
+}
+function summary(){
+ return `<div class="pair"><div><small>지난 수면</small><div class="duration">${format(data[27])}</div><small>${day(27)}</small></div>
+ ${debt==null?'':`<div class="debt"><span class="ring" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" stroke-width="4" opacity=".18"/><circle cx="20" cy="20" r="18" pathLength="600" stroke-width="4" stroke-dasharray="${debt} 600" transform="rotate(-90 20 20)"/></svg>${icon('moon')}</span><div><small>수면 부채</small><b>${format(debt)}</b></div></div>`}</div>`
+}
+const statuses={ok:'평소 범위',high:'평소보다 높음',miss:'미측정',wait:'계산 중'};
+function readVital(){
+ const v=vitals[selected];
+ if(v.state==='miss')return '<b>'+v.name+'</b><small>지난밤 측정 기록이 없어요.</small>';
+ if(v.state==='wait')return '<b>'+v.name+' '+v.value+'</b><small>'+(scarce?'측정됨':'평소 범위 계산 중')+'</small>';
+ return `<b>${v.name} ${v.value}</b><small>평소 ${v.range}</small>`;
+}
+function vitalSection(){
+ return `<section class="block"><h3 class="sub">${icon('pulse')}수면 중 활력 징후<small>${scarce?'평소 범위 계산 중':partial?'심박수 평소보다 높음':'5개 모두 평소 범위'}</small></h3>
+ <div class="vitals">${vitals.map((v,i)=>`<button class="vital" data-i="${i}" style="--shift:${[0,2,-2,-1,-4][i]}px" aria-pressed="${selected===i}" aria-label="${v.name} ${statuses[v.state]}"><span class="${v.state}">${['miss','wait'].includes(v.state)?statuses[v.state]:'<i></i>'}</span>${icon(v.icon)}${v.label}</button>`).join('')}</div>
+ <div class="readout row" aria-live="polite">${readVital()}</div>
+ ${scarce?'<p class="note">지표마다 지난밤을 제외한 7일 이상의 기록이 필요해요.</p>':''}</section>`
+}
+function graph(old){
+ const vals=old?data.slice(-7):data;
+ const lines=old?'':[[0,23,mean(data.slice(0,23))],[23,5,mean(data.slice(23))]].map(([start,count,n])=>n==null?'':`<b class="tick ${start?'recent':'earlier'}" style="left:${100*start/28}%;width:${100*count/28}%;bottom:${100*n/600}%"></b>`).join('');
+ return `<div class="plot"><div class="axis"><span>10</span><span>5</span><span>0</span></div>
+ <div class="bars" aria-hidden="true">${vals.map((n,i)=>`<span class="${old||i>=23?'live':''} ${!old&&i===index?'picked':''}">${n?`<i style="height:${100*n/600}%"></i>`:''}</span>`).join('')}</div>
+ ${lines}${old?'':'<input type="range" min="0" max="27" value="'+index+'" aria-label="날짜별 수면 시간" aria-valuetext="'+readDate()+'">'}</div>
+ <div class="dates row">${(old?['토','일','월','화','수','목','금']:['11/28','12/5','12/12','12/19','12/25']).map(t=>'<span>'+t+'</span>').join('')}</div>`
+}
+function readDate(){return day(index)+' · '+format(data[index])}
+function trend(){
+ const prev=data.slice(0,23),last=data.slice(-5),a=mean(prev),b=mean(last);
+ return `<section class="block"><h3 class="sub">${icon('trend')}수면 시간 추세<small>최근 28일 · 시간</small></h3>
+ <div class="summaries">${[prev,last].map((v,i)=>`<div class="${i?'recent':''}"><small>${i?'최근 5일':'이전 23일'} 평균 · ${v.filter(Boolean).length}일 기록</small><b>${format(mean(v))}</b></div>`).join('')}</div>
+ ${graph(false)}
+ <div class="readout row"><small class="date" aria-live="polite">${readDate()}</small><b class="recent">${a==null?'비교할 기록 부족':'하루 평균 '+format(Math.abs(b-a))+(b>a?' 증가':' 감소')}</b></div></section>`
+}
+function historyChart(){
+ return scarce?'':`<section class="block"><div class="row"><small>수면 기록 (시간)</small><small>12월 19일~25일</small></div>${graph(true)}${partial?'<p class="note">기록이 없는 날은 비워 뒀어요.</p>':''}</section>`;
+}
+function card(old){
+ return `<div class="nav"><b>Today</b><span class="tools" aria-hidden="true">${icon('bell')}${icon('gear')}</span></div>
+ <article class="card"><button class="line" data-detail="metric" aria-label="회복 & 수면, 수면 지표 상세"><span>${icon('bed')}회복 &amp; 수면</span>${icon('chev')}</button>
+ ${summary()}${old?historyChart():vitalSection()+trend()}
+ ${scarce||dismissed?'':`<div class="callout row">${icon('moon')}<span>어제보다 5분 짧게 잤어요.</span><button aria-label="수면 인사이트 닫기" data-dismiss>${icon('close')}</button></div>`}
+ <div class="actions">${old?'':'<button data-detail="night">지난밤 수면'+icon('chev')+'</button>'}<button class="share" data-detail="share" aria-label="회복과 수면 공유 미리보기">${icon('share')}</button></div></article>`
+}
+function render(){
+ document.documentElement.className=[mode.theme,mode.size,mode.view].join(' ');
+ for(const button of $$('[data-value]'))button.setAttribute('aria-pressed',mode[button.parentElement.dataset.key]===button.dataset.value);
+ $('#old').innerHTML=card(true);$('#new').innerHTML=card(false);
+}
+function openDetail(key){
+ $('#detailTitle').textContent={metric:'수면 지표',night:'지난밤 수면',share:'공유 미리보기'}[key];
+ const content=key==='night'?vitalSection()+trend():summary()+(key==='metric'?historyChart():'');
+ const note={metric:'기존 수면 지표 상세의 요약이에요.',night:'지난밤 수면 상세의 활력 징후와 추세 부분이에요.',share:'지난 수면과 확인된 수면 부채만 담은 예시예요. 외부로 전송되지 않아요.'};
+ $('#detail').innerHTML='<p class="note">'+note[key]+'</p><div class="card">'+content+'</div>';
+ $('dialog').showModal();$('dialog').scrollTop=0;
+}
+$('#close').onclick=()=>$('dialog').close();
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-dismiss')){dismissed=true;const dest=b.closest('article').querySelector('.share');$$('.callout').forEach(el=>el.remove());dest.focus({preventScroll:true})}
+ if(b.dataset.detail)openDetail(b.dataset.detail);
+ if(b.dataset.i!==undefined){selected=+b.dataset.i;$$('.vital').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.i===selected));$$('.vitals + .readout').forEach(el=>el.innerHTML=readVital())}
+});
+function chooseDate(n){
+ index=n;
+ $$('.plot input').forEach(el=>{el.value=n;el.setAttribute('aria-valuetext',readDate());el.parentElement.querySelectorAll('.bars span').forEach((s,i)=>s.classList.toggle('picked',i===index))});
+ $$('.date').forEach(el=>el.textContent=readDate());
+}
+document.addEventListener('input',e=>{if(e.target.matches('.plot input'))chooseDate(+e.target.value)});
+function scrub(e){
+ if(!e.target.matches('.plot input'))return;
+ const r=e.target.getBoundingClientRect();chooseDate(Math.min(27,Math.max(0,Math.floor((e.clientX-r.left)*28/r.width))));
+}
+document.addEventListener('pointerdown',e=>{if(e.target.matches('.plot input')){e.preventDefault();e.target.focus({preventScroll:true});e.target.setPointerCapture(e.pointerId);scrub(e)}});
+document.addEventListener('pointermove',e=>{if(e.buttons===1)scrub(e)});
+reset();render();
+</script>
+</html>

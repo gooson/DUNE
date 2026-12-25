@@ -1,0 +1,391 @@
+Optional(Attributes: Application, 0x1032935c0, pid: 25626, label: 'Dune'
+Element subtree:
+ →Application, 0x1032935c0, pid: 25626, label: 'Dune'
+    Window (Main), 0x103293200, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x103293340, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x103293700, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x103290dc0, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x103292f80, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x103293480, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x107437980, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x107436bc0, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x107437200, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x107434f00, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x107435040, {{0.0, 0.0}, {440.0, 956.0}}
+                        Other, 0x107434640, {{0.0, 0.0}, {440.0, 956.0}}
+                          Other, 0x107435180, {{0.0, 0.0}, {440.0, 956.0}}
+                            NavigationBar, 0x107434280, {{0.0, 62.0}, {440.0, 54.0}}, identifier: 'Today'
+                              Other, 0x1074375c0, {{24.0, 66.0}, {48.0, 36.0}}
+                                Other, 0x107434000, {{24.0, 66.0}, {48.0, 36.0}}
+                                  Button, 0x107434c80, {{24.0, 66.0}, {48.0, 36.0}}, identifier: 'dashboard-date-picker', label: 'Select date', value: Today
+                              StaticText, 0x107437480, {{196.0, 73.7}, {48.0, 20.7}}, label: 'Today'
+                              Other, 0x107434500, {{300.0, 66.0}, {116.0, 36.0}}
+                                Other, 0x107437e80, {{300.0, 66.0}, {116.0, 36.0}}
+                                  Button, 0x107437340, {{300.0, 66.0}, {56.0, 36.0}}, identifier: 'dashboard-toolbar-notifications', label: 'Notifications', value: 3 unread notificat...
+                                    Image, 0x107436e40, {{300.0, 66.0}, {56.0, 36.0}}, identifier: 'bell', label: 'Notifications'
+                                    StaticText, 0x107435a40, {{324.7, 71.0}, {16.3, 15.0}}, identifier: 'dashboard-notifications-unread-badge', label: '3'
+                                  Button, 0x107434780, {{368.0, 66.0}, {48.0, 36.0}}, identifier: 'dashboard-toolbar-settings', label: 'Settings'
+                            Other, 0x107437d40, {{0.0, 0.0}, {440.0, 956.0}}
+                              Other, 0x107437700, {{0.0, 0.0}, {440.0, 956.0}}
+                                Other, 0x1074370c0, {{0.0, 0.0}, {440.0, 956.0}}
+                                  Other, 0x107436d00, {{0.0, 0.0}, {440.0, 956.0}}
+                                    Image, 0x107434b40, {{-38.3, 0.0}, {517.0, 956.0}}
+                                    ScrollView, 0x107437c00, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'dashboard-root-scroll'
+                                      Other, 0x1074343c0, {{0.0, -1759.0}, {440.0, 4409.7}}
+                                        Button, 0x107436940, {{32.0, -1719.0}, {376.0, 14.3}}, identifier: 'dashboard-hero-condition', label: 'CONDITION'
+                                          StaticText, 0x107436800, {{32.0, -1719.0}, {376.0, 14.3}}, identifier: 'dashboard-hero-heading', label: 'CONDITION'
+                                          Image, 0x107434a00, {{121.7, -1717.3}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                        Button, 0x107436f80, {{32.0, -1692.7}, {376.0, 262.3}}, identifier: 'dashboard-hero-ring-dashboard-hero-trend-dashboard-hourly-condition-chart', label: 'Condition score 84, Excellent, You're in top shape, Time to sleep. Tomorrow starts with good rest, Condition Trend, Today, Score Trend', value: Rising. From Dec 2...
+                                          Other, 0x107437840, {{32.0, -1692.7}, {104.0, 104.0}}, identifier: 'dashboard-hero-ring', label: 'Condition score 84, Excellent'
+                                            StaticText, 0x1074348c0, {{60.8, -1662.2}, {46.3, 43.0}}, label: '84'
+                                          StaticText, 0x107436580, {{148.0, -1672.8}, {152.0, 20.3}}, label: 'You're in top shape'
+                                          StaticText, 0x106457700, {{148.0, -1646.5}, {248.0, 38.0}}, label: 'Time to sleep. Tomorrow starts with good rest'
+                                          StaticText, 0x106454640, {{32.0, -1576.7}, {114.3, 18.0}}, identifier: 'dashboard-hero-trend', label: 'Condition Trend'
+                                          StaticText, 0x106454280, {{374.0, -1574.8}, {34.0, 14.3}}, label: 'Today'
+                                          Other, 0x106457c00, {{32.0, -1550.7}, {376.0, 65.3}}, identifier: 'dashboard-hourly-condition-chart', label: 'Score Trend', value: Rising. From Dec 2...
+                                            Other, 0x106455a40, {{32.0, -1550.7}, {376.0, 48.0}}
+                                              Other, 0x106455400, {{15.1, -1550.7}, {42.2, 48.0}}, label: '1,798,210,000 to 1,798,212,000', value: 71
+                                              Other, 0x106455900, {{310.3, -1550.7}, {42.2, 48.0}}, label: '1,798,224,000 to 1,798,226,000', value: 84
+                                              Other, 0x106457d40, {{32.0, -1540.7}, {376.0, 1.0}}, value: 84
+                                            StaticText, 0x1064570c0, {{193.7, -1498.7}, {102.3, 13.3}}, label: 'Dec 26 at 12:00 AM'
+                                            StaticText, 0x106457340, {{300.0, -1498.7}, {6.7, 13.3}}, label: '–'
+                                            StaticText, 0x106455540, {{310.7, -1498.7}, {97.3, 13.3}}, label: 'Dec 26 at 4:00 AM'
+                                          Other, 0x106454500, {{32.0, -1460.3}, {376.0, 29.3}}
+                                            StaticText, 0x106455180, {{32.0, -1460.3}, {184.0, 29.3}}, identifier: 'dashboard-hero-baseline-HRV vs 14d avg', label: 'HRV vs 14d avg, 7'
+                                              StaticText, 0x1064552c0, {{40.0, -1452.3}, {84.3, 13.3}}, label: 'HRV vs 14d avg'
+                                              StaticText, 0x106457e80, {{200.7, -1452.3}, {7.3, 13.3}}, label: '7'
+                                            StaticText, 0x106457840, {{224.0, -1460.3}, {184.0, 29.3}}, identifier: 'dashboard-hero-baseline-RHR vs 14d avg', label: 'RHR vs 14d avg, -4'
+                                              StaticText, 0x106455cc0, {{232.0, -1452.3}, {84.3, 13.3}}, label: 'RHR vs 14d avg'
+                                              StaticText, 0x106455680, {{387.3, -1452.3}, {12.7, 13.3}}, label: '-4'
+                                        Button, 0x106456080, {{360.0, -1413.3}, {48.0, 44.0}}, identifier: 'hero-share-condition', label: 'Share Image', value: Condition
+                                        StaticText, 0x1064543c0, {{100.0, -1317.3}, {228.7, 20.3}}, identifier: 'today-competition-invitation', label: 'This Week’s Workout League'
+                                        StaticText, 0x106456f80, {{100.0, -1293.0}, {238.7, 38.0}}, label: 'Connect Game Center to compete with friends.'
+                                        Button, 0x1064548c0, {{364.0, -1317.3}, {44.0, 44.0}}, identifier: 'today-competition-dismiss', label: 'Dismiss'
+                                        Button, 0x106006e40, {{32.0, -1243.0}, {376.0, 46.0}}, identifier: 'today-competition-join', label: 'View Workout League'
+                                        Button, 0x106005b80, {{40.0, -1137.0}, {360.0, 44.0}}, identifier: 'today-energy-open', label: 'Energy Balance, View Energy Timeline'
+                                          StaticText, 0x106005900, {{40.0, -1125.2}, {123.0, 20.3}}, label: 'Energy Balance'
+                                          StaticText, 0x106007840, {{256.3, -1122.2}, {126.3, 14.3}}, label: 'View Energy Timeline'
+                                          Image, 0x106005a40, {{393.0, -1120.3}, {6.3, 10.7}}, identifier: 'chevron.forward', label: 'Forward'
+                                        StaticText, 0x1060075c0, {{233.3, -1053.0}, {166.7, 14.3}}, identifier: 'today-energy-unavailable', label: 'More Health Records Needed'
+                                        Other, 0x1060070c0, {{16.0, -994.7}, {408.0, 432.7}}, identifier: 'today-insight-card'
+                                          Image, 0x106004500, {{16.0, -994.7}, {408.0, 150.0}}, label: 'TodayInsightNight'
+                                          StaticText, 0x106007d40, {{33.0, -977.7}, {122.7, 24.0}}, identifier: 'today-brief-heading', label: 'Today Insight'
+                                          StaticText, 0x106007480, {{272.3, -971.0}, {126.7, 15.7}}, label: 'Checked at 4:57 AM'
+                                          StaticText, 0x106007ac0, {{33.0, -935.3}, {139.3, 20.3}}, label: 'Last night’s sleep'
+                                          StaticText, 0x106007e80, {{33.0, -911.0}, {153.0, 40.7}}, identifier: 'today-brief-sleep', label: '3h 34min'
+                                          StaticText, 0x106007980, {{33.0, -854.3}, {120.0, 18.0}}, label: 'Last night’s sleep'
+                                          Other, 0x106004dc0, {{188.3, -849.3}, {142.7, 8.0}}
+                                          StaticText, 0x106004280, {{339.0, -854.3}, {68.0, 18.0}}, identifier: 'today-brief-sleep-comparison-value', label: '3h 34min'
+                                          StaticText, 0x10b290000, {{33.0, -828.3}, {147.3, 18.0}}, label: 'Recent sleep average'
+                                          Other, 0x10b290140, {{188.3, -823.3}, {142.7, 8.0}}
+                                          StaticText, 0x10b290280, {{339.0, -828.3}, {68.0, 18.0}}, identifier: 'today-brief-sleep-average', label: '7h 29min'
+                                          StaticText, 0x10b2903c0, {{33.0, -802.3}, {295.3, 14.3}}, label: 'Average of 1 recorded nights in the previous 14 days'
+                                          StaticText, 0x10b290500, {{33.0, -780.0}, {122.3, 18.0}}, label: 'Resting heart rate'
+                                          StaticText, 0x10b290640, {{33.0, -780.0}, {374.0, 18.0}}, identifier: 'today-brief-rhr', label: 'Resting heart rate, 50 bpm'
+                                          StaticText, 0x10b290780, {{33.0, -745.7}, {265.7, 38.0}}, identifier: 'today-brief-sleep-interpretation', label: 'Sleep was 235 min shorter than your recent average.'
+                                          Button, 0x10b2908c0, {{33.0, -703.7}, {374.0, 44.0}}, identifier: 'today-brief-evidence-link', label: 'Measurement evidence'
+                                            StaticText, 0x10b290a00, {{33.0, -703.7}, {374.0, 44.0}}, label: 'Measurement evidence'
+                                            Image, 0x10b290b40, {{399.7, -687.7}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x10b290c80, {{33.0, -651.7}, {147.7, 15.7}}, identifier: 'today-brief-no-plan', label: 'No workout planned yet.'
+                                          Button, 0x10b290dc0, {{359.0, -623.0}, {48.0, 44.0}}, identifier: 'hero-share-insight', label: 'Share Image', value: Today's Insight
+                                        Button, 0x10b290f00, {{33.0, -525.0}, {374.0, 44.0}}, identifier: 'today-briefing-archive', label: 'Past Briefings, No saved briefing'
+                                          Image, 0x10b291040, {{37.3, -512.0}, {19.7, 18.0}}, identifier: 'archivebox', label: 'Archive'
+                                          StaticText, 0x10b291180, {{73.0, -512.0}, {99.3, 18.0}}, label: 'Past Briefings'
+                                          StaticText, 0x10b2912c0, {{286.3, -510.2}, {99.3, 14.3}}, label: 'No saved briefing'
+                                          Image, 0x10b291400, {{400.0, -508.3}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                        Button, 0x10b291540, {{33.0, -464.7}, {374.0, 44.0}}, identifier: 'today-checkin', label: 'Check-in, Checking notification schedule…'
+                                          Image, 0x10b291680, {{37.0, -452.7}, {20.0, 20.0}}, identifier: 'clock', label: 'Clock'
+                                          StaticText, 0x10b2917c0, {{73.0, -451.7}, {64.7, 18.0}}, label: 'Check-in'
+                                          StaticText, 0x10b291900, {{201.3, -449.8}, {184.3, 14.3}}, label: 'Checking notification schedule…'
+                                          Image, 0x10b291a40, {{400.0, -448.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                        StaticText, 0x10b291b80, {{32.0, -367.7}, {102.3, 20.3}}, label: 'Day Timeline'
+                                        StaticText, 0x10b291cc0, {{367.3, -362.7}, {40.7, 14.3}}, identifier: 'today-timeline-preview-date', label: 'Dec 26'
+                                        Other, 0x10b291e00, {{103.0, -331.3}, {8.0, 8.0}}, identifier: 'today-timeline-marker-workout-record-76AB552B-8392-4FF6-AAA5-0D7777F8DB99', label: '바벨 벤치프레스', value: 12:00 AM
+                                        StaticText, 0x10b291f40, {{95.2, -282.2}, {23.7, 13.3}}, identifier: 'today-timeline-dial-preview', label: 'Now'
+                                        StaticText, 0x10b292080, {{82.2, -266.8}, {49.7, 20.3}}, identifier: 'today-timeline-now', label: '04:57'
+                                        Other, 0x10b2921c0, {{163.7, -285.5}, {8.0, 8.0}}, identifier: 'today-timeline-marker-habit-409A4611-E9F7-4118-B6FE-F527906AF9A9', label: 'Morning Stretch', value: 4:57 AM
+                                        Other, 0x10b292300, {{150.0, -226.7}, {8.3, 8.3}}, identifier: 'today-timeline-marker-sleep-819907200.0', label: 'Sleep Ended', value: 8:46 AM
+                                        StaticText, 0x10b292440, {{205.0, -310.8}, {59.0, 18.0}}, label: '4:57 AM'
+                                        StaticText, 0x10b292580, {{276.0, -310.8}, {116.0, 18.0}}, label: 'Morning Stretch'
+                                        StaticText, 0x10b2926c0, {{276.0, -290.8}, {62.0, 14.3}}, label: 'Completed'
+                                        StaticText, 0x10b292800, {{276.0, -274.5}, {21.0, 14.3}}, label: 'Life'
+                                        StaticText, 0x10b292940, {{205.0, -252.2}, {59.0, 18.0}}, label: '8:46 AM'
+                                        StaticText, 0x10b292a80, {{276.0, -252.2}, {89.3, 18.0}}, label: 'Sleep Ended'
+                                        StaticText, 0x10b292bc0, {{276.0, -232.2}, {67.3, 14.3}}, label: '7 hr, 46 min'
+                                        Button, 0x10b292d00, {{32.0, -173.0}, {376.0, 44.0}}, identifier: 'today-timeline-open', label: 'View Day Timeline'
+                                          StaticText, 0x10b292e40, {{32.0, -173.0}, {376.0, 44.0}}, label: 'View Day Timeline'
+                                          Image, 0x10b292f80, {{401.0, -156.3}, {6.3, 10.7}}, identifier: 'chevron.forward', label: 'Forward'
+                                        Button, 0x10b2930c0, {{360.0, -116.0}, {48.0, 44.0}}, identifier: 'hero-share-timeline', label: 'Share Image', value: Day Timeline
+                                        Other, 0x10b293200, {{16.0, -36.0}, {408.0, 631.3}}, identifier: 'dashboard-recovery-sleep-card'
+                                          Other, 0x10b293340, {{16.0, -36.0}, {408.0, 631.3}}
+                                          Button, 0x10b293480, {{32.0, -20.0}, {376.0, 44.0}}, identifier: 'dashboard-recovery-sleep-details', label: 'Recovery & Sleep'
+                                            StaticText, 0x10b2935c0, {{32.0, -20.0}, {376.0, 44.0}}, label: 'Recovery & Sleep'
+                                            Image, 0x10b293700, {{34.0, -5.0}, {21.7, 14.7}}, identifier: 'bed.double.fill', label: 'Bedtime'
+                                            Image, 0x10b293840, {{211.0, -1.3}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x10b293980, {{32.0, 34.0}, {71.7, 18.0}}, label: 'Last Sleep'
+                                          StaticText, 0x10b293ac0, {{32.0, 56.0}, {126.3, 33.7}}, identifier: 'dashboard-recovery-last-sleep-value', label: '6h 42min'
+                                          Image, 0x10b293c00, {{282.3, 65.0}, {44.0, 44.0}}, identifier: 'dashboard-recovery-sleep-debt', label: 'Selected', Selected
+                                          StaticText, 0x10b293d40, {{332.3, 65.7}, {75.7, 18.0}}, identifier: 'dashboard-recovery-sleep-debt', label: 'Sleep Debt'
+                                          StaticText, 0x10b293e80, {{32.0, 93.7}, {39.0, 14.3}}, identifier: 'dashboard-recovery-last-sleep-date', label: 'Dec 13'
+                                          StaticText, 0x10744c000, {{332.3, 87.7}, {40.0, 20.3}}, identifier: 'dashboard-recovery-sleep-debt', label: '0min'
+                                          Other, 0x10744c140, {{32.0, 128.3}, {376.0, 147.7}}, identifier: 'night-sleep-vitals-card'
+                                            Image, 0x10744c280, {{33.7, 130.0}, {17.0, 18.0}}, identifier: 'waveform.path.ecg', label: 'Ecg Waveform Path'
+                                            StaticText, 0x10744c3c0, {{33.7, 128.3}, {193.7, 20.3}}, label: 'Overnight Vital Signs'
+                                            StaticText, 0x10744c500, {{241.3, 133.3}, {166.7, 14.3}}, identifier: 'night-sleep-vitals-status', label: 'All 3 measured in usual range'
+                                            Button, 0x10744c640, {{32.0, 161.3}, {72.0, 82.7}}, identifier: 'night-sleep-vital-heart-rate', label: 'Heart Rate', value: 54 bpm, Usual, Selected
+                                              Other, 0x10744c780, {{32.0, 161.3}, {72.0, 44.0}}
+                                              Image, 0x10744c8c0, {{62.0, 210.3}, {12.0, 11.3}}, identifier: 'heart.fill', label: 'Love'
+                                              StaticText, 0x10744ca00, {{38.7, 226.7}, {58.7, 13.3}}, label: 'Heart Rate'
+                                            Button, 0x10744cb40, {{108.0, 161.3}, {72.0, 83.0}}, identifier: 'night-sleep-vital-respiratory-rate', label: 'Respiratory Rate', value: Unmeasured
+                                              StaticText, 0x10744cc80, {{110.7, 176.7}, {66.7, 13.3}}, label: 'Unmeasured'
+                                              Image, 0x10744cdc0, {{135.7, 210.3}, {17.0, 11.7}}, identifier: 'lungs.fill', label: 'Lungs, Filled'
+                                              StaticText, 0x10744cf00, {{117.3, 227.0}, {53.3, 13.3}}, label: 'Breathing'
+                                            Button, 0x10744d040, {{184.0, 161.3}, {72.0, 84.7}}, identifier: 'night-sleep-vital-wrist-temperature', label: 'Wrist Temperature', value: Unmeasured
+                                              StaticText, 0x10744d180, {{186.7, 176.7}, {66.7, 13.3}}, label: 'Unmeasured'
+                                              Image, 0x10744d2c0, {{216.7, 210.3}, {8.3, 13.3}}, identifier: 'thermometer.medium', label: 'Thermometer At A Medium Temperature'
+                                              StaticText, 0x10744d400, {{189.2, 228.7}, {61.7, 13.3}}, label: 'Wrist Temp'
+                                            Button, 0x10744d540, {{260.0, 161.3}, {72.0, 83.7}}, identifier: 'night-sleep-vital-oxygen-saturation', label: 'Blood Oxygen', value: 97%, Usual
+                                              Other, 0x10744d680, {{260.0, 161.3}, {72.0, 44.0}}
+                                              Image, 0x10744d7c0, {{291.7, 210.3}, {8.7, 12.3}}, identifier: 'drop.fill', label: 'Water Drop'
+                                              StaticText, 0x10744d900, {{275.3, 227.7}, {41.3, 13.3}}, label: 'Oxygen'
+                                            Button, 0x10744da40, {{336.0, 161.3}, {72.0, 81.7}}, identifier: 'night-sleep-vital-sleep-duration', label: 'Sleep Duration', value: 6h 42min, Usual
+                                              Other, 0x10744db80, {{336.0, 161.3}, {72.0, 44.0}}
+                                              Image, 0x10744dcc0, {{364.3, 210.3}, {15.3, 10.3}}, identifier: 'bed.double.fill', label: 'Bedtime'
+                                              StaticText, 0x10744de00, {{356.7, 225.7}, {30.7, 13.3}}, label: 'Sleep'
+                                            StaticText, 0x10744df40, {{32.0, 258.0}, {376.0, 18.0}}, identifier: 'night-sleep-vital-reading', label: 'Heart Rate, 54 bpm, Usual range 49 bpm–61 bpm'
+                                              StaticText, 0x10744e080, {{32.0, 258.0}, {76.7, 18.0}}, label: 'Heart Rate'
+                                              StaticText, 0x10744e1c0, {{112.7, 258.0}, {55.0, 18.0}}, label: '54 bpm'
+                                              StaticText, 0x10744e300, {{244.3, 259.8}, {163.7, 14.3}}, label: 'Usual range 49 bpm–61 bpm'
+                                          Other, 0x10744e440, {{32.0, 296.3}, {376.0, 224.0}}, identifier: 'night-sleep-trend-card'
+                                            StaticText, 0x10744e580, {{34.0, 296.3}, {196.0, 20.3}}, label: 'Sleep Duration Trend'
+                                            Image, 0x10744e6c0, {{34.0, 298.3}, {18.7, 16.3}}, identifier: 'chart.xyaxis.line', label: 'Xy Axis With A Trend Line'
+                                            StaticText, 0x10744e800, {{334.3, 301.3}, {73.7, 14.3}}, label: 'Last 28 Days'
+                                            Other, 0x10744e940, {{32.0, 328.7}, {289.0, 52.0}}, identifier: 'night-sleep-trend-summary'
+                                              StaticText, 0x10744ea80, {{32.0, 328.7}, {102.0, 52.0}}, identifier: 'night-sleep-trend-period-previous', label: 'Previous 23 Days, 6h 35min, 20 nights recorded'
+                                                StaticText, 0x10744ebc0, {{32.0, 328.7}, {102.0, 14.3}}, label: 'Previous 23 Days'
+                                                StaticText, 0x10744ed00, {{32.0, 345.0}, {75.7, 20.3}}, label: '6h 35min'
+                                                StaticText, 0x10744ee40, {{32.0, 367.3}, {99.7, 13.3}}, label: '20 nights recorded'
+                                              StaticText, 0x10744ef80, {{228.0, 328.7}, {93.0, 52.0}}, identifier: 'night-sleep-trend-period-recent', label: 'Last 5 Days, 7h 5min, 5 nights recorded'
+                                                StaticText, 0x10744f0c0, {{228.0, 328.7}, {68.3, 14.3}}, label: 'Last 5 Days'
+                                                StaticText, 0x10744f200, {{228.0, 345.0}, {65.0, 20.3}}, label: '7h 5min'
+                                                StaticText, 0x10744f340, {{228.0, 367.3}, {93.0, 13.3}}, label: '5 nights recorded'
+                                            Other, 0x10744f480, {{32.0, 392.7}, {376.0, 76.0}}, identifier: 'night-sleep-trend-chart', label: 'Daily sleep duration chart', value: Nov 26 · No record
+                                            StaticText, 0x10744f5c0, {{32.0, 480.7}, {38.0, 13.3}}, label: 'Nov 16'
+                                            StaticText, 0x10744f700, {{370.0, 480.7}, {38.0, 13.3}}, label: 'Dec 13'
+                                            StaticText, 0x10744f840, {{32.0, 506.0}, {110.7, 14.3}}, identifier: 'night-sleep-trend-reading', label: 'Nov 26 · No record'
+                                            StaticText, 0x10744f980, {{266.7, 506.0}, {141.3, 14.3}}, identifier: 'night-sleep-trend-comparison', label: 'Daily average up 30 min'
+                                          Button, 0x10744fac0, {{32.0, 535.3}, {316.0, 44.0}}, identifier: 'dashboard-recovery-night-link', label: 'Last Night’s Sleep'
+                                            StaticText, 0x10744fc00, {{32.0, 535.3}, {316.0, 44.0}}, label: 'Last Night’s Sleep'
+                                            Image, 0x10744fd40, {{33.3, 548.3}, {18.7, 18.0}}, identifier: 'waveform.path', label: 'Waveform'
+                                            Image, 0x10744fe80, {{340.7, 551.3}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          Button, 0x106420000, {{360.0, 535.3}, {48.0, 44.0}}, identifier: 'hero-share-recovery', label: 'Share Image', value: Recovery & Sleep
+                                        StaticText, 0x106420140, {{32.0, 631.3}, {144.7, 20.3}}, label: 'Cumulative Stress'
+                                        StaticText, 0x106420280, {{32.0, 659.7}, {210.3, 20.3}}, identifier: 'dashboard-stress-evidence-unavailable', label: 'Stress evidence unavailable'
+                                        StaticText, 0x1064203c0, {{32.0, 688.0}, {376.0, 20.3}}, identifier: 'dashboard-stress-source-hrv', label: 'HRV, Recorded'
+                                          StaticText, 0x106420500, {{32.0, 688.0}, {376.0, 20.3}}, label: 'HRV, Recorded'
+                                          StaticText, 0x106420640, {{32.0, 688.0}, {33.7, 20.3}}, label: 'HRV'
+                                        StaticText, 0x106420780, {{32.0, 716.3}, {376.0, 20.3}}, identifier: 'dashboard-stress-source-sleep', label: 'Sleep, Need More Data'
+                                          StaticText, 0x1064208c0, {{32.0, 716.3}, {376.0, 20.3}}, label: 'Sleep, Need More Data'
+                                          StaticText, 0x106420a00, {{32.0, 716.3}, {43.0, 20.3}}, label: 'Sleep'
+                                        StaticText, 0x106420b40, {{32.0, 744.7}, {376.0, 20.3}}, identifier: 'dashboard-stress-source-training', label: 'Training Load, Recorded'
+                                          StaticText, 0x106420c80, {{32.0, 744.7}, {102.3, 20.3}}, label: 'Training Load'
+                                          StaticText, 0x106420dc0, {{32.0, 744.7}, {376.0, 20.3}}, label: 'Training Load, Recorded'
+                                        Other, 0x106420f00, {{16.0, 802.0}, {408.0, 103.0}}, identifier: 'dashboard-smart-insights-section'
+                                          Image, 0x106421040, {{18.0, 802.3}, {10.0, 17.3}}, identifier: 'lightbulb.fill', label: 'Lightbulb'
+                                          StaticText, 0x106421180, {{35.0, 802.0}, {57.0, 18.0}}, label: 'Insights'
+                                          Image, 0x1064212c0, {{39.0, 845.7}, {19.7, 20.3}}, identifier: 'dashboard-insight-night-rest', label: 'Clear Night'
+                                          StaticText, 0x106421400, {{69.0, 844.0}, {66.7, 18.0}}, identifier: 'dashboard-insight-night-rest', label: 'Recovery'
+                                          Button, 0x106421540, {{363.0, 844.0}, {44.0, 44.0}}, identifier: 'dashboard-insight-night-rest', label: 'Dismiss'
+                                          StaticText, 0x106421680, {{69.0, 864.0}, {163.7, 14.3}}, identifier: 'dashboard-insight-night-rest', label: 'Wind down for a restful night'
+                                        Other, 0x1064217c0, {{20.0, 925.0}, {347.0, 44.0}}, identifier: 'dashboard-quick-actions'
+                                          Button, 0x106421900, {{20.0, 925.0}, {126.0, 44.0}}, identifier: 'dashboard-quick-action-weight', label: 'Log Weight'
+                                            StaticText, 0x106421a40, {{20.0, 925.0}, {126.0, 44.0}}, label: 'Log Weight'
+                                            Image, 0x106421b80, {{33.7, 939.3}, {15.3, 15.7}}, identifier: 'scalemass.fill', label: 'Scale For Weighing Mass, Filled'
+                                          Button, 0x106421cc0, {{154.0, 925.0}, {90.3, 44.0}}, identifier: 'dashboard-quick-action-sleep', label: 'Sleep'
+                                            StaticText, 0x106421e00, {{154.0, 925.0}, {90.3, 44.0}}, label: 'Sleep'
+                                            Image, 0x106421f40, {{168.0, 940.7}, {18.7, 12.7}}, identifier: 'bed.double.fill', label: 'Bedtime'
+                                          Button, 0x106422080, {{252.3, 925.0}, {114.7, 44.0}}, identifier: 'dashboard-quick-action-pin-habits', label: 'Pin habits'
+                                            StaticText, 0x1064221c0, {{252.3, 925.0}, {114.7, 44.0}}, label: 'Pin habits'
+                                            Image, 0x106422300, {{267.3, 938.3}, {11.7, 17.3}}, identifier: 'pin.fill', label: 'Pin'
+                                        Other, 0x106422440, {{16.0, 989.0}, {408.0, 168.3}}, identifier: 'seasonal-mission-entry'
+                                          Button, 0x106422580, {{16.0, 989.0}, {408.0, 108.0}}, identifier: 'today-seasonal-missions', label: 'Badge Collection, Badges 0 · Events 0'
+                                            Image, 0x1064226c0, {{44.0, 1012.7}, {61.0, 61.0}}, label: 'SeasonalMission-new-year'
+                                            StaticText, 0x106422800, {{136.0, 1021.8}, {135.0, 20.3}}, label: 'Badge Collection'
+                                            Image, 0x106422940, {{401.3, 1038.0}, {6.0, 10.3}}, identifier: 'chevron.right', label: 'Forward'
+                                            StaticText, 0x106422a80, {{136.0, 1046.2}, {136.0, 18.0}}, label: 'Badges 0 · Events 0'
+                                          Other, 0x106422bc0, {{16.0, 989.0}, {408.0, 168.3}}
+                                          Button, 0x106422d00, {{16.0, 1097.3}, {408.0, 60.0}}, identifier: 'seasonal-mission-active-entry', label: 'Upcoming, New Year'
+                                            StaticText, 0x106422e40, {{40.0, 1120.2}, {60.0, 14.3}}, label: 'Upcoming'
+                                            StaticText, 0x106422f80, {{116.0, 1118.3}, {67.3, 18.0}}, label: 'New Year'
+                                            Image, 0x1064230c0, {{401.3, 1122.3}, {6.0, 10.3}}, identifier: 'chevron.right', label: 'Forward'
+                                        Image, 0x106423200, {{23.0, 1178.7}, {11.7, 17.3}}, identifier: 'pin.fill', label: 'Pin'
+                                        StaticText, 0x106423340, {{41.7, 1178.3}, {49.3, 18.0}}, label: 'Pinned'
+                                        Button, 0x106423480, {{392.7, 1178.3}, {27.3, 18.0}}, identifier: 'dashboard-pinned-edit', label: 'Edit'
+                                        Other, 0x1064235c0, {{16.0, 1209.3}, {408.0, 234.7}}, identifier: 'dashboard-pinned-grid'
+                                          Button, 0x106423700, {{16.0, 1209.3}, {199.0, 234.7}}, identifier: 'dashboard-metric-hrv', label: 'HRV, 66, ms, vs yesterday, 1, Recent records · own scale, Dec 26, 2026 at 12:00 AM'
+                                            Other, 0x106423840, {{16.0, 1209.3}, {199.0, 234.7}}
+                                            StaticText, 0x106423980, {{33.3, 1238.0}, {55.7, 18.0}}, label: 'HRV'
+                                            Image, 0x106423ac0, {{33.3, 1239.3}, {15.0, 16.0}}, identifier: 'waveform.path.ecg', label: 'Ecg Waveform Path'
+                                            StaticText, 0x106423c00, {{32.0, 1277.3}, {45.0, 40.7}}, identifier: 'dashboard-workout-value-hrv', label: '66'
+                                            StaticText, 0x106423d40, {{81.0, 1298.3}, {17.0, 14.3}}, label: 'ms'
+                                            StaticText, 0x106423e80, {{32.0, 1328.0}, {66.0, 13.3}}, label: 'vs yesterday'
+                                            Image, 0x106424000, {{109.0, 1331.0}, {7.0, 7.0}}, identifier: 'arrow.up.right', label: 'Up-Right Diagonal Arrow'
+                                            StaticText, 0x106424140, {{119.0, 1328.0}, {7.3, 13.3}}, label: '1'
+                                            Other, 0x106424280, {{31.2, 1350.6}, {168.5, 35.5}}
+                                            StaticText, 0x1064243c0, {{32.0, 1393.3}, {141.3, 13.3}}, label: 'Recent records · own scale'
+                                            StaticText, 0x106424500, {{32.0, 1414.7}, {31.3, 13.3}}, label: 'Dec 26, 2026 at 12:00 AM'
+                                          Button, 0x106424640, {{225.0, 1209.3}, {199.0, 234.7}}, identifier: 'dashboard-metric-rhr', label: 'RHR, 54, bpm, vs yesterday, 2, Recent records · own scale, Dec 26, 2026 at 12:00 AM'
+                                            Other, 0x106424780, {{225.0, 1209.3}, {199.0, 234.7}}
+                                            StaticText, 0x1064248c0, {{243.0, 1238.3}, {56.3, 18.0}}, label: 'RHR'
+                                            Image, 0x106424a00, {{243.0, 1240.7}, {15.0, 14.0}}, identifier: 'heart.fill', label: 'Love'
+                                            StaticText, 0x106424b40, {{241.0, 1277.3}, {45.0, 40.7}}, identifier: 'dashboard-workout-value-rhr', label: '54'
+                                            StaticText, 0x106424c80, {{290.0, 1298.3}, {25.3, 14.3}}, label: 'bpm'
+                                            StaticText, 0x106424dc0, {{241.0, 1328.0}, {66.0, 13.3}}, label: 'vs yesterday'
+                                            Image, 0x106424f00, {{318.0, 1331.0}, {7.0, 7.0}}, identifier: 'arrow.down.right', label: 'Down-Right Diagonal Arrow'
+                                            StaticText, 0x106425040, {{328.0, 1328.0}, {7.3, 13.3}}, label: '2'
+                                            Other, 0x106425180, {{240.2, 1350.6}, {168.5, 35.5}}
+                                            StaticText, 0x1064252c0, {{241.0, 1393.3}, {141.3, 13.3}}, label: 'Recent records · own scale'
+                                            StaticText, 0x106425400, {{241.0, 1414.7}, {31.3, 13.3}}, label: 'Dec 26, 2026 at 12:00 AM'
+                                        StaticText, 0x106425540, {{354.3, 1464.0}, {69.7, 13.3}}, label: 'Updated 37 seconds ago'
+                                        Other, 0x106425680, {{16.0, 1498.0}, {408.0, 598.4}}, identifier: 'dashboard-section-activity'
+                                          StaticText, 0x1064257c0, {{17.7, 1498.0}, {77.0, 18.0}}, label: 'Activity'
+                                          Image, 0x106425900, {{17.7, 1498.7}, {13.0, 16.7}}, identifier: 'figure.run', label: 'Running'
+                                          Button, 0x106425a40, {{16.0, 1526.7}, {199.0, 171.3}}, identifier: 'dashboard-metric-steps', label: 'Steps, 8,200, steps, vs yesterday, 535, Dec 26, 2026 at 4:57 AM'
+                                            Other, 0x106425b80, {{16.0, 1526.7}, {199.0, 171.3}}
+                                            StaticText, 0x106425cc0, {{33.3, 1555.6}, {62.7, 18.0}}, label: 'Steps'
+                                            Image, 0x106425e00, {{33.3, 1555.7}, {11.3, 18.0}}, identifier: 'figure.walk', label: 'Walk'
+                                            StaticText, 0x106425f40, {{32.0, 1594.7}, {99.7, 40.7}}, identifier: 'dashboard-workout-value-steps', label: '8,200'
+                                            StaticText, 0x106426080, {{135.7, 1615.7}, {31.0, 14.3}}, label: 'steps'
+                                            StaticText, 0x1064261c0, {{32.0, 1645.3}, {66.0, 13.3}}, label: 'vs yesterday'
+                                            Image, 0x106426300, {{109.0, 1648.7}, {7.0, 7.0}}, identifier: 'arrow.down.right', label: 'Down-Right Diagonal Arrow'
+                                            StaticText, 0x106426440, {{119.0, 1645.3}, {22.0, 13.3}}, label: '535'
+                                            StaticText, 0x106426580, {{32.0, 1668.7}, {31.3, 13.3}}, label: 'Dec 26, 2026 at 4:57 AM'
+                                          Button, 0x1064266c0, {{225.0, 1526.7}, {199.0, 171.3}}, identifier: 'dashboard-metric-exercise', label: 'Exercise, 48, min, vs 14d avg, 16, Dec 25, 2026 at 4:57 AM'
+                                            Other, 0x106426800, {{225.0, 1526.7}, {199.0, 171.3}}
+                                            StaticText, 0x106426940, {{242.3, 1556.3}, {82.3, 18.0}}, label: 'Exercise'
+                                            Image, 0x106426a80, {{242.3, 1556.3}, {12.7, 16.3}}, identifier: 'flame.fill', label: 'Flame'
+                                            StaticText, 0x106426bc0, {{241.0, 1594.7}, {45.0, 40.7}}, identifier: 'dashboard-workout-value-exercise', label: '48'
+                                            StaticText, 0x106426d00, {{290.0, 1615.7}, {20.7, 14.3}}, label: 'min'
+                                            StaticText, 0x106426e40, {{241.0, 1645.3}, {55.7, 13.3}}, label: 'vs 14d avg'
+                                            Image, 0x106426f80, {{307.7, 1648.7}, {7.0, 7.0}}, identifier: 'arrow.down.right', label: 'Down-Right Diagonal Arrow'
+                                            StaticText, 0x1064270c0, {{317.7, 1645.3}, {14.7, 13.3}}, label: '16'
+                                            StaticText, 0x106427200, {{241.0, 1668.7}, {52.0, 13.3}}, label: 'Dec 25, 2026 at 4:57 AM'
+                                          Button, 0x106427340, {{16.0, 1708.0}, {408.0, 167.3}}, identifier: 'dashboard-metric-exercise', label: 'Walking, 6,874, steps, No comparison record, Dec 5, 2026 at 4:57 AM'
+                                            Other, 0x106427480, {{16.0, 1708.0}, {408.0, 167.3}}
+                                            StaticText, 0x1064275c0, {{33.3, 1737.0}, {78.3, 18.0}}, label: 'Walking'
+                                            Image, 0x106427700, {{33.3, 1737.0}, {11.3, 18.0}}, identifier: 'figure.walk', label: 'Walk'
+                                            StaticText, 0x106427840, {{32.0, 1776.0}, {99.7, 40.7}}, identifier: 'dashboard-workout-value-exercise-walking-steps', label: '6,874'
+                                            StaticText, 0x106427980, {{135.7, 1797.0}, {31.0, 14.3}}, label: 'steps'
+                                            StaticText, 0x106427ac0, {{32.0, 1824.7}, {116.7, 13.3}}, label: 'No comparison record'
+                                            StaticText, 0x106427c00, {{32.0, 1846.0}, {41.3, 13.3}}, label: 'Dec 5, 2026 at 4:57 AM'
+                                          StaticText, 0x106427d40, {{16.0, 1885.3}, {97.7, 14.3}}, label: 'Exercise by Type'
+                                          Button, 0x106427e80, {{16.0, 1909.7}, {408.0, 60.7}}, identifier: 'dashboard-workout-exercise-tempo run', label: 'Tempo Run, Dec 25, 2026 at 4:57 AM, 48, min'
+                                            Other, 0x10b294000, {{16.0, 1909.7}, {408.0, 60.7}}
+                                            Image, 0x10b294140, {{31.3, 1924.7}, {10.3, 13.3}}, identifier: 'figure.run', label: 'Running'
+                                            StaticText, 0x10b294280, {{48.0, 1924.3}, {64.7, 14.3}}, identifier: 'dashboard-workout-title-exercise-tempo run', label: 'Tempo Run'
+                                            StaticText, 0x10b2943c0, {{359.3, 1928.0}, {26.0, 24.0}}, identifier: 'dashboard-workout-value-exercise-tempo run', label: '48'
+                                            StaticText, 0x10b294500, {{30.0, 1943.0}, {52.0, 13.3}}, identifier: 'dashboard-workout-date-exercise-tempo run', label: 'Dec 25, 2026 at 4:57 AM'
+                                            StaticText, 0x10b294640, {{389.3, 1935.7}, {20.7, 14.3}}, label: 'min'
+                                          Button, 0x10b294780, {{16.0, 1980.3}, {408.0, 62.0}}, identifier: 'dashboard-workout-exercise-upper strength', label: 'Upper Strength, Dec 24, 2026 at 4:57 AM, 78, min'
+                                            Other, 0x10b2948c0, {{16.0, 1980.3}, {408.0, 62.0}}
+                                            Image, 0x10b294a00, {{31.3, 1995.3}, {14.3, 14.7}}, identifier: 'figure.strengthtraining.traditional', label: 'Figure Doing Traditional Strength Training'
+                                            StaticText, 0x10b294b40, {{52.0, 1995.7}, {89.7, 14.3}}, identifier: 'dashboard-workout-title-exercise-upper strength', label: 'Upper Strength'
+                                            StaticText, 0x10b294c80, {{359.3, 1999.3}, {26.0, 24.0}}, identifier: 'dashboard-workout-value-exercise-upper strength', label: '78'
+                                            StaticText, 0x10b294dc0, {{389.3, 2007.0}, {20.7, 14.3}}, label: 'min'
+                                            StaticText, 0x10b294f00, {{30.0, 2015.0}, {36.3, 13.3}}, identifier: 'dashboard-workout-date-exercise-upper strength', label: 'Dec 24, 2026 at 4:57 AM'
+                                          Button, 0x10b295040, {{16.0, 2052.3}, {408.0, 44.0}}, identifier: 'dashboard-workout-more', label: 'Show more exercises', value: Collapsed
+                                            StaticText, 0x10b295180, {{134.7, 2065.3}, {148.7, 18.0}}, label: 'Show more exercises'
+                                            Image, 0x10b2952c0, {{290.3, 2070.7}, {13.0, 7.7}}, identifier: 'chevron.down', label: 'Go Down'
+                                        Other, 0x10b295400, {{16.0, 2116.3}, {408.0, 440.0}}, identifier: 'dashboard-section-body'
+                                          StaticText, 0x10b295540, {{18.0, 2116.3}, {66.0, 18.0}}, label: 'Body'
+                                          Image, 0x10b295680, {{18.0, 2118.7}, {19.3, 13.0}}, identifier: 'bed.double.fill', label: 'Bedtime'
+                                          Button, 0x10b2957c0, {{16.0, 2144.3}, {199.0, 234.7}}, identifier: 'dashboard-metric-sleep', label: 'Sleep, 7h 10min, vs yesterday, 16, Recent records · own scale, Dec 26, 2026 at 12:00 AM'
+                                            Other, 0x10b295900, {{16.0, 2144.3}, {199.0, 234.7}}
+                                            StaticText, 0x10b295a40, {{33.3, 2173.7}, {64.7, 18.1}}, label: 'Sleep'
+                                            Image, 0x10b295b80, {{33.3, 2173.7}, {15.3, 17.7}}, identifier: 'moon.zzz.fill', label: 'Snooze'
+                                            StaticText, 0x10b295cc0, {{32.0, 2212.3}, {153.0, 40.7}}, identifier: 'dashboard-workout-value-sleep', label: '7h 10min'
+                                            StaticText, 0x10b295e00, {{32.0, 2263.0}, {66.0, 13.3}}, label: 'vs yesterday'
+                                            Image, 0x10b295f40, {{109.0, 2266.0}, {7.0, 7.0}}, identifier: 'arrow.up.right', label: 'Up-Right Diagonal Arrow'
+                                            StaticText, 0x10b296080, {{119.0, 2263.0}, {14.7, 13.3}}, label: '16'
+                                            Other, 0x10b2961c0, {{31.2, 2285.6}, {168.5, 35.5}}
+                                            StaticText, 0x10b296300, {{32.0, 2328.3}, {141.3, 13.3}}, label: 'Recent records · own scale'
+                                            StaticText, 0x10b296440, {{32.0, 2349.7}, {31.3, 13.3}}, label: 'Dec 26, 2026 at 12:00 AM'
+                                          Button, 0x10b296580, {{225.0, 2144.3}, {199.0, 234.7}}, identifier: 'dashboard-metric-weight', label: 'Weight, 78.3, kg, No comparison record, Dec 26, 2026 at 4:57 AM'
+                                            Other, 0x10b2966c0, {{225.0, 2144.3}, {199.0, 234.7}}
+                                            Image, 0x10b296800, {{242.7, 2174.3}, {15.7, 16.3}}, identifier: 'scalemass.fill', label: 'Scale For Weighing Mass, Filled'
+                                            StaticText, 0x10b296940, {{242.7, 2173.5}, {75.7, 18.0}}, label: 'Weight'
+                                            StaticText, 0x10b296a80, {{241.0, 2212.3}, {77.0, 40.7}}, identifier: 'dashboard-workout-value-weight', label: '78.3'
+                                            StaticText, 0x10b296bc0, {{322.0, 2233.3}, {13.7, 14.3}}, label: 'kg'
+                                            StaticText, 0x10b296d00, {{241.0, 2261.0}, {116.7, 13.3}}, label: 'No comparison record'
+                                            StaticText, 0x10b296e40, {{241.0, 2282.3}, {31.3, 13.3}}, label: 'Dec 26, 2026 at 4:57 AM'
+                                          Button, 0x10b296f80, {{16.0, 2389.0}, {408.0, 167.3}}, identifier: 'dashboard-metric-bmi', label: 'BMI, 24.7, No comparison record, Dec 26, 2026 at 4:57 AM'
+                                            Other, 0x10b2970c0, {{16.0, 2389.0}, {408.0, 167.3}}
+                                            StaticText, 0x10b297200, {{34.0, 2418.1}, {45.0, 18.0}}, label: 'BMI'
+                                            Image, 0x10b297340, {{34.0, 2418.7}, {7.3, 17.0}}, identifier: 'figure.stand', label: 'Figure Standing Upright'
+                                            StaticText, 0x10b297480, {{32.0, 2457.0}, {77.0, 40.7}}, identifier: 'dashboard-workout-value-bmi', label: '24.7'
+                                            StaticText, 0x10b2975c0, {{32.0, 2505.7}, {116.7, 13.3}}, label: 'No comparison record'
+                                            StaticText, 0x10b297700, {{32.0, 2527.0}, {31.3, 13.3}}, label: 'Dec 26, 2026 at 4:57 AM'
+                                        Button, 0x10b297840, {{16.0, 2576.3}, {408.0, 58.3}}, identifier: 'dashboard-health-qa-card', label: 'Health Q&A, Ask about sleep, recovery, and recent workouts.'
+                                          Other, 0x10b297980, {{16.0, 2576.3}, {408.0, 58.3}}
+                                          Image, 0x10b297ac0, {{30.7, 2590.0}, {27.7, 23.0}}, identifier: 'message.badge.waveform.fill', label: 'Message Bubble With A Waveform Badge, Filled'
+                                          StaticText, 0x10b297c00, {{64.0, 2588.3}, {83.7, 18.0}}, label: 'Health Q&A'
+                                          Image, 0x10b297d40, {{402.0, 2591.3}, {8.7, 12.3}}, identifier: 'chevron.up.chevron.down', label: 'Up And Down Chevrons'
+                                          StaticText, 0x10b297e80, {{64.0, 2608.3}, {271.3, 14.3}}, label: 'Ask about sleep, recovery, and recent workouts.'
+                                      Other, 0x10b298000, {{0.0, 0.0}, {440.0, 956.0}}
+                                        Other, 0x10b298140, {{0.0, 0.0}, {440.0, 156.0}}
+                                        Other, 0x10b298280, {{0.0, 823.0}, {440.0, 133.0}}
+                                      Other, 0x10b2983c0, {{0.0, 0.0}, {440.0, 956.0}}
+                                        Other, 0x10b298500, {{0.0, 0.0}, {440.0, 156.0}}
+                                        Other, 0x10b298640, {{0.0, 823.0}, {440.0, 133.0}}
+                                      Other, 0x10b298780, {{407.0, 116.0}, {30.0, 757.0}}, label: 'Vertical scroll bar, 6 pages', value: 51%
+                                        Other, 0x10b2988c0, {{434.0, 424.7}, {3.0, 155.7}}
+                                      Other, 0x10b298a00, {{407.0, 116.0}, {30.0, 757.0}}, label: 'Vertical scroll bar, 6 pages', value: 51%
+                                        Other, 0x10b298b40, {{434.0, 424.7}, {3.0, 155.7}}
+                                    Button, 0x10b298c80, {{190.0, 232.0}, {60.0, 24.0}}, identifier: 'wave-refresh-test-trigger', label: 'Trigger Refresh', value: 0
+                                    Other, 0x10b298dc0, {{220.0, 494.7}, {0.0, 0.0}}
+                            Toolbar, 0x10b298f00, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x10b299040, {{0.0, 0.0}, {440.0, 956.0}}
+                          Other, 0x10b299180, {{220.0, 467.7}, {0.0, 0.0}}
+                Other, 0x10b2992c0, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x10b299400, {{0.0, 873.0}, {440.0, 83.0}}
+                    Other, 0x10b299540, {{0.0, 0.0}, {440.0, 956.0}}
+                      TabBar, 0x10b299680, {{0.0, 873.0}, {440.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x10b2997c0, {{21.0, 873.0}, {398.0, 62.0}}
+                          Other, 0x10b299900, {{21.0, 873.0}, {104.5, 54.0}}
+                          Other, 0x10b299a40, {{21.0, 873.0}, {398.0, 62.0}}
+                            Button, 0x10b299b80, {{25.0, 877.0}, {104.5, 54.0}}, identifier: 'tab-today', label: 'Today', Selected
+                              Image, 0x10b299cc0, {{64.7, 880.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                            Button, 0x10b299e00, {{120.2, 877.0}, {104.5, 54.0}}, identifier: 'tab-activity', label: 'Activity'
+                              Image, 0x10b299f40, {{160.8, 881.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                            Button, 0x10b29a080, {{215.3, 877.0}, {104.5, 54.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                              Image, 0x10b29a1c0, {{253.3, 884.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                            Button, 0x10b29a300, {{310.5, 877.0}, {104.5, 54.0}}, identifier: 'tab-life', label: 'Life'
+                              Image, 0x10b29a440, {{346.8, 883.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                          Other, 0x10b29a580, {{21.0, 873.0}, {398.0, 62.0}}
+                          Other, 0x10b29a6c0, {{25.0, 877.0}, {104.5, 54.0}}
+                            Other, 0x10b29a800, {{25.0, 877.0}, {104.3, 54.0}}
+                              Other, 0x10b29a940, {{25.0, 877.0}, {104.3, 54.0}}
+                              Other, 0x10b29aa80, {{25.0, 877.0}, {104.3, 54.0}}
+                                Other, 0x10b29abc0, {{25.0, 877.0}, {104.3, 54.0}}
+                                  Other, 0x10b29ad00, {{25.0, 877.0}, {104.3, 54.0}}
+                                    Other, 0x10b29ae40, {{25.0, 877.0}, {104.3, 54.0}}
+                                  Other, 0x10b29af80, {{25.0, 877.0}, {104.3, 54.0}}
+                                Other, 0x10b29b0c0, {{25.0, 877.0}, {104.3, 54.0}}
+                    Other, 0x10b29b200, {{0.0, 873.0}, {440.0, 83.0}}
+                      Other, 0x10b29b340, {{0.0, 873.0}, {440.0, 83.0}}
+                        Other, 0x10b29b480, {{0.0, 873.0}, {440.0, 83.0}}
+                          Other, 0x10b29b5c0, {{0.0, 873.0}, {440.0, 83.0}}
+                            Other, 0x10b29b700, {{0.0, 873.0}, {440.0, 83.0}}
+                              Other, 0x10b29b840, {{0.0, 873.0}, {440.0, 83.0}}
+                          Other, 0x10b29b980, {{0.0, 873.0}, {440.0, 83.0}}
+                            Other, 0x10b29bac0, {{0.0, 873.0}, {440.0, 83.0}}
+              Other, 0x10b29bc00, {{0.0, 62.0}, {440.0, 860.0}}
+              Other, 0x10b29bd40, {{220.0, 492.0}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x1032935c0, pid: 25626, label: 'Dune'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10b29be80, pid: 25626, label: 'Dune'
+  }
+)

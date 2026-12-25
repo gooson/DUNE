@@ -479,7 +479,9 @@ struct WellnessView: View {
             case .detail:
                 NightSleepDetailView(mirroredSleep: mirroredSleepForNightDetail, onDataViewed: onLastNightViewed)
                     .onDisappear(perform: onLastNightClosed)
-            case .plan: NightlyBedtimePlanView(recentSleep: recentSleepForNightPlan)
+            case .plan:
+                NightlyBedtimePlanView(recentSleep: recentSleepForNightPlan,
+                                       isMirrored: mirroredSleepForNightDetail != nil)
             }
         }
         .navigationDestination(for: SleepPredictionDestination.self) { _ in

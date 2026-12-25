@@ -209,6 +209,19 @@ struct DashboardView: View {
         .navigationDestination(for: CumulativeStressScore.self) { stressScore in
             CumulativeStressDetailView(stressScore: stressScore, scoreRefreshService: scoreRefreshService)
         }
+        .navigationDestination(for: NightSleepDestination.self) { destination in
+            let mirror = viewModel.isMirroredReadOnlyMode || NightSleepFlowFixture.scenario == .mirrored
+                ? viewModel.recoveryNight?.mirroredSleep ?? [] : nil
+            switch destination {
+            case .detail:
+                NightSleepDetailView(mirroredSleep: mirror)
+            case .plan:
+                NightlyBedtimePlanView(
+                    recentSleep: NightSleepFlowFixture.recentSleep ?? mirror ?? viewModel.recentSleepForPlan,
+                    isMirrored: mirror != nil
+                )
+            }
+        }
         .navigationDestination(for: HealthMetric.self) { metric in
             MetricDetailView(metric: metric,
                              openTrendComparison: viewModel.healthTrendComparisons[metric.category]?.direction != nil)
@@ -455,6 +468,14 @@ struct DashboardView: View {
 
     // MARK: - Dashboard Content (split for type-checker)
 
+    private var recoveryNight: RecoveryNight? {
+        guard let night = viewModel.recoveryNight,
+              canLoadHealthKitData || viewModel.isMirroredReadOnlyMode || NightSleepFlowFixture.scenario != nil,
+              night.calendar.timeZone == calendar.timeZone,
+              calendar.isDate(night.day, inSameDayAs: NightSleepFlowFixture.now ?? todayBriefDate) else { return nil }
+        return night
+    }
+
     @ViewBuilder
     private var dashboardUpperContent: some View {
         // Hero
@@ -547,6 +568,7 @@ struct DashboardView: View {
             sleepInsights: viewModel.sleepInsightCards,
             sleepMetric: viewModel.sortedMetrics.first(where: { $0.category == .sleep }),
             day: todayBriefDate,
+            night: recoveryNight,
             onDismissInsight: { id in
                 withAnimation(DS.Animation.standard) {
                     viewModel.dismissInsightCard(id: id)

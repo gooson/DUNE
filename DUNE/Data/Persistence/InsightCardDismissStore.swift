@@ -45,6 +45,14 @@ final class InsightCardDismissStore {
 
     // MARK: - Private
 
+    #if DEBUG
+    func resetForUITesting() {
+        defaults.removeObject(forKey: storageKey(for: Date()))
+        cachedDismissedIDs.removeAll()
+        cachedDate = ""
+    }
+    #endif
+
     private func ensureCache(for date: Date) {
         let dateString = Self.dateFormatter.string(from: date)
         guard dateString != cachedDate else { return }

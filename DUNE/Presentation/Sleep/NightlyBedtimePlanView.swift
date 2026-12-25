@@ -9,6 +9,7 @@ enum NightlyBedtimePlanPreferences {
 
 struct NightlyBedtimePlanView: View {
     let recentSleep: [SleepDailySample]
+    var isMirrored = false
 
     @AppStorage(NightlyBedtimePlanPreferences.wakeKey) private var customWake = -1
     @AppStorage(NightlyBedtimePlanPreferences.sleepKey) private var sleepMinutes = NightlyBedtimePlan().sleepMinutes
@@ -272,10 +273,17 @@ struct NightlyBedtimePlanView: View {
     }
 
     private func loadContext() async {
-        if NightSleepFlowFixture.scenario != nil { return }
         let day = calendar.startOfDay(for: now)
         guard let start = calendar.date(byAdding: .day, value: -13, to: day),
               let end = calendar.date(byAdding: .day, value: 1, to: day) else { return }
+        if isMirrored {
+            let samples = recentSleep.sleepMinutesByDay(calendar: calendar)
+                .filter { $0.key >= start && $0.key < end }
+                .map { CalculateSleepDeficitUseCase.Input.DayDuration(date: $0.key, totalMinutes: $0.value) }
+            context = CalculateSleepDeficitUseCase().execute(input: .init(recentDurations: samples, longTermDurations: []))
+            return
+        }
+        if NightSleepFlowFixture.scenario != nil { return }
         do {
             let records = try await SleepQueryService(manager: .shared).fetchDailySleepDurations(start: start, end: end)
             try Task.checkCancellation()
