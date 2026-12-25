@@ -66,6 +66,11 @@ final class DashboardViewModel {
     private(set) var sleepDeficitAnalysis: SleepDeficitAnalysis?
     private(set) var latestSleepStages: [SleepStage] = []
     private(set) var recoveryNight: RecoveryNight?
+    var recentSleepForPlan: [SleepDailySample] {
+        (sleepDeficitAnalysis?.dailyDeficits ?? []).suffix(7).map {
+            SleepDailySample(date: $0.date, minutes: $0.actualMinutes)
+        }
+    }
     private var hasLoadedOnce = false
     private var conditionHourlySamples: [HRVSample] = []
     private var conditionHourlyRHR: [CalculateConditionScoreUseCase.Input.RHRDailyAverage] = []
@@ -1635,14 +1640,16 @@ final class DashboardViewModel {
         rebuildInsightPartitions()
     }
 
-    private func buildCoachingInsights() {
-        let sleepMetric = sortedMetrics.first { $0.category == .sleep }
+    private var lastSleepMinutes: Double? {
+        recoveryNight?.minutes.rounded() ?? sortedMetrics.first { $0.category == .sleep }?.value
+    }
 
+    private func buildCoachingInsights() {
         let input = CoachingInput(
             conditionScore: conditionScore,
             fatigueStates: [],
             sleepScore: nil,
-            sleepMinutes: recoveryNight?.minutes.rounded() ?? sleepMetric?.value,
+            sleepMinutes: lastSleepMinutes,
             deepSleepMinutes: nil,
             workoutStreak: nil,
             hrvTrend: .insufficient,
@@ -1696,7 +1703,7 @@ final class DashboardViewModel {
 
     private func buildCoachingMessage() -> String {
         let remainingDays = max(0, weeklyGoalDays - activeDaysThisWeek)
-        let sleepMinutes = sortedMetrics.first { $0.category == .sleep }?.value
+        let sleepMinutes = lastSleepMinutes
 
         if let score = conditionScore {
             switch score.status {
@@ -1724,7 +1731,6 @@ final class DashboardViewModel {
     private func buildBriefingData() -> MorningBriefingData? {
         guard let score = conditionScore else { return nil }
         let detail = score.detail
-        let sleepMetric = sortedMetrics.first { $0.category == .sleep }
         let hrvDelta = baselineDeltasByMetricID["hrv"]?.yesterdayDelta
         let rhrDelta = baselineDeltasByMetricID["rhr"]?.yesterdayDelta
 
@@ -1745,7 +1751,7 @@ final class DashboardViewModel {
             hrvDelta: hrvDelta,
             rhrValue: detail?.displayRHR,
             rhrDelta: rhrDelta,
-            sleepDurationMinutes: sleepMetric?.value,
+            sleepDurationMinutes: lastSleepMinutes,
             deepSleepMinutes: nil,
             sleepDeltaMinutes: nil,
             recoveryInsight: recoveryInsight,

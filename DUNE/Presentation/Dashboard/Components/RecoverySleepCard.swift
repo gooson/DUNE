@@ -50,6 +50,12 @@ struct RecoverySleepCard: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var insights: NightSleepInsights?
     @State private var loadedRevision: Int?
+    @State private var visible = false
+
+    private var currentInsights: NightSleepInsights? {
+        guard let night, loadedRevision == night.revision else { return nil }
+        return insights
+    }
 
     var body: some View {
         if shouldShow {
@@ -57,7 +63,7 @@ struct RecoverySleepCard: View {
                 VStack(alignment: .leading, spacing: 10) {
                     header
                     sleepSummary
-                    if let insights, let night, loadedRevision == night.revision {
+                    if let insights = currentInsights {
                         Divider()
                         NightSleepVitalsCard(vitals: insights.vitals, embedded: true)
                         Divider()
@@ -83,13 +89,14 @@ struct RecoverySleepCard: View {
             }
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("dashboard-recovery-sleep-card")
-            .task(id: night?.revision) {
+            .onScrollVisibilityChange(threshold: 0.01) { visible = $0 }
+            .task(id: visible ? night?.revision : nil) {
                 guard let night else {
                     insights = nil
                     loadedRevision = nil
                     return
                 }
-                guard loadedRevision != night.revision else { return }
+                guard visible, loadedRevision != night.revision else { return }
                 let result = await night.load()
                 guard !Task.isCancelled else { return }
                 insights = result
@@ -287,7 +294,7 @@ struct RecoverySleepCard: View {
     @ViewBuilder
     private var insightRows: some View {
         if !sleepInsights.isEmpty {
-            if hasValidDeficit || insights != nil {
+            if hasValidDeficit || currentInsights != nil {
                 Divider()
             }
 

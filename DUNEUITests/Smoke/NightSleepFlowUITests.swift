@@ -654,6 +654,19 @@ final class TodayNightSleepCalibratingUITests: TodayNightSleepFixtureUITestBaseC
 final class TodayNightSleepMirroredUITests: TodayNightSleepFixtureUITestBaseCase {
     nonisolated override var nightSleepScenario: String { "mirrored" }
 
+    func testMirroredPlanUsesSharedSleep() {
+        openRecoveryCard()
+        revealToday("dashboard-recovery-night-link").auditTap()
+        XCTAssertTrue(nightElement("night-sleep-total-only").waitForExistence(timeout: 8))
+        openTonightPlan()
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("nightly-plan-context", maxSwipes: 8))
+        let disclosure = app.buttons["Sleep Records and Plan"].firstMatch
+        XCTAssertTrue(disclosure.waitForExistence(timeout: 5))
+        disclosure.auditTap()
+        XCTAssertTrue(app.staticTexts["7h 20min"].firstMatch.waitForExistence(timeout: 5))
+        captureToday("T03-H18-mirrored")
+    }
+
     func testMirroredTotalsAndNightLink() {
         openRecoveryCard()
         selectVital("sleep-duration", title: "Sleep Duration", value: "6h 42min")

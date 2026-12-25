@@ -210,12 +210,16 @@ struct DashboardView: View {
             CumulativeStressDetailView(stressScore: stressScore, scoreRefreshService: scoreRefreshService)
         }
         .navigationDestination(for: NightSleepDestination.self) { destination in
-            let mirror = viewModel.recoveryNight?.mirroredSleep
+            let mirror = viewModel.isMirroredReadOnlyMode || NightSleepFlowFixture.scenario == .mirrored
+                ? viewModel.recoveryNight?.mirroredSleep ?? [] : nil
             switch destination {
             case .detail:
                 NightSleepDetailView(mirroredSleep: mirror)
             case .plan:
-                NightlyBedtimePlanView(recentSleep: NightSleepFlowFixture.recentSleep ?? mirror ?? [])
+                NightlyBedtimePlanView(
+                    recentSleep: NightSleepFlowFixture.recentSleep ?? mirror ?? viewModel.recentSleepForPlan,
+                    isMirrored: mirror != nil
+                )
             }
         }
         .navigationDestination(for: HealthMetric.self) { metric in
