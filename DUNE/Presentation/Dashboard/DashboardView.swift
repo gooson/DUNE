@@ -976,6 +976,7 @@ struct DashboardView: View {
         } label: {
             TodayMetricCard(data: card, isWorkout: isWorkout,
                             trendComparison: viewModel.healthTrendComparisons[card.category])
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .frame(maxWidth: .infinity)

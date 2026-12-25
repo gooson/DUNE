@@ -264,14 +264,19 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(row, maxSwipes: 20))
         let dashboard = app.scrollViews["dashboard-root-scroll"].firstMatch
         XCTAssertTrue(app.revealFullyVisible(row, in: dashboard))
-        app.buttons[row].firstMatch.auditTap()
+        let running = app.buttons[row].firstMatch
+        XCTAssertTrue(running.label.contains("Running"))
+        capture("T03-running-row")
+        // The center of a compact workout row falls between its title and value.
+        running.auditTap()
 
         let scroll = element("metric-detail-screen-exercise")
         XCTAssertTrue(scroll.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.navigationBars["Running"].waitForExistence(timeout: 5))
         let totals = element("exercise-period-totals")
         XCTAssertTrue(totals.waitForExistence(timeout: 15))
         XCTAssertTrue(app.revealFullyVisible("exercise-period-totals", in: scroll))
-        for (title, value) in [("Duration", "30 min"), ("Calories", "200 kcal"), ("Distance", "5.0 km")] {
+        for (title, value) in [("Duration", "30 min"), ("Workouts", "1"), ("Calories", "200 kcal"), ("Distance", "5.0 km")] {
             let item = totals.descendants(matching: .any).matching(NSPredicate(
                 format: "label CONTAINS %@ AND label CONTAINS %@", title, value
             )).firstMatch
