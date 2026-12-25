@@ -2,7 +2,7 @@
 tags: [activity, healthkit, badges, themes]
 date: 2026-12-26
 category: plan
-status: in-progress
+status: implemented
 ---
 
 # 활동 링 기록과 배지 6종
@@ -54,4 +54,4 @@ HealthKit의 읽기 전용 활동 요약을 달력 날짜별로 정규화한다.
 
 ## Confidence Assessment
 
-앱의 도감과 테마 인프라를 재사용할 수 있다. 실제 HealthKit 읽기는 SDK 검증과 시뮬레이터에서 가능한 범위를 확인한다.
+앱의 도감과 테마 인프라를 재사용했다. [실제 화면과 테스트 결과](../solutions/architecture/2026-12-26-activity-ring-history.md)에 시뮬레이터 검증 범위를 명시했다.
