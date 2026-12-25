@@ -132,7 +132,9 @@ final class ActivityRingUITests: ActivityExerciseSeededUITestBaseCase {
         addScreenshotAttachment(named: "activity-rings-gallery-locked")
         tap("activity-rings-filter-all")
         XCTAssertTrue(element("activity-rings-badge-activity.rings.1").waitForExistence(timeout: 5))
-        XCTAssertTrue(element("activity-rings-badge-activity.rings.30").exists)
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("activity-rings-badge-activity.rings.30", maxSwipes: 3))
+        assertLabel("달의 길")
+        addScreenshotAttachment(named: "activity-rings-gallery-bottom")
     }
 
     private func verifyBadge(_ id: String, title: String, earnedOn: String? = nil) {
