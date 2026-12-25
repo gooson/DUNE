@@ -3,8 +3,16 @@ import Charts
 
 /// Keep the displayed total, sharing and overnight comparisons on the same wake day.
 struct RecoveryNight {
+    struct ID: Equatable {
+        let revision: Date
+        let day: Date
+        let timeZone: TimeZone
+    }
+
+    var id: ID { ID(revision: revision, day: day, timeZone: calendar.timeZone) }
     let revision: Date
     let day: Date
+    let isHistorical: Bool
     let calendar: Calendar
     let timeline: NightSleepTimeline?
     let mirroredSleep: [SleepDailySample]?
@@ -12,13 +20,17 @@ struct RecoveryNight {
 
     init?(revision: Date, day: Date, calendar: Calendar, metricDate: Date?,
           stages: [SleepStage], mirroredSleep: [SleepDailySample]?) {
-        guard let metricDate, calendar.isDate(metricDate, inSameDayAs: day) else { return nil }
+        guard let metricDate else { return nil }
+        let recordedDay = calendar.startOfDay(for: metricDate)
+        let today = calendar.startOfDay(for: day)
+        guard recordedDay <= today else { return nil }
         let timeline = mirroredSleep == nil ? NightSleepTimeline.primary(stages: stages) : nil
         let minutes = timeline.map { $0.sleepDuration / 60 } ??
-            mirroredSleep?.sleepMinutesByDay(calendar: calendar)[calendar.startOfDay(for: day)]
+            mirroredSleep?.sleepMinutesByDay(calendar: calendar)[recordedDay]
         guard let minutes, NightSleepInsights.Vital.Kind.sleepDuration.accepts(minutes) else { return nil }
         self.revision = revision
-        self.day = calendar.startOfDay(for: day)
+        self.day = recordedDay
+        self.isHistorical = recordedDay < today
         self.calendar = calendar
         self.timeline = timeline
         self.mirroredSleep = mirroredSleep
@@ -45,15 +57,16 @@ struct RecoverySleepCard: View {
     let sleepMetric: HealthMetric?
     var day: Date? = nil
     var night: RecoveryNight? = nil
+    var hasShortViewport = false
     let onDismissInsight: (String) -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var insights: NightSleepInsights?
-    @State private var loadedRevision: Date?
+    @State private var loadedNight: RecoveryNight.ID?
     @State private var visible = false
 
     private var currentInsights: NightSleepInsights? {
-        guard let night, loadedRevision == night.revision else { return nil }
+        guard let night, loadedNight == night.id else { return nil }
         return insights
     }
 
@@ -63,6 +76,7 @@ struct RecoverySleepCard: View {
                 VStack(alignment: .leading, spacing: 10) {
                     header
                     sleepSummary
+                    if hasShortViewport { actions }
                     if let insights = currentInsights {
                         Divider()
                         NightSleepVitalsCard(vitals: insights.vitals, embedded: true)
@@ -72,35 +86,23 @@ struct RecoverySleepCard: View {
                         sleepHistory
                     }
                     insightRows
-                    if let share = HeroShareSnapshot.recovery(sleepMetric: sleepMetric, deficit: sleepDeficit,
-                                                               day: night?.day ?? day ?? sleepMetric?.date ?? deficitDate,
-                                                               primaryMinutes: night?.minutes) {
-                        ShareCardFooter {
-                            HStack(spacing: DS.Spacing.md) {
-                                if night != nil {
-                                    NightSleepNavigationRow(destination: .detail, title: "Last Night’s Sleep",
-                                                            icon: "waveform.path", identifier: "dashboard-recovery-night-link")
-                                }
-                                HeroShareButton(snapshot: share)
-                            }
-                        }
-                    }
+                    if !hasShortViewport { actions }
                 }
             }
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("dashboard-recovery-sleep-card")
             .onScrollVisibilityChange(threshold: 0.01) { visible = $0 }
-            .task(id: visible ? night?.revision : nil) {
+            .task(id: visible ? night?.id : nil) {
                 guard let night else {
                     insights = nil
-                    loadedRevision = nil
+                    loadedNight = nil
                     return
                 }
-                guard visible, loadedRevision != night.revision else { return }
+                guard visible, loadedNight != night.id else { return }
                 let result = await night.load()
                 guard !Task.isCancelled else { return }
                 insights = result
-                loadedRevision = night.revision
+                loadedNight = night.id
             }
         }
     }
@@ -109,7 +111,28 @@ struct RecoverySleepCard: View {
         hasValidSleep || hasValidDeficit || !sleepInsights.isEmpty
     }
 
+    @ViewBuilder
+    private var actions: some View {
+        if let share = HeroShareSnapshot.recovery(sleepMetric: sleepMetric, deficit: sleepDeficit,
+                                                  day: night?.day ?? day ?? sleepMetric?.date ?? deficitDate,
+                                                  primaryMinutes: night?.minutes) {
+            ShareCardFooter {
+                HStack(spacing: DS.Spacing.md) {
+                    if let night {
+                        NightSleepNavigationRow(
+                            destination: night.isHistorical ? .recorded(night.day) : .detail,
+                            title: night.isHistorical ? "Sleep Record" : "Last Night’s Sleep",
+                            icon: "waveform.path", identifier: "dashboard-recovery-night-link"
+                        )
+                    }
+                    HeroShareButton(snapshot: share)
+                }
+            }
+        }
+    }
+
     private var hasValidSleep: Bool {
+        if night != nil { return true }
         guard let metric = sleepMetric else { return false }
         return metric.value.isFinite && metric.value > 0
     }
@@ -177,17 +200,18 @@ struct RecoverySleepCard: View {
 
     @ViewBuilder
     private var lastSleep: some View {
-        if let metric = sleepMetric, hasValidSleep {
+        if let minutes = night?.minutes.rounded() ?? sleepMetric?.value,
+           let recordedDay = night?.day ?? sleepMetric?.date, hasValidSleep {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Last Sleep")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                Text((night?.minutes.rounded() ?? metric.value).hoursMinutesFormatted)
+                Text(minutes.hoursMinutesFormatted)
                     .font(.system(.title, design: .rounded, weight: .bold))
                     .monospacedDigit()
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("dashboard-recovery-last-sleep-value")
-                Text(night?.day ?? metric.date, format: .dateTime.month(.abbreviated).day())
+                Text(recordedDay, format: .dateTime.month(.abbreviated).day())
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .accessibilityIdentifier("dashboard-recovery-last-sleep-date")

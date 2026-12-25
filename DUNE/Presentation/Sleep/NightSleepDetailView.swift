@@ -3,6 +3,7 @@ import OSLog
 
 enum NightSleepDestination: Hashable {
     case detail
+    case recorded(Date)
     case plan
 }
 
@@ -43,6 +44,7 @@ struct NightSleepNavigationRow: View {
 
 struct NightSleepDetailView: View {
     let mirroredSleep: [SleepDailySample]?
+    var recordedDay: Date? = nil
     var onDataViewed: () -> Void = {}
 
     private enum LoadState {
@@ -70,7 +72,9 @@ struct NightSleepDetailView: View {
         let revision: Int
     }
 
-    private var loadIdentity: LoadIdentity { .init(day: wakeDay, revision: refreshRevision) }
+    private var loadIdentity: LoadIdentity {
+        .init(day: recordedDay.map { calendar.startOfDay(for: $0) } ?? wakeDay, revision: refreshRevision)
+    }
 
     var body: some View {
         ScrollViewReader { proxy in
@@ -87,7 +91,7 @@ struct NightSleepDetailView: View {
             DetailWaveBackground()
                 .environment(\.waveColor, DS.Color.sleep)
         }
-        .englishNavigationTitle("Last Night’s Sleep")
+        .englishNavigationTitle(recordedDay?.formatted(.dateTime.year().month().day()) ?? "Last Night’s Sleep")
         .task(id: loadIdentity) {
             if lastLoad != loadIdentity { await load() }
         }
@@ -129,7 +133,11 @@ struct NightSleepDetailView: View {
             case .empty:
                 StandardCard {
                     VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                        Text("There’s no sleep record for last night yet.")
+                        if recordedDay == nil {
+                            Text("There’s no sleep record for last night yet.")
+                        } else {
+                            Text("No Sleep Records")
+                        }
                         Text("Check your sleep records and DUNE’s access in Apple Health.")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
@@ -140,7 +148,11 @@ struct NightSleepDetailView: View {
             case .failed:
                 StandardCard {
                     VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                        Text("Couldn’t load last night’s sleep.")
+                        if recordedDay == nil {
+                            Text("Couldn’t load last night’s sleep.")
+                        } else {
+                            Text("Unable to load data.")
+                        }
                         Button("Try Again") { refreshRevision += 1 }
                             .frame(minHeight: 44)
                     }

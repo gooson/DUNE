@@ -160,10 +160,15 @@ struct VitalSourceQueryService: Sendable {
         }
         let days = try await sleepService.fetchVitalSourceDays(start: firstDay, end: now, calendar: calendar)
         guard days.isEmpty else { return days }
+        guard let latest = try await previousSleepDay(before: firstDay, now: now) else { return [] }
+        return [latest.source]
+    }
 
-        // Retain one prior sleep day so the UI can show the real latest reading when
-        // no recent sleep has arrived. This does not fetch or synthesize full history.
+    /// Locate the most recent asleep sample, then replay only the two possible wake days.
+    func previousSleepDay(before firstDay: Date, now: Date) async throws -> SleepQueryService.SourceStageDay? {
+        guard manager.isAvailable, !SimulatorAdvancedMockDataModeStore.isEnabled else { return nil }
         let sleepType = HKCategoryType(.sleepAnalysis)
+        try await manager.ensureNotDenied(for: sleepType)
         let limitedStart = await manager.limitedReadStartDate(for: sleepType)
         if let firstWindow = SleepQueryService.sleepQueryWindow(for: firstDay, calendar: calendar),
            limitedStart.map({ $0 < firstWindow.start }) ?? true {
@@ -176,20 +181,19 @@ struct VitalSourceQueryService: Sendable {
                 limit: 1
             )
             if let prior = try await manager.execute(olderQuery).first,
-               let anchor = calendar.date(byAdding: .hour, value: 12, to: prior.startDate) {
-                let candidateDay = calendar.startOfDay(for: anchor)
+               let anchor = calendar.date(byAdding: .day, value: 1, to: prior.startDate) {
+                let candidateDay = calendar.startOfDay(for: calendar.component(.hour, from: prior.startDate) < 12
+                                                        ? prior.startDate : anchor)
                 // A final stage after noon may continue the preceding wake day.
                 let priorDay = calendar.date(byAdding: .day, value: -1, to: candidateDay) ?? candidateDay
                 let candidateEnd = calendar.date(byAdding: .day, value: 1, to: candidateDay) ?? firstDay
-                let olderDays = try await sleepService.fetchVitalSourceDays(
+                let olderDays = try await SleepQueryService(manager: manager).fetchSourceStageDays(
                     start: priorDay, end: min(candidateEnd, now), calendar: calendar
-                ).filter { $0.day < firstDay }
-                if let latest = olderDays.max(by: { $0.measuredAt < $1.measuredAt }) {
-                    return [latest]
-                }
+                ).filter { $0.source.day < firstDay }
+                return olderDays.max(by: { $0.source.measuredAt < $1.source.measuredAt })
             }
         }
-        return days
+        return nil
     }
 
     static func historicalSleepPredicate(start: Date?, end: Date) -> NSPredicate {
