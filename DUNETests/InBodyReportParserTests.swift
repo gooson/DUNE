@@ -181,12 +181,15 @@ struct InBodyReportParserTests {
         #expect(missing[.bodyMassIndex] == nil)
     }
 
-    @Test("Recognizes assessment row labels grouped with printed options")
-    func groupedAssessmentLabels() throws {
-        let page = boxes(for: [[(0.65, "비만평가")], [(0.65, "B M I 표준 저체중 과체중")], [(0.65, "체지방률 표준 경도비만 비만")]])
+    @Test("Finds assessment rows even when OCR drops a letter in the English heading",
+          arguments: ["비만평가", "Obesity Evaluation", "obesiy Evaluation"])
+    func groupedAssessmentLabels(heading: String) throws {
+        let page = boxes(for: [[(0.65, heading)], [(0.65, "B M I 표준 저체중 과체중")], [(0.65, "체지방률 표준 경도비만 비만")]])
         let assessment = try #require(parser.obesityAssessment(boxes: page))
         #expect(assessment.bmi.midY > assessment.bodyFat.midY)
-        #expect(assessment.prefersKorean)
+        #expect(assessment.prefersKorean == (heading == "비만평가"))
+        #expect(parser.hasAssessmentSections(text: heading))
+        #expect(parser.obesityAssessment(boxes: page.dropLast()) == nil)
     }
 
     @Test("Reads paired segment diagrams with explicit orientation and keeps readable parts")
@@ -234,6 +237,45 @@ struct InBodyReportParserTests {
         parser.applyDiagramGrades(boxes: page + [box("표준 이하", 0.47, 0.311)], to: &record)
         #expect(record.fatGrades == [.leftArm: .standard, .rightArm: .above,
                                     .trunk: .below, .leftLeg: .below, .rightLeg: .standard])
+    }
+
+    @Test("Faint diagram labels require matching readings in the same cell")
+    func repeatedDiagramLabels() throws {
+        var page = boxes(for: [
+            [(0.03, "부위별근육분석"), (0.34, "부위별체지방분석")],
+            [(0.06, "표준"), (0.21, "표준")],
+            [(0.01, "왼"), (0.25, "오른"), (0.32, "왼"), (0.56, "오른")],
+            [(0.37, "표준"), (0.52, "표준")]
+        ])
+        page[2].confidence = 0.5
+        page[8].confidence = 0.3
+        func read(_ enhanced: [InBodyReportParser.Box]) -> InBodyMeasurement {
+            var record = InBodyMeasurement()
+            parser.applyDiagramGrades(boxes: page, enhanced: enhanced, to: &record)
+            return record
+        }
+        let single = read([])
+        #expect(single.muscleGrades[.leftArm] == nil)
+        #expect(single.fatGrades[.leftLeg] == nil)
+
+        let arm = InBodyReportParser.Box(text: "표준", bounds: page[2].bounds.offsetBy(dx: 0.002, dy: 0.001),
+                                         confidence: 0.5)
+        let conflicting = InBodyReportParser.Box(text: "표준 이상", bounds: page[8].bounds, confidence: 0.3)
+        let partial = read([arm, conflicting])
+        #expect(partial.muscleGrades[.leftArm] == .standard)
+        #expect(partial.fatGrades[.leftLeg] == nil)
+        let agreed = read([arm, page[8]])
+        #expect(agreed.muscleGrades[.leftArm] == .standard)
+        #expect(agreed.fatGrades[.leftLeg] == .standard)
+
+        // Overlapping boxes on opposite sides of the arm/trunk boundary must not corroborate.
+        page[2] = .init(text: "표준", bounds: CGRect(x: 0.11, y: 0.81, width: 0.08, height: 0.04), confidence: 0.5)
+        let trunk = InBodyReportParser.Box(text: "표준", bounds: page[2].bounds.offsetBy(dx: 0, dy: -0.02),
+                                           confidence: 0.5)
+        let crossed = read([trunk, page[8]])
+        #expect(crossed.muscleGrades[.leftArm] == nil)
+        #expect(crossed.muscleGrades[.trunk] == nil)
+        #expect(crossed.fatGrades[.leftLeg] == .standard)
     }
 
     @Test("Unselected obesity options do not set a grade from the printed legend")
