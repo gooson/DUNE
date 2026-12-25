@@ -130,6 +130,10 @@ A skill is a set of local instructions to follow that is stored in a `SKILL.md` 
 
 ## Codex Adapter Layer
 
+### Codex 일괄 실행
+
+- Codex의 `$run`은 전역 `~/.codex/skills/run/SKILL.md`에서 시작한다. 현재 checkout의 `.claude/skills/run/SKILL.md`와 프로젝트 규칙을 단계별로 적용한다. 로컬 `run`을 선택했을 때도 같은 전역 진입점을 한 번만 사용한다. 전역 설치가 없는 환경에서는 기존 원문으로 실행한다.
+
 ### DUNE 원격 출시 승인 범위
 
 - DUNE에서 사용자가 `$run`, `$review-ship`, `$ship`을 호출하면 해당 작업의 공개 가능한 커밋을 공개 GitHub 저장소 `gooson/DUNE`의 작업 브랜치 하나에 일반 푸시하고, 같은 저장소에서 `main` 대상 PR을 생성하거나 갱신하고, 사용자와 저장소의 기존 검증 조건을 충족한 PR head를 일반 머지하는 단계까지 승인한다. 현재 요청의 더 좁은 범위와 중단 지시가 우선한다.
