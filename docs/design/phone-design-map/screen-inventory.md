@@ -202,9 +202,9 @@ SwiftUI View와 인라인 프레젠테이션 **184개**를 화면 단위로 대�
 | L24 | 운동 배지 컬렉션 | L23 운동 탭·A10 개인 기록 | state | 종목 메달·누적 목표 원화, 최신 기록·기록일·진행도·획득/잠김 필터 | 넓은 격자·목표 순서 | 외부·내부 스크롤 유지 | `DUNE/Presentation/Life/SeasonalMissionHubView.swift` |
 | L25 | 운동 배지 상세 | L23/L24 운동 배지 | push | 원화·현재 최고 기록·최초 획득 기록·운동 상세·계단 시간과 층수·조건·공유 | 메달·기록 2열 | 외부·내부 스크롤 유지 | `DUNE/Presentation/Life/SeasonalMissionHubView.swift` |
 | L26 | 배지 이미지 공유 | L18/L20/L21/L23/L24/L25 공유 | sheet | 별의 왕관·명예의 전당·기본 포스터, 피드/스토리, 테마, 날짜·QR, 전체 이미지 공유·원본 크기 | 중앙 시트 | 외부·내부 시트 | `DUNE/Presentation/Exercise/Components/ShareImageSheet.swift` |
-| L27 | 식사 추가·수정 | L01 식사 카드 | sheet | 음식·분량/시각/저장·삭제 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Life/MealEditorSheet.swift` |
-| L28 | 음식 찾기 | L27 | sheet | 검색/최근/즐겨찾기/카탈로그 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Life/MealFoodSearchSheet.swift` |
-| L29 | 음식과 분량 | L27·L28 | sheet | 출처/양/영양 기준/확인 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Life/MealEditorSheet.swift` |
+| L27 | 식사 추가·수정 | L01 식사 카드 | sheet | 음식·분량·개수 증감/시각/저장·삭제 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Life/MealEditorSheet.swift` |
+| L28 | 음식 찾기 | L27 | sheet | 최근 기록 우선 검색/즐겨찾기/카탈로그 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Life/MealFoodSearchSheet.swift` |
+| L29 | 음식과 분량 | L27·L28 | sheet | 출처/개당 무게/개수·g 전환/영양 기준/확인 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Life/MealEditorSheet.swift` |
 | L30 | 식사·영양표·바코드 인식 | L27 | sheet | 사진 선택/인식/검토/복귀 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Nutrition/MealCaptureSheet.swift` |
 | L31 | 식품 DB | L28 | sheet | 기본·선택 팩/설치·삭제 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Life/MealFoodSearchSheet.swift` |
 | L32 | 건강 앱 영양 가져오기 | L01 | sheet | 출처/중복 후보/가져오기 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Life/MealHealthSheets.swift` |

@@ -31,6 +31,23 @@ struct FoodCatalogEntry: Identifiable, Codable, Equatable, Sendable {
     }
 }
 
+struct RecentMealFood: Identifiable {
+    let item: MealItem
+    let consumedAt: Date
+    var id: UUID { item.id }
+
+    func matches(_ query: String) -> Bool {
+        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed.isEmpty { return true }
+        if trimmed.allSatisfy(\.isNumber) { return false }
+        let key = FoodCatalogEntry.searchKey(trimmed)
+        guard !key.isEmpty else { return false }
+        let name = FoodCatalogEntry.searchKey(item.name)
+        let source = FoodCatalogEntry.searchKey(item.source)
+        return (source + name).contains(key) || (name + source).contains(key)
+    }
+}
+
 enum FoodCatalogPack: String, CaseIterable, Codable, Sendable {
     case processedKR = "food-products"
     case foundationUS = "food-us"

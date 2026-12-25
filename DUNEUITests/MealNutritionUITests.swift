@@ -5,14 +5,18 @@ final class MealNutritionUITests: UITestBaseCase {
     override var initialTabSelectionArgument: String? { "life" }
     override var additionalLaunchArguments: [String] {
         let koreanDark = name.contains("testKoreanDarkMealAndWellness")
+        let korean = koreanDark || name.contains("testKoreanSaltBread")
         var arguments = [
-            "-AppleLanguages", koreanDark ? "(ko)" : "(en)",
-            "-AppleLocale", koreanDark ? "ko_KR" : "en_US",
+            "-AppleLanguages", korean ? "(ko)" : "(en)",
+            "-AppleLocale", korean ? "ko_KR" : "en_US",
             "-morningBriefingDisabled", "YES",
             "--ui-test-meal-capture", "--ui-test-meal-glucose", "--ui-test-meal-health"
         ]
         if koreanDark {
             arguments += ["--ui-test-style", "dark", "--ui-test-theme", "desertWarm"]
+        }
+        if name.contains("testKoreanSaltBreadLegacy") {
+            arguments.append("--ui-test-legacy-bread")
         }
         if name.contains("testCaptureUnavailable") {
             arguments.append("--ui-test-meal-capture-unavailable")
@@ -204,6 +208,214 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertTrue(element("life-meal-empty").waitForExistence(timeout: 5))
         XCTAssertFalse(element("life-meal-record").exists)
         captureMeal("meal-life-discarded")
+    }
+
+    private func searchSaltBread() {
+        tap("meal-editor-search")
+        let search = app.searchFields.firstMatch
+        if !search.waitForExistence(timeout: 2) {
+            let collapsed = app.buttons["검색"].firstMatch
+            XCTAssertTrue(collapsed.waitForExistence(timeout: 5))
+            collapsed.tap()
+        }
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        search.typeText("소금빵")
+        XCTAssertEqual(search.value as? String, "소금빵")
+    }
+
+    private var ediyaSaltBread: XCUIElement {
+        app.buttons.matching(NSPredicate(format: "identifier == %@ AND label CONTAINS %@ AND label CONTAINS %@",
+                                         "meal-search-result", "소금빵", "이디야")).firstMatch
+    }
+
+    private func portionControl(_ identifier: String) -> XCUIElement {
+        // The presenting meal has its own stepper behind the active portion sheet.
+        let form = activeForm(containing: "meal-item-piece-energy") ?? activeForm(containing: "meal-item-piece-weight")
+        let control = form?.buttons[identifier].firstMatch ?? app.buttons[identifier].firstMatch
+        XCTAssertTrue(control.waitForExistence(timeout: 5))
+        let top = app.navigationBars["음식과 분량"].frame.maxY
+        if let form, control.frame.minY < top {
+            let start = form.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.44))
+            let end = form.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.68))
+            start.press(forDuration: 0.1, thenDragTo: end)
+        }
+        XCTAssertTrue(control.isHittable)
+        XCTAssertGreaterThanOrEqual(control.frame.minY, top)
+        return control
+    }
+
+    private func addSaltBreadPiece() {
+        addMeal()
+        searchSaltBread()
+        let bread = ediyaSaltBread
+        XCTAssertTrue(bread.waitForExistence(timeout: 30))
+        XCTAssertTrue(bread.label.contains("100 g"))
+        XCTAssertTrue(bread.label.contains("318 kcal"))
+        XCTAssertFalse(bread.label.contains("소금빵 소금빵"))
+        captureMeal("meal-L28-ediya-search")
+        bread.tap()
+        XCTAssertTrue(element("meal-item-name").waitForExistence(timeout: 5))
+        XCTAssertTrue(reveal("meal-item-use-pieces").label.contains("65 g"))
+        tap("meal-item-use-pieces")
+        XCTAssertEqual(reveal("meal-item-piece-weight").value as? String, "65")
+        XCTAssertEqual(reveal("meal-item-pieces").value as? String, "1")
+        let energy = reveal("meal-item-piece-energy")
+        captureMeal("meal-L29-ediya-one-piece")
+        XCTAssertTrue(waitForLabel(energy, containing: "206.7 kcal"))
+    }
+
+    private func assertBreadPortion(_ grams: String, energy: String) {
+        let row = reveal("meal-editor-item")
+        XCTAssertTrue(row.label.contains("소금빵"))
+        XCTAssertTrue(row.label.contains("이디야"))
+        XCTAssertTrue(row.label.contains(grams + " g"))
+        XCTAssertTrue(row.label.contains(energy + " kcal"))
+        XCTAssertEqual(element("meal-summary-energy").label, energy)
+    }
+
+    func testKoreanSaltBreadInvalidPortion() {
+        addSaltBreadPiece()
+        enter("meal-item-pieces", "1.2")
+        XCTAssertFalse(element("meal-item-confirm").isEnabled)
+        XCTAssertFalse(reveal("meal-item-catalog").isEnabled)
+        XCTAssertEqual(reveal("meal-item-pieces").value as? String, "1.2")
+        captureMeal("meal-L29-invalid-count")
+        enter("meal-item-pieces", "2")
+        XCTAssertTrue(element("meal-item-confirm").isEnabled)
+        XCTAssertTrue(reveal("meal-item-catalog").isEnabled)
+        tap("meal-item-catalog")
+        XCTAssertTrue(element("meal-search-packs").waitForExistence(timeout: 5))
+        app.buttons["취소"].firstMatch.tap()
+        XCTAssertEqual(reveal("meal-item-pieces").value as? String, "2")
+        XCTAssertEqual(reveal("meal-item-piece-weight").value as? String, "65")
+        tap("meal-item-confirm")
+        assertBreadPortion("130", energy: "413.4")
+    }
+
+    func testKoreanSaltBreadLegacy() {
+        navigateToLife()
+        tap("life-meal-record")
+        XCTAssertTrue(element("meal-editor-combine").waitForExistence(timeout: 5))
+        let rows = app.buttons.matching(identifier: "meal-editor-item")
+        XCTAssertEqual(rows.count, 4)
+        captureMeal("meal-L27-legacy-before")
+        tap("meal-editor-combine")
+        XCTAssertEqual(rows.count, 1)
+        assertBreadPortion("260", energy: "826.8")
+        XCTAssertTrue(element("meal-piece-count").label.contains("4"))
+        captureMeal("meal-L27-legacy-four")
+        tap("meal-piece-minus")
+        assertBreadPortion("195", energy: "620.1")
+        XCTAssertTrue(element("meal-piece-count").label.contains("3"))
+        captureMeal("meal-L27-legacy-three")
+        saveMeal()
+        assertMeal("소금빵", energy: "620.1 kcal")
+        tap("life-meal-record")
+        assertBreadPortion("195", energy: "620.1")
+        XCTAssertEqual(rows.count, 1)
+        XCTAssertTrue(element("meal-piece-count").label.contains("3"))
+    }
+
+    func testKoreanSaltBreadPiecesReadback() {
+        // Compact Duo sheets can require several scrolls to reveal the confirmation toolbar.
+        executionTimeAllowance = 480
+        addSaltBreadPiece()
+        portionControl("meal-piece-plus").tap()
+        XCTAssertTrue(waitForLabel(element("meal-piece-count"), containing: "2"))
+        XCTAssertEqual(reveal("meal-item-pieces").value as? String, "2")
+        XCTAssertTrue(waitForLabel(reveal("meal-item-piece-energy"), containing: "413.4 kcal"))
+        portionControl("meal-piece-minus").tap()
+        XCTAssertEqual(reveal("meal-item-pieces").value as? String, "1")
+        tap("meal-item-confirm")
+        assertBreadPortion("65", energy: "206.7")
+        tap("meal-piece-plus")
+        XCTAssertTrue(element("meal-piece-count").label.contains("2"))
+        assertBreadPortion("130", energy: "413.4")
+        XCTAssertTrue(app.staticTexts["12 g"].exists)
+        captureMeal("meal-L27-ediya-two-pieces")
+        tap("meal-piece-minus")
+        assertBreadPortion("65", energy: "206.7")
+        tap("meal-editor-piece-weight")
+        enter("meal-item-piece-weight", "80")
+        XCTAssertTrue(waitForLabel(reveal("meal-item-piece-energy"), containing: "254.4 kcal"))
+        let decrease = portionControl("meal-piece-minus")
+        decrease.tap()
+        XCTAssertEqual(reveal("meal-item-pieces").value as? String, "0.5")
+        XCTAssertFalse(decrease.isEnabled)
+        XCTAssertTrue(waitForLabel(reveal("meal-item-piece-energy"), containing: "127.2 kcal"))
+        captureMeal("meal-L29-ediya-half-piece")
+        tap("meal-item-confirm")
+        assertBreadPortion("40", energy: "127.2")
+        saveMeal()
+        assertMeal("소금빵", energy: "127.2 kcal")
+        captureMeal("meal-L01-ediya-saved")
+        tap("life-meal-record")
+        assertBreadPortion("40", energy: "127.2")
+        tap("meal-editor-item")
+        XCTAssertEqual(reveal("meal-item-piece-weight").value as? String, "80")
+        XCTAssertEqual(reveal("meal-item-pieces").value as? String, "0.5")
+        tap("meal-item-use-weight")
+        XCTAssertEqual(reveal("meal-item-amount").value as? String, "40")
+        XCTAssertFalse(element("meal-item-pieces").exists)
+        tap("meal-item-confirm")
+        XCTAssertFalse(element("meal-piece-count").exists)
+        saveMeal()
+        assertMeal("소금빵", energy: "127.2 kcal")
+        tap("life-meal-record")
+        assertBreadPortion("40", energy: "127.2")
+        XCTAssertFalse(element("meal-editor-piece-weight").exists)
+        tap("meal-editor-item")
+        XCTAssertEqual(reveal("meal-item-amount").value as? String, "40")
+        captureMeal("meal-L29-ediya-grams-readback")
+    }
+
+    func testKoreanSaltBreadRecentSearch() {
+        addSaltBreadPiece()
+        tap("meal-item-confirm")
+        tap("meal-piece-plus")
+        saveMeal()
+        assertMeal("소금빵", energy: "413.4 kcal")
+
+        addMeal()
+        searchSaltBread()
+        let recent = element("meal-search-recent")
+        XCTAssertTrue(waitForLabel(recent, containing: "130 g"))
+        XCTAssertTrue(recent.label.contains("이디야"))
+        XCTAssertTrue(recent.label.contains("413.4 kcal"))
+        XCTAssertTrue(element("meal-search-loading").waitForNonExistence(timeout: 30))
+        XCTAssertFalse(ediyaSaltBread.exists)
+        captureMeal("meal-L28-ediya-recent-search")
+        recent.tap()
+        XCTAssertEqual(reveal("meal-item-piece-weight").value as? String, "65")
+        XCTAssertEqual(reveal("meal-item-pieces").value as? String, "2")
+        tap("meal-item-confirm")
+        assertBreadPortion("130", energy: "413.4")
+    }
+
+    func testExpandedRecentFoods() {
+        addMeal()
+        let foods = ["Oats", "Yogurt", "Banana", "Almonds"]
+        for food in foods {
+            tap("meal-editor-manual")
+            enter("meal-item-name", food)
+            tap("meal-item-confirm")
+        }
+        saveMeal()
+        addMeal()
+        tap("meal-editor-search")
+        let more = element("meal-search-more")
+        XCTAssertTrue(waitForLabel(more, containing: "More"))
+        let recents = app.buttons.matching(identifier: "meal-search-recent")
+        XCTAssertEqual(recents.count, 3)
+        more.tap()
+        XCTAssertTrue(waitForLabel(more, containing: "Less"))
+        XCTAssertEqual(recents.count, 4)
+        XCTAssertTrue(recents.element(boundBy: 3).label.contains("Almonds"))
+        captureMeal("meal-L28-recent-expanded")
+        more.tap()
+        XCTAssertTrue(waitForLabel(more, containing: "More"))
+        XCTAssertEqual(recents.count, 3)
     }
 
     func testCatalogFoodFavoriteAndRecent() {

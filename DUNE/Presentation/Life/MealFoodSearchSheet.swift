@@ -6,7 +6,9 @@ struct MealFoodSearchSheet: View {
     @State private var query: String
     let onSelection: (MealItem) -> Void
     @State private var results: [FoodCatalogEntry] = []
-    @State private var recents: [MealItem] = []
+    @State private var recents: [RecentMealFood] = []
+    @State private var showAllRecents = false
+    @State private var resultQuery = ""
     @State private var favorites: [MealItem] = []
     @State private var isSearching = true
     @State private var failed = false
@@ -18,32 +20,54 @@ struct MealFoodSearchSheet: View {
         self.onSelection = onSelection
     }
 
+    private var trimmedQuery: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
     var body: some View {
+        let recent = recents.filter { $0.matches(trimmedQuery) }
+        let visibleRecents = recent.prefix(showAllRecents || !trimmedQuery.isEmpty ? 20 : 3)
+        let recentIDs = Set(visibleRecents.compactMap { $0.item.sourceID })
+        let catalogMatches = results.filter { !recentIDs.contains($0.id) }
         NavigationStack {
             List {
-                if query.isEmpty {
-                    if !favorites.isEmpty {
-                        Section("Favorites") { ForEach(favorites) { item in itemRow(item, identifier: "meal-search-favorite") } }
-                    }
-                    if !recents.isEmpty {
-                        Section("Recent foods") { ForEach(recents) { item in itemRow(item, identifier: "meal-search-recent") } }
+                if !recent.isEmpty {
+                    Section {
+                        ForEach(visibleRecents) { food in
+                            itemRow(food.item, date: food.consumedAt, identifier: "meal-search-recent")
+                        }
+                    } header: {
+                        HStack {
+                            Text("Recent foods")
+                            Spacer()
+                            if trimmedQuery.isEmpty && recent.count > 3 {
+                                Button(showAllRecents ? "Less" : "More") { showAllRecents.toggle() }
+                                    .frame(minHeight: 44)
+                                    .accessibilityIdentifier("meal-search-more")
+                            }
+                        }
+                        .padding(.horizontal, DS.Spacing.sm)
+                        .frame(minHeight: 44)
+                        .background(.regularMaterial, in: Capsule())
                     }
                 }
-                Section(query.isEmpty ? "Food catalog" : "Search results") {
-                    if isSearching { ProgressView().accessibilityIdentifier("meal-search-loading") }
+                if trimmedQuery.isEmpty && !favorites.isEmpty {
+                    Section("Favorites") {
+                        ForEach(favorites) { item in itemRow(item, identifier: "meal-search-favorite") }
+                    }
+                }
+                Section(trimmedQuery.isEmpty ? "Food catalog" : "Search results") {
+                    if isSearching || resultQuery != query { ProgressView().accessibilityIdentifier("meal-search-loading") }
                     else if failed { Text("Food search is unavailable.").foregroundStyle(.secondary) }
-                    else if results.isEmpty {
+                    else if catalogMatches.isEmpty && recent.isEmpty {
                         Text("No matching food. Try a different name or enter it manually.")
                             .foregroundStyle(.secondary)
                             .accessibilityIdentifier("meal-search-empty")
                     }
-                    if !isSearching && !failed { ForEach(results) { entry in
+                    else { ForEach(catalogMatches) { entry in
                         Button {
                             onSelection(.fromCatalog(entry))
                             dismiss()
                         } label: {
                             VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                                Text(verbatim: entry.name).font(.body.weight(.medium))
+                                Text(verbatim: MealDisplay.name(entry.name)).font(.body.weight(.medium))
                                 if let detail = entry.brand ?? entry.preparation { Text(verbatim: detail).font(.caption) }
                                 Text(verbatim: "\(entry.source) · \(MealDisplay.value(entry.basisAmount)) \(entry.basisUnit.symbol) · \(MealDisplay.energy(entry.nutrients.energyKcal))")
                                     .font(.caption).foregroundStyle(.secondary)
@@ -71,21 +95,31 @@ struct MealFoodSearchSheet: View {
             .sheet(isPresented: $showPacks, onDismiss: { Task { await search(query) } }) { MealCatalogPacksSheet() }
             .task(id: query) { await search(query) }
             .onAppear {
-                recents = (try? store.recentItems()) ?? []
+                recents = (try? store.recentFoods()) ?? []
                 favorites = (try? store.favorites()) ?? []
             }
         }
     }
 
-    private func itemRow(_ item: MealItem, identifier: String) -> some View {
+    private func itemRow(_ item: MealItem, date: Date? = nil, identifier: String) -> some View {
         Button {
             onSelection(item.newItem())
             dismiss()
         } label: {
-            VStack(alignment: .leading) {
-                Text(verbatim: item.name)
-                Text(verbatim: item.source).font(.caption).foregroundStyle(.secondary)
-            }.frame(maxWidth: .infinity, alignment: .leading)
+            HStack {
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    Text(verbatim: item.displayName).font(.body.weight(.medium))
+                    Text(verbatim: item.source).font(.caption).foregroundStyle(.secondary)
+                    if let date {
+                        Text(verbatim: date.formatted(.dateTime.month().day().hour().minute()) + " · " + MealDisplay.amount(item))
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                Spacer()
+                Text(verbatim: MealDisplay.energy(item.consumedNutrients.energyKcal))
+                    .font(.subheadline).foregroundStyle(.secondary)
+            }
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier(identifier)
@@ -104,11 +138,14 @@ struct MealFoodSearchSheet: View {
                 matches = try await FoodCatalogStore.shared.search(trimmed)
             }
             try Task.checkCancellation()
+            resultQuery = query
             results = matches
             isSearching = false
         } catch is CancellationError {
             return
         } catch {
+            guard !Task.isCancelled else { return }
+            resultQuery = query
             results = []
             failed = true
             isSearching = false

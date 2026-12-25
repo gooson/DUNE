@@ -99,6 +99,16 @@ final class MealStore {
         self.container = container
         context = ModelContext(container)
         context?.autosaveEnabled = false
+        #if DEBUG
+        if inMemory && ProcessInfo.processInfo.arguments.contains("--ui-test-legacy-bread") {
+            let bread = MealItem(name: "소금빵 소금빵", quantity: 65, unit: .grams, basisAmount: 100,
+                                 basisNutrients: MealNutrients(energyKcal: 318, proteinG: 9.23),
+                                 source: "식품의약품안전처 · 이디야", sourceID: "legacy-bread", packageAmount: 65)
+            let record = MealRecord(consumedAt: .now, kind: .snack, items: (0..<4).map { _ in bread.newItem() })
+            context?.insert(try MealRecordEntity(record: record))
+            try context?.save()
+        }
+        #endif
         isUnavailable = false
     }
 
@@ -129,17 +139,26 @@ final class MealStore {
     }
 
     func recentItems() throws -> [MealItem] {
+        try recentFoods().map(\.item)
+    }
+
+    func recentFoods() throws -> [RecentMealFood] {
         _ = revision
         var descriptor = FetchDescriptor<MealRecordEntity>(
             predicate: #Predicate { $0.importedHealthID == nil },
             sortBy: [SortDescriptor(\.consumedAt, order: .reverse)]
         )
         descriptor.fetchLimit = 30
-        let items = try requiredContext().fetch(descriptor).flatMap {
-            try decode($0.payload, as: MealRecord.self).items
-        }
         var seen = Set<String>()
-        return Array(items.filter { $0.isReusable && seen.insert($0.favoriteKey).inserted }.prefix(20))
+        var recent: [RecentMealFood] = []
+        for entity in try requiredContext().fetch(descriptor) {
+            let record = try decode(entity.payload, as: MealRecord.self)
+            for item in record.items where item.isReusable && seen.insert(item.favoriteKey).inserted {
+                recent.append(RecentMealFood(item: item, consumedAt: record.consumedAt))
+                if recent.count == 20 { return recent }
+            }
+        }
+        return recent
     }
 
     func favorites() throws -> [MealItem] {
@@ -166,6 +185,7 @@ final class MealStore {
         guard input.isValid, input.consumedAt <= .now.addingTimeInterval(60),
               !exportRequested || input.canExportToHealth else { throw MealStoreError.invalidRecord }
         var record = input
+        if record.importedHealthID == nil { record.hasExplicitPortions = true }
         record.modifiedAt = .now
         try perform(context) {
             if let importedID = record.importedHealthID {

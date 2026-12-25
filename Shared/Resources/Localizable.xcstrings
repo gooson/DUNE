@@ -1672,6 +1672,9 @@
         }
       }
     },
+    "%@ nights recorded" : {
+
+    },
     "%@ of %@ complete" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1712,6 +1715,16 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ of %2$@ earned"
+          }
+        }
+      }
+    },
+    "%@ of %@ measured" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@ measured"
           }
         }
       }
@@ -1804,6 +1817,23 @@
     },
     "%@ paired days" : {
       "extractionState" : "manual"
+    },
+    "%@ pcs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@個"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@개"
+          }
+        }
+      }
     },
     "%@ percent" : {
       "extractionState" : "manual",
@@ -23661,6 +23691,23 @@
         }
       }
     },
+    "Combine %@ pieces · %@ g each" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@個をまとめる · 1個 %@ g"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@개 한 줄로 묶기 · 1개 %@ g"
+          }
+        }
+      }
+    },
     "Combine with Recovery mode to plan optimal training" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -31184,6 +31231,23 @@
         }
       }
     },
+    "Decrease pieces" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "個数を減らす"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개수 줄이기"
+          }
+        }
+      }
+    },
     "Deep" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -35315,6 +35379,23 @@
         }
       }
     },
+    "Enter a positive weight and a count in half pieces." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重さは0より大きく、個数は0.5個単位で入力してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무게는 0보다 크게, 개수는 0.5개 단위로 입력해 주세요."
+          }
+        }
+      }
+    },
     "Enter a valid total" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -35555,6 +35636,23 @@
         }
       }
     },
+    "Enter pieces" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "個数で入力"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개수로 입력"
+          }
+        }
+      }
+    },
     "Enter the floor count shown on the machine." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -35608,6 +35706,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 메모에서 찾을 단어를 입력해 주세요."
+          }
+        }
+      }
+    },
+    "Enter weight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重さで入力"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무게로 입력"
           }
         }
       }
@@ -49117,6 +49232,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "카페인 5mg 늘리기"
+          }
+        }
+      }
+    },
+    "Increase pieces" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "個数を増やす"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개수 늘리기"
           }
         }
       }
@@ -66094,6 +66226,23 @@
         }
       }
     },
+    "One piece · %@ g" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1個 %@ g"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1개 %@ g"
+          }
+        }
+      }
+    },
     "One serving · %@ %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -70829,6 +70978,23 @@
         }
       }
     },
+    "Pieces" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "個数"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개수"
+          }
+        }
+      }
+    },
     "Pilates" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -75198,13 +75364,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最近の食品"
+            "value" : "最近の記録"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "최근 음식"
+            "value" : "최근 기록"
           }
         }
       }
@@ -109804,6 +109970,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "중량 미기록"
+          }
+        }
+      }
+    },
+    "Weight per piece (g)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1個の重さ (g)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1개 무게 (g)"
           }
         }
       }

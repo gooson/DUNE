@@ -1,0 +1,181 @@
+{
+  "device": "iPhone 17",
+  "runtime": "27.3",
+  "device_sha256": "e7ad1bd2e6eca78a8ef733ebb293c86ba9425812b116d436d4143279b18c9db3",
+  "source_revision": "a8516ee0d4453f3f1328e37c421267cc3dcb97b5",
+  "xcresult": "Test-DUNEUITests-2026.12.24_21-56-37-+0900.xcresult",
+  "manifest_sha256": "8dc9cc8a03c436e3f07d31458c5f25eb6791e9c0d227a48f084695cb8b220395",
+  "captures": [
+    {
+      "screen": "L29",
+      "name": "meal-unknown-portion-readback",
+      "test": "MealNutritionUITests/testAmountUnknownUnitAndMealKind()",
+      "image": "runs/8dc9cc8a03c436e3f0/L29-meal-unknown-portion-readback-b52731f2b29e.png",
+      "image_sha256": "b52731f2b29e7110861b51c43765f27c3066974ee32d2c6a2cb1bfb3bb349b71",
+      "ax": "runs/8dc9cc8a03c436e3f0/L29-meal-unknown-portion-readback-4ee65d14363d.txt",
+      "ax_sha256": "4ee65d14363d471924605c99a94461fdee5197160e3f4e6112c9765fca8c4db4"
+    },
+    {
+      "screen": "L28",
+      "name": "meal-search-favorite-recents",
+      "test": "MealNutritionUITests/testCatalogFoodFavoriteAndRecent()",
+      "image": "runs/8dc9cc8a03c436e3f0/L28-meal-search-favorite-recents-7d3e358e93af.png",
+      "image_sha256": "7d3e358e93af18794dd65b7fedfeebc74636584508ea5c3f8660ac4e0a20f875",
+      "ax": "runs/8dc9cc8a03c436e3f0/L28-meal-search-favorite-recents-478e647c483a.txt",
+      "ax_sha256": "478e647c483a649216ad8f9447f9fb87386bee1cdf7f1f6586587f84c7eef541"
+    },
+    {
+      "screen": "L01",
+      "name": "meal-life-catalog-saved",
+      "test": "MealNutritionUITests/testCatalogFoodFavoriteAndRecent()",
+      "image": "runs/8dc9cc8a03c436e3f0/L01-meal-life-catalog-saved-5fc2941be966.png",
+      "image_sha256": "5fc2941be966898254631e3949a26480cc2ca71fd3b8d10f26fc713b20c3389b",
+      "ax": "runs/8dc9cc8a03c436e3f0/L01-meal-life-catalog-saved-f12940ee306d.txt",
+      "ax_sha256": "f12940ee306d30e0a7a8fbba7e9c73bfd79f713a38974df143f73a575fef955c"
+    },
+    {
+      "screen": "L29",
+      "name": "meal-item-catalog-favorite",
+      "test": "MealNutritionUITests/testCatalogFoodFavoriteAndRecent()",
+      "image": "runs/8dc9cc8a03c436e3f0/L29-meal-item-catalog-favorite-d2c347895bc8.png",
+      "image_sha256": "d2c347895bc8f3823e1686f9be9e5f7ca0c2e7033b241e5464153b25ca84e4d4",
+      "ax": "runs/8dc9cc8a03c436e3f0/L29-meal-item-catalog-favorite-59f62f2d922a.txt",
+      "ax_sha256": "59f62f2d922aec9c27284aaa879b55f002b86185dbed0379373e6c68daf34d98"
+    },
+    {
+      "screen": "L28",
+      "name": "meal-search-catalog",
+      "test": "MealNutritionUITests/testCatalogFoodFavoriteAndRecent()",
+      "image": "runs/8dc9cc8a03c436e3f0/L27-meal-search-catalog-69e85348ed5b.png",
+      "image_sha256": "69e85348ed5b9c31c6302f6d593bbf1a792a0b1702042f1727caae65600a5f12",
+      "ax": "runs/8dc9cc8a03c436e3f0/L27-meal-search-catalog-d31dcd0305ba.txt",
+      "ax_sha256": "d31dcd0305ba4048f3eebf14de671ffdf975dad22ea8b734c82dd2a2cf98efb4"
+    },
+    {
+      "screen": "L28",
+      "name": "meal-search-empty",
+      "test": "MealNutritionUITests/testCatalogFoodFavoriteAndRecent()",
+      "image": "runs/8dc9cc8a03c436e3f0/L27-meal-search-empty-06326b95a3b9.png",
+      "image_sha256": "06326b95a3b92cc0039bb10877cc416761f9718bcd06e0996f180263f134a912",
+      "ax": "runs/8dc9cc8a03c436e3f0/L27-meal-search-empty-4ae35eb452a0.txt",
+      "ax_sha256": "4ae35eb452a0c712209f9451239b593acdc3f4ffd730d19eacfc5227f1669f4b"
+    },
+    {
+      "screen": "L29",
+      "name": "meal-catalog-package-amount",
+      "test": "MealNutritionUITests/testCatalogPackageAmountReadback()",
+      "image": "runs/8dc9cc8a03c436e3f0/L29-meal-catalog-package-amount-ca3e69ed5d1c.png",
+      "image_sha256": "ca3e69ed5d1ca4656650cc41bcdeb1136313ca19e9d9feaebf1eeda010fb9c3a",
+      "ax": "runs/8dc9cc8a03c436e3f0/L29-meal-catalog-package-amount-39cb745bcb1d.txt",
+      "ax_sha256": "39cb745bcb1d9ae5b6fe5ad80c97e4b11b4d3635d191d47435d19e66306ed8dc"
+    },
+    {
+      "screen": "L28",
+      "name": "meal-L28-recent-expanded",
+      "test": "MealNutritionUITests/testExpandedRecentFoods()",
+      "image": "runs/8dc9cc8a03c436e3f0/L28-meal-L28-recent-expanded-bcaf22c05f32.png",
+      "image_sha256": "bcaf22c05f327170760a04511dc91d808e1696140bbc26cef927e269dfc05eb2",
+      "ax": "runs/8dc9cc8a03c436e3f0/L28-meal-L28-recent-expanded-4f5f9122870c.txt",
+      "ax_sha256": "4f5f9122870c75fa1f5367af23db3adde8a276294b5fee80012d653a77a39ba0"
+    },
+    {
+      "screen": "L27",
+      "name": "meal-replacement-cancelled",
+      "test": "MealNutritionUITests/testFoodSearchCancellationPreservesConfirmedItem()",
+      "image": "runs/8dc9cc8a03c436e3f0/L27-meal-replacement-cancelled-70884cbe1315.png",
+      "image_sha256": "70884cbe131533b536a52ff0ca678cd36f995b820cda739931a35d94575f36b5",
+      "ax": "runs/8dc9cc8a03c436e3f0/L27-meal-replacement-cancelled-5ad02034e0ce.txt",
+      "ax_sha256": "5ad02034e0ce2027000bac57f2c48ccc80576c2e1b4eb31b8a2703c96f1c7466"
+    },
+    {
+      "screen": "L29",
+      "name": "meal-replacement-unconfirmed",
+      "test": "MealNutritionUITests/testFoodSearchCancellationPreservesConfirmedItem()",
+      "image": "runs/8dc9cc8a03c436e3f0/L29-meal-replacement-unconfirmed-13e09e9b0db9.png",
+      "image_sha256": "13e09e9b0db954d9ad7418d33b4a736e8c83c4aae268285748ebf9964152569f",
+      "ax": "runs/8dc9cc8a03c436e3f0/L29-meal-replacement-unconfirmed-6d98078e173a.txt",
+      "ax_sha256": "6d98078e173af618a057b819d2f6cf25a7fb5c0907b9938c8d32cd7b6a45c111"
+    },
+    {
+      "screen": "L29",
+      "name": "meal-barcode-registered-product",
+      "test": "MealNutritionUITests/testKnownBarcodeLookupFromSearch()",
+      "image": "runs/8dc9cc8a03c436e3f0/L29-meal-barcode-registered-product-300000dc708f.png",
+      "image_sha256": "300000dc708f1a4734075c65b772ab45da75d1fc3fc15c961edc2e2186e23fa5",
+      "ax": "runs/8dc9cc8a03c436e3f0/L29-meal-barcode-registered-product-fa46ffd31eaa.txt",
+      "ax_sha256": "fa46ffd31eaab26d07a027287b7cb864c39f358d76199655713b344558acca62"
+    },
+    {
+      "screen": "L28",
+      "name": "meal-barcode-registered-lookup",
+      "test": "MealNutritionUITests/testKnownBarcodeLookupFromSearch()",
+      "image": "runs/8dc9cc8a03c436e3f0/L27-meal-barcode-registered-lookup-8c70f86cd2e6.png",
+      "image_sha256": "8c70f86cd2e64fb62c6e09facb7320e7ed81e5ae567c26dbe41d05bdbe99c1b0",
+      "ax": "runs/8dc9cc8a03c436e3f0/L27-meal-barcode-registered-lookup-52ab7746a5fd.txt",
+      "ax_sha256": "52ab7746a5fd84df71ded62e7f7899a04c180c6a1cae6982850f0a1bf5281af9"
+    },
+    {
+      "screen": "L27",
+      "name": "meal-L27-legacy-three",
+      "test": "MealNutritionUITests/testKoreanSaltBreadLegacy()",
+      "image": "runs/8dc9cc8a03c436e3f0/L27-meal-L27-legacy-three-5b0b443da008.png",
+      "image_sha256": "5b0b443da008b5e0f8ddbe4fc7ae41be4f8b6cfbff9056175f39934b27c6f641",
+      "ax": "runs/8dc9cc8a03c436e3f0/L27-meal-L27-legacy-three-1cecab43e405.txt",
+      "ax_sha256": "1cecab43e405726334e0859a0bddb90030c56a34a825033f0fd88a0130019c17"
+    },
+    {
+      "screen": "L27",
+      "name": "meal-L27-legacy-four",
+      "test": "MealNutritionUITests/testKoreanSaltBreadLegacy()",
+      "image": "runs/8dc9cc8a03c436e3f0/L27-meal-L27-legacy-four-ebed92d71ce0.png",
+      "image_sha256": "ebed92d71ce01626731cbfd5ade999ac5fef1a1661cf3cb5c0fde1b6d12bf7f8",
+      "ax": "runs/8dc9cc8a03c436e3f0/L27-meal-L27-legacy-four-1ff5443e44c4.txt",
+      "ax_sha256": "1ff5443e44c4f15dd731a7fa52f28018775a5c40469f42751f0de56eb2734a4d"
+    },
+    {
+      "screen": "L27",
+      "name": "meal-L27-legacy-before",
+      "test": "MealNutritionUITests/testKoreanSaltBreadLegacy()",
+      "image": "runs/8dc9cc8a03c436e3f0/L27-meal-L27-legacy-before-a6f84d6df2d2.png",
+      "image_sha256": "a6f84d6df2d2f82248b266dff57818f6851a3f2efe98c9ebc60d97ea807481c9",
+      "ax": "runs/8dc9cc8a03c436e3f0/L27-meal-L27-legacy-before-98132b90a599.txt",
+      "ax_sha256": "98132b90a59933933d6f991ea39c13b2ab8b4016aa9be00edfecdf2644fd1f6f"
+    },
+    {
+      "screen": "L01",
+      "name": "meal-life-edited",
+      "test": "MealNutritionUITests/testManualMealCreateEditDelete()",
+      "image": "runs/8dc9cc8a03c436e3f0/L01-meal-life-edited-0e07ed70f9ca.png",
+      "image_sha256": "0e07ed70f9cab6c9434cda7a389e120df01158023a0515b56366e73956a1348e",
+      "ax": "runs/8dc9cc8a03c436e3f0/L01-meal-life-edited-e434ea396902.txt",
+      "ax_sha256": "e434ea3969027261f48130ebc5f8b2f19402a9534dd5825d98a9b5961e20a610"
+    },
+    {
+      "screen": "L01",
+      "name": "meal-life-saved",
+      "test": "MealNutritionUITests/testManualMealCreateEditDelete()",
+      "image": "runs/8dc9cc8a03c436e3f0/L01-meal-life-saved-2429b798f0f1.png",
+      "image_sha256": "2429b798f0f1f2589f4ab1089527e61dcffd6190125d0dfe5c8cd9bc4e41d291",
+      "ax": "runs/8dc9cc8a03c436e3f0/L01-meal-life-saved-a49891c4825e.txt",
+      "ax_sha256": "a49891c4825e5926c7e74f7061e64a503cbba13b5b44c74f44d636c117ca1344"
+    },
+    {
+      "screen": "L27",
+      "name": "meal-life-manual-nutrition",
+      "test": "MealNutritionUITests/testManualMealCreateEditDelete()",
+      "image": "runs/8dc9cc8a03c436e3f0/L27-meal-life-manual-nutrition-6cc63077a5f3.png",
+      "image_sha256": "6cc63077a5f3cd85f62bccdc1e2f541b25907ccb7fff180c172584f4bdf387d3",
+      "ax": "runs/8dc9cc8a03c436e3f0/L27-meal-life-manual-nutrition-5bd71303c4b5.txt",
+      "ax_sha256": "5bd71303c4b55f1671874f41887459486d5601cbaaafda69b7bdae89a2d61ac8"
+    },
+    {
+      "screen": "L27",
+      "name": "meal-life-editor-empty",
+      "test": "MealNutritionUITests/testManualMealCreateEditDelete()",
+      "image": "runs/8dc9cc8a03c436e3f0/L27-meal-life-editor-empty-bc9a70ef34ba.png",
+      "image_sha256": "bc9a70ef34bacd0d1763491fd3d875c1f8d012f94ffd99ed65b21602ababd01d",
+      "ax": "runs/8dc9cc8a03c436e3f0/L27-meal-life-editor-empty-9ef9e309c674.txt",
+      "ax_sha256": "9ef9e309c674905e49b5da03b731580b26971698dc0909bcaed8cd8d45297860"
+    }
+  ]
+}
