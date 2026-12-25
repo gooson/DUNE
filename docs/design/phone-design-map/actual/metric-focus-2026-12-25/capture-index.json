@@ -1,0 +1,714 @@
+{
+  "fixture": "Synthetic, en_US",
+  "captures": [
+    {
+      "screen": "A01",
+      "caption": "개인 기록",
+      "device": "iPhone 17",
+      "os": "iOS 27.3",
+      "revision": "04f80c3e5413bedc2cbb52714791d2f5c86c5dc1",
+      "test": "testPersonalRecordRows",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_18-47-39-+0900.xcresult",
+      "run": "phone",
+      "log_sha256": "81b0eb40b20987b51998eb5e2666052942ffae828bfab1f334e738fa47d300c1",
+      "receipt_sha256": "c1e8fc626abeda07ee64520f6efe97fcbe1b58959f10292138b8fc686e6d0827",
+      "attachment": "screen-0-1206x2622-A01-personal-record-rows_0_C4DD2543-8993-48F3-91D6-C34EB98B05E2.png",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "png": "phone-a01-PersonalRecordRows.png",
+      "png_sha256": "7e8ead9ecf29abb05450e443d6a02e5f5e136ea61a7dbc1050309e6695575326",
+      "txt": "phone-a01-PersonalRecordRows.txt",
+      "txt_sha256": "d72ddad25b62175c753e87347aae49f528b196aa008f7b32985c973a8959b7be"
+    },
+    {
+      "screen": "W28",
+      "caption": "운동 통계",
+      "device": "iPhone 17",
+      "os": "iOS 27.3",
+      "revision": "04f80c3e5413bedc2cbb52714791d2f5c86c5dc1",
+      "test": "testWorkoutStatistics",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_18-47-39-+0900.xcresult",
+      "run": "phone",
+      "log_sha256": "81b0eb40b20987b51998eb5e2666052942ffae828bfab1f334e738fa47d300c1",
+      "receipt_sha256": "c1e8fc626abeda07ee64520f6efe97fcbe1b58959f10292138b8fc686e6d0827",
+      "attachment": "screen-0-1206x2622-W28-workout-statistics_0_1DEE7B04-3613-4210-899F-BE948982E68D.png",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "png": "phone-w28-WorkoutStatistics.png",
+      "png_sha256": "e9b30580ef5d1820d2877d8c1fd2462dfd06e58c01a7a366460f6cb60eaa3d85",
+      "txt": "phone-w28-WorkoutStatistics.txt",
+      "txt_sha256": "370e2162e8f6cf797ae6f024a9424b63ff4694744cd0d836e20f0d73036a3a1b"
+    },
+    {
+      "screen": "T12",
+      "caption": "두 지표",
+      "device": "iPhone 17",
+      "os": "iOS 27.3",
+      "revision": "ec957945023bac86852c4988c146deabcb9596ca",
+      "test": "testBodyCompositionNotificationDetail",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_18-57-28-+0900.xcresult",
+      "run": "phone-fixed",
+      "log_sha256": "cf965f220e3f0d38b9ebeeb61946cca95326a4ae16c6c51b551a4ed938594a5b",
+      "receipt_sha256": "d7fdf3c5187f85803985e63f5ab9c6fe355ef278c970d6eaf48cc89e80f95d66",
+      "attachment": "screen-0-1206x2622-T12 body composition header and two cards_0_D2077856-FCCD-4C70-9E68-67DF7FA70099.png",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "png": "phone-fixed-t12-BodyCompositionNotificationDetail.png",
+      "png_sha256": "fbe1b64c7e74e9f897cb30bea86667f588d81ae5c51b8491a483f757a8257738",
+      "txt": "phone-fixed-t12-BodyCompositionNotificationDetail.txt",
+      "txt_sha256": "01f76135b77f3ec807b8da893dcc6e3de122987a424fa6180a16eaeaf1262c61"
+    },
+    {
+      "screen": "T12",
+      "caption": "최대 글씨",
+      "device": "iPhone 17",
+      "os": "iOS 27.3",
+      "revision": "ec957945023bac86852c4988c146deabcb9596ca",
+      "test": "testBodyCompositionNotificationDetailDarkMaximumAccessibilitySize",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_18-57-28-+0900.xcresult",
+      "run": "phone-fixed",
+      "log_sha256": "cf965f220e3f0d38b9ebeeb61946cca95326a4ae16c6c51b551a4ed938594a5b",
+      "receipt_sha256": "d7fdf3c5187f85803985e63f5ab9c6fe355ef278c970d6eaf48cc89e80f95d66",
+      "attachment": "screen-0-1206x2622-T12 body composition dark maximum text body fat_0_1259007B-0083-45E8-8A23-289B4EEB0862.png",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "png": "phone-fixed-t12-BodyCompositionNotificationDetailDarkMaximumAccessibilitySize.png",
+      "png_sha256": "7b123369d73616e0bbd15cbe37137ad94c32ec23255f866b7c9771e816902b75",
+      "txt": "phone-fixed-t12-BodyCompositionNotificationDetailDarkMaximumAccessibilitySize.txt",
+      "txt_sha256": "255fb87fdeb1ab7631042f234586795fb12b390e2e36ffaf0fe376a8b4a9351b"
+    },
+    {
+      "screen": "T12",
+      "caption": "체중·변화량과 두 지표",
+      "device": "iPhone 17",
+      "os": "iOS 27.3",
+      "revision": "ec957945023bac86852c4988c146deabcb9596ca",
+      "test": "testBodyCompositionWeightChange",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_18-57-28-+0900.xcresult",
+      "run": "phone-fixed",
+      "log_sha256": "cf965f220e3f0d38b9ebeeb61946cca95326a4ae16c6c51b551a4ed938594a5b",
+      "receipt_sha256": "d7fdf3c5187f85803985e63f5ab9c6fe355ef278c970d6eaf48cc89e80f95d66",
+      "attachment": "screen-0-1206x2622-T12-weight-change-three-measurements_0_BF7021A0-D339-4700-9D15-B7DF3E7C191E.png",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "png": "phone-fixed-t12-BodyCompositionWeightChange.png",
+      "png_sha256": "8220e4e9bb4edbe16400424029d2166172a6cf30ceaf0e0637d7a6b9c3730fba",
+      "txt": "phone-fixed-t12-BodyCompositionWeightChange.txt",
+      "txt_sha256": "01e683af229fbd9fe01a73967d5ad472788710febfd91d92ad0628ff2fb85e49"
+    },
+    {
+      "screen": "H06",
+      "caption": "신체 기록의 지표별 변화",
+      "device": "iPhone 17",
+      "os": "iOS 27.3",
+      "revision": "ec957945023bac86852c4988c146deabcb9596ca",
+      "test": "testBodyHistoryMetricRows",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_18-57-28-+0900.xcresult",
+      "run": "phone-fixed",
+      "log_sha256": "cf965f220e3f0d38b9ebeeb61946cca95326a4ae16c6c51b551a4ed938594a5b",
+      "receipt_sha256": "d7fdf3c5187f85803985e63f5ab9c6fe355ef278c970d6eaf48cc89e80f95d66",
+      "attachment": "screen-0-1206x2622-H06-body-history-metric-rows_0_10AD969E-0D9D-4296-B0FC-F0A208B86469.png",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "png": "phone-fixed-h06-BodyHistoryMetricRows.png",
+      "png_sha256": "480b75b164a4391da4349b560ab0bca09b3bf8522d668822216e9f95e354c197",
+      "txt": "phone-fixed-h06-BodyHistoryMetricRows.txt",
+      "txt_sha256": "59226158b108aea984edab4f674abb980fb8fc98897ac44fd7df6ae1885b2d31"
+    },
+    {
+      "screen": "T06",
+      "caption": "달리기 기간 합계 · 상세 직접 진입",
+      "device": "iPhone 17",
+      "os": "iOS 27.3",
+      "revision": "ec957945023bac86852c4988c146deabcb9596ca",
+      "test": "testRunningKilometerHighlightUsesDistanceUnit",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_19-19-47-+0900.xcresult",
+      "run": "t06-detail",
+      "log_sha256": "cc3d2c3e16512e9efb322c03e94416c41f17e4ab3cbb7502536d08419f9e00c7",
+      "receipt_sha256": "1651f283e2f458ff864aad7c19466ffd9033e64c2eee6321900e91ab12b62ba8",
+      "attachment": "T06-exercise-km-lower_0_939B0EE3-69ED-4181-91B4-A0337816D2DA.png",
+      "png": "phone-t06-running.png",
+      "png_sha256": "b98b78727e1ab703fa1a76a861a6b48cfd5783047ab146fab9694b1b4d0c8f2f",
+      "pixels": [
+        1206,
+        2622
+      ]
+    },
+    {
+      "screen": "T12",
+      "caption": "체중·변화량과 두 지표",
+      "device": "iPad Pro 13″ (M5)",
+      "os": "iOS 27.3",
+      "revision": "ec957945023bac86852c4988c146deabcb9596ca",
+      "test": "testBodyCompositionWeightChange",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_19-02-53-+0900.xcresult",
+      "run": "ipad",
+      "log_sha256": "0c5f08add116638d471650e05cd4e28914b8f64c72a838c8965247ca81a7060c",
+      "receipt_sha256": "00729a6e02047e38c23f22f54617eb1322050543c4b6f337a02c3419c675df9f",
+      "attachment": "screen-0-2064x2752-T12-weight-change-three-measurements_0_3726EFEE-5CBE-447F-AA29-7E085AC77AA9.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "png": "ipad-t12-BodyCompositionWeightChange.png",
+      "png_sha256": "71399ff145c7c70f6bfe0c9a6b46967a41497f6311978ac1adaf37ce369cbb49",
+      "txt": "ipad-t12-BodyCompositionWeightChange.txt",
+      "txt_sha256": "da1953ce498ec3412c7459ccc54deb95fef3dde062d46af3b7fc0118da7d1674"
+    },
+    {
+      "screen": "H06",
+      "caption": "신체 기록의 지표별 변화",
+      "device": "iPad Pro 13″ (M5)",
+      "os": "iOS 27.3",
+      "revision": "ec957945023bac86852c4988c146deabcb9596ca",
+      "test": "testBodyHistoryMetricRows",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_19-02-53-+0900.xcresult",
+      "run": "ipad",
+      "log_sha256": "0c5f08add116638d471650e05cd4e28914b8f64c72a838c8965247ca81a7060c",
+      "receipt_sha256": "00729a6e02047e38c23f22f54617eb1322050543c4b6f337a02c3419c675df9f",
+      "attachment": "screen-0-2064x2752-H06-body-history-metric-rows_0_D4A0EF34-6BD4-4285-B18D-B443305D5645.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "png": "ipad-h06-BodyHistoryMetricRows.png",
+      "png_sha256": "6961a2c2c6ad1de37af930a31fffa2244c72a39d27f1e05d85b031d9a7fbfdc9",
+      "txt": "ipad-h06-BodyHistoryMetricRows.txt",
+      "txt_sha256": "24541ea1ab50c4479b594ba0720947f67a987e76c23234abf0052ea4caa14e92"
+    },
+    {
+      "screen": "A01",
+      "caption": "개인 기록",
+      "device": "iPad Pro 13″ (M5)",
+      "os": "iOS 27.3",
+      "revision": "ec957945023bac86852c4988c146deabcb9596ca",
+      "test": "testPersonalRecordRows",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_19-02-53-+0900.xcresult",
+      "run": "ipad",
+      "log_sha256": "0c5f08add116638d471650e05cd4e28914b8f64c72a838c8965247ca81a7060c",
+      "receipt_sha256": "00729a6e02047e38c23f22f54617eb1322050543c4b6f337a02c3419c675df9f",
+      "attachment": "screen-0-2064x2752-A01-personal-record-rows_0_58CBCE11-9937-45DE-8168-BD96A05F156A.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "png": "ipad-a01-PersonalRecordRows.png",
+      "png_sha256": "3b85e5195a9b794c3475ace780edd1276297d46346eb6f2c47066a9b2d2b9096",
+      "txt": "ipad-a01-PersonalRecordRows.txt",
+      "txt_sha256": "df1aa883697211ddcf4ef1590c5080e0946f4dd430c96cdc7991cf78f2f8a4e5"
+    },
+    {
+      "screen": "W28",
+      "caption": "운동 통계",
+      "device": "iPad Pro 13″ (M5)",
+      "os": "iOS 27.3",
+      "revision": "ec957945023bac86852c4988c146deabcb9596ca",
+      "test": "testWorkoutStatistics",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_19-02-53-+0900.xcresult",
+      "run": "ipad",
+      "log_sha256": "0c5f08add116638d471650e05cd4e28914b8f64c72a838c8965247ca81a7060c",
+      "receipt_sha256": "00729a6e02047e38c23f22f54617eb1322050543c4b6f337a02c3419c675df9f",
+      "attachment": "screen-0-2064x2752-W28-workout-statistics_0_3B99233A-A39F-416F-91F0-8262949EC02B.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "png": "ipad-w28-WorkoutStatistics.png",
+      "png_sha256": "2fc33a8ee9aed597535e0421509ecafecc0c377c9425b2d19d697d2b19741054",
+      "txt": "ipad-w28-WorkoutStatistics.txt",
+      "txt_sha256": "7d9459c38393bed9ed2cbb200e4e799133fe127d51eb9f0a6571871770c59591"
+    },
+    {
+      "screen": "T12",
+      "caption": "체중·변화량과 두 지표",
+      "device": "iPhone Duo 접힘",
+      "os": "iOS 27.3",
+      "revision": "ec957945023bac86852c4988c146deabcb9596ca",
+      "test": "testBodyCompositionWeightChange",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_19-12-21-+0900.xcresult",
+      "run": "duo-folded",
+      "log_sha256": "dd83d7d56987cab7160424b8a96ae1fbb91d5588d43bdbb9506e6075c9123f8c",
+      "receipt_sha256": "9897a52f97fb4f1923a7909e7703b0fd7480d7ced588081f68e82ed21f045cbb",
+      "checkpoint": "005",
+      "action": "T12-weight-change-three-measurements",
+      "panels": [
+        [
+          {
+            "name": "LCD",
+            "active": true,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": false,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ],
+        [
+          {
+            "name": "LCD",
+            "active": true,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": false,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ]
+      ],
+      "png": "duo-folded-t12-BodyCompositionWeightChange.png",
+      "png_sha256": "9d8cc7060541e554d9e6337f56a04263184ca7d05dad955fd4ad8287718fe8b8",
+      "txt": "duo-folded-t12-BodyCompositionWeightChange.txt",
+      "txt_sha256": "fe40734a97c42fcb654433e8b939d304df617c38b780f3b13bdd0f7021e80909",
+      "pixels": [
+        1398,
+        2034
+      ]
+    },
+    {
+      "screen": "H06",
+      "caption": "신체 기록의 지표별 변화",
+      "device": "iPhone Duo 접힘",
+      "os": "iOS 27.3",
+      "revision": "ec957945023bac86852c4988c146deabcb9596ca",
+      "test": "testBodyHistoryMetricRows",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_19-12-21-+0900.xcresult",
+      "run": "duo-folded",
+      "log_sha256": "dd83d7d56987cab7160424b8a96ae1fbb91d5588d43bdbb9506e6075c9123f8c",
+      "receipt_sha256": "9897a52f97fb4f1923a7909e7703b0fd7480d7ced588081f68e82ed21f045cbb",
+      "checkpoint": "011",
+      "action": "H06-body-history-metric-rows",
+      "panels": [
+        [
+          {
+            "name": "LCD",
+            "active": true,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": false,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ],
+        [
+          {
+            "name": "LCD",
+            "active": true,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": false,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ]
+      ],
+      "png": "duo-folded-h06-BodyHistoryMetricRows.png",
+      "png_sha256": "2de272b781717cd959a745c1530bad77ffc31a1d1dde633d590017e00dcded87",
+      "txt": "duo-folded-h06-BodyHistoryMetricRows.txt",
+      "txt_sha256": "b800e60f005df26f828cc8378de918b212038ae9e25990170df2297c7bf27278",
+      "pixels": [
+        1398,
+        2034
+      ]
+    },
+    {
+      "screen": "A01",
+      "caption": "개인 기록",
+      "device": "iPhone Duo 접힘",
+      "os": "iOS 27.3",
+      "revision": "ec957945023bac86852c4988c146deabcb9596ca",
+      "test": "testPersonalRecordRows",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_19-12-21-+0900.xcresult",
+      "run": "duo-folded",
+      "log_sha256": "dd83d7d56987cab7160424b8a96ae1fbb91d5588d43bdbb9506e6075c9123f8c",
+      "receipt_sha256": "9897a52f97fb4f1923a7909e7703b0fd7480d7ced588081f68e82ed21f045cbb",
+      "checkpoint": "016",
+      "action": "A01-personal-record-rows",
+      "panels": [
+        [
+          {
+            "name": "LCD",
+            "active": true,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": false,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ],
+        [
+          {
+            "name": "LCD",
+            "active": true,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": false,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ]
+      ],
+      "png": "duo-folded-a01-PersonalRecordRows.png",
+      "png_sha256": "4c710492cf88ff1d0fd8098f274f1142e4ae6bff3af23fa595a7efe7474ecea2",
+      "txt": "duo-folded-a01-PersonalRecordRows.txt",
+      "txt_sha256": "4ad3bed9e8cf6a42607638ca76b94c4e31b842fa1460e39ff10f244091654f3e",
+      "pixels": [
+        1398,
+        2034
+      ]
+    },
+    {
+      "screen": "W28",
+      "caption": "운동 통계",
+      "device": "iPhone Duo 접힘",
+      "os": "iOS 27.3",
+      "revision": "ec957945023bac86852c4988c146deabcb9596ca",
+      "test": "testWorkoutStatistics",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_19-12-21-+0900.xcresult",
+      "run": "duo-folded",
+      "log_sha256": "dd83d7d56987cab7160424b8a96ae1fbb91d5588d43bdbb9506e6075c9123f8c",
+      "receipt_sha256": "9897a52f97fb4f1923a7909e7703b0fd7480d7ced588081f68e82ed21f045cbb",
+      "checkpoint": "022",
+      "action": "W28-workout-statistics",
+      "panels": [
+        [
+          {
+            "name": "LCD",
+            "active": true,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": false,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ],
+        [
+          {
+            "name": "LCD",
+            "active": true,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": false,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ]
+      ],
+      "png": "duo-folded-w28-WorkoutStatistics.png",
+      "png_sha256": "222eedeb07f9150e1ee7ef90b041419299b0b82c7fc85978858fbca013a3bebc",
+      "txt": "duo-folded-w28-WorkoutStatistics.txt",
+      "txt_sha256": "7f094aa26fbf2c75d2bd3dc12752cb8f955f22c0f6f70fa5aaaa7d4e195cd256",
+      "pixels": [
+        1398,
+        2034
+      ]
+    },
+    {
+      "screen": "T12",
+      "caption": "체중·변화량과 두 지표",
+      "device": "iPhone Duo 펼침",
+      "os": "iOS 27.3",
+      "revision": "ec957945023bac86852c4988c146deabcb9596ca",
+      "test": "testBodyCompositionWeightChange",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_19-15-55-+0900.xcresult",
+      "run": "duo-open",
+      "log_sha256": "ba500475d9f801825ee8c1ad970c9d053d08533c35068a5aa3803ce92eba7365",
+      "receipt_sha256": "a0263cec2ac90ebafd0045506f6074c805a6acb5e9c6a776cfa5bd766de13376",
+      "checkpoint": "005",
+      "action": "T12-weight-change-three-measurements",
+      "panels": [
+        [
+          {
+            "name": "LCD",
+            "active": false,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": true,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ],
+        [
+          {
+            "name": "LCD",
+            "active": false,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": true,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ]
+      ],
+      "png": "duo-open-t12-BodyCompositionWeightChange.png",
+      "png_sha256": "c9f89ef266285d390c05ccf09ba1ee58244344c1723732bf17754eb94f3dd3b0",
+      "txt": "duo-open-t12-BodyCompositionWeightChange.txt",
+      "txt_sha256": "204b144aedf2842e820d9ba269b5490409cc759b86b57586087cbaf522d52ce7",
+      "pixels": [
+        2853,
+        2007
+      ]
+    },
+    {
+      "screen": "H06",
+      "caption": "신체 기록의 지표별 변화",
+      "device": "iPhone Duo 펼침",
+      "os": "iOS 27.3",
+      "revision": "ec957945023bac86852c4988c146deabcb9596ca",
+      "test": "testBodyHistoryMetricRows",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_19-15-55-+0900.xcresult",
+      "run": "duo-open",
+      "log_sha256": "ba500475d9f801825ee8c1ad970c9d053d08533c35068a5aa3803ce92eba7365",
+      "receipt_sha256": "a0263cec2ac90ebafd0045506f6074c805a6acb5e9c6a776cfa5bd766de13376",
+      "checkpoint": "011",
+      "action": "H06-body-history-metric-rows",
+      "panels": [
+        [
+          {
+            "name": "LCD",
+            "active": false,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": true,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ],
+        [
+          {
+            "name": "LCD",
+            "active": false,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": true,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ]
+      ],
+      "png": "duo-open-h06-BodyHistoryMetricRows.png",
+      "png_sha256": "6db35a49e432b18e48cc185c545e571769e45f3b355c37f5abe1393dc9b00bb5",
+      "txt": "duo-open-h06-BodyHistoryMetricRows.txt",
+      "txt_sha256": "aa8fcbc3339b654a7c9aa36e2e1f8174cfa0af1a17df2829eb06c6a7b170a563",
+      "pixels": [
+        2853,
+        2007
+      ]
+    },
+    {
+      "screen": "A01",
+      "caption": "개인 기록",
+      "device": "iPhone Duo 펼침",
+      "os": "iOS 27.3",
+      "revision": "ec957945023bac86852c4988c146deabcb9596ca",
+      "test": "testPersonalRecordRows",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_19-15-55-+0900.xcresult",
+      "run": "duo-open",
+      "log_sha256": "ba500475d9f801825ee8c1ad970c9d053d08533c35068a5aa3803ce92eba7365",
+      "receipt_sha256": "a0263cec2ac90ebafd0045506f6074c805a6acb5e9c6a776cfa5bd766de13376",
+      "checkpoint": "016",
+      "action": "A01-personal-record-rows",
+      "panels": [
+        [
+          {
+            "name": "LCD",
+            "active": false,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": true,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ],
+        [
+          {
+            "name": "LCD",
+            "active": false,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": true,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ]
+      ],
+      "png": "duo-open-a01-PersonalRecordRows.png",
+      "png_sha256": "c872444254637f24222305fff0e8eecf745fadd593e1e3924707642838444d43",
+      "txt": "duo-open-a01-PersonalRecordRows.txt",
+      "txt_sha256": "54c518bfc7009712ef1a389dd22f7d0bc32e7865b8562aba8bcec09f014f581f",
+      "pixels": [
+        2853,
+        2007
+      ]
+    },
+    {
+      "screen": "W28",
+      "caption": "운동 통계",
+      "device": "iPhone Duo 펼침",
+      "os": "iOS 27.3",
+      "revision": "ec957945023bac86852c4988c146deabcb9596ca",
+      "test": "testWorkoutStatistics",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_19-15-55-+0900.xcresult",
+      "run": "duo-open",
+      "log_sha256": "ba500475d9f801825ee8c1ad970c9d053d08533c35068a5aa3803ce92eba7365",
+      "receipt_sha256": "a0263cec2ac90ebafd0045506f6074c805a6acb5e9c6a776cfa5bd766de13376",
+      "checkpoint": "022",
+      "action": "W28-workout-statistics",
+      "panels": [
+        [
+          {
+            "name": "LCD",
+            "active": false,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": true,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ],
+        [
+          {
+            "name": "LCD",
+            "active": false,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": true,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ]
+      ],
+      "png": "duo-open-w28-WorkoutStatistics.png",
+      "png_sha256": "f0bf648fd393d9e7bb03ac9befbb848149d7c3d6134d81a68e17e044cacf5e4a",
+      "txt": "duo-open-w28-WorkoutStatistics.txt",
+      "txt_sha256": "88c9628d0c0a94914137e09f28d0264a9945442eac0e7f6ae2605fae91b34354",
+      "pixels": [
+        2853,
+        2007
+      ]
+    }
+  ]
+}
