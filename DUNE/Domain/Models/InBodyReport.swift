@@ -115,6 +115,8 @@ struct InBodyMeasurement: Codable, Sendable, Equatable {
     var regionalFatMass: [InBodyRegion: Double]?
     var regionalWaterRatio: [InBodyRegion: Double]?
     var isHistorical = false
+    // Optional for previously stored reports. Clear after the user confirms the date.
+    var uncertainDate: Bool?
     var uncertainMetrics: Set<InBodyMetric> = []
 
     static let historyMetrics: Set<InBodyMetric> = [.weight, .skeletalMuscleMass, .bodyFatPercentage]
@@ -140,7 +142,7 @@ struct InBodyMeasurement: Codable, Sendable, Equatable {
 
     func isValid(at now: Date = Date()) -> Bool {
         guard let date, date.timeIntervalSince1970 >= 0, date <= now,
-              uncertainMetrics.isEmpty, values.keys.contains(where: { $0 != .age }),
+              uncertainDate != true, uncertainMetrics.isEmpty, values.keys.contains(where: { $0 != .age }),
               values.allSatisfy({ $0.key.accepts($0.value) }),
               ranges.allSatisfy({ $0.value.isValid(for: $0.key) }),
               sex == nil || sex == "male" || sex == "female",
