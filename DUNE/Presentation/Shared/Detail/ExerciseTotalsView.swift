@@ -5,33 +5,31 @@ struct ExerciseTotalsView: View {
     let totals: ExerciseTotals
     let tintColor: Color
 
-    @Environment(\.horizontalSizeClass) private var sizeClass
-
-    private var isRegular: Bool { sizeClass == .regular }
-    private var gridSpacing: CGFloat { isRegular ? DS.Spacing.lg : DS.Spacing.md }
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        VStack(alignment: .leading, spacing: isRegular ? DS.Spacing.md : DS.Spacing.sm) {
-            Text("Period Totals")
-                .font(isRegular ? .headline : .subheadline)
-                .fontWeight(.semibold)
+        StandardCard {
+            VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                Text("Period Totals")
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
 
-            LazyVGrid(
-                columns: Array(repeating: GridItem(.flexible(), spacing: gridSpacing), count: 2),
-                spacing: gridSpacing
-            ) {
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    Label("Duration", systemImage: "clock")
+                        .font(.subheadline)
+                        .foregroundStyle(tintColor)
+                    Text(formatDuration(totals.totalDuration))
+                        .font(DS.Typography.heroScore)
+                        .monospacedDigit()
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .accessibilityElement(children: .combine)
+
                 totalItem(
                     icon: "number",
                     label: "Workouts",
                     value: totals.workoutCount.formattedWithSeparator
                 )
-
-                totalItem(
-                    icon: "clock",
-                    label: "Duration",
-                    value: formatDuration(totals.totalDuration)
-                )
-
                 if let calories = totals.totalCalories {
                     totalItem(
                         icon: "flame",
@@ -39,7 +37,6 @@ struct ExerciseTotalsView: View {
                         value: "\(Int(calories).formattedWithSeparator) kcal"
                     )
                 }
-
                 if let meters = totals.totalDistanceMeters {
                     totalItem(
                         icon: "point.bottomleft.forward.to.point.topright.scurvepath",
@@ -48,34 +45,31 @@ struct ExerciseTotalsView: View {
                     )
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityIdentifier("exercise-period-totals")
     }
 
-    // MARK: - Subviews
-
     private func totalItem(icon: String, label: LocalizedStringKey, value: String) -> some View {
-        HStack(spacing: isRegular ? DS.Spacing.md : DS.Spacing.sm) {
-            Image(systemName: icon)
-                .font(isRegular ? .subheadline : .caption)
-                .foregroundStyle(tintColor)
-                .frame(width: isRegular ? 24 : 20)
-
-            VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
-                Text(label)
-                    .font(isRegular ? .caption : .caption2)
-                    .foregroundStyle(.tertiary)
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.xs))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: DS.Spacing.md))
+        return VStack(alignment: .leading, spacing: DS.Spacing.md) {
+            Divider()
+            layout {
+                Label {
+                    Text(label).foregroundStyle(.secondary)
+                } icon: {
+                    Image(systemName: icon).foregroundStyle(tintColor)
+                }
+                .font(.subheadline)
+                .fixedSize(horizontal: false, vertical: true)
                 Text(value)
-                    .font(isRegular ? .body : .subheadline)
-                    .fontWeight(.medium)
+                    .font(.headline.monospacedDigit())
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: dynamicTypeSize.isAccessibilitySize ? .leading : .trailing)
             }
-
-            Spacer(minLength: 0)
-        }
-        .padding(isRegular ? DS.Spacing.lg : DS.Spacing.md)
-        .background {
-            RoundedRectangle(cornerRadius: isRegular ? DS.Radius.md : DS.Radius.sm)
-                .fill(.thinMaterial)
+            .accessibilityElement(children: .combine)
         }
     }
 
