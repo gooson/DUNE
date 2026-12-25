@@ -318,7 +318,10 @@ struct InBodyImportSheet: View {
                     if !dateConfirmed {
                         Label("Confirm the measurement date from your report.", systemImage: "calendar.badge.exclamationmark")
                             .font(.subheadline).foregroundStyle(DS.Color.caution)
-                        Button("Confirm Date") { dateConfirmed = true }
+                        Button("Confirm Date") {
+                            dateConfirmed = true
+                            message = nil
+                        }
                             .buttonStyle(.bordered)
                             .accessibilityIdentifier("inbody-confirm-date")
                     }
@@ -805,11 +808,15 @@ struct InBodyImportSheet: View {
         comparingReport = false
         reports = [first] + found.dropFirst().filter { $0.isHistorical && $0.isValid() }
         selectedHistory = []; draft = first
-        date = first.date ?? Date(); dateConfirmed = first.date != nil; fieldText = first.values.mapValues { $0.formatted(.number.grouping(.never)) }; stage = .review
+        date = first.date ?? Date()
+        dateConfirmed = first.date != nil && first.uncertainDate != true
+        fieldText = first.values.mapValues { $0.formatted(.number.grouping(.never)) }
+        stage = .review
     }
     private func validateDraft() -> Bool {
         guard dateConfirmed else { message = String(localized: "Confirm the measurement date from your report."); return false }
         draft.date = date
+        draft.uncertainDate = nil
         draft.values = [:]
         for (metric, text) in fieldText where !text.trimmingCharacters(in: .whitespaces).isEmpty {
             guard let value = parseNumber(text), metric.accepts(value) else {
@@ -858,6 +865,17 @@ struct InBodyImportSheet: View {
         }
     }
     private func loadFixture() {
+        if ProcessInfo.processInfo.arguments.contains("--uitest-inbody-exam-date") {
+            let boxes: [InBodyReportParser.Box] = [
+                .init(text: "검사일시", bounds: CGRect(x: 0.45, y: 0.93, width: 0.10, height: 0.01)),
+                .init(text: "2024.12.25.15:44", bounds: CGRect(x: 0.45, y: 0.91, width: 0.15, height: 0.01), confidence: 0.5),
+                .init(text: "체중 70.0", bounds: CGRect(x: 0.30, y: 0.80, width: 0.15, height: 0.01)),
+                .init(text: "단백질 10.8 (9.2~12.4)", bounds: CGRect(x: 0.30, y: 0.78, width: 0.25, height: 0.01)),
+                .init(text: "체지방량 16.4 (8.0~15.0)", bounds: CGRect(x: 0.30, y: 0.76, width: 0.25, height: 0.01))
+            ]
+            accept(InBodyReportParser().parse(boxes: boxes), source: .photo)
+            return
+        }
         var sample = InBodyMeasurement(date: nil)
         sample.date = Calendar.current.date(byAdding: .day, value: -1, to: Date())
         sample.values = [.weight: 70.2, .skeletalMuscleMass: 32.1, .bodyFatPercentage: 17.8, .leanBodyMass: 57.7, .bodyMassIndex: 23.2, .bodyFatMass: 12.5, .score: 82]

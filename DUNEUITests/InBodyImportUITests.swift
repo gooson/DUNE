@@ -5,6 +5,10 @@
 final class InBodyImportUITests: UITestBaseCase {
     override var initialTabSelectionArgument: String? { "wellness" }
     override var additionalLaunchArguments: [String] {
+        if name.contains("testKoreanExamDate") {
+            return ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR", "--ui-test-theme", "redBreath",
+                    "--ui-test-style", "dark", "--uitest-inbody-import", "--uitest-inbody-exam-date"]
+        }
         if name.contains("testKoreanReviewCorrection") {
             return ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR", "--ui-test-theme", "redBreath",
                     "--ui-test-style", "dark", "--uitest-inbody-import", "--uitest-inbody-correction"]
@@ -136,6 +140,36 @@ final class InBodyImportUITests: UITestBaseCase {
         XCTAssertTrue(waitForElement("inbody-detail-screen").exists)
         XCTAssertTrue(app.staticTexts["72.3 kg"].exists)
         addScreenshotAttachment(named: "inbody-csv-updated-detail")
+    }
+
+    func testKoreanExamDate() {
+        openSourceChoices()
+        waitForElement("inbody-import-fixture").tap()
+        let confirm = waitForElement("inbody-confirm-date")
+        XCTAssertTrue(confirm.isEnabled)
+        XCTAssertTrue(app.datePickers.firstMatch.exists)
+        addScreenshotAttachment(named: "inbody-exam-review")
+        waitForElement("inbody-review-continue").tap()
+        XCTAssertTrue(waitForElement("inbody-import-feedback").exists)
+        XCTAssertFalse(element("inbody-review-save").exists)
+        confirm.tap()
+        XCTAssertTrue(confirm.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(element("inbody-import-feedback").waitForNonExistence(timeout: 5))
+        XCTAssertEqual(revealFully("inbody-metric-bodyFatMass").value as? String, "16.4")
+        XCTAssertEqual(revealFully("inbody-metric-protein").value as? String, "10.8")
+        addScreenshotAttachment(named: "inbody-exam-composition")
+        waitForElement("inbody-review-continue").tap()
+        waitForElement("inbody-review-save").tap()
+        XCTAssertTrue(element("inbody-review-screen").waitForNonExistence(timeout: 10))
+        revealFully("wellness-link-bodyhistory").tap()
+        waitForElement("body-history-inbody-row").tap()
+        XCTAssertTrue(waitForElement("inbody-detail-screen").exists)
+        let stamp = NSPredicate(format: "label CONTAINS '2024' AND label CONTAINS '12월 25일' AND (label CONTAINS '15:44' OR label CONTAINS '오후 3:44')")
+        XCTAssertTrue(app.staticTexts.matching(stamp).firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(revealFully("inbody-composition-card").exists)
+        XCTAssertTrue(app.staticTexts["16.4 kg"].exists)
+        XCTAssertTrue(app.staticTexts["10.8 kg"].exists)
+        addScreenshotAttachment(named: "inbody-exam-saved")
     }
 
     func testKoreanReviewCorrection() {

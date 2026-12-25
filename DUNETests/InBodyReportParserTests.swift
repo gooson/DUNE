@@ -289,6 +289,62 @@ struct InBodyReportParserTests {
         #expect(parser.parse(text: text).isEmpty)
     }
 
+    @Test("The review shows a low-confidence printed timestamp and requires confirmation before saving")
+    func uncertainExamDate() throws {
+        let page: [InBodyReportParser.Box] = [
+            .init(text: "검사일시", bounds: CGRect(x: 0.46, y: 0.92, width: 0.08, height: 0.012)),
+            .init(text: "2024.12.25.15:44", bounds: CGRect(x: 0.46, y: 0.90, width: 0.15, height: 0.012), confidence: 0.5),
+            .init(text: "체중 70.0", bounds: CGRect(x: 0.3, y: 0.7, width: 0.15, height: 0.012))
+        ]
+        var current = try #require(parser.parse(boxes: page).first)
+        let date = try #require(current.date)
+        let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+        #expect(parts == DateComponents(year: 2024, month: 12, day: 25, hour: 15, minute: 44))
+        #expect(current.uncertainDate == true)
+        #expect(!current.isValid())
+        let split = [
+            page[0],
+            InBodyReportParser.Box(text: "2024.12.25.", bounds: CGRect(x: 0.46, y: 0.90, width: 0.1, height: 0.012)),
+            InBodyReportParser.Box(text: "15:44", bounds: CGRect(x: 0.57, y: 0.90, width: 0.05, height: 0.012)),
+            page[2]
+        ]
+        let clear = try #require(parser.parse(boxes: split).first)
+        #expect(clear.date == date)
+        #expect(clear.isValid())
+        current.uncertainDate = nil
+        #expect(current.isValid())
+        let encoded = try JSONEncoder().encode(current)
+        #expect(try JSONDecoder().decode(InBodyMeasurement.self, from: encoded) == current)
+    }
+
+    @Test("Recovers fat mass from the graph and protein from a second reading of the table")
+    func missingCompositionReadings() throws {
+        func box(_ text: String, _ x: CGFloat, _ y: CGFloat) -> InBodyReportParser.Box {
+            .init(text: text, bounds: CGRect(x: x, y: y, width: 0.05, height: 0.012))
+        }
+        let page = [
+            box("체수분 (L) 40.0", 0.3, 0.82), box("무기질 (kg)", 0.3, 0.78),
+            box("체지방량", 0.03, 0.61), box("40 60 80 100 160", 0.16, 0.613),
+            box("• 16.4", 0.33, 0.599)
+        ]
+        var record = try #require(parser.parse(boxes: page).first)
+        #expect(record[.bodyFatMass] == 16.4)
+        #expect(record[.protein] == nil)
+        #expect(parser.compositionBounds(boxes: page) != nil)
+        parser.applyCompositionReadings(boxes: boxes(for: [
+            [(0.1, "단백질"), (0.3, "10.8 (9.2~12.4)")],
+            [(0.1, "체지방량"), (0.3, "16.4 (8.0~15.0)")]
+        ]), to: &record)
+        #expect(record[.protein] == 10.8)
+        #expect(record.ranges[.protein] == .init(lower: 9.2, upper: 12.4))
+        #expect(record.ranges[.bodyFatMass] == .init(lower: 8, upper: 15))
+        #expect(record.uncertainMetrics.isEmpty)
+        let missing = try #require(parser.parse(boxes: page.dropLast().map { $0 }).first)
+        #expect(missing[.bodyFatMass] == nil)
+        let rangeOnly = try #require(parser.parse(text: "체중 70\n단백질 (9.2~12.4)").first)
+        #expect(rangeOnly[.protein] == nil)
+    }
+
     @Test("Does not supply a time or silently normalize an invalid date", arguments: [
         "2024.02.30 12:30", "2024-05-01", "2024.01.01 29:10", "2099-12-31 12:00"
     ])

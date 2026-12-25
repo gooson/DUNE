@@ -95,6 +95,40 @@ struct InBodyReportParser: Sendable {
         return records
     }
 
+    // Use the aligned composition labels to isolate the table from the sidebar
+    // and the graph. The printed value and its reference interval share a cell.
+    func compositionBounds(boxes: [Box]) -> CGRect? {
+        let labels = boxes.compactMap { box -> (InBodyMetric, CGRect)? in
+            let fields = Self.labels.fields(in: Self.normalize(box.text))
+            guard fields.count == 1, let (metric, _) = fields.first,
+                  [.totalBodyWater, .protein, .minerals, .bodyFatMass].contains(metric) else { return nil }
+            return (metric, box.bounds)
+        }
+        guard let water = labels.first(where: { $0.0 == .totalBodyWater })?.1,
+              let lower = labels.first(where: {
+                  $0.0 != .totalBodyWater && abs($0.1.minX - water.minX) < 0.05 &&
+                  water.midY - $0.1.midY > 0.01 && water.midY - $0.1.midY < 0.10
+        }) else { return nil }
+        let left = max(0, min(water.minX, lower.1.minX) - 0.025)
+        let top = min(1, water.maxY + 0.01)
+        let bottom = max(0, water.midY - 0.085)
+        return CGRect(x: left, y: bottom, width: min(0.35, 1 - left), height: top - bottom)
+    }
+
+    func applyCompositionReadings(boxes: [Box], to result: inout InBodyMeasurement) {
+        guard let reading = parse(boxes: boxes).first, !reading.isHistorical else { return }
+        for metric in [InBodyMetric.protein, .bodyFatMass] {
+            guard let value = reading[metric] else { continue }
+            if let existing = result[metric], existing != value {
+                result.uncertainMetrics.insert(metric)
+                continue
+            }
+            result[metric] = value
+            if let range = reading.ranges[metric] { result.ranges[metric] = range }
+            if reading.uncertainMetrics.contains(metric) { result.uncertainMetrics.insert(metric) }
+        }
+    }
+
     // The sidebar prints the reading under the heading, to the left of the scale.
     private func applySidebarReadings(boxes: [Box], to result: inout InBodyMeasurement) {
         for heading in boxes {
@@ -120,12 +154,14 @@ struct InBodyReportParser: Sendable {
         for label in boxes {
             let fields = Self.labels.fields(in: Self.normalize(label.text))
             guard let (metric, suffix) = fields.first, fields.count == 1,
-                  [.bodyMassIndex, .bodyFatPercentage, .skeletalMuscleMass].contains(metric),
+                  [.bodyMassIndex, .bodyFatPercentage, .skeletalMuscleMass, .bodyFatMass].contains(metric),
                   !suffix.contains(/[0-9]/) else { continue }
             let nearby = boxes.filter {
                 $0.bounds.minX > label.bounds.maxX && $0.bounds.minX < label.bounds.minX + 0.58 &&
                 abs($0.bounds.midY - label.bounds.midY) < label.bounds.height * 1.6
             }
+            // A table cell containing a value and two range bounds is not a graph.
+            guard !nearby.contains(where: { $0.text.contains(/[~〜]/) }) else { continue }
             let ticks = nearby.filter { $0.bounds.midY >= label.bounds.midY - label.bounds.height * 0.25 }
             guard ticks.flatMap({ $0.text.matches(of: /[0-9]+(?:[.,][0-9]+)?/) }).count >= 3 else { continue }
             let readings = nearby.compactMap { box -> (Double, Float)? in
@@ -324,10 +360,12 @@ struct InBodyReportParser: Sendable {
                         result.sex = "male"
                     }
                 }
-                if result.date == nil, !text.contains(/birth|생년|生年月|出生/),
-                   let stamp = Self.timestamp(text) {
-                    result.date = stamp
-                }
+            }
+            // Preserve a readable timestamp for review even when Vision has low confidence.
+            if (result.date == nil || (result.uncertainDate == true && !row.uncertain)),
+               !text.contains(/birth|생년|生年月|出生/), let stamp = Self.timestamp(text) {
+                result.date = stamp
+                result.uncertainDate = row.uncertain ? true : nil
             }
 
             for (metric, field) in fields {

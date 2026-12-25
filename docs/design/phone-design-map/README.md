@@ -192,6 +192,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 2026-12-21 [운동 배지 획득일 자동 복원 실제 화면 4장](actual/workout-badge-date-restore-2026-12-21/index.html)을 등록했다. iPhone 17 iOS 27.3 합성 기록에서 L23·L24 컬렉션과 L25의 미기록 날짜 복원, 기존 5K 획득일 유지 경로 1건을 확인했다. iPad·Duo와 복원 날짜 공유 포스터는 이번에 다시 촬영하지 않았다. [캡처 출처](actual/workout-badge-date-restore-2026-12-21/capture-index.json).
 
+2026-12-26 [H20·H21 인바디 검사일시와 신체 구성](actual/inbody-exam-2026-12-26/index.html)에 iPhone 18 Pro Max iOS 27.3에서 합성 기록으로 검사일시 확인, 확인 전 진행 차단과 확인 후 안내 해제, 체지방량·단백질 저장을 검증한 화면 3장을 추가했다. 최초 한국어 시간 표기 검사와 안내 문구를 수정한 뒤 전용 기기에서 재검증했다. iPad와 Duo는 이번 변경에서 실행하지 않았다.
+
 2026-12-25 [H20·H21 인바디 수치와 판정 수정](actual/inbody-review-2026-12-25/index.html)에 iPhone 18 Pro Max, iPad Pro 13-inch (M5), iPhone Duo · 접힘, iPhone Duo · 펼침에서 원본 비교, 수치와 판정 수정 및 저장 후 상세 조회를 검증한 실제 PNG 24장을 등록했다. iOS 27.3 시뮬레이터와 합성 기록을 사용했다.
 
 2026-12-21 [인바디 입력 버튼과 검토·저장 화면](actual/inbody-input-actions-2026-12-21/index.html)에 H20의 입력 방식, 네이티브 선택기, 빈 값 검증, 50pt 하단 버튼을 다시 캡처했다. 사용된 기기 및 실기기 확인 범위는 [검증 출처](actual/inbody-input-actions-2026-12-21/evidence.json)에 기록한다.

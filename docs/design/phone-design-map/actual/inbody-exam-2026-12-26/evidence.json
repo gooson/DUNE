@@ -1,0 +1,42 @@
+{
+  "base_revision": "392aec9d8e1059c8ea42fabc963ca531a068982e",
+  "source": "Local InBody exam date and composition changes",
+  "test": "InBodyImportUITests/testKoreanExamDate()",
+  "device": "iPhone 18 Pro Max",
+  "os": "iOS 27.3",
+  "locale": "ko_KR",
+  "fixture": "Synthetic report",
+  "result_bundle": "Test-DUNEUITests-2026.12.26_06-35-20-+0900.xcresult",
+  "captures": [
+    {
+      "screen": "H20",
+      "file": "phone-review.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "b0e4c4dd073ad09a3641b8f73677ad6044dd6f8569e1ea240af27173df2d142f",
+      "attachment": "inbody-exam-review_0_2EEB715E-C665-4DD6-B298-AF711289F7AC.png"
+    },
+    {
+      "screen": "H20",
+      "file": "phone-composition.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "f85f9c24e0bc00fa49e0c9ccb5a1c634b734c7bfffc25e22abdc0ab66c38b0b6",
+      "attachment": "inbody-exam-composition_0_032C9940-1290-4003-8162-797DC06AEB64.png"
+    },
+    {
+      "screen": "H21",
+      "file": "phone-saved.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "3dc07905af114f6fa0378d806a1ab946dd079365a365bd07b7473f34c679f255",
+      "attachment": "inbody-exam-saved_0_40B279A7-67CA-47E5-B916-9282BFF0B694.png"
+    }
+  ]
+}
