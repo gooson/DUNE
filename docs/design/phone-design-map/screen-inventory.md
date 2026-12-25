@@ -7,7 +7,7 @@ status: draft
 
 # 폰 계열 전체 화면 인벤토리
 
-SwiftUI View와 인라인 프레젠테이션 **184개**를 화면 단위로 대조한다. A04·W17·W18은 현재 iOS 앱의 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
+SwiftUI View와 인라인 프레젠테이션 **189개**를 화면 단위로 대조한다. A04·W17·W18은 현재 iOS 앱의 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
 
 ## 시작 · 오늘 · 알림 (36)
 
@@ -50,7 +50,7 @@ SwiftUI View와 인라인 프레젠테이션 **184개**를 화면 단위로 대�
 | T35 | 오늘 체크인 | 체크인 일정·결과 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/CheckInView.swift:486` |
 | T36 | 체크인 결과 | 오늘 체크인 저장·건너뜀 | state | 현재 흐름 내부 | 세션 내부 | 초안·타이머 유지 | `DUNE/Presentation/Dashboard/CheckInView.swift:656` |
 
-## 활동 · 분석 (29)
+## 활동 · 분석 (31)
 
 | ID | 화면 | 진입 | 표시 방식 | 일반 iPhone | iPad | Duo | 코드 |
 |---|---|---|---|---|---|---|---|
@@ -83,6 +83,8 @@ SwiftUI View와 인라인 프레젠테이션 **184개**를 화면 단위로 대�
 | A28 | 운동 경쟁 점수 근거 | 운동 경쟁 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/Competition/CompetitionScoreView.swift:108` |
 | A29 | 운동 경쟁 설정 | 운동 경쟁 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/Competition/CompetitionConsentView.swift:3` |
 | A30 | 운동 경쟁 참여 동의 | 운동 경쟁 설정 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/Competition/CompetitionConsentView.swift:26` |
+| A31 | 활동 링 기록 | A01 활동 링 또는 배지 상세 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/ActivityRingRecordsView.swift:162` |
+| A32 | 활동 링 배지 | A01 활동 링 배지 또는 도감 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/ActivityRingBadgesView.swift:3` |
 
 ## 운동 · 계획 · 기록 (33)
 
@@ -172,7 +174,7 @@ SwiftUI View와 인라인 프레젠테이션 **184개**를 화면 단위로 대�
 | P12 | 운동 폼 분석 저장 | 운동 세트 분석 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Posture/ExerciseFormReportView.swift:513` |
 | P13 | 바벨 측정 보정 | 운동 세트 분석·바벨 경로 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Posture/FormRepReplayView.swift:376` |
 
-## 라이프 · 습관 (35)
+## 라이프 · 습관 (38)
 
 | ID | 화면 | 진입 | 표시 방식 | 일반 iPhone | iPad | Duo | 코드 |
 |---|---|---|---|---|---|---|---|
@@ -211,6 +213,9 @@ SwiftUI View와 인라인 프레젠테이션 **184개**를 화면 단위로 대�
 | L33 | 건강 앱 동기화 | L01 | sheet | 저장·삭제 대기/재시도 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Life/MealHealthSheets.swift` |
 | L34 | 수분 섭취 추이 | L01 수분 카드 | sheet | 7·30·90일, 선택일, 목표·평균·최근량·내역 | 넓은 그래프·내역 병렬 | 접힘 한 열·펼침 병렬 | `DUNE/Presentation/Life/LifeIntakeSection.swift:490` |
 | L35 | 카페인 섭취 추이 | L01 카페인 카드 | sheet | 7·30·90일, 선택일, 상한·평균·최근 시각·내역 | 넓은 그래프·내역 병렬 | 접힘 한 열·펼침 병렬 | `DUNE/Presentation/Life/LifeIntakeSection.swift:490` |
+| L36 | 배지 시리즈 | 도감 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Life/BadgeUniverseViews.swift:503` |
+| L37 | 도감 배지 상세 | 도감 또는 활동 링 배지 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Life/BadgeUniverseViews.swift:553` |
+| L38 | 도감 필터 | 도감 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Life/BadgeUniverseViews.swift:351` |
 
 ## 설정 · 기타 (13)
 

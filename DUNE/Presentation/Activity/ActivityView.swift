@@ -74,6 +74,10 @@ struct NotificationActivityDestination: Identifiable, Hashable {
             "injury-risk-\(requestID)"
         case .weeklyReport:
             "weekly-report-\(requestID)"
+        case .rings(let date):
+            "activity-rings-\(date.timeIntervalSinceReferenceDate)-\(requestID)"
+        case .ringBadges:
+            "activity-ring-badges-\(requestID)"
         }
     }
 }
@@ -253,6 +257,7 @@ struct ActivityView: View {
             .accessibilityIdentifier("activity-root-scroll")
             .waveRefreshable {
                 await viewModel.loadActivityData(canReadHealth: canLoadHealthKitData)
+                await BadgeUniverseModel.shared.refreshRings(canRead: canLoadHealthKitData)
             }
             .onChange(of: scrollToTopSignal) { _, _ in
                 withAnimation(DS.Animation.standard) {
@@ -797,6 +802,7 @@ struct ActivityView: View {
         }
         recentWorkoutsSection
         flowPair { personalRecordsSection } trailing: { achievementSection }
+        ActivityRingCard(canRead: canLoadHealthKitData, refreshSignal: refreshSignal)
         SeasonalMissionEntryCard(model: .shared, entryIdentifier: "activity-seasonal-missions")
         competitionSection
         flowPair { weeklyStatsSection() } trailing: { reportSection }
@@ -1249,6 +1255,10 @@ struct ActivityView: View {
     @ViewBuilder
     private func activityDetailView(for destination: ActivityDetailDestination) -> some View {
         switch destination {
+        case .rings(let date):
+            ActivityRingRecordsView(date: date)
+        case .ringBadges:
+            ActivityRingBadgesView(model: .shared)
         case .muscleMap:
             MuscleMapDetailView(
                 fatigueStates: viewModel.fatigueStates,

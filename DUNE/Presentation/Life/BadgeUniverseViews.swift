@@ -61,11 +61,12 @@ struct BadgeUniverseCollectionView: View {
                     || definition.seriesForDisplay.localizedStandardContains(search)
                     || definition.criterionForDisplay.localizedStandardContains(search))
                 && (selection.status == .all || selection.status.matches(definition, model: model, year: selection.year))
-        }.map(\.series))
+        }.map { $0.isActivityRing ? ActivityRingHistory.cumulative : $0.series })
     }
 
     private func series(for keys: Set<String>) -> [(String, [BadgeUniverseDefinition])] {
         return keys.sorted().compactMap { key in
+            if key == ActivityRingHistory.cumulative { return (key, model.ringDefinitions) }
             guard let definitions = model.definitionsBySeries[key]?.sorted(by: {
                 $0.lowerIsBetter ? $0.threshold > $1.threshold : $0.threshold < $1.threshold
             }) else { return nil }
@@ -91,7 +92,11 @@ struct BadgeUniverseCollectionView: View {
                 LazyVStack(alignment: .leading, spacing: DS.Spacing.sm) {
                     ForEach(groups.prefix(visibleLimit), id: \.0) { name, definitions in
                         NavigationLink {
-                            BadgeUniverseSeriesView(model: model, definitions: definitions, year: filters.year)
+                            if name == ActivityRingHistory.cumulative {
+                                ActivityRingBadgesView(model: model)
+                            } else {
+                                BadgeUniverseSeriesView(model: model, definitions: definitions, year: filters.year)
+                            }
                         } label: {
                             BadgeUniverseSeriesCard(model: model, definitions: definitions, year: filters.year)
                         }
@@ -552,6 +557,7 @@ struct BadgeUniverseDetailView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.appTheme) private var theme
+    @Environment(\.colorScheme) private var scheme
     @State private var includeValues = false
     @State private var sharing: BadgeCollectionShare?
     private var award: BadgeUniverseAward? { model.award(for: definition, year: year) }
@@ -587,8 +593,32 @@ struct BadgeUniverseDetailView: View {
                 .padding(.vertical, DS.Spacing.md)
             Text(definition.titleForDisplay).font(.title2.bold()).multilineTextAlignment(.center)
                 .accessibilityIdentifier("badge-universe-detail-\(definition.id)")
-            Text(definition.collectionForDisplay).font(.subheadline).foregroundStyle(.secondary)
+            if definition.isActivityRing {
+                Text(award == nil ? "Not Earned" : "Earned").font(.headline).foregroundStyle(theme.accentColor)
+                Text(definition.criterionForDisplay).font(.subheadline).multilineTextAlignment(.center)
+                if award == nil {
+                    let current = best?.value ?? 0
+                    ProgressView(value: min(current, definition.threshold), total: definition.threshold)
+                        .tint(theme.accentColor)
+                    Text(verbatim: "\(Int(current)) / \(Int(definition.threshold))")
+                        .font(.subheadline.monospacedDigit())
+                }
+            } else {
+                Text(definition.collectionForDisplay).font(.subheadline).foregroundStyle(.secondary)
+            }
             if let award { Text(award.earnedAt, format: .dateTime.year().month(.abbreviated).day()).font(.caption.weight(.semibold)).foregroundStyle(theme.accentColor) }
+            if definition.isActivityRing, let history = model.ringHistory {
+                NavigationLink {
+                    ActivityRingRecordsView(date: award?.earnedAt ?? history.today)
+                } label: {
+                    Text(award == nil ? "View ring calendar" : "View earning date").font(.headline)
+                        .foregroundStyle(theme.prominentButtonForegroundColor(for: scheme))
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(theme.accentColor)
+                .accessibilityIdentifier(award == nil ? "activity-rings-calendar" : "activity-rings-award-date")
+            }
         }
         .frame(maxWidth: .infinity)
         .padding(DS.Spacing.lg)
@@ -684,6 +714,8 @@ struct BadgeUniverseDetailView: View {
 }
 
 struct BadgeUniverseArtwork: View {
+    @Environment(\.appTheme) private var ringTheme
+    @Environment(\.colorScheme) private var ringScheme
     let model: BadgeUniverseModel
     let definition: BadgeUniverseDefinition
     let year: Int?
@@ -778,6 +810,17 @@ struct BadgeUniverseArtwork: View {
             ZStack {
                 if let name = model.artworkName(for: definition, year: year) {
                     Image(name).resizable().scaledToFit()
+                    if definition.isActivityRing {
+                        let palette = ActivityRingPalette(ringTheme, scheme: ringScheme)
+                        ForEach(0..<3, id: \.self) { index in
+                            Rectangle()
+                                .fill(palette.enamel[index])
+                                .frame(width: side * 0.053, height: side * 0.053)
+                                .rotationEffect(.degrees(45))
+                                .scaleEffect(x: 1, y: 0.46)
+                                .offset(x: CGFloat(index - 1) * side * 0.095, y: -side * 0.295)
+                        }
+                    }
                 } else {
                     if let template {
                         Image("BadgeUniverseTemplate-\(template)").resizable().scaledToFit()

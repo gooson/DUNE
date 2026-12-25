@@ -7,6 +7,10 @@ status: in-progress
 
 # DUNE 레이아웃 맵
 
+[활동 링과 배지 실제 화면](../phone-design-map/actual/activity-rings-2026-12-26/index.html)에서 A01·A31·A32·L37의 배치와 기기별 상태를 확인할 수 있다. 활동 링 배지에서는 획득일 기록으로 이동하고 미획득 배지에서는 오늘 달력으로 이동한다.
+
+2026-12-26 [활동 링과 배지](activity-rings-proposal.html)는 A01 성취 기록 아래에 오늘의 링과 최근 7일을 배치한 Astra 시안이다. 월력에서 선택한 날의 목표와 실적을 확인하고, 배지 도감의 활동·운동 습관에서 획득일로 돌아갈 수 있다. 예시 기록으로 누적·연속 달성, 일부 기록과 기록 없음, [12개 테마의 라이트·다크](../theme-map/themes/activity-rings.html?view=compare)를 비교한다.
+
 2026-12-26 [H22 기간별 신체 변화](inbody-trends-proposal.html)는 현재 Body Trends 구성과 기간 선택안을 같은 합성 기록으로 비교하는 Astra 조작형 시안이다. 첫 화면은 최근 측정이 있는 달로 열고 일·주·월·6개월·년·전체를 전환한다. 6개월은 주별 평균, 연간과 전체는 월별 평균을 표시한다. 상단 최근값과 하단 결과 목록은 선택 기간의 개별 측정으로 유지한다. 한 건·빈 기간과 이전·다음 이동을 포함한다. 앱 반영 전 시안이다.
 
 2026-12-26 T03 회복 & 수면의 [실제 화면](../phone-design-map/actual/today-recovery-sleep-2026-12-26/index.html)에서 지난밤 지표 선택과 28일 추세, 두 상세 경로와 공유를 확인했다. [오늘 상태 계약](today-case-matrix.md)과 [수면 상세 및 계획](night-sleep-flow-h17-h18.md)에 기록 기준을 반영했다.

@@ -72,6 +72,8 @@ GROUPS = {
         "CompetitionScoreView|운동 경쟁 점수 근거|운동 경쟁|push|점수/반영 근거/검증 상태",
         "CompetitionSettingsView|운동 경쟁 설정|운동 경쟁|push|참여 종목/점수 공개 중지",
         "CompetitionConsentView|운동 경쟁 참여 동의|운동 경쟁 설정|push|종목별 공개 범위/확인",
+        "ActivityRingRecordsView|활동 링 기록|A01 활동 링 또는 배지 상세|push|월별 달성일/일별 목표와 실적/획득 배지",
+        "ActivityRingBadgesView|활동 링 배지|A01 활동 링 배지 또는 도감|push|최근 획득/전체·획득·미획득/배지 6종",
     ],
     "운동 · 계획 · 기록": [
         "ExerciseView|운동 목록|활동 최근 운동|push|운동 목록/검색/시작",
@@ -173,6 +175,9 @@ GROUPS = {
         "MealCatalogPacksSheet|식품 DB|음식 찾기|sheet|기본·선택 식품 팩 설치·제거",
         "MealHealthImportSheet|건강 앱 식사 가져오기|Life 식사 기록|sheet|출처/영양/중복 후보/가져오기",
         "MealHealthSyncSheet|건강 앱 동기화|Life 식사 동기화 대기|sheet|대기 기록/재시도/결과",
+        "BadgeUniverseSeriesView|배지 시리즈|도감|push|획득일/배지별 진행도",
+        "BadgeUniverseDetailView|도감 배지 상세|도감 또는 활동 링 배지|push|최초 획득/기록 출처/공유/활동 링 획득일 기록",
+        "BadgeUniverseFilterSheet|도감 필터|도감|sheet|활동·운동 습관/획득 상태/연도",
     ],
     "설정 · 기타": [
         "SettingsView|설정|오늘 도구막대|push|운동 기본값/테마/권한",

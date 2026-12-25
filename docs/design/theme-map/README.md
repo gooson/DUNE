@@ -7,6 +7,8 @@ status: in-progress
 
 # DUNE 테마 맵
 
+2026-12-26 [활동 링과 배지 12개 테마 비교](themes/activity-rings.html?view=compare)는 각 테마의 원화와 색을 따라 링의 중심 그림과 표면 무늬를 다르게 표현한다. 같은 예시 기록을 라이트·다크로 비교하고 테마를 선택해 주간 기록, 월력, 배지까지 확인한다. [A01 배치 시안](../layout-map/activity-rings-proposal.html)
+
 2026-12-24 [운동 이미지 공유 편집 시안](themes/workout-share-live.html)은 공통 편집 화면과 심박수·위치 공개 범위 개선안을 비교한다. 12개 테마 원화와 예시 운동을 사용한다. [운동 공유 배치](../layout-map/workout-share-editions.md)
 
 2026-12-24 [시작 화면 배경 비교](themes/launch-brand-background.html)는 12개 테마의 기존 시작 전환과 공통 딥 차콜(#111217) 배경을 기존 앱 로고 자산으로 비교한다. 공통 배경은 시스템 시작 화면, SwiftUI 스플래시와 설정 미리보기에 적용한다. [T01·S08 실제 화면과 기기별 검증](../phone-design-map/actual/splash-continuity-2026-12-24/index.html)을 함께 보존한다.

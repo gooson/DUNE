@@ -54,10 +54,20 @@ actor BadgeUniverseStore {
     }
 
     func update(definitions: [BadgeUniverseDefinition], evidence: [BadgeUniverseEvidence],
-                now: Date, calendar: Calendar) throws -> BadgeUniverseEvaluator.Result {
+                now: Date, calendar: Calendar, ringHistory: ActivityRingHistory? = nil,
+                ringsOnly: Bool = false) throws -> BadgeUniverseEvaluator.Result {
         let previous = try load()
-        let result = BadgeUniverseEvaluator.evaluate(definitions: definitions, evidence: evidence,
-                                                      previous: previous, now: now, calendar: calendar)
+        var result = BadgeUniverseEvaluator.evaluate(
+            definitions: definitions, evidence: evidence + (ringHistory?.evidence(for: definitions) ?? []),
+            previous: previous, now: now, calendar: calendar
+        )
+        // A partial refresh must not erase progress from other sources.
+        for (key, point) in previous.best {
+            let ring = key == ActivityRingHistory.cumulative || key == ActivityRingHistory.streak
+            if (ringsOnly && !ring) || (ring && ringHistory == nil) {
+                result.best[key] = point
+            }
+        }
         guard result != previous else { return previous }
         if let url {
             try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)

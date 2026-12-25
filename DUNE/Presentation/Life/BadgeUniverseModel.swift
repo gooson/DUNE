@@ -14,11 +14,16 @@ final class BadgeUniverseModel {
     static let shared = BadgeUniverseModel()
     let definitions: [BadgeUniverseDefinition]
     let definitionsBySeries: [String: [BadgeUniverseDefinition]]
+    let ringDefinitions: [BadgeUniverseDefinition]
     private(set) var awards: [String: BadgeUniverseAward] = [:]
     private(set) var best: [String: BadgeUniverseEvidence] = [:]
     private(set) var isRefreshing = false
     private(set) var refreshFailed = false
     private(set) var legacyBadges: [String: WorkoutCollectionBadge] = [:]
+    private(set) var ringHistory: ActivityRingHistory?
+    private(set) var ringFailed = false
+    @ObservationIgnored private var ringTask: Task<Void, Never>?
+    @ObservationIgnored private var ringQueryDay: Date?
     @ObservationIgnored private let store: BadgeUniverseStore
     @ObservationIgnored private var refreshTask: Task<Void, Never>?
     @ObservationIgnored private var pending = false
@@ -27,6 +32,7 @@ final class BadgeUniverseModel {
 
     init(catalog: BadgeUniverseCatalog = .shared, store: BadgeUniverseStore = .shared) {
         self.definitions = catalog.definitions
+        self.ringDefinitions = catalog.definitions.filter(\.isActivityRing)
         self.definitionsBySeries = Dictionary(grouping: catalog.definitions, by: \.series)
         self.store = store
     }
@@ -100,8 +106,60 @@ final class BadgeUniverseModel {
         await task.value
     }
 
+    func refreshRings(canRead: Bool, requestAccess: Bool = false) async {
+        #if DEBUG
+        let fixture = ActivityRingFixture.history(calendar: .current)
+        #else
+        let fixture: ActivityRingHistory? = nil
+        #endif
+        guard canRead || requestAccess || fixture != nil else {
+            if ringHistory != nil { ringFailed = true }
+            return
+        }
+        let today = Calendar.current.startOfDay(for: Date())
+        while let running = ringTask {
+            let needsNewQuery = requestAccess || ringQueryDay != today
+            await running.value
+            if !needsNewQuery { return }
+        }
+        ringQueryDay = today
+        let task = Task { @MainActor in
+            defer { ringTask = nil }
+            ringFailed = false
+            do {
+                let now = Date()
+                let calendar = Calendar.current
+                let history: ActivityRingHistory
+                if let fixture {
+                    history = fixture
+                } else {
+                    history = try await readRings(now: now, calendar: calendar, requestAccess: requestAccess)
+                }
+                let result = try await store.update(
+                    definitions: definitions, evidence: [], now: now, calendar: calendar,
+                    ringHistory: history, ringsOnly: true
+                )
+                ringHistory = history
+                awards = result.awards
+                best = result.best
+            } catch {
+                ringFailed = true
+                AppLogger.data.error("Could not refresh activity rings")
+            }
+        }
+        ringTask = task
+        await task.value
+    }
+
+    private func readRings(now: Date, calendar: Calendar, requestAccess: Bool) async throws -> ActivityRingHistory {
+        let manager = HealthKitManager.shared
+        if requestAccess { try await manager.requestActivityRingAccess() }
+        return try await manager.activityRingHistory(now: now, calendar: calendar)
+    }
+
     private func runRefresh(context: ModelContext, canLoad: Bool) async {
         refreshFailed = false
+        async let rings: Void = refreshRings(canRead: canLoad)
         let now = Date()
         let calendar = Calendar.current
         do {
@@ -119,6 +177,7 @@ final class BadgeUniverseModel {
                                                                     now: now, calendar: calendar)
             let health = await BadgeUniverseHealthEvidence.load(context: context, canLoadHealthKitData: canLoad,
                                                                   now: now, calendar: calendar)
+            await rings
             // Cumulative observations already include prior sessions. Replay if a deletion
             // arrived during collection so later observations cannot retain a deleted contribution.
             guard tombstones == DeletedWorkoutTombstoneStore.shared.tombstonedIDs else {
