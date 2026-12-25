@@ -1,6 +1,42 @@
 import SwiftUI
 import Charts
 
+/// Keep the displayed total, sharing and overnight comparisons on the same wake day.
+struct RecoveryNight {
+    let revision: Int
+    let day: Date
+    let calendar: Calendar
+    let timeline: NightSleepTimeline?
+    let mirroredSleep: [SleepDailySample]?
+    let minutes: Double
+
+    init?(revision: Int, day: Date, calendar: Calendar, metricDate: Date?,
+          stages: [SleepStage], mirroredSleep: [SleepDailySample]?) {
+        guard let metricDate, calendar.isDate(metricDate, inSameDayAs: day) else { return nil }
+        let timeline = mirroredSleep == nil ? NightSleepTimeline.primary(stages: stages) : nil
+        let minutes = timeline.map { $0.sleepDuration / 60 } ??
+            mirroredSleep?.sleepMinutesByDay(calendar: calendar)[calendar.startOfDay(for: day)]
+        guard let minutes, NightSleepInsights.Vital.Kind.sleepDuration.accepts(minutes) else { return nil }
+        self.revision = revision
+        self.day = calendar.startOfDay(for: day)
+        self.calendar = calendar
+        self.timeline = timeline
+        self.mirroredSleep = mirroredSleep
+        self.minutes = minutes
+    }
+
+    func load() async -> NightSleepInsights {
+        if let scenario = NightSleepFlowFixture.scenario, mirroredSleep == nil {
+            return NightSleepFlowFixture.insights(scenario: scenario, day: day, calendar: calendar,
+                                                  sleepMinutes: minutes)
+        }
+        return await NightSleepInsightsQueryService().fetch(
+            day: day, calendar: calendar, timeline: timeline, sleepMinutes: minutes,
+            mirroredMinutes: mirroredSleep?.sleepMinutesByDay(calendar: calendar)
+        )
+    }
+}
+
 /// Consolidated recovery & sleep card combining sleep deficit gauge with sleep-related insights.
 /// Replaces the separate SleepDeficitBadgeView and sleep-category InsightCards.
 struct RecoverySleepCard: View {

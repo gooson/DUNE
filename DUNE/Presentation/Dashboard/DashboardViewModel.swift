@@ -65,6 +65,7 @@ final class DashboardViewModel {
     var baselineDeltasByMetricID: [String: MetricBaselineDelta] = [:]
     private(set) var sleepDeficitAnalysis: SleepDeficitAnalysis?
     private(set) var latestSleepStages: [SleepStage] = []
+    private(set) var recoveryNight: RecoveryNight?
     private var hasLoadedOnce = false
     private var conditionHourlySamples: [HRVSample] = []
     private var conditionHourlyRHR: [CalculateConditionScoreUseCase.Input.RHRDailyAverage] = []
@@ -301,6 +302,7 @@ final class DashboardViewModel {
         let canQueryHealthKit = (healthKitAvailable || canQueryMockBackedServices) && canLoadHealthKitData
         let canUseSharedSnapshot = canQueryMockBackedServices || !healthKitAvailable || canLoadHealthKitData
         isMirroredReadOnlyMode = !healthKitAvailable && !canQueryMockBackedServices
+        if !canUseSharedSnapshot { recoveryNight = nil }
         errorMessage = nil
 
         // Optimistic update: only reset state on first load (skeleton display).
@@ -429,6 +431,8 @@ final class DashboardViewModel {
             sortedMetrics = allMetrics.sorted { $0.changeSignificance > $1.changeSignificance }
             if !sleepResult.failed || !canRetainHealthData {
                 latestSleepStages = sleepResult.metric == nil ? [] : sleepResult.stages
+                recoveryNight = makeRecoveryNight(metric: sleepResult.metric, snapshot: sharedSnapshot,
+                                                 revision: requestID)
                 if sleepResult.metric == nil {
                     sleepDeficitAnalysis = nil
                     baselineDeltasByMetricID["sleep"] = nil
@@ -648,6 +652,23 @@ final class DashboardViewModel {
             AppLogger.ui.error("HRV fetch failed: \(error.localizedDescription)")
             return ([], true)
         }
+    }
+
+    private func makeRecoveryNight(metric: HealthMetric?, snapshot: SharedHealthSnapshot?,
+                                   revision: Int) -> RecoveryNight? {
+        let calendar = Calendar.current
+        let day = nowProvider()
+        if let scenario = NightSleepFlowFixture.scenario, let now = NightSleepFlowFixture.now {
+            let stages = NightSleepFlowFixture.stages(scenario: scenario, day: now, calendar: calendar)
+            return RecoveryNight(revision: revision, day: now, calendar: calendar, metricDate: now,
+                                 stages: stages, mirroredSleep: scenario == .mirrored ? NightSleepFlowFixture.recentSleep : nil)
+        }
+        guard !Self.shouldUseSeededUITestFixtures else { return nil }
+        let mirror = isMirroredReadOnlyMode ? snapshot?.sleepDailyDurations.map {
+            SleepDailySample(date: $0.date, minutes: $0.totalMinutes)
+        } : nil
+        return RecoveryNight(revision: revision, day: day, calendar: calendar, metricDate: metric?.date,
+                             stages: latestSleepStages, mirroredSleep: mirror)
     }
 
     private func safeSleepFetch(

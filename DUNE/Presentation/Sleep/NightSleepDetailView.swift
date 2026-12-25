@@ -191,10 +191,7 @@ struct NightSleepDetailView: View {
         }
         do {
             let queryService = NightSleepInsightsQueryService()
-            let mirroredMinutes = mirroredSleep?.reduce(into: [Date: Double]()) { values, sample in
-                guard NightSleepInsights.Vital.Kind.sleepDuration.accepts(sample.minutes) else { return }
-                values[calendar.startOfDay(for: sample.date)] = sample.minutes
-            }
+            let mirroredMinutes = mirroredSleep?.sleepMinutesByDay(calendar: calendar)
             let stages: [SleepStage]
             if mirroredMinutes != nil {
                 stages = []
