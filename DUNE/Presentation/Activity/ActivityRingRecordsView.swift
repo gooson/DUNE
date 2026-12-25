@@ -38,7 +38,7 @@ private struct RingReadings: View {
                             Text(reading.goal, format: .number.precision(.fractionLength(0...1)))
                             Text(units[index])
                             if !compact {
-                                Text(reading.fraction, format: .percent.precision(.fractionLength(0)))
+                                Text(reading.displayFraction, format: .percent.precision(.fractionLength(0)))
                                     .font(.caption.weight(.semibold))
                                     .frame(minWidth: 44, alignment: .trailing)
                             }
@@ -62,16 +62,21 @@ struct ActivityRingCard: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var requesting = false
 
+    private var currentDate: Date {
+        if model.ringFailed { return Calendar.current.startOfDay(for: Date()) }
+        return model.ringHistory?.today ?? Calendar.current.startOfDay(for: Date())
+    }
+
     var body: some View {
         StandardCard {
             VStack(spacing: DS.Spacing.md) {
                 HStack {
                     Text("Activity Rings").font(.headline)
                     Spacer(minLength: 0)
-                    NavigationLink(value: ActivityDetailDestination.rings(model.ringHistory?.today ?? Date())) {
+                    NavigationLink(value: ActivityDetailDestination.rings(currentDate)) {
                         HStack(spacing: 5) {
                             Text("Today")
-                            Text(model.ringHistory?.today ?? Date(), format: .dateTime.month().day())
+                            Text(currentDate, format: .dateTime.month().day())
                             Image(systemName: "chevron.right")
                         }
                         .font(.subheadline.weight(.semibold))
@@ -80,7 +85,15 @@ struct ActivityRingCard: View {
                     }
                     .accessibilityIdentifier("activity-rings-today")
                 }
-                if let history = model.ringHistory, !history.days.isEmpty {
+                if model.ringFailed {
+                    Text("Could not load activity rings").font(.subheadline)
+                    Button("Try Again") {
+                        Task { await model.refreshRings(canRead: canRead, requestAccess: !canRead) }
+                    }
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("activity-rings-retry")
+                }
+                if let history = model.ringHistory, !history.days.isEmpty, history.today == currentDate, !model.ringFailed {
                     let day = history.days[history.today]
                     let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 12))
                                                               : AnyLayout(HStackLayout(spacing: 14))
@@ -94,9 +107,9 @@ struct ActivityRingCard: View {
                         .font(.subheadline.bold()).foregroundStyle(theme.accentColor)
                     Divider()
                     week(history)
-                } else {
+                } else if !model.ringFailed {
                     VStack(spacing: DS.Spacing.sm) {
-                        Text(model.ringFailed ? "Could not load activity rings" : "No records")
+                        Text("No records")
                             .font(.subheadline).accessibilityIdentifier("activity-rings-empty")
                         Text("Allow activity summaries in Apple Health to see your rings.")
                             .font(.caption).foregroundStyle(.secondary)
@@ -151,7 +164,7 @@ struct ActivityRingCard: View {
                         .font(.caption).frame(maxWidth: .infinity, minHeight: 44)
                         .contentShape(Rectangle())
                     }
-                    .accessibilityLabel(Text(date, format: .dateTime.month().day()) + Text(" ") + Text(history.days[date]?.status ?? "No records"))
+                    .accessibilityLabel(Text("\(date, format: .dateTime.month().day()) \(Text(history.days[date]?.status ?? "No records"))"))
                     .accessibilityIdentifier("activity-rings-week-\(history.calendar.component(.day, from: date))")
                 }
             }
@@ -186,6 +199,11 @@ struct ActivityRingRecordsView: View {
         }
         .background { DetailWaveBackground() }
         .navigationTitle("Activity Rings")
+        .onChange(of: model.ringHistory?.today, initial: true) { _, _ in
+            if let history = model.ringHistory {
+                selected = history.calendar.startOfDay(for: selected)
+            }
+        }
         .navigationBarTitleDisplayMode(.inline)
     }
 
@@ -237,7 +255,7 @@ struct ActivityRingRecordsView: View {
                             }
                         }
                         .buttonStyle(.plain).disabled(date > history.today)
-                        .accessibilityLabel(Text(date, format: .dateTime.month().day()) + Text(" ") + Text(day?.status ?? "No records"))
+                        .accessibilityLabel(Text("\(date, format: .dateTime.month().day()) \(Text(day?.status ?? "No records"))"))
                         .accessibilityAddTraits(selected == date ? .isSelected : [])
                         .accessibilityIdentifier("activity-rings-day-\(cal.component(.day, from: date))")
                     }
@@ -269,7 +287,7 @@ struct ActivityRingRecordsView: View {
         let start = cal.dateInterval(of: .month, for: next)?.start ?? next
         let first = history.firstDay
         return Button {
-            selected = min(history.today, max(first, next))
+            selected = cal.startOfDay(for: min(history.today, max(first, next)))
         } label: {
             Image(systemName: offset < 0 ? "chevron.left" : "chevron.right")
                 .frame(width: 44, height: 44).contentShape(Rectangle())

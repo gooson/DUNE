@@ -557,6 +557,7 @@ struct BadgeUniverseDetailView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.appTheme) private var theme
+    @Environment(\.colorScheme) private var scheme
     @State private var includeValues = false
     @State private var sharing: BadgeCollectionShare?
     private var award: BadgeUniverseAward? { model.award(for: definition, year: year) }
@@ -611,6 +612,7 @@ struct BadgeUniverseDetailView: View {
                     ActivityRingRecordsView(date: award?.earnedAt ?? history.today)
                 } label: {
                     Text(award == nil ? "View ring calendar" : "View earning date").font(.headline)
+                        .foregroundStyle(theme.prominentButtonForegroundColor(for: scheme))
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .buttonStyle(.borderedProminent)

@@ -58,7 +58,7 @@ actor BadgeUniverseStore {
                 ringsOnly: Bool = false) throws -> BadgeUniverseEvaluator.Result {
         let previous = try load()
         var result = BadgeUniverseEvaluator.evaluate(
-            definitions: definitions, evidence: evidence + (ringHistory?.evidence() ?? []),
+            definitions: definitions, evidence: evidence + (ringHistory?.evidence(for: definitions) ?? []),
             previous: previous, now: now, calendar: calendar
         )
         // A partial refresh must not erase progress from other sources.

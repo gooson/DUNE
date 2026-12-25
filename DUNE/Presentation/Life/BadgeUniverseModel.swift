@@ -112,7 +112,10 @@ final class BadgeUniverseModel {
         #else
         let fixture: ActivityRingHistory? = nil
         #endif
-        guard canRead || requestAccess || fixture != nil else { return }
+        guard canRead || requestAccess || fixture != nil else {
+            if ringHistory != nil { ringFailed = true }
+            return
+        }
         let today = Calendar.current.startOfDay(for: Date())
         while let running = ringTask {
             let needsNewQuery = requestAccess || ringQueryDay != today
