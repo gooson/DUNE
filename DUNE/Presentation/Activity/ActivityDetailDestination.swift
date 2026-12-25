@@ -11,4 +11,6 @@ enum ActivityDetailDestination: Hashable {
     case weeklyStats
     case injuryRisk
     case weeklyReport
+    case rings(Date)
+    case ringBadges
 }

@@ -14,6 +14,7 @@ final class BadgeUniverseModel {
     static let shared = BadgeUniverseModel()
     let definitions: [BadgeUniverseDefinition]
     let definitionsBySeries: [String: [BadgeUniverseDefinition]]
+    let ringDefinitions: [BadgeUniverseDefinition]
     private(set) var awards: [String: BadgeUniverseAward] = [:]
     private(set) var best: [String: BadgeUniverseEvidence] = [:]
     private(set) var isRefreshing = false
@@ -30,6 +31,7 @@ final class BadgeUniverseModel {
 
     init(catalog: BadgeUniverseCatalog = .shared, store: BadgeUniverseStore = .shared) {
         self.definitions = catalog.definitions
+        self.ringDefinitions = catalog.definitions.filter(\.isActivityRing)
         self.definitionsBySeries = Dictionary(grouping: catalog.definitions, by: \.series)
         self.store = store
     }

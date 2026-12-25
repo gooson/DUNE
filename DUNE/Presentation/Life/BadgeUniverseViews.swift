@@ -61,11 +61,12 @@ struct BadgeUniverseCollectionView: View {
                     || definition.seriesForDisplay.localizedStandardContains(search)
                     || definition.criterionForDisplay.localizedStandardContains(search))
                 && (selection.status == .all || selection.status.matches(definition, model: model, year: selection.year))
-        }.map(\.series))
+        }.map { $0.isActivityRing ? ActivityRingHistory.cumulative : $0.series })
     }
 
     private func series(for keys: Set<String>) -> [(String, [BadgeUniverseDefinition])] {
         return keys.sorted().compactMap { key in
+            if key == ActivityRingHistory.cumulative { return (key, model.ringDefinitions) }
             guard let definitions = model.definitionsBySeries[key]?.sorted(by: {
                 $0.lowerIsBetter ? $0.threshold > $1.threshold : $0.threshold < $1.threshold
             }) else { return nil }
@@ -91,7 +92,11 @@ struct BadgeUniverseCollectionView: View {
                 LazyVStack(alignment: .leading, spacing: DS.Spacing.sm) {
                     ForEach(groups.prefix(visibleLimit), id: \.0) { name, definitions in
                         NavigationLink {
-                            BadgeUniverseSeriesView(model: model, definitions: definitions, year: filters.year)
+                            if name == ActivityRingHistory.cumulative {
+                                ActivityRingBadgesView(model: model)
+                            } else {
+                                BadgeUniverseSeriesView(model: model, definitions: definitions, year: filters.year)
+                            }
                         } label: {
                             BadgeUniverseSeriesCard(model: model, definitions: definitions, year: filters.year)
                         }
@@ -570,8 +575,21 @@ struct BadgeUniverseDetailView: View {
             layout {
                 hero
                     .frame(maxWidth: sizeClass == .regular && !typeSize.isAccessibilitySize ? 330 : .infinity)
-                records
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                VStack(spacing: DS.Spacing.md) {
+                    records
+                    if definition.isActivityRing, let award {
+                        NavigationLink {
+                            ActivityRingRecordsView(date: award.earnedAt)
+                        } label: {
+                            Text("View earning date").font(.headline)
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(theme.accentColor)
+                        .accessibilityIdentifier("activity-rings-award-date")
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(DS.Spacing.lg).frame(maxWidth: 960).frame(maxWidth: .infinity)
         }
@@ -587,7 +605,19 @@ struct BadgeUniverseDetailView: View {
                 .padding(.vertical, DS.Spacing.md)
             Text(definition.titleForDisplay).font(.title2.bold()).multilineTextAlignment(.center)
                 .accessibilityIdentifier("badge-universe-detail-\(definition.id)")
-            Text(definition.collectionForDisplay).font(.subheadline).foregroundStyle(.secondary)
+            if definition.isActivityRing {
+                Text(award == nil ? "Not Earned" : "Earned").font(.headline).foregroundStyle(theme.accentColor)
+                Text(definition.criterionForDisplay).font(.subheadline).multilineTextAlignment(.center)
+                if award == nil {
+                    let current = best?.value ?? 0
+                    ProgressView(value: min(current, definition.threshold), total: definition.threshold)
+                        .tint(theme.accentColor)
+                    Text(verbatim: "\(Int(current)) / \(Int(definition.threshold))")
+                        .font(.subheadline.monospacedDigit())
+                }
+            } else {
+                Text(definition.collectionForDisplay).font(.subheadline).foregroundStyle(.secondary)
+            }
             if let award { Text(award.earnedAt, format: .dateTime.year().month(.abbreviated).day()).font(.caption.weight(.semibold)).foregroundStyle(theme.accentColor) }
         }
         .frame(maxWidth: .infinity)
