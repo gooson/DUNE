@@ -709,6 +709,330 @@
         2853,
         2007
       ]
+    },
+    {
+      "screen": "T06",
+      "caption": "달리기 기간 합계",
+      "device": "iPhone 17",
+      "os": "iOS 27.3",
+      "revision": "87a8f03936bfc061cff60251dc32093067250251",
+      "test": "testExercisePeriodTotals",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_21-04-02-+0900.xcresult",
+      "run": "running-phone-aligned",
+      "log_sha256": "a2c5052daa3c24955365f0f1346b095b5cd9e6b580cf80fd98a62c09eaea1369",
+      "receipt_sha256": "696f7fcb6f36d9c55171291c4fc2a854a70f7e58cbb0743573c8e65b352e6a75",
+      "attachment": "screen-0-1206x2622-T06-exercise-period-totals_0_B6F62A27-2C13-42D3-90B2-0590BFFEA587.png",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "png": "running-phone-aligned-t06-ExercisePeriodTotals.png",
+      "png_sha256": "b9b1b0ba2553109ea81b8a6ef502b9ab5601efd896549bc9ea9ae208616ed3b1",
+      "txt": "running-phone-aligned-t06-ExercisePeriodTotals.txt",
+      "txt_sha256": "69d751d1b38d50a533012ffab86cfab244d2594f5ec82c331e3837a4460da389"
+    },
+    {
+      "screen": "T03",
+      "caption": "Today 달리기 기록",
+      "device": "iPhone 17",
+      "os": "iOS 27.3",
+      "revision": "87a8f03936bfc061cff60251dc32093067250251",
+      "test": "testExercisePeriodTotals",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_21-04-02-+0900.xcresult",
+      "run": "running-phone-aligned",
+      "log_sha256": "a2c5052daa3c24955365f0f1346b095b5cd9e6b580cf80fd98a62c09eaea1369",
+      "receipt_sha256": "696f7fcb6f36d9c55171291c4fc2a854a70f7e58cbb0743573c8e65b352e6a75",
+      "attachment": "screen-0-1206x2622-T03-running-row_0_D21B4BFB-8762-4DCC-800A-3B4C4DD75AEA.png",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "png": "running-phone-aligned-t03-ExercisePeriodTotals.png",
+      "png_sha256": "88851c50d10f96241d957f846ed8d055d50d9352c57e35d331587b5dd0a85023",
+      "txt": "running-phone-aligned-t03-ExercisePeriodTotals.txt",
+      "txt_sha256": "ff4740a6df3fcede49988f0d7073f497deb184212c908d32f61bfe863f23ec27"
+    },
+    {
+      "screen": "T06",
+      "caption": "달리기 기간 합계",
+      "device": "iPad Pro 13″ (M5)",
+      "os": "iOS 27.3",
+      "revision": "87a8f03936bfc061cff60251dc32093067250251",
+      "test": "testExercisePeriodTotals",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_21-06-30-+0900.xcresult",
+      "run": "running-ipad",
+      "log_sha256": "42717a6a0c7914a79768859cbe8b06c7410480423781d0e6987098f0267a1954",
+      "receipt_sha256": "0bd131788c03bf9a838ded9b5189912bc10d4fbdf281bfec1432a6aefa192d4f",
+      "attachment": "screen-0-2064x2752-T06-exercise-period-totals_0_AC96EF1B-4301-4049-88F8-0154F1037446.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "png": "running-ipad-t06-ExercisePeriodTotals.png",
+      "png_sha256": "3d8dd4a199d90dc210574c336602710edf577651ee5a27a1e8331c062b2d9fcc",
+      "txt": "running-ipad-t06-ExercisePeriodTotals.txt",
+      "txt_sha256": "03f81071aaddbc74ffa611631236b7cc76215b33f37b7bba4d599d59144fc425"
+    },
+    {
+      "screen": "T03",
+      "caption": "Today 달리기 기록",
+      "device": "iPad Pro 13″ (M5)",
+      "os": "iOS 27.3",
+      "revision": "87a8f03936bfc061cff60251dc32093067250251",
+      "test": "testExercisePeriodTotals",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_21-06-30-+0900.xcresult",
+      "run": "running-ipad",
+      "log_sha256": "42717a6a0c7914a79768859cbe8b06c7410480423781d0e6987098f0267a1954",
+      "receipt_sha256": "0bd131788c03bf9a838ded9b5189912bc10d4fbdf281bfec1432a6aefa192d4f",
+      "attachment": "screen-0-2064x2752-T03-running-row_0_2E04D1AC-FA0E-49B7-B492-C7C6CE90F582.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "png": "running-ipad-t03-ExercisePeriodTotals.png",
+      "png_sha256": "2a209664b9e5f66266feacb94c3a595c9834cfeb3af426b5d0b7f78065be6941",
+      "txt": "running-ipad-t03-ExercisePeriodTotals.txt",
+      "txt_sha256": "2332918326a05b54b416942df0570961ecf8883a42e84ba04b888be3f7c36382"
+    },
+    {
+      "screen": "T03",
+      "caption": "Today 달리기 기록",
+      "device": "iPhone Duo 접힘",
+      "os": "iOS 27.3",
+      "revision": "87a8f03936bfc061cff60251dc32093067250251",
+      "test": "testExercisePeriodTotals",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_21-08-33-+0900.xcresult",
+      "run": "running-folded",
+      "log_sha256": "ff2260a8e0f92031c6374b0c4b48b62e91427c4d0c244c747e20bed5c146f836",
+      "receipt_sha256": "873fdc50c9d2ba39ddd5706fbe93f738a52ecc369a347460490716b0da16db0a",
+      "checkpoint": "002",
+      "action": "T03-running-row",
+      "panels": [
+        [
+          {
+            "name": "LCD",
+            "active": true,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": false,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ],
+        [
+          {
+            "name": "LCD",
+            "active": true,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": false,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ]
+      ],
+      "png": "running-folded-t03-ExercisePeriodTotals.png",
+      "png_sha256": "ae3e6abfbd033e28532b8cf4eca42b9c5c2eb257175e74b3e1ffca0c22a76166",
+      "txt": "running-folded-t03-ExercisePeriodTotals.txt",
+      "txt_sha256": "3132b9123a6984de84f91f1b611bc552f1493fba8d924028b24ef1359993d55c",
+      "pixels": [
+        1398,
+        2034
+      ]
+    },
+    {
+      "screen": "T06",
+      "caption": "달리기 기간 합계",
+      "device": "iPhone Duo 접힘",
+      "os": "iOS 27.3",
+      "revision": "87a8f03936bfc061cff60251dc32093067250251",
+      "test": "testExercisePeriodTotals",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_21-08-33-+0900.xcresult",
+      "run": "running-folded",
+      "log_sha256": "ff2260a8e0f92031c6374b0c4b48b62e91427c4d0c244c747e20bed5c146f836",
+      "receipt_sha256": "873fdc50c9d2ba39ddd5706fbe93f738a52ecc369a347460490716b0da16db0a",
+      "checkpoint": "004",
+      "action": "T06-exercise-period-totals",
+      "panels": [
+        [
+          {
+            "name": "LCD",
+            "active": true,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": false,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ],
+        [
+          {
+            "name": "LCD",
+            "active": true,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": false,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ]
+      ],
+      "png": "running-folded-t06-ExercisePeriodTotals.png",
+      "png_sha256": "c76b09dc818cd55d72f406166c91ee30755d3e26f2c21cc2d155aa713c7066c1",
+      "txt": "running-folded-t06-ExercisePeriodTotals.txt",
+      "txt_sha256": "e41678bcf38d3638678c0b61acff97bf5ad6599e35750523d9292cade2292345",
+      "pixels": [
+        1398,
+        2034
+      ]
+    },
+    {
+      "screen": "T03",
+      "caption": "Today 달리기 기록",
+      "device": "iPhone Duo 펼침",
+      "os": "iOS 27.3",
+      "revision": "87a8f03936bfc061cff60251dc32093067250251",
+      "test": "testExercisePeriodTotals",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_21-10-45-+0900.xcresult",
+      "run": "running-open",
+      "log_sha256": "b829aa2aad16ed075dc93acd4c6e09bd1383a12435fde9a492759bee138e082f",
+      "receipt_sha256": "630f826f860c777001edb7c7bf8f0aafe59fb9361ac3acf3bfe9087a79a0983d",
+      "checkpoint": "002",
+      "action": "T03-running-row",
+      "panels": [
+        [
+          {
+            "name": "LCD",
+            "active": false,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": true,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ],
+        [
+          {
+            "name": "LCD",
+            "active": false,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": true,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ]
+      ],
+      "png": "running-open-t03-ExercisePeriodTotals.png",
+      "png_sha256": "3ba71d2fdded19e4c292d530dd2b04143002c9c2f79a142758d5e970f5243a12",
+      "txt": "running-open-t03-ExercisePeriodTotals.txt",
+      "txt_sha256": "0ca883b527c5cbf94fefa753fde39ef2e32d7879c6a4603bd5175bc392eab4d7",
+      "pixels": [
+        2853,
+        2007
+      ]
+    },
+    {
+      "screen": "T06",
+      "caption": "달리기 기간 합계",
+      "device": "iPhone Duo 펼침",
+      "os": "iOS 27.3",
+      "revision": "87a8f03936bfc061cff60251dc32093067250251",
+      "test": "testExercisePeriodTotals",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_21-10-45-+0900.xcresult",
+      "run": "running-open",
+      "log_sha256": "b829aa2aad16ed075dc93acd4c6e09bd1383a12435fde9a492759bee138e082f",
+      "receipt_sha256": "630f826f860c777001edb7c7bf8f0aafe59fb9361ac3acf3bfe9087a79a0983d",
+      "checkpoint": "004",
+      "action": "T06-exercise-period-totals",
+      "panels": [
+        [
+          {
+            "name": "LCD",
+            "active": false,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": true,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ],
+        [
+          {
+            "name": "LCD",
+            "active": false,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": true,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ]
+      ],
+      "png": "running-open-t06-ExercisePeriodTotals.png",
+      "png_sha256": "1a107c34fd4e5b7b8e322cf5e86fb66ee28639d16d86087dd31bae8476c59a2c",
+      "txt": "running-open-t06-ExercisePeriodTotals.txt",
+      "txt_sha256": "6b0656cb4c3a5d0aa15016f68ca83c371b8d88ed842f11135980594e1f438263",
+      "pixels": [
+        2853,
+        2007
+      ]
     }
   ]
 }

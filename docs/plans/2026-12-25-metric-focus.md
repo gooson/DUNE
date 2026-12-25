@@ -1,8 +1,8 @@
 ---
 topic: 측정값 강조와 기록 비교
 date: 2026-12-25
-status: approved
-confidence: medium
+status: implemented
+confidence: high
 related_solutions: [2026-11-02-stored-notification-message-reading-layout, 2026-12-21-inbody-source-aware-metric-history]
 related_brainstorms: [2026-03-28-personal-record-overhaul]
 ---
@@ -75,3 +75,8 @@ related_brainstorms: [2026-03-28-personal-record-overhaul]
 ## Confidence Assessment
 
 기존 데이터와 화면을 재사용한다. 시뮬레이터에서 실제 글자 크기와 상세 이동을 확인해야 한다.
+
+
+## 검증 결과
+
+Today의 달리기 행 가운데를 눌렀을 때 화면이 이동하지 않아 버튼 라벨 전체에 터치 영역을 지정했다. iPhone·iPad·Duo 접힘과 펼침에서 같은 5.0km 기록의 상세 진입과 합계를 검증했다. [실제 화면과 출처](../design/phone-design-map/actual/metric-focus-2026-12-25/index.html)에 기기별 검증 범위를 기록했다.

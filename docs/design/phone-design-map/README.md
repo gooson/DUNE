@@ -140,7 +140,7 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
-2026-12-25 [지표 강조와 기록 비교](actual/metric-focus-2026-12-25/index.html)에 전용 iPhone 17, iPad Pro 13형, Duo 접힘과 펼침의 실제 화면 19장을 등록했다. T12·W28·H06·A01은 네 구성에서 통과했다. T06은 iPhone에서 달리기 상세를 직접 연 캡처다. Today 운동 행에서 상세를 여는 경로는 iPhone과 iPad에서 실패했고 Duo의 기간 합계는 미확인이다. [캡처 출처](actual/metric-focus-2026-12-25/capture-index.json)에 실행별 버전과 패널 상태를 기록했다.
+2026-12-25 [지표 강조와 기록 비교](actual/metric-focus-2026-12-25/index.html)에 전용 iPhone 17, iPad Pro 13형, Duo 접힘·펼침의 실제 화면 27장을 등록했다. T03에서 달리기 행을 눌러 T06 기간 합계의 30분·1회·200kcal·5.0km를 네 구성에서 확인했다. T12·W28·H06·A01도 네 구성에서 통과했다. [캡처 출처](actual/metric-focus-2026-12-25/capture-index.json)에 실행별 버전과 패널 상태를 기록했다.
 
 2026-12-24 [식사 기록과 음식 검색](actual/meal-count-recents-2026-12-24/index.html)에 L01·L27·L28·L29의 실제 PNG 및 AX 67쌍을 등록했다. iPhone 17에서 11개, iPad Pro 13형과 Duo 접힘·펼침에서 각각 2개 경로를 확인했다. 각 상태의 [캡처 출처](actual/meal-count-recents-2026-12-24/capture-index.json)와 [Duo 활성 패널](actual/meal-count-recents-2026-12-24/duo-panels.json)을 기록했다. 개수 변경, 반 개와 g 전환, 저장 후 재조회, 최근 검색을 합성 기록으로 확인했다.
 
