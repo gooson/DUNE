@@ -7,7 +7,7 @@ category: plan
 status: in-progress
 ---
 
-2026-12-26 [마지막 수면 분석](actual/latest-recorded-sleep-2026-12-26/index.html)에 iPhone 18 Pro Max, iPad Pro 13형 (M5), iPhone Duo 접힘, iPhone Duo 펼침의 실제 화면과 접근성 트리 11쌍을 등록했다. 12월 26일에 수면 기록이 없는 상태에서 12월 25일의 수면 5시간 50분, 활력 징후, 28일 추세와 같은 날짜의 상세를 합성 데이터로 확인했다. Duo 접힘은 T03만 확인했다. H17은 수면 기록 버튼의 하단이 가려져 상세 전환과 복귀를 확인하지 못했다.
+2026-12-26 [마지막 수면 분석](actual/latest-recorded-sleep-2026-12-26/index.html)에 iPhone 18 Pro Max, iPad Pro 13형 (M5), iPhone Duo 접힘, iPhone Duo 펼침의 실제 화면과 접근성 트리 21쌍을 등록했다. 12월 26일에 수면 기록이 없는 상태에서 12월 25일의 수면 5시간 50분, 활력 징후, 28일 추세와 같은 날짜의 상세를 합성 데이터로 확인했다. Duo 접힘은 수면 기록과 공유 버튼의 전체 노출, 상세 진입 및 복귀, 공유 미리보기와 공유 수면 기록을 확인했다.
 
 2026-12-26 [오늘의 회복 & 수면](actual/today-recovery-sleep-2026-12-26/index.html)에 합성 기록으로 확인한 실제 화면과 접근성 트리 35쌍을 등록했다. iPhone 18 Pro Max 26장, iPad Pro 13형 3장, Duo 접힘·펼침 각 3장이다. T03의 활력 징후와 추세 선택, T06·H17·H18 연결, 공유와 인사이트 닫기를 포함한다. 각 화면의 소스와 테스트는 [캡처 목록](actual/today-recovery-sleep-2026-12-26/capture-index.json)에 기록했다.
 
