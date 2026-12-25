@@ -114,6 +114,8 @@ Claude skill 문서를 그대로 유지하면서 Codex에서 실행 semantics를
 
 ### /run
 
+- Codex의 `$run`은 전역 `~/.codex/skills/run/SKILL.md`에서 시작한다. 현재 checkout의 `.claude/skills/run/SKILL.md`와 프로젝트 규칙을 단계별로 적용한다. 로컬 `run`을 선택했을 때도 같은 전역 진입점을 한 번만 사용한다. 전역 설치가 없는 환경에서는 기존 원문으로 실행한다.
+
 - Phase tracking은 사용 가능한 계획 도구 또는 phase 상태 기록으로 관리한다.
 - Start/Complete markers는 `commentary` 채널에 출력한다.
 - Proof Ledger는 별도 파일이 아니라 각 phase 완료 메시지와 최종 summary에 집계한다.
