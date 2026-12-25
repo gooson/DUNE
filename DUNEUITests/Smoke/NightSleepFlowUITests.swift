@@ -492,3 +492,283 @@ final class NightSleepBlockedUITests: NightSleepFixtureUITestBaseCase {
         captureNightScreen(named: "H18-nightly-plan-permission-blocked")
     }
 }
+
+@MainActor
+class TodayNightSleepFixtureUITestBaseCase: NightSleepFixtureUITestBaseCase {
+    override var initialTabSelectionArgument: String? { "today" }
+
+    func captureToday(_ name: String) {
+        addScreenshotAttachment(named: name)
+        let hierarchy = XCTAttachment(string: app.debugDescription)
+        hierarchy.name = "\(name)-hierarchy"
+        hierarchy.lifetime = .keepAlways
+        add(hierarchy)
+    }
+
+    @discardableResult
+    func revealToday(_ identifier: String, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
+        let scroll = app.scrollViews["dashboard-root-scroll"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible(identifier, in: scroll), identifier, file: file, line: line)
+        return nightElement(identifier)
+    }
+
+    func openRecoveryCard(duration: String = "6h 42min", date: String = "Dec 13") {
+        navigateToDashboard()
+        XCTAssertTrue(nightElement("dashboard-root-scroll").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("dashboard-recovery-sleep-details", maxSwipes: 16))
+        XCTAssertTrue(nightElement("dashboard-recovery-sleep-card").exists)
+        assertNightReading(revealToday("dashboard-recovery-last-sleep-value"), contains: duration)
+        assertNightReading(revealToday("dashboard-recovery-last-sleep-date"), contains: date)
+        XCTAssertTrue(nightElement("night-sleep-vitals-card").waitForExistence(timeout: 8))
+        XCTAssertFalse(nightElement("dashboard-recovery-sleep-chart").exists)
+    }
+
+    func selectVital(_ kind: String, title: String, value: String, status: String? = nil,
+                     file: StaticString = #filePath, line: UInt = #line) {
+        let button = revealToday("night-sleep-vital-\(kind)", file: file, line: line)
+        button.auditTap()
+        XCTAssertTrue(button.isSelected, kind, file: file, line: line)
+        let reading = revealToday("night-sleep-vital-reading", file: file, line: line)
+        assertNightReading(reading, contains: title, value, file: file, line: line)
+        if let status {
+            assertNightReading(reading, contains: status, file: file, line: line)
+        }
+    }
+
+    func selectTodayTrendDay(_ index: Int, date: String, duration: String,
+                             file: StaticString = #filePath, line: UInt = #line) {
+        let chart = revealToday("night-sleep-trend-chart", file: file, line: line)
+        chart.coordinate(withNormalizedOffset: CGVector(dx: (Double(index) + 0.5) / 28, dy: 0.5)).auditTap()
+        let reading = revealToday("night-sleep-trend-reading", file: file, line: line)
+        assertNightReading(reading, contains: date, duration, file: file, line: line)
+    }
+
+    func returnToRecovery(from destination: String) {
+        let back = app.buttons["BackButton"].firstMatch
+        let button = back.exists && back.isHittable ? back : app.navigationBars.buttons.firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 5) && button.isHittable)
+        button.auditTap()
+        XCTAssertTrue(nightElement(destination).waitForNonExistence(timeout: 5))
+        assertNightReading(revealToday("dashboard-recovery-last-sleep-value"), contains: "6h 42min")
+        assertNightReading(revealToday("dashboard-recovery-last-sleep-date"), contains: "Dec 13")
+    }
+}
+
+@MainActor
+final class TodayNightSleepFullUITests: TodayNightSleepFixtureUITestBaseCase {
+    func testVitalsAndMissingMeasurements() {
+        openRecoveryCard()
+        assertNightReading(revealToday("night-sleep-vitals-status"), contains: "3 measured", "usual range")
+        selectVital("heart-rate", title: "Heart Rate", value: "54 bpm", status: "usual range")
+        captureToday("T03-vitals")
+        selectVital("respiratory-rate", title: "Respiratory Rate", value: "No measurement for this night")
+        captureToday("T03-vitals-partial")
+        selectVital("oxygen-saturation", title: "Blood Oxygen", value: "97%", status: "usual range")
+        selectVital("wrist-temperature", title: "Wrist Temperature", value: "No measurement for this night")
+        selectVital("sleep-duration", title: "Sleep Duration", value: "6h 42min", status: "usual range")
+        captureToday("T03-vitals-duration")
+    }
+
+    func testTrendGapAndRecordedDays() {
+        openRecoveryCard()
+        assertNightReading(revealToday("night-sleep-trend-period-previous"),
+                           contains: "Previous 23 Days", "6h 35min", "20 nights recorded")
+        assertNightReading(revealToday("night-sleep-trend-period-recent"),
+                           contains: "Last 5 Days", "7h 5min", "5 nights recorded")
+        assertNightReading(revealToday("night-sleep-trend-reading"), contains: "Dec 13", "6h 42min")
+        selectTodayTrendDay(10, date: "Nov 26", duration: "No record")
+        captureToday("T03-trend-gap")
+        selectTodayTrendDay(26, date: "Dec 12", duration: "7h 40min")
+        let chart = revealToday("night-sleep-trend-chart")
+        chart.coordinate(withNormalizedOffset: CGVector(dx: 26.5 / 28, dy: 0.5))
+            .press(forDuration: 0.1, thenDragTo: chart.coordinate(withNormalizedOffset: CGVector(dx: 10.5 / 28, dy: 0.5)))
+        assertNightReading(revealToday("night-sleep-trend-reading"), contains: "Nov 26", "No record")
+        selectTodayTrendDay(27, date: "Dec 13", duration: "6h 42min")
+        captureToday("T03-trend")
+    }
+
+    func testNightLinkMatchesTodayAndReturns() {
+        openRecoveryCard()
+        revealToday("dashboard-recovery-night-link").auditTap()
+        XCTAssertTrue(nightElement("night-sleep-screen").waitForExistence(timeout: 8))
+        assertNightReading(revealNightElement("night-sleep-duration"), contains: "6h 42min")
+        captureToday("T03-H17-duration")
+        assertNightReading(revealNightElement("night-sleep-trend-reading"), contains: "Dec 13", "6h 42min")
+        returnToRecovery(from: "night-sleep-screen")
+        captureToday("T03-return")
+    }
+
+    func testHeaderOpensSleepMetricAndReturns() {
+        openRecoveryCard()
+        revealToday("dashboard-recovery-sleep-details").auditTap()
+        XCTAssertTrue(nightElement("metric-detail-screen-sleep").waitForExistence(timeout: 8))
+        captureToday("T03-T06-header")
+        returnToRecovery(from: "metric-detail-screen-sleep")
+    }
+
+    func testRecoveryShareAndInsightDismissal() {
+        openRecoveryCard()
+        revealToday("hero-share-recovery").auditTap()
+        let preview = nightElement("hero-share-preview")
+        XCTAssertTrue(preview.waitForExistence(timeout: 10))
+        XCTAssertTrue(nightElement("hero-share-image").waitForExistence(timeout: 15))
+        assertNightReading(nightElement("hero-share-image"), contains: "Last Sleep", "6h 42min")
+        captureToday("T03-share")
+        app.buttons["hero-share-close"].firstMatch.auditTap()
+        XCTAssertTrue(preview.waitForNonExistence(timeout: 5))
+
+        let card = nightElement("dashboard-recovery-sleep-card")
+        let dismiss = card.buttons["Dismiss"]
+        if dismiss.firstMatch.exists {
+            let count = dismiss.count
+            let button = dismiss.firstMatch
+            if !button.isHittable {
+                app.scrollViews["dashboard-root-scroll"].firstMatch.swipeDown()
+            }
+            XCTAssertTrue(button.isHittable)
+            button.auditTap()
+            XCTAssertEqual(dismiss.count, count - 1)
+            captureToday("T03-insight-dismissed")
+        }
+    }
+}
+
+@MainActor
+final class TodayNightSleepElevatedUITests: TodayNightSleepFixtureUITestBaseCase {
+    nonisolated override var nightSleepScenario: String { "elevated" }
+
+    func testHighHeartRateAndRange() {
+        openRecoveryCard()
+        assertNightReading(revealToday("night-sleep-vitals-status"), contains: "Heart Rate", "above your usual range")
+        selectVital("heart-rate", title: "Heart Rate", value: "67 bpm", status: "usual range")
+        assertNightReading(nightElement("night-sleep-vital-reading"), contains: "49 bpm", "61 bpm")
+        captureToday("T03-vitals-elevated")
+    }
+}
+
+@MainActor
+final class TodayNightSleepCalibratingUITests: TodayNightSleepFixtureUITestBaseCase {
+    nonisolated override var nightSleepScenario: String { "calibrating" }
+
+    func testLearningRangesAndSparseHistory() {
+        openRecoveryCard()
+        assertNightReading(revealToday("night-sleep-vitals-status"), contains: "Learning your usual ranges")
+        selectVital("heart-rate", title: "Heart Rate", value: "54 bpm",
+                    status: "More nights are needed to calculate your usual range")
+        captureToday("T03-vitals-calibrating")
+        assertNightReading(revealToday("night-sleep-trend-comparison"), contains: "No comparison yet")
+        assertNightReading(revealToday("night-sleep-trend-reading"), contains: "Dec 13", "6h 42min")
+        selectTodayTrendDay(26, date: "Dec 12", duration: "7h 40min")
+        captureToday("T03-trend-calibrating")
+    }
+}
+
+@MainActor
+final class TodayNightSleepMirroredUITests: TodayNightSleepFixtureUITestBaseCase {
+    nonisolated override var nightSleepScenario: String { "mirrored" }
+
+    func testMirroredTotalsAndNightLink() {
+        openRecoveryCard()
+        selectVital("sleep-duration", title: "Sleep Duration", value: "6h 42min")
+        captureToday("T03-vitals-mirrored")
+        assertNightReading(revealToday("night-sleep-trend-reading"), contains: "Dec 13", "6h 42min")
+        selectTodayTrendDay(26, date: "Dec 12", duration: "7h 40min")
+        captureToday("T03-trend-mirrored")
+        revealToday("dashboard-recovery-night-link").auditTap()
+        XCTAssertTrue(nightElement("night-sleep-total-only").waitForExistence(timeout: 8))
+        XCTAssertFalse(nightElement("night-sleep-stage-chart").exists)
+        assertNightReading(revealNightElement("night-sleep-duration"), contains: "6h 42min")
+        captureToday("T03-H17-mirrored")
+        returnToRecovery(from: "night-sleep-screen")
+    }
+}
+
+@MainActor
+final class TodayNightSleepKoreanUITests: TodayNightSleepFixtureUITestBaseCase {
+    nonisolated override var nightSleepLanguage: String { "ko" }
+    nonisolated override var nightSleepLocale: String { "ko_KR" }
+
+    override var additionalLaunchArguments: [String] {
+        super.additionalLaunchArguments + ["--ui-test-style", "dark"]
+    }
+
+    func testVitalsInKoreanDarkMode() {
+        openRecoveryCard(duration: "6시간 42분", date: "12월 13일")
+        assertNightReading(revealToday("night-sleep-vitals-status"), contains: "측정한 3개 모두 평소 범위")
+        selectVital("respiratory-rate", title: "호흡수", value: "측정 기록이 없어요")
+        captureToday("T03-vitals-ko-dark")
+        selectVital("sleep-duration", title: "수면 시간", value: "6시간 42분", status: "평소 범위")
+        captureToday("T03-vitals-duration-ko-dark")
+    }
+
+    func testTrendInKoreanDarkMode() {
+        openRecoveryCard(duration: "6시간 42분", date: "12월 13일")
+        assertNightReading(revealToday("night-sleep-trend-period-previous"), contains: "이전 23일 평균", "6시간 35분")
+        assertNightReading(revealToday("night-sleep-trend-period-recent"), contains: "최근 5일 평균", "7시간 5분")
+        assertNightReading(revealToday("night-sleep-trend-reading"), contains: "12월 13일", "6시간 42분")
+        selectTodayTrendDay(26, date: "12월 12일", duration: "7시간 40분")
+        captureToday("T03-trend-ko-dark")
+    }
+}
+
+@MainActor
+final class TodayNightSleepAccessibilityUITests: TodayNightSleepFixtureUITestBaseCase {
+    override var additionalLaunchArguments: [String] {
+        super.additionalLaunchArguments + [
+            "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"
+        ]
+    }
+
+    func testVitalRowsAtMaximumDynamicType() {
+        openRecoveryCard()
+        let heartRate = revealToday("night-sleep-vital-heart-rate")
+        let card = nightElement("dashboard-recovery-sleep-card")
+        XCTAssertGreaterThan(heartRate.frame.width, card.frame.width / 2)
+        selectVital("heart-rate", title: "Heart Rate", value: "54 bpm", status: "usual range")
+        captureToday("T03-vitals-max-ax")
+        selectVital("sleep-duration", title: "Sleep Duration", value: "6h 42min", status: "usual range")
+        captureToday("T03-vitals-duration-max-ax")
+    }
+
+    func testTrendAtMaximumDynamicType() {
+        openRecoveryCard()
+        assertNightReading(revealToday("night-sleep-trend-period-previous"),
+                           contains: "Previous 23 Days", "6h 35min", "20 nights recorded")
+        captureToday("T03-trend-previous-max-ax")
+        assertNightReading(revealToday("night-sleep-trend-period-recent"),
+                           contains: "Last 5 Days", "7h 5min", "5 nights recorded")
+        captureToday("T03-trend-recent-max-ax")
+        assertNightReading(revealToday("night-sleep-trend-reading"), contains: "Dec 13", "6h 42min")
+        selectTodayTrendDay(26, date: "Dec 12", duration: "7h 40min")
+        captureToday("T03-trend-selected-max-ax")
+    }
+}
+
+@MainActor
+final class TodayNightSleepShortUITests: TodayNightSleepFixtureUITestBaseCase {
+    nonisolated override var nightSleepScenario: String { "short" }
+
+    override var additionalLaunchArguments: [String] {
+        super.additionalLaunchArguments + ["--ui-dashboard-hour", "21"]
+    }
+
+    func testDismissal() {
+        openRecoveryCard(duration: "5h 5min")
+        selectVital("sleep-duration", title: "Sleep Duration", value: "5h 5min")
+        assertNightReading(revealToday("night-sleep-trend-reading"), contains: "Dec 13", "5h 5min")
+        selectTodayTrendDay(26, date: "Dec 12", duration: "7h 40min")
+        let card = nightElement("dashboard-recovery-sleep-card")
+        let message = card.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "You only got 5h")).firstMatch
+        XCTAssertTrue(message.waitForExistence(timeout: 5))
+        let dismiss = revealToday("dashboard-recovery-dismiss-sleep-short")
+        captureToday("T03-short-insight")
+        dismiss.auditTap()
+        XCTAssertTrue(message.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(dismiss.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(card.exists)
+        captureToday("T03-short-insight-dismissed")
+        assertNightReading(revealToday("night-sleep-trend-reading"), contains: "Dec 12", "7h 40min")
+        assertNightReading(revealToday("night-sleep-vital-reading"), contains: "Sleep Duration", "5h 5min")
+        assertNightReading(revealToday("dashboard-recovery-last-sleep-value"), contains: "5h 5min")
+    }
+}

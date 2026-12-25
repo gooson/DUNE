@@ -2,7 +2,7 @@ import Foundation
 
 enum NightSleepFlowFixture {
     enum Scenario: String {
-        case full, aggregate, scarce, blocked, elevated, calibrating, refresh, mirrored
+        case full, aggregate, scarce, blocked, elevated, calibrating, refresh, mirrored, short
     }
 
     @MainActor static var pendingReminder: Date?
@@ -42,9 +42,10 @@ enum NightSleepFlowFixture {
     static func stages(scenario: Scenario, day: Date, calendar: Calendar) -> [SleepStage] {
         if scenario == .scarce { return [] }
         let start = calendar.startOfDay(for: day).addingTimeInterval(-22 * 60)
-        if scenario == .aggregate {
-            return [SleepStage(stage: .unspecified, duration: 402 * 60,
-                               startDate: start, endDate: start.addingTimeInterval(402 * 60))]
+        if scenario == .aggregate || scenario == .short {
+            let duration: TimeInterval = scenario == .short ? 305 * 60 : 402 * 60
+            return [SleepStage(stage: .unspecified, duration: duration,
+                               startDate: start, endDate: start.addingTimeInterval(duration))]
         }
         let intervals: [(Int, Int, SleepStage.Stage)] = [
             (0, 34, .core), (34, 87, .deep), (87, 126, .core), (126, 131, .awake),

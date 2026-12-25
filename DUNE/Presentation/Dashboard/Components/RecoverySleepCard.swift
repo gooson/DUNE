@@ -316,6 +316,7 @@ struct RecoverySleepCard: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel(String(localized: "Dismiss"))
+                        .accessibilityIdentifier("dashboard-recovery-dismiss-\(card.id)")
                     }
                 }
             }
