@@ -208,7 +208,7 @@ struct NightSleepInsightsTests {
         #expect(await source.queries.isEmpty)
     }
 
-    @Test("Today uses only the primary episode and rejects a historical fallback")
+    @Test("Today uses the latest recorded primary episode and rejects future records")
     func recoveryNight() throws {
         let day = calendar.startOfDay(for: Date(timeIntervalSinceReferenceDate: 800_000_000))
         let yesterday = try #require(calendar.date(byAdding: .day, value: -1, to: day))
@@ -216,7 +216,13 @@ struct NightSleepInsightsTests {
         let night = RecoveryNight(revision: day, day: day, calendar: calendar, metricDate: day,
                                   stages: stages, mirroredSleep: nil)
         #expect(night?.minutes == 420)
-        #expect(RecoveryNight(revision: day, day: day, calendar: calendar, metricDate: yesterday,
+        let previous = try #require(RecoveryNight(revision: day, day: day, calendar: calendar, metricDate: yesterday,
+                                                  stages: [stage(yesterday, from: 1, to: 8)], mirroredSleep: nil))
+        #expect(previous.day == yesterday)
+        #expect(previous.isHistorical)
+        #expect(previous.id != night?.id)
+        let tomorrow = try #require(calendar.date(byAdding: .day, value: 1, to: day))
+        #expect(RecoveryNight(revision: day, day: day, calendar: calendar, metricDate: tomorrow,
                               stages: stages, mirroredSleep: nil) == nil)
     }
 

@@ -559,6 +559,52 @@ class TodayNightSleepFixtureUITestBaseCase: NightSleepFixtureUITestBaseCase {
 }
 
 @MainActor
+final class TodayNightSleepHistoricalUITests: TodayNightSleepFixtureUITestBaseCase {
+    nonisolated override var nightSleepScenario: String { "historical" }
+    nonisolated override var nightSleepLanguage: String { "ko" }
+    nonisolated override var nightSleepLocale: String { "ko_KR" }
+
+    override var additionalLaunchArguments: [String] {
+        super.additionalLaunchArguments + ["--ui-test-style", "dark", "--ui-dashboard-hour", "5"]
+    }
+
+    func testLatestRecordedSleepShowsVitalsAndTrend() {
+        openRecoveryCard(duration: "5시간 50분", date: "12월 25일")
+        selectVital("heart-rate", title: "심박수", value: "54회/분", status: "평소 범위")
+        captureToday("T03-historical-vitals")
+        assertNightReading(revealToday("night-sleep-trend-reading"), contains: "12월 25일", "5시간 50분")
+        selectTodayTrendDay(26, date: "12월 24일", duration: "7시간 40분")
+        selectTodayTrendDay(27, date: "12월 25일", duration: "5시간 50분")
+        captureToday("T03-historical-trend")
+    }
+
+    func testLatestRecordedSleepOpensSameDayAndReturns() {
+        openRecoveryCard(duration: "5시간 50분", date: "12월 25일")
+        let link = revealToday("dashboard-recovery-night-link")
+        XCTAssertEqual(link.label, "수면 기록")
+        let viewport = app.scrollViews["dashboard-root-scroll"].firstMatch.frame
+        if viewport.height <= 700 {
+            let share = nightElement("hero-share-recovery")
+            XCTAssertTrue(viewport.contains(share.frame) && share.isHittable)
+            XCTAssertLessThan(link.frame.maxY, nightElement("night-sleep-vitals-card").frame.minY)
+            captureToday("T03-historical-actions")
+        }
+        link.auditTap()
+        XCTAssertTrue(nightElement("night-sleep-screen").waitForExistence(timeout: 8))
+        assertNightReading(revealNightElement("night-sleep-duration"), contains: "5시간 50분")
+        captureToday("H17-historical-duration")
+        assertNightReading(revealNightElement("night-sleep-trend-reading"), contains: "12월 25일", "5시간 50분")
+        let back = app.buttons["BackButton"].firstMatch
+        let button = back.exists && back.isHittable ? back : app.navigationBars.buttons.firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 5) && button.isHittable)
+        button.auditTap()
+        XCTAssertTrue(nightElement("night-sleep-screen").waitForNonExistence(timeout: 5))
+        assertNightReading(revealToday("dashboard-recovery-last-sleep-date"), contains: "12월 25일")
+        captureToday("T03-historical-return")
+    }
+}
+
+@MainActor
 final class TodayNightSleepFullUITests: TodayNightSleepFixtureUITestBaseCase {
     func testVitalsAndMissingMeasurements() {
         openRecoveryCard()

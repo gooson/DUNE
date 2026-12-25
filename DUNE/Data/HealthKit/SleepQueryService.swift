@@ -3,12 +3,15 @@ import HealthKit
 protocol SleepQuerying: Sendable {
     func fetchSleepStages(for date: Date) async throws -> [SleepStage]
     func fetchLatestSleepStages(withinDays days: Int) async throws -> (stages: [SleepStage], date: Date)?
+    func fetchPreviousSleepDay(before day: Date, now: Date) async throws -> SleepQueryService.SourceStageDay?
     func fetchDailySleepDurations(start: Date, end: Date) async throws -> [(date: Date, totalMinutes: Double, stageBreakdown: [SleepStage.Stage: Double])]
     func fetchDailySleepDurations(start: Date, end: Date, calendar: Calendar) async throws -> [(date: Date, totalMinutes: Double, stageBreakdown: [SleepStage.Stage: Double])]
     func fetchLastNightSleepSummary(for date: Date) async throws -> SleepSummary?
 }
 
 extension SleepQuerying {
+    func fetchPreviousSleepDay(before day: Date, now: Date) async throws -> SleepQueryService.SourceStageDay? { nil }
+
     /// Existing providers remain compatible; native queries override this to honor local days.
     func fetchDailySleepDurations(start: Date, end: Date, calendar: Calendar) async throws
         -> [(date: Date, totalMinutes: Double, stageBreakdown: [SleepStage.Stage: Double])] {
@@ -307,6 +310,10 @@ struct SleepQueryService: SleepQuerying, Sendable {
             result.append((currentStart, interval.1))
         }
         return result
+    }
+
+    func fetchPreviousSleepDay(before day: Date, now: Date) async throws -> SourceStageDay? {
+        try await VitalSourceQueryService(manager: manager).previousSleepDay(before: day, now: now)
     }
 
     func fetchLatestSleepStages(withinDays days: Int) async throws -> (stages: [SleepStage], date: Date)? {

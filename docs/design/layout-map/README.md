@@ -11,6 +11,8 @@ status: in-progress
 
 2026-12-26 T03 회복 & 수면의 [실제 화면](../phone-design-map/actual/today-recovery-sleep-2026-12-26/index.html)에서 지난밤 지표 선택과 28일 추세, 두 상세 경로와 공유를 확인했다. [오늘 상태 계약](today-case-matrix.md)과 [수면 상세 및 계획](night-sleep-flow-h17-h18.md)에 기록 기준을 반영했다.
 
+2026-12-26 [마지막 수면 기록의 실제 화면](../phone-design-map/actual/latest-recorded-sleep-2026-12-26/index.html)에서 오늘 기록이 없을 때 T03 카드와 H17 상세가 같은 날짜를 사용하는지 iPhone, iPad, Duo 접힘·펼침에서 확인했다. Duo 접힘은 수면 요약 아래의 상세와 공유 버튼을 직접 눌러 확인했다.
+
 2026-12-25 [오늘의 회복 & 수면 시안](today-recovery-sleep-proposal.html)은 T03 카드에서 지난 수면과 수면 부채, 수면 중 활력 징후와 수면 시간 추세를 함께 읽는 흐름을 제안한다. 기존 수면 지표 상세와 [H17 지난밤 수면](night-sleep-flow-h17-h18.md) 진입을 구분한다. 예시 데이터를 사용한 구현 전 시안이다.
 
 2026-12-24 [기간별 기록 공유 시안](period-share.html)은 기록 카드 하단 공유 버튼과 A(기록 전체)·B(그래프 중심), 피드·스토리, 라이트·다크 및 출처·QR 선택을 연결한다. 화면의 선택 기간과 실제 값의 단위를 공유 이미지에 유지한다. 보존 시안은 합성 데이터로 구성했으며 실제 앱 캡처는 검증 후 등록한다.

@@ -1,0 +1,390 @@
+Attributes: Application, 0x109c17700, pid: 98783, label: '듄'
+Element subtree:
+ →Application, 0x109c17700, pid: 98783, label: '듄'
+    Window (Main), 0x109c15680, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x109c15e00, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x10a0a8780, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x10a0ab980, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x10a0a9f40, {{0.0, 0.0}, {466.0, 678.0}}
+            Other, 0x10a0a8280, {{0.0, 0.0}, {466.0, 678.0}}
+              Other, 0x10a0aabc0, {{0.0, 0.0}, {382.0, 644.0}}
+              Other, 0x10a0a8a00, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x10a0abac0, {{0.0, 0.0}, {466.0, 678.0}}
+                  Other, 0x10a0a8000, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x10a0aad00, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x10a0a9a40, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x10a0a9e00, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x10a0a88c0, {{0.0, 0.0}, {466.0, 678.0}}
+                            Toolbar, 0x10a0aa080, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: '도구 막대'
+                              Other, 0x10a0a8c80, {{0.0, 0.0}, {466.0, 678.0}}
+                            NavigationBar, 0x10a0a8b40, {{0.0, 24.0}, {466.0, 58.0}}, identifier: 'Today'
+                            Other, 0x10a0ab0c0, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x10a0a8f00, {{0.0, 0.0}, {466.0, 678.0}}
+                                Other, 0x10a0a9400, {{0.0, 0.0}, {466.0, 678.0}}
+                                  Other, 0x10a0aa580, {{0.0, 0.0}, {466.0, 678.0}}
+                                    Image, 0x10a0aa940, {{-40.7, 0.0}, {547.3, 678.0}}
+                                    ScrollView, 0x10a0a8140, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'dashboard-root-scroll'
+                                      Other, 0x10a0ab480, {{0.0, -2193.7}, {382.0, 4553.7}}
+                                        Button, 0x10a0ab700, {{32.0, -2153.7}, {318.0, 14.3}}, identifier: 'dashboard-hero-condition', label: 'CONDITION'
+                                          StaticText, 0x10a0ab340, {{32.0, -2153.7}, {318.0, 14.3}}, identifier: 'dashboard-hero-heading', label: 'CONDITION'
+                                          Image, 0x10a08ae40, {{121.7, -2152.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: '앞으로'
+                                        Button, 0x10a08b700, {{32.0, -2127.3}, {318.0, 262.3}}, identifier: 'dashboard-hero-ring-dashboard-hero-trend-dashboard-hourly-condition-chart', label: 'Condition score 84, 최상, 최상의 컨디션입니다, 잘 시간이에요. 내일은 좋은 수면에서 시작됩니다, 컨디션 추세, 오늘, 점수 추세', value: 상승. 12월 26일 오전 12:...
+                                          Other, 0x10a08a940, {{32.0, -2127.3}, {104.0, 104.0}}, identifier: 'dashboard-hero-ring', label: 'Condition score 84, 최상'
+                                            StaticText, 0x10a08a1c0, {{60.8, -2096.8}, {46.3, 43.0}}, label: '84'
+                                          StaticText, 0x10a08bd40, {{148.0, -2107.5}, {136.7, 20.3}}, label: '최상의 컨디션입니다'
+                                          StaticText, 0x10a088000, {{148.0, -2081.2}, {163.0, 38.0}}, label: '잘 시간이에요. 내일은 좋은 수면에서 시작됩니다'
+                                          StaticText, 0x10a08bac0, {{32.0, -2011.3}, {68.7, 18.0}}, identifier: 'dashboard-hero-trend', label: '컨디션 추세'
+                                          StaticText, 0x10a08b480, {{329.0, -2009.5}, {21.0, 14.3}}, label: '오늘'
+                                          Other, 0x10a08a080, {{32.0, -1985.3}, {318.0, 65.3}}, identifier: 'dashboard-hourly-condition-chart', label: '점수 추세', value: 상승. 12월 26일 오전 12:...
+                                            Other, 0x10a089e00, {{32.0, -1985.3}, {318.0, 48.0}}
+                                              Other, 0x10a08b340, {{21.5, -1985.3}, {33.0, 48.0}}, label: '1,798,210,000에서 1,798,212,500 사이', value: 71
+                                              Other, 0x10a08a580, {{285.1, -1985.3}, {33.0, 48.0}}, label: '1,798,230,000에서 1,798,232,500 사이', value: 84
+                                              Other, 0x10a08ad00, {{32.0, -1975.4}, {318.0, 1.0}}, value: 84
+                                            StaticText, 0x10a08b0c0, {{135.0, -1933.3}, {102.7, 13.3}}, label: '12월 26일 오전 12:00'
+                                            StaticText, 0x10a08af80, {{241.7, -1933.3}, {6.7, 13.3}}, label: '–'
+                                            StaticText, 0x10a08a6c0, {{252.3, -1933.3}, {97.7, 13.3}}, label: '12월 26일 오전 6:00'
+                                          Other, 0x10a089b80, {{32.0, -1895.0}, {318.0, 29.3}}
+                                            StaticText, 0x10a089cc0, {{32.0, -1895.0}, {155.0, 29.3}}, identifier: 'dashboard-hero-baseline-HRV 14일 평균 대비', label: 'HRV 14일 평균 대비, 7'
+                                              StaticText, 0x10a08a300, {{40.0, -1887.0}, {93.3, 13.3}}, label: 'HRV 14일 평균 대비'
+                                              StaticText, 0x10a08b980, {{171.7, -1887.0}, {7.3, 13.3}}, label: '7'
+                                            StaticText, 0x10a08bc00, {{195.0, -1895.0}, {155.0, 29.3}}, identifier: 'dashboard-hero-baseline-RHR 14일 평균 대비', label: 'RHR 14일 평균 대비, -4'
+                                              StaticText, 0x10a08aa80, {{203.0, -1887.0}, {93.3, 13.3}}, label: 'RHR 14일 평균 대비'
+                                              StaticText, 0x10a08a800, {{329.3, -1887.0}, {12.7, 13.3}}, label: '-4'
+                                        Button, 0x10a08a440, {{302.0, -1848.0}, {48.0, 44.0}}, identifier: 'hero-share-condition', label: '이미지 공유', value: 컨디션
+                                        StaticText, 0x10a08b5c0, {{100.0, -1752.0}, {115.3, 20.3}}, identifier: 'today-competition-invitation', label: '이번 주 운동 리그'
+                                        StaticText, 0x10a08be80, {{100.0, -1727.7}, {159.0, 38.0}}, label: 'Game Center에 연결해 친구와 운동을 겨뤄 보세요.'
+                                        Button, 0x10a08b200, {{306.0, -1752.0}, {44.0, 44.0}}, identifier: 'today-competition-dismiss', label: '닫기'
+                                        Button, 0x10a08abc0, {{32.0, -1677.7}, {318.0, 46.0}}, identifier: 'today-competition-join', label: '운동 리그 보기'
+                                        Button, 0x10a08b840, {{40.0, -1571.7}, {302.0, 44.0}}, identifier: 'today-energy-open', label: '에너지 잔량, 잔량 흐름 보기'
+                                          StaticText, 0x10a089f40, {{40.0, -1559.8}, {77.7, 20.3}}, label: '에너지 잔량'
+                                          StaticText, 0x10b284000, {{255.7, -1556.8}, {69.0, 14.3}}, label: '잔량 흐름 보기'
+                                          Image, 0x10b284140, {{335.0, -1555.0}, {6.3, 10.7}}, identifier: 'chevron.forward', label: '앞으로'
+                                        StaticText, 0x10b284280, {{228.0, -1487.7}, {114.0, 14.3}}, identifier: 'today-energy-unavailable', label: '건강 기록이 더 필요해요'
+                                        Other, 0x10b2843c0, {{16.0, -1429.3}, {350.0, 390.7}}, identifier: 'today-insight-card'
+                                          Image, 0x10b284500, {{16.0, -1429.3}, {350.0, 150.0}}, label: 'TodayInsightNight'
+                                          StaticText, 0x10b284640, {{33.0, -1412.3}, {108.7, 24.0}}, identifier: 'today-brief-heading', label: '오늘 인사이트'
+                                          StaticText, 0x10b284780, {{259.7, -1405.7}, {81.3, 15.7}}, label: '오전 5:00 조회'
+                                          StaticText, 0x10b2848c0, {{33.0, -1370.0}, {77.7, 20.3}}, label: '지난밤 수면'
+                                          StaticText, 0x10b284a00, {{33.0, -1345.7}, {162.7, 40.7}}, identifier: 'today-brief-sleep', label: '3시간 34분'
+                                          StaticText, 0x10b284b40, {{33.0, -1289.0}, {69.0, 18.0}}, label: '지난밤 수면'
+                                          Other, 0x10b284c80, {{127.0, -1284.0}, {142.3, 8.0}}
+                                          StaticText, 0x10b284dc0, {{277.3, -1289.0}, {71.7, 18.0}}, identifier: 'today-brief-sleep-comparison-value', label: '3시간 34분'
+                                          StaticText, 0x10b284f00, {{33.0, -1263.0}, {86.0, 18.0}}, label: '최근 수면 평균'
+                                          Other, 0x10b285040, {{127.0, -1258.0}, {142.3, 8.0}}
+                                          StaticText, 0x10b285180, {{277.3, -1263.0}, {71.7, 18.0}}, identifier: 'today-brief-sleep-average', label: '7시간 29분'
+                                          StaticText, 0x10b2852c0, {{33.0, -1237.0}, {174.3, 14.3}}, label: '이전 14일 중 수면을 기록한 1일 평균'
+                                          StaticText, 0x10b285400, {{33.0, -1214.7}, {82.0, 18.0}}, label: '안정시 심박수'
+                                          StaticText, 0x10b285540, {{33.0, -1214.7}, {316.0, 18.0}}, identifier: 'today-brief-rhr', label: '안정시 심박수, 50회/분'
+                                          Button, 0x10b285680, {{249.0, -1180.3}, {81.3, 44.0}}, identifier: 'today-brief-evidence-link', label: '측정 근거'
+                                            StaticText, 0x10b2857c0, {{249.0, -1180.3}, {81.3, 44.0}}, label: '측정 근거'
+                                            Image, 0x10b285900, {{323.0, -1164.3}, {6.7, 11.7}}, identifier: 'chevron.right', label: '앞으로'
+                                          StaticText, 0x10b285a40, {{33.0, -1167.3}, {204.0, 18.0}}, identifier: 'today-brief-sleep-interpretation', label: '최근 평균보다 235분 짧게 잤어요.'
+                                          StaticText, 0x10b285b80, {{33.0, -1128.3}, {138.3, 15.7}}, identifier: 'today-brief-no-plan', label: '아직 계획한 운동이 없어요.'
+                                          Button, 0x10b285cc0, {{301.0, -1099.7}, {48.0, 44.0}}, identifier: 'hero-share-insight', label: '이미지 공유', value: 오늘의 인사이트
+                                        Button, 0x10b285e00, {{33.0, -1001.7}, {316.0, 44.0}}, identifier: 'today-briefing-archive', label: '지난 브리핑, 보관된 브리핑 없음'
+                                          Image, 0x10b285f40, {{37.0, -988.7}, {19.7, 18.0}}, identifier: 'archivebox', label: '아카이브'
+                                          StaticText, 0x10b286080, {{73.0, -988.7}, {68.7, 18.0}}, label: '지난 브리핑'
+                                          StaticText, 0x10b2861c0, {{237.7, -986.8}, {90.0, 14.3}}, label: '보관된 브리핑 없음'
+                                          Image, 0x10b286300, {{342.0, -985.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: '앞으로'
+                                        Button, 0x10b286440, {{33.0, -941.3}, {316.0, 44.0}}, identifier: 'today-checkin', label: '체크인, 알림 예약을 확인하는 중이에요'
+                                          Image, 0x10b286580, {{37.0, -929.3}, {20.0, 20.0}}, identifier: 'clock', label: '시계'
+                                          StaticText, 0x10b2866c0, {{73.0, -928.3}, {39.0, 18.0}}, label: '체크인'
+                                          StaticText, 0x10b286800, {{182.3, -926.5}, {145.3, 14.3}}, label: '알림 예약을 확인하는 중이에요'
+                                          Image, 0x10b286940, {{342.0, -924.7}, {6.3, 10.7}}, identifier: 'chevron.right', label: '앞으로'
+                                        StaticText, 0x10b286a80, {{32.0, -844.3}, {92.3, 20.3}}, label: '하루 타임라인'
+                                        StaticText, 0x10b286bc0, {{298.0, -839.3}, {52.0, 14.3}}, identifier: 'today-timeline-preview-date', label: '12월 26일'
+                                        Other, 0x10b286d00, {{121.8, -806.0}, {10.3, 10.3}}, identifier: 'today-timeline-marker-workout-record-BD7B88CA-7AB0-435C-BC65-F212C85E1C9A', label: '바벨 벤치프레스', value: 오전 12:00
+                                        StaticText, 0x10b286e40, {{117.3, -738.8}, {19.3, 13.3}}, identifier: 'today-timeline-dial-preview', label: '지금'
+                                        StaticText, 0x10b286f80, {{102.2, -723.5}, {49.7, 20.3}}, identifier: 'today-timeline-now', label: '05:00'
+                                        Other, 0x10b2870c0, {{200.3, -711.7}, {10.3, 10.3}}, identifier: 'today-timeline-marker-habit-C1E5962D-51AE-42E1-AD59-361F0CBBFA90', label: 'Morning Stretch', value: 오전 6:42
+                                        Other, 0x10b287200, {{181.7, -673.3}, {10.3, 10.3}}, identifier: 'today-timeline-marker-sleep-819907200.0', label: '수면 종료', value: 오전 8:46
+                                        StaticText, 0x10b287340, {{43.0, -614.0}, {63.3, 18.0}}, label: '오전 6:42'
+                                        StaticText, 0x10b287480, {{118.3, -614.0}, {116.0, 18.0}}, label: 'Morning Stretch'
+                                        StaticText, 0x10b2875c0, {{118.3, -594.0}, {31.3, 14.3}}, label: '완료됨'
+                                        StaticText, 0x10b287700, {{118.3, -577.7}, {31.3, 14.3}}, label: '라이프'
+                                        StaticText, 0x10b287840, {{43.0, -555.3}, {63.3, 18.0}}, label: '오전 8:46'
+                                        StaticText, 0x10b287980, {{118.3, -555.3}, {55.7, 18.0}}, label: '수면 종료'
+                                        StaticText, 0x10b287ac0, {{118.3, -535.3}, {57.0, 14.3}}, label: '7시간 46분'
+                                        Button, 0x10b287c00, {{32.0, -504.7}, {318.0, 44.0}}, identifier: 'today-timeline-open', label: '하루 타임라인 보기'
+                                          StaticText, 0x10b287d40, {{32.0, -504.7}, {318.0, 44.0}}, label: '하루 타임라인 보기'
+                                          Image, 0x10b287e80, {{343.0, -488.0}, {6.3, 10.7}}, identifier: 'chevron.forward', label: '앞으로'
+                                        Button, 0x10da50000, {{302.0, -447.7}, {48.0, 44.0}}, identifier: 'hero-share-timeline', label: '이미지 공유', value: 하루 타임라인
+                                        Other, 0x10da50140, {{16.0, -367.7}, {350.0, 631.3}}, identifier: 'dashboard-recovery-sleep-card'
+                                          Other, 0x10da50280, {{16.0, -367.7}, {350.0, 631.3}}
+                                          Button, 0x10da503c0, {{32.0, -351.7}, {318.0, 44.0}}, identifier: 'dashboard-recovery-sleep-details', label: '회복 & 수면'
+                                            StaticText, 0x10da50500, {{32.0, -351.7}, {318.0, 44.0}}, label: '회복 & 수면'
+                                            Image, 0x10da50640, {{34.0, -336.7}, {21.7, 14.7}}, identifier: 'bed.double.fill', label: '취침 시간'
+                                            Image, 0x10da50780, {{151.3, -333.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: '앞으로'
+                                          StaticText, 0x10da508c0, {{32.0, -297.7}, {56.0, 18.0}}, label: '지난 수면'
+                                          StaticText, 0x10da50a00, {{32.0, -275.7}, {134.0, 33.7}}, identifier: 'dashboard-recovery-last-sleep-value', label: '5시간 50분'
+                                          Image, 0x10da50b40, {{244.0, -266.7}, {44.0, 44.0}}, identifier: 'dashboard-recovery-sleep-debt', label: '선택됨', Selected
+                                          StaticText, 0x10da50c80, {{294.0, -266.0}, {56.0, 18.0}}, identifier: 'dashboard-recovery-sleep-debt', label: '수면 부채'
+                                          StaticText, 0x10da50dc0, {{32.0, -238.0}, {51.7, 14.3}}, identifier: 'dashboard-recovery-last-sleep-date', label: '12월 25일'
+                                          StaticText, 0x10da50f00, {{294.0, -244.0}, {25.7, 20.3}}, identifier: 'dashboard-recovery-sleep-debt', label: '0분'
+                                          Button, 0x10da51040, {{32.0, -208.7}, {258.0, 44.0}}, identifier: 'dashboard-recovery-night-link', label: '수면 기록'
+                                            StaticText, 0x10da51180, {{32.0, -208.7}, {258.0, 44.0}}, label: '수면 기록'
+                                            Image, 0x10da512c0, {{33.3, -195.7}, {18.7, 18.0}}, identifier: 'waveform.path', label: '파형'
+                                            Image, 0x10da51400, {{282.7, -192.7}, {6.7, 11.7}}, identifier: 'chevron.right', label: '앞으로'
+                                          Button, 0x10da51540, {{302.0, -208.7}, {48.0, 44.0}}, identifier: 'hero-share-recovery', label: '이미지 공유', value: 회복 & 수면
+                                          Other, 0x10da51680, {{32.0, -144.3}, {318.0, 147.7}}, identifier: 'night-sleep-vitals-card'
+                                            Image, 0x10da517c0, {{33.7, -142.7}, {17.0, 18.0}}, identifier: 'waveform.path.ecg', label: '심전도 파형 경로'
+                                            StaticText, 0x10da51900, {{33.7, -144.3}, {142.0, 20.3}}, label: '수면 중 활력 징후'
+                                            StaticText, 0x10da51a40, {{225.0, -139.3}, {125.0, 14.3}}, identifier: 'night-sleep-vitals-status', label: '측정한 3개 모두 평소 범위'
+                                            Button, 0x10da51b80, {{32.0, -111.3}, {60.3, 82.7}}, identifier: 'night-sleep-vital-heart-rate', label: '심박수', value: 54회/분, 평소, Selected
+                                              Other, 0x10da51cc0, {{32.0, -111.3}, {60.3, 44.0}}
+                                              Image, 0x10da51e00, {{56.3, -62.3}, {12.0, 11.3}}, identifier: 'heart.fill', label: '좋아요'
+                                              StaticText, 0x10da51f40, {{47.9, -46.0}, {28.7, 13.3}}, label: '심박수'
+                                            Button, 0x10da52080, {{96.3, -111.3}, {60.3, 83.0}}, identifier: 'night-sleep-vital-respiratory-rate', label: '호흡수', value: 미측정
+                                              StaticText, 0x10da521c0, {{112.3, -96.0}, {28.7, 13.3}}, label: '미측정'
+                                              Image, 0x10da52300, {{118.0, -62.3}, {17.0, 11.7}}, identifier: 'lungs.fill', label: '폐, 채워짐'
+                                              StaticText, 0x10da52440, {{116.9, -45.7}, {19.3, 13.3}}, label: '호흡'
+                                            Button, 0x10da52580, {{160.7, -111.3}, {60.7, 84.7}}, identifier: 'night-sleep-vital-wrist-temperature', label: '손목 온도', value: 미측정
+                                              StaticText, 0x10da526c0, {{176.7, -96.0}, {28.7, 13.3}}, label: '미측정'
+                                              Image, 0x10da52800, {{187.7, -62.3}, {8.3, 13.3}}, identifier: 'thermometer.medium', label: '중간 온도의 온도계'
+                                              StaticText, 0x10da52940, {{170.3, -44.0}, {41.3, 13.3}}, label: '손목 온도'
+                                            Button, 0x10da52a80, {{225.3, -111.3}, {60.3, 83.7}}, identifier: 'night-sleep-vital-oxygen-saturation', label: '혈중 산소', value: 97%, 평소
+                                              Other, 0x10da52bc0, {{225.3, -111.3}, {60.3, 44.0}}
+                                              Image, 0x10da52d00, {{251.0, -62.3}, {8.7, 12.3}}, identifier: 'drop.fill', label: '물방울'
+                                              StaticText, 0x10da52e40, {{234.7, -45.0}, {41.3, 13.3}}, label: '혈중 산소'
+                                            Button, 0x10da52f80, {{289.7, -111.3}, {60.3, 81.7}}, identifier: 'night-sleep-vital-sleep-duration', label: '수면 시간', value: 5시간 50분, 평소
+                                              Other, 0x10da530c0, {{289.7, -111.3}, {60.3, 44.0}}
+                                              Image, 0x10da53200, {{312.0, -62.3}, {15.3, 10.3}}, identifier: 'bed.double.fill', label: '취침 시간'
+                                              StaticText, 0x10da53340, {{310.1, -47.0}, {19.3, 13.3}}, label: '수면'
+                                            StaticText, 0x10da53480, {{32.0, -14.7}, {318.0, 18.0}}, identifier: 'night-sleep-vital-reading', label: '심박수, 54회/분, 평소 범위 49회/분–61회/분'
+                                              StaticText, 0x10da535c0, {{32.0, -14.7}, {39.0, 18.0}}, label: '심박수'
+                                              StaticText, 0x10da53700, {{75.0, -14.7}, {50.0, 18.0}}, label: '54회/분'
+                                              StaticText, 0x10da53840, {{217.0, -12.8}, {133.0, 14.3}}, label: '평소 범위 49회/분–61회/분'
+                                          Other, 0x10da53980, {{32.0, 23.7}, {318.0, 224.0}}, identifier: 'night-sleep-trend-card'
+                                            StaticText, 0x10da53ac0, {{34.0, 23.7}, {125.3, 20.3}}, label: '수면 시간 추세'
+                                            Image, 0x10da53c00, {{34.0, 25.7}, {18.7, 16.3}}, identifier: 'chart.xyaxis.line', label: '추세선이 있는 Xy 축'
+                                            StaticText, 0x10da53d40, {{300.3, 28.7}, {49.7, 14.3}}, label: '최근 28일'
+                                            Other, 0x10da53e80, {{32.0, 56.0}, {247.7, 52.0}}, identifier: 'night-sleep-trend-summary'
+                                              StaticText, 0x10b268000, {{32.0, 56.0}, {80.7, 52.0}}, identifier: 'night-sleep-trend-period-previous', label: '이전 23일 평균, 6시간 35분, 20일 기록'
+                                                StaticText, 0x10b268140, {{32.0, 56.0}, {74.0, 14.3}}, label: '이전 23일 평균'
+                                                StaticText, 0x10b268280, {{32.0, 72.3}, {80.7, 20.3}}, label: '6시간 35분'
+                                                StaticText, 0x10b2683c0, {{32.0, 94.7}, {45.7, 13.3}}, label: '20일 기록'
+                                              StaticText, 0x10b268500, {{199.0, 56.0}, {80.7, 52.0}}, identifier: 'night-sleep-trend-period-recent', label: '최근 5일 평균, 6시간 55분, 5일 기록'
+                                                StaticText, 0x10b268640, {{199.0, 56.0}, {66.3, 14.3}}, label: '최근 5일 평균'
+                                                StaticText, 0x10b268780, {{199.0, 72.3}, {80.7, 20.3}}, label: '6시간 55분'
+                                                StaticText, 0x10b2688c0, {{199.0, 94.7}, {38.7, 13.3}}, label: '5일 기록'
+                                            Other, 0x10b268a00, {{32.0, 120.0}, {318.0, 76.0}}, identifier: 'night-sleep-trend-chart', label: '일별 수면 시간 차트', value: 12월 25일 · 5시간 50분
+                                            StaticText, 0x10b268b40, {{32.0, 208.0}, {50.3, 13.3}}, label: '11월 28일'
+                                            StaticText, 0x10b268c80, {{299.7, 208.0}, {50.3, 13.3}}, label: '12월 25일'
+                                            StaticText, 0x10b268dc0, {{32.0, 233.3}, {124.0, 14.3}}, identifier: 'night-sleep-trend-reading', label: '12월 25일 · 5시간 50분'
+                                            StaticText, 0x10b268f00, {{252.0, 233.3}, {98.0, 14.3}}, identifier: 'night-sleep-trend-comparison', label: '하루 평균 20분 증가'
+                                        StaticText, 0x10b269040, {{32.0, 299.7}, {92.3, 20.3}}, label: '장기 스트레스'
+                                        StaticText, 0x10b269180, {{32.0, 328.0}, {204.3, 20.3}}, identifier: 'dashboard-stress-evidence-unavailable', label: '스트레스 근거 데이터가 없어요'
+                                        StaticText, 0x10b2692c0, {{32.0, 356.3}, {318.0, 20.3}}, identifier: 'dashboard-stress-source-hrv', label: 'HRV, 기록일'
+                                          StaticText, 0x10b269400, {{32.0, 356.3}, {33.7, 20.3}}, label: 'HRV'
+                                          StaticText, 0x10b269540, {{32.0, 356.3}, {318.0, 20.3}}, label: 'HRV, 기록일'
+                                        StaticText, 0x10b269680, {{32.0, 384.7}, {318.0, 20.3}}, identifier: 'dashboard-stress-source-sleep', label: '수면, 데이터가 더 필요해요'
+                                          StaticText, 0x10b2697c0, {{32.0, 384.7}, {29.7, 20.3}}, label: '수면'
+                                          StaticText, 0x10b269900, {{32.0, 384.7}, {318.0, 20.3}}, label: '수면, 데이터가 더 필요해요'
+                                        StaticText, 0x10b269a40, {{32.0, 413.0}, {318.0, 20.3}}, identifier: 'dashboard-stress-source-training', label: '트레이닝 부하, 기록일'
+                                          StaticText, 0x10b269b80, {{32.0, 413.0}, {92.7, 20.3}}, label: '트레이닝 부하'
+                                          StaticText, 0x10b269cc0, {{32.0, 413.0}, {318.0, 20.3}}, label: '트레이닝 부하, 기록일'
+                                        Other, 0x10b269e00, {{16.0, 470.3}, {350.0, 103.0}}, identifier: 'dashboard-smart-insights-section'
+                                          Image, 0x10b269f40, {{18.0, 470.7}, {10.0, 17.3}}, identifier: 'lightbulb.fill', label: '전구'
+                                          StaticText, 0x10b26a080, {{35.0, 470.3}, {52.0, 18.0}}, label: '인사이트'
+                                          Image, 0x10b26a1c0, {{39.0, 514.0}, {19.7, 20.3}}, identifier: 'dashboard-insight-night-rest', label: '청명한 밤'
+                                          StaticText, 0x10b26a300, {{69.0, 512.3}, {26.0, 18.0}}, identifier: 'dashboard-insight-night-rest', label: '회복'
+                                          Button, 0x10b26a440, {{305.0, 512.3}, {44.0, 44.0}}, identifier: 'dashboard-insight-night-rest', label: '닫기'
+                                          StaticText, 0x10b26a580, {{69.0, 532.3}, {169.3, 14.3}}, identifier: 'dashboard-insight-night-rest', label: '편안한 밤을 위해 긴장을 풀어주세요'
+                                        Other, 0x10b26a6c0, {{20.0, 593.3}, {297.0, 44.0}}, identifier: 'dashboard-quick-actions'
+                                          Button, 0x10b26a800, {{20.0, 593.3}, {102.7, 44.0}}, identifier: 'dashboard-quick-action-weight', label: '체중 기록'
+                                            StaticText, 0x10b26a940, {{20.0, 593.3}, {102.7, 44.0}}, label: '체중 기록'
+                                            Image, 0x10b26aa80, {{33.7, 607.7}, {15.3, 15.7}}, identifier: 'scalemass.fill', label: '질량을 재는 저울, 채워짐'
+                                          Button, 0x10b26abc0, {{130.7, 593.3}, {76.7, 44.0}}, identifier: 'dashboard-quick-action-sleep', label: '수면'
+                                            StaticText, 0x10b26ad00, {{130.7, 593.3}, {76.7, 44.0}}, label: '수면'
+                                            Image, 0x10b26ae40, {{144.7, 609.0}, {18.7, 12.7}}, identifier: 'bed.double.fill', label: '취침 시간'
+                                          Button, 0x10b26af80, {{215.3, 593.3}, {101.7, 44.0}}, identifier: 'dashboard-quick-action-pin-habits', label: '습관 고정'
+                                            StaticText, 0x10b26b0c0, {{215.3, 593.3}, {101.7, 44.0}}, label: '습관 고정'
+                                            Image, 0x10b26b200, {{230.3, 606.7}, {11.7, 17.3}}, identifier: 'pin.fill', label: '핀'
+                                        Other, 0x10b26b340, {{16.0, 657.3}, {350.0, 168.3}}, identifier: 'seasonal-mission-entry'
+                                          Other, 0x10b26b480, {{16.0, 657.3}, {350.0, 168.3}}
+                                          Button, 0x10b26b5c0, {{16.0, 657.3}, {350.0, 108.0}}, identifier: 'today-seasonal-missions', label: '배지 컬렉션, 배지 0개 · 기념일 0개'
+                                            Image, 0x10b26b700, {{44.0, 681.0}, {61.0, 61.0}}, label: 'SeasonalMission-new-year'
+                                            StaticText, 0x10b26b840, {{136.0, 690.2}, {77.7, 20.3}}, label: '배지 컬렉션'
+                                            Image, 0x10b26b980, {{343.3, 706.3}, {6.0, 10.3}}, identifier: 'chevron.right', label: '앞으로'
+                                            StaticText, 0x10b26bac0, {{136.0, 714.5}, {129.7, 18.0}}, label: '배지 0개 · 기념일 0개'
+                                          Button, 0x10b26bc00, {{16.0, 765.7}, {350.0, 60.0}}, identifier: 'seasonal-mission-active-entry', label: '예정, 새해'
+                                            StaticText, 0x10b26bd40, {{40.0, 788.5}, {21.0, 14.3}}, label: '예정'
+                                            StaticText, 0x10b26be80, {{77.0, 786.7}, {26.0, 18.0}}, label: '새해'
+                                            Image, 0x10b264000, {{343.3, 790.7}, {6.0, 10.3}}, identifier: 'chevron.right', label: '앞으로'
+                                        Image, 0x10b264140, {{23.0, 847.0}, {11.7, 17.3}}, identifier: 'pin.fill', label: '핀'
+                                        StaticText, 0x10b264280, {{41.7, 846.7}, {39.0, 18.0}}, label: '고정됨'
+                                        Button, 0x10b2643c0, {{336.0, 846.7}, {26.0, 18.0}}, identifier: 'dashboard-pinned-edit', label: '편집'
+                                        Other, 0x10b264500, {{16.0, 877.7}, {350.0, 234.7}}, identifier: 'dashboard-pinned-grid'
+                                          Button, 0x10b264640, {{16.0, 877.7}, {170.0, 234.7}}, identifier: 'dashboard-metric-hrv', label: 'HRV, 66, ms, 어제 대비, 1, 최근 기록 · 항목별 척도, 2026년 12월 26일 오전 12:00'
+                                            Other, 0x10b264780, {{16.0, 877.7}, {170.0, 234.7}}
+                                            StaticText, 0x10b2648c0, {{33.3, 906.3}, {55.7, 18.0}}, label: 'HRV'
+                                            Image, 0x10b264a00, {{33.3, 907.7}, {15.0, 16.0}}, identifier: 'waveform.path.ecg', label: '심전도 파형 경로'
+                                            StaticText, 0x10b264b40, {{32.0, 945.7}, {45.0, 40.7}}, identifier: 'dashboard-workout-value-hrv', label: '66'
+                                            StaticText, 0x10b264c80, {{81.0, 966.7}, {17.0, 14.3}}, label: 'ms'
+                                            StaticText, 0x10b264dc0, {{32.0, 996.3}, {41.3, 13.3}}, label: '어제 대비'
+                                            Image, 0x10b264f00, {{84.3, 999.3}, {7.0, 7.0}}, identifier: 'arrow.up.right', label: '오른쪽 위를 향한 대각선 화살표'
+                                            StaticText, 0x10b265040, {{94.3, 996.3}, {7.3, 13.3}}, label: '1'
+                                            Other, 0x10b265180, {{31.2, 1018.9}, {139.5, 35.5}}
+                                            StaticText, 0x10b2652c0, {{32.0, 1061.7}, {101.7, 13.3}}, label: '최근 기록 · 항목별 척도'
+                                            StaticText, 0x10b265400, {{32.0, 1083.0}, {19.3, 13.3}}, label: '2026년 12월 26일 오전 12:00'
+                                          Button, 0x10b265540, {{196.0, 877.7}, {170.0, 234.7}}, identifier: 'dashboard-metric-rhr', label: 'RHR, 54, bpm, 어제 대비, 2, 최근 기록 · 항목별 척도, 2026년 12월 26일 오전 12:00'
+                                            Other, 0x10b265680, {{196.0, 877.7}, {170.0, 234.7}}
+                                            StaticText, 0x10b2657c0, {{214.0, 906.7}, {56.3, 18.0}}, label: 'RHR'
+                                            Image, 0x10b265900, {{214.0, 909.0}, {15.0, 14.0}}, identifier: 'heart.fill', label: '좋아요'
+                                            StaticText, 0x10b265a40, {{212.0, 945.7}, {45.0, 40.7}}, identifier: 'dashboard-workout-value-rhr', label: '54'
+                                            StaticText, 0x10b265b80, {{261.0, 966.7}, {25.3, 14.3}}, label: 'bpm'
+                                            StaticText, 0x10b265cc0, {{212.0, 996.3}, {41.3, 13.3}}, label: '어제 대비'
+                                            Image, 0x10b265e00, {{264.3, 999.3}, {7.0, 7.0}}, identifier: 'arrow.down.right', label: '오른쪽 아래 대각선 화살표'
+                                            StaticText, 0x10b265f40, {{274.3, 996.3}, {7.3, 13.3}}, label: '2'
+                                            Other, 0x10b266080, {{211.2, 1018.9}, {139.5, 35.5}}
+                                            StaticText, 0x10b2661c0, {{212.0, 1061.7}, {101.7, 13.3}}, label: '최근 기록 · 항목별 척도'
+                                            StaticText, 0x10b266300, {{212.0, 1083.0}, {19.3, 13.3}}, label: '2026년 12월 26일 오전 12:00'
+                                        StaticText, 0x10b266440, {{296.0, 1132.3}, {70.0, 13.3}}, label: '1분 전 업데이트됨'
+                                        Other, 0x10b266580, {{16.0, 1166.3}, {350.0, 598.4}}, identifier: 'dashboard-section-activity'
+                                          StaticText, 0x10b2666c0, {{17.7, 1166.3}, {48.7, 18.0}}, label: '활동'
+                                          Image, 0x10b266800, {{17.7, 1167.0}, {13.0, 16.7}}, identifier: 'figure.run', label: '달리기'
+                                          Button, 0x10b266940, {{16.0, 1195.0}, {170.0, 171.3}}, identifier: 'dashboard-metric-steps', label: '걸음 수, 8,200, 걸음, 어제 대비, 535, 2026년 12월 26일 오전 6:42'
+                                            Other, 0x10b266a80, {{16.0, 1195.0}, {170.0, 171.3}}
+                                            StaticText, 0x10b266bc0, {{33.3, 1224.0}, {64.3, 18.0}}, label: '걸음 수'
+                                            Image, 0x10b266d00, {{33.3, 1224.0}, {11.3, 18.0}}, identifier: 'figure.walk', label: '걷기'
+                                            StaticText, 0x10b266e40, {{32.0, 1263.0}, {99.7, 40.7}}, identifier: 'dashboard-workout-value-steps', label: '8,200'
+                                            StaticText, 0x10b266f80, {{135.7, 1284.0}, {21.0, 14.3}}, label: '걸음'
+                                            StaticText, 0x10b2670c0, {{32.0, 1313.7}, {41.3, 13.3}}, label: '어제 대비'
+                                            Image, 0x10b267200, {{84.3, 1317.0}, {7.0, 7.0}}, identifier: 'arrow.down.right', label: '오른쪽 아래 대각선 화살표'
+                                            StaticText, 0x10b267340, {{94.3, 1313.7}, {22.0, 13.3}}, label: '535'
+                                            StaticText, 0x10b267480, {{32.0, 1337.0}, {19.3, 13.3}}, label: '2026년 12월 26일 오전 6:42'
+                                          Button, 0x10b2675c0, {{196.0, 1195.0}, {170.0, 171.3}}, identifier: 'dashboard-metric-exercise', label: '운동, 48, 분, 14일 평균 대비, 16, 2026년 12월 25일 오전 6:42'
+                                            Other, 0x10b267700, {{196.0, 1195.0}, {170.0, 171.3}}
+                                            StaticText, 0x10b267840, {{213.3, 1224.6}, {48.0, 18.0}}, label: '운동'
+                                            Image, 0x10b267980, {{213.3, 1224.7}, {12.7, 16.3}}, identifier: 'flame.fill', label: '불꽃'
+                                            StaticText, 0x10b267ac0, {{212.0, 1263.0}, {45.0, 40.7}}, identifier: 'dashboard-workout-value-exercise', label: '48'
+                                            StaticText, 0x10b267c00, {{261.0, 1284.0}, {10.7, 14.3}}, label: '분'
+                                            StaticText, 0x10b267d40, {{212.0, 1313.7}, {66.3, 13.3}}, label: '14일 평균 대비'
+                                            Image, 0x10b267e80, {{289.3, 1317.0}, {7.0, 7.0}}, identifier: 'arrow.down.right', label: '오른쪽 아래 대각선 화살표'
+                                            StaticText, 0x10a09c000, {{299.3, 1313.7}, {14.7, 13.3}}, label: '16'
+                                            StaticText, 0x10a09c140, {{212.0, 1337.0}, {19.3, 13.3}}, label: '2026년 12월 25일 오전 6:42'
+                                          Button, 0x10a09c280, {{16.0, 1376.3}, {350.0, 167.3}}, identifier: 'dashboard-metric-exercise', label: '걷기, 6,874, 걸음, 비교 기록 없음, 2026년 12월 5일 오전 6:42'
+                                            Other, 0x10a09c3c0, {{16.0, 1376.3}, {350.0, 167.3}}
+                                            StaticText, 0x10a09c500, {{33.3, 1405.3}, {47.3, 18.0}}, label: '걷기'
+                                            Image, 0x10a09c640, {{33.3, 1405.3}, {11.3, 18.0}}, identifier: 'figure.walk', label: '걷기'
+                                            StaticText, 0x10a09c780, {{32.0, 1444.3}, {99.7, 40.7}}, identifier: 'dashboard-workout-value-exercise-walking-steps', label: '6,874'
+                                            StaticText, 0x10a09c8c0, {{135.7, 1465.3}, {21.0, 14.3}}, label: '걸음'
+                                            StaticText, 0x10a09ca00, {{32.0, 1493.0}, {63.7, 13.3}}, label: '비교 기록 없음'
+                                            StaticText, 0x10a09cb40, {{32.0, 1514.3}, {34.3, 13.3}}, label: '2026년 12월 5일 오전 6:42'
+                                          StaticText, 0x10a09cc80, {{16.0, 1553.7}, {55.3, 14.3}}, label: '종목별 운동'
+                                          Button, 0x10a09cdc0, {{16.0, 1578.0}, {350.0, 60.7}}, identifier: 'dashboard-workout-exercise-tempo run', label: 'Tempo Run, 2026년 12월 25일 오전 6:42, 48, 분'
+                                            Other, 0x10a09cf00, {{16.0, 1578.0}, {350.0, 60.7}}
+                                            Image, 0x10a09d040, {{31.3, 1593.0}, {10.3, 13.3}}, identifier: 'figure.run', label: '달리기'
+                                            StaticText, 0x10a09d180, {{48.0, 1592.7}, {64.7, 14.3}}, identifier: 'dashboard-workout-title-exercise-tempo run', label: 'Tempo Run'
+                                            StaticText, 0x10a09d2c0, {{311.3, 1596.3}, {26.0, 24.0}}, identifier: 'dashboard-workout-value-exercise-tempo run', label: '48'
+                                            StaticText, 0x10a09d400, {{30.0, 1611.3}, {19.3, 13.3}}, identifier: 'dashboard-workout-date-exercise-tempo run', label: '2026년 12월 25일 오전 6:42'
+                                            StaticText, 0x10a09d540, {{341.3, 1604.0}, {10.7, 14.3}}, label: '분'
+                                          Button, 0x10a09d680, {{16.0, 1648.7}, {350.0, 62.0}}, identifier: 'dashboard-workout-exercise-upper strength', label: 'Upper Strength, 2026년 12월 24일 오전 6:42, 78, 분'
+                                            Other, 0x10a09d7c0, {{16.0, 1648.7}, {350.0, 62.0}}
+                                            Image, 0x10a09d900, {{31.3, 1663.7}, {14.3, 14.7}}, identifier: 'figure.strengthtraining.traditional', label: '전통 근력 운동을 하는 사람'
+                                            StaticText, 0x10a09da40, {{52.0, 1664.0}, {89.7, 14.3}}, identifier: 'dashboard-workout-title-exercise-upper strength', label: 'Upper Strength'
+                                            StaticText, 0x10a09db80, {{311.3, 1667.7}, {26.0, 24.0}}, identifier: 'dashboard-workout-value-exercise-upper strength', label: '78'
+                                            StaticText, 0x10a09dcc0, {{341.3, 1675.3}, {10.7, 14.3}}, label: '분'
+                                            StaticText, 0x10a09de00, {{30.0, 1683.3}, {29.0, 13.3}}, identifier: 'dashboard-workout-date-exercise-upper strength', label: '2026년 12월 24일 오전 6:42'
+                                          Button, 0x10a09df40, {{16.0, 1720.7}, {350.0, 44.0}}, identifier: 'dashboard-workout-more', label: '운동 더 보기', value: 접힘
+                                            StaticText, 0x10a09e080, {{143.7, 1733.7}, {72.7, 18.0}}, label: '운동 더 보기'
+                                            Image, 0x10a09e1c0, {{223.3, 1739.0}, {13.0, 7.7}}, identifier: 'chevron.down', label: '아래로 이동'
+                                        Other, 0x10a09e300, {{16.0, 1784.7}, {350.0, 481.0}}, identifier: 'dashboard-section-body'
+                                          StaticText, 0x10a09e440, {{18.0, 1784.7}, {55.3, 18.0}}, label: '신체'
+                                          Image, 0x10a09e580, {{18.0, 1787.0}, {19.3, 13.0}}, identifier: 'bed.double.fill', label: '취침 시간'
+                                          Button, 0x10a09e6c0, {{16.0, 1812.7}, {170.0, 275.7}}, identifier: 'dashboard-metric-sleep', label: '수면, 7시간 10분, 어제 대비, 16, 최근 기록 · 항목별 척도, 2026년 12월 26일 오전 12:00'
+                                            Other, 0x10a09e800, {{16.0, 1812.7}, {170.0, 275.7}}
+                                            StaticText, 0x10a09e940, {{33.3, 1842.0}, {50.3, 18.1}}, label: '수면'
+                                            Image, 0x10a09ea80, {{33.3, 1842.0}, {15.3, 17.7}}, identifier: 'moon.zzz.fill', label: '다시 알림'
+                                            StaticText, 0x10a09ebc0, {{32.0, 1880.7}, {88.3, 81.7}}, identifier: 'dashboard-workout-value-sleep', label: '7시간 10분'
+                                            StaticText, 0x10a09ed00, {{32.0, 1972.3}, {41.3, 13.3}}, label: '어제 대비'
+                                            Image, 0x10a09ee40, {{84.3, 1975.7}, {7.0, 7.0}}, identifier: 'arrow.up.right', label: '오른쪽 위를 향한 대각선 화살표'
+                                            StaticText, 0x10a09ef80, {{94.3, 1972.3}, {14.7, 13.3}}, label: '16'
+                                            Other, 0x10a09f0c0, {{31.2, 1994.9}, {139.5, 35.5}}
+                                            StaticText, 0x10a09f200, {{32.0, 2037.7}, {101.7, 13.3}}, label: '최근 기록 · 항목별 척도'
+                                            StaticText, 0x10a09f340, {{32.0, 2059.0}, {19.3, 13.3}}, label: '2026년 12월 26일 오전 12:00'
+                                          Button, 0x10a09f480, {{196.0, 1812.7}, {170.0, 275.7}}, identifier: 'dashboard-metric-weight', label: '체중, 78.3, kg, 비교 기록 없음, 2026년 12월 26일 오전 6:42'
+                                            Other, 0x10a09f5c0, {{196.0, 1812.7}, {170.0, 275.7}}
+                                            Image, 0x10a09f700, {{213.7, 1842.7}, {15.7, 16.3}}, identifier: 'scalemass.fill', label: '질량을 재는 저울, 채워짐'
+                                            StaticText, 0x10a09f840, {{213.7, 1841.8}, {51.3, 18.0}}, label: '체중'
+                                            StaticText, 0x10a09f980, {{212.0, 1880.7}, {77.0, 40.7}}, identifier: 'dashboard-workout-value-weight', label: '78.3'
+                                            StaticText, 0x10a09fac0, {{293.0, 1901.7}, {13.7, 14.3}}, label: 'kg'
+                                            StaticText, 0x10a09fc00, {{212.0, 1929.3}, {63.7, 13.3}}, label: '비교 기록 없음'
+                                            StaticText, 0x10a09fd40, {{212.0, 1950.7}, {19.3, 13.3}}, label: '2026년 12월 26일 오전 6:42'
+                                          Button, 0x10a09fe80, {{16.0, 2098.3}, {350.0, 167.3}}, identifier: 'dashboard-metric-bmi', label: 'BMI, 24.7, 비교 기록 없음, 2026년 12월 26일 오전 6:42'
+                                            Other, 0x10b270000, {{16.0, 2098.3}, {350.0, 167.3}}
+                                            StaticText, 0x10b270140, {{34.0, 2127.5}, {45.0, 18.0}}, label: 'BMI'
+                                            Image, 0x10b270280, {{34.0, 2128.0}, {7.3, 17.0}}, identifier: 'figure.stand', label: '똑바로 서 있는 사람'
+                                            StaticText, 0x10b2703c0, {{32.0, 2166.3}, {77.0, 40.7}}, identifier: 'dashboard-workout-value-bmi', label: '24.7'
+                                            StaticText, 0x10b270500, {{32.0, 2215.0}, {63.7, 13.3}}, label: '비교 기록 없음'
+                                            StaticText, 0x10b270640, {{32.0, 2236.3}, {19.3, 13.3}}, label: '2026년 12월 26일 오전 6:42'
+                                        Button, 0x10b270780, {{16.0, 2285.7}, {350.0, 58.3}}, identifier: 'dashboard-health-qa-card', label: '건강 Q&A, 수면, 회복, 최근 운동에 대해 물어보세요.'
+                                          Other, 0x10b2708c0, {{16.0, 2285.7}, {350.0, 58.3}}
+                                          Image, 0x10b270a00, {{30.7, 2299.3}, {27.7, 23.0}}, identifier: 'message.badge.waveform.fill', label: '파형 배지가 있는 메시지 말풍선, 채워짐'
+                                          StaticText, 0x10b270b40, {{64.0, 2297.7}, {62.7, 18.0}}, label: '건강 Q&A'
+                                          Image, 0x10b270c80, {{344.0, 2300.7}, {8.7, 12.3}}, identifier: 'chevron.up.chevron.down', label: 'V자형 위/아래'
+                                          StaticText, 0x10b270dc0, {{64.0, 2317.7}, {193.7, 14.3}}, label: '수면, 회복, 최근 운동에 대해 물어보세요.'
+                                      Other, 0x10b270f00, {{433.0, 82.0}, {30.0, 537.0}}, label: '수직 스크롤 막대, 8페이지', value: 56%
+                                        Other, 0x10b271040, {{460.0, 340.3}, {3.0, 78.0}}
+                                      Other, 0x10b271180, {{433.0, 82.0}, {30.0, 537.0}}, label: '수직 스크롤 막대, 8페이지', value: 56%
+                                        Other, 0x10b2712c0, {{460.0, 340.3}, {3.0, 78.0}}
+                                    Button, 0x10b271400, {{161.0, 140.0}, {60.0, 24.0}}, identifier: 'wave-refresh-test-trigger', label: 'Trigger Refresh', value: 0
+                                    Other, 0x10b271540, {{191.0, 334.0}, {0.0, 0.0}}
+                          Other, 0x10b271680, {{191.0, 322.0}, {0.0, 0.0}}
+                Other, 0x10b2717c0, {{0.0, 0.0}, {466.0, 678.0}}
+                  Toolbar, 0x10b271900, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: '도구 막대'
+                    Other, 0x10b271a40, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x10b271b80, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x10b271cc0, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x10b271e00, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x10b271f40, {{394.0, 174.0}, {48.0, 48.0}}
+                              Other, 0x10b272080, {{394.0, 174.0}, {48.0, 48.0}}
+                                Other, 0x10b2721c0, {{395.0, 180.0}, {46.0, 36.0}}
+                                  Other, 0x10b272300, {{395.0, 180.0}, {46.0, 36.0}}
+                                    Other, 0x10b272440, {{395.0, 180.0}, {46.0, 36.0}}
+                                      Other, 0x10b272580, {{395.0, 180.0}, {46.0, 36.0}}
+                                        Button, 0x10b2726c0, {{395.0, 180.0}, {46.0, 36.0}}, identifier: 'dashboard-date-picker', label: '날짜 선택', value: 오늘
+                        Other, 0x10b272800, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x10b272940, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x10b272a80, {{394.0, 442.0}, {48.0, 212.0}}
+                              Other, 0x10b272bc0, {{394.0, 442.0}, {48.0, 212.0}}
+                                Other, 0x10b272d00, {{394.0, 442.0}, {48.0, 212.0}}
+                                  Other, 0x10b272e40, {{394.0, 442.0}, {48.0, 212.0}}
+                                    Other, 0x10b272f80, {{394.0, 442.0}, {48.0, 212.0}}
+                                      Other, 0x10b2730c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x10b273200, {{394.0, 442.0}, {44.0, 58.0}}
+                                        Other, 0x10b273340, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Button, 0x10b273480, {{396.0, 444.0}, {44.0, 58.0}}, identifier: 'tab-today', label: 'Today', Selected
+                                            Image, 0x10b2735c0, {{405.3, 456.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: '채워진 텍스트 클립보드에 있는 하트'
+                                          Button, 0x10b273700, {{396.0, 494.0}, {44.0, 58.0}}, identifier: 'tab-activity', label: 'Activity'
+                                            Image, 0x10b273840, {{406.3, 507.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: '불꽃'
+                                          Button, 0x10b273980, {{396.0, 544.0}, {44.0, 58.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                                            Image, 0x10b273ac0, {{403.7, 560.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: '나뭇잎'
+                                          Button, 0x10b273c00, {{396.0, 594.0}, {44.0, 58.0}}, identifier: 'tab-life', label: 'Life'
+                                            Image, 0x10b273d40, {{402.0, 609.3}, {32.0, 27.3}}, identifier: 'checklist', label: '체크 표시가 있는 체크리스트'
+                                        Other, 0x10b273e80, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x10a094000, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Other, 0x10a094140, {{394.0, 442.0}, {48.0, 212.0}}
+                                            Other, 0x10a094280, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x10a0943c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                                Other, 0x10a094500, {{394.0, 442.0}, {48.0, 212.0}}
+                                                  Other, 0x10a094640, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x10a094780, {{394.0, 442.0}, {48.0, 212.0}}
+                                                Other, 0x10a0948c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x10a094a00, {{396.0, 444.0}, {44.0, 58.0}}
+                                          Other, 0x10a094b40, {{396.0, 444.0}, {44.0, 58.0}}
+                                            Other, 0x10a094c80, {{396.0, 444.0}, {44.0, 58.0}}
+                                            Other, 0x10a094dc0, {{396.0, 444.0}, {44.0, 58.0}}
+                                              Other, 0x10a094f00, {{396.0, 444.0}, {44.0, 58.0}}
+                                                Other, 0x10a095040, {{396.0, 444.0}, {44.0, 58.0}}
+                                                  Other, 0x10a095180, {{396.0, 444.0}, {44.0, 58.0}}
+                                                Other, 0x10a0952c0, {{396.0, 444.0}, {44.0, 58.0}}
+                                              Other, 0x10a095400, {{396.0, 444.0}, {44.0, 58.0}}
+              Other, 0x10a095540, {{191.0, 322.0}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x109c17700, pid: 98783, label: '듄'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10a095680, pid: 98783, label: '듄'
+  }

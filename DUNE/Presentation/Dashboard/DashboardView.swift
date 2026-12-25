@@ -11,6 +11,7 @@ struct DashboardView: View {
     @State private var historyRevision = 0
     @State private var quickRecordReceipt: LifeQuickRecordReceipt?
     @State private var timelineRevision = 0
+    @State private var hasShortViewport = false
     private var watchSession: WatchSessionManager { .shared }
     @State private var showsDatePicker = false
     @State private var isShowingPinnedEditor = false
@@ -154,6 +155,9 @@ struct DashboardView: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("dashboard-root-scroll")
+        .onScrollGeometryChange(for: Bool.self, of: { $0.containerSize.height <= 700 }) { _, isShort in
+            hasShortViewport = isShort
+        }
         .scrollPosition($scrollPosition)
         .waveRefreshable {
             await refreshDisplayedDay()
@@ -215,6 +219,8 @@ struct DashboardView: View {
             switch destination {
             case .detail:
                 NightSleepDetailView(mirroredSleep: mirror)
+            case .recorded(let day):
+                NightSleepDetailView(mirroredSleep: mirror, recordedDay: day)
             case .plan:
                 NightlyBedtimePlanView(
                     recentSleep: NightSleepFlowFixture.recentSleep ?? mirror ?? viewModel.recentSleepForPlan,
@@ -367,7 +373,7 @@ struct DashboardView: View {
             return false
         }
         #endif
-        return !viewModel.sortedMetrics.isEmpty
+        return !viewModel.sortedMetrics.isEmpty || recoveryNight != nil
     }
 
     private var showsEnergyOnEmptyDashboardForUITest: Bool {
@@ -472,7 +478,7 @@ struct DashboardView: View {
         guard let night = viewModel.recoveryNight,
               canLoadHealthKitData || viewModel.isMirroredReadOnlyMode || NightSleepFlowFixture.scenario != nil,
               night.calendar.timeZone == calendar.timeZone,
-              calendar.isDate(night.day, inSameDayAs: NightSleepFlowFixture.now ?? todayBriefDate) else { return nil }
+              night.day <= calendar.startOfDay(for: NightSleepFlowFixture.now ?? todayBriefDate) else { return nil }
         return night
     }
 
@@ -569,6 +575,7 @@ struct DashboardView: View {
             sleepMetric: viewModel.sortedMetrics.first(where: { $0.category == .sleep }),
             day: todayBriefDate,
             night: recoveryNight,
+            hasShortViewport: hasShortViewport,
             onDismissInsight: { id in
                 withAnimation(DS.Animation.standard) {
                     viewModel.dismissInsightCard(id: id)
