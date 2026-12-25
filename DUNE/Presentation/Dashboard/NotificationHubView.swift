@@ -906,6 +906,13 @@ private struct NotificationMessageDetailView: View {
     private var palette: ScoreHeroPalette { ScoreHeroPalette(theme: theme, colorScheme: colorScheme) }
     @ScaledMetric(relativeTo: .largeTitle) private var featuredSize: CGFloat = 54
 
+    private var changeAccent: Color {
+        guard theme == .redBreath, let edition = ArtistThemeEdition.forTheme(theme) else {
+            return palette.heroAccent
+        }
+        return edition.accent(for: .dark)
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.lg) {
@@ -985,7 +992,13 @@ private struct NotificationMessageDetailView: View {
                                 .resizable()
                                 .scaledToFill()
                                 .mask(LinearGradient(colors: [.clear, .black], startPoint: .leading, endPoint: .trailing))
-                                .opacity(0.48)
+                                .opacity(colorScheme == .dark ? 0.48 : 0.32)
+                                .overlay {
+                                    LinearGradient(
+                                        colors: [palette.surface.opacity(0.85), .clear, palette.surface.opacity(0.8)],
+                                        startPoint: .top, endPoint: .bottom
+                                    )
+                                }
                                 .accessibilityHidden(true)
                         }
                     }
@@ -1039,10 +1052,10 @@ private struct NotificationMessageDetailView: View {
             .foregroundStyle(prominent ? palette.muted : Color.secondary)
         Text(change)
             .font(.headline.monospacedDigit())
-            .foregroundStyle(prominent ? palette.heroAccent : theme.accentColor)
+            .foregroundStyle(prominent ? changeAccent : theme.accentColor)
             .padding(.horizontal, DS.Spacing.sm)
             .padding(.vertical, DS.Spacing.xs)
-            .background(palette.heroAccent.opacity(0.14), in: Capsule())
+            .background(changeAccent.opacity(0.14), in: Capsule())
             .accessibilityIdentifier("notification-measurement-change-\(index)")
     }
 }

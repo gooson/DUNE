@@ -438,6 +438,7 @@ struct HealthKitWorkoutDetailView: View {
                     )
                 }
             }
+            .accessibilityElement(children: .contain)
             .accessibilityIdentifier("workout-statistics")
 
             if isWalkingWorkout {

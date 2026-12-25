@@ -247,10 +247,12 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
         let statistics = element("workout-statistics")
         XCTAssertTrue(statistics.waitForExistence(timeout: 10))
         XCTAssertTrue(app.revealFullyVisible("workout-statistics", in: scroll))
-        let average = statistics.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "130")).firstMatch
+        let average = statistics.descendants(matching: .any).matching(NSPredicate(
+            format: "label CONTAINS %@ AND label CONTAINS %@ AND label CONTAINS %@",
+            "Avg Heart Rate", "130", "bpm"
+        )).firstMatch
         XCTAssertTrue(average.waitForExistence(timeout: 5))
         XCTAssertTrue(scroll.frame.contains(average.frame))
-        XCTAssertTrue(statistics.staticTexts["Avg Heart Rate"].exists || average.label.contains("Avg Heart Rate"))
         capture("W28-workout-statistics")
     }
 
