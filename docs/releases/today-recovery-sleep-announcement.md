@@ -19,6 +19,8 @@ Apple 건강에서 수면과 각 지표의 읽기 권한을 허용하세요. 평
 
 [기기별 실제 화면과 출처](../design/phone-design-map/actual/today-recovery-sleep-2026-12-26/index.html)
 
+[오늘 기록이 없을 때의 실제 화면](../design/phone-design-map/actual/latest-recorded-sleep-2026-12-26/index.html)
+
 | 화면 | 캡션 | 대체 텍스트 |
 |---|---|---|
 | [활력 징후](../design/phone-design-map/actual/today-recovery-sleep-2026-12-26/iphone-vitals-duration-ko-dark.png) | 지표를 눌러 지난밤 기록을 확인하세요. | 수면 시간과 평소 범위가 표시된 회복 & 수면 카드 |
