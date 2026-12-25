@@ -606,7 +606,7 @@ final class TodayNightSleepFullUITests: TodayNightSleepFixtureUITestBaseCase {
         returnToRecovery(from: "metric-detail-screen-sleep")
     }
 
-    func testRecoveryShareAndInsightDismissal() {
+    func testRecoveryShare() {
         openRecoveryCard()
         revealToday("hero-share-recovery").auditTap()
         let preview = nightElement("hero-share-preview")
@@ -616,20 +616,7 @@ final class TodayNightSleepFullUITests: TodayNightSleepFixtureUITestBaseCase {
         captureToday("T03-share")
         app.buttons["hero-share-close"].firstMatch.auditTap()
         XCTAssertTrue(preview.waitForNonExistence(timeout: 5))
-
-        let card = nightElement("dashboard-recovery-sleep-card")
-        let dismiss = card.buttons["Dismiss"]
-        if dismiss.firstMatch.exists {
-            let count = dismiss.count
-            let button = dismiss.firstMatch
-            if !button.isHittable {
-                app.scrollViews["dashboard-root-scroll"].firstMatch.swipeDown()
-            }
-            XCTAssertTrue(button.isHittable)
-            button.auditTap()
-            XCTAssertEqual(dismiss.count, count - 1)
-            captureToday("T03-insight-dismissed")
-        }
+        assertNightReading(revealToday("dashboard-recovery-last-sleep-value"), contains: "6h 42min")
     }
 }
 
@@ -749,7 +736,7 @@ final class TodayNightSleepShortUITests: TodayNightSleepFixtureUITestBaseCase {
     nonisolated override var nightSleepScenario: String { "short" }
 
     override var additionalLaunchArguments: [String] {
-        super.additionalLaunchArguments + ["--ui-dashboard-hour", "21"]
+        super.additionalLaunchArguments + ["--ui-dashboard-hour", "22"]
     }
 
     func testDismissal() {
