@@ -224,10 +224,11 @@ struct InBodyReportParser: Sendable {
 
     // Printed side markers fix the orientation of each diagram. Assign cells
     // independently using their positions; missing cells must not shift the map.
-    func applyDiagramGrades(boxes: [Box], to result: inout InBodyMeasurement) {
+    func applyDiagramGrades(boxes: [Box], enhanced: [Box] = [], to result: inout InBodyMeasurement) {
         guard let panels = Self.diagramPanels(boxes) else { return }
+        let readings = boxes + enhanced
         for (panel, muscle) in [(panels.muscle, true), (panels.fat, false)] {
-            let cells = boxes.filter { panel.contains(CGPoint(x: $0.bounds.midX, y: $0.bounds.midY)) }
+            let cells = readings.filter { panel.contains(CGPoint(x: $0.bounds.midX, y: $0.bounds.midY)) }
             let sides = cells.compactMap { box -> (Box, Bool)? in
                 let label = Self.normalize(box.text).trimmingCharacters(in: .whitespacesAndNewlines)
                 if label.wholeMatch(of: /왼(쪽)?|left|左/) != nil { return (box, true) }
@@ -242,8 +243,11 @@ struct InBodyReportParser: Sendable {
             let centerX = (left.0.bounds.midX + right.0.bounds.midX) / 2
             let centerY = (left.0.bounds.midY + right.0.bounds.midY) / 2
             let span = right.0.bounds.midX - left.0.bounds.midX
-            var candidates: [InBodyRegion: Set<InBodyGrade>] = [:]
-            for cell in cells where cell.confidence >= 0.6 {
+            var original: [InBodyRegion: Set<InBodyGrade>] = [:]
+            var magnified: [InBodyRegion: Set<InBodyGrade>] = [:]
+            var confident: Set<InBodyRegion> = []
+            for (index, cell) in readings.enumerated() where cell.confidence >= 0.3 {
+                guard panel.contains(CGPoint(x: cell.bounds.midX, y: cell.bounds.midY)) else { continue }
                 let label = Self.normalize(cell.text).trimmingCharacters(in: .whitespacesAndNewlines)
                 guard let grade = Self.diagramGrade(label) else { continue }
                 let dx = cell.bounds.midX - centerX
@@ -257,9 +261,19 @@ struct InBodyReportParser: Sendable {
                     let leftSide = dx < 0 ? left.1 : right.1
                     region = dy > 0 ? (leftSide ? .leftArm : .rightArm) : (leftSide ? .leftLeg : .rightLeg)
                 }
-                candidates[region, default: []].insert(grade)
+                if index < boxes.count {
+                    original[region, default: []].insert(grade)
+                } else {
+                    magnified[region, default: []].insert(grade)
+                }
+                if cell.confidence >= 0.6 { confident.insert(region) }
             }
-            for (region, grades) in candidates where grades.count == 1 {
+            for region in InBodyRegion.allCases {
+                let first = original[region] ?? []
+                let second = magnified[region] ?? []
+                let grades = first.union(second)
+                // Faint labels must agree across both reads of the same body region.
+                guard grades.count == 1, confident.contains(region) || first == second else { continue }
                 if muscle { result.muscleGrades[region] = grades.first }
                 else { result.fatGrades[region] = grades.first }
             }
@@ -279,9 +293,14 @@ struct InBodyReportParser: Sendable {
         let prefersKorean: Bool
     }
 
+    // Vision can omit the "t" in the English heading on InBody270 reports.
+    private static func hasObesityHeading(_ line: String) -> Bool {
+        line.contains(/비만\s*평가|obesit?y evaluation|肥満評価|肥胖评估|肥胖評估/)
+    }
+
     func obesityAssessment(boxes: [Box]) -> ObesityAssessment? {
         guard let heading = boxes.first(where: {
-            Self.normalize($0.text).contains(/비만\s*평가|obesity evaluation|肥満評価|肥胖评估|肥胖評估/)
+            Self.hasObesityHeading(Self.normalize($0.text))
         }) else { return nil }
         let options = boxes.filter {
             $0.bounds.minX >= heading.bounds.minX - 0.025 &&
@@ -317,7 +336,9 @@ struct InBodyReportParser: Sendable {
 
     func hasAssessmentSections(text: String) -> Bool {
         text.prefix(64_000).split(whereSeparator: \.isNewline).contains {
-            Self.normalize(String($0)).contains(/부위별\s*(근육|체?지방)|segmental (lean|muscle|fat)|비만\s*평가|obesity evaluation|部位別(筋肉|脂肪)|节段(肌肉|脂肪)/)
+            let line = Self.normalize(String($0))
+            return Self.hasObesityHeading(line) ||
+                line.contains(/부위별\s*(근육|체?지방)|segmental (lean|muscle|fat)|部位別(筋肉|脂肪)|节段(肌肉|脂肪)/)
         }
     }
 

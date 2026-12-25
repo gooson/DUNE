@@ -129,7 +129,7 @@ struct InBodyReportRecognizer: Sendable {
            let bounds = parser.diagramBounds(boxes: boxes),
            let region = magnifiedRegion(image, bounds: bounds),
            let enhanced = try? readBoxes(region.image, in: region.bounds) {
-            parser.applyDiagramGrades(boxes: boxes + enhanced, to: &records[0])
+            parser.applyDiagramGrades(boxes: boxes, enhanced: enhanced, to: &records[0])
         }
         if let current = records.first, !current.isHistorical,
            let assessment = parser.obesityAssessment(boxes: boxes),
