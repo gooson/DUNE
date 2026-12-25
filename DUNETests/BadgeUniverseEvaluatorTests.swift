@@ -11,8 +11,8 @@ struct BadgeUniverseEvaluatorTests {
     }
 
     @Test func completeCatalogAndArtMappings() {
-        #expect(definitions.count == 7_182)
-        #expect(Set(definitions.map(\.series)).count == 1_374)
+        #expect(definitions.count == 7_188)
+        #expect(Set(definitions.map(\.series)).count == 1_376)
         #expect(Set(definitions.map(\.id)).count == definitions.count)
         #expect(definitions.filter(\.isAnnual).count == 46)
         #expect(definitions.filter(\.isLegacyDefinition).count == 16)
