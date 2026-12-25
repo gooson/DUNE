@@ -143,6 +143,8 @@ final class ActivityRingUITests: ActivityExerciseSeededUITestBaseCase {
         addScreenshotAttachment(named: "activity-rings-badge-\(id.replacingOccurrences(of: ".", with: "-"))")
         guard let earnedOn else {
             XCTAssertFalse(element("activity-rings-award-date").exists)
+            tap("activity-rings-calendar")
+            assertDay("12월 25일", status: "세 링 달성")
             return
         }
         tap("activity-rings-award-date")

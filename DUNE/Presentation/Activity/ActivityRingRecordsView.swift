@@ -167,7 +167,7 @@ struct ActivityRingRecordsView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     init(date: Date) {
-        _selected = State(initialValue: date)
+        _selected = State(initialValue: Calendar.current.startOfDay(for: date))
     }
 
     var body: some View {
@@ -243,12 +243,23 @@ struct ActivityRingRecordsView: View {
                     }
                 }
                 HStack(spacing: 10) {
-                    Label("All closed", systemImage: "checkmark.circle.fill")
-                    Label("Partial records", systemImage: "circle.dashed")
-                    Label("No records", systemImage: "minus.circle")
+                    legend("All closed", day: history.completedExample, fallback: "checkmark.circle.fill")
+                    legend("Partial records", day: history.partialExample, fallback: "circle.dashed")
+                    legend("No records", day: nil, fallback: nil)
                 }
                 .font(.caption2).foregroundStyle(.secondary)
             }
+        }
+    }
+
+    private func legend(_ text: LocalizedStringKey, day: ActivityRingDay?, fallback: String?) -> some View {
+        HStack(spacing: 4) {
+            if day == nil, let fallback {
+                Image(systemName: fallback)
+            } else {
+                ActivityRingDial(day: day).frame(width: 18)
+            }
+            Text(text)
         }
     }
 
@@ -256,7 +267,7 @@ struct ActivityRingRecordsView: View {
         let cal = history.calendar
         let next = cal.date(byAdding: .month, value: offset, to: selected) ?? selected
         let start = cal.dateInterval(of: .month, for: next)?.start ?? next
-        let first = history.days.keys.min() ?? history.today
+        let first = history.firstDay
         return Button {
             selected = min(history.today, max(first, next))
         } label: {

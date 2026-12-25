@@ -23,6 +23,7 @@ final class BadgeUniverseModel {
     private(set) var ringHistory: ActivityRingHistory?
     private(set) var ringFailed = false
     @ObservationIgnored private var ringTask: Task<Void, Never>?
+    @ObservationIgnored private var ringQueryDay: Date?
     @ObservationIgnored private let store: BadgeUniverseStore
     @ObservationIgnored private var refreshTask: Task<Void, Never>?
     @ObservationIgnored private var pending = false
@@ -106,10 +107,19 @@ final class BadgeUniverseModel {
     }
 
     func refreshRings(canRead: Bool, requestAccess: Bool = false) async {
-        if let running = ringTask {
+        #if DEBUG
+        let fixture = ActivityRingFixture.history(calendar: .current)
+        #else
+        let fixture: ActivityRingHistory? = nil
+        #endif
+        guard canRead || requestAccess || fixture != nil else { return }
+        let today = Calendar.current.startOfDay(for: Date())
+        while let running = ringTask {
+            let needsNewQuery = requestAccess || ringQueryDay != today
             await running.value
-            if !requestAccess { return }
+            if !needsNewQuery { return }
         }
+        ringQueryDay = today
         let task = Task { @MainActor in
             defer { ringTask = nil }
             ringFailed = false
@@ -117,17 +127,11 @@ final class BadgeUniverseModel {
                 let now = Date()
                 let calendar = Calendar.current
                 let history: ActivityRingHistory
-                #if DEBUG
-                if let fixture = ActivityRingFixture.history(calendar: calendar) {
+                if let fixture {
                     history = fixture
                 } else {
-                    guard canRead || requestAccess else { return }
                     history = try await readRings(now: now, calendar: calendar, requestAccess: requestAccess)
                 }
-                #else
-                guard canRead || requestAccess else { return }
-                history = try await readRings(now: now, calendar: calendar, requestAccess: requestAccess)
-                #endif
                 let result = try await store.update(
                     definitions: definitions, evidence: [], now: now, calendar: calendar,
                     ringHistory: history, ringsOnly: true

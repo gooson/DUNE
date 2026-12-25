@@ -43,6 +43,8 @@ struct ActivityRingBadgesView: View {
                                     Spacer()
                                     if let award = model.award(for: featured) {
                                         Text(award.earnedAt, format: .dateTime.month().day())
+                                    } else {
+                                        progress(for: featured)
                                     }
                                     Image(systemName: "chevron.right")
                                 }
@@ -95,11 +97,7 @@ struct ActivityRingBadgesView: View {
                                     Text(award.earnedAt, format: .dateTime.month().day()).font(.caption)
                                 } else {
                                     let current = model.best(for: definition)?.value ?? 0
-                                    HStack(spacing: 3) {
-                                        Image(systemName: "lock")
-                                        Text(verbatim: "\(Int(current)) / \(Int(definition.threshold))")
-                                        Text("Days")
-                                    }
+                                    progress(for: definition)
                                     .font(.caption).minimumScaleFactor(0.75)
                                     ProgressView(value: min(current, definition.threshold), total: definition.threshold)
                                         .tint(theme.accentColor)
@@ -118,5 +116,13 @@ struct ActivityRingBadgesView: View {
         .navigationTitle("Badge Collection")
         .navigationBarTitleDisplayMode(.inline)
         .background { DetailWaveBackground() }
+    }
+
+    private func progress(for badge: BadgeUniverseDefinition) -> some View {
+        HStack(spacing: 3) {
+            Image(systemName: "lock")
+            Text(verbatim: "\(Int(model.best(for: badge)?.value ?? 0)) / \(Int(badge.threshold))")
+            Text("Days")
+        }
     }
 }

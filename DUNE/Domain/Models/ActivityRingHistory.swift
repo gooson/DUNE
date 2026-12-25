@@ -33,6 +33,9 @@ struct ActivityRingHistory: Sendable {
     let calendar: Calendar
     let today: Date
     let days: [Date: ActivityRingDay]
+    let firstDay: Date
+    let completedExample: ActivityRingDay?
+    let partialExample: ActivityRingDay?
 
     init(_ summaries: [ActivityRingDay], now: Date, calendar: Calendar) {
         self.calendar = calendar
@@ -49,6 +52,9 @@ struct ActivityRingHistory: Sendable {
         // A conflicting snapshot cannot establish an achievement.
         for date in conflicts { indexed[date] = nil }
         days = indexed
+        firstDay = indexed.keys.min() ?? today
+        completedExample = indexed.values.first { $0.complete }
+        partialExample = indexed.values.first { $0.partial }
     }
 
     func evidence() -> [BadgeUniverseEvidence] {

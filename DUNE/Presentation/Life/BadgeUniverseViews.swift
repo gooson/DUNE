@@ -606,16 +606,16 @@ struct BadgeUniverseDetailView: View {
                 Text(definition.collectionForDisplay).font(.subheadline).foregroundStyle(.secondary)
             }
             if let award { Text(award.earnedAt, format: .dateTime.year().month(.abbreviated).day()).font(.caption.weight(.semibold)).foregroundStyle(theme.accentColor) }
-            if definition.isActivityRing, let award {
+            if definition.isActivityRing, let history = model.ringHistory {
                 NavigationLink {
-                    ActivityRingRecordsView(date: award.earnedAt)
+                    ActivityRingRecordsView(date: award?.earnedAt ?? history.today)
                 } label: {
-                    Text("View earning date").font(.headline)
+                    Text(award == nil ? "View ring calendar" : "View earning date").font(.headline)
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(theme.accentColor)
-                .accessibilityIdentifier("activity-rings-award-date")
+                .accessibilityIdentifier(award == nil ? "activity-rings-calendar" : "activity-rings-award-date")
             }
         }
         .frame(maxWidth: .infinity)
