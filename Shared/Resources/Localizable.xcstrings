@@ -1673,7 +1673,7 @@
       }
     },
     "%@ nights recorded" : {
-
+      "extractionState" : "manual"
     },
     "%@ of %@ complete" : {
       "extractionState" : "manual",
@@ -1720,6 +1720,7 @@
       }
     },
     "%@ of %@ measured" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
