@@ -196,8 +196,11 @@ extension HeroShareSnapshot {
         return result
     }
 
-    static func recovery(sleepMetric: HealthMetric?, deficit: SleepDeficitAnalysis?, day: Date) -> Self? {
-        let sleep = sleepMetric.flatMap { $0.value.isFinite && (0...1_440).contains($0.value) && $0.value > 0 ? $0.value : nil }
+    static func recovery(sleepMetric: HealthMetric?, deficit: SleepDeficitAnalysis?, day: Date,
+                         primaryMinutes: Double? = nil) -> Self? {
+        let sleep = (primaryMinutes?.rounded() ?? sleepMetric?.value).flatMap {
+            NightSleepInsights.Vital.Kind.sleepDuration.accepts($0) ? $0 : nil
+        }
         let debt = deficit.flatMap { $0.level != .insufficient && $0.weeklyDeficit.isFinite && (0...10_080).contains($0.weeklyDeficit) ? $0.weeklyDeficit : nil }
         guard sleep != nil || debt != nil else { return nil }
         let bars = debt == nil ? [] : (deficit?.dailyDeficits.sorted { $0.date < $1.date }.suffix(7).map { sample -> Int? in

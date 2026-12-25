@@ -4,6 +4,7 @@ struct NightSleepVitalsCard: View {
     typealias Vital = NightSleepInsights.Vital
 
     let vitals: [Vital]
+    var embedded = false
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var selection: Vital.Kind = .heartRate
@@ -11,54 +12,72 @@ struct NightSleepVitalsCard: View {
     private var measuredCount: Int { vitals.count { $0.status != .unmeasured } }
 
     var body: some View {
-        StandardCard {
-            VStack(alignment: .leading, spacing: DS.Spacing.md) {
-                ViewThatFits(in: .horizontal) {
-                    HStack(alignment: .firstTextBaseline) {
-                        heading
-                        Spacer(minLength: DS.Spacing.sm)
-                        coverage
-                    }
-                    VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                        heading
-                        coverage
-                    }
-                }
-                Text(summary)
-                    .font(.title3.weight(.semibold))
-                    .accessibilityIdentifier("night-sleep-vitals-status")
+        if embedded {
+            content
+        } else {
+            StandardCard { content }
+        }
+    }
 
-                if dynamicTypeSize.isAccessibilitySize {
-                    vitalRows
-                } else {
-                    ViewThatFits(in: .horizontal) {
-                        vitalChart
-                        vitalRows
-                    }
+    private var content: some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.md) {
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .firstTextBaseline) {
+                    heading
+                    Spacer(minLength: DS.Spacing.sm)
+                    status
                 }
-
-                if let selected = vitals.first(where: { $0.kind == selection }) {
-                    reading(selected)
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    heading
+                    status
                 }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("night-sleep-vitals-card")
+            if !embedded { summaryLabel }
+
+            if dynamicTypeSize.isAccessibilitySize {
+                vitalRows
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    vitalChart
+                    vitalRows
+                }
+            }
+
+            if let selected = vitals.first(where: { $0.kind == selection }) {
+                reading(selected)
+            }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("night-sleep-vitals-card")
+    }
+
+    private var summaryLabel: some View {
+        Text(summary)
+            .font(embedded ? .caption : .title3.weight(.semibold))
+            .foregroundStyle(embedded ? Color.secondary : Color.primary)
+            .accessibilityIdentifier("night-sleep-vitals-status")
+    }
+
+    @ViewBuilder
+    private var status: some View {
+        if embedded { summaryLabel } else { coverage }
     }
 
     private var vitalChart: some View {
         HStack(alignment: .top, spacing: DS.Spacing.xs) {
-            VStack(spacing: 0) {
-                ForEach([Vital.Status.high, .typical, .low], id: \.self) { status in
-                    Text(status.bandTitle)
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                        .frame(height: 24)
+            if !embedded {
+                VStack(spacing: 0) {
+                    ForEach([Vital.Status.high, .typical, .low], id: \.self) { status in
+                        Text(status.bandTitle)
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                            .frame(height: 24)
+                    }
                 }
+                .fixedSize(horizontal: true, vertical: false)
+                .accessibilityHidden(true)
             }
-            .fixedSize(horizontal: true, vertical: false)
-            .accessibilityHidden(true)
             ForEach(vitals) { vital in
                 vitalButton(vital, compact: true)
             }
@@ -116,11 +135,13 @@ struct NightSleepVitalsCard: View {
                             .font(.caption2.weight(.semibold))
                             .lineLimit(2)
                             .minimumScaleFactor(0.7)
-                        Text(vital.status.bandTitle)
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(2)
-                            .minimumScaleFactor(0.7)
+                        if !embedded {
+                            Text(vital.status.bandTitle)
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(2)
+                                .minimumScaleFactor(0.7)
+                        }
                     }
                     .multilineTextAlignment(.center)
                 } else {
@@ -163,9 +184,16 @@ struct NightSleepVitalsCard: View {
 
     private func plotColumn(_ vital: Vital) -> some View {
         VStack(spacing: 0) {
-            band(vital, status: .high)
-            band(vital, status: .typical)
-            band(vital, status: .low)
+            if embedded && (vital.status == .unmeasured || vital.status == .calibrating) {
+                Text(vital.status.bandTitle)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .frame(height: 44)
+            } else {
+                band(vital, status: .high)
+                band(vital, status: .typical)
+                band(vital, status: .low)
+            }
         }
         .accessibilityHidden(true)
     }
@@ -188,31 +216,58 @@ struct NightSleepVitalsCard: View {
                     }
                 }
             }
-            .frame(height: 24)
+            .frame(height: embedded ? (status == .typical ? 16 : 14) : 24)
     }
 
     private func plotOffset(for vital: Vital) -> CGFloat {
         guard let range = vital.range, let value = vital.value, range.lowerBound < range.upperBound else { return 0 }
         let position = (value - range.lowerBound) / (range.upperBound - range.lowerBound)
-        return CGFloat(0.5 - position) * 10
+        return CGFloat(0.5 - position) * (embedded ? 5 : 10)
     }
 
+    @ViewBuilder
     private func reading(_ vital: Vital) -> some View {
-        InlineCard {
-            VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                Text(vital.kind.readingTitle).font(.subheadline.weight(.semibold))
-                if let value = vital.value {
-                    Text(vital.kind.formatted(value))
-                        .font(.headline.monospacedDigit())
+        if embedded {
+            ViewThatFits(in: .horizontal) {
+                HStack {
+                    readingValue(vital).fixedSize()
+                    Spacer(minLength: DS.Spacing.sm)
+                    Text(readingNote(for: vital)).fixedSize()
                 }
-                Text(readingNote(for: vital))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    readingValue(vital)
+                    Text(readingNote(for: vital))
+                }
             }
+            .font(.caption)
             .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("night-sleep-vital-reading")
+        } else {
+            InlineCard {
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    Text(vital.kind.readingTitle).font(.subheadline.weight(.semibold))
+                    if let value = vital.value {
+                        Text(vital.kind.formatted(value))
+                            .font(.headline.monospacedDigit())
+                    }
+                    Text(readingNote(for: vital))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("night-sleep-vital-reading")
         }
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("night-sleep-vital-reading")
+    }
+
+    private func readingValue(_ vital: Vital) -> some View {
+        HStack(spacing: DS.Spacing.xs) {
+            Text(vital.kind.readingTitle)
+            if let value = vital.value { Text(vital.kind.formatted(value)).monospacedDigit() }
+        }
+        .font(.subheadline.weight(.semibold))
     }
 
     private func readingNote(for vital: Vital) -> String {

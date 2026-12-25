@@ -44,9 +44,12 @@ struct RecoverySleepCard: View {
     let sleepInsights: [InsightCardData]
     let sleepMetric: HealthMetric?
     var day: Date? = nil
+    var night: RecoveryNight? = nil
     let onDismissInsight: (String) -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @State private var insights: NightSleepInsights?
+    @State private var loadedRevision: Int?
 
     var body: some View {
         if shouldShow {
@@ -54,16 +57,44 @@ struct RecoverySleepCard: View {
                 VStack(alignment: .leading, spacing: 10) {
                     header
                     sleepSummary
-                    sleepHistory
+                    if let insights, let night, loadedRevision == night.revision {
+                        Divider()
+                        NightSleepVitalsCard(vitals: insights.vitals, embedded: true)
+                        Divider()
+                        NightSleepTrendCard(trend: insights.trend, embedded: true)
+                    } else {
+                        sleepHistory
+                    }
                     insightRows
                     if let share = HeroShareSnapshot.recovery(sleepMetric: sleepMetric, deficit: sleepDeficit,
-                                                               day: day ?? sleepMetric?.date ?? deficitDate) {
-                        HeroShareFooter(snapshot: share)
+                                                               day: night?.day ?? day ?? sleepMetric?.date ?? deficitDate,
+                                                               primaryMinutes: night?.minutes) {
+                        ShareCardFooter {
+                            HStack(spacing: DS.Spacing.md) {
+                                if night != nil {
+                                    NightSleepNavigationRow(destination: .detail, title: "Last Night’s Sleep",
+                                                            icon: "waveform.path", identifier: "dashboard-recovery-night-link")
+                                }
+                                HeroShareButton(snapshot: share)
+                            }
+                        }
                     }
                 }
             }
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("dashboard-recovery-sleep-card")
+            .task(id: night?.revision) {
+                guard let night else {
+                    insights = nil
+                    loadedRevision = nil
+                    return
+                }
+                guard loadedRevision != night.revision else { return }
+                let result = await night.load()
+                guard !Task.isCancelled else { return }
+                insights = result
+                loadedRevision = night.revision
+            }
         }
     }
 
@@ -90,16 +121,23 @@ struct RecoverySleepCard: View {
     @ViewBuilder
     private var sleepSummary: some View {
         if hasValidSleep && hasValidDeficit && !dynamicTypeSize.isAccessibilitySize {
-            HStack(alignment: .bottom, spacing: 12) {
-                lastSleep
-                Spacer(minLength: 0)
-                deficitRow
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .bottom, spacing: 12) {
+                    lastSleep.fixedSize(horizontal: true, vertical: false)
+                    Spacer(minLength: 0)
+                    deficitRow.fixedSize(horizontal: true, vertical: false)
+                }
+                stackedSummary
             }
         } else if hasValidSleep || hasValidDeficit {
-            VStack(alignment: .leading, spacing: 8) {
-                lastSleep
-                deficitRow
-            }
+            stackedSummary
+        }
+    }
+
+    private var stackedSummary: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            lastSleep
+            deficitRow
         }
     }
 
@@ -137,12 +175,12 @@ struct RecoverySleepCard: View {
                 Text("Last Sleep")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                Text(metric.value.hoursMinutesFormatted)
+                Text((night?.minutes.rounded() ?? metric.value).hoursMinutesFormatted)
                     .font(.system(.title, design: .rounded, weight: .bold))
                     .monospacedDigit()
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("dashboard-recovery-last-sleep-value")
-                Text(metric.date, format: .dateTime.month(.abbreviated).day())
+                Text(night?.day ?? metric.date, format: .dateTime.month(.abbreviated).day())
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .accessibilityIdentifier("dashboard-recovery-last-sleep-date")
@@ -249,7 +287,7 @@ struct RecoverySleepCard: View {
     @ViewBuilder
     private var insightRows: some View {
         if !sleepInsights.isEmpty {
-            if hasValidDeficit {
+            if hasValidDeficit || insights != nil {
                 Divider()
             }
 

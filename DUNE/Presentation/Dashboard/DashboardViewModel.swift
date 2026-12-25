@@ -1642,7 +1642,7 @@ final class DashboardViewModel {
             conditionScore: conditionScore,
             fatigueStates: [],
             sleepScore: nil,
-            sleepMinutes: sleepMetric?.value,
+            sleepMinutes: recoveryNight?.minutes.rounded() ?? sleepMetric?.value,
             deepSleepMinutes: nil,
             workoutStreak: nil,
             hrvTrend: .insufficient,

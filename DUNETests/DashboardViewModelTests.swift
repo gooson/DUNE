@@ -1204,11 +1204,13 @@ struct DashboardViewModelTests {
         await vm.loadData()
         #expect(vm.sortedMetrics.contains { $0.category == .sleep })
         #expect(vm.latestSleepStages.first?.startDate == start)
+        #expect(vm.recoveryNight?.minutes == 60)
 
         await shared.setSnapshot(makeEmptySharedSnapshot())
         await vm.loadData()
         #expect(!vm.sortedMetrics.contains { $0.category == .sleep })
         #expect(vm.latestSleepStages.isEmpty)
+        #expect(vm.recoveryNight == nil)
     }
 
     @Test("Sleep falls back to latest when today is empty")
@@ -1232,6 +1234,7 @@ struct DashboardViewModelTests {
         let sleepMetric = vm.sortedMetrics.first { $0.category == .sleep }
         #expect(sleepMetric != nil)
         #expect(sleepMetric?.isHistorical == true)
+        #expect(vm.recoveryNight == nil)
     }
 
     // MARK: - Steps Fallback

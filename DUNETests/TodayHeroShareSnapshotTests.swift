@@ -144,6 +144,11 @@ struct TodayHeroShareSnapshotTests {
 
     @Test("Recovery keeps valid zero debt and blanks missing history days")
     func recoveryBoundaries() {
+        let metric = HealthMetric(id: "sleep", name: "Sleep", value: 480, unit: "",
+                                  change: nil, date: day, category: .sleep)
+        let primary = HeroShareSnapshot.recovery(sleepMetric: metric, deficit: nil, day: day, primaryMinutes: 401.8)
+        #expect(primary?.value == 402)
+        #expect(primary?.displayValue == 402.0.hoursMinutesFormatted)
         let history = [SleepDeficitAnalysis.DailyDeficit(date: day, actualMinutes: 420, deficitMinutes: 0),
                        SleepDeficitAnalysis.DailyDeficit(date: day.addingTimeInterval(86_400), actualMinutes: .nan,
                                                         deficitMinutes: 0)]

@@ -12,6 +12,7 @@ struct NightSleepTrendCard: View {
     typealias Trend = NightSleepInsights.Trend
 
     let trend: Trend
+    var embedded = false
 
     @State private var selectedDate: Date?
 
@@ -22,60 +23,88 @@ struct NightSleepTrendCard: View {
     private var scale: Double { max(480, trend.days.compactMap(\.minutes).max() ?? 0) }
 
     var body: some View {
-        StandardCard {
-            VStack(alignment: .leading, spacing: DS.Spacing.md) {
-                ViewThatFits(in: .horizontal) {
-                    HStack(alignment: .firstTextBaseline) {
-                        heading
-                        Spacer(minLength: DS.Spacing.sm)
-                        periodLabel
-                    }
-                    VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                        heading
-                        periodLabel
-                    }
-                }
+        if embedded {
+            content
+        } else {
+            StandardCard { content }
+        }
+    }
 
-                VStack(alignment: .leading, spacing: DS.Spacing.md) {
-                    Text(comparison)
-                        .font(.title3.weight(.semibold))
-                        .accessibilityIdentifier("night-sleep-trend-comparison")
-                    ViewThatFits(in: .horizontal) {
-                        HStack(alignment: .top, spacing: DS.Spacing.lg) {
-                            previous.fixedSize(horizontal: true, vertical: false)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                            recent.fixedSize(horizontal: true, vertical: false)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                        }
-                        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                            previous
-                            recent
-                        }
-                    }
+    private var content: some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.md) {
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .firstTextBaseline) {
+                    heading
+                    Spacer(minLength: DS.Spacing.sm)
+                    periodLabel
                 }
-                .accessibilityElement(children: .contain)
-                .accessibilityIdentifier("night-sleep-trend-summary")
-
-                if !trend.days.isEmpty {
-                    chart
-                    HStack {
-                        if let date = trend.days.first?.date { Text(shortDate(date)) }
-                        Spacer()
-                        if let date = trend.days.last?.date { Text(shortDate(date)) }
-                    }
-                    .font(.caption2.monospacedDigit())
-                    .foregroundStyle(.secondary)
-                    .accessibilityHidden(true)
-                    Text(selectedLabel)
-                        .font(.caption.weight(.semibold).monospacedDigit())
-                        .frame(maxWidth: .infinity)
-                        .accessibilityIdentifier("night-sleep-trend-reading")
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    heading
+                    periodLabel
                 }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+
+            VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                if !embedded { comparisonLabel }
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .top, spacing: DS.Spacing.lg) {
+                        previous.fixedSize(horizontal: true, vertical: false)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        recent.fixedSize(horizontal: true, vertical: false)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                        previous
+                        recent
+                    }
+                }
+            }
             .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("night-sleep-trend-card")
+            .accessibilityIdentifier("night-sleep-trend-summary")
+
+            if !trend.days.isEmpty {
+                chart
+                HStack {
+                    if let date = trend.days.first?.date { Text(shortDate(date)) }
+                    Spacer()
+                    if let date = trend.days.last?.date { Text(shortDate(date)) }
+                }
+                .font(.caption2.monospacedDigit())
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+                if embedded {
+                    ViewThatFits(in: .horizontal) {
+                        HStack {
+                            selectedReading.fixedSize()
+                            Spacer(minLength: DS.Spacing.sm)
+                            comparisonLabel.fixedSize()
+                        }
+                        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                            selectedReading
+                            comparisonLabel
+                        }
+                    }
+                } else {
+                    selectedReading.frame(maxWidth: .infinity)
+                }
+            }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("night-sleep-trend-card")
+    }
+
+    private var comparisonLabel: some View {
+        Text(comparison)
+            .font(embedded ? .caption.weight(.semibold) : .title3.weight(.semibold))
+            .foregroundStyle(embedded ? DS.Color.sleep : Color.primary)
+            .accessibilityIdentifier("night-sleep-trend-comparison")
+    }
+
+    private var selectedReading: some View {
+        Text(selectedLabel)
+            .font(.caption.weight(.semibold).monospacedDigit())
+            .accessibilityIdentifier("night-sleep-trend-reading")
     }
 
     private var heading: some View {
@@ -108,9 +137,11 @@ struct NightSleepTrendCard: View {
             } else {
                 Text("—").font(.headline).accessibilityLabel(Text("Not enough records"))
             }
-            Text("\(shortDate(summary.startDate))–\(shortDate(summary.endDate))")
-                .font(.caption2.monospacedDigit())
-                .foregroundStyle(.secondary)
+            if !embedded {
+                Text("\(shortDate(summary.startDate))–\(shortDate(summary.endDate))")
+                    .font(.caption2.monospacedDigit())
+                    .foregroundStyle(.secondary)
+            }
             Text("\(summary.recordedCount) nights recorded")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
@@ -166,12 +197,16 @@ struct NightSleepTrendCard: View {
             }
             .contentShape(Rectangle())
             .gesture(SpatialTapGesture().onEnded { tap in
-                guard geometry.size.width > 0 else { return }
-                let index = Int(tap.location.x / geometry.size.width * CGFloat(trend.days.count))
-                selectedDate = trend.days[min(max(index, 0), trend.days.count - 1)].date
+                selectDay(at: tap.location.x, width: geometry.size.width)
             })
+            .simultaneousGesture(
+                DragGesture(minimumDistance: 8).onChanged { drag in
+                    guard embedded, abs(drag.translation.width) > abs(drag.translation.height) * 1.8 else { return }
+                    selectDay(at: drag.location.x, width: geometry.size.width)
+                }, including: embedded ? .all : .none
+            )
         }
-        .frame(height: 104)
+        .frame(height: embedded ? 76 : 104)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Daily sleep duration chart"))
         .accessibilityValue(selectedLabel)
@@ -187,6 +222,12 @@ struct NightSleepTrendCard: View {
             }
         }
         .accessibilityIdentifier("night-sleep-trend-chart")
+    }
+
+    private func selectDay(at x: CGFloat, width: CGFloat) {
+        guard width > 0, !trend.days.isEmpty else { return }
+        let index = Int(x / width * CGFloat(trend.days.count))
+        selectedDate = trend.days[min(max(index, 0), trend.days.count - 1)].date
     }
 
     private func drawAverage(_ average: Double?, from start: CGFloat, to end: CGFloat, tint: Color,
