@@ -498,6 +498,10 @@ class TodayNightSleepFixtureUITestBaseCase: NightSleepFixtureUITestBaseCase {
     override var initialTabSelectionArgument: String? { "today" }
 
     func captureToday(_ name: String) {
+        if ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_HOST_ONLY"] == "1" {
+            VisualAudit.capture(name)
+            return
+        }
         addScreenshotAttachment(named: name)
         let hierarchy = XCTAttachment(string: app.debugDescription)
         hierarchy.name = "\(name)-hierarchy"
