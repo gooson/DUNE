@@ -644,6 +644,7 @@ final class TodayNightSleepCalibratingUITests: TodayNightSleepFixtureUITestBaseC
     func testLearningRangesAndSparseHistory() {
         openRecoveryCard()
         assertNightReading(revealToday("night-sleep-vitals-status"), contains: "Learning your usual ranges")
+        assertNightReading(revealToday("dashboard-recovery-range-requirement"), contains: "7 previous nights")
         selectVital("heart-rate", title: "Heart Rate", value: "54 bpm",
                     status: "More nights are needed to calculate your usual range")
         captureToday("T03-vitals-calibrating")

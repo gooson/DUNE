@@ -46,6 +46,12 @@ struct NightSleepVitalsCard: View {
             if let selected = vitals.first(where: { $0.kind == selection }) {
                 reading(selected)
             }
+            if embedded && vitals.contains(where: { $0.status == .calibrating }) {
+                Text("Your usual range needs at least 7 previous nights for each measurement.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("dashboard-recovery-range-requirement")
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)
