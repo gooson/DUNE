@@ -5,6 +5,10 @@
 final class InBodyImportUITests: UITestBaseCase {
     override var initialTabSelectionArgument: String? { "wellness" }
     override var additionalLaunchArguments: [String] {
+        if name.contains("testKoreanReviewCorrection") {
+            return ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR", "--ui-test-theme", "redBreath",
+                    "--ui-test-style", "dark", "--uitest-inbody-import", "--uitest-inbody-correction"]
+        }
         if name.contains("testKorean") {
             return ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR", "--ui-test-theme", "redBreath", "--ui-test-style", "dark"]
         }
@@ -132,6 +136,54 @@ final class InBodyImportUITests: UITestBaseCase {
         XCTAssertTrue(waitForElement("inbody-detail-screen").exists)
         XCTAssertTrue(app.staticTexts["72.3 kg"].exists)
         addScreenshotAttachment(named: "inbody-csv-updated-detail")
+    }
+
+    func testKoreanReviewCorrection() {
+        openSourceChoices()
+        waitForElement("inbody-import-fixture").tap()
+        let bmi = waitForElement("inbody-review-bodyMassIndex")
+        XCTAssertEqual(bmi.value as? String, "10")
+        addScreenshotAttachment(named: "inbody-review-uncertain")
+        waitForElement("inbody-compare-thumbnail").tap()
+        XCTAssertTrue(waitForElement("inbody-report-comparison").exists)
+        addScreenshotAttachment(named: "inbody-review-compare")
+        waitForElement("inbody-compare-report").tap()
+        XCTAssertTrue(element("inbody-report-comparison").waitForNonExistence(timeout: 5))
+        bmi.tap()
+        bmi.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 2))
+        XCTAssertTrue(bmi.value as? String == "—" || bmi.value as? String == "")
+        bmi.typeText("24.7")
+        XCTAssertEqual(bmi.value as? String, "24.7")
+        addScreenshotAttachment(named: "inbody-review-edit")
+        waitForElement("inbody-confirm-bodyMassIndex").tap()
+        XCTAssertTrue(bmi.waitForNonExistence(timeout: 5))
+        waitForElement("inbody-exclude-score").tap()
+        XCTAssertTrue(element("inbody-review-score").waitForNonExistence(timeout: 5))
+        XCTAssertEqual(revealFully("inbody-metric-bodyMassIndex").value as? String, "24.7")
+        addScreenshotAttachment(named: "inbody-review-confirmed")
+        for id in ["inbody-grade-bodyMassIndex", "inbody-grade-muscle-leftArm"] {
+            let grade = revealFully(id)
+            XCTAssertEqual(grade.value as? String, "미기록")
+            grade.tap()
+            let standard = app.buttons["표준"].firstMatch
+            XCTAssertTrue(standard.waitForExistence(timeout: 5))
+            standard.tap()
+            let updated = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", "표준"), object: grade)
+            XCTAssertEqual(XCTWaiter.wait(for: [updated], timeout: 5), .completed)
+        }
+        _ = revealFully("inbody-grade-fat-rightLeg")
+        addScreenshotAttachment(named: "inbody-review-grades")
+        waitForElement("inbody-review-continue").tap()
+        waitForElement("inbody-review-save").tap()
+        XCTAssertTrue(element("inbody-review-screen").waitForNonExistence(timeout: 10))
+        revealFully("wellness-link-bodyhistory").tap()
+        waitForElement("body-history-inbody-row").tap()
+        XCTAssertTrue(revealFully("inbody-obesity-card").exists)
+        XCTAssertTrue(app.staticTexts["24.7 kg/m²"].exists)
+        XCTAssertTrue(app.staticTexts["표준"].exists)
+        XCTAssertTrue(app.staticTexts["표준 이상"].exists)
+        XCTAssertFalse(element("inbody-score-banner").exists)
+        addScreenshotAttachment(named: "inbody-review-saved")
     }
 
     func testSourceChooserManualEntryAndVisibleValidation() {

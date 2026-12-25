@@ -1,0 +1,777 @@
+{
+  "base_revision": "4cd710367a02989abb2b0fe9a1d2de067807cde3",
+  "source": "Local changes including InBodyImportSheet and InBodyImportUITests",
+  "test": "InBodyImportUITests/testKoreanReviewCorrection()",
+  "locale": "ko_KR",
+  "fixture": "Synthetic report",
+  "captures": [
+    {
+      "device": "iPhone 18 Pro Max",
+      "os": "iOS 27.3",
+      "screen": "H20",
+      "file": "phone-uncertain.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "f0f13b244f170150dfc45b594754ac8760a81f042fcab5c05ccdba0f04847238",
+      "attachment": "inbody-review-uncertain_0_9ACA08AD-A23A-45FD-B58D-08D85140CDBA.png",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_16-22-38-+0900.xcresult"
+    },
+    {
+      "device": "iPhone 18 Pro Max",
+      "os": "iOS 27.3",
+      "screen": "H20",
+      "file": "phone-compare.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "20aad8f395c8c2df9f551dedd7499a9590d7e3671f290cfe8a0ffb6a152610a5",
+      "attachment": "inbody-review-compare_0_AA6F9697-3153-4A6A-9066-7536B1FA516E.png",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_16-22-38-+0900.xcresult"
+    },
+    {
+      "device": "iPhone 18 Pro Max",
+      "os": "iOS 27.3",
+      "screen": "H20",
+      "file": "phone-edit.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "d71beb2252a7c29e3fcaf0e8ff53d3f97280f12f15168f483a76f61cb7584595",
+      "attachment": "inbody-review-edit_0_DA151FE8-3B03-455E-AAF9-542DFD698A1F.png",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_16-22-38-+0900.xcresult"
+    },
+    {
+      "device": "iPhone 18 Pro Max",
+      "os": "iOS 27.3",
+      "screen": "H20",
+      "file": "phone-confirmed.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "893ad5b74a70a97efcb2f1c93eabe352f38d0bc26fb01ef08d7bd1440961511a",
+      "attachment": "inbody-review-confirmed_0_6E0197A0-FBFB-4115-BE5A-38649E448EEE.png",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_16-22-38-+0900.xcresult"
+    },
+    {
+      "device": "iPhone 18 Pro Max",
+      "os": "iOS 27.3",
+      "screen": "H20",
+      "file": "phone-grades.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "e2d8cb147703970bde54236e0d8348614ded793a70527d95bbeea0a4b3c10b39",
+      "attachment": "inbody-review-grades_0_ABC59678-CD19-4740-8C4F-D59E9424FE91.png",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_16-22-38-+0900.xcresult"
+    },
+    {
+      "device": "iPhone 18 Pro Max",
+      "os": "iOS 27.3",
+      "screen": "H21",
+      "file": "phone-saved.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "1b0317fd1b71418597759c97f7d34938f4c729d145c5fb66caa9dab25bb0db80",
+      "attachment": "inbody-review-saved_0_D679C620-C81D-41E7-9856-079143E79F33.png",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_16-22-38-+0900.xcresult"
+    },
+    {
+      "device": "iPad Pro 13-inch (M5)",
+      "os": "iOS 27.3",
+      "screen": "H20",
+      "file": "ipad-uncertain.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "c529d8050ea2506922bc1bfd9c48597901b2c7469fc9a14b64992caab8c34dde",
+      "attachment": "inbody-review-uncertain_0_39C73913-7D68-479B-B02B-8DDBE896D394.png",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_16-24-29-+0900.xcresult"
+    },
+    {
+      "device": "iPad Pro 13-inch (M5)",
+      "os": "iOS 27.3",
+      "screen": "H20",
+      "file": "ipad-compare.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "9945d76fb82fe0e763703a0e8f2dd65f50e28cbc79724986f3d5caf47193a7ff",
+      "attachment": "inbody-review-compare_0_C7F77A31-BEEE-4A6F-A14A-2237FEF244C9.png",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_16-24-29-+0900.xcresult"
+    },
+    {
+      "device": "iPad Pro 13-inch (M5)",
+      "os": "iOS 27.3",
+      "screen": "H20",
+      "file": "ipad-edit.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "88a394b262f14176d67f477fe76f7baf1ca8b4417c267e5ee4471f5474d6c304",
+      "attachment": "inbody-review-edit_0_A08BC4E8-50E9-46E5-A11A-7173F89D95D8.png",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_16-24-29-+0900.xcresult"
+    },
+    {
+      "device": "iPad Pro 13-inch (M5)",
+      "os": "iOS 27.3",
+      "screen": "H20",
+      "file": "ipad-confirmed.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "6b6a04991c708efebb58c89ebdc0e851b21d8dda0595e7400f26dc2c8dca76ed",
+      "attachment": "inbody-review-confirmed_0_B4FA9D0D-04A6-4F1D-AF89-355677341B0F.png",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_16-24-29-+0900.xcresult"
+    },
+    {
+      "device": "iPad Pro 13-inch (M5)",
+      "os": "iOS 27.3",
+      "screen": "H20",
+      "file": "ipad-grades.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "a35ff6cea1bde4a30d46b9155043723f15c7ab44f0755e7402143f844242330d",
+      "attachment": "inbody-review-grades_0_6E9E1219-328C-4D16-A0A1-991BE2BD4A6D.png",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_16-24-29-+0900.xcresult"
+    },
+    {
+      "device": "iPad Pro 13-inch (M5)",
+      "os": "iOS 27.3",
+      "screen": "H21",
+      "file": "ipad-saved.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "aaedab1dd2a5414cab89377aa81219bad3a65409a37c97ca0b3f41a5901c05f8",
+      "attachment": "inbody-review-saved_0_B9947A3C-D60E-40D2-A2C8-81E59E8D6064.png",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_16-24-29-+0900.xcresult"
+    },
+    {
+      "device": "iPhone Duo · 접힘",
+      "os": "iOS 27.3",
+      "screen": "H20",
+      "file": "duo-closed-uncertain.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "cd64130255222cd72e03bf3a007eed03d99b35e993a2f3ef4454047efe539626",
+      "attachment": "inbody-review-uncertain_0_19F73039-7EF7-4C24-93E9-AA65E49C6B18.png",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_16-27-26-+0900.xcresult",
+      "display_readback": [
+        [
+          {
+            "name": "LCD",
+            "active": true,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": false,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ],
+        [
+          {
+            "name": "LCD",
+            "active": true,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": false,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "device": "iPhone Duo · 접힘",
+      "os": "iOS 27.3",
+      "screen": "H20",
+      "file": "duo-closed-compare.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "88e0879a50361950fc5d55802655a146fa860093821128cda876af33eced80cd",
+      "attachment": "inbody-review-compare_0_FCE19F18-520D-476D-A778-7944CAFE6D94.png",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_16-27-26-+0900.xcresult",
+      "display_readback": [
+        [
+          {
+            "name": "LCD",
+            "active": true,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": false,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ],
+        [
+          {
+            "name": "LCD",
+            "active": true,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": false,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "device": "iPhone Duo · 접힘",
+      "os": "iOS 27.3",
+      "screen": "H20",
+      "file": "duo-closed-edit.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "dde25c46b055186c022788e9680e8397138ce4f86954d952141617f7b6ea6cad",
+      "attachment": "inbody-review-edit_0_2AA41660-2E8D-45D0-A8D4-5B5858154A50.png",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_16-27-26-+0900.xcresult",
+      "display_readback": [
+        [
+          {
+            "name": "LCD",
+            "active": true,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": false,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ],
+        [
+          {
+            "name": "LCD",
+            "active": true,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": false,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "device": "iPhone Duo · 접힘",
+      "os": "iOS 27.3",
+      "screen": "H20",
+      "file": "duo-closed-confirmed.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "c4edec33c311dab396f2dc1d436d4bb2a75f2c75c16f6fc934d7fb05dab50fce",
+      "attachment": "inbody-review-confirmed_0_A8D42816-FD98-404D-B203-C2F606234E40.png",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_16-27-26-+0900.xcresult",
+      "display_readback": [
+        [
+          {
+            "name": "LCD",
+            "active": true,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": false,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ],
+        [
+          {
+            "name": "LCD",
+            "active": true,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": false,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "device": "iPhone Duo · 접힘",
+      "os": "iOS 27.3",
+      "screen": "H20",
+      "file": "duo-closed-grades.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "fc0fa2f2ed2e3323c698bedb3fd0d759a146bb58089984269b8b9352edd9f69b",
+      "attachment": "inbody-review-grades_0_9C8EB7D2-BA26-4B94-9D53-DF965BAA7DD3.png",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_16-27-26-+0900.xcresult",
+      "display_readback": [
+        [
+          {
+            "name": "LCD",
+            "active": true,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": false,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ],
+        [
+          {
+            "name": "LCD",
+            "active": true,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": false,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "device": "iPhone Duo · 접힘",
+      "os": "iOS 27.3",
+      "screen": "H21",
+      "file": "duo-closed-saved.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "0a414344cc7e51b33859f73caea2c43cb95ab886cfab2cfd4860cc4337cc49e8",
+      "attachment": "inbody-review-saved_0_FF4427F2-ED8E-4236-8B05-2424BBE9E751.png",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_16-27-26-+0900.xcresult",
+      "display_readback": [
+        [
+          {
+            "name": "LCD",
+            "active": true,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": false,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ],
+        [
+          {
+            "name": "LCD",
+            "active": true,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": false,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "device": "iPhone Duo · 펼침",
+      "os": "iOS 27.3",
+      "screen": "H20",
+      "file": "duo-openFlat-uncertain.png",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "sha256": "9f40e0a3a56073f4a578bca57c80c3ad47523c97bf4677a5bfdb4ac06d9930f1",
+      "attachment": "inbody-review-uncertain_0_C50F7A57-3D61-4DE7-BC27-F5ADA0002912.png",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_16-29-47-+0900.xcresult",
+      "display_readback": [
+        [
+          {
+            "name": "LCD",
+            "active": false,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": true,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ],
+        [
+          {
+            "name": "LCD",
+            "active": false,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": true,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "device": "iPhone Duo · 펼침",
+      "os": "iOS 27.3",
+      "screen": "H20",
+      "file": "duo-openFlat-compare.png",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "sha256": "91545d10d518c2025249925ce68a4821f5fd05f7530ab19b6436b431f250c557",
+      "attachment": "inbody-review-compare_0_FB4F0645-CEE6-4139-A59E-DD13D6C424DF.png",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_16-29-47-+0900.xcresult",
+      "display_readback": [
+        [
+          {
+            "name": "LCD",
+            "active": false,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": true,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ],
+        [
+          {
+            "name": "LCD",
+            "active": false,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": true,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "device": "iPhone Duo · 펼침",
+      "os": "iOS 27.3",
+      "screen": "H20",
+      "file": "duo-openFlat-edit.png",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "sha256": "a427543f93b903995630aed9475e074e0c7ab66bd6687ce7d6405c25963d8b2d",
+      "attachment": "inbody-review-edit_0_8C5B4BBB-B280-453B-B097-54936D804C29.png",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_16-29-47-+0900.xcresult",
+      "display_readback": [
+        [
+          {
+            "name": "LCD",
+            "active": false,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": true,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ],
+        [
+          {
+            "name": "LCD",
+            "active": false,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": true,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "device": "iPhone Duo · 펼침",
+      "os": "iOS 27.3",
+      "screen": "H20",
+      "file": "duo-openFlat-confirmed.png",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "sha256": "ad2f60955e1f7f599106f8ee67170836ecdde9f063c57d29b35eeab6b4443b7f",
+      "attachment": "inbody-review-confirmed_0_BE509396-19CC-4D37-ABD2-F2177204FBF4.png",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_16-29-47-+0900.xcresult",
+      "display_readback": [
+        [
+          {
+            "name": "LCD",
+            "active": false,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": true,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ],
+        [
+          {
+            "name": "LCD",
+            "active": false,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": true,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "device": "iPhone Duo · 펼침",
+      "os": "iOS 27.3",
+      "screen": "H20",
+      "file": "duo-openFlat-grades.png",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "sha256": "0798438080cc69b5e82d3bd3ab71acff5ca35b7f8dfd5449b3d6d8d5a337923f",
+      "attachment": "inbody-review-grades_0_9D707D66-749D-4886-A53C-6D8AA632AF77.png",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_16-29-47-+0900.xcresult",
+      "display_readback": [
+        [
+          {
+            "name": "LCD",
+            "active": false,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": true,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ],
+        [
+          {
+            "name": "LCD",
+            "active": false,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": true,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "device": "iPhone Duo · 펼침",
+      "os": "iOS 27.3",
+      "screen": "H21",
+      "file": "duo-openFlat-saved.png",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "sha256": "690a433ff494c6f9e96eff3ab47c52c170da2c2fd2f6ab1ebb7a68941fe7c768",
+      "attachment": "inbody-review-saved_0_7B980656-662D-4151-B14F-FDC3BEC3BA55.png",
+      "result_bundle": "Test-DUNEUITests-2026.12.25_16-29-47-+0900.xcresult",
+      "display_readback": [
+        [
+          {
+            "name": "LCD",
+            "active": false,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": true,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ],
+        [
+          {
+            "name": "LCD",
+            "active": false,
+            "size": [
+              1398,
+              2034
+            ]
+          },
+          {
+            "name": "LCD-1",
+            "active": true,
+            "size": [
+              2007,
+              2853
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}
