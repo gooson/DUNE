@@ -1,0 +1,223 @@
+Attributes: Application, 0x10bdb7700, pid: 5396, label: 'Dune'
+Element subtree:
+ →Application, 0x10bdb7700, pid: 5396, label: 'Dune'
+    Window (Main), 0x10bdb7840, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x10bdb7980, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x10bdb7ac0, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x10bdb75c0, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x10bdb7c00, {{0.0, 0.0}, {466.0, 678.0}}
+            Other, 0x10bdb6f80, {{0.0, 0.0}, {466.0, 678.0}}
+              Other, 0x10bdd2580, {{0.0, 0.0}, {382.0, 644.0}}
+              Other, 0x10bdd0c80, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x10bdd0dc0, {{0.0, 0.0}, {466.0, 678.0}}
+                  Other, 0x10bdd0f00, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x10bdd1040, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x10bdd1180, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x10bdd12c0, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x10bdd1400, {{0.0, 0.0}, {466.0, 678.0}}
+                            Toolbar, 0x10bdd1540, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x10bdd1680, {{0.0, 0.0}, {466.0, 678.0}}
+                            NavigationBar, 0x10bdd17c0, {{0.0, 24.0}, {466.0, 58.0}}, identifier: 'Body Records'
+                              StaticText, 0x10bdd1900, {{20.0, 37.7}, {110.7, 20.7}}, label: 'Body Records'
+                            Other, 0x10bdd1a40, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x10bdd1b80, {{0.0, 0.0}, {466.0, 678.0}}
+                                Other, 0x10bdd1cc0, {{0.0, 0.0}, {466.0, 678.0}}
+                                  Other, 0x10bdd1e00, {{0.0, 0.0}, {466.0, 678.0}}
+                                    Image, 0x10bdd1f40, {{-17.3, 0.0}, {492.7, 678.0}}
+                                    Other, 0x10bdd2080, {{0.0, 82.0}, {382.0, 1.0}}, identifier: 'body-history-detail-screen'
+                                    Button, 0x10bdd21c0, {{193.0, 95.0}, {169.0, 44.0}}, identifier: 'body-history-mode-metrics', label: 'Metric Trends', Selected
+                                      StaticText, 0x10bdd2300, {{216.0, 108.0}, {125.2, 18.0}}, label: 'Metric Trends'
+                                      Image, 0x10bdd2440, {{216.0, 109.7}, {16.3, 14.3}}, identifier: 'chart.xyaxis.line', label: 'Xy Axis With A Trend Line'
+                                    Button, 0x1077e9400, {{38.7, 108.0}, {133.8, 18.0}}, identifier: 'body-history-mode-records', label: 'Measurements'
+                                      Image, 0x1077eaf80, {{38.7, 110.0}, {17.7, 14.0}}, identifier: 'list.bullet.rectangle', label: 'Bulleted List In A Rectangle'
+                                      StaticText, 0x1077ebac0, {{38.7, 108.0}, {133.8, 18.0}}, label: 'Measurements'
+                                    Other, 0x1077ebd40, {{16.0, 151.0}, {350.0, 44.0}}
+                                      Button, 0x1077ead00, {{16.0, 151.0}, {84.7, 44.0}}, identifier: 'body-history-source-all', label: 'All', Selected
+                                      Button, 0x1077eabc0, {{104.7, 151.0}, {84.3, 44.0}}, identifier: 'body-history-source-inbody', label: 'InBody'
+                                      Button, 0x1077e9900, {{193.0, 151.0}, {84.7, 44.0}}, identifier: 'body-history-source-healthkit', label: 'Health App'
+                                      Button, 0x10bdc30c0, {{281.7, 151.0}, {84.3, 44.0}}, identifier: 'body-history-source-manual', label: 'Manual Entry'
+                                    ScrollView, 0x10bdc2300, {{0.0, 203.0}, {466.0, 475.0}}
+                                      Other, 0x10bdc2e40, {{0.0, 203.0}, {382.0, 3600.0}}
+                                        Other, 0x10bdc3200, {{16.0, 203.0}, {350.0, 3575.7}}
+                                          StaticText, 0x10bdc26c0, {{16.0, 203.0}, {123.3, 24.0}}, label: 'Basic Metrics'
+                                          StaticText, 0x10bdc2f80, {{227.3, 207.8}, {138.7, 14.3}}, label: 'Latest 10 Measurements'
+                                          Other, 0x10bdc2d00, {{16.0, 239.0}, {350.0, 631.7}}
+                                          Button, 0x10bdc21c0, {{32.0, 255.0}, {318.0, 106.0}}, identifier: 'body-history-metric-weight', label: 'Weight, 75.0 kg, Dec 25 at 12:00 AM, Manual Entry'
+                                            Image, 0x10bdc2580, {{33.7, 263.0}, {17.3, 17.7}}, identifier: 'scalemass', label: 'Scale For Weighing Mass'
+                                            StaticText, 0x10bdc2440, {{33.7, 263.0}, {77.3, 18.0}}, label: 'Weight'
+                                            Other, 0x10bdc2080, {{245.7, 255.0}, {79.7, 33.7}}, label: '75.0 kg'
+                                              StaticText, 0x10bdc3340, {{245.7, 255.0}, {63.7, 33.7}}, label: '75.0'
+                                              StaticText, 0x10bdc7200, {{311.3, 270.3}, {14.0, 14.3}}, label: 'kg'
+                                            Image, 0x10bdc6e40, {{340.7, 264.7}, {8.3, 14.7}}, identifier: 'chevron.right', label: 'Forward'
+                                            Other, 0x10bdc6f80, {{32.0, 296.7}, {318.0, 42.0}}, label: 'Weight, 10 measurements', value: Nov 29, 2024 at 10...
+                                              Other, 0x10bdc6d00, {{7.0, 296.7}, {38.7, 42.0}}, label: 'Oct 1, 2024 to Jan 1, 2025', value: varies between 72....
+                                              Other, 0x10bdc75c0, {{314.2, 296.7}, {38.7, 42.0}}, label: 'Oct 1, 2026 to Jan 1, 2027', value: varies between 74....
+                                            StaticText, 0x10bdc7c00, {{32.0, 346.7}, {110.0, 14.3}}, label: 'Dec 25 at 12:00 AM'
+                                            StaticText, 0x10bdc7480, {{150.0, 346.7}, {74.0, 14.3}}, label: 'Manual Entry'
+                                          Button, 0x10bdc7d40, {{32.0, 385.3}, {318.0, 106.0}}, identifier: 'body-history-metric-bodyFatPercentage', label: 'Body Fat Percentage, 18.0 %, Dec 25 at 12:00 AM, Manual Entry'
+                                            StaticText, 0x10bdc7e80, {{34.0, 393.3}, {173.7, 18.0}}, label: 'Body Fat Percentage'
+                                            Other, 0x10bdc7980, {{248.0, 385.3}, {77.3, 33.7}}, label: '18.0 %'
+                                              StaticText, 0x10bdc7ac0, {{248.0, 385.3}, {63.7, 33.7}}, label: '18.0'
+                                              StaticText, 0x10bdc7700, {{313.7, 400.7}, {11.7, 14.3}}, label: '%'
+                                            Image, 0x10bdc7840, {{34.0, 394.0}, {15.3, 16.3}}, identifier: 'percent', label: 'Percent Sign'
+                                            Image, 0x10bdc7340, {{340.7, 395.0}, {8.3, 14.7}}, identifier: 'chevron.right', label: 'Forward'
+                                            Other, 0x10bdc70c0, {{32.0, 427.0}, {318.0, 42.0}}, label: 'Body Fat Percentage, 10 measurements', value: Nov 27, 2024 at 10...
+                                              Other, 0x10bdcc000, {{7.9, 427.0}, {38.6, 42.0}}, label: 'Oct 1, 2024 to Jan 1, 2025', value: varies between 20....
+                                              Other, 0x10bdcc140, {{314.3, 427.0}, {38.6, 42.0}}, label: 'Oct 1, 2026 to Jan 1, 2027', value: varies between 18....
+                                            StaticText, 0x10bdcc280, {{32.0, 477.0}, {110.0, 14.3}}, label: 'Dec 25 at 12:00 AM'
+                                            StaticText, 0x10bdcc3c0, {{150.0, 477.0}, {74.0, 14.3}}, label: 'Manual Entry'
+                                          Button, 0x10bdcc500, {{32.0, 515.7}, {318.0, 106.0}}, identifier: 'body-history-metric-leanBodyMass', label: 'Lean Body Mass, 32.0 kg, Dec 25 at 12:00 AM, Manual Entry'
+                                            StaticText, 0x10bdcc640, {{34.0, 522.3}, {146.0, 20.3}}, label: 'Lean Body Mass'
+                                            Image, 0x10bdcc780, {{34.0, 522.3}, {20.0, 20.3}}, identifier: 'figure.strengthtraining.traditional', label: 'Figure Doing Traditional Strength Training'
+                                            Other, 0x10bdcc8c0, {{245.7, 515.7}, {79.7, 33.7}}, label: '32.0 kg'
+                                              StaticText, 0x10bdcca00, {{245.7, 515.7}, {63.7, 33.7}}, label: '32.0'
+                                              StaticText, 0x10bdccb40, {{311.3, 531.0}, {14.0, 14.3}}, label: 'kg'
+                                            Image, 0x10bdccc80, {{340.7, 525.3}, {8.3, 14.7}}, identifier: 'chevron.right', label: 'Forward'
+                                            Other, 0x10bdccdc0, {{32.0, 557.3}, {318.0, 42.0}}, label: 'Lean Body Mass, 10 measurements', value: Nov 27, 2024 at 10...
+                                              Other, 0x10bdccf00, {{7.9, 557.3}, {38.6, 42.0}}, label: 'Oct 1, 2024 to Jan 1, 2025', value: varies between 57....
+                                              Other, 0x10bdcd040, {{314.3, 557.3}, {38.6, 42.0}}, label: 'Oct 1, 2026 to Jan 1, 2027', value: varies between 32....
+                                            StaticText, 0x10bdcd180, {{32.0, 607.3}, {110.0, 14.3}}, label: 'Dec 25 at 12:00 AM'
+                                            StaticText, 0x10bdcd2c0, {{150.0, 607.3}, {74.0, 14.3}}, label: 'Manual Entry'
+                                          Button, 0x10bdcd400, {{32.0, 646.0}, {318.0, 106.0}}, identifier: 'body-history-metric-bodyMassIndex', label: 'BMI, 23.3 kg/m², Dec 3 at 11:00 AM, Health App'
+                                            Image, 0x10bdcd540, {{34.0, 653.7}, {8.0, 18.7}}, identifier: 'figure.stand', label: 'Figure Standing Upright'
+                                            StaticText, 0x10bdcd680, {{34.0, 653.7}, {45.7, 18.7}}, label: 'BMI'
+                                            Other, 0x10bdcd7c0, {{227.0, 646.0}, {98.3, 33.7}}, label: '23.3 kg/m²'
+                                              StaticText, 0x10bdcd900, {{227.0, 646.0}, {63.7, 33.7}}, label: '23.3'
+                                              StaticText, 0x10bdcda40, {{292.7, 661.3}, {32.7, 14.3}}, label: 'kg/m²'
+                                            Image, 0x10bdcdb80, {{340.7, 655.7}, {8.3, 14.7}}, identifier: 'chevron.right', label: 'Forward'
+                                            Other, 0x10bdcdcc0, {{32.0, 687.7}, {318.0, 42.0}}, label: 'BMI, 10 measurements', value: Nov 25, 2024 at 10...
+                                              Other, 0x10bdcde00, {{15.5, 687.7}, {39.5, 42.0}}, label: 'Nov 25, 2024 at 12 AM to Nov 26, 2024 at 12 AM', value: 23.9
+                                              Other, 0x10bdcdf40, {{55.1, 687.7}, {39.5, 42.0}}, label: 'Nov 26, 2024 at 12 AM to Nov 27, 2024 at 12 AM', value: 23.8
+                                              Other, 0x10bdce080, {{94.6, 687.7}, {39.5, 42.0}}, label: 'Nov 27, 2024 at 12 AM to Nov 28, 2024 at 12 AM', value: 23.7
+                                              Other, 0x10bdce1c0, {{134.2, 687.7}, {39.5, 42.0}}, label: 'Nov 28, 2024 at 12 AM to Nov 29, 2024 at 12 AM', value: 23.6
+                                              Other, 0x10bdce300, {{173.7, 687.7}, {39.5, 42.0}}, label: 'Nov 29, 2024 at 12 AM to Nov 30, 2024 at 12 AM', value: 23.5
+                                              Other, 0x10bdce440, {{213.2, 687.7}, {39.5, 42.0}}, label: 'Nov 30, 2024 at 12 AM to Dec 1, 2024 at 12 AM', value: 23.4
+                                              Other, 0x10bdce580, {{252.8, 687.7}, {39.5, 42.0}}, label: 'Dec 1, 2024 at 12 AM to Dec 2, 2024 at 12 AM', value: 23.3
+                                              Other, 0x10bdce6c0, {{292.3, 687.7}, {39.5, 42.0}}, label: 'Dec 2, 2024 at 12 AM to Dec 3, 2024 at 12 AM', value: 23.2
+                                              Other, 0x10bdce800, {{331.9, 687.7}, {39.5, 42.0}}, label: 'Dec 3, 2024 at 12 AM to Dec 4, 2024 at 12 AM', value: 23.8 to 23.3, 2 va...
+                                            StaticText, 0x10bdce940, {{32.0, 737.7}, {101.0, 14.3}}, label: 'Dec 3 at 11:00 AM'
+                                            StaticText, 0x10bdcea80, {{141.0, 737.7}, {63.0, 14.3}}, label: 'Health App'
+                                          Button, 0x10bdcebc0, {{32.0, 776.3}, {318.0, 78.3}}, identifier: 'body-history-metric-height', label: 'Height, 175 cm, First Measurement, Dec 3 at 10:00 AM, InBody Result'
+                                            StaticText, 0x10bdced00, {{34.0, 784.3}, {76.0, 18.0}}, label: 'Height'
+                                            Other, 0x10bdcee40, {{250.0, 776.3}, {75.3, 33.7}}, label: '175 cm'
+                                              StaticText, 0x10bdcef80, {{250.0, 776.3}, {55.7, 33.7}}, label: '175'
+                                              StaticText, 0x10bdcf0c0, {{307.7, 791.7}, {17.7, 14.3}}, label: 'cm'
+                                            Image, 0x10bdcf200, {{34.0, 785.3}, {18.0, 15.7}}, identifier: 'chart.xyaxis.line', label: 'Xy Axis With A Trend Line'
+                                            Image, 0x10bdcf340, {{340.7, 785.7}, {8.3, 14.7}}, identifier: 'chevron.right', label: 'Forward'
+                                            StaticText, 0x10bdcf480, {{32.0, 818.0}, {105.7, 14.3}}, label: 'First Measurement'
+                                            StaticText, 0x10bdcf5c0, {{32.0, 840.3}, {103.0, 14.3}}, label: 'Dec 3 at 10:00 AM'
+                                            StaticText, 0x10bdcf700, {{143.0, 840.3}, {77.7, 14.3}}, label: 'InBody Result'
+                                          StaticText, 0x10bdcf840, {{16.0, 882.7}, {137.7, 24.0}}, label: 'InBody Metrics'
+                                          StaticText, 0x10bdcf980, {{288.3, 887.5}, {77.7, 14.3}}, label: 'InBody Result'
+                                          Other, 0x10bdcfac0, {{16.0, 918.7}, {350.0, 2860.0}}
+                                          Other, 0x10bdcfc00, {{32.0, 934.7}, {318.0, 225.0}}
+                                            Button, 0x10bdcfd40, {{32.0, 934.7}, {318.0, 44.0}}, identifier: 'body-history-metric-skeletalMuscleMass', label: 'Skeletal Muscle Mass, Dec 3 at 10:00 AM, Skeletal Muscle Mass: 32.1 kg'
+                                              StaticText, 0x10bdcfe80, {{32.0, 939.5}, {153.3, 18.0}}, label: 'Skeletal Muscle Mass'
+                                              Other, 0x10bdb8000, {{205.7, 941.7}, {66.0, 30.0}}, label: 'Skeletal Muscle Mass, 10 measurements', value: Nov 24, 2024 at 10...
+                                                Other, 0x10bdb8140, {{202.6, 941.7}, {7.3, 30.0}}, label: 'Nov 24, 2024 at 12 AM to Nov 25, 2024 at 12 AM', value: 32.5 to 32.5, 2 va...
+                                                Other, 0x10bdb8280, {{209.9, 941.7}, {7.3, 30.0}}, label: 'Nov 25, 2024 at 12 AM to Nov 26, 2024 at 12 AM', value: 32.4 to 32.4, 2 va...
+                                                Other, 0x10bdb83c0, {{217.3, 941.7}, {7.3, 30.0}}, label: 'Nov 26, 2024 at 12 AM to Nov 27, 2024 at 12 AM', value: 32.3 to 32.3, 2 va...
+                                                Other, 0x10bdb8500, {{224.6, 941.7}, {7.3, 30.0}}, label: 'Nov 27, 2024 at 12 AM to Nov 28, 2024 at 12 AM', value: 32.2 to 32.2, 2 va...
+                                                Other, 0x10bdb8640, {{231.9, 941.7}, {7.3, 30.0}}, label: 'Nov 28, 2024 at 12 AM to Nov 29, 2024 at 12 AM', value: 32.1 to 32.1, 2 va...
+                                                Other, 0x10bdb8780, {{239.3, 941.7}, {7.3, 30.0}}, label: 'Nov 29, 2024 at 12 AM to Nov 30, 2024 at 12 AM', value: 32.5 to 32.5, 2 va...
+                                                Other, 0x10bdb88c0, {{246.6, 941.7}, {7.3, 30.0}}, label: 'Nov 30, 2024 at 12 AM to Dec 1, 2024 at 12 AM', value: 32.4 to 32.4, 2 va...
+                                                Other, 0x10bdb8a00, {{253.9, 941.7}, {7.3, 30.0}}, label: 'Dec 1, 2024 at 12 AM to Dec 2, 2024 at 12 AM', value: 32.3 to 32.3, 2 va...
+                                                Other, 0x10bdb8b40, {{261.3, 941.7}, {7.3, 30.0}}, label: 'Dec 2, 2024 at 12 AM to Dec 3, 2024 at 12 AM', value: 32.2 to 32.2, 2 va...
+                                                Other, 0x10bdb8c80, {{268.6, 941.7}, {7.3, 30.0}}, label: 'Dec 3, 2024 at 12 AM to Dec 4, 2024 at 12 AM', value: 32.1 to 32.1, 2 va...
+                                              Other, 0x10bdb8dc0, {{279.7, 946.5}, {53.3, 20.3}}, label: 'Skeletal Muscle Mass: 32.1 kg'
+                                                StaticText, 0x10bdb8f00, {{279.7, 946.5}, {37.3, 20.3}}, label: '32.1'
+                                                StaticText, 0x10bdb9040, {{319.0, 951.5}, {14.0, 14.3}}, label: 'kg'
+                                              Image, 0x10bdb9180, {{343.3, 951.3}, {6.0, 10.3}}, identifier: 'chevron.right', label: 'Forward'
+                                              StaticText, 0x10bdb92c0, {{32.0, 959.5}, {103.0, 14.3}}, label: 'Dec 3 at 10:00 AM'
+                                            Button, 0x10bdb9400, {{32.0, 995.0}, {318.0, 44.0}}, identifier: 'body-history-metric-bodyFatMass', label: 'Body Fat Mass, Dec 3 at 10:00 AM, Body Fat Mass: 14.6 kg'
+                                              StaticText, 0x10bdb9540, {{32.0, 999.8}, {104.0, 18.0}}, label: 'Body Fat Mass'
+                                              Other, 0x10bdb9680, {{205.7, 1002.0}, {66.0, 30.0}}, label: 'Body Fat Mass, 10 measurements', value: Nov 24, 2024 at 10...
+                                                Other, 0x10bdb97c0, {{202.6, 1002.0}, {7.3, 30.0}}, label: 'Nov 24, 2024 at 12 AM to Nov 25, 2024 at 12 AM', value: 14.9 to 14.9, 2 va...
+                                                Other, 0x10bdb9900, {{209.9, 1002.0}, {7.3, 30.0}}, label: 'Nov 25, 2024 at 12 AM to Nov 26, 2024 at 12 AM', value: 14.8 to 14.8, 2 va...
+                                                Other, 0x10bdb9a40, {{217.3, 1002.0}, {7.3, 30.0}}, label: 'Nov 26, 2024 at 12 AM to Nov 27, 2024 at 12 AM', value: 14.7 to 14.7, 2 va...
+                                                Other, 0x10bdb9b80, {{224.6, 1002.0}, {7.3, 30.0}}, label: 'Nov 27, 2024 at 12 AM to Nov 28, 2024 at 12 AM', value: 14.6 to 14.6, 2 va...
+                                                Other, 0x10bdb9cc0, {{231.9, 1002.0}, {7.3, 30.0}}, label: 'Nov 28, 2024 at 12 AM to Nov 29, 2024 at 12 AM', value: 15.1 to 15.1, 2 va...
+                                                Other, 0x10bdb9e00, {{239.3, 1002.0}, {7.3, 30.0}}, label: 'Nov 29, 2024 at 12 AM to Nov 30, 2024 at 12 AM', value: 15 to 15, 2 values
+                                                Other, 0x10bdb9f40, {{246.6, 1002.0}, {7.3, 30.0}}, label: 'Nov 30, 2024 at 12 AM to Dec 1, 2024 at 12 AM', value: 14.9 to 14.9, 2 va...
+                                                Other, 0x10bdba080, {{253.9, 1002.0}, {7.3, 30.0}}, label: 'Dec 1, 2024 at 12 AM to Dec 2, 2024 at 12 AM', value: 14.8 to 14.8, 2 va...
+                                                Other, 0x10bdba1c0, {{261.3, 1002.0}, {7.3, 30.0}}, label: 'Dec 2, 2024 at 12 AM to Dec 3, 2024 at 12 AM', value: 14.7 to 14.7, 2 va...
+                                                Other, 0x10bdba300, {{268.6, 1002.0}, {7.3, 30.0}}, label: 'Dec 3, 2024 at 12 AM to Dec 4, 2024 at 12 AM', value: 14.6 to 14.6, 2 va...
+                                              Other, 0x10bdba440, {{279.7, 1006.8}, {53.3, 20.3}}, label: 'Body Fat Mass: 14.6 kg'
+                                                StaticText, 0x10bdba580, {{279.7, 1006.8}, {37.3, 20.3}}, label: '14.6'
+                                                StaticText, 0x10bdba6c0, {{319.0, 1011.8}, {14.0, 14.3}}, label: 'kg'
+                                              StaticText, 0x10bdba800, {{32.0, 1019.8}, {103.0, 14.3}}, label: 'Dec 3 at 10:00 AM'
+                                              Image, 0x10bdba940, {{343.3, 1012.0}, {6.0, 10.3}}, identifier: 'chevron.right', label: 'Forward'
+                                            Button, 0x10bdbaa80, {{32.0, 1055.3}, {318.0, 44.0}}, identifier: 'body-history-metric-totalBodyWater', label: 'Total Body Water, Dec 3 at 10:00 AM, Total Body Water: 42.1 L'
+                                              StaticText, 0x10bdbabc0, {{32.0, 1060.2}, {121.7, 18.0}}, label: 'Total Body Water'
+                                              Other, 0x10bdbad00, {{286.7, 1067.2}, {46.3, 20.3}}, label: 'Total Body Water: 42.1 L'
+                                                StaticText, 0x10bdbae40, {{286.7, 1067.2}, {37.3, 20.3}}, label: '42.1'
+                                                StaticText, 0x10bdbaf80, {{326.0, 1072.2}, {7.0, 14.3}}, label: 'L'
+                                              StaticText, 0x10bdbb0c0, {{32.0, 1080.2}, {103.0, 14.3}}, label: 'Dec 3 at 10:00 AM'
+                                              Image, 0x10bdbb200, {{343.3, 1072.3}, {6.0, 10.3}}, identifier: 'chevron.right', label: 'Forward'
+                                            Button, 0x10bdbb340, {{32.0, 1115.7}, {318.0, 44.0}}, identifier: 'body-history-metric-protein', label: 'Protein, Dec 3 at 10:00 AM, Protein: 11.6 kg'
+                                              StaticText, 0x10bdbb480, {{32.0, 1120.5}, {51.7, 18.0}}, label: 'Protein'
+                                              Other, 0x10bdbb5c0, {{279.7, 1127.5}, {53.3, 20.3}}, label: 'Protein: 11.6 kg'
+                                                StaticText, 0x10bdbb700, {{279.7, 1127.5}, {37.3, 20.3}}, label: '11.6'
+                                                StaticText, 0x10bdbb840, {{319.0, 1132.5}, {14.0, 14.3}}, label: 'kg'
+                                              Image, 0x10bdbb980, {{343.3, 1132.3}, {6.0, 10.3}}, identifier: 'chevron.right', label: 'Forward'
+                                              StaticText, 0x10bdbbac0, {{32.0, 1140.5}, {103.0, 14.3}}, label: 'Dec 3 at 10:00 AM'
+                                      Other, 0x10bdbbc00, {{433.0, 203.0}, {30.0, 416.0}}, label: 'Vertical scroll bar, 9 pages', value: 0%
+                                        Other, 0x10bdbbd40, {{460.0, 206.0}, {3.0, 36.0}}
+                                      Other, 0x10bdbbe80, {{433.0, 203.0}, {30.0, 416.0}}, label: 'Vertical scroll bar, 9 pages', value: 0%
+                                        Other, 0x10a8b8000, {{460.0, 206.0}, {3.0, 36.0}}
+                          Other, 0x10a8b8140, {{191.0, 322.0}, {0.0, 0.0}}
+                Other, 0x10a8b8280, {{0.0, 0.0}, {466.0, 678.0}}
+                  Toolbar, 0x10a8b83c0, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10a8b8500, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x10a8b8640, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x10a8b8780, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x10a8b88c0, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x10a8b8a00, {{394.0, 174.0}, {48.0, 48.0}}
+                              Other, 0x10a8b8b40, {{394.0, 174.0}, {48.0, 48.0}}
+                                Other, 0x10a8b8c80, {{399.0, 179.0}, {38.0, 38.0}}
+                                  Other, 0x10a8b8dc0, {{399.0, 179.0}, {38.0, 38.0}}
+                                    Button, 0x10a8b8f00, {{399.0, 179.0}, {38.0, 38.0}}, identifier: 'BackButton', label: 'Back'
+                        Other, 0x10a8b9040, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x10a8b9180, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x10a8b92c0, {{394.0, 442.0}, {48.0, 212.0}}
+                              Other, 0x10a8b9400, {{394.0, 442.0}, {48.0, 212.0}}
+                                Other, 0x10a8b9540, {{394.0, 442.0}, {48.0, 212.0}}
+                                  Other, 0x10a8b9680, {{394.0, 442.0}, {48.0, 212.0}}
+                                    Other, 0x10a8b97c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                      Other, 0x10a8b9900, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x10a8b9a40, {{394.0, 442.0}, {44.0, 58.0}}
+                                        Other, 0x10a8b9b80, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Button, 0x10a8b9cc0, {{396.0, 444.0}, {44.0, 58.0}}, identifier: 'tab-today', label: 'Today'
+                                            Image, 0x10a8b9e00, {{405.3, 456.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                                          Button, 0x10a8b9f40, {{396.0, 494.0}, {44.0, 58.0}}, identifier: 'tab-activity', label: 'Activity'
+                                            Image, 0x10a8ba080, {{406.3, 507.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                                          Button, 0x10a8ba1c0, {{396.0, 544.0}, {44.0, 58.0}}, identifier: 'tab-wellness', label: 'Wellness', Selected
+                                            Image, 0x10a8ba300, {{403.7, 560.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                                          Button, 0x10a8ba440, {{396.0, 594.0}, {44.0, 58.0}}, identifier: 'tab-life', label: 'Life'
+                                            Image, 0x10a8ba580, {{402.0, 609.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                                        Other, 0x10a8ba6c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x10a8ba800, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Other, 0x10a8ba940, {{394.0, 442.0}, {48.0, 212.0}}
+                                            Other, 0x10a8baa80, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x10a8babc0, {{394.0, 442.0}, {48.0, 212.0}}
+                                                Other, 0x10a8bad00, {{394.0, 442.0}, {48.0, 212.0}}
+                                                  Other, 0x10a8bae40, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x10a8baf80, {{394.0, 442.0}, {48.0, 212.0}}
+                                                Other, 0x10a8bb0c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x10a8bb200, {{396.0, 544.0}, {44.0, 58.0}}
+                                          Other, 0x10a8bb340, {{396.0, 544.0}, {44.0, 58.0}}
+                                            Other, 0x10a8bb480, {{396.0, 544.0}, {44.0, 58.0}}
+                                            Other, 0x10a8bb5c0, {{396.0, 544.0}, {44.0, 58.0}}
+                                              Other, 0x10a8bb700, {{396.0, 544.0}, {44.0, 58.0}}
+                                                Other, 0x10a8bb840, {{396.0, 544.0}, {44.0, 58.0}}
+                                                  Other, 0x10a8bb980, {{396.0, 544.0}, {44.0, 58.0}}
+                                                Other, 0x10a8bbac0, {{396.0, 544.0}, {44.0, 58.0}}
+                                              Other, 0x10a8bbc00, {{396.0, 544.0}, {44.0, 58.0}}
+              Other, 0x10a8bbd40, {{191.0, 322.0}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x10bdb7700, pid: 5396, label: 'Dune'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10a8bbe80, pid: 5396, label: 'Dune'
+  }

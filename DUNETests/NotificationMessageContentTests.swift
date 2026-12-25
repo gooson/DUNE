@@ -54,4 +54,30 @@ struct NotificationMessageContentTests {
         #expect(NotificationMessageContent(message: "BMI: 24.9\nBMI: 25.0", insightType: .bmiUpdate)
             .measurements.map(\.value) == ["24.9", "25.0"])
     }
+
+    @Test("Highlights the saved weight without changing measurement indices", arguments: [
+        "Weight", "체중", "体重"
+    ])
+    func featuredWeight(label: String) {
+        let content = NotificationMessageContent(
+            message: "BMI: 24.7\n체지방: 23.5%\n\(label): 73.1kg (+0.8)", insightType: .bmiUpdate
+        )
+        #expect(content.featuredIndex == 2)
+        #expect(content.measurements[2].reading == "73.1kg")
+        #expect(content.measurements[2].change == "+0.8 kg")
+        #expect(content.measurements[2].value == "73.1kg (+0.8)")
+    }
+
+    @Test("Preserves explicit change units, decimal commas and absent changes")
+    func savedChanges() {
+        let content = NotificationMessageContent(
+            message: "Weight: 75,0 kg (−0,5 kg)\nBMI: 24.9", insightType: .weightUpdate
+        )
+        #expect(content.featuredIndex == 0)
+        #expect(content.measurements[0].reading == "75,0 kg")
+        #expect(content.measurements[0].change == "−0,5 kg")
+        #expect(content.measurements[1].change == nil)
+        let pair = NotificationMessageContent(message: "BMI: 24.9\nBody fat: 23.5%", insightType: .bmiUpdate)
+        #expect(pair.featuredIndex == nil)
+    }
 }

@@ -583,16 +583,19 @@ struct BodyHistoryDetailView: View {
                     Spacer()
                     Text("Latest 10 Measurements").font(.caption).foregroundStyle(.secondary)
                 }
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: DS.Spacing.md), count: dynamicTypeSize.isAccessibilitySize ? 1 : 2), spacing: DS.Spacing.md) {
-                    ForEach(primary) { metric in
-                        let points = BodyCompositionViewModel.metricPoints(events: events, metric: metric)
-                        if let latest = points.first {
-                            NavigationLink(value: metric) {
-                                metricTile(metric, latest: latest, points: points)
-                                    .contentShape(Rectangle())
+                StandardCard {
+                    VStack(spacing: DS.Spacing.md) {
+                        ForEach(primary) { metric in
+                            let points = BodyCompositionViewModel.metricPoints(events: events, metric: metric)
+                            if let latest = points.first {
+                                NavigationLink(value: metric) {
+                                    metricRow(metric, latest: latest, points: points)
+                                        .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("body-history-metric-\(metric.id)")
+                                if metric != primary.last { Divider() }
                             }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("body-history-metric-\(metric.id)")
                         }
                     }
                 }
@@ -647,37 +650,55 @@ struct BodyHistoryDetailView: View {
         }
     }
 
-    private func metricTile(_ metric: BodyHistoryMetric, latest: BodyHistoryPoint, points: [BodyHistoryPoint]) -> some View {
-        StandardCard {
-            VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                HStack(alignment: .top, spacing: DS.Spacing.xs) {
-                    Image(systemName: metric.iconName)
-                        .foregroundStyle(DS.Color.body)
-                        .accessibilityHidden(true)
-                    Text(metric.label).font(.subheadline.weight(.semibold))
+    private func metricRow(_ metric: BodyHistoryMetric, latest: BodyHistoryPoint, points: [BodyHistoryPoint]) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: DS.Spacing.md) {
+                    metricTitle(metric)
                     Spacer(minLength: 0)
-                    Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary)
+                    BodyHistoryNumber(value: latest.value, metric: metric, font: DS.Typography.cardScore, includesLabel: false)
+                    Image(systemName: "chevron.right").foregroundStyle(.secondary)
                 }
-                BodyHistoryNumber(value: latest.value, metric: metric, font: DS.Typography.cardScore)
-                if points.count > 1 {
-                    BodyHistoryChart(points: Array(points.prefix(10)), metric: metric, mini: true)
-                        .frame(height: 42)
-                } else {
-                    Text("First Measurement")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .frame(height: 42)
+                VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                    HStack {
+                        metricTitle(metric)
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right").foregroundStyle(.secondary)
+                    }
+                    BodyHistoryNumber(value: latest.value, metric: metric, font: DS.Typography.cardScore, wrapValue: true, includesLabel: false)
                 }
-                VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
-                    Text(latest.date, format: .dateTime.month(.abbreviated).day().hour().minute())
-                    Text(latest.source.displayTitle)
-                }
-                .font(.caption)
-                .foregroundStyle(.secondary)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            if points.count > 1 {
+                BodyHistoryChart(points: Array(points.prefix(10)), metric: metric, mini: true)
+                    .frame(height: 42)
+            } else {
+                Text("First Measurement")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: DS.Spacing.sm) { metricSource(latest) }
+                VStack(alignment: .leading, spacing: DS.Spacing.xxs) { metricSource(latest) }
+            }
+            .font(.caption)
+            .foregroundStyle(.secondary)
         }
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .accessibilityElement(children: .combine)
+    }
+
+    private func metricTitle(_ metric: BodyHistoryMetric) -> some View {
+        Label {
+            Text(metric.label).font(.subheadline.weight(.semibold))
+        } icon: {
+            Image(systemName: metric.iconName).foregroundStyle(DS.Color.body)
+        }
+    }
+
+    @ViewBuilder
+    private func metricSource(_ point: BodyHistoryPoint) -> some View {
+        Text(point.date, format: .dateTime.month(.abbreviated).day().hour().minute())
+        Text(point.source.displayTitle)
     }
 }
 
@@ -822,6 +843,8 @@ private struct BodyHistoryNumber: View {
     let value: Double
     let metric: BodyHistoryMetric
     let font: Font
+    var wrapValue = false
+    var includesLabel = true
 
     var body: some View {
         // Preserve precision for regional and water-ratio readings without inflating ordinary readings.
@@ -835,9 +858,10 @@ private struct BodyHistoryNumber: View {
                 Text(metric.unit).font(.caption.weight(.medium)).foregroundStyle(.secondary)
             }
         }
-        .fixedSize(horizontal: true, vertical: true)
+        .fixedSize(horizontal: !wrapValue, vertical: true)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: ["\(metric.label):", formatted, metric.unit].filter { !$0.isEmpty }.joined(separator: " ")))
+        .accessibilityLabel(Text(verbatim: [includesLabel ? "\(metric.label):" : "", formatted, metric.unit]
+            .filter { !$0.isEmpty }.joined(separator: " ")))
     }
 
     static func formatted(value: Double, metric: BodyHistoryMetric) -> String {

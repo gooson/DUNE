@@ -231,6 +231,103 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
         )
     }
 
+    func testWorkoutStatistics() {
+        launchSurface(tab: "train", arguments: ["--ui-workout-name-audit", "--ui-test-theme", "redBreath",
+                                                "--ui-test-style", "dark"], scenario: .activityExerciseSeeded)
+        navigateToActivity()
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.activityRecentSeeAll, maxSwipes: 20))
+        app.buttons[AXID.activityRecentSeeAll].firstMatch.auditTap()
+        XCTAssertTrue(element(AXID.exerciseViewScreen).waitForExistence(timeout: 10))
+        let row = "exercise-row-ui-name-audit-custom"
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(row, maxSwipes: 12))
+        element(row).auditTap()
+
+        let scroll = app.scrollViews[AXID.healthkitWorkoutDetailScreen].firstMatch
+        XCTAssertTrue(scroll.waitForExistence(timeout: 10))
+        let statistics = element("workout-statistics")
+        XCTAssertTrue(statistics.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.revealFullyVisible("workout-statistics", in: scroll))
+        let average = statistics.descendants(matching: .any).matching(NSPredicate(
+            format: "label CONTAINS %@ AND label CONTAINS %@ AND label CONTAINS %@",
+            "Avg Heart Rate", "130", "bpm"
+        )).firstMatch
+        XCTAssertTrue(average.waitForExistence(timeout: 5))
+        XCTAssertTrue(scroll.frame.contains(average.frame))
+        capture("W28-workout-statistics")
+    }
+
+    func testExercisePeriodTotals() {
+        launchSurface(tab: "today", arguments: ["--ui-workout-name-audit", "--ui-today-workout-row-fixture",
+                                                "--ui-test-theme", "redBreath", "--ui-test-style", "dark"])
+        navigateToDashboard()
+        let row = "dashboard-workout-exercise-compact-run"
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(row, maxSwipes: 20))
+        let dashboard = app.scrollViews["dashboard-root-scroll"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible(row, in: dashboard))
+        let running = app.buttons[row].firstMatch
+        XCTAssertTrue(running.label.contains("Running"))
+        XCTAssertTrue(running.label.contains("5.0") && running.label.contains("km"), running.label)
+        capture("T03-running-row")
+        // The center of a compact workout row falls between its title and value.
+        running.auditTap()
+
+        let scroll = element("metric-detail-screen-exercise")
+        XCTAssertTrue(scroll.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.navigationBars["Running"].waitForExistence(timeout: 5))
+        let totals = element("exercise-period-totals")
+        XCTAssertTrue(totals.waitForExistence(timeout: 15))
+        XCTAssertTrue(app.revealFullyVisible("exercise-period-totals", in: scroll))
+        for (title, value) in [("Duration", "30 min"), ("Workouts", "1"), ("Calories", "200 kcal"), ("Distance", "5.0 km")] {
+            let item = totals.descendants(matching: .any).matching(NSPredicate(
+                format: "label CONTAINS %@ AND label CONTAINS %@", title, value
+            )).firstMatch
+            XCTAssertTrue(item.waitForExistence(timeout: 5), "\(title) \(value)")
+            XCTAssertTrue(scroll.frame.contains(item.frame))
+        }
+        capture("T06-exercise-period-totals")
+    }
+
+    func testBodyHistoryMetricRows() {
+        launchSurface(tab: "wellness", arguments: ["--uitest-inbody-history-fixture",
+                                                   "--ui-test-theme", "redBreath", "--ui-test-style", "dark"])
+        navigateToWellness()
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-link-bodyhistory", maxSwipes: 12))
+        element("wellness-link-bodyhistory").auditTap()
+        XCTAssertTrue(element("body-history-detail-screen").waitForExistence(timeout: 15))
+        element("body-history-mode-metrics").auditTap()
+        let weight = element("body-history-metric-weight")
+        let bmi = element("body-history-metric-bodyMassIndex")
+        XCTAssertTrue(weight.waitForExistence(timeout: 10))
+        XCTAssertTrue(bmi.waitForExistence(timeout: 10))
+        XCTAssertTrue(weight.label.contains("kg"), weight.label)
+        XCTAssertTrue(bmi.label.contains("BMI"), bmi.label)
+        XCTAssertLessThanOrEqual(weight.frame.maxY, bmi.frame.minY)
+        capture("H06-body-history-metric-rows")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("body-history-metric-bodyMassIndex", maxSwipes: 8))
+        bmi.auditTap()
+        XCTAssertTrue(element("body-history-metric-detail").waitForExistence(timeout: 10))
+        element("body-history-metric-period-all").auditTap()
+        XCTAssertTrue(element("body-history-metric-count").waitForExistence(timeout: 10))
+    }
+
+    func testPersonalRecordRows() {
+        launchSurface(tab: "train", arguments: ["--ui-test-theme", "redBreath", "--ui-test-style", "dark"],
+                      scenario: .activityExerciseSeeded)
+        navigateToActivity()
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("activity-section-pr-content", maxSwipes: 16))
+        let records = app.buttons["activity-section-pr-content"].firstMatch
+        XCTAssertTrue(records.waitForExistence(timeout: 10))
+        let numeric = NSPredicate(format: "label MATCHES %@", "^[0-9][0-9.,:'\"msh]*$")
+        let value = records.staticTexts.matching(numeric).firstMatch
+        XCTAssertTrue(value.waitForExistence(timeout: 10))
+        let scroll = app.scrollViews[AXID.activityRootScroll].firstMatch
+        for _ in 0..<8 where !value.isHittable { scroll.swipeUp(velocity: .slow) }
+        XCTAssertTrue(value.isHittable)
+        capture("A01-personal-record-rows")
+        value.auditTap()
+        XCTAssertTrue(element("activity-personal-records-detail-screen").waitForExistence(timeout: 15))
+    }
+
     func testActivityHealthKitWorkoutShowsPeriodHistory() {
         // This fixture is used by both the Activity list and WorkoutQueryService.
         launchSurface(tab: "train", arguments: ["--ui-workout-name-audit"], scenario: .activityExerciseSeeded)

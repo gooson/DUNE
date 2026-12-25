@@ -384,7 +384,13 @@ enum TestDataSeeder {
 
     /// Opt-in dense Today row fixture. Its title matches a real exercise definition.
     static func todayWorkoutRowFixture() -> [HealthMetric] {
-        [HealthMetric(
+        // A navigation audit must show the same run on Today and in the workout query.
+        let run = ProcessInfo.processInfo.arguments.contains("--ui-workout-name-audit")
+            ? SimulatorAdvancedMockDataSet.workoutNameAuditFixtures(
+                referenceDate: SimulatorAdvancedMockDataModeStore.referenceDate ?? Date()
+            ).first { $0.activityType == .running }
+            : nil
+        return [HealthMetric(
             id: "exercise-compact-row",
             name: String(localized: "Seated Cable Row"),
             value: 34,
@@ -397,8 +403,8 @@ enum TestDataSeeder {
             workoutTypeKey: "Seated Cable Row"
         ), HealthMetric(
             id: "exercise-compact-run", name: String(localized: "Running"),
-            value: 10, unit: "km", change: nil,
-            date: Calendar.current.date(byAdding: .day, value: -4, to: Date()) ?? Date(),
+            value: run?.distance.map { $0 / 1_000 } ?? 10, unit: "km", change: nil,
+            date: run?.date ?? Calendar.current.date(byAdding: .day, value: -4, to: Date()) ?? Date(),
             category: .exercise, isHistorical: true,
             iconOverride: "figure.run", workoutTypeKey: "Running"
         ), HealthMetric(
@@ -1605,11 +1611,14 @@ enum TestDataSeeder {
                 return previews
             }
             if ProcessInfo.processInfo.arguments.contains("--ui-design-map-notification-details") {
+                let showsWeightChange = ProcessInfo.processInfo.arguments.contains("--ui-body-composition-weight-change")
                 insights.insert(contentsOf: [
                     HealthInsight(
                         type: .bmiUpdate,
                         title: String(localized: "Body Composition Update"),
-                        body: "BMI: 24.9\nBody fat: 23.5%",
+                        body: showsWeightChange
+                            ? "BMI: 24.7\n체지방: 23.5%\nWeight: 73.1kg (+0.8)"
+                            : "BMI: 24.9\nBody fat: 23.5%",
                         severity: .informational,
                         date: Date(timeIntervalSince1970: 1_794_645_780)
                     ),

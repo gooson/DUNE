@@ -348,6 +348,38 @@ final class DesignMapNotificationDetailTests: SeededUITestBaseCase {
             .waitForExistence(timeout: 10), "The HRV notification should still open HRV detail")
     }
 
+    func testBodyCompositionWeightChange() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments += [
+            "--ui-body-composition-weight-change", "--ui-test-theme", "redBreath", "--ui-test-style", "dark"
+        ]
+        launchApp(with: configuration)
+        openNotificationDetail(title: bodyCompositionTitle, screen: "notification-message-detail-screen")
+
+        let scroll = app.scrollViews["notification-message-detail-screen"].firstMatch
+        XCTAssertTrue(scroll.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.descendants(matching: .any)["notification-message-measurements"].firstMatch.exists)
+        let bmi = app.staticTexts["notification-measurement-value-0"].firstMatch
+        let fat = app.staticTexts["notification-measurement-value-1"].firstMatch
+        let weight = app.staticTexts["notification-measurement-value-2"].firstMatch
+        let change = app.staticTexts["notification-measurement-change-2"].firstMatch
+        for value in [weight, change, bmi, fat] {
+            XCTAssertTrue(value.waitForExistence(timeout: 5))
+            XCTAssertTrue(detailViewport(for: scroll).contains(value.frame), value.label)
+        }
+        XCTAssertEqual(bmi.label, "24.7")
+        XCTAssertEqual(fat.label, "23.5%")
+        XCTAssertEqual(weight.label.replacingOccurrences(of: " ", with: ""), "73.1kg")
+        XCTAssertTrue(change.label.contains("+0.8"))
+        XCTAssertLessThan(weight.frame.maxY, bmi.frame.minY)
+        XCTAssertLessThan(change.frame.maxY, bmi.frame.minY)
+        XCTAssertLessThan(bmi.frame.maxX, fat.frame.minX)
+        XCTAssertFalse(app.staticTexts["notification-message-body"].exists)
+        VisualAudit.capture("T12-weight-change-three-measurements")
+        addScreenshotAttachment(named: "T12-weight-change-three-measurements")
+        tapBodyCompositionBack()
+    }
+
     func testBodyCompositionNotificationDetail() throws {
         openNotificationDetail(title: bodyCompositionTitle,
                                screen: "notification-message-detail-screen")

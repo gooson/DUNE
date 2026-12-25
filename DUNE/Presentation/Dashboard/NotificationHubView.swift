@@ -904,44 +904,20 @@ private struct NotificationMessageDetailView: View {
     }
 
     private var palette: ScoreHeroPalette { ScoreHeroPalette(theme: theme, colorScheme: colorScheme) }
+    @ScaledMetric(relativeTo: .largeTitle) private var featuredSize: CGFloat = 54
+
+    private var changeAccent: Color {
+        guard theme == .redBreath, let edition = ArtistThemeEdition.forTheme(theme) else {
+            return palette.heroAccent
+        }
+        return edition.accent(for: .dark)
+    }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.lg) {
-                HStack(alignment: .top, spacing: DS.Spacing.lg) {
-                    if !dynamicTypeSize.isAccessibilitySize {
-                        Image(systemName: insightType.settingsIcon)
-                            .font(.title2)
-                            .foregroundStyle(palette.heroAccent)
-                            .padding(DS.Spacing.md)
-                            .background(
-                                palette.muted.opacity(DS.Opacity.overlay),
-                                in: RoundedRectangle(cornerRadius: DS.Radius.lg)
-                            )
-                            .accessibilityHidden(true)
-                    }
-
-                    VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                        Text(title)
-                            .font(.title2.bold())
-                            .foregroundStyle(palette.ink)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .accessibilityIdentifier("notification-message-title")
-                            .accessibilityAddTraits(.isHeader)
-
-                        Text(createdAt, format: .dateTime.year().month(.abbreviated).day().hour().minute())
-                            .font(.caption)
-                            .foregroundStyle(palette.muted)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .accessibilityIdentifier("notification-message-date")
-                    }
-                }
-                .padding(DS.Spacing.xl)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(palette.surface, in: RoundedRectangle(cornerRadius: DS.Radius.xxl))
-
                 if content.measurements.isEmpty {
+                    header
                     StandardCard {
                         Text(message)
                             .font(.body)
@@ -965,31 +941,123 @@ private struct NotificationMessageDetailView: View {
         .englishNavigationTitle("Notification")
     }
 
+    private var header: some View {
+        HStack(alignment: .top, spacing: DS.Spacing.lg) {
+            if content.measurements.isEmpty && !dynamicTypeSize.isAccessibilitySize {
+                Image(systemName: insightType.settingsIcon)
+                    .font(.title2)
+                    .foregroundStyle(palette.heroAccent)
+                    .padding(DS.Spacing.md)
+                    .background(palette.muted.opacity(DS.Opacity.overlay), in: .rect(cornerRadius: DS.Radius.lg))
+                    .accessibilityHidden(true)
+            }
+            VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                Text(title)
+                    .font(.title2.bold())
+                    .foregroundStyle(palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("notification-message-title")
+                    .accessibilityAddTraits(.isHeader)
+                Text(createdAt, format: .dateTime.year().month(.abbreviated).day().hour().minute())
+                    .font(.caption)
+                    .foregroundStyle(palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("notification-message-date")
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(DS.Spacing.xl)
+        .background(content.measurements.isEmpty ? palette.surface : .clear, in: .rect(cornerRadius: DS.Radius.xxl))
+    }
+
     private var measurementCards: some View {
-        LazyVGrid(
-            columns: Array(repeating: GridItem(.flexible(), alignment: .top),
-                           count: dynamicTypeSize.isAccessibilitySize ? 1 : 2),
-            alignment: .leading, spacing: DS.Spacing.md
-        ) {
-            ForEach(Array(content.measurements.enumerated()), id: \.offset) { index, measurement in
-                StandardCard {
-                    VStack(alignment: .leading, spacing: DS.Spacing.md) {
-                        Text(measurement.label)
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                        Text(measurement.value)
-                            .font(.system(.largeTitle, design: .rounded, weight: .semibold))
-                            .foregroundStyle(.primary)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .accessibilityIdentifier("notification-measurement-value-\(index)")
+        let featured = content.featuredIndex
+        let remaining = content.measurements.indices.filter { $0 != featured }
+        return VStack(spacing: DS.Spacing.lg) {
+            VStack(alignment: .leading, spacing: DS.Spacing.lg) {
+                header
+                if let featured {
+                    measurement(at: featured, prominent: true)
+                        .padding(.horizontal, DS.Spacing.xl)
+                        .padding(.bottom, DS.Spacing.xl)
+                }
+            }
+            .background {
+                RoundedRectangle(cornerRadius: DS.Radius.xxl)
+                    .fill(palette.surface)
+                    .overlay(alignment: .trailing) {
+                        if theme == .redBreath, let edition = ArtistThemeEdition.forTheme(theme),
+                           let image = edition.artwork(for: .today, scheme: colorScheme).poster {
+                            Image(uiImage: image)
+                                .resizable()
+                                .scaledToFill()
+                                .mask(LinearGradient(colors: [.clear, .black], startPoint: .leading, endPoint: .trailing))
+                                .opacity(colorScheme == .dark ? 0.48 : 0.32)
+                                .overlay {
+                                    LinearGradient(
+                                        colors: [palette.surface.opacity(0.85), .clear, palette.surface.opacity(0.8)],
+                                        startPoint: .top, endPoint: .bottom
+                                    )
+                                }
+                                .accessibilityHidden(true)
+                        }
                     }
-                    .textSelection(.enabled)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .clipShape(.rect(cornerRadius: DS.Radius.xxl))
+            }
+            if !remaining.isEmpty {
+                StandardCard {
+                    let layout = dynamicTypeSize.isAccessibilitySize
+                        ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.lg))
+                        : AnyLayout(HStackLayout(alignment: .top, spacing: DS.Spacing.lg))
+                    layout {
+                        ForEach(remaining, id: \.self) { index in
+                            measurement(at: index, prominent: false)
+                        }
+                    }
                 }
             }
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("notification-message-measurements")
+    }
+
+    private func measurement(at index: Int, prominent: Bool) -> some View {
+        let item = content.measurements[index]
+        return VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            Text(item.label)
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(prominent ? palette.muted : Color.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(item.reading)
+                .font(prominent ? .system(size: featuredSize, weight: .bold, design: .rounded) : DS.Typography.heroScore)
+                .foregroundStyle(prominent ? palette.ink : Color.primary)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("notification-measurement-value-\(index)")
+            if let change = item.change {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: DS.Spacing.sm) { changeLabel(change, index: index, prominent: prominent) }
+                    VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                        changeLabel(change, index: index, prominent: prominent)
+                    }
+                }
+            }
+        }
+        .textSelection(.enabled)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder
+    private func changeLabel(_ change: String, index: Int, prominent: Bool) -> some View {
+        Text("Since last measurement")
+            .font(.caption)
+            .foregroundStyle(prominent ? palette.muted : Color.secondary)
+        Text(change)
+            .font(.headline.monospacedDigit())
+            .foregroundStyle(prominent ? changeAccent : theme.accentColor)
+            .padding(.horizontal, DS.Spacing.sm)
+            .padding(.vertical, DS.Spacing.xs)
+            .background(changeAccent.opacity(0.14), in: Capsule())
+            .accessibilityIdentifier("notification-measurement-change-\(index)")
     }
 }
 

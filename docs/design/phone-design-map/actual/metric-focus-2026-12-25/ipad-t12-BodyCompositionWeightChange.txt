@@ -1,0 +1,82 @@
+Attributes: Application, 0x10da23980, pid: 99965, label: 'Dune'
+Element subtree:
+ →Application, 0x10da23980, pid: 99965, label: 'Dune'
+    Window (Main), 0x10da23ac0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10da23c00, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10da23d40, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10da22d00, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x10da20dc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x10da20f00, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x10da21040, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x10da21180, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x10da212c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x10da21400, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x10da21540, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        Other, 0x10da21680, {{0.0, 96.0}, {1032.0, 1280.0}}
+                          Other, 0x10da217c0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                            Other, 0x10da21900, {{0.0, 96.0}, {1032.0, 1280.0}}
+                              Other, 0x10da21a40, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                Other, 0x10da21b80, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                  Other, 0x10da21cc0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                    Other, 0x10da21e00, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                      Other, 0x10da21f40, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                        NavigationBar, 0x10da248c0, {{0.0, 150.0}, {1032.0, 54.0}}, identifier: 'Notification'
+                                          Button, 0x10da24000, {{10.0, 150.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Notifications'
+                                          StaticText, 0x10da24140, {{469.5, 161.5}, {92.5, 21.0}}, label: 'Notification'
+                                        Other, 0x10da24280, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                          Other, 0x10da243c0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                            Other, 0x10da24500, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                              Other, 0x10da24640, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                                Image, 0x10da24780, {{0.0, -12.0}, {1032.0, 1388.0}}
+                                                ScrollView, 0x10da27c00, {{0.0, 96.0}, {1032.0, 1280.0}}, identifier: 'notification-message-detail-screen'
+                                                  Other, 0x10da27d40, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                                    Other, 0x10da27e80, {{0.0, 96.0}, {1032.0, 148.0}}
+                                                  Other, 0x10729b5c0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                                  Other, 0x1072988c0, {{0.0, 204.0}, {1032.0, 407.0}}
+                                                    Other, 0x10729b840, {{176.0, 210.0}, {680.0, 385.0}}, identifier: 'notification-message-measurements'
+                                                      Image, 0x10729b200, {{176.0, 210.0}, {680.0, 272.0}}
+                                                      StaticText, 0x10729b980, {{196.0, 240.0}, {268.5, 26.5}}, identifier: 'notification-message-title', label: 'Body Composition Update'
+                                                      StaticText, 0x107299040, {{196.0, 274.5}, {139.0, 14.5}}, identifier: 'notification-message-date', label: 'Nov 14, 2026 at 5:43 PM'
+                                                      StaticText, 0x10a8fd540, {{180.0, 335.0}, {196.5, 96.5}}, identifier: 'notification-measurement-value-2', label: '73.1kg'
+                                                      StaticText, 0x10a8ff5c0, {{196.0, 325.0}, {49.5, 18.0}}, label: 'Weight'
+                                                      StaticText, 0x10a8ff700, {{331.5, 411.5}, {93.0, 52.5}}, identifier: 'notification-measurement-change-2', label: '+0.8 kg'
+                                                      StaticText, 0x10a8ff840, {{196.0, 430.5}, {135.5, 14.5}}, label: 'Since last measurement'
+                                                      Other, 0x10a8ff980, {{176.0, 488.0}, {680.0, 107.0}}
+                                                      StaticText, 0x10a8ffac0, {{180.0, 518.0}, {104.0, 73.0}}, identifier: 'notification-measurement-value-0', label: '24.7'
+                                                      StaticText, 0x10a8fdcc0, {{196.0, 508.0}, {27.0, 18.0}}, label: 'BMI'
+                                                      StaticText, 0x10a8fc280, {{508.0, 518.0}, {136.5, 73.0}}, identifier: 'notification-measurement-value-1', label: '23.5%'
+                                                      StaticText, 0x10a8fc640, {{524.0, 508.0}, {39.0, 18.0}}, label: '체지방'
+                                                  Other, 0x10a8fc780, {{999.0, 204.0}, {30.0, 1142.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                    Other, 0x1073cf5c0, {{1026.0, 952.0}, {3.0, 395.5}}
+                                                  Other, 0x1073cd680, {{999.0, 204.0}, {30.0, 1142.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                    Other, 0x1073cd900, {{1026.0, 952.0}, {3.0, 395.5}}
+                                        Toolbar, 0x1073cd7c0, {{0.0, 96.0}, {1032.0, 1280.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                          Other, 0x1073ccb40, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                Toolbar, 0x1073cde00, {{0.0, 96.0}, {1032.0, 1280.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                  Other, 0x1073cdcc0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                            Other, 0x1073cd2c0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                              Other, 0x1073cebc0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                          Other, 0x1073ce440, {{516.0, 726.0}, {0.0, 0.0}}
+                Other, 0x1073cdb80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x1073cf340, {{0.0, 32.0}, {1032.0, 44.0}}
+                    Button, 0x1073cea80, {{321.5, 36.0}, {56.0, 36.0}}, identifier: 'ToggleSideBar', label: 'Toggle sidebar'
+                    Button, 0x1073cef80, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today', Selected
+                      Button, 0x1073cf480, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today', Selected
+                    Button, 0x1073cf0c0, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity'
+                      Button, 0x1073cf200, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity'
+                    Button, 0x10da28000, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                      Button, 0x10da28140, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                    Button, 0x10da28280, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+                      Button, 0x10da283c0, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+              Other, 0x10da28500, {{0.0, 32.0}, {1032.0, 1324.0}}
+              Other, 0x10da28640, {{516.0, 694.0}, {0.0, 0.0}}
+    Window, 0x10da28780, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10da288c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10da28a00, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x10da23980, pid: 99965, label: 'Dune'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10da28b40, pid: 99965, label: 'Dune'
+  }

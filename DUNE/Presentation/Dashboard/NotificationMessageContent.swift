@@ -9,9 +9,34 @@ struct NotificationMessageContent {
     struct Measurement: Equatable {
         let label: String
         let value: String
+
+        // Saved messages can come from a different language than the current app.
+        var isWeight: Bool {
+            ["weight", "체중", "体重"].contains(label.lowercased())
+        }
+
+        var reading: String {
+            guard isWeight, let start = value.firstIndex(of: "(") else { return value }
+            return value[..<start].trimmingCharacters(in: .whitespaces)
+        }
+
+        var change: String? {
+            guard isWeight, let start = value.firstIndex(of: "("), value.last == ")" else { return nil }
+            let delta = value[value.index(after: start)..<value.index(before: value.endIndex)]
+            if delta.last?.isNumber == true {
+                for unit in ["kg", "lbs", "lb"] where reading.hasSuffix(unit) {
+                    return "\(delta) \(unit)"
+                }
+            }
+            return String(delta)
+        }
     }
 
     let measurements: [Measurement]
+
+    var featuredIndex: Int? {
+        measurements.firstIndex(where: \.isWeight) ?? (measurements.count == 2 ? nil : measurements.indices.first)
+    }
 
     init(message: String, insightType: HealthInsight.InsightType) {
         guard [.weightUpdate, .bodyFatUpdate, .bmiUpdate].contains(insightType) else {

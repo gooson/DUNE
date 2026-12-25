@@ -315,10 +315,7 @@ struct HealthKitWorkoutDetailView: View {
         let isWalkingWorkout = workout.activityType == .walking
 
         return VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-            LazyVGrid(columns: dynamicTypeSize.isAccessibilitySize
-                ? [GridItem(.flexible())]
-                : [GridItem(.flexible(), spacing: DS.Spacing.sm),
-                   GridItem(.flexible(), spacing: DS.Spacing.sm)], spacing: DS.Spacing.sm) {
+            VStack(spacing: DS.Spacing.xs) {
                 // Heart rate avg
                 if cardioSport == nil, let hrAvg {
                     statCard(
@@ -326,7 +323,8 @@ struct HealthKitWorkoutDetailView: View {
                         iconColor: .red,
                         title: "Avg Heart Rate",
                         value: Int(hrAvg).formattedWithSeparator,
-                        unit: "bpm"
+                        unit: "bpm",
+                        style: .prominent
                     )
                 } else if cardioSport == nil, showDistanceCoreMetrics {
                     noDataStatCard(
@@ -440,6 +438,8 @@ struct HealthKitWorkoutDetailView: View {
                     )
                 }
             }
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("workout-statistics")
 
             if isWalkingWorkout {
                 Picker("Step Range", selection: $viewModel.selectedStepRange) {
@@ -460,48 +460,48 @@ struct HealthKitWorkoutDetailView: View {
         }
     }
 
-    private func statCard(icon: String, iconColor: Color, title: LocalizedStringKey, value: String, unit: String) -> some View {
-        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-            HStack(spacing: DS.Spacing.xs) {
-                Image(systemName: icon)
-                    .font(.caption)
-                    .foregroundStyle(iconColor)
-                Text(title)
-                    .font(.caption)
-                    .foregroundStyle(DS.Color.textSecondary)
+    private enum StatStyle {
+        case standard, prominent, missing
+    }
+
+    private func statCard(
+        icon: String, iconColor: Color, title: LocalizedStringKey, value: String,
+        unit: String, style: StatStyle = .standard
+    ) -> some View {
+        let stacked = style == .prominent || dynamicTypeSize.isAccessibilitySize
+        let layout = stacked
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.sm))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: DS.Spacing.md))
+        return layout {
+            Label {
+                Text(title).foregroundStyle(.secondary)
+            } icon: {
+                Image(systemName: icon).foregroundStyle(iconColor)
             }
+            .font(.subheadline)
+            .fixedSize(horizontal: false, vertical: true)
             HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.xxs) {
                 Text(value)
-                    .font(.title3.weight(.semibold).monospacedDigit())
+                    .font(style == .missing ? .subheadline : (style == .prominent ? DS.Typography.heroScore : DS.Typography.cardScore))
+                    .foregroundStyle(style == .missing ? Color.secondary : Color.primary)
+                    .monospacedDigit()
+                    .fixedSize(horizontal: false, vertical: true)
                 if !unit.isEmpty {
                     Text(unit)
                         .font(.caption)
-                        .foregroundStyle(DS.Color.textSecondary)
+                        .foregroundStyle(.secondary)
                 }
             }
+            .frame(maxWidth: .infinity, alignment: stacked ? .leading : .trailing)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(DS.Spacing.md)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.sm))
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.ultraThinMaterial, in: .rect(cornerRadius: DS.Radius.md))
+        .accessibilityElement(children: .combine)
     }
 
     private func noDataStatCard(icon: String, iconColor: Color, title: LocalizedStringKey) -> some View {
-        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-            HStack(spacing: DS.Spacing.xs) {
-                Image(systemName: icon)
-                    .font(.caption)
-                    .foregroundStyle(iconColor)
-                Text(title)
-                    .font(.caption)
-                    .foregroundStyle(DS.Color.textSecondary)
-            }
-            Text("No data")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(DS.Color.textSecondary)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(DS.Spacing.md)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.sm))
+        statCard(icon: icon, iconColor: iconColor, title: title, value: String(localized: "No data"), unit: "", style: .missing)
     }
 
     // MARK: - Heart Rate Chart

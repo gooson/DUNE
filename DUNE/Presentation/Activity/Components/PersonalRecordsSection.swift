@@ -17,10 +17,10 @@ struct PersonalRecordsSection: View {
                         rewardSummaryRow(rewardSummary)
                     }
 
-                    ActivityCardGrid(minimumCardWidth: 180, maximumColumns: 4) {
-                        ForEach(records.prefix(8)) { record in
-                            prCard(record)
-                        }
+                    let visible = records.prefix(8)
+                    ForEach(visible) { record in
+                        prRow(record)
+                        if record.id != visible.last?.id { Divider() }
                     }
 
                     if let notice, !notice.isEmpty {
@@ -74,23 +74,54 @@ struct PersonalRecordsSection: View {
                 .foregroundStyle(DS.Color.desertBronze)
     }
 
-    private func prCard(_ record: ActivityPersonalRecord) -> some View {
+    private func prRow(_ record: ActivityPersonalRecord) -> some View {
         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-            HStack(alignment: .top, spacing: DS.Spacing.sm) {
-                Image(systemName: record.kind.isStrengthKind ? "trophy.fill" : "medal.fill")
-                    .font(.headline)
-                    .foregroundStyle(DS.Color.desertBronze)
-                    .frame(width: 38, height: 38)
-                    .background(DS.Color.activityCardio.opacity(0.22), in: Circle())
-                    .accessibilityHidden(true)
-                Spacer(minLength: 0)
-                if record.isRecent {
-                    Text("NEW BEST")
-                        .font(.caption2.weight(.bold))
-                        .foregroundStyle(DS.Color.desertBronze)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: DS.Spacing.md) {
+                    recordTitle(record)
+                    Spacer(minLength: 0)
+                    recordValue(record)
+                }
+                VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                    recordTitle(record)
+                    recordValue(record)
                 }
             }
+            HStack(spacing: DS.Spacing.sm) {
+                Text(record.date, style: .date)
+                Image(systemName: record.source == .healthKit ? "apple.logo" : "pencil")
+                    .accessibilityLabel(record.source == .healthKit ? Text("Apple Health") : Text("Manual entry"))
+                Spacer(minLength: 0)
+                let sparkData = sparklineData(for: record)
+                if sparkData.count >= 2 {
+                    NavigationLink(value: ActivityDetailDestination.personalRecords(preselectedKind: record.kind)) {
+                        MiniSparklineView(dataPoints: sparkData, color: record.kind.tintColor)
+                            .frame(width: 48, height: 24)
+                            .frame(minHeight: 44)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(
+                        String.localizedStringWithFormat(
+                            String(localized: "View %@ details"), record.kind.displayName
+                        )
+                    )
+                }
+            }
+            .font(.caption)
+            .foregroundStyle(DS.Color.textSecondary)
+        }
+        .padding(.vertical, DS.Spacing.sm)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
 
+    private func recordTitle(_ record: ActivityPersonalRecord) -> some View {
+        HStack(spacing: DS.Spacing.sm) {
+            Image(systemName: record.kind.isStrengthKind ? "trophy.fill" : "medal.fill")
+                .font(.headline)
+                .foregroundStyle(DS.Color.desertBronze)
+                .frame(width: 38, height: 38)
+                .background(DS.Color.activityCardio.opacity(0.22), in: Circle())
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
                 Text(record.localizedTitle)
                     .font(.subheadline.weight(.semibold))
@@ -99,71 +130,32 @@ struct PersonalRecordsSection: View {
                     .font(.caption)
                     .foregroundStyle(DS.Color.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
+                if record.isRecent {
+                    Text("NEW BEST")
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(DS.Color.desertBronze)
+                }
             }
+        }
+    }
 
-            VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+    private func recordValue(_ record: ActivityPersonalRecord) -> some View {
+        VStack(alignment: .trailing, spacing: DS.Spacing.xxs) {
+            HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.xs) {
                 Text(primaryValueText(for: record))
                     .font(DS.Typography.cardScore)
                     .foregroundStyle(theme.heroTextGradient)
-                    .minimumScaleFactor(0.8)
-                    .lineLimit(1)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-
-                HStack(spacing: DS.Spacing.xs) {
-                    if let unit = unitText(for: record) {
-                        Text(unit)
-                            .font(.caption)
-                            .foregroundStyle(DS.Color.textSecondary)
-                    }
-                    Spacer(minLength: 0)
-                    let sparkData = sparklineData(for: record)
-                    if sparkData.count >= 2 {
-                        NavigationLink(value: ActivityDetailDestination.personalRecords(preselectedKind: record.kind)) {
-                            MiniSparklineView(dataPoints: sparkData, color: record.kind.tintColor)
-                                .frame(width: 48, height: 24)
-                                .frame(minHeight: 44)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(
-                            String.localizedStringWithFormat(
-                                String(localized: "View %@ details"),
-                                record.kind.displayName
-                            )
-                        )
-                    }
-                }
-                if let delta = record.formattedDelta {
-                    Text(delta)
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle((record.deltaValue ?? 0) > 0 ? DS.Color.positive : DS.Color.negative)
-                        .fixedSize(horizontal: false, vertical: true)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let unit = unitText(for: record) {
+                    Text(unit).font(.caption).foregroundStyle(DS.Color.textSecondary)
                 }
             }
-
-            Divider()
-            HStack(spacing: DS.Spacing.xs) {
-                Text(record.date, style: .date)
-                    .font(.caption2)
-                    .foregroundStyle(DS.Color.textSecondary)
-
-                Spacer(minLength: 0)
-
-                Image(systemName: record.source == .healthKit ? "apple.logo" : "pencil")
-                    .font(.caption2)
-                    .foregroundStyle(DS.Color.textSecondary)
-                    .accessibilityLabel(record.source == .healthKit ? Text("Apple Health") : Text("Manual entry"))
+            if let delta = record.formattedDelta {
+                Text(delta)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle((record.deltaValue ?? 0) > 0 ? DS.Color.positive : DS.Color.negative)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-        }
-        .frame(maxWidth: .infinity, maxHeight: ActivityTabletGrid.isEnabled ? .infinity : nil, alignment: .topLeading)
-        .padding(DS.Spacing.md)
-        .background {
-            RoundedRectangle(cornerRadius: DS.Radius.lg)
-                    .fill(.ultraThinMaterial)
-                    .overlay(DS.Color.activityCardio.opacity(0.14), in: RoundedRectangle(cornerRadius: DS.Radius.lg))
-        }
-        .overlay {
-            RoundedRectangle(cornerRadius: DS.Radius.lg)
-                .strokeBorder(DS.Color.activityCardio.opacity(0.35), lineWidth: 1)
         }
     }
 
