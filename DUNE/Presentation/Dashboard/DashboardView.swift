@@ -215,6 +215,8 @@ struct DashboardView: View {
             switch destination {
             case .detail:
                 NightSleepDetailView(mirroredSleep: mirror)
+            case .recorded(let day):
+                NightSleepDetailView(mirroredSleep: mirror, recordedDay: day)
             case .plan:
                 NightlyBedtimePlanView(
                     recentSleep: NightSleepFlowFixture.recentSleep ?? mirror ?? viewModel.recentSleepForPlan,
@@ -367,7 +369,7 @@ struct DashboardView: View {
             return false
         }
         #endif
-        return !viewModel.sortedMetrics.isEmpty
+        return !viewModel.sortedMetrics.isEmpty || recoveryNight != nil
     }
 
     private var showsEnergyOnEmptyDashboardForUITest: Bool {
@@ -472,7 +474,7 @@ struct DashboardView: View {
         guard let night = viewModel.recoveryNight,
               canLoadHealthKitData || viewModel.isMirroredReadOnlyMode || NightSleepFlowFixture.scenario != nil,
               night.calendar.timeZone == calendar.timeZone,
-              calendar.isDate(night.day, inSameDayAs: NightSleepFlowFixture.now ?? todayBriefDate) else { return nil }
+              night.day <= calendar.startOfDay(for: NightSleepFlowFixture.now ?? todayBriefDate) else { return nil }
         return night
     }
 

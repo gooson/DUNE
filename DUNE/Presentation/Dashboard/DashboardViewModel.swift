@@ -390,6 +390,9 @@ final class DashboardViewModel {
             baselineDeltasByMetricID["rhr"] = nil
         }
 
+        let night = await makeRecoveryNight(result: sleepResult, snapshot: sharedSnapshot,
+                                            revision: sourceReadStartedAt, canQueryHealthKit: canQueryHealthKit)
+        guard isCurrentLoadRequest(requestID) else { return }
         var allMetrics: [HealthMetric] = []
         allMetrics.append(contentsOf: hrvResult.metrics)
         if let sleepMetric = sleepResult.metric { allMetrics.append(sleepMetric) }
@@ -437,8 +440,7 @@ final class DashboardViewModel {
             if !sleepResult.failed || !canRetainHealthData {
                 latestSleepStages = sleepResult.metric == nil ? [] : sleepResult.stages
                 recentSleepForPlan = sleepResult.recentSleep
-                recoveryNight = makeRecoveryNight(metric: sleepResult.metric, snapshot: sharedSnapshot,
-                                                 revision: sourceReadStartedAt)
+                recoveryNight = night
                 if sleepResult.metric == nil {
                     sleepDeficitAnalysis = nil
                     baselineDeltasByMetricID["sleep"] = nil
@@ -660,21 +662,35 @@ final class DashboardViewModel {
         }
     }
 
-    private func makeRecoveryNight(metric: HealthMetric?, snapshot: SharedHealthSnapshot?,
-                                   revision: Date) -> RecoveryNight? {
+    private func makeRecoveryNight(result: SleepFetchResult, snapshot: SharedHealthSnapshot?,
+                                   revision: Date, canQueryHealthKit: Bool) async -> RecoveryNight? {
         let calendar = Calendar.current
         let day = nowProvider()
         if let scenario = NightSleepFlowFixture.scenario, let now = NightSleepFlowFixture.now {
-            let stages = NightSleepFlowFixture.stages(scenario: scenario, day: now, calendar: calendar)
-            return RecoveryNight(revision: revision, day: now, calendar: calendar, metricDate: now,
+            let date = scenario == .historical ? calendar.date(byAdding: .day, value: -1, to: now) ?? now : now
+            let stages = NightSleepFlowFixture.stages(scenario: scenario, day: date, calendar: calendar)
+            return RecoveryNight(revision: revision, day: now, calendar: calendar, metricDate: date,
                                  stages: stages, mirroredSleep: scenario == .mirrored ? NightSleepFlowFixture.recentSleep : nil)
         }
         guard !Self.shouldUseSeededUITestFixtures else { return nil }
         let mirror = isMirroredReadOnlyMode ? snapshot?.sleepDailyDurations.map {
             SleepDailySample(date: $0.date, minutes: $0.totalMinutes)
         } : nil
-        return RecoveryNight(revision: snapshot?.fetchedAt ?? revision, day: day, calendar: calendar, metricDate: metric?.date,
-                             stages: latestSleepStages, mirroredSleep: mirror)
+        let latestMirrorDate = mirror?.filter {
+            $0.date <= day && NightSleepInsights.Vital.Kind.sleepDuration.accepts($0.minutes)
+        }.map(\.date).max()
+        let revision = snapshot?.fetchedAt ?? revision
+        if let night = RecoveryNight(revision: revision, day: day, calendar: calendar,
+                                     metricDate: latestMirrorDate ?? result.metric?.date,
+                                     stages: result.stages, mirroredSleep: mirror) {
+            return night
+        }
+        // Older records belong to recovery history only. Keep them out of today's scores.
+        guard canQueryHealthKit, !result.failed, !Task.isCancelled,
+              let previous = try? await sleepService.fetchPreviousSleepDay(before: calendar.startOfDay(for: day), now: day)
+        else { return nil }
+        return RecoveryNight(revision: revision, day: day, calendar: calendar,
+                             metricDate: previous.source.day, stages: previous.stages, mirroredSleep: nil)
     }
 
     private func safeSleepFetch(
@@ -1649,7 +1665,8 @@ final class DashboardViewModel {
     }
 
     private var lastSleepMinutes: Double? {
-        recoveryNight?.minutes.rounded() ?? sortedMetrics.first { $0.category == .sleep }?.value
+        if let recoveryNight { return recoveryNight.isHistorical ? nil : recoveryNight.minutes.rounded() }
+        return sortedMetrics.first { $0.category == .sleep && !$0.isHistorical }?.value
     }
 
     private func buildCoachingInsights() {

@@ -479,6 +479,8 @@ struct WellnessView: View {
             case .detail:
                 NightSleepDetailView(mirroredSleep: mirroredSleepForNightDetail, onDataViewed: onLastNightViewed)
                     .onDisappear(perform: onLastNightClosed)
+            case .recorded(let day):
+                NightSleepDetailView(mirroredSleep: mirroredSleepForNightDetail, recordedDay: day)
             case .plan:
                 NightlyBedtimePlanView(recentSleep: recentSleepForNightPlan,
                                        isMirrored: mirroredSleepForNightDetail != nil)

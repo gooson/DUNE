@@ -103,6 +103,11 @@ private struct MockSleepService: SleepQuerying {
     var todayStages: [SleepStage] = []
     var yesterdayStages: [SleepStage] = []
     var latestStages: (stages: [SleepStage], date: Date)?
+    var previousNight: SleepQueryService.SourceStageDay?
+
+    func fetchPreviousSleepDay(before day: Date, now: Date) async throws -> SleepQueryService.SourceStageDay? {
+        previousNight
+    }
 
     func fetchSleepStages(for date: Date) async throws -> [SleepStage] {
         let calendar = Calendar.current
@@ -1240,7 +1245,28 @@ struct DashboardViewModelTests {
         let sleepMetric = vm.sortedMetrics.first { $0.category == .sleep }
         #expect(sleepMetric != nil)
         #expect(sleepMetric?.isHistorical == true)
-        #expect(vm.recoveryNight == nil)
+        #expect(vm.recoveryNight?.day == Calendar.current.startOfDay(for: twoDaysAgo))
+        #expect(vm.recoveryNight?.minutes == 60)
+        #expect(vm.recoveryNight?.isHistorical == true)
+        #expect(vm.sleepInsightCards.isEmpty)
+    }
+
+    @Test("A sleep record outside the recent snapshot remains available only for recovery")
+    func olderRecoveryNight() async throws {
+        let now = Date()
+        let date = try #require(Calendar.current.date(byAdding: .day, value: -45, to: now))
+        let day = Calendar.current.startOfDay(for: date)
+        let end = day.addingTimeInterval(7 * 3600)
+        let stage = SleepStage(stage: .core, duration: 7 * 3600, startDate: day, endDate: end)
+        let source = VitalSourceDay(day: day, value: 420, measuredAt: end, adopted: [], overlaps: [])
+        let sleep = MockSleepService(previousNight: .init(source: source, stages: [stage], isComplete: true))
+        let vm = DashboardViewModel(hrvService: MockHRVService(), sleepService: sleep,
+                                    workoutService: MockWorkoutService(), stepsService: MockStepsService())
+        await vm.loadData()
+        #expect(vm.recoveryNight?.day == day)
+        #expect(vm.recoveryNight?.minutes == 420)
+        #expect(vm.todaySleepMinutes == 0)
+        #expect(vm.sleepInsightCards.isEmpty)
     }
 
     // MARK: - Steps Fallback
