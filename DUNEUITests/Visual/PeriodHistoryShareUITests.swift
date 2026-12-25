@@ -266,6 +266,7 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.revealFullyVisible(row, in: dashboard))
         let running = app.buttons[row].firstMatch
         XCTAssertTrue(running.label.contains("Running"))
+        XCTAssertTrue(running.label.contains("5.0") && running.label.contains("km"), running.label)
         capture("T03-running-row")
         // The center of a compact workout row falls between its title and value.
         running.auditTap()
