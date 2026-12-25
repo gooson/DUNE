@@ -1,7 +1,7 @@
 ---
 topic: today-recovery-sleep
 date: 2026-12-26
-status: approved
+status: implemented
 confidence: high
 related_solutions: [docs/solutions/architecture/2026-12-13-nightly-sleep-timeline-and-reminder.md, docs/solutions/general/2026-10-25-today-reading-hierarchy.md]
 related_brainstorms: [docs/brainstorms/2026-03-29-sleep-detail-ux-consistency.md]

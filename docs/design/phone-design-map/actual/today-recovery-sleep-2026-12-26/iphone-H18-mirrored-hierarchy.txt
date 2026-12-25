@@ -1,0 +1,115 @@
+Optional(Attributes: Application, 0x108004dc0, pid: 34368, label: 'Dune'
+Element subtree:
+ →Application, 0x108004dc0, pid: 34368, label: 'Dune'
+    Window (Main), 0x108006080, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x108006300, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x1080061c0, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x108007ac0, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x108004780, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x108005e00, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x109417480, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x1094166c0, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x109414140, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x109417980, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x109416800, {{0.0, 0.0}, {440.0, 956.0}}
+                        Other, 0x109416a80, {{0.0, 0.0}, {440.0, 956.0}}
+                          Other, 0x105292d00, {{0.0, 0.0}, {440.0, 956.0}}
+                            NavigationBar, 0x105293200, {{0.0, 62.0}, {440.0, 106.0}}, identifier: 'Tonight’s Plan'
+                              Button, 0x1052935c0, {{20.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Last Night’s Sleep'
+                              StaticText, 0x105293700, {{20.0, 119.7}, {218.7, 40.7}}, label: 'Tonight’s Plan'
+                            Other, 0x105293480, {{0.0, 0.0}, {440.0, 956.0}}
+                              Other, 0x10842dcc0, {{0.0, 0.0}, {440.0, 956.0}}
+                                Other, 0x10842f480, {{0.0, 0.0}, {440.0, 956.0}}
+                                  Other, 0x10842f980, {{0.0, 0.0}, {440.0, 956.0}}
+                                    Image, 0x109424000, {{-26.3, 0.0}, {492.7, 956.0}}, identifier: 'nightly-plan-screen'
+                                    ScrollView, 0x109424140, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'nightly-plan-screen'
+                                      Other, 0x109424280, {{0.0, 0.0}, {440.0, 956.0}}
+                                        Other, 0x1094243c0, {{0.0, 0.0}, {440.0, 156.0}}
+                                        Other, 0x109424500, {{0.0, 823.0}, {440.0, 133.0}}
+                                      Other, 0x109424640, {{0.0, 0.0}, {440.0, 956.0}}
+                                      Other, 0x109424780, {{0.0, 168.0}, {440.0, 623.0}}
+                                        StaticText, 0x1094248c0, {{32.0, 200.0}, {85.0, 20.3}}, label: 'Sleep Goal'
+                                        StaticText, 0x109424a00, {{32.0, 224.3}, {153.0, 40.7}}, label: '7h 30min'
+                                        StaticText, 0x109424b40, {{32.0, 269.0}, {354.0, 38.0}}, label: 'Your sleep goal sets the time between bedtime and your wake goal.'
+                                        StaticText, 0x109424c80, {{32.0, 319.0}, {90.3, 65.0}}, identifier: 'nightly-plan-wind-down', label: 'Wind-Down, 10:45 PM, Dec 13'
+                                          StaticText, 0x109424dc0, {{33.3, 327.0}, {89.0, 14.3}}, label: 'Wind-Down'
+                                          Image, 0x109424f00, {{33.3, 328.0}, {11.7, 12.3}}, identifier: 'bell', label: 'Notifications'
+                                          StaticText, 0x109425040, {{32.0, 345.4}, {75.7, 20.3}}, label: '10:45 PM'
+                                          StaticText, 0x109425180, {{32.0, 369.7}, {39.0, 14.3}}, label: 'Dec 13'
+                                        StaticText, 0x1094252c0, {{160.0, 319.0}, {75.7, 65.4}}, identifier: 'nightly-plan-bedtime', label: 'Bedtime, 11:15 PM, Dec 13'
+                                          StaticText, 0x109425400, {{161.0, 327.4}, {69.0, 14.3}}, label: 'Bedtime'
+                                          Image, 0x109425540, {{161.0, 328.0}, {12.0, 12.3}}, identifier: 'moon', label: 'Do Not Disturb'
+                                          StaticText, 0x109425680, {{160.0, 345.7}, {75.7, 20.3}}, label: '11:15 PM'
+                                          StaticText, 0x1094257c0, {{160.0, 370.0}, {39.0, 14.3}}, label: 'Dec 13'
+                                        StaticText, 0x109425900, {{288.0, 319.0}, {87.3, 67.0}}, identifier: 'nightly-plan-wake', label: 'Wake Goal, 6:45 AM, Dec 14'
+                                          StaticText, 0x109425a40, {{288.7, 327.4}, {86.7, 15.0}}, label: 'Wake Goal'
+                                          Image, 0x109425b80, {{288.7, 328.0}, {17.0, 14.3}}, identifier: 'sunrise', label: 'Sunrise'
+                                          StaticText, 0x109425cc0, {{288.0, 347.3}, {65.7, 20.3}}, label: '6:45 AM'
+                                          StaticText, 0x109425e00, {{288.0, 371.6}, {39.0, 14.3}}, label: 'Dec 14'
+                                        Button, 0x109425f40, {{32.0, 410.3}, {376.0, 44.0}}, identifier: 'nightly-plan-edit', label: 'Edit Bedtime Plan, Default Wake Goal'
+                                          StaticText, 0x109426080, {{32.0, 415.1}, {126.0, 18.0}}, label: 'Edit Bedtime Plan'
+                                          Image, 0x1094261c0, {{400.7, 426.3}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x109426300, {{32.0, 435.1}, {104.0, 14.3}}, label: 'Default Wake Goal'
+                                        Switch, 0x109426440, {{32.0, 502.3}, {376.0, 28.0}}, identifier: 'nightly-plan-reminder-toggle', label: 'Tonight’s Wind-Down Reminder', value: 0
+                                          StaticText, 0x109426580, {{32.0, 506.1}, {251.7, 20.3}}, label: 'Tonight’s Wind-Down Reminder'
+                                          Switch, 0x1094266c0, {{347.0, 502.3}, {63.0, 28.0}}, value: 0
+                                        StaticText, 0x109426800, {{33.3, 538.3}, {115.3, 18.0}}, identifier: 'nightly-plan-reminder-status', label: 'Reminder Off'
+                                          StaticText, 0x109426940, {{33.3, 538.3}, {115.3, 18.0}}, label: 'Reminder Off'
+                                          Image, 0x109426a80, {{33.3, 540.0}, {15.0, 15.0}}, identifier: 'info.circle', label: 'Info'
+                                        StaticText, 0x109426bc0, {{32.0, 564.4}, {348.3, 30.3}}, label: 'Your usual bedtime and Apple Watch reminders are managed in Settings.'
+                                        StaticText, 0x109426d00, {{32.0, 676.7}, {376.0, 18.0}}, identifier: 'nightly-plan-context', label: 'Recent Sleep Average, 7h 20min'
+                                        StaticText, 0x109426e40, {{32.0, 702.7}, {376.0, 18.0}}, identifier: 'nightly-plan-context', label: 'Sleep Debt, 1h 4min'
+                                        Button, 0x109426f80, {{32.0, 642.7}, {376.0, 116.4}}, identifier: 'nightly-plan-context', label: 'Sleep Records and Plan'
+                                          StaticText, 0x1094270c0, {{32.0, 642.7}, {376.0, 26.0}}, label: 'Sleep Records and Plan'
+                                          Image, 0x109427200, {{396.8, 653.2}, {12.0, 7.0}}, identifier: 'expanded'
+                                        StaticText, 0x109427340, {{32.0, 728.7}, {357.0, 30.3}}, identifier: 'nightly-plan-context', label: 'Sleep debt is measured against your recent average. Your goal sets the plan times.'
+                                      Other, 0x109427480, {{407.0, 116.0}, {30.0, 757.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x1094275c0, {{434.0, 291.3}, {3.0, 578.7}}
+                                      Other, 0x109427700, {{407.0, 116.0}, {30.0, 757.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x109427840, {{434.0, 291.3}, {3.0, 578.7}}
+                            Toolbar, 0x109427980, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x109427ac0, {{0.0, 0.0}, {440.0, 956.0}}
+                          Other, 0x109427c00, {{220.0, 467.7}, {0.0, 0.0}}
+                Other, 0x109427d40, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x109427e80, {{0.0, 873.0}, {440.0, 83.0}}
+                    Other, 0x10941c000, {{0.0, 0.0}, {440.0, 956.0}}
+                      TabBar, 0x10941c140, {{0.0, 873.0}, {440.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x10941c280, {{21.0, 873.0}, {398.0, 62.0}}
+                          Other, 0x10941c3c0, {{21.0, 873.0}, {104.5, 54.0}}
+                          Other, 0x10941c500, {{21.0, 873.0}, {398.0, 62.0}}
+                            Button, 0x10941c640, {{25.0, 877.0}, {104.5, 54.0}}, label: 'Today', Selected
+                              Image, 0x10941c780, {{64.7, 880.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                            Button, 0x10941c8c0, {{120.2, 877.0}, {104.5, 54.0}}, label: 'Activity'
+                              Image, 0x10941ca00, {{160.8, 881.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                            Button, 0x10941cb40, {{215.3, 877.0}, {104.5, 54.0}}, label: 'Wellness'
+                              Image, 0x10941cc80, {{253.3, 884.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                            Button, 0x10941cdc0, {{310.5, 877.0}, {104.5, 54.0}}, label: 'Life'
+                              Image, 0x10941cf00, {{346.8, 883.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                          Other, 0x10941d040, {{21.0, 873.0}, {398.0, 62.0}}
+                          Other, 0x10941d180, {{25.0, 877.0}, {104.5, 54.0}}
+                            Other, 0x10941d2c0, {{25.0, 877.0}, {104.3, 54.0}}
+                              Other, 0x10941d400, {{25.0, 877.0}, {104.3, 54.0}}
+                              Other, 0x10941d540, {{25.0, 877.0}, {104.3, 54.0}}
+                                Other, 0x10941d680, {{25.0, 877.0}, {104.3, 54.0}}
+                                  Other, 0x10941d7c0, {{25.0, 877.0}, {104.3, 54.0}}
+                                    Other, 0x10941d900, {{25.0, 877.0}, {104.3, 54.0}}
+                                  Other, 0x10941da40, {{25.0, 877.0}, {104.3, 54.0}}
+                                Other, 0x10941db80, {{25.0, 877.0}, {104.3, 54.0}}
+                    Other, 0x10941dcc0, {{0.0, 873.0}, {440.0, 83.0}}
+                      Other, 0x10941de00, {{0.0, 873.0}, {440.0, 83.0}}
+                        Other, 0x10941df40, {{0.0, 873.0}, {440.0, 83.0}}
+                          Other, 0x10941e080, {{0.0, 873.0}, {440.0, 83.0}}
+                            Other, 0x10941e1c0, {{0.0, 873.0}, {440.0, 83.0}}
+                              Other, 0x10941e300, {{0.0, 873.0}, {440.0, 83.0}}
+                          Other, 0x10941e440, {{0.0, 873.0}, {440.0, 83.0}}
+                            Other, 0x10941e580, {{0.0, 873.0}, {440.0, 83.0}}
+              Other, 0x10941e6c0, {{0.0, 62.0}, {440.0, 860.0}}
+              Other, 0x10941e800, {{220.0, 492.0}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x108004dc0, pid: 34368, label: 'Dune'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10941e940, pid: 34368, label: 'Dune'
+  }
+)

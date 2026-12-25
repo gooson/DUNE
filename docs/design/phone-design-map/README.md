@@ -7,6 +7,8 @@ category: plan
 status: in-progress
 ---
 
+2026-12-26 [오늘의 회복 & 수면](actual/today-recovery-sleep-2026-12-26/index.html)에 합성 기록으로 확인한 실제 화면과 접근성 트리 35쌍을 등록했다. iPhone 18 Pro Max 26장, iPad Pro 13형 3장, Duo 접힘·펼침 각 3장이다. T03의 활력 징후와 추세 선택, T06·H17·H18 연결, 공유와 인사이트 닫기를 포함한다. 각 화면의 소스와 테스트는 [캡처 목록](actual/today-recovery-sleep-2026-12-26/capture-index.json)에 기록했다.
+
 2026-12-24 [Activity 운동 기록 기본 지표](actual/workout-history-default-metrics-2026-12-24/index.html)를 추가했다. iPhone 18 Pro의 전체 운동과 최근 두 운동 상세에서 거리·볼륨 초기 선택과 A/B 공유를 확인한 합성 기록 PNG 7장과 AX 첨부다. 이번 갱신에서는 iPad, Duo 접힘·펼침 및 실물 기기를 촬영하지 않았다.
 
 2026-12-24 [Activity 운동 상세 기간 기록 복구 실제 화면](actual/workout-period-history-restored-2026-12-24/index.html)을 등록했다. 전체 운동 상세, 최근 수동 운동, 최근 Apple Health 운동의 일·주·월 기록과 A/B 공유를 iPhone 18 Pro에서 확인한 합성 기록 PNG 15장과 AX 첨부다. 전체 운동의 6개월·년과 날짜 탐색도 통과했다. [검증 출처](actual/workout-period-history-restored-2026-12-24/verification.json)에 실제 소스 리비전과 범위를 보존했다.
