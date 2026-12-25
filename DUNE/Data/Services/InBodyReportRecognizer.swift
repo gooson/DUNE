@@ -117,6 +117,13 @@ struct InBodyReportRecognizer: Sendable {
         let boxes = try readBoxes(image)
         var records = parser.parse(boxes: boxes)
         if let current = records.first, !current.isHistorical,
+           current[.protein] == nil || current[.bodyFatMass] == nil,
+           let bounds = parser.compositionBounds(boxes: boxes),
+           let region = magnifiedRegion(image, bounds: bounds, maximumScale: 4),
+           let enhanced = try? readBoxes(region.image) {
+            parser.applyCompositionReadings(boxes: enhanced, to: &records[0])
+        }
+        if let current = records.first, !current.isHistorical,
            (current.muscleGrades.count < InBodyRegion.allCases.count ||
             current.fatGrades.count < InBodyRegion.allCases.count),
            let bounds = parser.diagramBounds(boxes: boxes),

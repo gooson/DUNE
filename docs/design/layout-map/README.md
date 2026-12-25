@@ -7,6 +7,8 @@ status: in-progress
 
 # DUNE 레이아웃 맵
 
+2026-12-26 [H22 기간별 신체 변화](inbody-trends-proposal.html)는 현재 Body Trends 구성과 기간 선택안을 같은 합성 기록으로 비교하는 Astra 조작형 시안이다. 첫 화면은 최근 측정이 있는 달로 열고 일·주·월·6개월·년·전체를 전환한다. 6개월은 주별 평균, 연간과 전체는 월별 평균을 표시한다. 상단 최근값과 하단 결과 목록은 선택 기간의 개별 측정으로 유지한다. 한 건·빈 기간과 이전·다음 이동을 포함한다. 앱 반영 전 시안이다.
+
 2026-12-26 T03 회복 & 수면의 [실제 화면](../phone-design-map/actual/today-recovery-sleep-2026-12-26/index.html)에서 지난밤 지표 선택과 28일 추세, 두 상세 경로와 공유를 확인했다. [오늘 상태 계약](today-case-matrix.md)과 [수면 상세 및 계획](night-sleep-flow-h17-h18.md)에 기록 기준을 반영했다.
 
 2026-12-26 [마지막 수면 기록의 실제 화면](../phone-design-map/actual/latest-recorded-sleep-2026-12-26/index.html)에서 오늘 기록이 없을 때 T03 카드와 H17 상세가 같은 날짜를 사용하는지 iPhone, iPad, Duo 접힘·펼침에서 확인했다. Duo 접힘은 수면 요약 아래의 상세와 공유 버튼을 직접 눌러 확인했다.
