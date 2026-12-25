@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-26",
   "app_contract": "app-contract.md",
   "themes": [
     {
@@ -1905,6 +1905,17 @@
       "implementation": {
         "layout": "../layout-map/night-sleep-flow-h17-h18.md",
         "status": "approved-interactive-study"
+      }
+    },
+    {
+      "id": "activity-rings",
+      "name": "활동 링과 배지",
+      "title": "12개 테마의 활동 링",
+      "file": "activity-rings.html",
+      "detail": "테마별 고유 장식과 세 가지 색을 적용한 오늘의 링, 주간 기록, 월력과 배지 6종을 라이트·다크에서 비교한다. 예시 기록을 사용한 시안이다.",
+      "implementation": {
+        "layout": "../layout-map/activity-rings-proposal.html",
+        "status": "proposal"
       }
     },
     {
