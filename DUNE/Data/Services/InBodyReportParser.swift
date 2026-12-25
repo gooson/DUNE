@@ -53,12 +53,20 @@ struct InBodyReportParser: Sendable {
             for (index, boxes) in groups.enumerated() {
                 let text = boxes.map(\.text).joined(separator: " ")
                 let normalized = Self.normalize(text)
-                let uncertain = boxes.contains { $0.confidence < 0.6 }
+                let uncertain = boxes.contains {
+                    $0.confidence < 0.6 && $0.text.contains(/[0-9]/) &&
+                    !Self.normalize($0.text).contains(/^\s*\(?\s*[0-9.,]+\s*[~〜-]\s*[0-9.,]+\s*\)?\s*$/)
+                }
                 pageRows.append(Row(text: text, uncertain: uncertain))
                 // Some forms place height, age and sex in the row under the labels.
                 if let header = normalized.firstMatch(of: /([0-9]{2,3}(?:[.,][0-9]+)?)\s*cm\s+([0-9]{1,3})\s+(male|female|남성|여성|男|女)/) {
                     pageRows.append(Row(text: "Height \(header.1) Age \(header.2)", uncertain: true))
-                    if !uncertain { pageRows.append(Row(text: "Sex \(header.3)", uncertain: false)) }
+                    // A low-confidence timestamp must not hide a separately read profile.
+                    if !uncertain || boxes.contains(where: {
+                        $0.confidence >= 0.6 && Self.normalize($0.text) == header.3
+                    }) {
+                        pageRows.append(Row(text: "Sex \(header.3)", uncertain: false))
+                    }
                 }
                 // The score and BMI graph value may sit on their own baseline. Only
                 // link a single candidate directly below its label and require review.
@@ -80,9 +88,66 @@ struct InBodyReportParser: Sendable {
         }
         var records = parse(pageRows)
         if let current = records.first, !current.isHistorical {
+            applyGraphReadings(boxes: ordered, to: &records[0])
+            applySidebarReadings(boxes: ordered, to: &records[0])
             applyDiagramGrades(boxes: ordered, to: &records[0])
         }
         return records
+    }
+
+    // The sidebar prints the reading under the heading, to the left of the scale.
+    private func applySidebarReadings(boxes: [Box], to result: inout InBodyMeasurement) {
+        for heading in boxes {
+            guard let (metric, suffix) = Self.labels.fields(in: Self.normalize(heading.text)).first,
+                  metric == .waistHipRatio || metric == .visceralFatLevel,
+                  result[metric] == nil, !suffix.contains(/[0-9]/) else { continue }
+            let candidates = boxes.filter {
+                let offset = heading.bounds.midY - $0.bounds.midY
+                return offset > 0 && offset < 0.04 && $0.bounds.midX >= heading.bounds.minX &&
+                    $0.bounds.midX < heading.bounds.minX + 0.12 &&
+                    Self.normalize($0.text).wholeMatch(of: /[0-9]+(?:[.,][0-9]+)?/) != nil
+            }
+            guard candidates.count == 1, let box = candidates.first,
+                  let value = Double(Self.normalize(box.text).replacing(",", with: ".")), metric.accepts(value) else { continue }
+            result[metric] = value
+            if box.confidence < 0.6 { result.uncertainMetrics.insert(metric) }
+        }
+    }
+
+    // The graph scale sits above the bar. The printed result is on a separate
+    // baseline, often prefixed by a fragment of the bar recognized as a dash.
+    private func applyGraphReadings(boxes: [Box], to result: inout InBodyMeasurement) {
+        for label in boxes {
+            let fields = Self.labels.fields(in: Self.normalize(label.text))
+            guard let (metric, suffix) = fields.first, fields.count == 1,
+                  [.bodyMassIndex, .bodyFatPercentage, .skeletalMuscleMass].contains(metric),
+                  !suffix.contains(/[0-9]/) else { continue }
+            let nearby = boxes.filter {
+                $0.bounds.minX > label.bounds.maxX && $0.bounds.minX < label.bounds.minX + 0.58 &&
+                abs($0.bounds.midY - label.bounds.midY) < label.bounds.height * 1.6
+            }
+            let ticks = nearby.filter { $0.bounds.midY >= label.bounds.midY - label.bounds.height * 0.25 }
+            guard ticks.flatMap({ $0.text.matches(of: /[0-9]+(?:[.,][0-9]+)?/) }).count >= 3 else { continue }
+            let readings = nearby.compactMap { box -> (Double, Float)? in
+                guard label.bounds.midY - box.bounds.midY > label.bounds.height * 0.45,
+                      let match = Self.normalize(box.text).wholeMatch(of: /\s*[-•·]?\s*([0-9]+[.,][0-9]+)\s*%?\s*/),
+                      let value = Self.number(match.1), metric.accepts(value) else { return nil }
+                return (value, box.confidence)
+            }
+            guard readings.count == 1, let (value, confidence) = readings.first else {
+                if result[metric] != nil { result.uncertainMetrics.insert(metric) }
+                continue
+            }
+            let existing = result[metric]
+            if let existing, existing != value, !result.uncertainMetrics.contains(metric) {
+                result.uncertainMetrics.insert(metric)
+                continue
+            }
+            result[metric] = value
+            if confidence < 0.6 || label.confidence < 0.6 || existing != nil && existing != value {
+                result.uncertainMetrics.insert(metric)
+            }
+        }
     }
 
     private struct DiagramPanels {
@@ -92,10 +157,10 @@ struct InBodyReportParser: Sendable {
 
     private static func diagramPanels(_ boxes: [Box]) -> DiagramPanels? {
         let muscleHeaders = boxes.filter {
-            Self.normalize($0.text).contains(/부위별\s*근육|segmental (lean|muscle)|部位別筋肉|节段肌肉/)
+            Self.normalize($0.text).contains(/부위별\s*근육|s[eoa]gmental (lean|muscle)|部位別筋肉|节段肌肉/)
         }
         let fatHeaders = boxes.filter {
-            Self.normalize($0.text).contains(/부위별\s*(체)?지방|segmental fat|部位別脂肪|节段脂肪/)
+            Self.normalize($0.text).contains(/부위별\s*(체)?지방|s[eoa]gmental fat|部位別脂肪|节段脂肪/)
         }
         for muscle in muscleHeaders {
             guard let fat = fatHeaders.first(where: {
@@ -189,9 +254,9 @@ struct InBodyReportParser: Sendable {
             heading.bounds.midY - $0.bounds.midY < 0.10
         }
         guard let bmi = options.first(where: {
-            Self.normalize($0.text).wholeMatch(of: /bmi/) != nil
+            Self.normalize($0.text).contains(/^b\s*m\s*i\b/)
         }), let fat = options.first(where: {
-            Self.normalize($0.text).wholeMatch(of: /체지방률|percent\s*body\s*fat|body\s*fat\s*percentage|体脂肪率|体脂率|體脂率/) != nil
+            Self.normalize($0.text).contains(/^체\s*지\s*방\s*률|^percent\s*body\s*fat|^body\s*fat\s*percentage|^体脂肪率|^体脂率|^體脂率/)
         }), bmi.bounds.midY > fat.bounds.midY else { return nil }
         let left = max(0, heading.bounds.minX - 0.015)
         let bottom = max(0, fat.bounds.minY - 0.016)
@@ -238,7 +303,7 @@ struct InBodyReportParser: Sendable {
                 parseTables(text, into: &result)
                 parseSegments(text, section: &segment, into: &result)
             }
-            if text.contains(/체성분\s*변화|체성분\s*변동|체성분\s*이력|body composition history|体成分の推移|体成分履歴|体成分变化|身體成分歷史|historial de composicion/) {
+            if text.contains(/신체\s*변화|체성분\s*변화|체성분\s*변동|체성분\s*이력|body composition history|体成分の推移|体成分履歴|体成分变化|身體成分歷史|historial de composicion/) {
                 inHistory = true
                 continue
             }
@@ -362,7 +427,7 @@ struct InBodyReportParser: Sendable {
     }
 
     private static func reading(_ field: String, metric: InBodyMetric) -> (value: Double, range: InBodyReferenceRange?)? {
-        var text = field.replacing(#/kg\s*/\s*m\s*[2²]/#, with: "")
+        var text = field.replacing(#/kg\s*/\s*m\s*[2²]?/#, with: "")
         if metric == .score { text = text.replacing(#/\s*/\s*100(?![0-9])/#, with: "") }
         if metric.unit == "kcal" {
             text = text.replacing(/([0-9]),([0-9]{3})\b/) { $0.1 + $0.2 }

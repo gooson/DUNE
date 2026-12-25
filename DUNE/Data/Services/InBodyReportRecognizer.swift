@@ -144,21 +144,22 @@ struct InBodyReportRecognizer: Sendable {
             records[0].bodyFatGrade = grades[.bodyFatPercentage] ?? current.bodyFatGrade
         }
         try Task.checkCancellation()
-        guard let first = records.first, !first.isHistorical,
-              let weight = first[.weight], weight > 0, let fat = first[.bodyFatMass],
-              let percentage = first[.bodyFatPercentage], abs(fat / weight * 100 - percentage) > 0.3
-        else { return records }
-
-        // A chart tick can be read as the percentage. Re-read the central graph
-        // on small portrait sheets, retaining only explicitly recognized digits.
-        // Mass consistency selects a candidate, never a calculated replacement.
-        records[0].uncertainMetrics.insert(.bodyFatPercentage)
-        if image.width < image.height, image.height <= 1800,
-           let graph = magnifiedGraph(image),
-           let second = try? read(graph).first, !second.isHistorical,
-           let candidate = second[.bodyFatPercentage],
-           abs(fat / weight * 100 - candidate) <= 0.3 {
-            records[0][.bodyFatPercentage] = candidate
+        guard let first = records.first, !first.isHistorical else { return records }
+        let expected = first.graphChecks
+        let retry = expected.keys.filter { metric in
+            guard let value = first[metric], let check = expected[metric] else { return true }
+            return abs(value - check) > 0.3
+        }
+        // Use consistency to select printed candidates, never to fill in a calculated value.
+        for metric in retry where first[metric] != nil { records[0].uncertainMetrics.insert(metric) }
+        if !retry.isEmpty, image.width < image.height, image.height <= 1800,
+           let graph = magnifiedGraph(image), let second = try? read(graph).first, !second.isHistorical {
+            for metric in retry {
+                guard let candidate = second[metric], let check = expected[metric],
+                      abs(candidate - check) <= 0.3 else { continue }
+                records[0][metric] = candidate
+                records[0].uncertainMetrics.insert(metric)
+            }
         }
         try Task.checkCancellation()
         return records
@@ -250,7 +251,7 @@ struct InBodyReportRecognizer: Sendable {
                     row = assessment.bodyFat
                 }
                 guard abs(y - row.midY) <= max(0.022, row.height * 1.4),
-                      region.minX + box.minX * region.width > row.maxX,
+                      region.minX + box.minX * region.width > row.minX + 0.065,
                       raster.isChecked(
                         wordLeft: box.minX * CGFloat(image.width),
                         centerY: (1 - box.midY) * CGFloat(image.height),
@@ -330,6 +331,21 @@ struct InBodyReportRecognizer: Sendable {
             }
             return bestScore > 1.5 && bestInterior > 0.18
         }
+    }
+}
+
+private extension InBodyMeasurement {
+    var graphChecks: [InBodyMetric: Double] {
+        guard let weight = self[.weight], weight > 0 else { return [:] }
+        var checks: [InBodyMetric: Double] = [:]
+        if let height = self[.height], height > 0 {
+            let meters = height / 100
+            checks[.bodyMassIndex] = weight / (meters * meters)
+        }
+        if let fat = self[.bodyFatMass] {
+            checks[.bodyFatPercentage] = fat / weight * 100
+        }
+        return checks
     }
 }
 #endif

@@ -12,6 +12,7 @@ struct InBodyImportSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.appTheme) private var theme
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var dynamicType
     @Query private var records: [InBodyMeasurementRecord]
     @State private var photo: PhotosPickerItem?
     @State private var source: InBodyImportSource = .manual
@@ -28,6 +29,8 @@ struct InBodyImportSheet: View {
     @State private var fileKind: InBodyImportSource = .pdf
     @State private var showScanner = false
     @State private var showPreview = false
+    @State private var comparingReport = false
+    @FocusState private var editingMetric: InBodyMetric?
     @State private var syncToHealth = false
     @State private var busy = false
     @State private var message: String?
@@ -45,8 +48,15 @@ struct InBodyImportSheet: View {
                 Color.clear.frame(height: 1)
                     .accessibilityElement()
                     .accessibilityIdentifier(stage == .choose ? "inbody-import-screen" : stage == .csvReview ? "inbody-csv-review-screen" : "inbody-review-screen")
+                if stage == .review, comparingReport, let previewImage {
+                    InBodyComparisonImage(image: previewImage)
+                        .containerRelativeFrame(.vertical) { height, _ in min(260, height * 0.27) }
+                        .clipShape(RoundedRectangle(cornerRadius: DS.Radius.md))
+                        .padding(.horizontal, DS.Spacing.lg)
+                        .accessibilityIdentifier("inbody-report-comparison")
+                }
                 Form {
-                    if let previewImage, stage == .choose || stage == .review {
+                    if let previewImage, stage == .choose {
                         Section("Report Preview") {
                             Button { showPreview = true } label: {
                                 Image(uiImage: previewImage).resizable().scaledToFit().frame(maxHeight: 210)
@@ -85,7 +95,14 @@ struct InBodyImportSheet: View {
                 }
                 if stage == .review, previewImage != nil {
                     ToolbarItem(placement: .topBarTrailing) {
-                        Button("Report Preview") { showPreview = true }
+                        Button {
+                            comparingReport.toggle()
+                        } label: {
+                            if comparingReport { Label("Hide Report", systemImage: "xmark") }
+                            else { Label("Compare Report", systemImage: "doc.viewfinder") }
+                        }
+                        .labelStyle(.iconOnly)
+                        .accessibilityIdentifier("inbody-compare-report")
                     }
                 }
             }
@@ -231,67 +248,21 @@ struct InBodyImportSheet: View {
 
     private var reviewContent: some View {
         Group {
-            Section("Measurement Date") {
-                DatePicker("Date & Time", selection: $date, in: ...Date(), displayedComponents: [.date, .hourAndMinute])
-                if !dateConfirmed {
-                    Text("Confirm the measurement date from your report.").foregroundStyle(DS.Color.caution)
-                    Button("Confirm Date") { dateConfirmed = true }
-                }
-                switch reviewStatus {
-                case .supplement:
-                    Text("Missing grades will be added to your existing record. Saved values and grades stay unchanged.")
-                        .accessibilityIdentifier("inbody-import-supplement")
-                case .alreadySaved:
-                    Text("These records are already saved.").foregroundStyle(.secondary)
-                case .conflict:
-                    Text("A record already exists at this time. Check the measurement date and values.").foregroundStyle(DS.Color.caution)
-                case .newRecord: EmptyView()
-                }
-            }
-            if !draft.uncertainMetrics.isEmpty {
-                Section("Needs Review") {
-                    Text("Check unclear values against your report, or leave them empty.")
-                    ForEach(draft.uncertainMetrics.sorted(by: { $0.rawValue < $1.rawValue }), id: \.self) { metric in
-                        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                            HStack {
-                                Text(metric.label)
-                                Spacer()
-                                Text(fieldText[metric] ?? "—")
-                                Text(metric.unit).foregroundStyle(.secondary)
-                            }
-                            HStack {
-                                Button("Exclude Value") {
-                                    fieldText[metric] = ""
-                                    draft.uncertainMetrics.remove(metric)
-                                }
-                                Spacer()
-                                Button("Confirm Value") { draft.uncertainMetrics.remove(metric) }
-                                    .disabled(!(fieldText[metric].flatMap(parseNumber).map { metric.accepts($0) } ?? false))
-                            }
-                            .buttonStyle(.borderless)
-                        }
-                    }
-                }
-            }
+            reviewOverview
             metricSection("Health App Supported", metrics: core.filter { $0 != .skeletalMuscleMass })
             metricSection("DUNE Only", metrics: [.skeletalMuscleMass])
+            assessmentSection
             metricSection("Body Composition", metrics: composition)
             metricSection("Obesity and Metabolism", metrics: metabolism)
             metricSection("Weight Control", metrics: control)
             Section("Report Profile") {
-                metricField(.age)
+                if !draft.uncertainMetrics.contains(.age) { metricField(.age) }
                 Picker("Sex on report", selection: $draft.sex) {
                     Text("Not Recorded").tag(Optional<String>.none)
                     Text("Male").tag(Optional("male"))
                     Text("Female").tag(Optional("female"))
                 }
                 Text("This does not change your Health profile.")
-            }
-            Section("Regional Grades") {
-                gradePicker("BMI Grade", grade: $draft.bmiGrade)
-                gradePicker("Body Fat Grade", grade: $draft.bodyFatGrade)
-                gradeFields("Muscle", grades: $draft.muscleGrades)
-                gradeFields("Body Fat", grades: $draft.fatGrades)
             }
             Section("Impedance") {
                 ForEach([20, 100], id: \.self) { frequency in
@@ -316,44 +287,277 @@ struct InBodyImportSheet: View {
         }
     }
 
-    private func metricSection(_ title: LocalizedStringKey, metrics: [InBodyMetric]) -> some View {
-        Section(title) { ForEach(metrics, id: \.self) { metric in metricField(metric) } }
+    private var reviewOverview: some View {
+        let pending = draft.uncertainMetrics.sorted { $0.rawValue < $1.rawValue }
+        return Section {
+            StandardCard {
+                VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                    if let previewImage, !comparingReport {
+                        Button { comparingReport = true } label: {
+                            HStack(spacing: DS.Spacing.md) {
+                                Image(uiImage: previewImage)
+                                    .resizable().scaledToFit().frame(width: 36, height: 50)
+                                    .clipShape(RoundedRectangle(cornerRadius: DS.Spacing.xs))
+                                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                                    Text(draft.deviceModel ?? source.label).font(.headline).foregroundStyle(.primary)
+                                    Text("Compare Report").font(.subheadline).foregroundStyle(theme.accentColor)
+                                }
+                                Spacer()
+                                Image(systemName: "arrow.up.left.and.arrow.down.right")
+                                    .foregroundStyle(theme.accentColor)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("inbody-compare-thumbnail")
+                        Divider()
+                    }
+                    DatePicker(selection: $date, in: ...Date(), displayedComponents: [.date, .hourAndMinute]) {
+                        Text("Measurement Date").font(.subheadline.weight(.medium))
+                    }
+                    if !dateConfirmed {
+                        Label("Confirm the measurement date from your report.", systemImage: "calendar.badge.exclamationmark")
+                            .font(.subheadline).foregroundStyle(DS.Color.caution)
+                        Button("Confirm Date") { dateConfirmed = true }
+                            .buttonStyle(.bordered)
+                            .accessibilityIdentifier("inbody-confirm-date")
+                    }
+                    reviewStatusNotice
+                    if !pending.isEmpty {
+                        Divider()
+                        HStack(spacing: DS.Spacing.sm) {
+                            Text("Needs Review").font(DS.Typography.sectionTitle)
+                            Text(pending.count.formatted())
+                                .font(.subheadline.bold()).monospacedDigit()
+                                .foregroundStyle(theme.accentColor)
+                                .padding(.horizontal, DS.Spacing.sm).padding(.vertical, DS.Spacing.xxs)
+                                .background(theme.accentColor.opacity(DS.Opacity.medium), in: Capsule())
+                                .contentTransition(.numericText())
+                        }
+                        Text("Tap a number to correct it against the report.")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                        ForEach(pending, id: \.self) { metric in
+                            if metric != pending.first { Divider() }
+                            reviewRow(metric)
+                        }
+                    }
+                }
+            }
+            .listRowInsets(EdgeInsets())
+            .listRowBackground(Color.clear)
+        }
     }
+
+    @ViewBuilder
+    private var reviewStatusNotice: some View {
+        switch reviewStatus {
+        case .supplement:
+            Text("Missing grades will be added to your existing record. Saved values and grades stay unchanged.")
+                .accessibilityIdentifier("inbody-import-supplement")
+        case .alreadySaved:
+            Text("These records are already saved.").foregroundStyle(.secondary)
+        case .conflict:
+            Text("A record already exists at this time. Check the measurement date and values.").foregroundStyle(DS.Color.caution)
+        case .newRecord: EmptyView()
+        }
+    }
+
+    private func reviewRow(_ metric: InBodyMetric) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+            Text(metric.label).font(.subheadline.weight(.medium))
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: DS.Spacing.sm) {
+                    measurementInput(metric, needsReview: true)
+                        .fixedSize(horizontal: true, vertical: false)
+                    Spacer(minLength: 0)
+                    reviewActions(metric).fixedSize(horizontal: true, vertical: false)
+                }
+                VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                    measurementInput(metric, needsReview: true)
+                    reviewActions(metric)
+                }
+            }
+        }
+    }
+
+    private func reviewActions(_ metric: InBodyMetric) -> some View {
+        HStack(spacing: DS.Spacing.sm) {
+            Button {
+                fieldText[metric] = ""
+                draft.uncertainMetrics.remove(metric)
+            } label: {
+                Text("Exclude Value").font(.subheadline).foregroundStyle(.secondary)
+                    .frame(minWidth: 44, minHeight: 44)
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("inbody-exclude-\(metric.rawValue)")
+            Button { draft.uncertainMetrics.remove(metric) } label: {
+                Label("Confirm Value", systemImage: "checkmark")
+                    .labelStyle(.titleAndIcon)
+                    .font(.subheadline.weight(.semibold))
+                    .fixedSize(horizontal: true, vertical: false)
+                    .padding(.horizontal, DS.Spacing.md)
+                    .frame(minHeight: 44)
+                    .background(theme.accentColor.opacity(DS.Opacity.medium), in: Capsule())
+                    .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("inbody-confirm-\(metric.rawValue)")
+            .disabled(!(fieldText[metric].flatMap(parseNumber).map { metric.accepts($0) } ?? false))
+        }
+    }
+
+    @ViewBuilder
+    private func metricSection(_ title: LocalizedStringKey, metrics: [InBodyMetric]) -> some View {
+        let visible = metrics.filter { !draft.uncertainMetrics.contains($0) }
+        if !visible.isEmpty {
+            Section(title) { ForEach(visible, id: \.self) { metric in metricField(metric) } }
+        }
+    }
+
     private func metricField(_ metric: InBodyMetric) -> some View {
-        HStack {
-            VStack(alignment: .leading) {
+        let layout = dynamicType.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: DS.Spacing.sm))
+        return layout {
+            VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
                 Text(metric.label)
                 if let range = draft.ranges[metric] {
                     Text("Reference: \(range.lower.formatted())–\(range.upper.formatted()) \(metric.unit)")
                         .font(.caption).foregroundStyle(.secondary)
                 }
             }
-            Spacer()
-            TextField("—", text: Binding(get: { fieldText[metric] ?? "" }, set: { fieldText[metric] = $0; draft.uncertainMetrics.remove(metric) }))
-                .multilineTextAlignment(.trailing).keyboardType(.numbersAndPunctuation)
-                .frame(maxWidth: 90)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            measurementInput(metric, needsReview: false)
+        }
+    }
+
+    private func measurementInput(_ metric: InBodyMetric, needsReview: Bool) -> some View {
+        let focused = editingMetric == metric
+        return HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.xs) {
+            TextField("—", text: Binding(get: { fieldText[metric] ?? "" }, set: { fieldText[metric] = $0 }))
+                .multilineTextAlignment(needsReview ? .leading : .trailing)
+                .keyboardType(.numbersAndPunctuation)
+                .textFieldStyle(.plain)
+                .font(needsReview ? DS.Typography.cardScore : .body.weight(.semibold))
+                .monospacedDigit()
+                .minimumScaleFactor(0.7)
+                .frame(minWidth: needsReview ? 60 : 44, maxWidth: needsReview ? 100 : 104, minHeight: 44)
+                .focused($editingMetric, equals: metric)
                 .accessibilityLabel(metric.label)
-                .accessibilityIdentifier("inbody-metric-\(metric.rawValue)")
-            Text(metric.unit).foregroundStyle(.secondary)
+                .accessibilityIdentifier("inbody-\(needsReview ? "review" : "metric")-\(metric.rawValue)")
+            if !metric.unit.isEmpty {
+                Text(metric.unit).font(.subheadline).foregroundStyle(.secondary)
+            }
+            if needsReview {
+                Image(systemName: "pencil").font(.subheadline).foregroundStyle(theme.accentColor)
+                    .accessibilityHidden(true)
+            }
+        }
+        .overlay(alignment: .bottom) {
+            if needsReview || focused {
+                Capsule().fill(theme.accentColor.opacity(focused ? 1 : DS.Opacity.strong))
+                    .frame(height: focused ? 2 : 1)
+            }
+        }
+        .contentShape(Rectangle())
+        .onTapGesture { editingMetric = metric }
+    }
+
+    private var assessmentSection: some View {
+        Section {
+            StandardCard {
+                VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                    Text("Report Assessment").font(DS.Typography.sectionTitle)
+                    assessmentRow(.bodyMassIndex, grade: $draft.bmiGrade)
+                    assessmentRow(.bodyFatPercentage, grade: $draft.bodyFatGrade)
+                    Divider()
+                    Text("Regional Grades").font(DS.Typography.sectionTitle)
+                        .padding(.vertical, DS.Spacing.sm)
+                    if !dynamicType.isAccessibilitySize {
+                        HStack(spacing: DS.Spacing.xs) {
+                            Color.clear.frame(width: 74, height: 1)
+                            Text("Muscle").frame(maxWidth: .infinity)
+                            Text(String(localized: "Regional body fat", defaultValue: "Body Fat")).frame(maxWidth: .infinity)
+                        }
+                        .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                    }
+                    ForEach([InBodyRegion.leftArm, .rightArm, .trunk, .leftLeg, .rightLeg], id: \.self) { region in
+                        regionRow(region)
+                        if region != .rightLeg { Divider() }
+                    }
+                }
+            }
+            .listRowInsets(EdgeInsets())
+            .listRowBackground(Color.clear)
         }
     }
-    private func gradePicker(_ title: LocalizedStringKey, grade: Binding<InBodyGrade?>) -> some View {
-        Picker(title, selection: grade) {
-            Text("Not Recorded").tag(Optional<InBodyGrade>.none)
-            Text("Below").tag(Optional(InBodyGrade.below))
-            Text("Standard").tag(Optional(InBodyGrade.standard))
-            Text("Above").tag(Optional(InBodyGrade.above))
+
+    private func assessmentRow(_ metric: InBodyMetric, grade: Binding<InBodyGrade?>) -> some View {
+        let layout = dynamicType.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: DS.Spacing.sm))
+        return layout {
+            Text(metric.label).font(.subheadline.weight(.medium))
+            if let value = fieldText[metric], !value.isEmpty, !draft.uncertainMetrics.contains(metric) {
+                Text("\(value) \(metric.unit)").font(.subheadline).monospacedDigit().foregroundStyle(.secondary)
+            }
+            if !dynamicType.isAccessibilitySize { Spacer(minLength: DS.Spacing.xs) }
+            gradeMenu(metric.label, id: metric.rawValue, grade: grade, fat: true)
         }
     }
-    private func gradeFields(_ title: LocalizedStringKey, grades: Binding<[InBodyRegion: InBodyGrade]>) -> some View {
-        ForEach(InBodyRegion.allCases, id: \.self) { region in
-            Picker(selection: Binding(get: { grades.wrappedValue[region] }, set: { grades.wrappedValue[region] = $0 })) {
+
+    private func regionRow(_ region: InBodyRegion) -> some View {
+        let layout = dynamicType.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: DS.Spacing.xs))
+        return layout {
+            Text(region.label).font(.subheadline.weight(.medium))
+                .frame(width: dynamicType.isAccessibilitySize ? nil : 74, alignment: .leading)
+            ForEach([false, true], id: \.self) { fat in
+                let category = fat ? String(localized: "Regional body fat", defaultValue: "Body Fat") : String(localized: "Muscle")
+                let grades = fat ? $draft.fatGrades : $draft.muscleGrades
+                HStack {
+                    if dynamicType.isAccessibilitySize { Text(category).font(.subheadline) }
+                    gradeMenu("\(category) \(region.label)", id: "\(fat ? "fat" : "muscle")-\(region.rawValue)",
+                              grade: Binding(get: { grades.wrappedValue[region] }, set: { grades.wrappedValue[region] = $0 }), fat: fat)
+                }
+                .frame(maxWidth: .infinity)
+            }
+        }
+    }
+
+    private func gradeMenu(_ title: String, id: String, grade: Binding<InBodyGrade?>, fat: Bool) -> some View {
+        let selected = grade.wrappedValue
+        let color: Color = switch selected {
+        case .below: DS.Color.desertDusk
+        case .standard: DS.Color.activityWater
+        case .above: fat ? DS.Color.rhr : DS.Color.body
+        case nil: .secondary
+        }
+        return Menu {
+            Picker(title, selection: grade) {
                 Text("Not Recorded").tag(Optional<InBodyGrade>.none)
-                Text("Below").tag(Optional(InBodyGrade.below))
-                Text("Standard").tag(Optional(InBodyGrade.standard))
-                Text("Above").tag(Optional(InBodyGrade.above))
-            } label: { HStack { Text(title); Text(region.label) } }
+                ForEach(InBodyGrade.allCases, id: \.self) { value in
+                    Text(value.label).tag(Optional(value))
+                }
+            }
+        } label: {
+            HStack(spacing: DS.Spacing.xs) {
+                Circle().fill(color).frame(width: 7, height: 7)
+                Text(selected?.label ?? String(localized: "Not Recorded"))
+                    .font(.subheadline.weight(.medium)).foregroundStyle(.primary)
+                Image(systemName: "chevron.down").font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
+            }
+            .padding(.horizontal, DS.Spacing.sm)
+            .frame(minHeight: 44)
+            .background(color.opacity(DS.Opacity.light), in: RoundedRectangle(cornerRadius: DS.Radius.sm))
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
+        .accessibilityLabel(title)
+        .accessibilityValue(selected?.label ?? String(localized: "Not Recorded"))
+        .accessibilityIdentifier("inbody-grade-\(id)")
     }
 
     private var historyContent: some View {
@@ -598,6 +802,7 @@ struct InBodyImportSheet: View {
             return
         }
         self.source = source
+        comparingReport = false
         reports = [first] + found.dropFirst().filter { $0.isHistorical && $0.isValid() }
         selectedHistory = []; draft = first
         date = first.date ?? Date(); dateConfirmed = first.date != nil; fieldText = first.values.mapValues { $0.formatted(.number.grouping(.never)) }; stage = .review
@@ -658,6 +863,17 @@ struct InBodyImportSheet: View {
         sample.values = [.weight: 70.2, .skeletalMuscleMass: 32.1, .bodyFatPercentage: 17.8, .leanBodyMass: 57.7, .bodyMassIndex: 23.2, .bodyFatMass: 12.5, .score: 82]
         sample.muscleGrades = [.rightArm: .below, .leftArm: .above, .trunk: .standard, .rightLeg: .standard, .leftLeg: .standard]
         sample.fatGrades = [.rightArm: .below, .leftArm: .standard, .trunk: .above, .rightLeg: .standard, .leftLeg: .standard]
+        if ProcessInfo.processInfo.arguments.contains("--uitest-inbody-correction") {
+            sample.deviceModel = "InBody270"
+            sample[.bodyMassIndex] = 10
+            sample.uncertainMetrics = [.bodyMassIndex, .score]
+            sample.bmiGrade = nil
+            sample.bodyFatGrade = .above
+            sample.muscleGrades[.leftArm] = nil
+            previewImage = sampleReportPreview()
+            accept([sample], source: .photo)
+            return
+        }
         if ProcessInfo.processInfo.arguments.contains("--uitest-inbody-reimport") {
             sample.date = Date(timeIntervalSince1970: 1_700_000_000)
             sample.bmiGrade = .standard
@@ -675,6 +891,70 @@ struct InBodyImportSheet: View {
         older.values = [.weight: 71.4, .skeletalMuscleMass: 31.5, .bodyFatPercentage: 19.1]
         older.isHistorical = true
         accept([sample, older], source: .photo)
+    }
+
+    private func sampleReportPreview() -> UIImage {
+        let bounds = CGRect(x: 0, y: 0, width: 490, height: 620)
+        return UIGraphicsImageRenderer(bounds: bounds).image { renderer in
+            UIColor.white.setFill()
+            renderer.fill(bounds)
+            let lines = ["InBody   /   SAMPLE", "BMI                 24.7 kg/m²", "Body Fat            17.8 %",
+                         "Weight              70.2 kg", "Muscle Mass         32.1 kg", "Left Arm            Standard",
+                         "Right Arm           Below", "Trunk               Standard", "Left Leg            Standard",
+                         "Right Leg           Standard"]
+            for (index, line) in lines.enumerated() {
+                let y = CGFloat(index) * 56 + 22
+                (line as NSString).draw(at: CGPoint(x: 24, y: y), withAttributes: [
+                    .font: UIFont.monospacedSystemFont(ofSize: index == 0 ? 24 : 20, weight: .semibold),
+                    .foregroundColor: index == 0 ? UIColor.systemRed : UIColor.black
+                ])
+                UIColor.lightGray.setFill()
+                renderer.fill(CGRect(x: 24, y: y + 40, width: 442, height: 1))
+            }
+        }
+    }
+}
+
+/// Keep the report in view while the form scrolls or the keyboard is open.
+private struct InBodyComparisonImage: UIViewRepresentable {
+    let image: UIImage
+
+    func makeUIView(context: Context) -> ReportScrollView {
+        ReportScrollView(image: image)
+    }
+
+    func updateUIView(_ uiView: ReportScrollView, context: Context) {}
+
+    final class ReportScrollView: UIScrollView, UIScrollViewDelegate {
+        private let page: UIImageView
+        private var fittedWidth: CGFloat = 0
+
+        init(image: UIImage) {
+            page = UIImageView(image: image)
+            super.init(frame: .zero)
+            addSubview(page)
+            delegate = self
+            contentInsetAdjustmentBehavior = .never
+            page.isAccessibilityElement = true
+            page.accessibilityIdentifier = "inbody-report-comparison"
+            page.accessibilityLabel = String(localized: "Selected report preview")
+        }
+
+        @available(*, unavailable)
+        required init?(coder: NSCoder) { fatalError() }
+
+        override func layoutSubviews() {
+            super.layoutSubviews()
+            guard bounds.width > 0, bounds.width != fittedWidth, page.bounds.width > 0 else { return }
+            fittedWidth = bounds.width
+            let fit = bounds.width / page.bounds.width
+            maximumZoomScale = max(4, fit * 5)
+            minimumZoomScale = fit
+            zoomScale = fit
+            contentSize = page.frame.size
+        }
+
+        func viewForZooming(in scrollView: UIScrollView) -> UIView? { page }
     }
 }
 

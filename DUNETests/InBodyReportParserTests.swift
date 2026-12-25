@@ -156,6 +156,39 @@ struct InBodyReportParserTests {
         #expect(records[2][.bodyFatPercentage] == 19.2)
     }
 
+    @Test("Reads the value below graph ticks and keeps sidebar scales out of the measurement")
+    func graphReadings() throws {
+        func box(_ text: String, _ x: CGFloat, _ y: CGFloat, _ confidence: Float = 1) -> InBodyReportParser.Box {
+            .init(text: text, bounds: CGRect(x: x, y: y - 0.006, width: 0.05, height: 0.012), confidence: confidence)
+        }
+        let page = [
+            box("체중 73.1", 0.1, 0.8), box("제지방량 55.9 kg", 0.65, 0.78),
+            box("49.8~60.9", 0.82, 0.78, 0.3),
+            box("BMI", 0.03, 0.514), box("10.0", 0.15, 0.517), box("15.0 18.5 22.0 25.0", 0.23, 0.517),
+            box("Body Mass Index (kg/m)", 0.03, 0.508), box("- 24.7", 0.32, 0.504, 0.3),
+            box("체지방률", 0.03, 0.485), box("0.0 5.0 10.0 15.0", 0.16, 0.488),
+            box("23.5", 0.36, 0.473),
+            box("복부지방률", 0.65, 0.62), box("0.90", 0.68, 0.594), box("0.80 0.90", 0.84, 0.608),
+            box("내장지방레벨", 0.65, 0.57), box("7", 0.7, 0.545), box("10", 0.86, 0.555)
+        ]
+        let record = try #require(parser.parse(boxes: page).first)
+        #expect(record[.bodyMassIndex] == 24.7)
+        #expect(record[.bodyFatPercentage] == 23.5)
+        #expect(record[.waistHipRatio] == 0.9)
+        #expect(record[.visceralFatLevel] == 7)
+        #expect(record.uncertainMetrics == [.bodyMassIndex])
+        let missing = try #require(parser.parse(boxes: page.filter { $0.text != "- 24.7" }).first)
+        #expect(missing[.bodyMassIndex] == nil)
+    }
+
+    @Test("Recognizes assessment row labels grouped with printed options")
+    func groupedAssessmentLabels() throws {
+        let page = boxes(for: [[(0.65, "비만평가")], [(0.65, "B M I 표준 저체중 과체중")], [(0.65, "체지방률 표준 경도비만 비만")]])
+        let assessment = try #require(parser.obesityAssessment(boxes: page))
+        #expect(assessment.bmi.midY > assessment.bodyFat.midY)
+        #expect(assessment.prefersKorean)
+    }
+
     @Test("Reads paired segment diagrams with explicit orientation and keeps readable parts")
     func diagrams() throws {
         let rows: [[(Double, String)]] = [
@@ -185,7 +218,7 @@ struct InBodyReportParserTests {
         }
         let page = [
             box("Weight 67 kg", 0.15, 0.90),
-            box("부위별근육분석", 0.08, 0.42), box("부위별체지방분석", 0.38, 0.421),
+            box("Sogmental Lean Analysis", 0.08, 0.42), box("부위별체지방분석", 0.38, 0.421),
             box("표준 이하", 0.10, 0.36), box("표준", 0.24, 0.356),
             box("표준", 0.40, 0.365), box("표준 이상", 0.54, 0.36),
             box("왼", 0.04, 0.305), box("오른", 0.28, 0.307),
