@@ -656,7 +656,7 @@ struct BodyHistoryDetailView: View {
                 HStack(spacing: DS.Spacing.md) {
                     metricTitle(metric)
                     Spacer(minLength: 0)
-                    BodyHistoryNumber(value: latest.value, metric: metric, font: DS.Typography.cardScore)
+                    BodyHistoryNumber(value: latest.value, metric: metric, font: DS.Typography.cardScore, includesLabel: false)
                     Image(systemName: "chevron.right").foregroundStyle(.secondary)
                 }
                 VStack(alignment: .leading, spacing: DS.Spacing.sm) {
@@ -665,7 +665,7 @@ struct BodyHistoryDetailView: View {
                         Spacer(minLength: 0)
                         Image(systemName: "chevron.right").foregroundStyle(.secondary)
                     }
-                    BodyHistoryNumber(value: latest.value, metric: metric, font: DS.Typography.cardScore, wrapValue: true)
+                    BodyHistoryNumber(value: latest.value, metric: metric, font: DS.Typography.cardScore, wrapValue: true, includesLabel: false)
                 }
             }
             if points.count > 1 {
@@ -844,6 +844,7 @@ private struct BodyHistoryNumber: View {
     let metric: BodyHistoryMetric
     let font: Font
     var wrapValue = false
+    var includesLabel = true
 
     var body: some View {
         // Preserve precision for regional and water-ratio readings without inflating ordinary readings.
@@ -859,7 +860,8 @@ private struct BodyHistoryNumber: View {
         }
         .fixedSize(horizontal: !wrapValue, vertical: true)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: ["\(metric.label):", formatted, metric.unit].filter { !$0.isEmpty }.joined(separator: " ")))
+        .accessibilityLabel(Text(verbatim: [includesLabel ? "\(metric.label):" : "", formatted, metric.unit]
+            .filter { !$0.isEmpty }.joined(separator: " ")))
     }
 
     static func formatted(value: Double, metric: BodyHistoryMetric) -> String {

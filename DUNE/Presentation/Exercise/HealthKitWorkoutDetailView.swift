@@ -324,7 +324,7 @@ struct HealthKitWorkoutDetailView: View {
                         title: "Avg Heart Rate",
                         value: Int(hrAvg).formattedWithSeparator,
                         unit: "bpm",
-                        prominent: true
+                        style: .prominent
                     )
                 } else if cardioSport == nil, showDistanceCoreMetrics {
                     noDataStatCard(
@@ -460,11 +460,16 @@ struct HealthKitWorkoutDetailView: View {
         }
     }
 
+    private enum StatStyle {
+        case standard, prominent, missing
+    }
+
     private func statCard(
         icon: String, iconColor: Color, title: LocalizedStringKey, value: String,
-        unit: String, prominent: Bool = false, missing: Bool = false
+        unit: String, style: StatStyle = .standard
     ) -> some View {
-        let layout = prominent || dynamicTypeSize.isAccessibilitySize
+        let stacked = style == .prominent || dynamicTypeSize.isAccessibilitySize
+        let layout = stacked
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.sm))
             : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: DS.Spacing.md))
         return layout {
@@ -477,8 +482,8 @@ struct HealthKitWorkoutDetailView: View {
             .fixedSize(horizontal: false, vertical: true)
             HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.xxs) {
                 Text(value)
-                    .font(missing ? .subheadline : (prominent ? DS.Typography.heroScore : DS.Typography.cardScore))
-                    .foregroundStyle(missing ? Color.secondary : Color.primary)
+                    .font(style == .missing ? .subheadline : (style == .prominent ? DS.Typography.heroScore : DS.Typography.cardScore))
+                    .foregroundStyle(style == .missing ? Color.secondary : Color.primary)
                     .monospacedDigit()
                     .fixedSize(horizontal: false, vertical: true)
                 if !unit.isEmpty {
@@ -487,7 +492,7 @@ struct HealthKitWorkoutDetailView: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            .frame(maxWidth: .infinity, alignment: prominent || dynamicTypeSize.isAccessibilitySize ? .leading : .trailing)
+            .frame(maxWidth: .infinity, alignment: stacked ? .leading : .trailing)
         }
         .padding(DS.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -496,7 +501,7 @@ struct HealthKitWorkoutDetailView: View {
     }
 
     private func noDataStatCard(icon: String, iconColor: Color, title: LocalizedStringKey) -> some View {
-        statCard(icon: icon, iconColor: iconColor, title: title, value: String(localized: "No data"), unit: "", missing: true)
+        statCard(icon: icon, iconColor: iconColor, title: title, value: String(localized: "No data"), unit: "", style: .missing)
     }
 
     // MARK: - Heart Rate Chart

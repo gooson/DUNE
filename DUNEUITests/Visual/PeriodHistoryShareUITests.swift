@@ -269,10 +269,13 @@ final class PeriodHistoryShareUITests: SeededUITestBaseCase {
         let totals = element("exercise-period-totals")
         XCTAssertTrue(totals.waitForExistence(timeout: 15))
         XCTAssertTrue(app.revealFullyVisible("exercise-period-totals", in: scroll))
-        let duration = totals.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "30")).firstMatch
-        XCTAssertTrue(duration.waitForExistence(timeout: 5))
-        XCTAssertTrue(scroll.frame.contains(duration.frame))
-        XCTAssertTrue(totals.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "200")).firstMatch.exists)
+        for (title, value) in [("Duration", "30 min"), ("Calories", "200 kcal"), ("Distance", "5.0 km")] {
+            let item = totals.descendants(matching: .any).matching(NSPredicate(
+                format: "label CONTAINS %@ AND label CONTAINS %@", title, value
+            )).firstMatch
+            XCTAssertTrue(item.waitForExistence(timeout: 5), "\(title) \(value)")
+            XCTAssertTrue(scroll.frame.contains(item.frame))
+        }
         capture("T06-exercise-period-totals")
     }
 
