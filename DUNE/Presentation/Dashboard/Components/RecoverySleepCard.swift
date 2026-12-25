@@ -57,6 +57,7 @@ struct RecoverySleepCard: View {
     let sleepMetric: HealthMetric?
     var day: Date? = nil
     var night: RecoveryNight? = nil
+    var hasShortViewport = false
     let onDismissInsight: (String) -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -75,6 +76,7 @@ struct RecoverySleepCard: View {
                 VStack(alignment: .leading, spacing: 10) {
                     header
                     sleepSummary
+                    if hasShortViewport { actions }
                     if let insights = currentInsights {
                         Divider()
                         NightSleepVitalsCard(vitals: insights.vitals, embedded: true)
@@ -84,22 +86,7 @@ struct RecoverySleepCard: View {
                         sleepHistory
                     }
                     insightRows
-                    if let share = HeroShareSnapshot.recovery(sleepMetric: sleepMetric, deficit: sleepDeficit,
-                                                               day: night?.day ?? day ?? sleepMetric?.date ?? deficitDate,
-                                                               primaryMinutes: night?.minutes) {
-                        ShareCardFooter {
-                            HStack(spacing: DS.Spacing.md) {
-                                if let night {
-                                    NightSleepNavigationRow(
-                                        destination: night.isHistorical ? .recorded(night.day) : .detail,
-                                        title: night.isHistorical ? "Sleep Record" : "Last Night’s Sleep",
-                                        icon: "waveform.path", identifier: "dashboard-recovery-night-link"
-                                    )
-                                }
-                                HeroShareButton(snapshot: share)
-                            }
-                        }
-                    }
+                    if !hasShortViewport { actions }
                 }
             }
             .accessibilityElement(children: .contain)
@@ -122,6 +109,26 @@ struct RecoverySleepCard: View {
 
     private var shouldShow: Bool {
         hasValidSleep || hasValidDeficit || !sleepInsights.isEmpty
+    }
+
+    @ViewBuilder
+    private var actions: some View {
+        if let share = HeroShareSnapshot.recovery(sleepMetric: sleepMetric, deficit: sleepDeficit,
+                                                  day: night?.day ?? day ?? sleepMetric?.date ?? deficitDate,
+                                                  primaryMinutes: night?.minutes) {
+            ShareCardFooter {
+                HStack(spacing: DS.Spacing.md) {
+                    if let night {
+                        NightSleepNavigationRow(
+                            destination: night.isHistorical ? .recorded(night.day) : .detail,
+                            title: night.isHistorical ? "Sleep Record" : "Last Night’s Sleep",
+                            icon: "waveform.path", identifier: "dashboard-recovery-night-link"
+                        )
+                    }
+                    HeroShareButton(snapshot: share)
+                }
+            }
+        }
     }
 
     private var hasValidSleep: Bool {

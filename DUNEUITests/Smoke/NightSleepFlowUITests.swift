@@ -582,6 +582,13 @@ final class TodayNightSleepHistoricalUITests: TodayNightSleepFixtureUITestBaseCa
         openRecoveryCard(duration: "5시간 50분", date: "12월 25일")
         let link = revealToday("dashboard-recovery-night-link")
         XCTAssertEqual(link.label, "수면 기록")
+        let viewport = app.scrollViews["dashboard-root-scroll"].firstMatch.frame
+        if viewport.height <= 700 {
+            let share = nightElement("hero-share-recovery")
+            XCTAssertTrue(viewport.contains(share.frame) && share.isHittable)
+            XCTAssertLessThan(link.frame.maxY, nightElement("night-sleep-vitals-card").frame.minY)
+            captureToday("T03-historical-actions")
+        }
         link.auditTap()
         XCTAssertTrue(nightElement("night-sleep-screen").waitForExistence(timeout: 8))
         assertNightReading(revealNightElement("night-sleep-duration"), contains: "5시간 50분")
@@ -593,6 +600,7 @@ final class TodayNightSleepHistoricalUITests: TodayNightSleepFixtureUITestBaseCa
         button.auditTap()
         XCTAssertTrue(nightElement("night-sleep-screen").waitForNonExistence(timeout: 5))
         assertNightReading(revealToday("dashboard-recovery-last-sleep-date"), contains: "12월 25일")
+        captureToday("T03-historical-return")
     }
 }
 

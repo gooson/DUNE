@@ -11,6 +11,7 @@ struct DashboardView: View {
     @State private var historyRevision = 0
     @State private var quickRecordReceipt: LifeQuickRecordReceipt?
     @State private var timelineRevision = 0
+    @State private var hasShortViewport = false
     private var watchSession: WatchSessionManager { .shared }
     @State private var showsDatePicker = false
     @State private var isShowingPinnedEditor = false
@@ -154,6 +155,9 @@ struct DashboardView: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("dashboard-root-scroll")
+        .onScrollGeometryChange(for: Bool.self, of: { $0.containerSize.height <= 700 }) { _, isShort in
+            hasShortViewport = isShort
+        }
         .scrollPosition($scrollPosition)
         .waveRefreshable {
             await refreshDisplayedDay()
@@ -571,6 +575,7 @@ struct DashboardView: View {
             sleepMetric: viewModel.sortedMetrics.first(where: { $0.category == .sleep }),
             day: todayBriefDate,
             night: recoveryNight,
+            hasShortViewport: hasShortViewport,
             onDismissInsight: { id in
                 withAnimation(DS.Animation.standard) {
                     viewModel.dismissInsightCard(id: id)
