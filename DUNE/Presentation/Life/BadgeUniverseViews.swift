@@ -575,21 +575,8 @@ struct BadgeUniverseDetailView: View {
             layout {
                 hero
                     .frame(maxWidth: sizeClass == .regular && !typeSize.isAccessibilitySize ? 330 : .infinity)
-                VStack(spacing: DS.Spacing.md) {
-                    records
-                    if definition.isActivityRing, let award {
-                        NavigationLink {
-                            ActivityRingRecordsView(date: award.earnedAt)
-                        } label: {
-                            Text("View earning date").font(.headline)
-                                .frame(maxWidth: .infinity, minHeight: 44)
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .tint(theme.accentColor)
-                        .accessibilityIdentifier("activity-rings-award-date")
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
+                records
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(DS.Spacing.lg).frame(maxWidth: 960).frame(maxWidth: .infinity)
         }
@@ -619,6 +606,17 @@ struct BadgeUniverseDetailView: View {
                 Text(definition.collectionForDisplay).font(.subheadline).foregroundStyle(.secondary)
             }
             if let award { Text(award.earnedAt, format: .dateTime.year().month(.abbreviated).day()).font(.caption.weight(.semibold)).foregroundStyle(theme.accentColor) }
+            if definition.isActivityRing, let award {
+                NavigationLink {
+                    ActivityRingRecordsView(date: award.earnedAt)
+                } label: {
+                    Text("View earning date").font(.headline)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(theme.accentColor)
+                .accessibilityIdentifier("activity-rings-award-date")
+            }
         }
         .frame(maxWidth: .infinity)
         .padding(DS.Spacing.lg)

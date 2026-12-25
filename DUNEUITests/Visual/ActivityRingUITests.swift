@@ -51,6 +51,13 @@ final class ActivityRingUITests: ActivityExerciseSeededUITestBaseCase {
         XCTAssertTrue(element("activity-rings-filter-all").waitForExistence(timeout: 8))
     }
 
+    private func assertAwardDateButton() {
+        let button = app.buttons["activity-rings-award-date"]
+        XCTAssertTrue(button.waitForExistence(timeout: 8))
+        XCTAssertEqual(button.label, "획득일 기록 보기")
+        XCTAssertTrue(button.isHittable)
+    }
+
     private func captureFlow(_ theme: String) {
         openActivity()
         assertLabel("활동 링")
@@ -61,7 +68,7 @@ final class ActivityRingUITests: ActivityExerciseSeededUITestBaseCase {
         addScreenshotAttachment(named: "activity-rings-\(theme)-calendar")
         tap("activity-rings-prize")
         assertLabel("황금 사구")
-        assertLabel("획득일 기록 보기")
+        assertAwardDateButton()
         addScreenshotAttachment(named: "activity-rings-\(theme)-prize")
         tap("activity-rings-award-date")
         assertDay("12월 25일", status: "세 링 달성")
@@ -132,8 +139,8 @@ final class ActivityRingUITests: ActivityExerciseSeededUITestBaseCase {
         openGallery()
         tap("activity-rings-badge-\(id)")
         assertLabel(title)
-        assertLabel(earnedOn == nil ? "미획득" : "획득일 기록 보기")
-        addScreenshotAttachment(named: "activity-rings-badge-\(id)")
+        if earnedOn == nil { assertLabel("미획득") } else { assertAwardDateButton() }
+        addScreenshotAttachment(named: "activity-rings-badge-\(id.replacingOccurrences(of: ".", with: "-"))")
         guard let earnedOn else {
             XCTAssertFalse(element("activity-rings-award-date").exists)
             return
@@ -142,7 +149,7 @@ final class ActivityRingUITests: ActivityExerciseSeededUITestBaseCase {
         assertDay(earnedOn, status: "세 링 달성")
         XCTAssertTrue(element("activity-rings-detail-badge").waitForExistence(timeout: 5))
         assertLabel(title)
-        addScreenshotAttachment(named: "activity-rings-date-\(id)")
+        addScreenshotAttachment(named: "activity-rings-date-\(id.replacingOccurrences(of: ".", with: "-"))")
     }
 
     func testBadgeDawn() {
