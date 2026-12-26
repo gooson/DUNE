@@ -80,7 +80,7 @@ final class ActivityRingUITests: ActivityExerciseSeededUITestBaseCase {
 
     private func openActivity() {
         app.navigateToTab("Activity")
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("activity-rings-today", maxSwipes: 16))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("activity-rings-title", maxSwipes: 16))
     }
 
     private func assertDay(_ date: String, status: String) {
@@ -158,6 +158,7 @@ final class ActivityRingUITests: ActivityExerciseSeededUITestBaseCase {
 
     private func assertPreview() {
         waitForElement("activity-rings-preview")
+        XCTAssertFalse(element("activity-rings-today").exists)
         XCTAssertEqual(waitForElement("activity-rings-access").label, "건강 앱 연결하기")
         XCTAssertEqual(waitForElement("activity-rings-later").label, "나중에")
         XCTAssertFalse(element("activity-rings-readings").exists)
@@ -194,6 +195,8 @@ final class ActivityRingUITests: ActivityExerciseSeededUITestBaseCase {
 
     private func assertEmptyHistory() {
         waitForElement("activity-rings-empty", timeout: 12)
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("activity-rings-empty", maxSwipes: 3))
+        XCTAssertFalse(element("activity-rings-today").exists)
         assertLabel("활동 링 기록이 없어요")
         assertLabel("건강 앱 → 프로필 → 앱 및 서비스 → DUNE")
         XCTAssertEqual(waitForElement("activity-rings-recheck").label, "기록 다시 확인")
@@ -241,6 +244,7 @@ final class ActivityRingUITests: ActivityExerciseSeededUITestBaseCase {
     func testRetry() {
         openActivity()
         waitForElement("activity-rings-retry")
+        XCTAssertFalse(element("activity-rings-today").exists)
         addScreenshotAttachment(named: "activity-rings-failure")
         tap("activity-rings-retry")
         assertRecoveredReadings()

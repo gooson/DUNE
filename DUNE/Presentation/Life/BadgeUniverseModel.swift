@@ -37,7 +37,12 @@ final class BadgeUniverseModel {
     }
     private(set) var ringRefreshing = false
     @ObservationIgnored private var ringTask: Task<Void, Never>?
-    @ObservationIgnored private var ringQueryDay: Date?
+    struct RingQuery: Equatable {
+        let day: Date
+        let canRead: Bool
+    }
+
+    @ObservationIgnored private var ringQuery: RingQuery?
     @ObservationIgnored private let store: BadgeUniverseStore
     @ObservationIgnored private var refreshTask: Task<Void, Never>?
     @ObservationIgnored private var pending = false
@@ -127,13 +132,13 @@ final class BadgeUniverseModel {
     private static let ringRequestKey = "hasRequestedActivityRingAccess"
 
     func refreshRings(canRead: Bool, requestAccess: Bool = false, retry: Bool = false) async {
-        let today = Calendar.current.startOfDay(for: Date())
+        let query = RingQuery(day: Calendar.current.startOfDay(for: Date()), canRead: canRead)
         while let running = ringTask {
-            let needsNewQuery = requestAccess || retry || ringQueryDay != today
+            let needsNewQuery = requestAccess || retry || ringQuery != query
             await running.value
             if !needsNewQuery { return }
         }
-        ringQueryDay = today
+        ringQuery = query
         let task = Task { @MainActor in
             ringRefreshing = true
             defer {

@@ -3,6 +3,13 @@ import Testing
 @testable import DUNE
 
 struct ActivityRingTests {
+    @Test func ringQueryChangesWhenReadAccessBecomesAvailable() {
+        let before = BadgeUniverseModel.RingQuery(day: date(0), canRead: false)
+        let after = BadgeUniverseModel.RingQuery(day: date(0), canRead: true)
+        #expect(before != after)
+        #expect(after != BadgeUniverseModel.RingQuery(day: date(1), canRead: true))
+    }
+
     @Test func emptyHistoryDiffersFromMissingToday() {
         let empty = ActivityRingHistory([], now: date(1), calendar: calendar)
         let past = ActivityRingHistory([day(0)], now: date(1), calendar: calendar)

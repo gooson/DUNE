@@ -61,6 +61,7 @@ struct ActivityRingCard: View {
     @Environment(\.appTheme) private var theme
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.colorScheme) private var colorScheme
     @State private var deferred = false
     @State private var checkingSettings = false
 
@@ -73,18 +74,21 @@ struct ActivityRingCard: View {
             VStack(spacing: DS.Spacing.md) {
                 HStack {
                     Text("Activity Rings").font(.headline)
+                        .accessibilityIdentifier("activity-rings-title")
                     Spacer(minLength: 0)
-                    NavigationLink(value: ActivityDetailDestination.rings(currentDate)) {
-                        HStack(spacing: 5) {
-                            Text("Today")
-                            Text(currentDate, format: .dateTime.month().day())
-                            Image(systemName: "chevron.right")
+                    if let history = model.ringHistory {
+                        NavigationLink(value: ActivityDetailDestination.rings(history.today)) {
+                            HStack(spacing: 5) {
+                                dateLabel
+                                Image(systemName: "chevron.right")
+                            }
+                            .foregroundStyle(theme.accentColor)
+                            .frame(minHeight: 44)
                         }
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(theme.accentColor)
-                        .frame(minHeight: 44)
+                        .accessibilityIdentifier("activity-rings-today")
+                    } else {
+                        dateLabel.foregroundStyle(.secondary).frame(minHeight: 44)
                     }
-                    .accessibilityIdentifier("activity-rings-today")
                 }
                 content
                     .disabled(model.ringRefreshing)
@@ -115,6 +119,14 @@ struct ActivityRingCard: View {
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
             Task { await model.refreshRings(canRead: canRead) }
         }
+    }
+
+    private var dateLabel: some View {
+        HStack(spacing: 5) {
+            Text("Today")
+            Text(currentDate, format: .dateTime.month().day())
+        }
+        .font(.subheadline.weight(.semibold))
     }
 
     @ViewBuilder
@@ -227,7 +239,10 @@ struct ActivityRingCard: View {
 
     private func action(_ title: LocalizedStringKey, id: String, perform: @escaping () -> Void) -> some View {
         Button(action: perform) {
-            Text(title).font(.body.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 48)
+            Text(title)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(theme.prominentButtonForegroundColor(for: colorScheme))
+                .frame(maxWidth: .infinity, minHeight: 48)
         }
         .buttonStyle(.borderedProminent)
         .tint(theme.accentColor)
