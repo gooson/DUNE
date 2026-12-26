@@ -3,17 +3,17 @@
   "captures": [
     {
       "screen": "A01",
-      "device": "iPhone 18 Pro",
+      "device": "iPhone Air",
       "os": "iOS 27.3",
       "locale": "ko-KR",
       "state": "권한 요청 전",
       "file": "native5-native-before.png",
-      "sha256": "daac91e1bc9fb6662ddd880f78928770a0ad3bc2ca17e751722601e78945c63e",
+      "sha256": "943ab9bb856f1e750b123f8c55447cfdb1c6fb3fa8dbf3e75fe1119ba7efdc7e",
       "test": "ActivityRingUITests/testNativeActivitySummaryPermission()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-06-14-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-44-33-+0900.xcresult",
       "data": "실제 HealthKit",
-      "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
@@ -27,63 +27,63 @@
       "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-06-14-+0900.xcresult",
       "data": "실제 HealthKit",
       "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "sourceNote": "버튼 대비와 날짜 표시 수정 전 화면"
     },
     {
       "screen": "A01",
-      "device": "iPhone 18 Pro",
+      "device": "iPhone Air",
       "os": "iOS 27.3",
       "locale": "ko-KR",
       "state": "활동 읽기 켜짐",
       "file": "native5-native-selected.png",
-      "sha256": "25d96a56f22b642b6a61e323d4671f1598cc8f73df73872fcb6d0d72bc4ab693",
+      "sha256": "90a32ded7a8cda8278f02f97c5e8f5a54a12bc21081f87ff0361e814db593284",
       "test": "ActivityRingUITests/testNativeActivitySummaryPermission()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-06-14-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-44-33-+0900.xcresult",
       "data": "실제 HealthKit",
-      "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
-      "device": "iPhone 18 Pro",
+      "device": "iPhone Air",
       "os": "iOS 27.3",
       "locale": "ko-KR",
       "state": "읽기 기간 선택",
       "file": "native5-native-history.png",
-      "sha256": "a10ba213c292c84030056444e2024bc10b6077685caa55728556ad4d60a8b00e",
+      "sha256": "526966e8b040dc8bea2f6f89ff701a772407fdca1732c0f75820dcddf082bec6",
       "test": "ActivityRingUITests/testNativeActivitySummaryPermission()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-06-14-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-44-33-+0900.xcresult",
       "data": "실제 HealthKit",
-      "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
-      "device": "iPhone 18 Pro",
+      "device": "iPhone Air",
       "os": "iOS 27.3",
       "locale": "ko-KR",
       "state": "허용 후 빈 기록",
       "file": "native5-native-after.png",
-      "sha256": "8c725a437b4485afbf70bbf073e367844f4a935b012640b70cbb94daf1639bcc",
+      "sha256": "b7fa43d88be7a0b503a843d084e9c338a146443c4f5cd1d360e932f83bccf0a6",
       "test": "ActivityRingUITests/testNativeActivitySummaryPermission()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-06-14-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-44-33-+0900.xcresult",
       "data": "실제 HealthKit",
-      "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
-      "device": "iPhone 18 Pro",
+      "device": "iPhone Air",
       "os": "iOS 27.3",
       "locale": "ko-KR",
       "state": "다시 실행한 뒤의 빈 기록",
       "file": "native5-native-relaunch.png",
-      "sha256": "71f228f69b3f665be30053070b4f56329a7a1e14a85752b084a4a197a4fe2bf6",
+      "sha256": "71890a8b4e1eb1eb45f12ccc9fcc622493ed2f3fd835721c5a38f76f74f0378f",
       "test": "ActivityRingUITests/testNativeActivitySummaryPermission()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-06-14-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-44-33-+0900.xcresult",
       "data": "실제 HealthKit",
-      "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
@@ -92,12 +92,12 @@
       "locale": "ko-KR",
       "state": "연결 미리보기",
       "file": "cases-preview.png",
-      "sha256": "5c40bd2795f1ce03d74b9b840970ce65f93a09e63d4d63e44b1d5aeae810fb17",
+      "sha256": "ab74d27da92737635baff864dba1e7d1b77a29c974a6d9b86971fe2c17ed9852",
       "test": "ActivityRingUITests/testPreview()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-07-45-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-49-54-+0900.xcresult",
       "data": "예시 기록",
-      "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
@@ -111,7 +111,7 @@
       "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-07-45-+0900.xcresult",
       "data": "예시 기록",
       "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "sourceNote": "버튼 대비와 날짜 표시 수정 전 화면"
     },
     {
       "screen": "A01",
@@ -125,7 +125,7 @@
       "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-07-45-+0900.xcresult",
       "data": "예시 기록",
       "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "sourceNote": "버튼 대비와 날짜 표시 수정 전 화면"
     },
     {
       "screen": "A01",
@@ -139,7 +139,7 @@
       "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-07-45-+0900.xcresult",
       "data": "예시 기록",
       "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "sourceNote": "버튼 대비와 날짜 표시 수정 전 화면"
     },
     {
       "screen": "A01",
@@ -148,12 +148,12 @@
       "locale": "ko-KR",
       "state": "활동 기록 없음",
       "file": "cases-empty.png",
-      "sha256": "656164960dfb15a2cd250b505ecf990efb6225ce904ffe6ca25590b796b49887",
+      "sha256": "5dabf9c3ec1a1bca1fd250aff8aa992e8f29183c3520d4bf61ee4283bfe08ff5",
       "test": "ActivityRingUITests/testEmptyHistory()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-07-45-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-49-54-+0900.xcresult",
       "data": "예시 기록",
-      "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
@@ -162,12 +162,12 @@
       "locale": "ko-KR",
       "state": "다시 확인한 기록",
       "file": "cases-rechecked.png",
-      "sha256": "4b1166fe333c492ba64935e44efadda04cd6784fcc204fadcbc0e00abb8c9bdd",
+      "sha256": "1e6390da9237d5080ed4451b0083d31acf5ed887ebb9fab89666eb4c07a116c1",
       "test": "ActivityRingUITests/testEmptyHistory()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-07-45-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-49-54-+0900.xcresult",
       "data": "예시 기록",
-      "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
@@ -181,7 +181,7 @@
       "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-07-45-+0900.xcresult",
       "data": "예시 기록",
       "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "sourceNote": "버튼 대비와 날짜 표시 수정 전 화면"
     },
     {
       "screen": "A01",
@@ -190,12 +190,12 @@
       "locale": "ko-KR",
       "state": "불러오기 오류",
       "file": "cases-failure.png",
-      "sha256": "c124451515230223fb4e10fbb2a51c239e80b7d8b1bacb44939e8fad4f396325",
+      "sha256": "b0585de7882b17cdb049a5969a0991dce180f1df58a8c297eb11b991d59b17f0",
       "test": "ActivityRingUITests/testRetry()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-07-45-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-49-54-+0900.xcresult",
       "data": "예시 기록",
-      "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
@@ -204,12 +204,12 @@
       "locale": "ko-KR",
       "state": "다시 시도한 기록",
       "file": "cases-retry-success.png",
-      "sha256": "b10ed518a997160aa3095b69e05df024c38305c9b6a0b0d763ea63bc48383d0e",
+      "sha256": "6f5fce8b19556511e4899a935395a90c376e46fbf5b92f11898e57b6bee5badc",
       "test": "ActivityRingUITests/testRetry()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-07-45-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-49-54-+0900.xcresult",
       "data": "예시 기록",
-      "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
@@ -218,12 +218,12 @@
       "locale": "ko-KR",
       "state": "오늘의 활동 링",
       "file": "cases-dune-dark-activity.png",
-      "sha256": "93505d86e93b5eb95c1c170de02339113289c8ec1e4e601eca4d16c33aaeb25f",
+      "sha256": "ccd51dac1b5f9afc4b4171b14074bcc8243669f6fca48da88366eb288d4ae603",
       "test": "ActivityRingUITests/testActivityCalendarPrize()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-07-45-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-49-54-+0900.xcresult",
       "data": "예시 기록",
-      "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
@@ -232,12 +232,12 @@
       "locale": "ko-KR",
       "state": "연결 미리보기",
       "file": "ipad-preview.png",
-      "sha256": "ac5cf4f790879b5528c1174c821b449cb2482e1383ba5dcfcb4263f2de5f8cec",
+      "sha256": "95437c27666939961f43ef6e664e255dfeab271e464bf0bad4fcb04f14fc8c67",
       "test": "ActivityRingUITests/testPreview()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-13-45-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-53-18-+0900.xcresult",
       "data": "예시 기록",
-      "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
@@ -251,7 +251,7 @@
       "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-13-45-+0900.xcresult",
       "data": "예시 기록",
       "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "sourceNote": "버튼 대비와 날짜 표시 수정 전 화면"
     },
     {
       "screen": "A01",
@@ -265,7 +265,7 @@
       "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-13-45-+0900.xcresult",
       "data": "예시 기록",
       "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "sourceNote": "버튼 대비와 날짜 표시 수정 전 화면"
     },
     {
       "screen": "A01",
@@ -279,7 +279,7 @@
       "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-13-45-+0900.xcresult",
       "data": "예시 기록",
       "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "sourceNote": "버튼 대비와 날짜 표시 수정 전 화면"
     },
     {
       "screen": "A01",
@@ -288,12 +288,12 @@
       "locale": "ko-KR",
       "state": "활동 기록 없음",
       "file": "ipad-empty.png",
-      "sha256": "7f9ef325c052d51cdc361f296e23ad98495e5e81f56943bbaf5284071045b2b5",
+      "sha256": "7d344337db5c45d23880c9f4360ebf96cb3d05b484579ed97ca8b51a9b242916",
       "test": "ActivityRingUITests/testEmptyHistory()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-13-45-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-53-18-+0900.xcresult",
       "data": "예시 기록",
-      "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
@@ -302,12 +302,12 @@
       "locale": "ko-KR",
       "state": "다시 확인한 기록",
       "file": "ipad-rechecked.png",
-      "sha256": "784312719f4f6694b7e8884f839e257176cac3e540e5f4e3bdfffb65830b34cc",
+      "sha256": "cc3dafc1d3b499e5ab30cd815ce1897129a0fac86310d611771342aa79553ff8",
       "test": "ActivityRingUITests/testEmptyHistory()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-13-45-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-53-18-+0900.xcresult",
       "data": "예시 기록",
-      "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
@@ -321,7 +321,7 @@
       "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-13-45-+0900.xcresult",
       "data": "예시 기록",
       "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "sourceNote": "버튼 대비와 날짜 표시 수정 전 화면"
     },
     {
       "screen": "A01",
@@ -330,12 +330,12 @@
       "locale": "ko-KR",
       "state": "불러오기 오류",
       "file": "ipad-failure.png",
-      "sha256": "eece7111b5a65d7885c49fa1d20c52b95a5bb3685f36b80610a0c4c7aa10cabf",
+      "sha256": "5ea0ea9680fb44ebedc8e65f5819bff34315e3f0ccbb435f05d849031cc886fd",
       "test": "ActivityRingUITests/testRetry()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-13-45-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-53-18-+0900.xcresult",
       "data": "예시 기록",
-      "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
@@ -344,12 +344,12 @@
       "locale": "ko-KR",
       "state": "다시 시도한 기록",
       "file": "ipad-retry-success.png",
-      "sha256": "5f5c045156b90fb4cefb4bfa710b69501fbc27690d2125cc6b1b5f1f8a1fd8ed",
+      "sha256": "d77590145c3422206b945474dd730e96cb7eda25d23a173dd89b37bf25809e03",
       "test": "ActivityRingUITests/testRetry()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-13-45-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-53-18-+0900.xcresult",
       "data": "예시 기록",
-      "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
@@ -358,12 +358,12 @@
       "locale": "ko-KR",
       "state": "연결 미리보기",
       "file": "folded2-preview.png",
-      "sha256": "9c090ce76cbebf11d55703007c46d7425f9a02cadf9abc31ae272b3c4e2c0b24",
+      "sha256": "eab0e49d74f7f33e79feac051e2ccde0d27d1acecaf9f70b4556959f26a6893f",
       "test": "ActivityRingUITests/testPreview()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-22-58-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_03-00-16-+0900.xcresult",
       "data": "예시 기록",
-      "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
@@ -377,7 +377,7 @@
       "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-22-58-+0900.xcresult",
       "data": "예시 기록",
       "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "sourceNote": "버튼 대비와 날짜 표시 수정 전 화면"
     },
     {
       "screen": "A01",
@@ -386,12 +386,12 @@
       "locale": "ko-KR",
       "state": "활동 기록 없음",
       "file": "folded2-empty.png",
-      "sha256": "d8d3da73d7d54222d0793b40cd4a5df848e87b9b9e2781841a008430711328af",
+      "sha256": "097a98fec756500e8fa3b5ac3a7d89970143cfaf322cb215bb7d39c72cd882c4",
       "test": "ActivityRingUITests/testEmptyHistory()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-22-58-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_03-00-16-+0900.xcresult",
       "data": "예시 기록",
-      "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
@@ -400,12 +400,12 @@
       "locale": "ko-KR",
       "state": "다시 확인한 기록",
       "file": "folded2-rechecked.png",
-      "sha256": "ff47382a384e9f1896c7f7235e64c54fd01540cf57d08c8775f7fbc2f6b13776",
+      "sha256": "6648eecda27eabe2bbd5dd8d6f1d622a6619c8e63629b8ba9440e2a0ca429a65",
       "test": "ActivityRingUITests/testEmptyHistory()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-22-58-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_03-00-16-+0900.xcresult",
       "data": "예시 기록",
-      "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
@@ -414,12 +414,12 @@
       "locale": "ko-KR",
       "state": "불러오기 오류",
       "file": "folded2-failure.png",
-      "sha256": "e15b0e39ffd62a0c1ebf5c5c568eaea5889ba6bb266d7719f4a722b629cb6058",
+      "sha256": "5159ac0bf6a0722a81a7178539d011bd34b58a4068cfaf6175f5e20a7739d3e7",
       "test": "ActivityRingUITests/testRetry()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-22-58-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_03-00-16-+0900.xcresult",
       "data": "예시 기록",
-      "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
@@ -428,12 +428,12 @@
       "locale": "ko-KR",
       "state": "다시 시도한 기록",
       "file": "folded2-retry-success.png",
-      "sha256": "6868ba062f17858375395e93154808560e928d8cdf5db1e817df8a55ac414a08",
+      "sha256": "75da1c976ae1cc0dc9f1031c9f02f0a663814103d7e5ba5883b0093f23f887ed",
       "test": "ActivityRingUITests/testRetry()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-22-58-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_03-00-16-+0900.xcresult",
       "data": "예시 기록",
-      "commit": "17574fdf3",
-      "sourceNote": "동일한 앱 소스에서 테스트의 스크롤 방향만 후속 수정"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
@@ -447,7 +447,7 @@
       "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-29-18-+0900.xcresult",
       "data": "예시 기록",
       "commit": "17574fdf3",
-      "sourceNote": "최종 테스트 소스"
+      "sourceNote": "버튼 대비와 날짜 표시 수정 전 화면"
     },
     {
       "screen": "A01",
@@ -461,7 +461,7 @@
       "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-29-18-+0900.xcresult",
       "data": "예시 기록",
       "commit": "17574fdf3",
-      "sourceNote": "최종 테스트 소스"
+      "sourceNote": "버튼 대비와 날짜 표시 수정 전 화면"
     },
     {
       "screen": "A01",
@@ -475,7 +475,7 @@
       "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-29-18-+0900.xcresult",
       "data": "예시 기록",
       "commit": "17574fdf3",
-      "sourceNote": "최종 테스트 소스"
+      "sourceNote": "버튼 대비와 날짜 표시 수정 전 화면"
     },
     {
       "screen": "A01",
@@ -484,12 +484,12 @@
       "locale": "ko-KR",
       "state": "연결 미리보기",
       "file": "open-preview.png",
-      "sha256": "fa431dfb8251c2642007a264f295d030e5d5b46463ee26f18d3849bfa61769d9",
+      "sha256": "469a6ed5da2314aa32a00f9c35459bc84758137e72641cfc54897ea776afec09",
       "test": "ActivityRingUITests/testPreview()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-31-28-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-56-05-+0900.xcresult",
       "data": "예시 기록",
-      "commit": "17574fdf3",
-      "sourceNote": "최종 테스트 소스"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
@@ -503,7 +503,7 @@
       "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-31-28-+0900.xcresult",
       "data": "예시 기록",
       "commit": "17574fdf3",
-      "sourceNote": "최종 테스트 소스"
+      "sourceNote": "버튼 대비와 날짜 표시 수정 전 화면"
     },
     {
       "screen": "A01",
@@ -517,7 +517,7 @@
       "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-31-28-+0900.xcresult",
       "data": "예시 기록",
       "commit": "17574fdf3",
-      "sourceNote": "최종 테스트 소스"
+      "sourceNote": "버튼 대비와 날짜 표시 수정 전 화면"
     },
     {
       "screen": "A01",
@@ -531,7 +531,7 @@
       "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-31-28-+0900.xcresult",
       "data": "예시 기록",
       "commit": "17574fdf3",
-      "sourceNote": "최종 테스트 소스"
+      "sourceNote": "버튼 대비와 날짜 표시 수정 전 화면"
     },
     {
       "screen": "A01",
@@ -540,12 +540,12 @@
       "locale": "ko-KR",
       "state": "활동 기록 없음",
       "file": "open-empty.png",
-      "sha256": "54595d49669ac6f31b4457cece7e29d150145c85ea23b1fcce3ce05e7edb7511",
+      "sha256": "51a90d376ebd3f7f94e786efbf9f00be65feabebc4b51c095d4e2deed396bae2",
       "test": "ActivityRingUITests/testEmptyHistory()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-31-28-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-59-01-+0900.xcresult",
       "data": "예시 기록",
-      "commit": "17574fdf3",
-      "sourceNote": "최종 테스트 소스"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
@@ -554,12 +554,12 @@
       "locale": "ko-KR",
       "state": "다시 확인한 기록",
       "file": "open-rechecked.png",
-      "sha256": "87a3313b95264333cea5b5eb32bf7b31c92b77bb74f90bb5a3bf4d99e35f48c7",
+      "sha256": "652d39b6a0c43e7559c101466bac7eb19e6b0689ad8617d07c6e1549308124b9",
       "test": "ActivityRingUITests/testEmptyHistory()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-31-28-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-59-01-+0900.xcresult",
       "data": "예시 기록",
-      "commit": "17574fdf3",
-      "sourceNote": "최종 테스트 소스"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
@@ -573,7 +573,7 @@
       "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-31-28-+0900.xcresult",
       "data": "예시 기록",
       "commit": "17574fdf3",
-      "sourceNote": "최종 테스트 소스"
+      "sourceNote": "버튼 대비와 날짜 표시 수정 전 화면"
     },
     {
       "screen": "A01",
@@ -582,12 +582,12 @@
       "locale": "ko-KR",
       "state": "불러오기 오류",
       "file": "open-failure.png",
-      "sha256": "f261156988e42a81075f66d7b718b63ca559d16e65fc417555adbbe35c69e8c2",
+      "sha256": "95a6173647b90bd56634b952940f03f7b9f5965a197c62128c302dffded0d975",
       "test": "ActivityRingUITests/testRetry()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-31-28-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-56-05-+0900.xcresult",
       "data": "예시 기록",
-      "commit": "17574fdf3",
-      "sourceNote": "최종 테스트 소스"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     },
     {
       "screen": "A01",
@@ -596,12 +596,12 @@
       "locale": "ko-KR",
       "state": "다시 시도한 기록",
       "file": "open-retry-success.png",
-      "sha256": "e060b845ed7bb2f016fe0188deb15832026e036a9afb670e24d18ac0926f0ccc",
+      "sha256": "8a44ea92f613b4d229f72515d75773716fd55c25ec9b2b764134ab9d23428033",
       "test": "ActivityRingUITests/testRetry()",
-      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-31-28-+0900.xcresult",
+      "source": ".deriveddata/ring/Logs/Test/Test-DUNEUITests-2026.12.27_02-56-05-+0900.xcresult",
       "data": "예시 기록",
-      "commit": "17574fdf3",
-      "sourceNote": "최종 테스트 소스"
+      "commit": "f298978af",
+      "sourceNote": "최종 코드"
     }
   ]
 }
