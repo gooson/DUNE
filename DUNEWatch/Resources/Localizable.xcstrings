@@ -518,6 +518,23 @@
         }
       }
     },
+    "%lld fewer reps at the same load." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同じ重量の過去の記録より%lld回少なめです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "같은 중량의 이전 기록보다 %lld회 적어요."
+          }
+        }
+      }
+    },
     "%lld Goals Reached" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2727,6 +2744,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "커피"
+          }
+        }
+      }
+    },
+    "Compare sets" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セットを比較"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "세트 비교 보기"
           }
         }
       }
@@ -8117,19 +8151,19 @@
     "RPE %@" : {
       "extractionState" : "manual"
     },
-    "RPE is unconfirmed. Keep the plan." : {
+    "RPE is unconfirmed." : {
       "extractionState" : "manual",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "RPEが未確定のため予定を維持します。"
+            "value" : "RPEは未確定です。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "RPE가 미확정이라 계획을 유지해요."
+            "value" : "RPE가 아직 미확정이에요."
           }
         }
       }
@@ -8353,23 +8387,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "세일링"
-          }
-        }
-      }
-    },
-    "Same load, %lld fewer reps than last time." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "同じ重量で前回より%lld回少なめです。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "같은 중량에서 지난번보다 %lld회 적었어요."
           }
         }
       }
@@ -9678,6 +9695,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "테니스"
+          }
+        }
+      }
+    },
+    "The last set was lighter than planned." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直前のセットは予定より軽めでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직전 세트는 계획보다 가벼웠어요."
           }
         }
       }

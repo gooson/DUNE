@@ -5229,6 +5229,14 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         addScreenshotAttachment(named: "W07-next-set-coach")
         keep.auditTap()
         XCTAssertTrue(app.staticTexts["선택됨"].firstMatch.waitForExistence(timeout: 5))
+        let skip = app.buttons[AXID.workoutSessionSkipRest].firstMatch
+        if !skip.isHittable { XCTAssertTrue(scrollToWorkoutControl(AXID.workoutSessionSkipRest)) }
+        skip.auditTap()
+        XCTAssertTrue(skip.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(scrollToWorkoutControl(AXID.workoutSessionField("kg")))
+        XCTAssertEqual(app.textFields[AXID.workoutSessionField("kg")].firstMatch.value as? String, "60")
+        XCTAssertTrue(scrollToWorkoutControl(AXID.workoutSessionField("reps")))
+        XCTAssertEqual(app.textFields[AXID.workoutSessionField("reps")].firstMatch.value as? String, "10")
     }
 
     func testNextSetCoachApplyUpdatesNextSetAfterRest() throws {

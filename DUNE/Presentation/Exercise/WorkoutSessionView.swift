@@ -150,6 +150,9 @@ struct WorkoutSessionView: View {
                         let newUnit: WeightUnit = weightUnit == .kg ? .lb : .kg
                         viewModel.convertWeightUnit(from: weightUnit, to: newUnit)
                         weightUnitRaw = newUnit.rawValue
+                        coachTask?.cancel()
+                        coachRequest = nil
+                        coachReply = nil
                     } label: {
                         Text(weightUnit.displayName.uppercased())
                             .font(.caption.weight(.bold))
@@ -875,7 +878,7 @@ struct WorkoutSessionView: View {
 
     private func chooseCoachTarget(_ target: NextSetRequest.Target, request: NextSetRequest) {
         let selected = NextSetReply(id: request.id, target: target, previous: coachReply?.previous)
-        if target == request.plan || viewModel.applyCoach(selected, request: request, unit: weightUnit) {
+        if viewModel.applyCoach(selected, request: request, unit: weightUnit) {
             coachChoice = target
             viewModel.dismissWeightRecommendation()
             persistSessionDraft()

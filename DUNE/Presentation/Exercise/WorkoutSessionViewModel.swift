@@ -515,7 +515,8 @@ final class WorkoutSessionViewModel {
 
     func applyCoach(_ reply: NextSetReply, request: NextSetRequest, unit: WeightUnit) -> Bool {
         let next = request.setNumber
-        guard request.accepts(reply), coachRequest(after: next - 1, unit: unit, id: request.id) == request else {
+        guard reply.id == request.id, reply.target == request.plan || request.accepts(reply),
+              coachRequest(after: next - 1, unit: unit, id: request.id) == request else {
             return false
         }
         sets[next].weight = reply.target.kg > 0 ? formattedEditableWeight(unit.fromKg(reply.target.kg)) : ""

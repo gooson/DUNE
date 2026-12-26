@@ -769,6 +769,7 @@ struct MetricsView: View {
     }
 
     private func requestNextSet() {
+        let keptPlan = chosenTarget == coachRequest?.plan && chosenTarget != nil
         clearCoach()
         let index = workoutManager.currentSetIndex
         let next = workoutManager.plannedSet(at: index + 1)
@@ -794,6 +795,7 @@ struct MetricsView: View {
         )
         guard request.isValid else { return }
         coachRequest = request
+        if keptPlan { chosenTarget = request.plan }
         waitingForCoach = true
         connectivity.requestNextSet(request) { reply in
             guard coachRequest?.id == request.id, waitingForCoach else { return }
@@ -832,9 +834,6 @@ struct MetricsView: View {
             workoutManager.adjustedRepsForCurrentSet = reps
             nextSetReductionKg = nil
             publishCurrentSetWeight()
-        } else if coachReply != nil, let plan = coachRequest?.plan {
-            reps = plan.reps
-            nextSetReductionKg = nil
         }
         clearCoach()
 

@@ -67,7 +67,9 @@ struct NextSetRequest: Codable, Equatable, Sendable {
     func reason(for reply: NextSetReply?) -> String {
         if let previous = reply?.previous {
             let difference = current.actual.reps - previous.actual.reps
-            if difference < 0 { return String(localized: "Same load, \(-difference) fewer reps than last time.") }
+            if difference < 0 {
+                return String(localized: "\(-difference) fewer reps at the same load.")
+            }
             if let old = previous.rpe, let new = current.rpe, !current.estimated, !previous.estimated, new > old {
                 return String(localized: "RPE rose from \(RPELevel.format(old)) to \(RPELevel.format(new)).")
             }
@@ -79,7 +81,10 @@ struct NextSetRequest: Codable, Equatable, Sendable {
             let shortfall = (current.plannedReps ?? plan.reps) - current.actual.reps
             return String(localized: "\(shortfall) reps short of the target.")
         }
-        if current.rpe == nil || current.estimated { return String(localized: "RPE is unconfirmed. Keep the plan.") }
+        if (reply?.target ?? fallback).kg < plan.kg && current.actual.kg < plan.kg {
+            return String(localized: "The last set was lighter than planned.")
+        }
+        if current.rpe == nil || current.estimated { return String(localized: "RPE is unconfirmed.") }
         return String(localized: "Target reached at a manageable effort.")
     }
 

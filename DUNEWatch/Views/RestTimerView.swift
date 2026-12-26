@@ -214,15 +214,21 @@ struct RestTimerView: View {
                     if let previous = reply?.previous { evidence(previous, title: "Previous workout") }
                     Button("Back") { showEvidence = false }
                         .accessibilityIdentifier("watch-next-set-back")
+                } else if choice.wrappedValue == request.plan {
+                    Text("Keep").font(.caption)
                 } else if waiting {
                     Text("Checking previous workouts on iPhone.").font(.caption)
                 } else {
                     Button { showEvidence.toggle() } label: {
-                        Text(request.reason(for: reply)).font(.caption).multilineTextAlignment(.center)
-                            .frame(maxWidth: .infinity, minHeight: 44)
+                        HStack(spacing: 4) {
+                            Text(request.reason(for: reply)).font(.caption).multilineTextAlignment(.center)
+                            Image(systemName: "chevron.right").font(.caption2)
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 44)
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("watch-next-set-reason")
+                    .accessibilityHint("Compare sets")
                 }
                 if !showEvidence {
                     coachActions(request, target: target, choice: choice)
@@ -236,8 +242,15 @@ struct RestTimerView: View {
     private func coachActions(
         _ request: NextSetRequest, target: NextSetRequest.Target, choice: Binding<NextSetRequest.Target?>
     ) -> some View {
-        VStack(spacing: 4) {
-            HStack {
+        Group {
+            if choice.wrappedValue != nil {
+                Button("Undo") {
+                    choice.wrappedValue = nil
+                    showCoach = false
+                }
+                .accessibilityIdentifier("watch-next-set-undo")
+            } else {
+                HStack {
                     Button("Keep") {
                         choice.wrappedValue = request.plan
                         showCoach = false
@@ -251,16 +264,10 @@ struct RestTimerView: View {
                         .tint(.accentColor)
                         .accessibilityIdentifier("watch-next-set-apply")
                     }
-            }
-            .font(.caption.bold())
-            if choice.wrappedValue != nil {
-                Button("Undo") {
-                    choice.wrappedValue = nil
-                    showCoach = false
                 }
-                .accessibilityIdentifier("watch-next-set-undo")
             }
         }
+        .font(.caption.bold())
     }
 
     private func evidence(_ result: NextSetRequest.SetResult, title: LocalizedStringKey) -> some View {

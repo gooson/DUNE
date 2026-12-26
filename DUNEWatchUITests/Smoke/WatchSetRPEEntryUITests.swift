@@ -169,13 +169,36 @@ final class WatchSetRPEEntryUITests: WatchUITestBaseCase {
         XCTAssertTrue(summary.waitForExistence(timeout: 5))
         XCTAssertTrue(summary.label.contains("선택 완료"))
         XCTAssertTrue(tapElement("watch-next-set-summary"))
+        XCTAssertFalse(elementExists("watch-next-set-apply", timeout: 1))
         XCTAssertTrue(tapElement("watch-next-set-undo"))
         XCTAssertTrue(summary.waitForExistence(timeout: 5))
         XCTAssertFalse(summary.label.contains("선택 완료"))
-        assertNextSetMatchesPlan(plan)
+        assertUnselectedInput(plan)
     }
 
-    private func openCoachForMissedTarget() -> (weight: String, reps: String) {
+    func testCoachKeepThenUndoPreservesInputAfterRest() {
+        let plan = openCoachForMissedTarget()
+        XCTAssertTrue(tapElement("watch-next-set-keep"))
+        XCTAssertTrue(tapElement("watch-next-set-summary"))
+        XCTAssertFalse(elementExists("watch-next-set-apply", timeout: 1))
+        XCTAssertTrue(tapElement("watch-next-set-undo"))
+        assertUnselectedInput(plan)
+    }
+
+    func testCoachWithoutSelectionPreservesInputAfterRest() {
+        let plan = openCoachForMissedTarget(showDetail: false)
+        assertUnselectedInput(plan)
+    }
+
+    private func assertUnselectedInput(_ plan: (weight: String, reps: String)) {
+        skipRestTimer()
+        XCTAssertTrue(elementExists(WatchAXID.setInputScreen))
+        XCTAssertEqual(app.staticTexts["watch-set-input-weight-value"].label, plan.weight)
+        XCTAssertEqual(app.staticTexts["watch-set-input-reps-value"].label, "7")
+        XCTAssertTrue(elementExists("watch-set-input-use-lighter-weight"))
+    }
+
+    private func openCoachForMissedTarget(showDetail: Bool = true) -> (weight: String, reps: String) {
         relaunchApp(withAdditionalArguments: [
             "--ui-watch-next-set-coach", "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"
         ])
@@ -193,6 +216,7 @@ final class WatchSetRPEEntryUITests: WatchUITestBaseCase {
         XCTAssertTrue(tapElement("watch-rest-rpe-increase"))
         XCTAssertTrue(tapElement(WatchAXID.restTimerRPEConfirm))
         XCTAssertTrue(elementExists(WatchAXID.restTimerRPEBadge))
+        guard showDetail else { return plan }
         XCTAssertTrue(tapElement("watch-next-set-summary"))
         XCTAssertTrue(elementExists("watch-next-set-detail"))
         return plan
