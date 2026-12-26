@@ -137,7 +137,7 @@ final class WatchSetRPEEntryUITests: WatchUITestBaseCase {
     }
 
     func testCoachAppliesWeightAndRepsAfterRest() throws {
-        _ = openCoachForMissedTarget()
+        let plan = openCoachForMissedTarget()
         captureDesignState("S09-coach", visible: "watch-next-set-detail")
         XCTAssertTrue(tapElement("watch-next-set-reason"))
         XCTAssertTrue(app.staticTexts["지난 운동"].waitForExistence(timeout: 3))
@@ -151,6 +151,12 @@ final class WatchSetRPEEntryUITests: WatchUITestBaseCase {
         XCTAssertEqual(app.staticTexts["watch-set-input-weight-value"].label, "37.5")
         XCTAssertEqual(app.staticTexts["watch-set-input-reps-value"].label, "7")
         captureDesignState("S07-coach", visible: "watch-set-input-reps-value")
+        dismissSetInputSheetIfNeeded()
+        XCTAssertTrue(tapElement(WatchAXID.sessionMetricsCompleteSetButton))
+        XCTAssertTrue(tapElement("watch-next-set-summary"))
+        XCTAssertTrue(elementExists("watch-next-set-detail"))
+        XCTAssertTrue(tapElement("watch-next-set-keep"))
+        assertNextSetMatchesPlan(plan)
     }
 
     func testCoachKeepPreservesPlanAfterRest() {

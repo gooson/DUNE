@@ -12,7 +12,9 @@ struct MetricsView: View {
     @State private var weight: Double = 0
     @State private var usesAddedWeight = false
     @State private var sessionWeightOverride: Double?
-    @State private var weightBeforeCoachAdjustment: Double?
+    /// Keep the original target for the next unplanned set, even if the user
+    /// accepted a lighter load or fewer reps for just this set.
+    @State private var targetBeforeCoachAdjustment: NextSetRequest.Target?
     @State private var nextSetReductionKg: Double?
     @State private var coachRequest: NextSetRequest?
     @State private var coachReply: NextSetReply?
@@ -82,7 +84,7 @@ struct MetricsView: View {
             lastRestTimerTotal = nil
             estimatedRPE = nil
             sessionWeightOverride = nil
-            weightBeforeCoachAdjustment = nil
+            targetBeforeCoachAdjustment = nil
             nextSetReductionKg = nil
             prefillFromEntry()
             refreshPreviousSetsCache()
@@ -127,7 +129,6 @@ struct MetricsView: View {
                 suggestedWeightKg: nextSetReductionKg,
                 onWeightEdited: { edited in
                     sessionWeightOverride = edited
-                    weightBeforeCoachAdjustment = nil
                     nextSetReductionKg = nil
                 }
             )
@@ -612,11 +613,11 @@ struct MetricsView: View {
         // Use previous set's weight/reps if available, otherwise fall back to template default
         if let lastSet = workoutManager.lastCompletedSetForCurrentExercise {
             weight = WatchSetInputPolicy.resolvedWeight(
-                previousWeight: weightBeforeCoachAdjustment ?? lastSet.weight,
+                previousWeight: targetBeforeCoachAdjustment?.kg ?? lastSet.weight,
                 defaultWeight: entry.defaultWeightKg, hasPreviousSet: true
             )
             reps = WatchSetInputPolicy.resolvedInitialReps(
-                lastSetReps: lastSet.reps,
+                lastSetReps: targetBeforeCoachAdjustment?.reps ?? lastSet.reps,
                 entryDefaultReps: entry.defaultReps
             )
         } else {
@@ -786,8 +787,9 @@ struct MetricsView: View {
                 equipment: entry.equipment.flatMap(Equipment.init(rawValue:)) ?? .other, primaryMuscles: []
             )
         let target = NextSetRequest.Target(
-            kg: sessionWeightOverride ?? next?.weight ?? weightBeforeCoachAdjustment ?? finished.weight ?? 0,
-            reps: next?.plannedReps ?? next?.reps ?? finished.plannedReps ?? entry.defaultReps
+            kg: sessionWeightOverride ?? next?.weight ?? targetBeforeCoachAdjustment?.kg ?? finished.weight ?? 0,
+            reps: next?.plannedReps ?? next?.reps ?? targetBeforeCoachAdjustment?.reps
+                ?? finished.plannedReps ?? entry.defaultReps
         )
         let request = NextSetRequest(
             id: UUID(), exerciseID: entry.exerciseDefinitionID, setNumber: finished.setNumber,
@@ -823,10 +825,10 @@ struct MetricsView: View {
             inputType: currentInputType
         )
         prefillFromEntry()
-        weightBeforeCoachAdjustment = nil
+        targetBeforeCoachAdjustment = nil
         if let chosenTarget {
-            if let plan = coachRequest?.plan, chosenTarget.kg != plan.kg {
-                weightBeforeCoachAdjustment = plan.kg
+            if let plan = coachRequest?.plan, chosenTarget != plan {
+                targetBeforeCoachAdjustment = plan
             }
             weight = chosenTarget.kg
             reps = chosenTarget.reps
