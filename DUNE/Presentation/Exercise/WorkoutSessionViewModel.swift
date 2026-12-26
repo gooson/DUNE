@@ -183,6 +183,7 @@ final class WorkoutSessionViewModel {
     private struct RecommendationContext {
         let targetID: UUID
         let targetWeight: String
+        let targetReps: String
         let targetPlannedReps: Int?
         let targetSetType: SetType
         let sourceID: UUID?
@@ -493,6 +494,38 @@ final class WorkoutSessionViewModel {
         }
     }
 
+    func coachRequest(after index: Int, unit: WeightUnit, id: UUID) -> NextSetRequest? {
+        guard supportsWeight, sets.indices.contains(index), sets.indices.contains(index + 1),
+              sets[index].isCompleted, sets[index].setType == .working,
+              !sets[index + 1].isCompleted, sets[index + 1].setType == .working else { return nil }
+        let current = progressionInput(for: sets[index], unit: unit)
+        let next = progressionInput(for: sets[index + 1], unit: unit)
+        let earlier = sets.prefix(index).last { $0.isCompleted && $0.setType == .working }
+        let request = NextSetRequest(
+            id: id, exerciseID: exercise.id, setNumber: index + 1,
+            current: .init(current),
+            earlier: earlier.map { .init(progressionInput(for: $0, unit: unit)) },
+            plan: .init(kg: next.weight ?? current.weight ?? 0,
+                        reps: next.plannedReps ?? next.reps ?? current.plannedReps ?? current.reps ?? 0),
+            incrementKg: progressionIncrementKg,
+            targetSetID: sets[index + 1].id, enteredReps: next.reps
+        )
+        return request.isValid ? request : nil
+    }
+
+    func applyCoach(_ reply: NextSetReply, request: NextSetRequest, unit: WeightUnit) -> Bool {
+        let next = request.setNumber
+        guard reply.id == request.id, reply.target == request.plan || request.accepts(reply),
+              coachRequest(after: next - 1, unit: unit, id: request.id) == request else {
+            return false
+        }
+        sets[next].weight = reply.target.kg > 0 ? formattedEditableWeight(unit.fromKg(reply.target.kg)) : ""
+        sets[next].reps = String(reply.target.reps)
+        sets[next].plannedReps = reply.target.reps
+        clearRecommendation()
+        return true
+    }
+
     /// Offers the shared within-session recommendation without changing entered weights.
     func prepareNextSetRecommendation(afterCompletingSetAt index: Int, weightUnit: WeightUnit = .kg) {
         currentWeightUnit = weightUnit
@@ -519,6 +552,7 @@ final class WorkoutSessionViewModel {
               !sets[index].isCompleted,
               sets[index].id == context.targetID,
               sets[index].weight == context.targetWeight,
+              sets[index].reps == context.targetReps,
               sets[index].plannedReps == context.targetPlannedReps,
               sets[index].setType == context.targetSetType,
               weightUnit == context.unit,
@@ -562,6 +596,7 @@ final class WorkoutSessionViewModel {
         recommendationContext = RecommendationContext(
             targetID: sets[index].id,
             targetWeight: sets[index].weight,
+            targetReps: sets[index].reps,
             targetPlannedReps: sets[index].plannedReps,
             targetSetType: sets[index].setType,
             sourceID: source?.id,
@@ -575,6 +610,10 @@ final class WorkoutSessionViewModel {
         )
         pendingWeightRecommendation = recommendation
         recommendationSetIndex = index
+    }
+
+    func dismissWeightRecommendation() {
+        clearRecommendation()
     }
 
     private func clearRecommendation() {

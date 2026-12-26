@@ -5221,6 +5221,67 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         VisualAudit.capture("Last-set options")
     }
 
+    func testNextSetCoachDuringRest() throws {
+        openNextSetCoachDuringRest()
+        let keep = app.buttons["workout-next-set-keep"].firstMatch
+        XCTAssertTrue(keep.waitForExistence(timeout: 10))
+        if !keep.isHittable { XCTAssertTrue(scrollToWorkoutControl("workout-next-set-keep")) }
+        addScreenshotAttachment(named: "W07-next-set-coach")
+        keep.auditTap()
+        XCTAssertTrue(app.staticTexts["선택됨"].firstMatch.waitForExistence(timeout: 5))
+        let skip = app.buttons[AXID.workoutSessionSkipRest].firstMatch
+        if !skip.isHittable { XCTAssertTrue(scrollToWorkoutControl(AXID.workoutSessionSkipRest)) }
+        skip.auditTap()
+        XCTAssertTrue(skip.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(scrollToWorkoutControl(AXID.workoutSessionField("kg")))
+        XCTAssertEqual(app.textFields[AXID.workoutSessionField("kg")].firstMatch.value as? String, "60")
+        XCTAssertTrue(scrollToWorkoutControl(AXID.workoutSessionField("reps")))
+        XCTAssertEqual(app.textFields[AXID.workoutSessionField("reps")].firstMatch.value as? String, "10")
+    }
+
+    func testNextSetCoachApplyUpdatesNextSetAfterRest() throws {
+        openNextSetCoachDuringRest(repsChange: "-1")
+        let apply = app.buttons["workout-next-set-apply"].firstMatch
+        XCTAssertTrue(apply.waitForExistence(timeout: 10))
+        if !apply.isHittable { XCTAssertTrue(scrollToWorkoutControl("workout-next-set-apply")) }
+        let card = app.descendants(matching: .any)["workout-next-set-coach"].firstMatch
+        let suggestion = card.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "×")).firstMatch
+        XCTAssertTrue(suggestion.waitForExistence(timeout: 5))
+        let values = suggestion.label.components(separatedBy: "×")
+        XCTAssertEqual(values.count, 2)
+        let expectedWeight = try XCTUnwrap(Double(values[0].split(separator: " ").first ?? ""))
+        let expectedReps = try XCTUnwrap(Int(values[1].filter { $0.isNumber }))
+
+        apply.auditTap()
+        XCTAssertTrue(app.staticTexts["선택됨"].firstMatch.waitForExistence(timeout: 5))
+        let skip = app.buttons[AXID.workoutSessionSkipRest].firstMatch
+        if !skip.isHittable { XCTAssertTrue(scrollToWorkoutControl(AXID.workoutSessionSkipRest)) }
+        skip.auditTap()
+        XCTAssertTrue(skip.waitForNonExistence(timeout: 5))
+        let weight = app.textFields[AXID.workoutSessionField("kg")].firstMatch
+        let reps = app.textFields[AXID.workoutSessionField("reps")].firstMatch
+        XCTAssertTrue(scrollToWorkoutControl(AXID.workoutSessionField("kg")))
+        XCTAssertEqual(Double(weight.value as? String ?? ""), expectedWeight)
+        XCTAssertTrue(scrollToWorkoutControl(AXID.workoutSessionField("reps")))
+        XCTAssertEqual(Int(reps.value as? String ?? ""), expectedReps)
+    }
+
+    private func openNextSetCoachDuringRest(repsChange: String = "+1") {
+        var configuration = launchConfiguration
+        configuration.additionalArguments += ["--ui-next-set-coach", "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
+        launchApp(with: configuration)
+        openQuickStartPicker()
+        startQuickStartExerciseFromDetail(search: "Bench Press", exerciseID: Fixture.benchPressID)
+        for control in ["+2.5", repsChange] {
+            XCTAssertTrue(scrollToWorkoutControl(control))
+            app.buttons[control].firstMatch.auditTap()
+        }
+        let completeSet = app.buttons[AXID.workoutSessionCompleteSet].firstMatch
+        XCTAssertTrue(completeSet.waitForExistence(timeout: 5))
+        if !completeSet.isHittable { XCTAssertTrue(scrollToWorkoutControl(AXID.workoutSessionCompleteSet)) }
+        completeSet.auditTap()
+    }
+
     func testVisualAuditRestTimerFromQuickStart() throws {
         guard VisualAudit.isEnabled else { throw XCTSkip("Opt-in visual audit only") }
         var configuration = launchConfiguration

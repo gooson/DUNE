@@ -15,6 +15,39 @@ struct WorkoutProgressionServiceTests {
               rpeSourceRaw: source, setType: type, isCompleted: completed)
     }
 
+    @Test("Coach options preserve equipment increments and reject stale or invented targets")
+    func coachOptions() {
+        let request = NextSetRequest(
+            id: UUID(), exerciseID: "bench", setNumber: 2, current: .init(set(reps: 8, rpe: 9)),
+            earlier: .init(set()), plan: .init(kg: 60, reps: 10), incrementKg: 2.5
+        )
+        let both = NextSetRequest.Target(kg: 57.5, reps: 8)
+        #expect(request.options.contains(both))
+        #expect(request.options.contains(.init(kg: 60, reps: 8)))
+        #expect(request.options.contains(.init(kg: 57.5, reps: 10)))
+        #expect(!request.options.contains(request.plan))
+        #expect(request.accepts(.init(id: request.id, target: both, previous: nil)))
+        #expect(!request.accepts(.init(id: UUID(), target: both, previous: nil)))
+        #expect(!request.accepts(.init(id: request.id, target: .init(kg: 65, reps: 10), previous: nil)))
+        let differentLoad = NextSetRequest.SetResult(set(weight: 55))
+        #expect(!request.accepts(.init(id: request.id, target: both, previous: differentLoad)))
+    }
+
+    @Test("Only confirmed high effort can lower a completed target")
+    func coachProvenance() {
+        let request = NextSetRequest(
+            id: UUID(), exerciseID: "bench", setNumber: 1, current: .init(set(rpe: 9, source: "estimated")),
+            earlier: nil, plan: .init(kg: 60, reps: 10), incrementKg: 2.5
+        )
+        #expect(request.options == [request.plan])
+        #expect(request.fallback == request.plan)
+        let unweighted = NextSetRequest(
+            id: UUID(), exerciseID: "push-up", setNumber: 1, current: .init(set(weight: 0, reps: 7)),
+            earlier: nil, plan: .init(kg: 0, reps: 10), incrementKg: 1
+        )
+        #expect(unweighted.options.contains(.init(kg: 0, reps: 7)))
+    }
+
     @Test("Achieving reps does not raise the next set weight")
     func withinSessionMaintains() {
         #expect(service.nextSet(after: set(), incrementKg: 2.5)?.weight == 60)

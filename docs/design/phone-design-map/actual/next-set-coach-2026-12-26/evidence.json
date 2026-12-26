@@ -1,0 +1,42 @@
+[
+  {
+    "name": "S07-coach",
+    "sha256": "bc20c32f09b7671e4d2e797e8a349c5d54d2b8a8de7e2649323fe52dcea513d6",
+    "device": "Apple Watch Series 12 (46mm)",
+    "os": "watchOS 27.3",
+    "test": "WatchSetRPEEntryUITests/testCoachAppliesWeightAndRepsAfterRest",
+    "fixture": "--ui-watch-next-set-coach",
+    "result": "Test-DUNEWatchUITests-2026.12.26_17-39-13-+0900.xcresult",
+    "head": "67ce89d0be5e95a127c38f3a2a02a329d7238ed2"
+  },
+  {
+    "name": "S09-selected",
+    "sha256": "973fb940c542d39d1640e9f73a3b981a9f22cdfbae5cc4e5ffb1ce1306698355",
+    "device": "Apple Watch Series 12 (46mm)",
+    "os": "watchOS 27.3",
+    "test": "WatchSetRPEEntryUITests/testCoachAppliesWeightAndRepsAfterRest",
+    "fixture": "--ui-watch-next-set-coach",
+    "result": "Test-DUNEWatchUITests-2026.12.26_17-39-13-+0900.xcresult",
+    "head": "67ce89d0be5e95a127c38f3a2a02a329d7238ed2"
+  },
+  {
+    "name": "S09-coach",
+    "sha256": "250dc5bbc0f4311aa28475d98cd9a899312e31169d3c8aa17dbc513dc812e009",
+    "device": "Apple Watch Series 12 (46mm)",
+    "os": "watchOS 27.3",
+    "test": "WatchSetRPEEntryUITests/testCoachAppliesWeightAndRepsAfterRest",
+    "fixture": "--ui-watch-next-set-coach",
+    "result": "Test-DUNEWatchUITests-2026.12.26_17-39-13-+0900.xcresult",
+    "head": "67ce89d0be5e95a127c38f3a2a02a329d7238ed2"
+  },
+  {
+    "name": "W07-next-set-coach",
+    "sha256": "ee2a4ab85b54ee6381adac4708192333679de6e56d1a302f470a28c37caab2b3",
+    "device": "iPhone 17",
+    "os": "iOS 27.3",
+    "test": "ActivityExerciseRegressionTests/testNextSetCoachDuringRest",
+    "fixture": "--ui-next-set-coach",
+    "result": "Test-DUNEUITests-2026.12.26_17-49-51-+0900.xcresult",
+    "head": "67ce89d0be5e95a127c38f3a2a02a329d7238ed2"
+  }
+]

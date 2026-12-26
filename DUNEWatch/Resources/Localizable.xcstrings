@@ -518,6 +518,23 @@
         }
       }
     },
+    "%lld fewer reps at the same load." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同じ重量の過去の記録より%lld回少なめです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "같은 중량의 이전 기록보다 %lld회 적어요."
+          }
+        }
+      }
+    },
     "%lld Goals Reached" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -690,6 +707,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld회"
+          }
+        }
+      }
+    },
+    "%lld reps short of the target." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標より%lld回少なめです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목표보다 %lld회 적었어요."
           }
         }
       }
@@ -1575,6 +1609,23 @@
         }
       }
     },
+    "AI suggestion" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AIの提案"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 추천"
+          }
+        }
+      }
+    },
     "AI-generated voice" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1734,6 +1785,23 @@
         }
       }
     },
+    "Analyzing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分析中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분석 중"
+          }
+        }
+      }
+    },
     "Apple Health backup incomplete" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1753,6 +1821,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple 건강 백업 미완료"
+          }
+        }
+      }
+    },
+    "Apply" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "適用"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "적용"
           }
         }
       }
@@ -2218,6 +2303,23 @@
         }
       }
     },
+    "Basic suggestion" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "基本の提案"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기본 추천"
+          }
+        }
+      }
+    },
     "Basketball" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2493,6 +2595,23 @@
         }
       }
     },
+    "Checking previous workouts on iPhone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneで前回の記録を確認しています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone에서 이전 기록을 확인하고 있어요."
+          }
+        }
+      }
+    },
     "Checking Records" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2625,6 +2744,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "커피"
+          }
+        }
+      }
+    },
+    "Compare sets" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セットを比較"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "세트 비교 보기"
           }
         }
       }
@@ -3990,6 +4126,23 @@
         }
       }
     },
+    "Estimated RPE %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推定RPE %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추정 RPE %@"
+          }
+        }
+      }
+    },
     "Event Missions" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4633,6 +4786,23 @@
         }
       }
     },
+    "High effort in the last set (RPE %@)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直前のセットはRPE %@と高めでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직전 세트의 RPE가 %@로 높았어요."
+          }
+        }
+      }
+    },
     "Higher numbers = harder sets" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5238,6 +5408,23 @@
     },
     "kcal" : {
       "extractionState" : "manual"
+    },
+    "Keep" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "維持"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "유지"
+          }
+        }
+      }
     },
     "Keep Original" : {
       "extractionState" : "manual",
@@ -6916,6 +7103,23 @@
         }
       }
     },
+    "Plan %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "予定 %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계획 %@"
+          }
+        }
+      }
+    },
     "Plan for" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7146,6 +7350,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이전 세트"
+          }
+        }
+      }
+    },
+    "Previous workout" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回のトレーニング"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지난 운동"
           }
         }
       }
@@ -7930,6 +8151,40 @@
     "RPE %@" : {
       "extractionState" : "manual"
     },
+    "RPE is unconfirmed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPEは未確定です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPE가 아직 미확정이에요."
+          }
+        }
+      }
+    },
+    "RPE rose from %@ to %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPEが%@から%@に上がりました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPE가 %@에서 %@로 올랐어요."
+          }
+        }
+      }
+    },
     "Rugby" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8331,6 +8586,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "모두 보기"
+          }
+        }
+      }
+    },
+    "Selected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択済み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택 완료"
           }
         }
       }
@@ -9393,6 +9665,23 @@
         }
       }
     },
+    "Target reached at a manageable effort." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "余裕をもって目標を達成しました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "여유 있게 목표를 채웠어요."
+          }
+        }
+      }
+    },
     "Tennis" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9406,6 +9695,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "테니스"
+          }
+        }
+      }
+    },
+    "The last set was lighter than planned." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直前のセットは予定より軽めでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직전 세트는 계획보다 가벼웠어요."
           }
         }
       }
@@ -9787,6 +10093,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "종류"
+          }
+        }
+      }
+    },
+    "Undo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択を取り消す"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택 취소"
           }
         }
       }

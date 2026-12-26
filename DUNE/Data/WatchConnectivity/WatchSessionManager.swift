@@ -56,6 +56,7 @@ final class WatchSessionManager: NSObject {
     private var cachedExerciseLibrary: [WatchExerciseInfo] = []
     /// Persistent source for watch re-sync requests after reinstall/background relaunch.
     private var registeredModelContainer: ModelContainer?
+    @ObservationIgnored private var nextSetTask: Task<Void, Never>?
     /// Coalesces repeated refresh requests while a full rebuild is already running.
     private var exerciseLibrarySyncTask: Task<Void, Never>?
     private var exerciseLibrarySyncGeneration = 0
@@ -768,6 +769,28 @@ extension WatchSessionManager: WCSessionDelegate {
         didReceiveMessage message: [String: Any],
         replyHandler: @escaping @Sendable ([String: Any]) -> Void
     ) {
+        if let data = message[NextSetRequest.messageKey] as? Data {
+            guard data.count <= 2048, let request = try? JSONDecoder().decode(NextSetRequest.self, from: data),
+                  request.isValid else {
+                replyHandler([:])
+                return
+            }
+            Task { @MainActor in
+                nextSetTask?.cancel()
+                nextSetTask = Task { @MainActor in
+                    let history = registeredModelContainer.map {
+                        NextSetCoachService.history(for: request, in: $0.mainContext, before: watchWorkoutStartedAt ?? .now)
+                    } ?? []
+                    guard let reply = await NextSetCoachService.recommend(request, history: history),
+                          let encoded = try? JSONEncoder().encode(reply) else {
+                        replyHandler([:])
+                        return
+                    }
+                    replyHandler([NextSetRequest.messageKey: encoded])
+                }
+            }
+            return
+        }
         if message["requestFormCoach"] as? Bool == true {
             Task { @MainActor in
                 pendingFormCoachRequestAt = Date()

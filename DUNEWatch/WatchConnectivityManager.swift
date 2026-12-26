@@ -104,6 +104,38 @@ final class WatchConnectivityManager: NSObject {
         case idle, sending, received, failed
     }
 
+    func requestNextSet(
+        _ request: NextSetRequest, completion: @escaping @MainActor @Sendable (NextSetReply?) -> Void
+    ) {
+#if DEBUG
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("--uitesting-watch"), arguments.contains("--ui-watch-next-set-coach") {
+            let previous = NextSetRequest.SetResult(ProgressionSetInput(
+                weight: request.current.actual.kg, reps: request.plan.reps, plannedReps: request.plan.reps,
+                rpe: 8, rpeSourceRaw: "user", setType: .working, isCompleted: true
+            ))
+            guard let target = request.options.last else { return completion(nil) }
+            completion(NextSetReply(id: request.id, target: target, previous: previous))
+            return
+        }
+#endif
+        guard WCSession.isSupported(), WCSession.default.activationState == .activated, isReachable,
+              let data = try? JSONEncoder().encode(request) else {
+            completion(nil)
+            return
+        }
+        WCSession.default.sendMessage(
+            [NextSetRequest.messageKey: data],
+            replyHandler: { @Sendable response in
+                let reply = (response[NextSetRequest.messageKey] as? Data).flatMap {
+                    $0.count <= 2048 ? try? JSONDecoder().decode(NextSetReply.self, from: $0) : nil
+                }
+                Task { @MainActor in completion(reply) }
+            },
+            errorHandler: { @Sendable _ in Task { @MainActor in completion(nil) } }
+        )
+    }
+
     func requestFormCoachOnPhone() {
         guard WCSession.isSupported(), WCSession.default.activationState == .activated, isReachable else {
             formCoachRequestStatus = .failed
