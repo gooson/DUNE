@@ -58,6 +58,12 @@ final class ActivityRingUITests: ActivityExerciseSeededUITestBaseCase {
     }
 
     private func tap(_ id: String) {
+        let target = element(id)
+        let scroll = app.scrollViews["activity-root-scroll"]
+        // Collapsing the card can move its next action above the viewport.
+        if scroll.exists, target.exists, !target.isHittable, target.frame.midY < scroll.frame.midY {
+            scroll.swipeDown()
+        }
         guard app.scrollToHittableElementIfNeeded(id, maxSwipes: 16) else {
             XCTFail("Cannot reach \(id)")
             return
@@ -189,7 +195,7 @@ final class ActivityRingUITests: ActivityExerciseSeededUITestBaseCase {
     private func assertEmptyHistory() {
         waitForElement("activity-rings-empty", timeout: 12)
         assertLabel("활동 링 기록이 없어요")
-        XCTAssertTrue(app.staticTexts["건강 앱 → 프로필 → 앱 및 서비스 → DUNE"].waitForExistence(timeout: 5))
+        assertLabel("건강 앱 → 프로필 → 앱 및 서비스 → DUNE")
         XCTAssertEqual(waitForElement("activity-rings-recheck").label, "기록 다시 확인")
         XCTAssertFalse(element("activity-rings-readings").exists)
         XCTAssertFalse(element("activity-rings-access").exists)
@@ -278,7 +284,7 @@ final class ActivityRingUITests: ActivityExerciseSeededUITestBaseCase {
         hierarchy.lifetime = .keepAlways
         add(hierarchy)
         let summary = app.switches.matching(NSPredicate(
-            format: "label IN %@", ["Activity Summary", "활동 요약"]
+            format: "identifier BEGINSWITH %@ AND label IN %@", "UIA.Health.Read.", ["Activity", "활동"]
         )).firstMatch
         guard summary.waitForExistence(timeout: 5), app.switches.count == 1,
               summary.value as? String == "0" else {
@@ -286,16 +292,40 @@ final class ActivityRingUITests: ActivityExerciseSeededUITestBaseCase {
             return
         }
         summary.tap()
+        if !allow.isHittable { app.swipeUp() }
         let enabled = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "enabled == true AND hittable == true"),
             object: allow
         )
         guard XCTWaiter.wait(for: [enabled], timeout: 5) == .completed,
-              summary.value as? String == "1", ["Allow", "허용"].contains(allow.label) else {
+              summary.value as? String == "1", ["Allow", "허용", "Continue", "계속"].contains(allow.label) else {
             XCTFail("Expected Activity Summary enabled and the native Allow button ready.")
             return
         }
+        let selected = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        selected.name = "activity-rings-native-selected"
+        selected.lifetime = .keepAlways
+        add(selected)
+        let needsHistory = ["Continue", "계속"].contains(allow.label)
         allow.tap()
+        if needsHistory {
+            let allHistory = app.staticTexts.matching(NSPredicate(format: "label IN %@", [
+                "기록된 모든 데이터 및 향후 데이터", "All Recorded Data and Future Data", "All Past and Future Data"
+            ])).firstMatch
+            XCTAssertTrue(allHistory.waitForExistence(timeout: 8))
+            let historySheet = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+            historySheet.name = "activity-rings-native-history"
+            historySheet.lifetime = .keepAlways
+            add(historySheet)
+            allHistory.tap()
+            let confirm = app.buttons.matching(NSPredicate(format: "label IN %@", [
+                "허용", "Allow", "완료", "Done", "계속", "Continue"
+            ])).firstMatch
+            XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+            if !confirm.isHittable { app.swipeUp() }
+            XCTAssertTrue(confirm.isEnabled && confirm.isHittable)
+            confirm.tap()
+        }
         XCTAssertTrue(allow.waitForNonExistence(timeout: 10))
         let state = nativeHistoryState()
         addScreenshotAttachment(named: "activity-rings-native-after")

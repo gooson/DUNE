@@ -347,6 +347,7 @@ echo "Running UI tests with scheme '$SCHEME' for destination '$DESTINATION'..."
 # Ad-hoc simulator signing does not require a development team or certificate.
 SIMULATOR_SIGNING=(CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO)
 if [[ "$TEST_PLAN" == "DUNEUITests-Full" && ${#ONLY_TESTING[@]} -eq 0 ]] ||
+   [[ " ${ONLY_TESTING[*]:-} " == *" DUNEUITests/ActivityRingUITests/testNativeActivitySummaryPermission "* ]] ||
    [[ " ${ONLY_TESTING[*]:-} " == *" DUNEUITests/SystemWidgetDesignTests"* ]] ||
    [[ " ${ONLY_TESTING[*]:-} " == *" DUNEUITests "* ]]; then
     SIMULATOR_SIGNING=(CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=YES CODE_SIGN_IDENTITY=-)

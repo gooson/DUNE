@@ -55,6 +55,7 @@ private struct RingReadings: View {
 }
 
 struct ActivityRingCard: View {
+    let canRead: Bool
     let refreshSignal: Int
     private let model = BadgeUniverseModel.shared
     @Environment(\.appTheme) private var theme
@@ -104,12 +105,15 @@ struct ActivityRingCard: View {
                 .accessibilityIdentifier("activity-rings-gallery")
             }
         }
-        .task(id: refreshSignal) { await model.refreshRings() }
+        .task(id: refreshSignal) { await model.refreshRings(canRead: canRead) }
+        .onChange(of: canRead) { _, allowed in
+            if allowed { Task { await model.refreshRings(canRead: true) } }
+        }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { Task { await model.refreshRings() } }
+            if phase == .active { Task { await model.refreshRings(canRead: canRead) } }
         }
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
-            Task { await model.refreshRings() }
+            Task { await model.refreshRings(canRead: canRead) }
         }
     }
 
@@ -129,7 +133,7 @@ struct ActivityRingCard: View {
             } else {
                 preview
                 action("Connect to Health", id: "activity-rings-access") {
-                    Task { await model.refreshRings(requestAccess: true) }
+                    Task { await model.refreshRings(canRead: canRead, requestAccess: true) }
                 }
                 later
             }
@@ -211,7 +215,7 @@ struct ActivityRingCard: View {
                 .font(.subheadline).foregroundStyle(.secondary)
             VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                 Text("Health → Profile → Apps and Services → DUNE").font(.subheadline.bold())
-                Text("Allow Activity Summary under Read, then return to DUNE.").font(.subheadline)
+                Text("Turn on Activity under Read Access, then return to DUNE.").font(.subheadline)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(DS.Spacing.md)
@@ -244,7 +248,7 @@ struct ActivityRingCard: View {
 
     private func refresh() {
         Task {
-            await model.refreshRings(retry: true)
+            await model.refreshRings(canRead: canRead, retry: true)
             checkingSettings = false
         }
     }

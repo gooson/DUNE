@@ -11092,23 +11092,6 @@
       },
       "shouldTranslate" : false
     },
-    "Allow Activity Summary under Read, then return to DUNE." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "アクティビティ概要の読み取りを許可してDUNEに戻ってください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "활동 요약 읽기를 켜고 DUNE으로 돌아오세요."
-          }
-        }
-      }
-    },
     "Allow adequate rest between sessions" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -104471,6 +104454,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "알림 끄기"
+          }
+        }
+      }
+    },
+    "Turn on Activity under Read Access, then return to DUNE." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み出しを許可する項目でアクティビティをオンにしてDUNEに戻ってください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "읽기 접근에서 활동을 켜고 DUNE으로 돌아오세요."
           }
         }
       }
