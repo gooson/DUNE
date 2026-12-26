@@ -1,4 +1,5 @@
 import Foundation
+import HealthKit
 import Observation
 import SwiftData
 import OSLog
@@ -20,10 +21,28 @@ final class BadgeUniverseModel {
     private(set) var isRefreshing = false
     private(set) var refreshFailed = false
     private(set) var legacyBadges: [String: WorkoutCollectionBadge] = [:]
-    private(set) var ringHistory: ActivityRingHistory?
-    private(set) var ringFailed = false
+    enum RingState {
+        case loading, connect, empty, failed
+        case records(ActivityRingHistory)
+
+        init(history: ActivityRingHistory) {
+            self = history.days.isEmpty ? .empty : .records(history)
+        }
+    }
+
+    private(set) var ringState: RingState = .loading
+    var ringHistory: ActivityRingHistory? {
+        if case .records(let history) = ringState { return history }
+        return nil
+    }
+    private(set) var ringRefreshing = false
     @ObservationIgnored private var ringTask: Task<Void, Never>?
-    @ObservationIgnored private var ringQueryDay: Date?
+    struct RingQuery: Equatable {
+        let day: Date
+        let canRead: Bool
+    }
+
+    @ObservationIgnored private var ringQuery: RingQuery?
     @ObservationIgnored private let store: BadgeUniverseStore
     @ObservationIgnored private var refreshTask: Task<Void, Never>?
     @ObservationIgnored private var pending = false
@@ -106,44 +125,55 @@ final class BadgeUniverseModel {
         await task.value
     }
 
-    func refreshRings(canRead: Bool, requestAccess: Bool = false) async {
-        #if DEBUG
-        let fixture = ActivityRingFixture.history(calendar: .current)
-        #else
-        let fixture: ActivityRingHistory? = nil
-        #endif
-        guard canRead || requestAccess || fixture != nil else {
-            if ringHistory != nil { ringFailed = true }
-            return
-        }
-        let today = Calendar.current.startOfDay(for: Date())
+    #if DEBUG
+    @ObservationIgnored private var ringScenario = ActivityRingFixture.Scenario.current
+    #endif
+
+    private static let ringRequestKey = "hasRequestedActivityRingAccess"
+
+    func refreshRings(canRead: Bool, requestAccess: Bool = false, retry: Bool = false) async {
+        let query = RingQuery(day: Calendar.current.startOfDay(for: Date()), canRead: canRead)
         while let running = ringTask {
-            let needsNewQuery = requestAccess || ringQueryDay != today
+            let needsNewQuery = requestAccess || retry || ringQuery != query
             await running.value
             if !needsNewQuery { return }
         }
-        ringQueryDay = today
+        ringQuery = query
         let task = Task { @MainActor in
-            defer { ringTask = nil }
-            ringFailed = false
+            ringRefreshing = true
+            defer {
+                ringTask = nil
+                ringRefreshing = false
+            }
             do {
                 let now = Date()
                 let calendar = Calendar.current
-                let history: ActivityRingHistory
-                if let fixture {
-                    history = fixture
-                } else {
-                    history = try await readRings(now: now, calendar: calendar, requestAccess: requestAccess)
+                #if DEBUG
+                if let scenario = ringScenario {
+                    if requestAccess, scenario == .offer { ringScenario = .empty }
+                    if retry { ringScenario = .records }
+                    switch ringScenario {
+                    case .offer: ringState = .connect; return
+                    case .empty: ringState = .empty; return
+                    case .failed: ringState = .failed; return
+                    case .past, .records, nil:
+                        let history = ActivityRingFixture.history(calendar: calendar, missingToday: ringScenario == .past)
+                        try await updateRingAwards(history, now: now, calendar: calendar)
+                        return
+                    }
                 }
-                let result = try await store.update(
-                    definitions: definitions, evidence: [], now: now, calendar: calendar,
-                    ringHistory: history, ringsOnly: true
-                )
-                ringHistory = history
-                awards = result.awards
-                best = result.best
+                #endif
+                guard let history = try await readRings(now: now, calendar: calendar, canRead: canRead, requestAccess: requestAccess) else {
+                    ringState = .connect
+                    return
+                }
+                try await updateRingAwards(history, now: now, calendar: calendar)
+            } catch let error as HKError where error.code == .errorUserCanceled {
+                ringState = .connect
+            } catch let error as HKError where error.code == .errorAuthorizationDenied && !requestAccess {
+                ringState = .empty
             } catch {
-                ringFailed = true
+                ringState = .failed
                 AppLogger.data.error("Could not refresh activity rings")
             }
         }
@@ -151,9 +181,33 @@ final class BadgeUniverseModel {
         await task.value
     }
 
-    private func readRings(now: Date, calendar: Calendar, requestAccess: Bool) async throws -> ActivityRingHistory {
+    private func updateRingAwards(_ history: ActivityRingHistory, now: Date, calendar: Calendar) async throws {
+        let state = RingState(history: history)
+        guard case .records = state else {
+            ringState = state
+            return
+        }
+        let result = try await store.update(
+            definitions: definitions, evidence: [], now: now, calendar: calendar,
+            ringHistory: history, ringsOnly: true
+        )
+        ringState = state
+        awards = result.awards
+        best = result.best
+    }
+
+    private func readRings(
+        now: Date, calendar: Calendar, canRead: Bool, requestAccess: Bool
+    ) async throws -> ActivityRingHistory? {
         let manager = HealthKitManager.shared
-        if requestAccess { try await manager.requestActivityRingAccess() }
+        if requestAccess {
+            try await manager.requestActivityRingAccess()
+            UserDefaults.standard.set(true, forKey: Self.ringRequestKey)
+        } else {
+            // A completed ring-only request must survive relaunch without unlocking other HealthKit queries.
+            guard canRead || UserDefaults.standard.bool(forKey: Self.ringRequestKey) else { return nil }
+            if try await manager.needsActivityRingRequest() { return nil }
+        }
         return try await manager.activityRingHistory(now: now, calendar: calendar)
     }
 
