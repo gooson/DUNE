@@ -257,7 +257,7 @@ struct ActivityView: View {
             .accessibilityIdentifier("activity-root-scroll")
             .waveRefreshable {
                 await viewModel.loadActivityData(canReadHealth: canLoadHealthKitData)
-                await BadgeUniverseModel.shared.refreshRings(canRead: canLoadHealthKitData)
+                await BadgeUniverseModel.shared.refreshRings()
             }
             .onChange(of: scrollToTopSignal) { _, _ in
                 withAnimation(DS.Animation.standard) {
@@ -802,7 +802,7 @@ struct ActivityView: View {
         }
         recentWorkoutsSection
         flowPair { personalRecordsSection } trailing: { achievementSection }
-        ActivityRingCard(canRead: canLoadHealthKitData, refreshSignal: refreshSignal)
+        ActivityRingCard(refreshSignal: refreshSignal)
         SeasonalMissionEntryCard(model: .shared, entryIdentifier: "activity-seasonal-missions")
         competitionSection
         flowPair { weeklyStatsSection() } trailing: { reportSection }

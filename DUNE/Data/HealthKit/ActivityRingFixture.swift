@@ -2,17 +2,26 @@
 import Foundation
 
 enum ActivityRingFixture {
-    static func history(calendar: Calendar) -> ActivityRingHistory? {
-        let arguments = ProcessInfo.processInfo.arguments
-        guard arguments.contains("--uitesting") || arguments.contains("--ui-testing"),
-              arguments.contains("--ui-activity-rings") || arguments.contains("--ui-activity-rings-empty"),
-              let today = calendar.date(from: .init(year: 2026, month: 12, day: 25)) else { return nil }
-        if arguments.contains("--ui-activity-rings-empty") {
-            return ActivityRingHistory([], now: today, calendar: calendar)
+    enum Scenario {
+        case offer, empty, failed, past, records
+
+        static var current: Self? {
+            let arguments = ProcessInfo.processInfo.arguments
+            guard arguments.contains("--uitesting") || arguments.contains("--ui-testing") else { return nil }
+            if arguments.contains("--ui-activity-rings-offer") { return .offer }
+            if arguments.contains("--ui-activity-rings-empty") { return .empty }
+            if arguments.contains("--ui-activity-rings-failure") { return .failed }
+            if arguments.contains("--ui-activity-rings-past") { return .past }
+            return arguments.contains("--ui-activity-rings") ? .records : nil
         }
+    }
+
+    static func history(calendar: Calendar, missingToday: Bool) -> ActivityRingHistory {
+        let today = calendar.date(from: .init(year: 2026, month: 12, day: 25)) ?? Date()
         let records = (11...12).flatMap { month in
             let completed = month == 11 ? [18, 21, 25, 29] : [1, 2, 4, 6, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 24, 25]
             return (1...(month == 11 ? 30 : 25)).compactMap { day -> ActivityRingDay? in
+                if missingToday, month == 12, day == 25 { return nil }
                 guard let date = calendar.date(from: .init(year: 2026, month: month, day: day)),
                       month == 11 ? day >= 17 : ![3, 22].contains(day) else { return nil }
                 let target = month == 11 ? 450.0 : day <= 14 ? 500.0 : 550.0

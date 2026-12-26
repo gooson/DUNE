@@ -55,16 +55,16 @@ private struct RingReadings: View {
 }
 
 struct ActivityRingCard: View {
-    let canRead: Bool
     let refreshSignal: Int
     private let model = BadgeUniverseModel.shared
     @Environment(\.appTheme) private var theme
     @Environment(\.dynamicTypeSize) private var typeSize
-    @State private var requesting = false
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var deferred = false
+    @State private var checkingSettings = false
 
     private var currentDate: Date {
-        if model.ringFailed { return Calendar.current.startOfDay(for: Date()) }
-        return model.ringHistory?.today ?? Calendar.current.startOfDay(for: Date())
+        model.ringHistory?.today ?? Calendar.current.startOfDay(for: Date())
     }
 
     var body: some View {
@@ -85,45 +85,10 @@ struct ActivityRingCard: View {
                     }
                     .accessibilityIdentifier("activity-rings-today")
                 }
-                if model.ringFailed {
-                    Text("Could not load activity rings").font(.subheadline)
-                    Button("Try Again") {
-                        Task { await model.refreshRings(canRead: canRead, requestAccess: !canRead) }
-                    }
-                    .frame(minHeight: 44)
-                    .accessibilityIdentifier("activity-rings-retry")
-                }
-                if let history = model.ringHistory, !history.days.isEmpty, history.today == currentDate, !model.ringFailed {
-                    let day = history.days[history.today]
-                    let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 12))
-                                                              : AnyLayout(HStackLayout(spacing: 14))
-                    layout {
-                        ActivityRingDial(day: day, large: true)
-                            .frame(maxWidth: 170)
-                            .shadow(color: .black.opacity(0.15), radius: 4, y: 3)
-                        RingReadings(day: day, compact: true)
-                    }
-                    Text(day?.status ?? "No records")
-                        .font(.subheadline.bold()).foregroundStyle(theme.accentColor)
-                    Divider()
-                    week(history)
-                } else if !model.ringFailed {
-                    VStack(spacing: DS.Spacing.sm) {
-                        Text("No records")
-                            .font(.subheadline).accessibilityIdentifier("activity-rings-empty")
-                        Text("Allow activity summaries in Apple Health to see your rings.")
-                            .font(.caption).foregroundStyle(.secondary)
-                        Button("Check activity access") {
-                            requesting = true
-                            Task {
-                                await model.refreshRings(canRead: canRead, requestAccess: true)
-                                requesting = false
-                            }
-                        }
-                        .disabled(requesting)
-                        .frame(minHeight: 44)
-                        .accessibilityIdentifier("activity-rings-access")
-                    }
+                content
+                    .disabled(model.ringRefreshing)
+                if model.ringRefreshing {
+                    ProgressView().accessibilityIdentifier("activity-rings-loading")
                 }
                 NavigationLink(value: ActivityDetailDestination.ringBadges) {
                     HStack {
@@ -139,12 +104,148 @@ struct ActivityRingCard: View {
                 .accessibilityIdentifier("activity-rings-gallery")
             }
         }
-        .task(id: refreshSignal) { await model.refreshRings(canRead: canRead) }
-        .onChange(of: canRead) { _, allowed in
-            if allowed { Task { await model.refreshRings(canRead: true) } }
+        .task(id: refreshSignal) { await model.refreshRings() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await model.refreshRings() } }
         }
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
-            Task { await model.refreshRings(canRead: canRead) }
+            Task { await model.refreshRings() }
+        }
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        switch model.ringState {
+        case .loading:
+            Text("Loading activity rings…").font(.subheadline)
+        case .failed:
+            Text("Could not load activity rings").font(.subheadline)
+            Button("Try Again") { refresh() }
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("activity-rings-retry")
+        case .connect:
+            if deferred {
+                resume("Connect to Health")
+            } else {
+                preview
+                action("Connect to Health", id: "activity-rings-access") {
+                    Task { await model.refreshRings(requestAccess: true) }
+                }
+                later
+            }
+        case .empty:
+            if deferred {
+                resume("Check Health connection")
+            } else {
+                Text("No activity ring records yet").font(.headline)
+                    .accessibilityIdentifier("activity-rings-empty")
+                settings
+                later
+            }
+        case .records(let history):
+            if let day = history.days[history.today] {
+                ringAndReadings(day)
+                Text(day.status).font(.subheadline.bold()).foregroundStyle(theme.accentColor)
+            } else {
+                Text("No records for today yet").font(.headline)
+                    .accessibilityIdentifier("activity-rings-missing-today")
+                if let yesterday = history.calendar.date(byAdding: .day, value: -1, to: history.today),
+                   let day = history.days[yesterday] {
+                    Text("Yesterday").font(.subheadline.weight(.semibold))
+                    RingReadings(day: day, compact: false)
+                }
+                if checkingSettings {
+                    settings
+                    Button("View past records") { checkingSettings = false }
+                        .frame(minHeight: 44)
+                        .accessibilityIdentifier("activity-rings-back")
+                } else {
+                    Button("Check Health connection") { checkingSettings = true }
+                        .frame(minHeight: 44)
+                        .accessibilityIdentifier("activity-rings-settings")
+                }
+            }
+            Divider()
+            week(history)
+        }
+    }
+
+    private var layout: AnyLayout {
+        typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 12))
+                                     : AnyLayout(HStackLayout(spacing: 14))
+    }
+
+    private func ringAndReadings(_ day: ActivityRingDay) -> some View {
+        layout {
+            ActivityRingDial(day: day, large: true)
+                .frame(maxWidth: 170)
+                .shadow(color: .black.opacity(0.15), radius: 4, y: 3)
+            RingReadings(day: day, compact: true)
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("activity-rings-readings")
+        }
+    }
+
+    private var preview: some View {
+        VStack(spacing: DS.Spacing.sm) {
+            layout {
+                Image("ActivityDial-\(theme.rawValue)")
+                    .resizable().scaledToFit().frame(maxWidth: 132).opacity(0.74)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                    Text("Today’s activity at a glance").font(.headline)
+                    Text("See how close you are to your Move, Exercise and Stand goals.")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                }
+            }
+            Text("Ring preview · Reads activity summaries from Health.")
+                .font(.caption).foregroundStyle(.secondary)
+                .accessibilityIdentifier("activity-rings-preview")
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var settings: some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            Text("If Fitness shows records, check DUNE’s read access.")
+                .font(.subheadline).foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                Text("Health → Profile → Apps and Services → DUNE").font(.subheadline.bold())
+                Text("Allow Activity Summary under Read, then return to DUNE.").font(.subheadline)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(DS.Spacing.md)
+            .background(.secondary.opacity(0.1), in: RoundedRectangle(cornerRadius: 12))
+            action("Check records again", id: "activity-rings-recheck") { refresh() }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func action(_ title: LocalizedStringKey, id: String, perform: @escaping () -> Void) -> some View {
+        Button(action: perform) {
+            Text(title).font(.body.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 48)
+        }
+        .buttonStyle(.borderedProminent)
+        .tint(theme.accentColor)
+        .accessibilityIdentifier(id)
+    }
+
+    private var later: some View {
+        Button("Later") { deferred = true }
+            .frame(minHeight: 44)
+            .accessibilityIdentifier("activity-rings-later")
+    }
+
+    private func resume(_ title: LocalizedStringKey) -> some View {
+        Button(title) { deferred = false }
+            .frame(minHeight: 44)
+            .accessibilityIdentifier("activity-rings-resume")
+    }
+
+    private func refresh() {
+        Task {
+            await model.refreshRings(retry: true)
+            checkingSettings = false
         }
     }
 

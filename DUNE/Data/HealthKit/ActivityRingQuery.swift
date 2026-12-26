@@ -2,6 +2,13 @@ import Foundation
 import HealthKit
 
 extension HealthKitManager {
+    /// This status indicates whether a sheet is needed, not whether read access was granted.
+    func needsActivityRingRequest() async throws -> Bool {
+        try await healthStore.statusForAuthorizationRequest(
+            toShare: [], read: [HKObjectType.activitySummaryType()]
+        ) == .shouldRequest
+    }
+
     /// Activity summaries are read-only and are not HKSampleTypes.
     func requestActivityRingAccess() async throws {
         try await healthStore.requestAuthorization(toShare: [], read: [HKObjectType.activitySummaryType()])

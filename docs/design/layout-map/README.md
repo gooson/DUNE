@@ -7,6 +7,8 @@ status: in-progress
 
 # DUNE 레이아웃 맵
 
+A01 성취 기록 아래의 활동 링은 [테마별 다이얼](../theme-map/themes/activity-rings.html?view=compare)을 미리보기로 보여준다. 요청 전에는 건강 앱 연결과 나중에를, 빈 조회에는 건강 앱의 활동 요약 읽기 경로와 재확인을 제공한다. 접은 안내는 한 줄로 다시 열 수 있다. 오늘만 비어 있으면 최근 7일을 유지한다. 하단 배지 링크는 모든 상태에서 접근할 수 있다.
+
 [활동 링과 배지 실제 화면](../phone-design-map/actual/activity-rings-2026-12-26/index.html)에서 A01·A31·A32·L37의 배치와 기기별 상태를 확인할 수 있다. 활동 링 배지에서는 획득일 기록으로 이동하고 미획득 배지에서는 오늘 달력으로 이동한다.
 
 2026-12-26 [활동 링과 배지](activity-rings-proposal.html)는 A01 성취 기록 아래에 오늘의 링과 최근 7일을 배치한 Astra 시안이다. 월력에서 선택한 날의 목표와 실적을 확인하고, 배지 도감의 활동·운동 습관에서 획득일로 돌아갈 수 있다. 예시 기록으로 누적·연속 달성, 일부 기록과 기록 없음, [12개 테마의 라이트·다크](../theme-map/themes/activity-rings.html?view=compare)를 비교한다.

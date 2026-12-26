@@ -3,6 +3,18 @@ import Testing
 @testable import DUNE
 
 struct ActivityRingTests {
+    @Test func emptyHistoryDiffersFromMissingToday() {
+        let empty = ActivityRingHistory([], now: date(1), calendar: calendar)
+        let past = ActivityRingHistory([day(0)], now: date(1), calendar: calendar)
+        guard case .empty = BadgeUniverseModel.RingState(history: empty),
+              case .records(let retained) = BadgeUniverseModel.RingState(history: past) else {
+            Issue.record("Expected a setup state only for empty history")
+            return
+        }
+        #expect(retained.days[retained.today] == nil)
+        #expect(retained.days[date(0)] != nil)
+    }
+
     private let calendar: Calendar = {
         var value = Calendar(identifier: .gregorian)
         value.timeZone = TimeZone(identifier: "America/Los_Angeles")!
