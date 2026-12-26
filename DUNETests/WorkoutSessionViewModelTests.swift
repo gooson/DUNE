@@ -275,6 +275,11 @@ struct WorkoutSessionViewModelTests {
         #expect(!vm.applyCoach(reply, request: request, unit: .kg))
         #expect(vm.sets[1].weight == "55")
         vm.sets[1].weight = "60"
+        let originalReps = vm.sets[1].reps
+        vm.sets[1].reps = "6"
+        #expect(!vm.applyCoach(reply, request: request, unit: .kg))
+        #expect(vm.sets[1].reps == "6")
+        vm.sets[1].reps = originalReps
         #expect(vm.applyCoach(reply, request: request, unit: .kg))
         #expect(vm.sets[1].weight == "57.5")
         #expect(vm.sets[1].reps == "8")

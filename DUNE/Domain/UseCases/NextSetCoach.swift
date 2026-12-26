@@ -10,6 +10,10 @@ struct NextSetRequest: Codable, Equatable, Sendable {
     let earlier: SetResult?
     let plan: Target
     let incrementKg: Double
+    // Phone editing state is absent in Watch requests. A planned rep count alone
+    // cannot detect edits to the performed-reps field or a replaced set.
+    var targetSetID: UUID? = nil
+    var enteredReps: Int? = nil
 
     struct Target: Codable, Equatable, Sendable {
         let kg: Double
@@ -42,6 +46,7 @@ struct NextSetRequest: Codable, Equatable, Sendable {
     var isValid: Bool {
         !exerciseID.isEmpty && exerciseID.utf8.count <= 256 && (1...1000).contains(setNumber)
             && current.isValid && earlier?.isValid != false && plan.isValid
+            && (enteredReps.map { (1...1000).contains($0) } ?? true)
             && incrementKg.isFinite && incrementKg > 0 && incrementKg <= 5
     }
 

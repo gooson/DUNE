@@ -183,6 +183,7 @@ final class WorkoutSessionViewModel {
     private struct RecommendationContext {
         let targetID: UUID
         let targetWeight: String
+        let targetReps: String
         let targetPlannedReps: Int?
         let targetSetType: SetType
         let sourceID: UUID?
@@ -506,7 +507,8 @@ final class WorkoutSessionViewModel {
             earlier: earlier.map { .init(progressionInput(for: $0, unit: unit)) },
             plan: .init(kg: next.weight ?? current.weight ?? 0,
                         reps: next.plannedReps ?? next.reps ?? current.plannedReps ?? current.reps ?? 0),
-            incrementKg: progressionIncrementKg
+            incrementKg: progressionIncrementKg,
+            targetSetID: sets[index + 1].id, enteredReps: next.reps
         )
         return request.isValid ? request : nil
     }
@@ -549,6 +551,7 @@ final class WorkoutSessionViewModel {
               !sets[index].isCompleted,
               sets[index].id == context.targetID,
               sets[index].weight == context.targetWeight,
+              sets[index].reps == context.targetReps,
               sets[index].plannedReps == context.targetPlannedReps,
               sets[index].setType == context.targetSetType,
               weightUnit == context.unit,
@@ -592,6 +595,7 @@ final class WorkoutSessionViewModel {
         recommendationContext = RecommendationContext(
             targetID: sets[index].id,
             targetWeight: sets[index].weight,
+            targetReps: sets[index].reps,
             targetPlannedReps: sets[index].plannedReps,
             targetSetType: sets[index].setType,
             sourceID: source?.id,
