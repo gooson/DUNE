@@ -137,20 +137,7 @@ final class WatchSetRPEEntryUITests: WatchUITestBaseCase {
     }
 
     func testCoachAppliesWeightAndRepsAfterRest() throws {
-        relaunchApp(withAdditionalArguments: [
-            "--ui-watch-next-set-coach", "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"
-        ])
-        startFixtureStrengthWorkout()
-        XCTAssertTrue(tapElement("watch-set-input-reps-decrement"))
-        dismissSetInputSheetIfNeeded()
-        XCTAssertTrue(tapElement(WatchAXID.sessionMetricsCompleteSetButton))
-        XCTAssertTrue(tapElement(WatchAXID.restTimerRPERate))
-        XCTAssertTrue(tapElement("watch-rest-rpe-increase"))
-        XCTAssertTrue(tapElement("watch-rest-rpe-increase"))
-        XCTAssertTrue(tapElement(WatchAXID.restTimerRPEConfirm))
-        XCTAssertTrue(elementExists(WatchAXID.restTimerRPEBadge))
-        XCTAssertTrue(tapElement("watch-next-set-summary"))
-        XCTAssertTrue(elementExists("watch-next-set-detail"))
+        _ = openCoachForMissedTarget()
         captureDesignState("S09-coach", visible: "watch-next-set-detail")
         XCTAssertTrue(tapElement("watch-next-set-reason"))
         XCTAssertTrue(app.staticTexts["지난 운동"].waitForExistence(timeout: 3))
@@ -164,6 +151,58 @@ final class WatchSetRPEEntryUITests: WatchUITestBaseCase {
         XCTAssertEqual(app.staticTexts["watch-set-input-weight-value"].label, "37.5")
         XCTAssertEqual(app.staticTexts["watch-set-input-reps-value"].label, "7")
         captureDesignState("S07-coach", visible: "watch-set-input-reps-value")
+    }
+
+    func testCoachKeepPreservesPlanAfterRest() {
+        let plan = openCoachForMissedTarget()
+        let summary = app.buttons["watch-next-set-summary"]
+        XCTAssertTrue(tapElement("watch-next-set-keep"))
+        XCTAssertTrue(summary.waitForExistence(timeout: 5))
+        XCTAssertTrue(summary.label.contains("선택 완료"))
+        assertNextSetMatchesPlan(plan)
+    }
+
+    func testCoachUndoRestoresPlanAfterRest() {
+        let plan = openCoachForMissedTarget()
+        let summary = app.buttons["watch-next-set-summary"]
+        XCTAssertTrue(tapElement("watch-next-set-apply"))
+        XCTAssertTrue(summary.waitForExistence(timeout: 5))
+        XCTAssertTrue(summary.label.contains("선택 완료"))
+        XCTAssertTrue(tapElement("watch-next-set-summary"))
+        XCTAssertTrue(tapElement("watch-next-set-undo"))
+        XCTAssertTrue(summary.waitForExistence(timeout: 5))
+        XCTAssertFalse(summary.label.contains("선택 완료"))
+        assertNextSetMatchesPlan(plan)
+    }
+
+    private func openCoachForMissedTarget() -> (weight: String, reps: String) {
+        relaunchApp(withAdditionalArguments: [
+            "--ui-watch-next-set-coach", "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"
+        ])
+        startFixtureStrengthWorkout()
+        let weight = app.staticTexts["watch-set-input-weight-value"]
+        let reps = app.staticTexts["watch-set-input-reps-value"]
+        XCTAssertTrue(weight.waitForExistence(timeout: 5))
+        XCTAssertTrue(reps.waitForExistence(timeout: 5))
+        let plan = (weight: weight.label, reps: reps.label)
+        XCTAssertTrue(tapElement("watch-set-input-reps-decrement"))
+        dismissSetInputSheetIfNeeded()
+        XCTAssertTrue(tapElement(WatchAXID.sessionMetricsCompleteSetButton))
+        XCTAssertTrue(tapElement(WatchAXID.restTimerRPERate))
+        XCTAssertTrue(tapElement("watch-rest-rpe-increase"))
+        XCTAssertTrue(tapElement("watch-rest-rpe-increase"))
+        XCTAssertTrue(tapElement(WatchAXID.restTimerRPEConfirm))
+        XCTAssertTrue(elementExists(WatchAXID.restTimerRPEBadge))
+        XCTAssertTrue(tapElement("watch-next-set-summary"))
+        XCTAssertTrue(elementExists("watch-next-set-detail"))
+        return plan
+    }
+
+    private func assertNextSetMatchesPlan(_ plan: (weight: String, reps: String)) {
+        skipRestTimer()
+        XCTAssertTrue(elementExists(WatchAXID.setInputScreen))
+        XCTAssertEqual(app.staticTexts["watch-set-input-weight-value"].label, plan.weight)
+        XCTAssertEqual(app.staticTexts["watch-set-input-reps-value"].label, plan.reps)
     }
 
     func testMissedTargetOffersExplicitLighterWeight() throws {
