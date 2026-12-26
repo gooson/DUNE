@@ -146,6 +146,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-27 [활동 링 연결](actual/activity-ring-connection-2026-12-27/index.html)에서 A01 미리보기, 실제 iOS 활동 읽기 허용과 재실행을 확인했다. 전용 iPhone에는 활동 기록이 없어 허용 뒤 빈 기록이 표시됐다. 예시 기록을 사용한 상태별 캡처는 [출처 목록](actual/activity-ring-connection-2026-12-27/capture-index.json)에 기록했다.
+
 2026-12-26 [활동 링과 배지](actual/activity-rings-2026-12-26/index.html)에 A01 활동 탭, A31 월별 달력, A32 배지 목록, L23 통합 컬렉션과 L37 배지 상세를 등록했다. 일별 목표, 기록 없음·일부 기록, 획득일 이동과 미획득 진행도를 합성 요약으로 확인했다. [캡처별 테스트와 출처](actual/activity-rings-2026-12-26/capture-index.json)
 
 2026-12-25 [지표 강조와 기록 비교](actual/metric-focus-2026-12-25/index.html)에 전용 iPhone 17, iPad Pro 13형, Duo 접힘·펼침의 실제 화면 27장을 등록했다. T03에서 달리기 행을 눌러 T06 기간 합계의 30분·1회·200kcal·5.0km를 네 구성에서 확인했다. T12·W28·H06·A01도 네 구성에서 통과했다. [캡처 출처](actual/metric-focus-2026-12-25/capture-index.json)에 실행별 버전과 패널 상태를 기록했다.
