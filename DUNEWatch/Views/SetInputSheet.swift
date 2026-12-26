@@ -253,6 +253,7 @@ struct SetInputSheet: View {
             weightButton("-2.5", delta: -2.5)
             VStack(spacing: 0) {
                 Text("\(weight, specifier: "%.1f")")
+                    .accessibilityIdentifier("watch-set-input-weight-value")
                     .font(DS.Typography.countdownValue)
                     .foregroundStyle(DS.Color.positive)
                     .contentTransition(.numericText())
@@ -310,6 +311,7 @@ struct SetInputSheet: View {
 
             VStack(spacing: 0) {
                 Text("\(reps)")
+                    .accessibilityIdentifier("watch-set-input-reps-value")
                     .font(DS.Typography.countdownValue)
                     .foregroundStyle(DS.Color.positive)
                     .contentTransition(.numericText())

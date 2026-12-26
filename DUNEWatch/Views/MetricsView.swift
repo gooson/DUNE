@@ -13,6 +13,10 @@ struct MetricsView: View {
     @State private var usesAddedWeight = false
     @State private var sessionWeightOverride: Double?
     @State private var nextSetReductionKg: Double?
+    @State private var coachRequest: NextSetRequest?
+    @State private var coachReply: NextSetReply?
+    @State private var waitingForCoach = false
+    @State private var chosenTarget: NextSetRequest.Target?
     @State private var reps: Int = WatchSetInputPolicy.defaultReps
     @State private var durationMinutes: Int = 1
     /// Start date of the current duration-intensity set (live timer).
@@ -52,8 +56,19 @@ struct MetricsView: View {
                     onRPEAdjusted: { adjusted in
                         estimatedRPE = adjusted
                         workoutManager.recordSetRPE(adjusted, source: "user")
-                    }
+                        requestNextSet()
+                    },
+                    request: coachRequest,
+                    reply: coachReply,
+                    waiting: waitingForCoach,
+                    choice: $chosenTarget
                 )
+                .task(id: coachRequest?.id) {
+                    guard let id = coachRequest?.id, waitingForCoach else { return }
+                    try? await Task.sleep(for: .seconds(8))
+                    guard !Task.isCancelled, coachRequest?.id == id else { return }
+                    waitingForCoach = false
+                }
             } else if showNextExercise {
                 nextExerciseTransition
             } else {
@@ -61,6 +76,8 @@ struct MetricsView: View {
             }
         }
         .onChange(of: workoutManager.currentExerciseIndex) { _, _ in
+            clearCoach()
+            workoutManager.adjustedRepsForCurrentSet = nil
             lastRestTimerTotal = nil
             estimatedRPE = nil
             sessionWeightOverride = nil
@@ -72,7 +89,7 @@ struct MetricsView: View {
             publishCurrentSetWeight()
         }
         .onAppear {
-            prefillFromEntry()
+            if !didInitialAppear { prefillFromEntry() }
             refreshPreviousSetsCache()
             // Only show input sheet on first appear, not after rest/transition
             if !didInitialAppear {
@@ -690,6 +707,7 @@ struct MetricsView: View {
             showLastSetOptions = true
         } else {
             // Go to rest first, input sheet comes after rest
+            requestNextSet()
             showRestTimer = true
         }
     }
@@ -734,8 +752,50 @@ struct MetricsView: View {
     private func addExtraSet() {
         clearEstimatedRPE()
         workoutManager.addExtraSet()
+        requestNextSet()
         WKInterfaceDevice.current().play(.start)
         showRestTimer = true
+    }
+
+    private func clearCoach() {
+        coachRequest = nil
+        coachReply = nil
+        chosenTarget = nil
+        waitingForCoach = false
+    }
+
+    private func requestNextSet() {
+        clearCoach()
+        let index = workoutManager.currentSetIndex
+        let next = workoutManager.plannedSet(at: index + 1)
+        guard currentInputType == .setsRepsWeight || currentInputType == .setsReps,
+              let entry = workoutManager.currentEntry,
+              let finished = workoutManager.lastCompletedSetForCurrentExercise,
+              finished.setNumber == index + 1,
+              (finished.setTypeRaw ?? SetType.working.rawValue) == SetType.working.rawValue,
+              (next?.setTypeRaw ?? SetType.working.rawValue) == SetType.working.rawValue else { return }
+        let sets = workoutManager.completedSetsData[workoutManager.currentExerciseIndex]
+        let earlier = sets.dropLast().last(where: { $0.setTypeRaw == SetType.working.rawValue })
+        let increment = connectivity.exerciseInfo(for: entry.exerciseDefinitionID)?.progressionIncrementKg
+            ?? WorkoutProgressionService.incrementKg(
+                equipment: entry.equipment.flatMap(Equipment.init(rawValue:)) ?? .other, primaryMuscles: []
+            )
+        let target = NextSetRequest.Target(
+            kg: sessionWeightOverride ?? next?.weight ?? finished.weight ?? 0,
+            reps: next?.plannedReps ?? next?.reps ?? finished.plannedReps ?? entry.defaultReps
+        )
+        let request = NextSetRequest(
+            id: UUID(), exerciseID: entry.exerciseDefinitionID, setNumber: finished.setNumber,
+            current: finished.coachResult, earlier: earlier?.coachResult, plan: target, incrementKg: increment
+        )
+        guard request.isValid else { return }
+        coachRequest = request
+        waitingForCoach = true
+        connectivity.requestNextSet(request) { reply in
+            guard coachRequest?.id == request.id, waitingForCoach else { return }
+            waitingForCoach = false
+            if let reply, request.accepts(reply) { coachReply = reply }
+        }
     }
 
     private func handleRestComplete(timerTotal: TimeInterval) {
@@ -757,9 +817,30 @@ struct MetricsView: View {
             inputType: currentInputType
         )
         prefillFromEntry()
+        if let chosenTarget {
+            weight = chosenTarget.kg
+            reps = chosenTarget.reps
+            usesAddedWeight = currentInputType == .setsReps && weight > 0
+            workoutManager.adjustedRepsForCurrentSet = reps
+            nextSetReductionKg = nil
+            publishCurrentSetWeight()
+        } else if coachReply != nil, let plan = coachRequest?.plan {
+            reps = plan.reps
+            nextSetReductionKg = nil
+        }
+        clearCoach()
 
         // Haptic on rest complete → defer input sheet to avoid double-present
         WKInterfaceDevice.current().play(.notification)
         pendingInputSheet = true
+    }
+}
+
+private extension CompletedSetData {
+    var coachResult: NextSetRequest.SetResult {
+        .init(ProgressionSetInput(
+            weight: weight, reps: reps, plannedReps: plannedReps, rpe: rpe,
+            rpeSourceRaw: rpeSourceRaw, setType: .working, isCompleted: true
+        ))
     }
 }

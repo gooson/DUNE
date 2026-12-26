@@ -5,6 +5,23 @@
       "extractionState" : "manual",
       "shouldTranslate" : false
     },
+    " · Estimated RPE %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " · 推定RPE %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " · 추정 RPE %@"
+          }
+        }
+      }
+    },
     " and " : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4593,6 +4610,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld회 남음"
+          }
+        }
+      }
+    },
+    "%lld reps short of the target." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標より%lld回少なめです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목표보다 %lld회 적었어요."
           }
         }
       }
@@ -10412,6 +10446,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AI 자세 분석, 모닝 브리핑, RPE 트렌드, 업그레이드된 3D 근육 맵, 더 똑똑해진 Watch 운동 — DUNE이 이제 당신의 움직임을 봅니다."
+          }
+        }
+      }
+    },
+    "AI suggestion" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AIの提案"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 추천"
           }
         }
       }
@@ -45352,6 +45403,23 @@
         }
       }
     },
+    "High effort in the last set (RPE %@)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直前のセットはRPE %@と高めでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직전 세트의 RPE가 %@로 높았어요."
+          }
+        }
+      }
+    },
     "High Fatigue" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -50969,6 +51037,23 @@
         }
       },
       "shouldTranslate" : false
+    },
+    "Keep" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "維持"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "유지"
+          }
+        }
+      }
     },
     "Keep a reusable note for the next time you do an exercise. Write a separate reflection for the workout you just finished." : {
       "extractionState" : "manual",
@@ -71547,6 +71632,23 @@
         }
       }
     },
+    "Plan %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "予定 %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계획 %@"
+          }
+        }
+      }
+    },
     "Plan Update Pending" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -73447,6 +73549,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이전 주"
+          }
+        }
+      }
+    },
+    "Previous workout" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回のトレーニング"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지난 운동"
           }
         }
       }
@@ -82474,6 +82593,40 @@
         }
       }
     },
+    "RPE is unconfirmed. Keep the plan." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPEが未確定のため予定を維持します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPE가 미확정이라 계획을 유지해요."
+          }
+        }
+      }
+    },
+    "RPE rose from %@ to %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPEが%@から%@に上がりました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPE가 %@에서 %@로 올랐어요."
+          }
+        }
+      }
+    },
     "RPE Trend" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -83023,6 +83176,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "동일한 날짜, 서로 다른 척도로 비교해요. 추세만으로 원인을 알 수는 없어요."
+          }
+        }
+      }
+    },
+    "Same load, %lld fewer reps than last time." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同じ重量で前回より%lld回少なめです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "같은 중량에서 지난번보다 %lld회 적었어요."
           }
         }
       }
@@ -97271,6 +97441,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "타겟 근육"
+          }
+        }
+      }
+    },
+    "Target reached at a manageable effort." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "余裕をもって目標を達成しました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "여유 있게 목표를 채웠어요."
           }
         }
       }

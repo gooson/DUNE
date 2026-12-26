@@ -34,6 +34,10 @@ struct WorkoutSessionView: View {
     // Set-by-set flow state
     @State private var currentSetIndex = 0
     @State private var showRestTimer = false
+    @State private var coachRequest: NextSetRequest?
+    @State private var coachReply: NextSetReply?
+    @State private var coachTask: Task<Void, Never>?
+    @State private var coachChoice: NextSetRequest.Target?
     @State private var didCommitWorkout = false
     @State private var showLastSetOptions = false
     @State private var showEndConfirmation = false
@@ -191,6 +195,7 @@ struct WorkoutSessionView: View {
             if showRestTimer { startRestActivity() }
         }
         .onDisappear {
+            coachTask?.cancel()
             sessionTimerTask?.cancel()
             sessionTimerTask = nil
             restActivity.end(sessionStartedAt: viewModel.sessionStartTime)
@@ -476,7 +481,11 @@ struct WorkoutSessionView: View {
                     .accessibilityIdentifier("workout-session-planned-reps")
                     .accessibilityLabel(Text("Planned reps: \(target)"))
                 }
-                if viewModel.recommendationSetIndex == currentSetIndex,
+                if let request = coachRequest, request.setNumber == currentSetIndex,
+                   let reply = coachReply, coachChoice == nil,
+                   viewModel.coachRequest(after: currentSetIndex - 1, unit: weightUnit, id: request.id) == request {
+                    coachCard(request, reply: reply)
+                } else if viewModel.recommendationSetIndex == currentSetIndex,
                    let recommendation = viewModel.pendingWeightRecommendation {
                     VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                         Text(recommendation.reason.displayName)
@@ -807,10 +816,71 @@ struct WorkoutSessionView: View {
             // Circular timer
             circularTimer
 
+            if let request = coachRequest, let reply = coachReply {
+                coachCard(request, reply: reply)
+            }
+
             // Controls
             restControls
 
             Spacer()
+        }
+    }
+
+    private func coachPair(_ target: NextSetRequest.Target) -> String {
+        let value = weightUnit.fromKg(target.kg).formatted(.number.precision(.fractionLength(0...2)))
+        let reps = String(localized: "\(target.reps) reps")
+        return target.kg > 0 ? "\(value) \(weightUnit.displayName) × \(reps)" : reps
+    }
+
+    private func coachCard(_ request: NextSetRequest, reply: NextSetReply) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            Text("AI suggestion").font(.caption.bold()).foregroundStyle(Color.accentColor)
+            Text(coachPair(coachChoice ?? reply.target)).font(.title2.bold()).monospacedDigit()
+            Text("Plan \(coachPair(request.plan))").font(.caption).foregroundStyle(.secondary)
+            Text(request.reason(for: reply)).font(.subheadline)
+            Text("Today").font(.caption)
+            Text(coachPair(request.current.actual) + effortLabel(request.current)).font(.caption)
+            if let previous = reply.previous {
+                Text("Previous workout").font(.caption)
+                Text(coachPair(previous.actual) + effortLabel(previous))
+                    .font(.caption)
+            }
+            if coachChoice == nil {
+                HStack {
+                    Button("Keep") { chooseCoachTarget(request.plan, request: request) }
+                        .accessibilityIdentifier("workout-next-set-keep")
+                    if reply.target != request.plan {
+                        Button("Apply") { chooseCoachTarget(reply.target, request: request) }
+                            .buttonStyle(.borderedProminent)
+                            .accessibilityIdentifier("workout-next-set-apply")
+                    }
+                }
+            } else {
+                Text("Selected").font(.caption)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(DS.Spacing.md)
+        .background(Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: DS.Radius.md))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("workout-next-set-coach")
+    }
+
+    private func effortLabel(_ result: NextSetRequest.SetResult) -> String {
+        guard let rpe = result.rpe else { return "" }
+        let value = RPELevel.format(rpe)
+        return result.estimated ? String(localized: " · Estimated RPE \(value)") : " · RPE \(value)"
+    }
+
+    private func chooseCoachTarget(_ target: NextSetRequest.Target, request: NextSetRequest) {
+        let selected = NextSetReply(id: request.id, target: target, previous: coachReply?.previous)
+        if target == request.plan || viewModel.applyCoach(selected, request: request, unit: weightUnit) {
+            coachChoice = target
+            viewModel.dismissWeightRecommendation()
+            persistSessionDraft()
+        } else {
+            coachReply = nil
         }
     }
 
@@ -1097,6 +1167,21 @@ struct WorkoutSessionView: View {
     }
 
     private func startRest() {
+        coachTask?.cancel()
+        coachReply = nil
+        coachChoice = nil
+        coachRequest = viewModel.coachRequest(after: currentSetIndex, unit: weightUnit, id: UUID())
+        if let request = coachRequest {
+            let history = NextSetCoachService.history(for: request, in: modelContext, before: viewModel.sessionStartTime)
+            coachTask = Task {
+                let reply = await NextSetCoachService.recommend(request, history: history)
+                guard !Task.isCancelled, coachRequest?.id == request.id,
+                      showRestTimer,
+                      viewModel.coachRequest(after: request.setNumber - 1, unit: weightUnit, id: request.id) == request
+                else { return }
+                coachReply = reply
+            }
+        }
         let seconds = Int(viewModel.resolveRestDuration(forSetAt: currentSetIndex))
         showRestTimer = true
         let setID = viewModel.sets[currentSetIndex].id
@@ -1114,6 +1199,7 @@ struct WorkoutSessionView: View {
 
     private func finishRest() {
         guard showRestTimer else { return }
+        coachTask?.cancel()
         let completedSetIndex = currentSetIndex
         restTimer.stop()
         restActivity.end(sessionStartedAt: viewModel.sessionStartTime)
@@ -1131,6 +1217,7 @@ struct WorkoutSessionView: View {
         // Prefill from previous set's values
         prefillCurrentSet()
         viewModel.prepareNextSetRecommendation(afterCompletingSetAt: completedSetIndex, weightUnit: weightUnit)
+        if coachChoice != nil { viewModel.dismissWeightRecommendation() }
     }
 
     private func addExtraSet() {

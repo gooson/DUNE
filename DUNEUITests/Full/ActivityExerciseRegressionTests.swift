@@ -5221,6 +5221,28 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         VisualAudit.capture("Last-set options")
     }
 
+    func testNextSetCoachDuringRest() throws {
+        var configuration = launchConfiguration
+        configuration.additionalArguments += ["--ui-next-set-coach", "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
+        launchApp(with: configuration)
+        openQuickStartPicker()
+        startQuickStartExerciseFromDetail(search: "Bench Press", exerciseID: Fixture.benchPressID)
+        for control in ["+2.5", "+1"] {
+            XCTAssertTrue(scrollToWorkoutControl(control))
+            app.buttons[control].firstMatch.auditTap()
+        }
+        let completeSet = app.buttons[AXID.workoutSessionCompleteSet].firstMatch
+        XCTAssertTrue(completeSet.waitForExistence(timeout: 5))
+        if !completeSet.isHittable { XCTAssertTrue(scrollToWorkoutControl(AXID.workoutSessionCompleteSet)) }
+        completeSet.auditTap()
+        let keep = app.buttons["workout-next-set-keep"].firstMatch
+        XCTAssertTrue(keep.waitForExistence(timeout: 10))
+        if !keep.isHittable { XCTAssertTrue(scrollToWorkoutControl("workout-next-set-keep")) }
+        addScreenshotAttachment(named: "W07-next-set-coach")
+        keep.auditTap()
+        XCTAssertTrue(app.staticTexts["선택됨"].firstMatch.waitForExistence(timeout: 5))
+    }
+
     func testVisualAuditRestTimerFromQuickStart() throws {
         guard VisualAudit.isEnabled else { throw XCTSkip("Opt-in visual audit only") }
         var configuration = launchConfiguration

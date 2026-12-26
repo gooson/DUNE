@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUNE · 다음 세트 조정 시안</title>
+<style>
+:root{color-scheme:dark;--sand:#efb67f;--ink:#faf7f2;--muted:#bab8b3;--leaf:#99c993;--dim:#818787;--line:#ffffff1e;--panel:#242324;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;background:#101112;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse 64% 46% at 30% 43%,#a47e571b,transparent),radial-gradient(ellipse 48% 80% at 100% 23%,#65816c0c,transparent);word-break:keep-all}
+button,select{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;border:none;text-align:center;touch-action:manipulation}
+button{background:var(--panel);border-radius:14px;min-height:44px;font-weight:600;padding:0 12px;line-height:1.2;transition:filter .14s}
+button:hover{filter:brightness(1.16)}
+button:active{filter:brightness(.84)}
+button:focus-visible,select:focus-visible{outline:3px solid #8acaf8;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+h1,h2,p{margin:0}
+main{max-width:1260px;margin:auto;padding:30px clamp(18px,4vw,58px) 24px}
+header,.preset,.size,.line,.tools,.meta,footer,.step,.switch,.actions,.set,.mini,.summary,.phonestatus{display:flex;align-items:center}
+header,.line,.tools,.meta,footer,.step,.set,.mini,.summary,.phonestatus{justify-content:space-between}
+header{gap:20px;flex-wrap:wrap}
+.brand{display:flex;gap:13px;align-items:center;font-size:13px;color:#c5bdaf;letter-spacing:.035em}
+.brand b{color:var(--sand);letter-spacing:.35em;font-size:15px}
+.brand span{border-left:1px solid #ffffff40;padding-left:12px}
+h1{font-size:clamp(28px,3.3vw,43px);font-weight:680;letter-spacing:-.055em;margin-top:9px}
+.tools{gap:8px;flex-wrap:wrap}
+.size{border-radius:25px;padding:3px;border:1px solid var(--line);gap:2px}
+.tools button,.preset button{border-radius:23px;font-size:14px;background:#ffffff0a;font-weight:540;color:#d4d0cb;padding:0 16px;min-height:42px}
+.size button{min-height:36px;font-size:13px;background:transparent;padding:0 13px}
+.size button[aria-pressed=true]{background:#383735;color:#fff}
+.preset{flex-wrap:wrap;gap:7px;margin-top:24px;padding:17px 0;border-block:1px solid var(--line)}
+.preset button[aria-pressed=true]{color:#291909;background:#f0c294;font-weight:700}
+.preset button:not([aria-pressed=true]){border:1px solid #ffffff0c}
+.preset span{font-weight:600;color:var(--muted);font-size:13px;margin-right:12px}
+section{display:grid;grid-template-columns:1fr 1fr 1.08fr;gap:20px;align-items:center;padding:26px 0 18px}
+article{text-align:center;min-width:0}
+h2{font-size:18px;font-weight:650;letter-spacing:-.035em}
+article>p{font-size:14px;line-height:1.55;color:#bbb8b1;margin:9px auto 0;min-height:44px;max-width:275px}
+.case{isolation:isolate;width:fit-content;margin:0 auto;position:relative;background:linear-gradient(135deg,#625f5b,#1c1c1c 21%,#44413e 48%,#181919 73%,#504e4b);padding:5px;border-radius:56px;box-shadow:inset 0 1px 1px #f4ebdd7a,inset 0 -1px 1px #868482,0 14px 30px #0009,0 2px 4px #0009}
+.case:before,.case:after{content:"";display:block;position:absolute;z-index:-1;background:repeating-linear-gradient(0deg,#3d3c3b 0,#686663 1px,#2c2c2b 2px);border-radius:0 5px 5px 0;right:-7px;top:48px;height:43px;width:7px;box-shadow:1px 0 2px #0009}
+.case:after{right:-3px;top:128px;width:3px;height:61px;background:linear-gradient(#4e4d49,#393734)}
+.device{position:relative;padding:7px;background:#030303;box-shadow:inset 1px 1px 2px #ffffff38;border-radius:51px}
+.watch{font-size:14px;text-align:center;width:208px;height:248px;padding:7px 7px 11px;overflow:auto;background:#000;border-radius:44px;scrollbar-width:none;color:#fff;--hero:29px;--ring:89px;--tiny:13px}
+.watch::-webkit-scrollbar{display:none}
+.stage{height:435px;display:grid;place-items:center;position:relative}
+.watchbox .case{zoom:1.42}
+.watchbox .stage:before{content:"";position:absolute;width:52%;inset-block:0;background:linear-gradient(180deg,transparent,#332f2bbc 13%,#252321 70%,#342f2a99 84%,transparent)}
+.compact .watch{width:176px;height:215px;padding:4px 6px 7px;border-radius:37px;--hero:24px;--ring:74px;--tiny:12px}
+.compact .device{border-radius:43px}
+.compact .watchbox .case{border-radius:48px}
+.watch button{font-size:14px;min-height:44px;padding:0 6px;border-radius:13px}
+.watch .small{font-size:var(--tiny);color:#c5c4c2}
+.watch .row{display:flex;align-items:center;justify-content:center;gap:4px}
+.watch .row button{flex:1;min-width:44px;padding:0 2px;font-size:13px}
+.watch .row .skip{flex:1.3}
+.watch .row button small{font-size:10px;line-height:1.2;display:block;margin-bottom:1px}
+.watch .rhead{position:relative;display:flex;justify-content:center;align-items:center;min-height:106px}
+.compact .watch .rhead{min-height:87px}
+.watch .rhead .clock{position:absolute;right:5px;top:8px;font-size:13px;font-weight:580}
+.watch .close{position:absolute;left:0;top:0;padding:0;width:44px;background:none;display:grid;place-items:center}
+.watch .close span{font-weight:500;display:grid;place-items:center;color:#ff7770;background:#532920;font-size:23px;width:30px;height:30px;border-radius:50%}
+.ring{background:conic-gradient(#8dbd88 var(--arc,85%),#202a21 0);width:var(--ring);height:var(--ring);margin-top:8px;border-radius:50%;padding:5px}
+.compact .ring{padding:4px;margin-top:7px}
+.ring>div{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:black;border-radius:50%}
+.ring b{font-size:25px;font-weight:680;letter-spacing:-.035em}
+.compact .ring b{font-size:21px}
+.ring small{font-size:12px;font-weight:600;color:#ff786b}
+.watch .summary{width:100%;padding:4px 9px 5px 10px;text-align:left;background:linear-gradient(98deg,#342719,#251e17);color:var(--sand);margin:4px 0 6px;min-height:61px}
+.summary>span{display:grid;gap:2px}
+.summary small{font-size:var(--tiny);font-weight:570}
+.summary strong{font-size:19px;line-height:1.1;color:white;letter-spacing:-.035em}
+.summary i{font-size:22px;font-weight:350;font-style:normal}
+.compact .watch .summary{min-height:55px;margin:3px 0 4px}
+.compact .summary strong{font-size:17px}
+.good{color:#091809;background:var(--leaf)}
+.sand{color:#24160a;background:var(--sand)}
+.warm{color:var(--sand)}
+.green{color:var(--leaf)}
+.watch .title{margin:0 8px;height:32px;line-height:32px;color:#c4c2bc;font-size:13px;font-weight:620}
+.compact .watch .title{height:28px;line-height:28px;font-size:12px}
+.watch .title time{color:var(--leaf)}
+.hero{font-size:var(--hero);line-height:1.2;font-weight:680;letter-spacing:-.045em;white-space:nowrap}
+.hero small{font-size:.6em;color:#ddd7ce;font-weight:560}
+.hero em{font-style:normal;font-weight:390;color:#99928d;font-size:.78em}
+.watch .original{font-size:var(--tiny);margin-top:2px;color:#aaa6a3}
+.watch .reason{display:flex;align-items:center;justify-content:center;line-height:1.3;color:#f2ebe1;background:transparent;width:100%;font-weight:500;font-size:14px;padding:3px 0;min-height:58px}
+.compact .watch .reason{min-height:47px;font-size:13px}
+.watch .reason span{margin-left:5px;font-size:18px;color:var(--sand)}
+.watch .row.decide{gap:5px;margin-top:3px;padding:0 2px}
+.watch .row.decide button{font-size:15px}
+.watch .decide .sand{flex:1.35}
+.watch .title+.hero{margin-top:6px}
+.watch .fill{width:100%;margin-top:5px}
+.watch .evidence{display:flex;flex-direction:column;text-align:left;gap:3px;font-size:var(--tiny);padding:0 4px}
+.watch .evidence div{display:flex;justify-content:space-between;align-items:center}
+.watch .evidence p{line-height:1.37;margin:4px 0;color:#e9dfd4}
+.watch .step{margin:7px 0}
+.watch .step button{width:44px;font-size:22px}
+.watch .step b{font-size:22px}
+.watch .step b small{font-size:12px}
+.watch .rpeValue{margin:10px 0;font-size:32px;color:var(--sand)}
+.watch .edit .step{margin:4px 0}
+.watch .edit .row{margin:7px 3px 0}
+.watch .explain{line-height:1.4;font-size:15px;margin:10px 3px}
+.watch .editbutton{background:transparent;color:var(--sand);width:100%;font-size:13px}
+.compact .watch .editbutton{min-height:44px}
+.watch .status{margin:10px 0 6px;font-size:13px;line-height:1.42;color:var(--muted)}
+.watch .next{margin-top:12px}
+.watchbox .stepnote{display:inline-flex;align-items:center;gap:5px;min-height:40px;background:transparent;color:var(--sand);font-size:14px}
+.iphone .case{padding:3px;border-radius:48px;zoom:.88}
+.iphone .case:before{top:142px;height:65px;width:3px;right:-3px;background:#524f4d}
+.iphone .case:after{display:none}
+.phone{width:368px;min-height:656px;text-align:left;border:7px solid #010101;border-radius:46px;overflow:hidden;background:radial-gradient(ellipse 100% 38% at 90% 0%,#3a2b21,transparent),#0c0c10;padding:9px 18px 15px;position:relative}
+.phone:before{content:"";width:100px;height:27px;border-radius:25px;position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#020202}
+.phone:after{content:"";width:110px;height:4px;background:#e4e1dd;border-radius:3px;position:absolute;bottom:6px;left:50%;transform:translateX(-50%)}
+.phonestatus{padding:4px 10px 0;font-size:14px;font-weight:bold}
+.phonestatus i{display:inline-block;border:1px solid #ffffff7a;border-radius:5px;padding:1px;width:24px;height:12px}
+.phonestatus i:before{display:block;content:"";width:86%;height:100%;background:#fff;border-radius:2px}
+.phone .meta{font-size:14px;margin-top:30px;color:#c8c1ba}
+.phone h2{font-size:27px;margin:3px 0 12px}
+.phone .set{font-size:15px;padding:7px 0;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;text-align:right}
+.phone .set>*:first-child{text-align:left}
+.phone .set.head{color:#aba7a3;font-size:13px;border-bottom:1px solid var(--line)}
+.phone .set.active{color:var(--leaf)}
+.suggestion{border:1px solid #e6ba863d;border-radius:23px;background:linear-gradient(145deg,#31261e 0,#1c1919 78%);margin-top:12px;padding:16px}
+.suggestion .meta{margin-top:0;font-size:14px;color:var(--sand);font-weight:640}
+.suggestion .hero{font-size:33px;margin:8px 0 7px}
+.suggestion p{font-size:15px;line-height:1.48;color:#e5ded7;min-height:44px}
+.history{border-block:1px solid #ffc99624;margin:13px 0;padding:8px 0}
+.history .mini{padding:5px 0;color:#d7d1ca;font-size:14px}
+.history .mini strong{font-weight:570;color:#fff}
+.actions{gap:6px}
+.actions button{flex:1;font-size:15px;min-height:46px}
+.actions .sand{flex:1.45}
+.phone .link{display:block;margin:auto;color:var(--sand);background:none;font-size:15px}
+footer{gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding:16px 0 4px;color:#aca9a3;font-size:13px;line-height:1.55}
+footer #live{color:#f1d9bc}
+@media(max-width:1140px){.watchbox .case{zoom:1.22}.iphone .case{zoom:.78}.stage{height:390px}section{gap:10px}}
+@media(max-width:955px){section{grid-template-columns:1fr 1fr;gap:20px}.iphone{grid-column:1/-1}.iphone .case{zoom:.94}.watchbox .case{zoom:1.38}.preset span{display:none}}
+@media(max-width:740px){main{padding-top:20px}.watchbox .case{zoom:1.13}.stage{height:350px}.preset{margin-top:16px}.preset button,.tools button{font-size:13px;padding:0 12px}}
+@media(max-width:610px){section{grid-template-columns:1fr;gap:28px;padding:16px 0}.watchbox .case{zoom:1.35}.stage{height:402px}.iphone .case{zoom:.84}article>p{min-height:auto}.tools{gap:5px}.tools button{min-height:38px;padding:0 10px}.preset{gap:5px}.preset button{min-height:39px}.size button{min-height:32px}.brand{font-size:12px}.watchbox h2{font-size:17px}}
+@media(max-width:360px){main{padding-inline:10px}.watchbox .case{zoom:1.18}.iphone .case{zoom:.76}.stage{height:355px}.tools button{padding:0 8px}}
+.watch:has(.decide){padding-bottom:2px}
+.watch .title+.hero{margin-top:3px}
+.compact .watch:has(.decide){padding-bottom:1px}
+.compact .watch .title+.hero{margin-top:0}
+.compact .watch .reason{min-height:44px}
+.compact .watch .original{margin-top:0}
+.watch .row.decide button{min-width:0}
+.watch .title{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><div class="brand"><b>DUNE</b><span>Apple Watch · 운동 시안</span></div><h1>다음 세트 조정</h1></div>
+  <div class="tools">
+    <div class="size" aria-label="워치 화면 크기"><button data-size="small" aria-pressed="false">40 mm</button><button data-size="regular" aria-pressed="true">46 mm</button></div>
+    <button data-act="timer" id="timer">휴식 시작</button><button data-act="reset">처음부터</button>
+  </div>
+</header>
+<nav class="preset" aria-label="예시 선택">
+  <span>벤치프레스</span>
+  <button data-scene="hard">RPE 9 · 목표 미달</button>
+  <button data-scene="steady">목표 달성</button>
+  <button data-scene="missing">RPE 미입력</button>
+  <button data-scene="first">첫 운동</button>
+  <button data-scene="offline">iPhone 연결 끊김</button>
+  <button data-scene="unavailable">모델 불가</button>
+  <button data-scene="late">응답 지연</button>
+</nav>
+<section>
+  <article class="watchbox">
+    <div class="stage"><div class="case"><div class="device"><div class="watch" id="left" aria-label="휴식 화면"></div></div></div></div>
+    <h2 id="leftHeading">휴식 중</h2><p id="leftCaption"></p>
+  </article>
+  <article class="watchbox">
+    <div class="stage"><div class="case"><div class="device"><div class="watch" id="right" aria-label="추천 상세 화면"></div></div></div></div>
+    <h2 id="rightHeading">다음 세트</h2><p id="rightCaption"></p>
+  </article>
+  <article class="iphone"><div class="case"><div class="phone" id="phone" aria-label="iPhone 화면"></div></div></article>
+</section>
+<footer><span id="live" role="status"></span><span>예시 기록으로 동작하는 시안입니다. 두 워치는 같은 운동의 서로 다른 화면입니다.</span></footer>
+</main>
+<script>
+const el = id => document.getElementById(id)
+const minutes = seconds => Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0')
+const plan = {kg:60, reps:10}
+const pair = set => set.kg + 'kg × ' + set.reps + '회'
+const hero = set => '<div class="hero">' + set.kg + '<small> kg</small> <em>×</em> ' + set.reps + '<small>회</small></div>'
+const button = (action, label, style = '', props = '') => '<button class="' + style + '" data-act="' + action + '" ' + props + '>' + label + '</button>'
+let s
+function start(scene) {
+  s = {scene, reps:scene==='steady'?10:8, rpe:scene==='missing'?null:scene==='steady'?8:9, left:'rest', right:'detail',
+       sec:83, total:90, running:false, waiting:scene==='late', choice:null, status:'두 번째 세트를 마쳤어요. 다음 세트는 60kg × 10회로 계획했어요.'}
+  if (s.waiting) s.status='먼저 직접 조정한 뒤 ‘응답 도착’을 눌러보세요.'
+  if (scene==='offline'||scene==='unavailable') s.status='워치에서 기본 규칙으로 중량을 제안해요.'
+  render()
+}
+function suggestion() {
+  if (s.waiting) return {...plan, title:'분석 중', message:'iPhone에서 이전 기록을 확인하고 있어요. 기다리는 동안 직접 조정할 수 있어요.', brief:'이전 기록을<br>확인하고 있어요.'}
+  const missed=s.reps<plan.reps, hard=s.rpe>=9
+  if (s.scene==='offline'||s.scene==='unavailable') return {kg:missed||hard ? 55 : 60, reps:10, title:'기본 추천', brief:missed?'목표보다 2회 적어<br>중량만 낮췄어요.':'직전 운동 강도에 맞춰<br>중량을 조정했어요.', message:(s.scene==='offline'?'iPhone 연결이 끊겨':'AI 모델을 쓸 수 없어')+' 워치의 기본 추천을 사용해요. 목표보다 2회 적게 마쳐 중량만 낮췄어요.'}
+  if (s.rpe===null) return {kg:missed?57.5:60,reps:10,title:'AI 추천',brief:missed?'목표보다 2회 부족해요.<br>RPE는 미입력이에요.':'목표를 달성했어요.<br>RPE는 미입력이에요.',message:missed?'지난번보다 2회 적게 마쳐 중량을 한 단계 낮췄어요. RPE를 기록하면 다시 비교할게요.':'목표를 채워 기존 계획을 유지해요. RPE를 기록하면 다시 비교할게요.'}
+  if (s.scene==='first') return {kg:missed?57.5:60,reps:hard?8:10,title:'AI 추천',brief:'첫 운동이라 오늘의<br>횟수와 RPE만 봤어요.',message:'이전 기록이 없어 오늘 2세트에서 마친 8회와 RPE '+s.rpe+'을 기준으로 조정했어요.'}
+  if (hard && missed) return {kg:57.5,reps:8,title:'AI 추천',brief:'지난번보다 2회 적고<br>RPE는 '+(s.rpe-8)+' 높아요.',message:'같은 중량에서 지난번보다 2회 적게 마쳤고 RPE는 '+(s.rpe-8)+' 높았어요. 2.5kg 낮추고 방금 마친 8회를 목표로 잡았어요.'}
+  if (hard) return {kg:57.5,reps:10,title:'AI 추천',brief:'10회는 채웠지만<br>RPE가 '+s.rpe+'로 높아요.',message:'지난번과 같은 10회를 했지만 RPE가 8에서 '+s.rpe+'로 올랐어요. 횟수를 유지하도록 중량을 낮췄어요.'}
+  if (missed) return {kg:60,reps:8,title:'AI 추천',brief:'목표보다 2회 적고<br>RPE는 '+s.rpe+'이에요.',message:'지난번보다 2회 적게 마쳤어요. RPE가 '+s.rpe+'이라 중량은 유지하고 목표를 이번에 마친 8회로 맞췄어요.'}
+  return {kg:60,reps:10,title:'AI 추천',brief:'지난번처럼 10회 달성.<br>RPE '+s.rpe+'로 마쳤어요.',message:'지난번과 같은 중량으로 10회를 채웠고 RPE는 '+s.rpe+'이었어요. 다음 세트도 같은 목표로 이어가세요.'}
+}
+const target = () => s.choice?.set ?? plan
+function watchHeader(title) {return '<div class="title line"><span>'+title+'</span><time>'+minutes(s.sec)+'</time></div>'}
+function controls() {
+  if (s.restAdjust) return '<div class="row">'+button('less','−30초')+button('more','+30초')+button('adjustDone','완료','good')+'</div>'
+  return '<div class="row">'+button('extend','+30초<small>길게 조절</small>')+button('rpe','<small>RPE</small>'+(s.rpe??'기록'))+button('skip','건너뛰기','good skip')+'</div>'
+}
+function rest() {
+  const rec=suggestion()
+  const label=(s.choice?s.choice.title:rec.title)
+  return '<div class="rhead"><button class="close" data-act="end" aria-label="운동 종료"><span>×</span></button><div class="clock">9:41</div><div class="ring" style="--arc:'+100*s.sec/s.total+'%"><div><b data-time>'+minutes(s.sec)+'</b><small>♥ 128</small></div></div></div>'+
+    button('detail','<span><small>3세트 · '+label+'</small><strong>'+pair(s.choice?.set??rec)+'</strong></span><i>›</i>','summary')+controls()
+}
+function actions() {
+  if (s.choice) return button('undo','선택 취소')+button('edit','직접 조정','sand')
+  if (s.waiting) return button('deliver','응답 도착')+button('edit','직접 조정','sand')
+  const rec=suggestion()
+  if(rec.kg===plan.kg && rec.reps===plan.reps) return button('edit','조정')+button('keep','계획 유지','sand')
+  return button('keep','유지')+button('apply','적용','sand')
+}
+function detail(side) {
+  const rec=suggestion(), chosen=s.choice
+  const title=chosen?chosen.title:rec.title
+  const reason=chosen?chosen.reason:rec.brief
+  return watchHeader('3세트 · '+title)+hero(chosen?.set??rec)+'<div class="original">계획 '+pair(plan)+'</div>'+
+      button('evidence',reason+'<span>›</span>','reason')+
+      '<div class="row decide">'+actions()+'</div>'+
+      (side==='left'?button('rest','휴식 화면','editbutton'):!chosen&&!s.waiting&&pair(rec)!==pair(plan)?button('edit','직접 조정','editbutton'):'')
+}
+function evidence() {
+  return watchHeader('2세트 비교')+'<div class="evidence"><div>오늘 60kg <b>'+s.reps+'회 · RPE '+(s.rpe??'—')+'</b></div>'+
+     (['first','offline'].includes(s.scene)||s.waiting?'':'<div>지난번 60kg <b>10회 · RPE 8</b></div>')+
+     '<p>'+(s.choice?s.choice.long:suggestion().message)+'</p></div>'+button('detail','돌아가기','fill')
+}
+function step(key,value,unit,low,high) {
+  return '<div class="step">'+button(key+'Down','−','',(value<=low?'disabled ':'')+'aria-label="'+unit+' 줄이기"')+'<b>'+value+'<small>'+unit+'</small></b>'+button(key+'Up','+','',(value>=high?'disabled ':'')+'aria-label="'+unit+' 늘리기"')+'</div>'
+}
+function view(side) {
+  switch(s[side]) {
+    case 'rest':return rest()
+    case 'detail':return detail(side)
+    case 'rpe':return watchHeader('2세트 RPE')+'<div class="rpeValue">'+step('rpe',s.draft,'',6,10)+'</div><div class="small">'+(s.draft===10?'한계까지 했어요':s.draft>=9?'한 번 정도 더 가능':s.draft>=8?'두 번 정도 더 가능':'세 번 이상 더 가능')+'</div><div class="row next">'+button('cancel','취소')+button('saveRPE','기록','good')+'</div>'
+    case 'evidence':return evidence()
+    case 'edit':return watchHeader('3세트 직접 조정')+'<div class="edit">'+step('kg',s.edit.kg,'kg',2.5,500)+step('reps',s.edit.reps,'회',1,100)+'<div class="row">'+button('cancel','취소')+button('saveEdit','확인','good')+'</div></div>'
+    case 'next':return watchHeader('벤치프레스')+'<div class="status">3 / 4세트</div>'+hero(target())+'<div class="status">'+(s.choice?.title??'원래 계획')+'</div>'+button('edit','직접 조정','fill')
+    case 'end':return watchHeader('벤치프레스')+'<div class="explain">지금 운동을<br>마칠까요?</div>'+button('finish','운동 종료','fill')+button('cancel','계속하기','fill good')
+    case 'finished':return '<div class="title">벤치프레스</div><div class="hero next">운동 종료</div><div class="status">2세트 완료</div>'+button('reset','다시 보기','fill good')
+  }
+}
+function phone() {
+  const rec=suggestion(), chosen=s.choice
+  const row=(name,kg,reps,rpe,style='')=>'<div class="set '+style+'"><span>'+name+'</span><span>'+kg+'</span><span>'+reps+'</span><span>'+rpe+'</span></div>'
+  const comparison=s.scene==='first'?'이전 기록 없음':s.scene==='offline'?'연결 대기 중':s.waiting?'확인 중':'60kg × 10회 · RPE 8'
+  const present=s.choice?.set??rec
+  return '<div class="phonestatus"><span>9:41</span><i></i></div><div class="meta"><span>근력 운동　/　2세트 완료</span><span class="green">'+(s.finished?'운동 종료':s.sec?'휴식 <time>'+minutes(s.sec)+'</time>':'3세트')+'</span></div><h2>벤치프레스</h2>'+
+    row('세트','중량 (kg)','횟수','RPE','head')+row(1,60,10,8)+row(2,60,s.reps,s.rpe??'—')+
+    (s.finished?'':row('3 · 목표',target().kg,target().reps,'—','active'))+
+    (s.finished?button('reset','다시 보기','good'):'<div class="suggestion"><div class="meta"><span>3세트 · '+(chosen?.title??rec.title)+'</span><span>'+((s.scene==='offline'||s.scene==='unavailable')?'워치 규칙':s.waiting?'연결 대기':chosen?'목표 확인':'iPhone 분석')+'</span></div>'+hero(present)+'<p>'+(chosen?.long??rec.message)+'</p><div class="history"><div class="mini"><span>지난 운동 2세트</span><strong>'+comparison+'</strong></div><div class="mini"><span>오늘 2세트</span><strong>60kg × '+s.reps+'회 · RPE '+(s.rpe??'—')+'</strong></div><div class="mini"><span>기존 3세트 목표</span><strong>'+pair(plan)+'</strong></div></div>'+
+      (s.sec?'<div class="actions">'+actions()+'</div>':'')+'</div>'+
+      (s.waiting?button('deliver','응답 도착 시뮬레이션','link'):s.sec?button('rpe','워치에서 RPE '+(s.rpe===null?'입력':'수정'),'link'):button('reset','다시 보기','link')))
+}
+function render() {
+  for (const side of ['left','right']) {
+    el(side).innerHTML=view(side)
+    el(side).scrollTop=0
+  }
+  el('phone').innerHTML=phone()
+  document.querySelectorAll('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===s.scene)))
+  el('timer').textContent=s.running?'일시 정지':s.sec?'휴식 시작':'휴식 종료'
+  el('timer').disabled=!s.sec
+  const captions={
+    rest:['휴식 중','RPE를 기록하거나 3세트 요약을 눌러보세요.'],
+    detail:['다음 세트','이유를 누르면 지난 운동과 비교할 수 있어요.'],
+    rpe:['체감 강도 기록','0.5 단위로 조절하고 기록을 누르세요.'],
+    evidence:['추천 근거','같은 종목의 두 번째 세트를 비교해요.'],
+    edit:['직접 조정','확인하면 다음 세트 목표에만 반영돼요.'],
+    end:['운동 종료 확인','계속하기를 누르면 휴식 화면으로 돌아가요.'],
+    next:['3세트 시작','선택한 목표로 운동을 이어가세요.'],
+    finished:['운동 종료','다시 보기를 누르면 예시를 재시작해요.']
+  }
+  for(const side of ['left','right']){
+    const mode=s[side]
+    const labels=captions[mode]
+    el(side+'Heading').textContent=labels[0]
+    el(side+'Caption').textContent=mode==='detail'&&s.choice?'선택을 취소하거나 직접 바꿀 수 있어요.':labels[1]
+  }
+  el('live').textContent=s.status
+}
+function choose(type,set,title,reason,long) {
+  s.choice={type,set:{kg:set.kg,reps:set.reps},title,reason,long}
+  s.left=s.sec?'rest':'next'
+  s.right=s.sec?'detail':'evidence'
+  s.status='3세트 목표를 '+pair(set)+'로 설정했어요.'
+}
+function advance() {
+  s.running=false
+  if (s.left==='edit'||s.right==='edit'||s.left==='rpe') {
+    s.sec=0
+    s.status='휴식이 끝났어요. 입력 중인 값을 확인해 주세요.'
+    return
+  }
+  s.sec=0
+  if (!s.choice) choose('keep',plan,'계획 유지','휴식을 마쳐 기존<br>목표를 유지했어요.','휴식을 끝내기 전까지 선택한 변경이 없어 원래 목표를 유지했어요.')
+  s.left='next'
+  s.right='evidence'
+  s.status='3세트를 시작해요. 현재 목표는 '+pair(target())+'예요.'
+}
+function resolve() {
+  if (!s.waiting) return
+  s.waiting=false
+  s.status=s.choice||s.right==='edit'||s.left==='edit'?'응답이 늦게 도착해 직접 선택한 목표를 유지했어요.':'iPhone에서 기록 비교를 마쳤어요. 추천을 확인하세요.'
+  render()
+}
+function edit(side,mode) {
+  for (const other of ['left','right']) {
+    if (['edit','rpe','end'].includes(s[other])) s[other]=other==='left'?'rest':'detail'
+  }
+  s.returnTo=s[side]
+  s[side]=mode
+}
+function handle(action,side) {
+  const rec=suggestion()
+  if (s.left==='edit'||s.right==='edit') {
+    if (['apply','keep','undo','skip','rpe','edit','end'].includes(action)) {
+      s.status='직접 조정 화면에서 확인 또는 취소를 눌러주세요.'
+      el('live').textContent=s.status
+      return
+    }
+  }
+  switch (action) {
+    case 'timer':s.running=!s.running;break
+    case 'reset':start(s.scene);return
+    case 'rest':s[side]='rest';break
+    case 'detail':s[side]=s.sec?'detail':'next';break
+    case 'evidence':s[side]='evidence';break
+    case 'extend':s.sec+=30;s.total+=30;break
+    case 'less':s.sec=Math.max(0,s.sec-30);if (!s.sec) advance();break
+    case 'more':s.sec+=30;s.total+=30;break
+    case 'adjustDone':s.restAdjust=false;break
+    case 'skip':advance();break
+    case 'end':edit(side,'end');break
+    case 'finish':s.left=s.right='finished';s.finished=true;s.running=false;s.sec=0;s.status='두 번째 세트까지 마친 예시입니다.';break
+    case 'rpe':s.draft=s.rpe??8;edit('left','rpe');break
+    case 'rpeDown':s.draft=Math.max(6,s.draft-.5);break
+    case 'rpeUp':s.draft=Math.min(10,s.draft+.5);break
+    case 'saveRPE':
+      if (s.choice?.type==='apply'&&s.rpe!==s.draft) s.choice=null
+      s.rpe=s.draft
+      s.left=s.sec?'rest':'next'
+      s.right=s.sec?'detail':'evidence'
+      if (!s.sec) advance()
+      s.status='RPE를 '+s.rpe+'로 기록했어요.'+(s.choice?' 선택한 목표를 유지해요.':s.waiting?' 응답 대기 중이에요.':' 다음 세트 추천을 갱신했어요.')
+      break
+    case 'edit':s.edit={...target()};edit(side,'edit');break
+    case 'kgUp':s.edit.kg+=2.5;break
+    case 'kgDown':s.edit.kg-=2.5;break
+    case 'repsUp':s.edit.reps++;break
+    case 'repsDown':s.edit.reps--;break
+    case 'saveEdit':choose('manual',s.edit,'직접 조정','직접 정한 목표로<br>진행해요.','직접 고른 중량과 횟수를 3세트에만 반영했어요.');break
+    case 'cancel':s[side]=s.returnTo??'rest';if(!s.sec)advance();break
+    case 'apply':choose('apply',rec,'적용 완료',rec.brief,rec.message);break
+    case 'keep':choose('keep',plan,'계획 유지','처음 정한 목표로<br>진행해요.','원래 계획한 60kg × 10회를 유지했어요.');break
+    case 'undo':s.choice=null;s.left='rest';s.right='detail';s.status='원래 목표로 돌아왔어요.';break
+    case 'deliver':resolve();return
+  }
+  render()
+}
+let held, holdToken
+document.addEventListener('pointerdown',e=>{
+  held=false
+  if (e.target.closest('[data-act="extend"]')) holdToken=setTimeout(()=>{held=true;s.restAdjust=true;render()},500)
+})
+for (const event of ['pointerup','pointercancel','pointerleave']) document.addEventListener(event,()=>clearTimeout(holdToken))
+document.addEventListener('click',event=>{
+  const b=event.target.closest('button')
+  if(!b||held)return
+  if (b.dataset.scene) return start(b.dataset.scene)
+  if (b.dataset.size) {
+    document.body.classList.toggle('compact',b.dataset.size==='small')
+    document.querySelectorAll('[data-size]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+    return
+  }
+  if(b.dataset.act)handle(b.dataset.act,b.closest('#left')?'left':'right')
+})
+setInterval(()=>{
+  if (!s.running) return
+  s.sec--
+  if(s.sec<=0){advance();render();return}
+  document.querySelectorAll('time,[data-time]').forEach(t=>t.textContent=minutes(s.sec))
+  document.querySelectorAll('.ring').forEach(c=>c.style.setProperty('--arc',100*s.sec/s.total+'%'))
+},1000)
+start('hard')
+</script>
+</body>
+</html>

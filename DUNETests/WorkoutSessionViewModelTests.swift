@@ -258,6 +258,31 @@ struct WorkoutSessionViewModelTests {
         #expect(vm.pendingWeightRecommendation == nil)
     }
 
+    @Test("AI suggestion is applied only to the intended unchanged next set")
+    func coachAppliesOnlyToUnchangedTarget() throws {
+        let vm = WorkoutSessionViewModel(exercise: makeExercise(), defaultSetCount: 3)
+        vm.sets[0].weight = "60"
+        vm.sets[0].reps = "8"
+        vm.sets[0].plannedReps = 10
+        vm.sets[0].isCompleted = true
+        vm.sets[0].rpe = 9
+        vm.sets[0].rpeSourceRaw = "user"
+        vm.sets[1].weight = "60"
+        vm.sets[1].plannedReps = 10
+        let request = try #require(vm.coachRequest(after: 0, unit: .kg, id: UUID()))
+        let reply = NextSetReply(id: request.id, target: .init(kg: 57.5, reps: 8), previous: nil)
+        vm.sets[1].weight = "55"
+        #expect(!vm.applyCoach(reply, request: request, unit: .kg))
+        #expect(vm.sets[1].weight == "55")
+        vm.sets[1].weight = "60"
+        #expect(vm.applyCoach(reply, request: request, unit: .kg))
+        #expect(vm.sets[1].weight == "57.5")
+        #expect(vm.sets[1].reps == "8")
+        #expect(vm.sets[1].plannedReps == 8)
+        #expect(vm.sets[0].plannedReps == 10)
+        #expect(vm.sets[2].weight.isEmpty)
+    }
+
     @Test("A weight entered after recommendation invalidates explicit apply")
     func manuallyEditedNextWeightIsProtected() {
         let vm = WorkoutSessionViewModel(exercise: makeExercise(), defaultSetCount: 2)

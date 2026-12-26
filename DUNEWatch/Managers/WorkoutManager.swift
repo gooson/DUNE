@@ -310,6 +310,8 @@ final class WorkoutManager: NSObject {
     private(set) var templateSnapshot: WorkoutSessionTemplate?
     private(set) var currentExerciseIndex: Int = 0
     private(set) var currentSetIndex: Int = 0
+    // A coach adjustment belongs to one set, never to the rest of the routine.
+    var adjustedRepsForCurrentSet: Int?
     private(set) var completedSetsData: [[CompletedSetData]] = []
     private(set) var strengthBodyWeightKg = CalorieEstimationService.defaultBodyWeightKg
     private var strengthElapsedByExerciseID: [UUID: TimeInterval] = [:]
@@ -375,11 +377,15 @@ final class WorkoutManager: NSObject {
 
     /// Planned set data restored from Quick Start procedure snapshot for the current set.
     var currentPlannedSetForCurrentExercise: WatchProcedureSetSnapshot? {
+        plannedSet(at: currentSetIndex)
+    }
+
+    func plannedSet(at index: Int) -> WatchProcedureSetSnapshot? {
         guard let snapshot = templateSnapshot,
               currentExerciseIndex < snapshot.entries.count else { return nil }
         let exerciseID = snapshot.entries[currentExerciseIndex].exerciseDefinitionID
         return snapshot.procedureSetsByExerciseID?[exerciseID]?
-            .first { $0.setNumber == currentSetIndex + 1 }
+            .first { $0.setNumber == index + 1 }
     }
 
     /// Publishes the editable current-set input for the mirrored activity, never a completed set.
@@ -609,6 +615,7 @@ final class WorkoutManager: NSObject {
         self.templateSnapshot = resolvedSnapshot
         self.currentExerciseIndex = 0
         self.currentSetIndex = 0
+        adjustedRepsForCurrentSet = nil
         self.completedSetsData = Array(repeating: [], count: snapshot.entries.count)
         strengthElapsedByExerciseID = [:]
         strengthExerciseStartedAt = 0
@@ -1009,7 +1016,8 @@ final class WorkoutManager: NSObject {
         let validatedRPE: Double? = rpe.flatMap { RPELevel.validate($0) }
 
         let planned = currentPlannedSetForCurrentExercise
-        let plannedReps = planned?.plannedReps ?? planned?.reps ?? currentEntry?.defaultReps
+        let plannedReps = adjustedRepsForCurrentSet ?? planned?.plannedReps ?? planned?.reps ?? currentEntry?.defaultReps
+        adjustedRepsForCurrentSet = nil
         let data = CompletedSetData(
             setNumber: currentSetIndex + 1,
             weight: validatedWeight,
@@ -1310,6 +1318,7 @@ final class WorkoutManager: NSObject {
         currentExerciseIndex = 0
         currentSetIndex = 0
         currentSetWeightKg = nil
+        adjustedRepsForCurrentSet = nil
         completedSetsData = []
         extraSetsPerExercise = [:]
         skippedExerciseIndices = []

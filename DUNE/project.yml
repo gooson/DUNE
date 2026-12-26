@@ -322,6 +322,7 @@ targets:
       - path: Domain/UseCases/WorkoutIntensityService.swift
       - path: Domain/UseCases/OneRMEstimationService.swift
       - path: Domain/UseCases/WorkoutProgressionService.swift
+      - path: Domain/UseCases/NextSetCoach.swift
       - path: Domain/UseCases/CalorieEstimationService.swift
       # Shared Presentation helpers for set-level RPE
       - path: Presentation/Shared/Extensions/ExerciseRecord+SetRPE.swift

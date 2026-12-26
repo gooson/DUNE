@@ -88,7 +88,7 @@ private enum EvaluationProbeError: Error {
 
 @Suite("AI feature evaluations")
 struct AIFeatureEvaluationTests {
-    private static let liveEvaluationsEnabled =
+    fileprivate static let liveEvaluationsEnabled =
         ProcessInfo.processInfo.environment["DUNE_RUN_LIVE_AI_EVALUATIONS"] == "1"
 
     @Test("Unavailable models do not run the live evaluation probe")
@@ -486,5 +486,29 @@ struct AIFeatureEvaluationTests {
                 aliases: ["run", "running", "달리기", "ランニング"]
             ),
         ])
+    }
+}
+
+@Suite("Next set coach")
+struct NextSetCoachEvaluationTests {
+    @Test("Next set uses a valid target and same-load history", .enabled(if: AIFeatureEvaluationTests.liveEvaluationsEnabled))
+    func evaluatesNextSetCoach() async throws {
+        try #require(try await LiveAIEvaluationReadiness.shared.isReady())
+        let current = NextSetRequest.SetResult(.init(
+            weight: 60, reps: 8, plannedReps: 10, rpe: 9, rpeSourceRaw: "user",
+            setType: .working, isCompleted: true
+        ))
+        let previous = NextSetRequest.SetResult(.init(
+            weight: 60, reps: 10, plannedReps: 10, rpe: 8, rpeSourceRaw: "user",
+            setType: .working, isCompleted: true
+        ))
+        let request = NextSetRequest(
+            id: UUID(), exerciseID: "bench", setNumber: 2, current: current, earlier: previous,
+            plan: .init(kg: 60, reps: 10), incrementKg: 2.5
+        )
+        let reply = try #require(await NextSetCoachService.recommend(request, history: [previous]))
+        #expect(request.accepts(reply))
+        #expect(reply.previous == previous)
+        #expect(reply.target != request.plan)
     }
 }

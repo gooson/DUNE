@@ -136,6 +136,36 @@ final class WatchSetRPEEntryUITests: WatchUITestBaseCase {
         XCTAssertTrue(elementExists(WatchAXID.sessionMetricsLastSetFinish, timeout: 5))
     }
 
+    func testCoachAppliesWeightAndRepsAfterRest() throws {
+        relaunchApp(withAdditionalArguments: [
+            "--ui-watch-next-set-coach", "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"
+        ])
+        startFixtureStrengthWorkout()
+        XCTAssertTrue(tapElement("watch-set-input-reps-decrement"))
+        dismissSetInputSheetIfNeeded()
+        XCTAssertTrue(tapElement(WatchAXID.sessionMetricsCompleteSetButton))
+        XCTAssertTrue(tapElement(WatchAXID.restTimerRPERate))
+        XCTAssertTrue(tapElement("watch-rest-rpe-increase"))
+        XCTAssertTrue(tapElement("watch-rest-rpe-increase"))
+        XCTAssertTrue(tapElement(WatchAXID.restTimerRPEConfirm))
+        XCTAssertTrue(elementExists(WatchAXID.restTimerRPEBadge))
+        XCTAssertTrue(tapElement("watch-next-set-summary"))
+        XCTAssertTrue(elementExists("watch-next-set-detail"))
+        captureDesignState("S09-coach", visible: "watch-next-set-detail")
+        XCTAssertTrue(tapElement("watch-next-set-reason"))
+        XCTAssertTrue(app.staticTexts["지난 운동"].waitForExistence(timeout: 3))
+        XCTAssertTrue(tapElement("watch-next-set-back"))
+        XCTAssertTrue(tapElement("watch-next-set-apply"))
+        XCTAssertTrue(app.buttons["watch-next-set-summary"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["watch-next-set-summary"].label.contains("선택 완료"))
+        captureDesignState("S09-selected", visible: "watch-next-set-summary")
+        skipRestTimer()
+        XCTAssertTrue(elementExists(WatchAXID.setInputScreen))
+        XCTAssertEqual(app.staticTexts["watch-set-input-weight-value"].label, "37.5")
+        XCTAssertEqual(app.staticTexts["watch-set-input-reps-value"].label, "7")
+        captureDesignState("S07-coach", visible: "watch-set-input-reps-value")
+    }
+
     func testMissedTargetOffersExplicitLighterWeight() throws {
         startFixtureStrengthWorkout()
         XCTAssertTrue(elementExists(WatchAXID.setInputScreen, timeout: 5))

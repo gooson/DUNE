@@ -11,6 +11,12 @@ struct RestTimerView: View {
     var estimatedRPE: Double?
     /// Called only after a user confirms or adjusts RPE.
     var onRPEAdjusted: ((Double) -> Void)?
+    var request: NextSetRequest?
+    var reply: NextSetReply?
+    var waiting = false
+    var choice: Binding<NextSetRequest.Target?>?
+    @State private var showCoach = false
+    @State private var showEvidence = false
 
     @Environment(WorkoutManager.self) private var workoutManager
     @Environment(\.isLuminanceReduced) private var isLuminanceReduced
@@ -38,7 +44,8 @@ struct RestTimerView: View {
 
     var body: some View {
         GeometryReader { geometry in
-            let ringSize = min(136, geometry.size.width - DS.Spacing.xl * 2,
+            let ringSize = request != nil ? min(88, max(68, geometry.size.height - 106)) :
+                min(136, geometry.size.width - DS.Spacing.xl * 2,
                                max(96, geometry.size.height - 44 - DS.Spacing.md * 2))
 
             ViewThatFits(in: .vertical) {
@@ -81,6 +88,11 @@ struct RestTimerView: View {
         } message: {
             Text("Save and finish this workout?")
         }
+        .sheet(isPresented: $showCoach) {
+            if let request, let choice {
+                coachDetail(request, choice: choice)
+            }
+        }
         .sheet(isPresented: $showRPEInput, onDismiss: {
             if pendingTimerCompletion {
                 pendingTimerCompletion = false
@@ -112,7 +124,7 @@ struct RestTimerView: View {
     }
 
     private func timerContent(ringSize: CGFloat) -> some View {
-        VStack(spacing: DS.Spacing.md) {
+        VStack(spacing: request == nil ? DS.Spacing.md : 4) {
             ZStack {
                 if !isLuminanceReduced {
                     Circle()
@@ -134,17 +146,132 @@ struct RestTimerView: View {
 
                     heartRateLabel
                 }
-                .frame(width: ringSize - DS.Spacing.xl * 2)
+                .frame(width: ringSize - (request == nil ? DS.Spacing.xl * 2 : 14))
             }
             .frame(width: ringSize, height: ringSize)
 
             if isAdjustingTime {
                 restAdjustmentRow
             } else {
+                if let request { coachSummary(request) }
                 restActions
             }
         }
         .padding(.horizontal, DS.Spacing.xs)
+    }
+
+    private func pair(_ target: NextSetRequest.Target) -> String {
+        let weight = target.kg.formatted(.number.precision(.fractionLength(0...2)))
+        let reps = String(localized: "\(target.reps) reps")
+        return target.kg > 0 ? "\(weight) kg × \(reps)" : reps
+    }
+
+    private var coachTitle: String {
+        if choice?.wrappedValue != nil { return String(localized: "Selected") }
+        if waiting { return String(localized: "Analyzing") }
+        return reply == nil ? String(localized: "Basic suggestion") : String(localized: "AI suggestion")
+    }
+
+    private func coachSummary(_ request: NextSetRequest) -> some View {
+        let target = choice?.wrappedValue ?? reply?.target ?? (waiting ? request.plan : request.fallback)
+        return Button {
+            showEvidence = false
+            showCoach = true
+        } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("\(request.setNumber + 1) · \(coachTitle)").font(.caption2)
+                    Text(pair(target)).font(.headline.bold()).foregroundStyle(.primary)
+                }
+                .lineLimit(1).minimumScaleFactor(0.75)
+                Spacer()
+                Image(systemName: "chevron.right")
+            }
+            .padding(.horizontal, 10)
+            .frame(minHeight: 44)
+            .foregroundStyle(Color.accentColor)
+            .background(Color.accentColor.opacity(0.18), in: RoundedRectangle(cornerRadius: 12))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("watch-next-set-summary")
+        .accessibilityValue(pair(target))
+    }
+
+    private func coachDetail(_ request: NextSetRequest, choice: Binding<NextSetRequest.Target?>) -> some View {
+        let target = reply?.target ?? request.fallback
+        return ScrollView {
+            VStack(spacing: 5) {
+                HStack {
+                    Text(coachTitle).font(.caption2)
+                    Spacer()
+                    Text(timeString).foregroundStyle(theme.metricActivity).monospacedDigit()
+                }
+                Text(pair(choice.wrappedValue ?? (waiting ? request.plan : target)))
+                    .font(.title3.bold()).minimumScaleFactor(0.75).lineLimit(1)
+                Text("Plan \(pair(request.plan))").font(.caption2).foregroundStyle(.secondary)
+                if showEvidence {
+                    evidence(request.current, title: "Today")
+                    if let previous = reply?.previous { evidence(previous, title: "Previous workout") }
+                    Button("Back") { showEvidence = false }
+                        .accessibilityIdentifier("watch-next-set-back")
+                } else if waiting {
+                    Text("Checking previous workouts on iPhone.").font(.caption)
+                } else {
+                    Button { showEvidence.toggle() } label: {
+                        Text(request.reason(for: reply)).font(.caption).multilineTextAlignment(.center)
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("watch-next-set-reason")
+                }
+                if !showEvidence {
+                    coachActions(request, target: target, choice: choice)
+                }
+            }
+            .padding(.horizontal, 4)
+        }
+        .accessibilityIdentifier("watch-next-set-detail")
+    }
+
+    private func coachActions(
+        _ request: NextSetRequest, target: NextSetRequest.Target, choice: Binding<NextSetRequest.Target?>
+    ) -> some View {
+        VStack(spacing: 4) {
+            HStack {
+                    Button("Keep") {
+                        choice.wrappedValue = request.plan
+                        showCoach = false
+                    }
+                    .accessibilityIdentifier("watch-next-set-keep")
+                    if !waiting && target != request.plan {
+                        Button("Apply") {
+                            choice.wrappedValue = target
+                            showCoach = false
+                        }
+                        .tint(.accentColor)
+                        .accessibilityIdentifier("watch-next-set-apply")
+                    }
+            }
+            .font(.caption.bold())
+            if choice.wrappedValue != nil {
+                Button("Undo") {
+                    choice.wrappedValue = nil
+                    showCoach = false
+                }
+                .accessibilityIdentifier("watch-next-set-undo")
+            }
+        }
+    }
+
+    private func evidence(_ result: NextSetRequest.SetResult, title: LocalizedStringKey) -> some View {
+        VStack {
+            Text(title).foregroundStyle(.secondary)
+            Text(pair(result.actual))
+            if let rpe = result.rpe {
+                Text(result.estimated ? "Estimated RPE \(RPELevel.format(rpe))" : "RPE \(RPELevel.format(rpe))")
+            }
+        }
+        .font(.caption2)
     }
 
     private var restActions: some View {
@@ -386,6 +513,7 @@ struct RestTimerView: View {
                 .buttonStyle(.plain)
                 .background(.quaternary, in: Circle())
                 .accessibilityLabel("Increase RPE")
+                .accessibilityIdentifier("watch-rest-rpe-increase")
                 .disabled(adjustedRPE >= RPELevel.range.upperBound)
             }
             .frame(maxWidth: .infinity)
@@ -497,6 +625,7 @@ struct RestTimerView: View {
 
     private func timerFinished() {
         guard !didFinish else { return }
+        showCoach = false
         if showRPEInput {
             pendingTimerCompletion = true
             cancelCountdown()

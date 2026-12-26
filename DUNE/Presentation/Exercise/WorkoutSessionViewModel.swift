@@ -493,6 +493,36 @@ final class WorkoutSessionViewModel {
         }
     }
 
+    func coachRequest(after index: Int, unit: WeightUnit, id: UUID) -> NextSetRequest? {
+        guard supportsWeight, sets.indices.contains(index), sets.indices.contains(index + 1),
+              sets[index].isCompleted, sets[index].setType == .working,
+              !sets[index + 1].isCompleted, sets[index + 1].setType == .working else { return nil }
+        let current = progressionInput(for: sets[index], unit: unit)
+        let next = progressionInput(for: sets[index + 1], unit: unit)
+        let earlier = sets.prefix(index).last { $0.isCompleted && $0.setType == .working }
+        let request = NextSetRequest(
+            id: id, exerciseID: exercise.id, setNumber: index + 1,
+            current: .init(current),
+            earlier: earlier.map { .init(progressionInput(for: $0, unit: unit)) },
+            plan: .init(kg: next.weight ?? current.weight ?? 0,
+                        reps: next.plannedReps ?? next.reps ?? current.plannedReps ?? current.reps ?? 0),
+            incrementKg: progressionIncrementKg
+        )
+        return request.isValid ? request : nil
+    }
+
+    func applyCoach(_ reply: NextSetReply, request: NextSetRequest, unit: WeightUnit) -> Bool {
+        let next = request.setNumber
+        guard request.accepts(reply), coachRequest(after: next - 1, unit: unit, id: request.id) == request else {
+            return false
+        }
+        sets[next].weight = reply.target.kg > 0 ? formattedEditableWeight(unit.fromKg(reply.target.kg)) : ""
+        sets[next].reps = String(reply.target.reps)
+        sets[next].plannedReps = reply.target.reps
+        clearRecommendation()
+        return true
+    }
+
     /// Offers the shared within-session recommendation without changing entered weights.
     func prepareNextSetRecommendation(afterCompletingSetAt index: Int, weightUnit: WeightUnit = .kg) {
         currentWeightUnit = weightUnit
@@ -575,6 +605,10 @@ final class WorkoutSessionViewModel {
         )
         pendingWeightRecommendation = recommendation
         recommendationSetIndex = index
+    }
+
+    func dismissWeightRecommendation() {
+        clearRecommendation()
     }
 
     private func clearRecommendation() {
