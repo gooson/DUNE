@@ -1,7 +1,7 @@
 ---
 topic: activity-ring-connection
 date: 2026-12-27
-status: approved
+status: implemented
 confidence: medium
 related_solutions: [2026-12-26-activity-ring-history]
 related_brainstorms: [2026-02-17-activity-tab-redesign]
@@ -15,7 +15,7 @@ A01 성취 기록 아래의 빈 카드에서 권한 요청 전과 빈 조회를 
 
 ## Requirements and approach
 
-활동 요약만 대상으로 HealthKit 요청 필요 여부를 확인한다. 전역 요청 완료 플래그를 쓰면 링만 연결한 사용자의 갱신이 막히므로 독립적으로 조회한다. 읽기 거부를 추정하지 않고 요청 전에는 테마 미리보기와 연결 버튼을, 요청 후 빈 조회에는 건강 앱 경로와 재확인 버튼을 표시한다. 나중에를 선택하면 안내를 접고 재진입할 수 있게 한다.
+활동 요약만 대상으로 HealthKit 요청 필요 여부를 확인한다. 링 전용 요청 완료 여부를 저장해 전체 건강 데이터 요청과 독립적으로 조회한다. 읽기 거부를 추정하지 않고 요청 전에는 테마 미리보기와 연결 버튼을, 요청 후 빈 조회에는 건강 앱 경로와 재확인 버튼을 표시한다. 나중에를 선택하면 안내를 접고 재진입할 수 있게 한다.
 
 ## Affected Files
 
