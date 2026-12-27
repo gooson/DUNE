@@ -126,7 +126,7 @@ struct CardioDistanceMetricsPage: View {
                     distanceTitle
                 }
             }
-            .frame(height: 35, alignment: .topLeading)
+            .frame(minHeight: 44, alignment: .topLeading)
 
             distanceValue
                 // Preserve the rounded digits while reclaiming unused space below their baseline.

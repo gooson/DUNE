@@ -260,6 +260,12 @@ struct CardioEnvironmentTests {
         let record = ExerciseRecord(exerciseType: "running", duration: 1_500, distance: 3.92)
         record.environmentSegments = legs
         #expect(record.environmentSegments == legs)
+        let wrongDistance = ExerciseRecord(exerciseType: "running", duration: 1_500, distance: 12)
+        wrongDistance.environmentSegments = legs
+        #expect(wrongDistance.environmentSegments.isEmpty)
+        let wrongTime = ExerciseRecord(exerciseType: "running", duration: 2_000, distance: 3.92)
+        wrongTime.environmentSegments = legs
+        #expect(wrongTime.environmentSegments.isEmpty)
         #expect(record.treadmillIncline == nil)
         #expect(record.cardioMachineLevelChanges.isEmpty)
     }

@@ -114,34 +114,37 @@ final class WorkoutRouteRecorder: NSObject, CLLocationManagerDelegate {
         return true
     }
 
-    private struct Checkpoint: Codable {
+    private nonisolated struct Checkpoint: Codable, Sendable {
         let start: Date
         let points: [WorkoutRoutePoint]
     }
 
     // Coordinates do not belong in UserDefaults. Retain only the bounded, closed outdoor legs
     // in a protected, non-backed-up cache until the workout summary is dismissed.
-    private static var checkpointURL: URL { URL.cachesDirectory.appending(path: "watch-outdoor-legs.json") }
+    private nonisolated static let checkpointQueue = DispatchQueue(label: "com.raftel.dailve.watch.route-checkpoint", qos: .utility)
+    private nonisolated static var checkpointURL: URL { URL.cachesDirectory.appending(path: "watch-outdoor-legs.json") }
 
     static func checkpoint(_ points: [WorkoutRoutePoint], for start: Date) {
-        do {
-            let data = try JSONEncoder().encode(Checkpoint(start: start, points: points))
-            try data.write(to: checkpointURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
-        } catch {
-            Logger(subsystem: "com.raftel.dailve", category: "WatchWorkoutRoute")
-                .warning("Could not checkpoint outdoor route for recovery")
+        checkpointQueue.async {
+            do {
+                let data = try JSONEncoder().encode(Checkpoint(start: start, points: points))
+                try data.write(to: checkpointURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+            } catch {
+                Logger(subsystem: "com.raftel.dailve", category: "WatchWorkoutRoute")
+                    .warning("Could not checkpoint outdoor route for recovery")
+            }
         }
     }
 
     static func restoreCheckpoint(for start: Date) -> [WorkoutRoutePoint] {
-        guard let data = try? Data(contentsOf: checkpointURL),
+        guard let data = checkpointQueue.sync(execute: { try? Data(contentsOf: checkpointURL) }),
               let saved = try? JSONDecoder().decode(Checkpoint.self, from: data),
               saved.start == start else { return [] }
         return WorkoutLocationPayload.normalizedRoute(saved.points)
     }
 
     static func clearCheckpoint() {
-        try? FileManager.default.removeItem(at: checkpointURL)
+        checkpointQueue.async { try? FileManager.default.removeItem(at: checkpointURL) }
     }
 
     func cancel() {

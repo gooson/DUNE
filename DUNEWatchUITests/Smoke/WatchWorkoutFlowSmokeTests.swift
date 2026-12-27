@@ -489,6 +489,17 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         captureDesignState("F02", visible: WatchAXID.sessionSummaryScreen)
     }
 
+    private func captureEnvironment(named name: String) {
+        let image = XCTAttachment(data: app.screenshot().pngRepresentation, uniformTypeIdentifier: "public.png")
+        image.name = name
+        image.lifetime = .keepAlways
+        add(image)
+        let hierarchy = XCTAttachment(string: app.debugDescription)
+        hierarchy.name = "AX-\(name)"
+        hierarchy.lifetime = .keepAlways
+        add(hierarchy)
+    }
+
     func testRunningEnvironmentRoundTripAndSummary() throws {
         try startEnvironmentWorkout("running", mode: WatchAXID.workoutPreviewCardioIndoorButton)
         assertEnvironment("Indoor")
@@ -497,19 +508,19 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         switchEnvironment()
         assertEnvironment("Outdoor")
         XCTAssertFalse(app.buttons["treadmill-incline-button"].exists)
-        addScreenshotAttachment(named: "watch-design-map-C14-running-outdoor")
+        captureEnvironment(named: "watch-design-map-C14-running-outdoor")
         app.swipeLeft()
         XCTAssertTrue(elementExists("watch-cardio-main-metrics"))
         assertEnvironment("Outdoor")
-        addScreenshotAttachment(named: "watch-design-map-C01-running-outdoor")
+        captureEnvironment(named: "watch-design-map-C01-running-outdoor")
         switchEnvironment()
         assertEnvironment("Indoor")
-        addScreenshotAttachment(named: "watch-design-map-C01-running-indoor")
+        captureEnvironment(named: "watch-design-map-C01-running-indoor")
         app.swipeRight()
         XCTAssertTrue(elementExists("watch-running-distance-metrics"))
         assertEnvironment("Indoor")
         XCTAssertTrue(app.buttons["treadmill-incline-button"].waitForExistence(timeout: 5))
-        addScreenshotAttachment(named: "watch-design-map-C14-running-indoor")
+        captureEnvironment(named: "watch-design-map-C14-running-indoor")
         finishEnvironmentWorkout(segments: "3")
     }
 
@@ -519,7 +530,7 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         toggleEnvironmentPause(expected: "Resume")
         switchEnvironment()
         assertEnvironment("Indoor on resume")
-        addScreenshotAttachment(named: "watch-design-map-C01-walking-pending-indoor")
+        captureEnvironment(named: "watch-design-map-C01-walking-pending-indoor")
         XCTAssertTrue(tapElement("watch-cardio-environment"))
         assertEnvironment("Outdoor")
         switchEnvironment()
@@ -555,7 +566,7 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         let apply = app.buttons["watch-cardio-environment-confirm"].firstMatch
         XCTAssertTrue(apply.waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["watch-cardio-environment-cancel"].exists)
-        if !confirm { addScreenshotAttachment(named: "watch-design-map-cardio-environment-confirmation") }
+        if !confirm { captureEnvironment(named: "watch-design-map-cardio-environment-confirmation") }
         XCTAssertTrue(tapElement(confirm ? "watch-cardio-environment-confirm" : "watch-cardio-environment-cancel"))
         XCTAssertTrue(apply.waitForNonExistence(timeout: 5))
     }
@@ -590,7 +601,7 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         XCTAssertEqual(summary.value as? String, segments)
         for _ in 0..<5 where !app.frame.contains(summary.frame) { app.swipeUp(velocity: .slow) }
         XCTAssertTrue(app.frame.contains(summary.frame))
-        addScreenshotAttachment(named: "watch-design-map-F02-environment-\(segments)-segments")
+        captureEnvironment(named: "watch-design-map-F02-environment-\(segments)-segments")
         XCTAssertTrue(tapElement(WatchAXID.sessionSummaryDoneButton))
         XCTAssertTrue(summary.waitForNonExistence(timeout: 5))
         XCTAssertTrue(elementExists(WatchAXID.homeRoot, timeout: 8))

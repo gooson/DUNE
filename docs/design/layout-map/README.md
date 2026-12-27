@@ -7,6 +7,8 @@ status: in-progress
 
 # DUNE 레이아웃 맵
 
+2026-12-27 [운동 중 실내외 전환](cardio-environment-switch-proposal.html)은 iPhone과 Watch에서 달리기·걷기를 예로 든 Astra 조작형 시안이다. 달리기는 Watch에서 좌우 스와이프로 기존 시간·거리 화면을 오가며 어느 화면에서든 전환 후 같은 페이지에 머문다. [시작 화면](cardio-start-w23.html)에서 두 환경을 선택할 수 있는 운동에만 전환을 제공한다. [운동 중](cardio-session-w24.html) 전환을 확정하는 순간 이전 구간을 닫고 누적 시간과 거리를 이어 간다. 실내 걷기·달리기의 [경사도](treadmill-incline.html)는 해당 구간에만 적용하고, 실외로 돌아가면 이전 경로와 잇지 않고 새 경로를 그린다. [운동 요약](cardio-summary-w25.html)에서 한 운동의 합계와 구간별 기록을 함께 확인한다. 수치와 경로는 예시이며 앱 구현 전 시안이다.
+
 [A01 활동 링 연결](../phone-design-map/actual/activity-ring-connection-2026-12-27/index.html)은 [테마별 다이얼](../theme-map/themes/activity-rings.html?view=compare)을 미리보기로 보여준다. 요청 전에는 건강 앱 연결과 나중에를, 빈 조회에는 건강 앱의 활동 읽기 경로와 재확인을 제공한다. 접은 안내는 한 줄로 다시 열 수 있다. 오늘만 비어 있으면 최근 7일을 유지한다. 하단 배지 링크는 모든 상태에서 접근할 수 있다.
 
 [활동 링과 배지 실제 화면](../phone-design-map/actual/activity-rings-2026-12-26/index.html)에서 A01·A31·A32·L37의 배치와 기기별 상태를 확인할 수 있다. 활동 링 배지에서는 획득일 기록으로 이동하고 미획득 배지에서는 오늘 달력으로 이동한다.

@@ -1,3 +1,4 @@
+import CoreLocation
 import SwiftUI
 import WatchKit
 
@@ -367,6 +368,7 @@ struct CardioEnvironmentButton: View {
     @Environment(WorkoutManager.self) private var manager
     @Environment(\.dynamicTypeSize) private var dynamicType
     @State private var isConfirming = false
+    @State private var locationDenied = false
     let date: Date
     var compact = false
 
@@ -388,11 +390,18 @@ struct CardioEnvironmentButton: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        let layout = dynamicType.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+            : AnyLayout(ZStackLayout(alignment: .topLeading))
+        layout {
             Button {
                 if manager.hasPendingEnvironment {
                     manager.cancelPendingEnvironmentSwitch()
                 } else {
+                    if !outdoor {
+                        let status = CLLocationManager().authorizationStatus
+                        locationDenied = status == .denied || status == .restricted
+                    }
                     isConfirming = true
                 }
             } label: {
@@ -414,28 +423,33 @@ struct CardioEnvironmentButton: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .frame(height: dynamicType.isAccessibilitySize ? nil : compact ? 22 : 27, alignment: .top)
             .accessibilityLabel(manager.hasPendingEnvironment ? Text("Cancel switch") : Text("Workout environment"))
             .accessibilityValue(Text(label))
             .accessibilityIdentifier("watch-cardio-environment")
             .sheet(isPresented: $isConfirming) { confirmation }
 
-            if manager.isPaused {
-                Text(manager.hasPendingEnvironment ? label : String(localized: "Paused"))
-                    .foregroundStyle(DS.Color.caution)
-                    .accessibilityIdentifier(compact ? "watch-running-paused-indicator" : "watch-cardio-paused-indicator")
-            } else if outdoor, manager.routeStatus != .recording {
-                Text(manager.routeStatus == .unavailable ? String(localized: "No route") : String(localized: "Waiting for GPS"))
-                    .foregroundStyle(.secondary)
-            } else if let elapsed = manager.currentLegDuration(at: date) {
-                Text(Duration.seconds(elapsed).formatted(.time(pattern: .minuteSecond)))
-                    .foregroundStyle(.secondary)
-                    .monospacedDigit()
-            }
+            status
+                .padding(.top, dynamicType.isAccessibilitySize ? 0 : compact ? 22 : 27)
+                .allowsHitTesting(false)
         }
         .font(compact ? .system(size: 10, weight: .medium) : .caption2)
         .lineLimit(dynamicType.isAccessibilitySize ? nil : 1)
         .minimumScaleFactor(0.75)
+    }
+
+    @ViewBuilder private var status: some View {
+        if manager.isPaused {
+            Text(manager.hasPendingEnvironment ? label : String(localized: "Paused"))
+                .foregroundStyle(DS.Color.caution)
+                .accessibilityIdentifier(compact ? "watch-running-paused-indicator" : "watch-cardio-paused-indicator")
+        } else if outdoor, manager.routeStatus != .recording {
+            Text(manager.routeStatus == .unavailable ? String(localized: "No route") : String(localized: "Waiting for GPS"))
+                .foregroundStyle(.secondary)
+        } else if let elapsed = manager.currentLegDuration(at: date) {
+            Text(Duration.seconds(elapsed).formatted(.time(pattern: .minuteSecond)))
+                .foregroundStyle(.secondary)
+                .monospacedDigit()
+        }
     }
 
     private var confirmation: some View {
@@ -448,7 +462,7 @@ struct CardioEnvironmentButton: View {
                         Text("The switch takes effect when you resume.")
                     } else if outdoor {
                         Text("Route recording stops. Your progress is kept.")
-                    } else if manager.routeStatus == .unavailable {
+                    } else if locationDenied {
                         Text("Location access is off. No route will be recorded.")
                     } else {
                         Text("Route recording starts when GPS is available.")

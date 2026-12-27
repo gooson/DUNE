@@ -31,6 +31,7 @@ private enum EnvironmentLabel {
 struct CardioEnvironmentButton: View {
     let session: CardioSessionViewModel
     @State private var confirming = false
+    @State private var locationDenied = false
     @Environment(\.dynamicTypeSize) private var dynamicType
 
     private var target: Bool { !session.isOutdoor }
@@ -40,15 +41,20 @@ struct CardioEnvironmentButton: View {
 
     private var accessibilityStatus: String {
         guard pending else { return EnvironmentLabel.token(session.isOutdoor) }
-        if ProcessInfo.processInfo.arguments.contains("--uitesting") {
-            return "pending-" + EnvironmentLabel.token(target)
-        }
         return target ? String(localized: "Outdoor on resume") : String(localized: "Indoor on resume")
     }
 
     var body: some View {
         Button {
-            if pending { session.switchEnvironment() } else { confirming = true }
+            if pending {
+                session.switchEnvironment()
+            } else {
+                if target {
+                    let status = CLLocationManager().authorizationStatus
+                    locationDenied = status == .denied || status == .restricted
+                }
+                confirming = true
+            }
         } label: {
             HStack(spacing: DS.Spacing.xs) {
                 WorkoutSymbolView(symbol: session.activityType.workoutSymbol, size: 24)
@@ -81,6 +87,7 @@ struct CardioEnvironmentButton: View {
 
     private var explanation: String {
         if paused { return String(localized: "Your next segment starts when you resume.") }
+        if target && locationDenied { return String(localized: "Location access is off. No route is recorded.") }
         if target { return String(localized: "Your route starts when GPS is available. Earlier segments stay unchanged.") }
         return isStepActivity
             ? String(localized: "GPS recording stops. Distance is estimated from your steps.")
@@ -96,7 +103,7 @@ struct CardioEnvironmentButton: View {
                     symbol(target)
                 }
                 .accessibilityHidden(true)
-                Text(target ? "Switch to Outdoor?" : "Switch to Indoor?")
+                Text(target ? String(localized: "Switch to Outdoor?") : String(localized: "Switch to Indoor?"))
                     .font(.title2.bold())
                 Text(explanation)
                     .font(.subheadline)
@@ -149,7 +156,7 @@ struct CardioCurrentEnvironmentView: View {
     let session: CardioSessionViewModel
     @Environment(\.dynamicTypeSize) private var dynamicType
     @Environment(\.scenePhase) private var scenePhase
-    @State private var permission = CLLocationManager().authorizationStatus
+    @State private var permission: CLAuthorizationStatus = .notDetermined
 
     private var explanation: String {
         if session.pendingEnvironmentSwitch {
@@ -181,8 +188,9 @@ struct CardioCurrentEnvironmentView: View {
                 .font(.caption)
                 .foregroundStyle(DS.Color.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
-            if session.isOutdoor && session.currentRoutePoints.count >= 2 {
-                CardioLiveRoute(points: session.currentRoutePoints)
+            let preview = session.currentRoutePoints
+            if preview.count >= 2 {
+                CardioLiveRoute(points: preview)
             }
             if session.hasCompletedEnvironmentSegment {
                 Divider()
@@ -198,7 +206,9 @@ struct CardioCurrentEnvironmentView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { permission = CLLocationManager().authorizationStatus }
         }
-        .onChange(of: session.isOutdoor) { _, _ in permission = CLLocationManager().authorizationStatus }
+        .onChange(of: session.isOutdoor, initial: true) { _, outdoor in
+            if outdoor { permission = CLLocationManager().authorizationStatus }
+        }
     }
 
     private func line(_ title: String, seconds: TimeInterval, meters: Double) -> some View {
@@ -220,7 +230,7 @@ private struct CardioLiveRoute: View {
     @Environment(\.appTheme) private var theme
 
     var body: some View {
-        let lines = CardioAtlasRouteGeometry.segments(Array(points.suffix(150)))
+        let lines = CardioAtlasRouteGeometry.segments(points)
         if let first = lines.first?.first {
             Map(position: .constant(.region(CardioAtlasRouteGeometry.region(for: lines, fallback: first))),
                 interactionModes: []) {
@@ -289,7 +299,7 @@ struct CardioEnvironmentHistoryView: View {
             }
             .font(.subheadline.weight(.semibold))
             if segment.isOutdoor {
-                Text(segment.hasRoute ? "GPS route" : "No GPS route recorded")
+                Text(segment.hasRoute ? String(localized: "GPS route") : String(localized: "No GPS route recorded"))
                     .font(.caption).foregroundStyle(DS.Color.textSecondary)
             }
             if segment.estimatedMeters > 0 {

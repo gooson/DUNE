@@ -6370,6 +6370,17 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         try verifyCardioFlowReachesSummary(accessibilityText: true)
     }
 
+    private func captureEnvironment(named name: String) {
+        let image = XCTAttachment(data: app.screenshot().pngRepresentation, uniformTypeIdentifier: "public.png")
+        image.name = name
+        image.lifetime = .keepAlways
+        add(image)
+        let hierarchy = XCTAttachment(string: app.debugDescription)
+        hierarchy.name = "AX-\(name)"
+        hierarchy.lifetime = .keepAlways
+        add(hierarchy)
+    }
+
     func testRunningEnvironmentRoundTripAndSavedHistory() {
         startEnvironmentWorkout("running", mode: "indoor")
         assertEnvironment("indoor")
@@ -6378,7 +6389,7 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         switchEnvironment()
         assertEnvironment("outdoor")
         XCTAssertFalse(app.buttons["treadmill-incline-button"].exists)
-        addScreenshotAttachment(named: "W24-running-outdoor")
+        captureEnvironment(named: "W24-running-outdoor")
         switchEnvironment()
         assertEnvironment("indoor")
         XCTAssertTrue(app.buttons["treadmill-incline-button"].waitForExistence(timeout: 5))
@@ -6389,18 +6400,24 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         startEnvironmentWorkout("walking", mode: "outdoor")
         assertEnvironment("outdoor")
         tapEnvironmentControl("cardio-session-pause-resume")
-        XCTAssertTrue(app.staticTexts["Paused"].waitForExistence(timeout: 5))
+        assertWorkoutStatus("Paused")
         switchEnvironment()
-        assertEnvironment("pending-indoor")
-        addScreenshotAttachment(named: "W24-walking-pending-indoor")
+        assertEnvironment("Indoor on resume")
+        captureEnvironment(named: "W24-walking-pending-indoor")
         tapEnvironmentControl("cardio-environment")
         assertEnvironment("outdoor")
         switchEnvironment()
-        assertEnvironment("pending-indoor")
+        assertEnvironment("Indoor on resume")
         tapEnvironmentControl("cardio-session-pause-resume")
         assertEnvironment("indoor")
-        XCTAssertTrue(app.staticTexts["Active"].waitForExistence(timeout: 5))
+        assertWorkoutStatus("Active")
         finishEnvironmentWorkout("walking", expected: "outdoor,indoor")
+    }
+
+    private func assertWorkoutStatus(_ expected: String) {
+        let badge = app.descendants(matching: .any)[AXID.cardioSessionScreen].firstMatch
+        let state = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", expected), object: badge)
+        XCTAssertEqual(XCTWaiter.wait(for: [state], timeout: 5), .completed)
     }
 
     func testImportedRunningWithoutEnvironmentHistory() {
@@ -6418,7 +6435,7 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         XCTAssertTrue(detail.waitForExistence(timeout: 10))
         XCTAssertTrue(app.buttons["cardio-atlas-journey"].firstMatch.waitForExistence(timeout: 10))
         XCTAssertFalse(app.descendants(matching: .any)["cardio-environment-history"].exists)
-        addScreenshotAttachment(named: "W28-imported-running")
+        captureEnvironment(named: "W28-imported-running")
     }
 
     private func startEnvironmentWorkout(_ exercise: String, mode: String) {
@@ -6461,7 +6478,7 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         let apply = app.buttons["cardio-environment-confirm"].firstMatch
         XCTAssertTrue(apply.waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["cardio-environment-cancel"].exists)
-        if !confirm { addScreenshotAttachment(named: "W24-environment-confirmation") }
+        if !confirm { captureEnvironment(named: "W24-environment-confirmation") }
         tapEnvironmentControl(confirm ? "cardio-environment-confirm" : "cardio-environment-cancel")
         XCTAssertTrue(apply.waitForNonExistence(timeout: 5))
     }
@@ -6491,7 +6508,7 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         let summaryID = "cardio-environment-summary"
         XCTAssertTrue(app.revealFullyVisible(summaryID, in: summary.scrollViews.firstMatch))
         XCTAssertEqual(app.descendants(matching: .any)[summaryID].firstMatch.value as? String, expected)
-        addScreenshotAttachment(named: "W25-\(exercise)-environment-summary")
+        captureEnvironment(named: "W25-\(exercise)-environment-summary")
         tapEnvironmentControl(AXID.cardioSessionSummarySave)
         XCTAssertTrue(summary.waitForNonExistence(timeout: 10))
 
@@ -6504,7 +6521,7 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         let historyID = "cardio-environment-history"
         XCTAssertTrue(app.revealFullyVisible(historyID, in: detail))
         XCTAssertEqual(app.descendants(matching: .any)[historyID].firstMatch.value as? String, expected)
-        addScreenshotAttachment(named: "W27-\(exercise)-environment-history")
+        captureEnvironment(named: "W27-\(exercise)-environment-history")
     }
 
     func testIndoorRunningInclineCanChangeDuringWorkout() throws {

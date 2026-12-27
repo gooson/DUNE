@@ -52,8 +52,9 @@ final class CardioSessionViewModel {
     private var previousRouteEnd: Date?
     var currentRoutePoints: [WorkoutRoutePoint] {
         guard isOutdoor else { return [] }
-        guard let previousRouteEnd else { return recordedRoutePoints }
-        return Array(recordedRoutePoints.drop { $0.timestamp <= previousRouteEnd })
+        // Only the live preview is bounded. Persistence uses the complete recorded route.
+        let cutoff = previousRouteEnd ?? .distantPast
+        return Array(recordedRoutePoints.suffix(150).drop { $0.timestamp <= cutoff })
     }
     private var segmentHasRoute: Bool {
         isOutdoor && (recordedRoutePoints.last?.timestamp ?? .distantPast) > (previousRouteEnd ?? .distantPast)

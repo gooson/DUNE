@@ -147,6 +147,8 @@ final class ExerciseRecord {
         set {
             // A single environment continues to use its original incline or machine profile.
             guard let history = CardioEnvironmentHistory.validated(newValue),
+                  abs(newValue.reduce(0) { $0 + $1.duration } - duration) < 0.01,
+                  abs(newValue.reduce(0) { $0 + $1.distanceMeters } - (distance ?? 0) * 1_000) < 0.01,
                   let data = try? JSONEncoder().encode(history) else { return }
             cardioMachineLevelChangesData = data
         }
