@@ -32803,6 +32803,23 @@
         }
       }
     },
+    "Distance is estimated from steps until GPS starts recording your route." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPSの受信までは歩数から距離を推定し、受信後に経路を記録します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS가 잡힐 때까지 걸음으로 거리를 추정해요. 신호가 잡히면 경로를 기록해요."
+          }
+        }
+      }
+    },
     "Distance is estimated from your steps. No route is recorded." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -55574,6 +55591,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "위치 접근이 꺼져 있어요. 검색으로 장소를 선택해 주세요."
+          }
+        }
+      }
+    },
+    "Location access is off. Distance is estimated from steps without a route." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "位置情報が許可されていないため、経路は記録せず歩数から距離を推定します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "위치 권한이 없어 경로는 기록하지 않아요. 걸음으로 거리를 추정해요."
           }
         }
       }

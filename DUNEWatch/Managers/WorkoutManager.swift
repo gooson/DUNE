@@ -1015,9 +1015,13 @@ final class WorkoutManager: NSObject {
 
     func resume() {
         if let session {
+            // A real session may delay or reject resume. Commit a pending switch only
+            // on the delegate's .running timestamp, never on the button tap.
             session.resume()
-            endPause(at: Date())
-            enqueueMirrorSnapshot()
+            if !hasPendingEnvironment {
+                endPause(at: Date())
+                enqueueMirrorSnapshot()
+            }
             return
         }
         if isSimulatedSessionActive {

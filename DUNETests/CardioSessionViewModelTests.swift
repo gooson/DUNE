@@ -46,6 +46,16 @@ struct CardioSessionViewModelTests {
     private final class MockMotionTrackingService: MotionTrackingServiceProtocol, @unchecked Sendable {
         var latestSnapshot: MotionTrackingSnapshot
         var finalSnapshot: MotionTrackingSnapshot
+        var delayed: MotionTrackingSnapshot?
+        var frozenIntervals: [DateInterval] = []
+
+        @MainActor
+        func intervalSnapshot(from startDate: Date, to endDate: Date) async -> MotionTrackingSnapshot? {
+            frozenIntervals.append(DateInterval(start: startDate, end: endDate))
+            guard let delayed else { return nil }
+            try? await Task.sleep(for: .milliseconds(30))
+            return delayed
+        }
         var shouldThrowStart = false
         var pauseCount = 0
 
@@ -489,6 +499,72 @@ struct CardioSessionViewModelTests {
         #expect(record.locationPayload.isIndoor == true)
         #expect(location.startCount == 0)
         #expect(!vm.pendingEnvironmentSwitch)
+    }
+
+    @Test("Late treadmill movement updates only its closed leg, including incline and active calories")
+    func lateMotionAfterSwitch() async throws {
+        let motion = MockMotionTrackingService(
+            latestSnapshot: motionSnapshot(100, steps: 80), finalSnapshot: motionSnapshot(180, steps: 145)
+        )
+        motion.delayed = motionSnapshot(120, steps: 100)
+        let location = MockLocationTrackingService(finalDistanceMeters: 70)
+        let vm = CardioSessionViewModel(
+            exercise: makeExercise(), activityType: .running, isOutdoor: false, initialIncline: 10,
+            locationService: location, motionService: motion, bodyWeightKg: 80, vitalsService: MockVitalsService()
+        )
+        vm.start()
+        vm.switchEnvironment()
+        await vm.end()
+
+        let record = try #require(vm.createExerciseRecord())
+        #expect(motion.frozenIntervals.count == 1)
+        #expect(motion.frozenIntervals.first?.start == record.startDate)
+        #expect(record.environmentSegments.map(\.distanceMeters) == [120, 70])
+        #expect(vm.currentSegmentMeters == 70)
+        #expect(record.stepCount == 165)
+        #expect(record.distanceKm == 0.19)
+        let calories = try #require(record.environmentSegments.first?.incline?.estimatedActiveCalories)
+        #expect(abs(calories - 13.92) < 0.01)
+        #expect(record.estimatedCalories >= calories)
+        #expect(abs((record.elevationGainMeters ?? 0) - 11.94) < 0.01)
+    }
+
+    @Test("A final pause query ends at the pause, excluding later movement and duplicate totals")
+    func lateMotionWhilePaused() async throws {
+        let motion = MockMotionTrackingService(
+            latestSnapshot: motionSnapshot(40, steps: 33), finalSnapshot: motionSnapshot(300, steps: 250)
+        )
+        motion.delayed = motionSnapshot(65, steps: 52)
+        let vm = makeVM(motionService: motion)
+        vm.start()
+        vm.pause()
+        vm.pause()
+        await vm.end()
+        let record = try #require(vm.createExerciseRecord())
+        #expect(motion.frozenIntervals.count == 1)
+        #expect(motion.frozenIntervals.first?.end == record.pauseIntervals.first?.start)
+        #expect(record.stepCount == 52)
+        #expect(record.environmentSegments.first?.estimatedMeters == 65)
+        #expect(record.distanceKm == 0.065)
+    }
+
+    @Test("GPS intervals can recover steps without counting pedometer distance over GPS")
+    func delayedMotionOverGPS() async throws {
+        let motion = MockMotionTrackingService(
+            latestSnapshot: motionSnapshot(110, steps: 80), finalSnapshot: motionSnapshot(140, steps: 100)
+        )
+        motion.delayed = motionSnapshot(180, steps: 120)
+        let location = MockLocationTrackingService(totalDistanceMeters: 100)
+        let vm = makeVM(locationService: location, motionService: motion)
+        vm.start()
+        vm.pause()
+        vm.switchEnvironment()
+        vm.resume()
+        await vm.end()
+        let record = try #require(vm.createExerciseRecord())
+        #expect(record.environmentSegments.map(\.distanceMeters) == [100, 30])
+        #expect(record.stepCount == 140)
+        #expect(record.distanceKm == 0.13)
     }
 
     // MARK: - Initial State

@@ -87,7 +87,11 @@ struct CardioEnvironmentButton: View {
 
     private var explanation: String {
         if paused { return String(localized: "Your next segment starts when you resume.") }
-        if target && locationDenied { return String(localized: "Location access is off. No route is recorded.") }
+        if target && locationDenied {
+            return isStepActivity
+                ? String(localized: "Location access is off. Distance is estimated from steps without a route.")
+                : String(localized: "Location access is off. No route is recorded.")
+        }
         if target { return String(localized: "Your route starts when GPS is available. Earlier segments stay unchanged.") }
         return isStepActivity
             ? String(localized: "GPS recording stops. Distance is estimated from your steps.")
@@ -168,11 +172,14 @@ struct CardioCurrentEnvironmentView: View {
                 : String(localized: "No GPS route indoors.")
         }
         if permission == .denied || permission == .restricted {
-            return String(localized: "Location access is off. No route is recorded.")
+            return session.activityType.supportsTreadmillIncline
+                ? String(localized: "Location access is off. Distance is estimated from steps without a route.")
+                : String(localized: "Location access is off. No route is recorded.")
         }
         if session.state == .paused { return String(localized: "Route recording paused.") }
-        return session.hasCurrentGPSFix
-            ? String(localized: "GPS is recording your route.")
+        if session.hasCurrentGPSFix { return String(localized: "GPS is recording your route.") }
+        return session.activityType.supportsTreadmillIncline
+            ? String(localized: "Distance is estimated from steps until GPS starts recording your route.")
             : String(localized: "Waiting for GPS. Your route will start when a signal is available.")
     }
 

@@ -26,6 +26,8 @@ protocol MotionTrackingServiceProtocol: Sendable {
     @MainActor func startTracking(from startDate: Date) async throws
     /// Freeze the latest snapshot and reject updates from this interval.
     @MainActor func pauseTracking()
+    /// Raw interval totals, independent of the live sensor and its cumulative baseline.
+    @MainActor func intervalSnapshot(from startDate: Date, to endDate: Date) async -> MotionTrackingSnapshot?
     /// Stop tracking and return the latest/final snapshot.
     @MainActor func stopTracking(at endDate: Date) async -> MotionTrackingSnapshot
     /// Current motion snapshot (thread-safe, synchronous read).

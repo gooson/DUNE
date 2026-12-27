@@ -53,6 +53,30 @@ final class MotionTrackingService: MotionTrackingServiceProtocol, @unchecked Sen
     }
 
     @MainActor
+    func intervalSnapshot(from startDate: Date, to endDate: Date) async -> MotionTrackingSnapshot? {
+        guard endDate > startDate, CMPedometer.isStepCountingAvailable(),
+              CMPedometer.authorizationStatus() == .authorized else { return nil }
+        // An independent query cannot replace the next live interval's callbacks.
+        // Finishing the stream makes any callback after the deadline a no-op.
+        let reader = CMPedometer()
+        let (stream, continuation) = AsyncStream<MotionTrackingSnapshot>.makeStream()
+        let deadline = Task {
+            do { try await Task.sleep(for: .seconds(2)) } catch { return }
+            continuation.finish()
+        }
+        defer {
+            deadline.cancel()
+            withExtendedLifetime(reader) {}
+        }
+        reader.queryPedometerData(from: startDate, to: endDate) { data, error in
+            if let data, error == nil { continuation.yield(Self.makeSnapshot(from: data)) }
+            continuation.finish()
+        }
+        var iterator = stream.makeAsyncIterator()
+        return await iterator.next()
+    }
+
+    @MainActor
     func stopTracking(at endDate: Date) async -> MotionTrackingSnapshot {
         let startDate = lock.withLock { trackingStartDate }
         pauseTracking()
@@ -61,21 +85,7 @@ final class MotionTrackingService: MotionTrackingServiceProtocol, @unchecked Sen
             return latestSnapshot
         }
 
-        let finalSnapshot: MotionTrackingSnapshot? = await withCheckedContinuation { continuation in
-            pedometer.queryPedometerData(from: startDate, to: endDate) { data, error in
-                if let error {
-                    AppLogger.healthKit.warning("[Motion] Final pedometer query failed: \(error.localizedDescription)")
-                    continuation.resume(returning: nil)
-                    return
-                }
-                guard let data else {
-                    continuation.resume(returning: nil)
-                    return
-                }
-                continuation.resume(returning: Self.makeSnapshot(from: data))
-            }
-        }
-
+        let finalSnapshot = await intervalSnapshot(from: startDate, to: endDate)
         guard let finalSnapshot else {
             return latestSnapshot
         }

@@ -470,6 +470,7 @@ struct CardioEnvironmentButton: View {
                 }
                 .font(.caption2)
                 .foregroundStyle(.secondary)
+                .lineLimit(nil)
                 .fixedSize(horizontal: false, vertical: true)
 
                 TimelineView(.periodic(from: .now, by: 1)) { context in
@@ -485,6 +486,8 @@ struct CardioEnvironmentButton: View {
                     : AnyLayout(HStackLayout(spacing: DS.Spacing.xs))
                 layout {
                     Button("Cancel") { isConfirming = false }
+                        .tint(.gray)
+                        .foregroundStyle(.primary)
                         .accessibilityIdentifier("watch-cardio-environment-cancel")
                     Button {
                         isConfirming = false
