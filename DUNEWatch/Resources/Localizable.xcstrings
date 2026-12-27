@@ -2544,6 +2544,23 @@
         }
       }
     },
+    "Cancel switch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切り替え予約を取り消す"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전환 예약 취소"
+          }
+        }
+      }
+    },
     "Cardio" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5219,6 +5236,23 @@
         }
       }
     },
+    "Indoor on resume" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再開時に屋内"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "재개 시 실내"
+          }
+        }
+      }
+    },
     "Intake" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5804,6 +5838,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기구 연결 끊김"
+          }
+        }
+      }
+    },
+    "Location access is off. No route will be recorded." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "位置情報がオフのため、経路は記録されません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "위치 접근이 꺼져 있어 경로는 기록되지 않아요."
           }
         }
       }
@@ -6569,6 +6620,23 @@
         }
       }
     },
+    "No route" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "経路なし"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "경로 없음"
+          }
+        }
+      }
+    },
     "No saved workouts yet" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6773,6 +6841,23 @@
         }
       }
     },
+    "On resume" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再開時に変更"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "재개 시 전환"
+          }
+        }
+      }
+    },
     "Open DUNE" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6928,6 +7013,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "실외"
+          }
+        }
+      }
+    },
+    "Outdoor on resume" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再開時に屋外"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "재개 시 실외"
           }
         }
       }
@@ -8091,6 +8193,40 @@
         }
       }
     },
+    "Route recording starts when GPS is available." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPSを受信すると経路を記録します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS가 잡히면 경로를 기록해요."
+          }
+        }
+      }
+    },
+    "Route recording stops. Your progress is kept." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "経路の記録を停止します。これまでの記録は残ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "경로 기록을 멈춰요. 이전 기록은 유지돼요."
+          }
+        }
+      }
+    },
     "ROUTINE" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8586,6 +8722,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "모두 보기"
+          }
+        }
+      }
+    },
+    "Segment %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "区間%lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld번째 구간"
           }
         }
       }
@@ -9439,6 +9592,74 @@
         }
       }
     },
+    "Switch indoors" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屋内に変更"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "실내로 전환"
+          }
+        }
+      }
+    },
+    "Switch indoors?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屋内に切り替えますか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "실내로 바꿀까요?"
+          }
+        }
+      }
+    },
+    "Switch outdoors" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屋外に変更"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "실외로 전환"
+          }
+        }
+      }
+    },
+    "Switch outdoors?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屋外に切り替えますか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "실외로 바꿀까요?"
+          }
+        }
+      }
+    },
     "Syncing..." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9735,6 +9956,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "정적을 가르는 손"
+          }
+        }
+      }
+    },
+    "The switch takes effect when you resume." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再開時に切り替わります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "재개할 때부터 적용돼요."
           }
         }
       }
@@ -10490,6 +10728,23 @@
         }
       }
     },
+    "Waiting for GPS" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS待機中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS 대기"
+          }
+        }
+      }
+    },
     "Waiting for iPhone" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10950,6 +11205,23 @@
         }
       }
     },
+    "Workout environment" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウト環境"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 환경"
+          }
+        }
+      }
+    },
     "Workout Intensity" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11116,6 +11388,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동은 저장했어요. 계획에 반영하려면 다시 시도하세요."
+          }
+        }
+      }
+    },
+    "Workout segments" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウト区間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 구간"
           }
         }
       }

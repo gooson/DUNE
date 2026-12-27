@@ -7,14 +7,16 @@ final class MotionTrackingService: MotionTrackingServiceProtocol, @unchecked Sen
     private let lock = NSLock()
 
     private var trackingStartDate: Date?
-    private var isTracking = false
+    private var baseline = MotionTrackingSnapshot.empty
     private var _latestSnapshot: MotionTrackingSnapshot = .empty
 
     var latestSnapshot: MotionTrackingSnapshot {
         lock.withLock { _latestSnapshot }
     }
 
+    @MainActor
     func startTracking(from startDate: Date) async throws {
+        try Task.checkCancellation()
         guard CMPedometer.isStepCountingAvailable() else {
             throw MotionTrackingError.notAvailable
         }
@@ -26,8 +28,7 @@ final class MotionTrackingService: MotionTrackingServiceProtocol, @unchecked Sen
 
         lock.withLock {
             trackingStartDate = startDate
-            isTracking = true
-            _latestSnapshot = .empty
+            baseline = _latestSnapshot
         }
 
         pedometer.startUpdates(from: startDate) { [weak self] data, error in
@@ -39,54 +40,81 @@ final class MotionTrackingService: MotionTrackingServiceProtocol, @unchecked Sen
             guard let data else { return }
             let snapshot = Self.makeSnapshot(from: data)
             self.lock.withLock {
-                guard self.isTracking else { return }
-                self._latestSnapshot = Self.merge(base: self._latestSnapshot, incoming: snapshot)
+                guard self.trackingStartDate == startDate else { return }
+                self.append(snapshot)
             }
         }
     }
 
-    func stopTracking(at endDate: Date) async -> MotionTrackingSnapshot {
+    @MainActor
+    func pauseTracking() {
+        lock.withLock { trackingStartDate = nil }
         pedometer.stopUpdates()
+    }
 
-        let startDate = lock.withLock { () -> Date? in
-            isTracking = false
-            return trackingStartDate
+    @MainActor
+    func intervalSnapshot(from startDate: Date, to endDate: Date) async -> MotionTrackingSnapshot? {
+        guard endDate > startDate, CMPedometer.isStepCountingAvailable(),
+              CMPedometer.authorizationStatus() == .authorized else { return nil }
+        // An independent query cannot replace the next live interval's callbacks.
+        // Finishing the stream makes any callback after the deadline a no-op.
+        let reader = CMPedometer()
+        let (stream, continuation) = AsyncStream<MotionTrackingSnapshot>.makeStream()
+        let deadline = Task {
+            do { try await Task.sleep(for: .seconds(2)) } catch { return }
+            continuation.finish()
         }
+        defer {
+            deadline.cancel()
+            withExtendedLifetime(reader) {}
+        }
+        reader.queryPedometerData(from: startDate, to: endDate) { data, error in
+            if let data, error == nil { continuation.yield(Self.makeSnapshot(from: data)) }
+            continuation.finish()
+        }
+        var iterator = stream.makeAsyncIterator()
+        return await iterator.next()
+    }
+
+    @MainActor
+    func stopTracking(at endDate: Date) async -> MotionTrackingSnapshot {
+        let startDate = lock.withLock { trackingStartDate }
+        pauseTracking()
 
         guard let startDate, endDate >= startDate else {
             return latestSnapshot
         }
 
-        let finalSnapshot: MotionTrackingSnapshot? = await withCheckedContinuation { continuation in
-            pedometer.queryPedometerData(from: startDate, to: endDate) { data, error in
-                if let error {
-                    AppLogger.healthKit.warning("[Motion] Final pedometer query failed: \(error.localizedDescription)")
-                    continuation.resume(returning: nil)
-                    return
-                }
-                guard let data else {
-                    continuation.resume(returning: nil)
-                    return
-                }
-                continuation.resume(returning: Self.makeSnapshot(from: data))
-            }
-        }
-
+        let finalSnapshot = await intervalSnapshot(from: startDate, to: endDate)
         guard let finalSnapshot else {
             return latestSnapshot
         }
 
         return lock.withLock {
-            let merged = Self.merge(base: _latestSnapshot, incoming: finalSnapshot)
-            _latestSnapshot = merged
-            return merged
+            append(finalSnapshot)
+            return _latestSnapshot
         }
     }
 }
 
 private extension MotionTrackingService {
+    /// CMPedometer totals restart at each boundary. Only add the frozen prefix once.
+    /// Caller holds the lock.
+    func append(_ sample: MotionTrackingSnapshot) {
+        let cumulative = MotionTrackingSnapshot(
+            stepCount: min(200_000, baseline.stepCount + sample.stepCount),
+            distanceMeters: sample.distanceMeters.map { (baseline.distanceMeters ?? 0) + $0 },
+            currentPaceSecondsPerKm: sample.currentPaceSecondsPerKm,
+            averagePaceSecondsPerKm: sample.averagePaceSecondsPerKm,
+            cadenceStepsPerMinute: sample.cadenceStepsPerMinute,
+            floorsAscended: sample.floorsAscended.map { (baseline.floorsAscended ?? 0) + $0 },
+            distanceEndDate: sample.distanceEndDate
+        )
+        _latestSnapshot = Self.merge(base: _latestSnapshot, incoming: cumulative)
+    }
+
     static func makeSnapshot(from data: CMPedometerData) -> MotionTrackingSnapshot {
-        let steps = max(0, data.numberOfSteps.intValue)
+        let steps = min(200_000, max(0, data.numberOfSteps.intValue))
 
         let distanceMeters: Double? = {
             guard let value = data.distance?.doubleValue,

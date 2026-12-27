@@ -6370,6 +6370,177 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         try verifyCardioFlowReachesSummary(accessibilityText: true)
     }
 
+    private func captureEnvironment(named name: String) {
+        let image = XCTAttachment(data: app.screenshot().pngRepresentation, uniformTypeIdentifier: "public.png")
+        image.name = name
+        image.lifetime = .keepAlways
+        add(image)
+        let hierarchy = XCTAttachment(string: app.debugDescription)
+        hierarchy.name = "AX-\(name)"
+        hierarchy.lifetime = .keepAlways
+        add(hierarchy)
+    }
+
+    func testRunningEnvironmentRoundTripAndSavedHistory() {
+        startEnvironmentWorkout("running", mode: "indoor")
+        assertEnvironment("indoor")
+        switchEnvironment(confirm: false)
+        assertEnvironment("indoor")
+        switchEnvironment()
+        assertEnvironment("outdoor")
+        XCTAssertFalse(app.buttons["treadmill-incline-button"].exists)
+        captureEnvironment(named: "W24-running-outdoor")
+        switchEnvironment()
+        assertEnvironment("indoor")
+        XCTAssertTrue(app.buttons["treadmill-incline-button"].waitForExistence(timeout: 5))
+        finishEnvironmentWorkout("running", expected: "indoor,outdoor,indoor")
+    }
+
+    func testWalkingEnvironmentPendingCancelAndResume() {
+        startEnvironmentWorkout("walking", mode: "outdoor")
+        assertEnvironment("outdoor")
+        tapEnvironmentControl("cardio-session-pause-resume")
+        assertWorkoutStatus("Paused")
+        switchEnvironment()
+        assertEnvironment("Indoor on resume")
+        captureEnvironment(named: "W24-walking-pending-indoor")
+        tapEnvironmentControl("cardio-environment")
+        assertEnvironment("outdoor")
+        switchEnvironment()
+        assertEnvironment("Indoor on resume")
+        tapEnvironmentControl("cardio-session-pause-resume")
+        assertEnvironment("indoor")
+        assertWorkoutStatus("Active")
+        finishEnvironmentWorkout("walking", expected: "outdoor,indoor")
+    }
+
+    private func assertWorkoutStatus(_ expected: String) {
+        let badge = app.descendants(matching: .any)[AXID.cardioSessionScreen].firstMatch
+        let state = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", expected), object: badge)
+        XCTAssertEqual(XCTWaiter.wait(for: [state], timeout: 5), .completed)
+    }
+
+    func testImportedRunningWithoutEnvironmentHistory() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments += [
+            "--ui-cardio-atlas-fixture", "--ui-cardio-detail-fixture",
+            "-AppleLanguages", "(en)", "-AppleLocale", "en_US"
+        ]
+        launchApp(with: configuration)
+        openExerciseViewFromRecentWorkouts(maxSwipes: 24)
+        let row = AXID.exerciseRow("mock-workout-running-tempo")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(row, maxSwipes: 20))
+        app.buttons[row].firstMatch.auditTap()
+        let detail = app.scrollViews[AXID.healthkitWorkoutDetailScreen].firstMatch
+        XCTAssertTrue(detail.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["cardio-atlas-journey"].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.descendants(matching: .any)["cardio-environment-history"].exists)
+        captureEnvironment(named: "W28-imported-running")
+    }
+
+    private func startEnvironmentWorkout(_ exercise: String, mode: String) {
+        var configuration = launchConfiguration
+        configuration.additionalArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        launchApp(with: configuration)
+        openQuickStartPicker()
+        XCTAssertTrue(app.fillTextInput(AXID.pickerSearchField, with: exercise.capitalized))
+        dismissSearchKeyboardIfPresent()
+        let detail = AXID.pickerExerciseDetailButton(exercise)
+        XCTAssertTrue(app.scrollToHittablePickerElementIfNeeded(detail, maxSwipes: 8))
+        app.descendants(matching: .any)[detail].firstMatch.auditTap()
+        app.descendants(matching: .any)[AXID.exerciseDetailStart].firstMatch.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)[AXID.cardioStartScreen].firstMatch.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons[AXID.cardioStartIndoor].exists)
+        XCTAssertTrue(app.buttons[AXID.cardioStartOutdoor].exists)
+        app.buttons["cardio-start-\(mode)"].firstMatch.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)[AXID.cardioSessionScreen].firstMatch.waitForExistence(timeout: 8))
+    }
+
+    private func tapEnvironmentControl(_ id: String) {
+        var button = app.buttons[id].firstMatch
+        if id == AXID.cardioSessionConfirmEnd, !button.waitForExistence(timeout: 1) {
+            button = app.buttons["End Workout"].firstMatch
+        }
+        XCTAssertTrue(button.waitForExistence(timeout: 5), id)
+        if !button.isHittable {
+            if id == "cardio-environment" {
+                app.swipeDown()
+            } else if id == AXID.cardioSessionEnd || id == "cardio-session-pause-resume" {
+                app.swipeUp()
+            }
+        }
+        XCTAssertTrue(waitForHittable(button, timeout: 5), id)
+        button.auditTap()
+    }
+
+    private func switchEnvironment(confirm: Bool = true) {
+        tapEnvironmentControl("cardio-environment")
+        let apply = app.buttons["cardio-environment-confirm"].firstMatch
+        XCTAssertTrue(apply.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["cardio-environment-cancel"].exists)
+        if !confirm { captureEnvironment(named: "W24-environment-confirmation") }
+        tapEnvironmentControl(confirm ? "cardio-environment-confirm" : "cardio-environment-cancel")
+        XCTAssertTrue(apply.waitForNonExistence(timeout: 5))
+    }
+
+    private func handleCardioPermissions() {
+        // SpringBoard keeps the simulator language even when the app runs in English.
+        let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        for _ in 0..<2 {
+            let permission = system.alerts.firstMatch
+            guard permission.waitForExistence(timeout: 1) else { break }
+            let allow = permission.buttons.matching(NSPredicate(
+                format: "identifier == %@ OR label IN %@", "kTCCServiceMotion-allow-button",
+                ["Allow While Using App", "Allow Once", "Allow", "OK",
+                 "앱을 사용하는 동안 허용", "앱 사용 중에만 허용", "한 번 허용", "허용", "확인",
+                 "アプリの使用中は許可", "一度だけ許可", "許可"]
+            )).firstMatch
+            guard allow.waitForExistence(timeout: 2) else {
+                XCTFail("Unexpected permission dialog: \(permission.debugDescription)")
+                return
+            }
+            allow.tap()
+        }
+    }
+
+    private func assertEnvironment(_ expected: String) {
+        let button = app.buttons["cardio-environment"].firstMatch
+        handleCardioPermissions()
+        let notice = app.alerts["Notice"].firstMatch
+        if notice.waitForExistence(timeout: 1) { notice.buttons["OK"].tap() }
+        let value = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", expected), object: button)
+        XCTAssertEqual(XCTWaiter.wait(for: [value], timeout: 5), .completed, "Expected \(expected), got \(button)")
+    }
+
+    private func finishEnvironmentWorkout(_ exercise: String, expected: String) {
+        tapEnvironmentControl(AXID.cardioSessionEnd)
+        tapEnvironmentControl(AXID.cardioSessionConfirmEnd)
+        let summary = app.descendants(matching: .any)[AXID.cardioSessionSummaryScreen].firstMatch
+        XCTAssertTrue(summary.waitForExistence(timeout: 10))
+        handleCardioPermissions()
+        let summaryID = "cardio-environment-summary"
+        XCTAssertTrue(app.revealFullyVisible(summaryID, in: summary.scrollViews.firstMatch))
+        XCTAssertEqual(app.descendants(matching: .any)[summaryID].firstMatch.value as? String, expected)
+        let heading = app.descendants(matching: .any)[summaryID].firstMatch
+        if heading.frame.minY > app.frame.height * 0.58 {
+            summary.scrollViews.firstMatch.swipeUp(velocity: .slow)
+        }
+        captureEnvironment(named: "W25-\(exercise)-environment-summary")
+        tapEnvironmentControl(AXID.cardioSessionSummarySave)
+        XCTAssertTrue(summary.waitForNonExistence(timeout: 10))
+
+        openExerciseViewFromRecentWorkouts(maxSwipes: 24)
+        let row = AXID.exerciseRow(exercise)
+        XCTAssertTrue(app.scrollToElementIfNeeded(row, maxSwipes: 12))
+        app.descendants(matching: .any)[row].firstMatch.auditTap()
+        let detail = app.scrollViews["exercise-session-detail-scroll"].firstMatch
+        XCTAssertTrue(detail.waitForExistence(timeout: 8))
+        let historyID = "cardio-environment-history"
+        XCTAssertTrue(app.revealFullyVisible(historyID, in: detail))
+        XCTAssertEqual(app.descendants(matching: .any)[historyID].firstMatch.value as? String, expected)
+        captureEnvironment(named: "W27-\(exercise)-environment-history")
+    }
+
     func testIndoorRunningInclineCanChangeDuringWorkout() throws {
         func capture(_ screen: String) {
             addScreenshotAttachment(named: "treadmill-\(screen)")
@@ -6459,8 +6630,10 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         XCTAssertTrue(app.descendants(matching: .any)[AXID.exerciseDetailScreen].firstMatch.waitForExistence(timeout: 8))
         app.descendants(matching: .any)[AXID.exerciseDetailStart].firstMatch.auditTap()
         XCTAssertTrue(app.descendants(matching: .any)[AXID.cardioStartScreen].firstMatch.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons[AXID.cardioStartOutdoor].exists)
         app.buttons[AXID.cardioStartIndoor].firstMatch.auditTap()
         XCTAssertTrue(app.descendants(matching: .any)[AXID.cardioSessionScreen].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["cardio-environment"].exists)
 
         let increase = app.buttons["cardio-level-increase"].firstMatch
         XCTAssertTrue(increase.waitForExistence(timeout: 5))

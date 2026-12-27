@@ -197,6 +197,7 @@ struct WatchCardioDetails: Codable, Sendable {
     var elevationGainMeters: Double? = nil
     var stairFloorEstimate: Int? = nil
     var stairFloorCorrection: StairMachineFloorCorrection? = nil
+    var environmentSegments: [CardioEnvironmentSegment]? = nil
 }
 
 struct WatchSetData: Codable, Sendable {

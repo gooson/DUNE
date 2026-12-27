@@ -19,16 +19,28 @@ final class LocationTrackingService: NSObject, LocationTrackingServiceProtocol, 
 
     var routePoints: [WorkoutRoutePoint] { lock.withLock { _routePoints } }
 
-    func pauseTracking() {
-        lock.withLock { isPaused = true; lastLocation = nil }
+    var hasCurrentGPSFix: Bool {
+        lock.withLock {
+            guard let lastLocation, isTracking, !isPaused else { return false }
+            return abs(lastLocation.timestamp.timeIntervalSinceNow) < 30
+        }
     }
 
+    @MainActor
+    func pauseTracking() {
+        lock.withLock { isPaused = true; lastLocation = nil }
+        locationManager.stopUpdatingLocation()
+    }
+
+    @MainActor
     func resumeTracking() {
-        lock.withLock {
+        let shouldStart = lock.withLock {
             isPaused = false
             lastLocation = nil
             trackingStartedAt = Date()
+            return isTracking
         }
+        if shouldStart { locationManager.startUpdatingLocation() }
     }
     private var authContinuation: CheckedContinuation<CLAuthorizationStatus, Never>?
 
@@ -62,7 +74,10 @@ final class LocationTrackingService: NSObject, LocationTrackingServiceProtocol, 
         locationManager.activityType = .fitness
     }
 
+    @MainActor
     func startTracking() async throws {
+        try Task.checkCancellation()
+        lock.withLock { isPaused = false }
         let status = locationManager.authorizationStatus
         if status == .notDetermined {
             // Wait for the actual authorization callback with 30s timeout
@@ -88,24 +103,28 @@ final class LocationTrackingService: NSObject, LocationTrackingServiceProtocol, 
         }
 
         try Task.checkCancellation()
-        lock.withLock {
+        let shouldStart = lock.withLock {
             _routePoints = []
-            isPaused = false
+            // Permission may resolve after the workout paused or moved indoors.
             trackingStartedAt = Date()
             _totalDistanceMeters = 0
             _totalElevationGainMeters = 0
             lastLocation = nil
             isTracking = true
+            return !isPaused
         }
-        locationManager.startUpdatingLocation()
+        if shouldStart { locationManager.startUpdatingLocation() }
         logger.info("[Location] GPS tracking started")
     }
 
+    @MainActor
     func stopTracking() async -> Double {
+        takeAuthContinuation()?.resume(returning: .denied)
         locationManager.stopUpdatingLocation()
         let distance: Double = lock.withLock {
             isTracking = false
             isPaused = false
+            lastLocation = nil
             return _totalDistanceMeters
         }
         logger.info("[Location] GPS tracking stopped. Total: \(String(format: "%.0f", distance))m")
@@ -165,6 +184,7 @@ extension LocationTrackingService: CLLocationManagerDelegate {
     }
 
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+        lock.withLock { lastLocation = nil }
         logger.warning("[Location] CLLocationManager error: \(error)")
     }
 

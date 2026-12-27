@@ -1,0 +1,65 @@
+Optional(Attributes: Application, <address>, label: 'Dune'
+Element subtree:
+ →Application, <address>, label: 'Dune'
+    Window, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+      Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+        Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+          Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+            Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+              NavigationBar, <address>, {{0.0, 0.0}, {208.0, 44.5}}, identifier: 'DUNE'
+                StaticText, <address>, {{56.8, 35.5}, {44.5, 20.5}}
+              Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+                Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+                  Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+                    Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+                      Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}, identifier: 'watch-session-summary-screen'
+                        ScrollView, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+                          Other, <address>, {{0.0, -74.5}, {206.0, 474.0}}
+                            Image, <address>, {{7.5, -63.5}, {19.0, 19.0}}, identifier: 'checkmark.circle.fill', label: 'Selected', Selected
+                            StaticText, <address>, {{34.0, -74.5}, {148.0, 20.5}}, label: 'Workout Complete'
+                            StaticText, <address>, {{34.0, -52.0}, {42.0, 18.0}}, identifier: 'watch-session-summary-save-status', label: 'Saved'
+                            StaticText, <address>, {{6.0, -22.0}, {96.0, 50.5}}, identifier: 'watch-session-summary-duration-value', label: '0min'
+                            StaticText, <address>, {{6.0, 30.5}, {62.0, 18.0}}, identifier: 'watch-session-summary-duration-label', label: 'Duration'
+                            StaticText, <address>, {{6.0, 60.5}, {144.5, 20.5}}, identifier: 'watch-cardio-environment-summary', label: 'Workout segments', value: 2
+                            StaticText, <address>, {{6.0, 85.0}, {196.0, 39.5}}, identifier: 'watch-cardio-environment-segment-0', label: 'Outdoor, 0:05, 0.00 km'
+                              StaticText, <address>, {{6.0, 85.0}, {62.5, 19.5}}, label: 'Outdoor'
+                              StaticText, <address>, {{168.0, 85.0}, {34.0, 19.5}}, label: '0:05'
+                              StaticText, <address>, {{6.0, 106.5}, {56.5, 18.0}}, label: '0.00 km'
+                            StaticText, <address>, {{6.0, 128.5}, {196.0, 39.5}}, identifier: 'watch-cardio-environment-segment-1', label: 'Indoor, 0:09, 0.00 km'
+                              StaticText, <address>, {{6.0, 128.5}, {49.5, 19.5}}, label: 'Indoor'
+                              StaticText, <address>, {{168.0, 128.5}, {34.0, 19.5}}, label: '0:09'
+                              StaticText, <address>, {{6.0, 150.0}, {56.5, 18.0}}, label: '0.00 km'
+                            Other, <address>, {{6.0, 176.0}, {196.0, 166.0}}, identifier: 'watch-session-summary-stats'
+                              StaticText, <address>, {{46.0, 179.0}, {15.5, 24.0}}, label: '--'
+                              StaticText, <address>, {{136.0, 179.0}, {36.5, 24.0}}, label: '--:--'
+                              StaticText, <address>, {{22.5, 205.0}, {62.5, 18.0}}, label: 'Distance'
+                              StaticText, <address>, {{122.5, 205.0}, {63.5, 18.0}}, label: 'Avg Pace'
+                              StaticText, <address>, {{46.0, 237.0}, {15.5, 24.0}}, label: '--'
+                              StaticText, <address>, {{146.5, 237.0}, {15.5, 24.0}}, label: '--'
+                              StaticText, <address>, {{33.5, 263.0}, {40.5, 18.0}}, label: 'Steps'
+                              StaticText, <address>, {{125.2, 263.0}, {58.0, 18.0}}, label: 'Calories'
+                              StaticText, <address>, {{46.0, 295.0}, {15.5, 24.0}}, label: '--'
+                              StaticText, <address>, {{29.0, 321.0}, {49.5, 18.0}}, label: 'Avg HR'
+                            Button, <address>, {{6.0, 350.0}, {196.0, 49.5}}, identifier: 'watch-summary-effort-button', label: 'Workout Intensity, 5/10 · Moderate, 5'
+                              StaticText, <address>, {{14.0, 358.5}, {136.0, 19.5}}, label: 'Workout Intensity'
+                              StaticText, <address>, {{162.0, 358.0}, {17.0, 33.5}}, label: '5'
+                              Image, <address>, {{185.5, 368.5}, {7.5, 12.5}}, identifier: 'chevron.right', label: 'Forward'
+                              StaticText, <address>, {{14.0, 380.0}, {68.5, 11.0}}, label: '5/10 · Moderate'
+                          Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+                            Other, <address>, {{0.0, 0.0}, {208.0, 65.5}}
+                          Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+                            Other, <address>, {{0.0, 0.0}, {208.0, 65.5}}
+                        Button, <address>, {{15.0, 159.5}, {178.0, 52.5}}, identifier: 'watch-session-summary-done', label: 'Done'
+    Window (Main), <address>, {{200.0, 45.0}, {6.0, 46.0}}
+    Window, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+      StatusBar, <address>, {{0.0, 0.0}, {208.0, 38.0}}
+        Other, <address>, {{0.0, 0.0}, {208.0, 38.0}}
+        Other, <address>, {{0.0, 0.0}, {208.0, 38.0}}
+Path to element:
+ →Application, <address>, label: 'Dune'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve.watchkitapp'
+  Output: {
+    Application, <address>, label: 'Dune'
+  }
+)

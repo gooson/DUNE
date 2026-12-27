@@ -231,3 +231,62 @@ struct CardioWorkoutModeTests {
         #expect(!type.iconName.isEmpty)
     }
 }
+
+@Suite("Indoor and outdoor timing")
+struct CardioEnvironmentTests {
+    @Test("Pausing, resuming and switching preserve completed legs and the overall total")
+    func repeatedSwitch() throws {
+        var timeline = CardioEnvironmentTimeline(isOutdoor: true)
+        timeline.togglePending()
+        #expect(timeline.pending && timeline.isOutdoor)
+        timeline.togglePending()
+        #expect(!timeline.pending && timeline.completed.isEmpty)
+        timeline.togglePending()
+        timeline.switchNow(elapsed: 720, distanceMeters: 1_920, hasRoute: true)
+        #expect(!timeline.pending && !timeline.isOutdoor)
+        let first = try #require(timeline.completed.first)
+        #expect(timeline.segments(elapsed: 720, distanceMeters: 1_920) == [first])
+        let incline = TreadmillIncline(changes: [.init(elapsedSeconds: 0, percent: 8)], estimatedActiveCalories: 60)
+        timeline.switchNow(elapsed: 1_200, distanceMeters: 3_120, incline: incline)
+        let data = try JSONEncoder().encode(timeline)
+        let recovered = try JSONDecoder().decode(CardioEnvironmentTimeline.self, from: data)
+        let legs = recovered.segments(elapsed: 1_500, distanceMeters: 3_920, hasRoute: true, estimatedMeters: 30)
+        #expect(legs.first == first)
+        #expect(legs.map(\.duration) == [720, 480, 300])
+        #expect(legs.map(\.distanceMeters) == [1_920, 1_200, 800])
+        #expect(legs.map(\.hasRoute) == [true, false, true])
+        #expect(legs.map(\.incline) == [nil, incline, nil])
+        #expect(legs.last?.estimatedMeters == 30)
+        let record = ExerciseRecord(exerciseType: "running", duration: 1_500, distance: 3.92)
+        record.environmentSegments = legs
+        #expect(record.environmentSegments == legs)
+        let wrongDistance = ExerciseRecord(exerciseType: "running", duration: 1_500, distance: 12)
+        wrongDistance.environmentSegments = legs
+        #expect(wrongDistance.environmentSegments.isEmpty)
+        let wrongTime = ExerciseRecord(exerciseType: "running", duration: 2_000, distance: 3.92)
+        wrongTime.environmentSegments = legs
+        #expect(wrongTime.environmentSegments.isEmpty)
+        #expect(record.treadmillIncline == nil)
+        #expect(record.cardioMachineLevelChanges.isEmpty)
+    }
+
+    @Test("Invalid boundaries and single-mode data cannot overwrite the legacy incline payload")
+    func legacyIncline() throws {
+        let incline = try #require(TreadmillIncline(
+            changes: [.init(elapsedSeconds: 0, percent: 6)], estimatedActiveCalories: 40
+        ))
+        let record = ExerciseRecord(exerciseType: "walking", treadmillIncline: incline)
+        var timeline = CardioEnvironmentTimeline(isOutdoor: false)
+        timeline.switchNow(elapsed: .nan, distanceMeters: 10)
+        #expect(!timeline.isOutdoor)
+        timeline.switchNow(elapsed: 60, distanceMeters: 90, incline: incline)
+        record.environmentSegments = timeline.segments(elapsed: 60, distanceMeters: 90)
+        #expect(record.environmentSegments.isEmpty)
+        #expect(record.treadmillIncline == incline)
+        let invalid = CardioEnvironmentSegment(
+            isOutdoor: true, duration: 20, distanceMeters: -1, hasRoute: true, incline: nil, estimatedMeters: 0
+        )
+        record.environmentSegments = timeline.completed + [invalid]
+        #expect(record.treadmillIncline == incline)
+    }
+}

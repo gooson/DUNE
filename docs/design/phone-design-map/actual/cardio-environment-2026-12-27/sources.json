@@ -1,0 +1,392 @@
+[
+  {
+    "device": "iPhone 17 · iOS 27.3",
+    "id": "W27-running-environment-history",
+    "revision": "c66652f3a",
+    "test": "ActivityExerciseRegressionTests/testRunningEnvironmentRoundTripAndSavedHistory",
+    "png": "iphone/W27-running-environment-history.png",
+    "ax": "iphone/W27-running-environment-history.txt",
+    "size": [
+      1206,
+      2622
+    ],
+    "sha256": "05533d5e088a5f2070d55f8cfbb7384114e2d581c1d9830e338861640cde5796"
+  },
+  {
+    "device": "iPhone 17 · iOS 27.3",
+    "id": "W25-running-environment-summary",
+    "revision": "c66652f3a",
+    "test": "ActivityExerciseRegressionTests/testRunningEnvironmentRoundTripAndSavedHistory",
+    "png": "iphone/W25-running-environment-summary.png",
+    "ax": "iphone/W25-running-environment-summary.txt",
+    "size": [
+      1206,
+      2622
+    ],
+    "sha256": "f186dd6568453e3633012f171075c7f42a1aa3f0df8b0e089979d84b8cc95156"
+  },
+  {
+    "device": "iPhone 17 · iOS 27.3",
+    "id": "W24-running-outdoor",
+    "revision": "c66652f3a",
+    "test": "ActivityExerciseRegressionTests/testRunningEnvironmentRoundTripAndSavedHistory",
+    "png": "iphone/W24-running-outdoor.png",
+    "ax": "iphone/W24-running-outdoor.txt",
+    "size": [
+      1206,
+      2622
+    ],
+    "sha256": "d11fe487324f132b5c7a1b5acbc8e04dced3534db6a44486b43d3466d2889e19"
+  },
+  {
+    "device": "iPhone 17 · iOS 27.3",
+    "id": "W24-environment-confirmation",
+    "revision": "c66652f3a",
+    "test": "ActivityExerciseRegressionTests/testRunningEnvironmentRoundTripAndSavedHistory",
+    "png": "iphone/W24-environment-confirmation.png",
+    "ax": "iphone/W24-environment-confirmation.txt",
+    "size": [
+      1206,
+      2622
+    ],
+    "sha256": "ced895953271c6acf61b675105351d1a0156bcfb8271b1824d2477065ce3d83e"
+  },
+  {
+    "device": "iPhone 17 · iOS 27.3",
+    "id": "W28-imported-running",
+    "revision": "10f02e42c",
+    "test": "ActivityExerciseRegressionTests/testImportedRunningWithoutEnvironmentHistory",
+    "png": "iphone/W28-imported-running.png",
+    "ax": "iphone/W28-imported-running.txt",
+    "size": [
+      1206,
+      2622
+    ],
+    "sha256": "921292d03fc3f443bfa8ac2393ae176cef9c3888a302933a2ac1d9f6328c5b97"
+  },
+  {
+    "device": "iPhone 17 · iOS 27.3",
+    "id": "W27-walking-environment-history",
+    "revision": "10f02e42c",
+    "test": "ActivityExerciseRegressionTests/testWalkingEnvironmentPendingCancelAndResume",
+    "png": "iphone/W27-walking-environment-history.png",
+    "ax": "iphone/W27-walking-environment-history.txt",
+    "size": [
+      1206,
+      2622
+    ],
+    "sha256": "793a95b045f1d4b2038c57501134d90c7970253b4eb3a7fda3f918b2a1ab3059"
+  },
+  {
+    "device": "iPhone 17 · iOS 27.3",
+    "id": "W25-walking-environment-summary",
+    "revision": "10f02e42c",
+    "test": "ActivityExerciseRegressionTests/testWalkingEnvironmentPendingCancelAndResume",
+    "png": "iphone/W25-walking-environment-summary.png",
+    "ax": "iphone/W25-walking-environment-summary.txt",
+    "size": [
+      1206,
+      2622
+    ],
+    "sha256": "8838f942f95c4bb86dfce83126c743fd134ff74089e50de73eb10154c2e88473"
+  },
+  {
+    "device": "iPhone 17 · iOS 27.3",
+    "id": "W24-walking-pending-indoor",
+    "revision": "10f02e42c",
+    "test": "ActivityExerciseRegressionTests/testWalkingEnvironmentPendingCancelAndResume",
+    "png": "iphone/W24-walking-pending-indoor.png",
+    "ax": "iphone/W24-walking-pending-indoor.txt",
+    "size": [
+      1206,
+      2622
+    ],
+    "sha256": "7ea39a88e2d52d3bcad9b8090ad119286beed3c65cb4c5a067be0202960c188d"
+  },
+  {
+    "device": "Apple Watch Series 12 · 46mm · watchOS 27.3",
+    "id": "F02-environment-2-segments-walking",
+    "revision": "c276aa252",
+    "test": "WatchWorkoutFlowSmokeTests/testWalkingEnvironmentPendingCancelAndResume",
+    "png": "watch46/F02-environment-2-segments-walking.png",
+    "ax": "watch46/F02-environment-2-segments-walking.txt",
+    "size": [
+      416,
+      496
+    ],
+    "sha256": "2732b6a205f8c6d9aaaf9688dbd465feaffc08d3409564197bff3b0e5eb0e657"
+  },
+  {
+    "device": "Apple Watch Series 12 · 46mm · watchOS 27.3",
+    "id": "C01-walking-pending-indoor",
+    "revision": "c276aa252",
+    "test": "WatchWorkoutFlowSmokeTests/testWalkingEnvironmentPendingCancelAndResume",
+    "png": "watch46/C01-walking-pending-indoor.png",
+    "ax": "watch46/C01-walking-pending-indoor.txt",
+    "size": [
+      416,
+      496
+    ],
+    "sha256": "c83b494218e1f868fd1e02ad6ccf8f62997e9cde48b6ef453cb6fa509b241469"
+  },
+  {
+    "device": "Apple Watch Series 12 · 42mm · watchOS 27.3",
+    "id": "F02-environment-2-segments",
+    "revision": "c66652f3a",
+    "test": "WatchWorkoutFlowSmokeTests/testRunningDistancePagePendingSwitchOnResume",
+    "png": "watch42/F02-environment-2-segments.png",
+    "ax": "watch42/F02-environment-2-segments.txt",
+    "size": [
+      374,
+      446
+    ],
+    "sha256": "a506676c3334d5112111f867fd57e924c8e64432552c3e9e4a28cf09ee52259b"
+  },
+  {
+    "device": "Apple Watch Series 12 · 42mm · watchOS 27.3",
+    "id": "C15-running-pending-outdoor",
+    "revision": "c66652f3a",
+    "test": "WatchWorkoutFlowSmokeTests/testRunningDistancePagePendingSwitchOnResume",
+    "png": "watch42/C15-running-pending-outdoor.png",
+    "ax": "watch42/C15-running-pending-outdoor.txt",
+    "size": [
+      374,
+      446
+    ],
+    "sha256": "75400299626942e54757acf6389a4a32b1626e2672fbcdc989aa399a91595d95"
+  },
+  {
+    "device": "Apple Watch Series 12 · 42mm · watchOS 27.3",
+    "id": "F02-environment-3-segments",
+    "revision": "c66652f3a",
+    "test": "WatchWorkoutFlowSmokeTests/testRunningEnvironmentRoundTripAndSummary",
+    "png": "watch42/F02-environment-3-segments.png",
+    "ax": "watch42/F02-environment-3-segments.txt",
+    "size": [
+      374,
+      446
+    ],
+    "sha256": "6a86e09dd7808a8d50fe386486bbe010ea958995609c3bfe09ec6fee4c1ed0b1"
+  },
+  {
+    "device": "Apple Watch Series 12 · 42mm · watchOS 27.3",
+    "id": "C14-running-indoor",
+    "revision": "c66652f3a",
+    "test": "WatchWorkoutFlowSmokeTests/testRunningEnvironmentRoundTripAndSummary",
+    "png": "watch42/C14-running-indoor.png",
+    "ax": "watch42/C14-running-indoor.txt",
+    "size": [
+      374,
+      446
+    ],
+    "sha256": "0195cd30c75c41511e33a29e868c47bf1429115c45a203a49385330dc4d9d3c2"
+  },
+  {
+    "device": "Apple Watch Series 12 · 42mm · watchOS 27.3",
+    "id": "C01-running-indoor",
+    "revision": "c66652f3a",
+    "test": "WatchWorkoutFlowSmokeTests/testRunningEnvironmentRoundTripAndSummary",
+    "png": "watch42/C01-running-indoor.png",
+    "ax": "watch42/C01-running-indoor.txt",
+    "size": [
+      374,
+      446
+    ],
+    "sha256": "af1bf40e58e9fd229d4da8f4985dde8cd15a41413f3f08def0766584f8dce0ed"
+  },
+  {
+    "device": "Apple Watch Series 12 · 42mm · watchOS 27.3",
+    "id": "C01-running-outdoor",
+    "revision": "c66652f3a",
+    "test": "WatchWorkoutFlowSmokeTests/testRunningEnvironmentRoundTripAndSummary",
+    "png": "watch42/C01-running-outdoor.png",
+    "ax": "watch42/C01-running-outdoor.txt",
+    "size": [
+      374,
+      446
+    ],
+    "sha256": "54606c95a3297a6ab16c51b0cf667a9af8157e346ce27330cf58c6f9b09ecad6"
+  },
+  {
+    "device": "Apple Watch Series 12 · 42mm · watchOS 27.3",
+    "id": "C14-running-outdoor",
+    "revision": "c66652f3a",
+    "test": "WatchWorkoutFlowSmokeTests/testRunningEnvironmentRoundTripAndSummary",
+    "png": "watch42/C14-running-outdoor.png",
+    "ax": "watch42/C14-running-outdoor.txt",
+    "size": [
+      374,
+      446
+    ],
+    "sha256": "ff8da519ae7d6fe70bbe7787bfab1f9ac92619875447fd4529d8efce8eb4fc8e"
+  },
+  {
+    "device": "Apple Watch Series 12 · 42mm · watchOS 27.3",
+    "id": "cardio-environment-confirmation",
+    "revision": "c66652f3a",
+    "test": "WatchWorkoutFlowSmokeTests/testRunningEnvironmentRoundTripAndSummary",
+    "png": "watch42/cardio-environment-confirmation.png",
+    "ax": "watch42/cardio-environment-confirmation.txt",
+    "size": [
+      374,
+      446
+    ],
+    "sha256": "35a927e1d941039a9fd18cfb8e828116cabb4dce547a7dac9dd312f95f7acc9f"
+  },
+  {
+    "device": "iPad Pro 13형 (M5) · iPadOS 27.3",
+    "id": "W27-running-environment-history",
+    "revision": "c66652f3a",
+    "test": "ActivityExerciseRegressionTests/testRunningEnvironmentRoundTripAndSavedHistory",
+    "png": "ipad/W27-running-environment-history.png",
+    "ax": "ipad/W27-running-environment-history.txt",
+    "size": [
+      2064,
+      2752
+    ],
+    "sha256": "9c0e6c54ac11708268b12f64ab9f7f1f0d28ce3ec038024b4ba6ec95034935c0"
+  },
+  {
+    "device": "iPad Pro 13형 (M5) · iPadOS 27.3",
+    "id": "W25-running-environment-summary",
+    "revision": "c66652f3a",
+    "test": "ActivityExerciseRegressionTests/testRunningEnvironmentRoundTripAndSavedHistory",
+    "png": "ipad/W25-running-environment-summary.png",
+    "ax": "ipad/W25-running-environment-summary.txt",
+    "size": [
+      2064,
+      2752
+    ],
+    "sha256": "c9d243cf72c7f9e4335f030d964b3ddf9a89c636b8a0f8c77559ee7c005bb4de"
+  },
+  {
+    "device": "iPad Pro 13형 (M5) · iPadOS 27.3",
+    "id": "W24-running-outdoor",
+    "revision": "c66652f3a",
+    "test": "ActivityExerciseRegressionTests/testRunningEnvironmentRoundTripAndSavedHistory",
+    "png": "ipad/W24-running-outdoor.png",
+    "ax": "ipad/W24-running-outdoor.txt",
+    "size": [
+      2064,
+      2752
+    ],
+    "sha256": "fe8ea05112f2615edb576c5b691ebc90cd7e0c7fcc57abca984476e7cf93d9e3"
+  },
+  {
+    "device": "iPad Pro 13형 (M5) · iPadOS 27.3",
+    "id": "W24-environment-confirmation",
+    "revision": "c66652f3a",
+    "test": "ActivityExerciseRegressionTests/testRunningEnvironmentRoundTripAndSavedHistory",
+    "png": "ipad/W24-environment-confirmation.png",
+    "ax": "ipad/W24-environment-confirmation.txt",
+    "size": [
+      2064,
+      2752
+    ],
+    "sha256": "8166d0268d4d3619e87daa2a9fd744d70d395c6a25c6e1b15df490942fa304e8"
+  },
+  {
+    "device": "iPhone Duo · 외부 LCD · iOS 27.3",
+    "id": "W27-running-environment-history",
+    "revision": "c66652f3a",
+    "test": "ActivityExerciseRegressionTests/testRunningEnvironmentRoundTripAndSavedHistory",
+    "png": "duo-closed/W27-running-environment-history.png",
+    "ax": "duo-closed/W27-running-environment-history.txt",
+    "size": [
+      1398,
+      2034
+    ],
+    "sha256": "4a1c271649584ac882677e10a03078973edf233aafe66d345459d3ab1adcc1a7"
+  },
+  {
+    "device": "iPhone Duo · 외부 LCD · iOS 27.3",
+    "id": "W25-running-environment-summary",
+    "revision": "c66652f3a",
+    "test": "ActivityExerciseRegressionTests/testRunningEnvironmentRoundTripAndSavedHistory",
+    "png": "duo-closed/W25-running-environment-summary.png",
+    "ax": "duo-closed/W25-running-environment-summary.txt",
+    "size": [
+      1398,
+      2034
+    ],
+    "sha256": "cb72e2387db164bfb332c87d997f5fa8e3912b5e69c230c84b893558d0a805a7"
+  },
+  {
+    "device": "iPhone Duo · 외부 LCD · iOS 27.3",
+    "id": "W24-running-outdoor",
+    "revision": "c66652f3a",
+    "test": "ActivityExerciseRegressionTests/testRunningEnvironmentRoundTripAndSavedHistory",
+    "png": "duo-closed/W24-running-outdoor.png",
+    "ax": "duo-closed/W24-running-outdoor.txt",
+    "size": [
+      1398,
+      2034
+    ],
+    "sha256": "376fc17ab81b784faec7457563232973bd7205b135b0f5bae437710699c85cfe"
+  },
+  {
+    "device": "iPhone Duo · 외부 LCD · iOS 27.3",
+    "id": "W24-environment-confirmation",
+    "revision": "c66652f3a",
+    "test": "ActivityExerciseRegressionTests/testRunningEnvironmentRoundTripAndSavedHistory",
+    "png": "duo-closed/W24-environment-confirmation.png",
+    "ax": "duo-closed/W24-environment-confirmation.txt",
+    "size": [
+      1398,
+      2034
+    ],
+    "sha256": "ab399de341cdfe65ff9c66db543285b7f8c53f545193ea8c08dbd5b314840ba1"
+  },
+  {
+    "device": "iPhone Duo · 내부 LCD-1 · iOS 27.3",
+    "id": "W27-running-environment-history",
+    "revision": "c66652f3a",
+    "test": "ActivityExerciseRegressionTests/testRunningEnvironmentRoundTripAndSavedHistory",
+    "png": "duo-open/W27-running-environment-history.png",
+    "ax": "duo-open/W27-running-environment-history.txt",
+    "size": [
+      2006,
+      2852
+    ],
+    "sha256": "3782825cd3ed3d1b8b42ac48ace29f3fbf4e117dc0068e8181349219c13d5856"
+  },
+  {
+    "device": "iPhone Duo · 내부 LCD-1 · iOS 27.3",
+    "id": "W25-running-environment-summary",
+    "revision": "c66652f3a",
+    "test": "ActivityExerciseRegressionTests/testRunningEnvironmentRoundTripAndSavedHistory",
+    "png": "duo-open/W25-running-environment-summary.png",
+    "ax": "duo-open/W25-running-environment-summary.txt",
+    "size": [
+      2006,
+      2852
+    ],
+    "sha256": "fd47d77bad481826513bac307ca79b0ebb631ff51b5a7715d2d3862325891359"
+  },
+  {
+    "device": "iPhone Duo · 내부 LCD-1 · iOS 27.3",
+    "id": "W24-running-outdoor",
+    "revision": "c66652f3a",
+    "test": "ActivityExerciseRegressionTests/testRunningEnvironmentRoundTripAndSavedHistory",
+    "png": "duo-open/W24-running-outdoor.png",
+    "ax": "duo-open/W24-running-outdoor.txt",
+    "size": [
+      2006,
+      2852
+    ],
+    "sha256": "316036dc8052b980d85ea91d51111f88b8da5519030ef80d1b83afafa9f26492"
+  },
+  {
+    "device": "iPhone Duo · 내부 LCD-1 · iOS 27.3",
+    "id": "W24-environment-confirmation",
+    "revision": "c66652f3a",
+    "test": "ActivityExerciseRegressionTests/testRunningEnvironmentRoundTripAndSavedHistory",
+    "png": "duo-open/W24-environment-confirmation.png",
+    "ax": "duo-open/W24-environment-confirmation.txt",
+    "size": [
+      2006,
+      2852
+    ],
+    "sha256": "78cb90a418c7d0e86fc83fbd01abce17414257c22ebcc08460830d532cbab52c"
+  }
+]

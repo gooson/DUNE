@@ -1,3 +1,4 @@
+import CoreLocation
 import SwiftUI
 import WatchKit
 
@@ -12,9 +13,9 @@ struct CardioMainMetricsPage: View {
     var body: some View {
         TimelineView(.periodic(from: .now, by: isLuminanceReduced ? 10 : 1)) { context in
             ScrollView(.vertical) {
-                VStack(spacing: DS.Spacing.xs) {
+                VStack(spacing: workoutManager.canSwitchEnvironment ? DS.Spacing.xxs : DS.Spacing.xs) {
                     // Activity type header
-                    activityHeader
+                    activityHeader(at: context.date)
 
                     // Elapsed time (large)
                     elapsedTimeDisplay(now: context.date)
@@ -55,11 +56,13 @@ struct CardioMainMetricsPage: View {
 
     // MARK: - Activity Header
 
-    private var activityHeader: some View {
+    private func activityHeader(at date: Date) -> some View {
         let estimatedCalories = workoutManager.treadmillActiveCalories
         let calories = estimatedCalories ?? workoutManager.activeCalories
         return HStack(spacing: DS.Spacing.xxs) {
-            if case .cardio(let type, _) = workoutManager.workoutMode {
+            if workoutManager.canSwitchEnvironment {
+                CardioEnvironmentButton(date: date)
+            } else if case .cardio(let type, _) = workoutManager.workoutMode {
                 WorkoutSymbolView(symbol: type.workoutSymbol, size: 12)
                     .foregroundStyle(DS.Color.activity)
 
@@ -69,7 +72,7 @@ struct CardioMainMetricsPage: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
-            Spacer()
+            Spacer(minLength: DS.Spacing.xxs)
 
             HStack(spacing: DS.Spacing.xxs) {
                 Image(systemName: "flame.fill")
@@ -80,6 +83,8 @@ struct CardioMainMetricsPage: View {
             }
             .font(DS.Typography.metricLabel)
             .foregroundStyle(.secondary)
+            .lineLimit(1)
+            .minimumScaleFactor(0.75)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(estimatedCalories == nil ? Text("Calories") : Text("Estimated Active Calories"))
             .accessibilityValue(Text(verbatim: calories > 0
@@ -355,5 +360,157 @@ struct CardioMainMetricsPage: View {
         workoutManager.displayedZoneIndex.map {
             HRZoneBar.color(for: $0, count: workoutManager.displayedZoneCount)
         } ?? .secondary
+    }
+}
+
+/// Shared across the time-first and distance-first pages without changing horizontal paging.
+struct CardioEnvironmentButton: View {
+    @Environment(WorkoutManager.self) private var manager
+    @Environment(\.dynamicTypeSize) private var dynamicType
+    private struct SwitchRequest: Identifiable {
+        let id = UUID()
+        let locationDenied: Bool
+    }
+    @State private var request: SwitchRequest?
+    let date: Date
+    var compact = false
+
+    private var outdoor: Bool {
+        if case .cardio(_, true) = manager.workoutMode { return true }
+        return false
+    }
+
+    private var label: String {
+        if manager.hasPendingEnvironment {
+            return outdoor ? String(localized: "Indoor on resume") : String(localized: "Outdoor on resume")
+        }
+        return outdoor ? String(localized: "Outdoor") : String(localized: "Indoor")
+    }
+
+    private var tint: Color {
+        if manager.hasPendingEnvironment { return DS.Color.caution }
+        return outdoor ? DS.Color.positive : DS.Color.warmGlow
+    }
+
+    var body: some View {
+        let layout = dynamicType.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+            : AnyLayout(ZStackLayout(alignment: .topLeading))
+        layout {
+            Button {
+                if manager.hasPendingEnvironment {
+                    manager.cancelPendingEnvironmentSwitch()
+                } else {
+                    let status = CLLocationManager().authorizationStatus
+                    request = SwitchRequest(locationDenied: status == .denied || status == .restricted)
+                }
+            } label: {
+                HStack(spacing: DS.Spacing.xxs) {
+                    if !manager.hasPendingEnvironment, case .cardio(let type, _) = manager.workoutMode {
+                        WorkoutSymbolView(symbol: type.workoutSymbol, size: 11)
+                    }
+                    Text(manager.hasPendingEnvironment ? String(localized: "Cancel switch") : label)
+                    Image(systemName: manager.hasPendingEnvironment ? "xmark" : "arrow.left.arrow.right")
+                }
+                .font(compact ? .system(size: 11, weight: .semibold) : .caption2.weight(.semibold))
+                .lineLimit(dynamicType.isAccessibilitySize ? 2 : 1)
+                .minimumScaleFactor(0.7)
+                .foregroundStyle(tint)
+                .padding(.horizontal, DS.Spacing.xs)
+                .frame(minWidth: 44, minHeight: compact ? 22 : 27)
+                .background(tint.opacity(DS.Opacity.medium), in: Capsule())
+                .frame(minHeight: 44, alignment: .top)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(manager.hasPendingEnvironment ? Text("Cancel switch") : Text("Workout environment"))
+            .accessibilityValue(Text(label))
+            .accessibilityIdentifier("watch-cardio-environment")
+            .sheet(item: $request) { item in
+                confirmation(locationDenied: item.locationDenied)
+            }
+
+            status
+                .padding(.top, dynamicType.isAccessibilitySize ? 0 : compact ? 22 : 27)
+                .allowsHitTesting(false)
+        }
+        .font(compact ? .system(size: 10, weight: .medium) : .caption2)
+        .lineLimit(dynamicType.isAccessibilitySize ? nil : 1)
+        .minimumScaleFactor(0.75)
+    }
+
+    @ViewBuilder private var status: some View {
+        if manager.isPaused {
+            Text(manager.hasPendingEnvironment ? label : String(localized: "Paused"))
+                .foregroundStyle(DS.Color.caution)
+                .accessibilityIdentifier(compact ? "watch-running-paused-indicator" : "watch-cardio-paused-indicator")
+        } else if outdoor, manager.routeStatus != .recording {
+            Text(manager.routeStatus == .unavailable ? String(localized: "No route") : String(localized: "Waiting for GPS"))
+                .foregroundStyle(.secondary)
+        } else if let elapsed = manager.currentLegDuration(at: date) {
+            Text(Duration.seconds(elapsed).formatted(.time(pattern: .minuteSecond)))
+                .foregroundStyle(.secondary)
+                .monospacedDigit()
+        }
+    }
+
+    private func confirmation(locationDenied: Bool) -> some View {
+        ScrollView {
+            VStack(spacing: DS.Spacing.sm) {
+                Text(outdoor ? String(localized: "Switch indoors?") : String(localized: "Switch outdoors?"))
+                    .font(.headline)
+                Group {
+                    if manager.isPaused {
+                        Text("The switch takes effect when you resume.")
+                    } else if outdoor {
+                        Text("Route recording stops. Your progress is kept.")
+                    } else if locationDenied {
+                        Text("Location access is off. No route will be recorded.")
+                    } else {
+                        Text("Route recording starts when GPS is available.")
+                    }
+                }
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .lineLimit(nil)
+                .fixedSize(horizontal: false, vertical: true)
+
+                TimelineView(.periodic(from: .now, by: 1)) { context in
+                    let elapsed = Duration.seconds(manager.activeElapsedTime(at: context.date))
+                    let distance = manager.distanceKm.formatted(.number.precision(.fractionLength(2)))
+                    Text(verbatim: "\(elapsed.formatted(.time(pattern: .minuteSecond))) · \(distance) km")
+                        .font(.caption.weight(.semibold))
+                        .monospacedDigit()
+                }
+
+                let layout = dynamicType.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(spacing: DS.Spacing.xs))
+                    : AnyLayout(HStackLayout(spacing: DS.Spacing.xs))
+                layout {
+                    Button("Cancel") { request = nil }
+                        .tint(.gray)
+                        .foregroundStyle(.primary)
+                        .accessibilityIdentifier("watch-cardio-environment-cancel")
+                    Button {
+                        request = nil
+                        manager.confirmEnvironmentSwitch()
+                    } label: {
+                        if manager.isPaused {
+                            Text("On resume")
+                        } else {
+                            Text(outdoor ? String(localized: "Switch indoors") : String(localized: "Switch outdoors"))
+                        }
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(outdoor ? DS.Color.warmGlow : DS.Color.positive)
+                    .accessibilityIdentifier("watch-cardio-environment-confirm")
+                }
+                .font(.caption2.weight(.semibold))
+                .lineLimit(2)
+                .minimumScaleFactor(0.75)
+            }
+            .multilineTextAlignment(.center)
+        }
+        .scrollBounceBehavior(.basedOnSize)
     }
 }

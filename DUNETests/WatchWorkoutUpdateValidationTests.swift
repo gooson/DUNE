@@ -267,3 +267,41 @@ struct WatchWorkoutUpdateValidationTests {
         #expect(validated.heartRateSamples.map(\.bpm) == [20, 300])
     }
 }
+
+extension WatchWorkoutUpdateValidationTests {
+    @MainActor
+    @Test("Mixed workout history survives a Watch delivery, a replay and a fresh model context")
+    func mixedCardioReadback() throws {
+        let schema = Schema([ExerciseRecord.self, WorkoutSet.self, PendingWorkoutReflection.self])
+        let container = try ModelContainer(for: schema, configurations:
+            ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+        let suite = UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let tombstones = DeletedWorkoutTombstoneStore(defaults: defaults)
+        let started = Date(timeIntervalSince1970: 1_738_000_000)
+        var timeline = CardioEnvironmentTimeline(isOutdoor: false)
+        timeline.switchNow(elapsed: 100, distanceMeters: 160)
+        let legs = timeline.segments(elapsed: 300, distanceMeters: 510, hasRoute: true)
+        var update = WatchWorkoutUpdate(
+            exerciseID: "walking", exerciseName: "Walking", completedSets: [], startTime: started,
+            endTime: started.addingTimeInterval(300), heartRateSamples: [], recordID: UUID()
+        )
+        update.cardio = WatchCardioDetails(
+            distance: 0.51, steps: 530, pace: nil, floors: nil, averageLevel: nil,
+            maximumLevel: nil, levelChanges: [], autoIntensity: nil, environmentSegments: legs
+        )
+        let payload = try JSONEncoder().encode(update)
+        let decoded = try JSONDecoder().decode(WatchWorkoutUpdate.self, from: payload).validated()
+        for _ in 0..<2 {
+            #expect(DUNEApp.persistWatchCompletion(
+                decoded, includesEffortEdit: false, context: ModelContext(container), tombstones: tombstones
+            ))
+        }
+        let reader = ModelContext(container)
+        let saved = try reader.fetch(FetchDescriptor<ExerciseRecord>())
+        #expect(saved.count == 1)
+        #expect(saved.first?.environmentSegments == legs)
+        #expect(saved.first?.distance == 0.51)
+    }
+}

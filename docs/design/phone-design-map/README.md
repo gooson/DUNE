@@ -146,6 +146,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-27 [운동 중 실내외 전환](actual/cardio-environment-2026-12-27/index.html)에 테스트용 운동으로 확인한 실제 화면과 접근성 정보 30쌍을 등록했다. iPhone 17과 Watch Series 12에서 달리기와 걷기의 전환·취소·재개 및 저장을 확인했다. iPad Pro 13형과 Duo 외부 LCD·내부 LCD-1은 달리기 왕복과 저장 후 상세를 확인했다. Duo의 숫자 각도는 조회할 수 없어 실행 전후의 활성 화면과 캡처 크기를 대조했다. Watch 요약은 아래로 스크롤하는 화면의 일부이며 운동별 구간 순서와 값은 [각 캡처의 AX 기록](actual/cardio-environment-2026-12-27/sources.json)에서 확인할 수 있다.
+
 2026-12-27 [활동 링 연결](actual/activity-ring-connection-2026-12-27/index.html)에서 A01 미리보기, 실제 iOS 활동 읽기 허용과 재실행을 확인했다. 전용 iPhone에는 활동 기록이 없어 허용 뒤 빈 기록이 표시됐다. 예시 기록을 사용한 상태별 캡처는 [출처 목록](actual/activity-ring-connection-2026-12-27/capture-index.json)에 기록했다.
 
 2026-12-26 [활동 링과 배지](actual/activity-rings-2026-12-26/index.html)에 A01 활동 탭, A31 월별 달력, A32 배지 목록, L23 통합 컬렉션과 L37 배지 상세를 등록했다. 일별 목표, 기록 없음·일부 기록, 획득일 이동과 미획득 진행도를 합성 요약으로 확인했다. [캡처별 테스트와 출처](actual/activity-rings-2026-12-26/capture-index.json)

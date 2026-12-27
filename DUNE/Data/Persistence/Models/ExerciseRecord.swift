@@ -25,7 +25,7 @@ final class ExerciseRecord {
     var cardioMachineLevelAverage: Double?
     /// Max machine level reached during non-distance machine cardio sessions.
     var cardioMachineLevelMax: Int?
-    /// Encoded machine level history or treadmill incline profile. The persisted name predates incline tracking.
+    /// Encoded machine level, treadmill incline or mixed-environment history. The persisted name predates incline tracking.
     var cardioMachineLevelChangesData: Data?
     var memo: String = ""
     var isFromHealthKit: Bool = false
@@ -135,6 +135,23 @@ final class ExerciseRecord {
             return []
         }
         return changes.filter { (0...604_800).contains($0.elapsedSeconds) && (1...20).contains($0.level) }
+    }
+
+    var environmentSegments: [CardioEnvironmentSegment] {
+        get {
+            guard let data = cardioMachineLevelChangesData,
+                  let history = try? JSONDecoder().decode(CardioEnvironmentHistory.self, from: data),
+                  let valid = CardioEnvironmentHistory.validated(history.segments) else { return [] }
+            return valid.segments
+        }
+        set {
+            // A single environment continues to use its original incline or machine profile.
+            guard let history = CardioEnvironmentHistory.validated(newValue),
+                  abs(newValue.reduce(0) { $0 + $1.duration } - duration) < 0.01,
+                  abs(newValue.reduce(0) { $0 + $1.distanceMeters } - (distance ?? 0) * 1_000) < 0.01,
+                  let data = try? JSONEncoder().encode(history) else { return }
+            cardioMachineLevelChangesData = data
+        }
     }
 
     var treadmillIncline: TreadmillIncline? {

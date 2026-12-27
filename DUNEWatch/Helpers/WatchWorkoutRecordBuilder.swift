@@ -83,13 +83,15 @@ enum WatchWorkoutRecordBuilder {
             recordID: record.id
         )
         if record.isFromHealthKit {
+            let segments = record.environmentSegments
             update.cardio = WatchCardioDetails(
                 distance: record.distance, steps: record.stepCount, pace: record.averagePaceSecondsPerKm,
                 floors: record.floorsAscended, averageLevel: record.cardioMachineLevelAverage,
                 maximumLevel: record.cardioMachineLevelMax, levelChanges: record.cardioMachineLevelChanges,
                 autoIntensity: record.autoIntensityRaw,
                 treadmillIncline: record.treadmillIncline, elevationGainMeters: record.elevationGainMeters,
-                stairFloorEstimate: record.stairFloorEstimate, stairFloorCorrection: record.stairFloorCorrection
+                stairFloorEstimate: record.stairFloorEstimate, stairFloorCorrection: record.stairFloorCorrection,
+                environmentSegments: segments.isEmpty ? nil : segments
             )
         }
         return update

@@ -1,0 +1,60 @@
+Optional(Attributes: Application, <address>, label: 'Dune'
+Element subtree:
+ →Application, <address>, label: 'Dune'
+    Window, <address>, {{0.0, 0.0}, {187.0, 223.0}}
+      Other, <address>, {{0.0, 0.0}, {187.0, 223.0}}
+        Other, <address>, {{0.0, 0.0}, {187.0, 223.0}}
+          Other, <address>, {{0.0, 0.0}, {187.0, 223.0}}
+            Other, <address>, {{0.0, 0.0}, {187.0, 223.0}}
+              NavigationBar, <address>, {{0.0, 0.0}, {187.0, 40.0}}, identifier: 'DUNE'
+                StaticText, <address>, {{50.1, 32.0}, {42.0, 19.5}}
+              Other, <address>, {{0.0, 0.0}, {187.0, 223.0}}
+                Other, <address>, {{0.0, 0.0}, {187.0, 223.0}}
+                  Other, <address>, {{0.0, 0.0}, {187.0, 223.0}}
+                    Other, <address>, {{0.0, 0.0}, {187.0, 223.0}}
+                      Other, <address>, {{0.0, 0.0}, {187.0, 223.0}}, identifier: 'watch-session-paging-root'
+                        Other, <address>, {{0.0, 0.0}, {187.0, 223.0}}
+                        CollectionView, <address>, {{0.0, 0.0}, {187.0, 223.0}}, identifier: 'PUICPageViewController_collectionView'
+                          Cell, <address>, {{0.0, 0.0}, {187.0, 223.0}}
+                            Other, <address>, {{0.0, 0.0}, {187.0, 223.0}}
+                              Other, <address>, {{0.0, 0.0}, {187.0, 223.0}}
+                                Other, <address>, {{0.0, 0.0}, {187.0, 223.0}}
+                                  ScrollView, <address>, {{0.0, 0.0}, {187.0, 223.0}}, identifier: 'watch-running-distance-metrics'
+                                    Other, <address>, {{0.0, 0.0}, {187.0, 223.0}}
+                                      Other, <address>, {{0.0, 0.0}, {187.0, 62.0}}
+                                    Other, <address>, {{0.0, 0.0}, {187.0, 223.0}}
+                                    Other, <address>, {{0.0, 40.0}, {185.0, 188.0}}
+                                      StaticText, <address>, {{8.0, 62.0}, {77.0, 12.0}}, label: 'Waiting for GPS'
+                                      Button, <address>, {{8.0, 40.0}, {80.5, 44.0}}, identifier: 'watch-cardio-environment', label: 'Workout environment', value: Outdoor
+                                        Image, <address>, {{14.5, 47.0}, {6.0, 8.0}}, identifier: 'figure.run', label: 'Running'
+                                        StaticText, <address>, {{25.0, 44.2}, {45.0, 13.5}}, label: 'Outdoor'
+                                        Image, <address>, {{73.0, 45.0}, {10.5, 12.5}}, identifier: 'arrow.left.arrow.right', label: 'Left And Right Arrows'
+                                      StaticText, <address>, {{119.5, 40.0}, {59.5, 17.0}}, label: 'Distance'
+                                      StaticText, <address>, {{8.0, 84.0}, {84.5, 50.5}}, identifier: 'watch-running-distance-value', label: 'Distance', value: 0.00 km
+                                      StaticText, <address>, {{96.5, 110.5}, {20.5, 17.0}}, label: 'km'
+                                      StaticText, <address>, {{8.0, 130.0}, {53.0, 17.0}}, label: 'Elapsed'
+                                      StaticText, <address>, {{97.5, 130.0}, {60.0, 17.0}}, label: 'Avg Pace'
+                                      StaticText, <address>, {{8.0, 149.0}, {39.0, 23.0}}, identifier: 'watch-running-elapsed-value', label: 'Elapsed', value: 0:16
+                                      StaticText, <address>, {{97.5, 149.0}, {34.5, 23.0}}, identifier: 'watch-running-average-pace-value', label: 'Average Pace', value: --:--
+                                      StaticText, <address>, {{134.0, 153.5}, {26.0, 17.0}}, label: '/km'
+                                      StaticText, <address>, {{28.5, 176.0}, {15.0, 23.0}}, identifier: 'watch-running-heart-rate-value', label: 'Heart Rate', value: -- bpm
+                                      StaticText, <address>, {{47.5, 180.5}, {30.0, 17.0}}, label: 'bpm'
+                                      StaticText, <address>, {{130.0, 180.5}, {49.0, 17.0}}, identifier: 'watch-running-heart-rate-zone-label', label: 'Zone --'
+                                      Other, <address>, {{8.0, 207.5}, {171.0, 8.0}}, identifier: 'watch-running-heart-rate-zones', label: 'Heart Rate Zones', value: No heart rate
+                        Other, <address>, {{0.0, 206.0}, {187.0, 25.0}}, value: page 2 of 6
+              Other, <address>, {{0.0, 0.0}, {187.0, 223.0}}
+                Other, <address>, {{0.0, 0.0}, {187.0, 223.0}}
+                  Other, <address>, {{0.0, 0.0}, {187.0, 223.0}}
+    Window (Main), <address>, {{179.0, 37.5}, {6.0, 46.5}}
+    Window, <address>, {{0.0, 0.0}, {187.0, 223.0}}
+      StatusBar, <address>, {{0.0, 0.0}, {187.0, 35.0}}
+        Other, <address>, {{0.0, 0.0}, {187.0, 35.0}}
+        Other, <address>, {{0.0, 0.0}, {187.0, 35.0}}
+Path to element:
+ →Application, <address>, label: 'Dune'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve.watchkitapp'
+  Output: {
+    Application, <address>, label: 'Dune'
+  }
+)

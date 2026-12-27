@@ -1,0 +1,60 @@
+Optional(Attributes: Application, <address>, label: 'Dune'
+Element subtree:
+ →Application, <address>, label: 'Dune'
+    Window, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+      Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+        Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+          Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+            Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+              NavigationBar, <address>, {{0.0, 0.0}, {208.0, 44.5}}, identifier: 'DUNE'
+                StaticText, <address>, {{56.8, 35.5}, {44.5, 20.5}}
+              Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+                Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+                  Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+                    Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+                      Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}, identifier: 'watch-session-paging-root'
+                        Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+                        CollectionView, <address>, {{0.0, 0.0}, {208.0, 248.0}}, identifier: 'PUICPageViewController_collectionView'
+                          Cell, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+                            Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+                              Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+                                Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+                                  ScrollView, <address>, {{0.0, 0.0}, {208.0, 248.0}}, identifier: 'watch-cardio-main-metrics'
+                                    Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+                                      Other, <address>, {{0.0, 0.0}, {208.0, 65.5}}
+                                    Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+                                    Other, <address>, {{0.0, 44.5}, {206.0, 186.5}}
+                                      Button, <address>, {{8.0, 44.5}, {125.0, 44.0}}, identifier: 'watch-cardio-environment', label: 'Cancel switch', value: Indoor on resume
+                                        StaticText, <address>, {{12.0, 49.0}, {100.5, 18.0}}, label: 'Cancel switch'
+                                        Image, <address>, {{116.0, 52.5}, {11.5, 11.5}}, identifier: 'xmark', label: 'Close'
+                                      Other, <address>, {{141.5, 58.0}, {58.5, 18.0}}, identifier: 'watch-cardio-calories-value', label: 'Calories', value: -- kcal
+                                        Image, <address>, {{141.5, 59.5}, {12.0, 15.5}}, identifier: 'flame.fill', label: 'Flame'
+                                        StaticText, <address>, {{156.5, 58.0}, {12.5, 18.0}}, label: '--'
+                                        StaticText, <address>, {{171.0, 58.0}, {29.0, 18.0}}, label: 'kcal'
+                                      StaticText, <address>, {{8.0, 71.5}, {122.0, 18.0}}, identifier: 'watch-cardio-paused-indicator', label: 'Indoor on resume'
+                                      StaticText, <address>, {{8.0, 91.5}, {85.0, 50.5}}, identifier: 'watch-cardio-elapsed-time', label: '0:05'
+                                      StaticText, <address>, {{22.5, 148.0}, {40.5, 24.0}}, label: '0.00'
+                                      StaticText, <address>, {{65.0, 152.5}, {21.5, 18.0}}, label: 'km'
+                                      StaticText, <address>, {{120.8, 148.0}, {36.5, 24.0}}, label: '--:--'
+                                      StaticText, <address>, {{159.2, 152.5}, {27.0, 18.0}}, label: '/km'
+                                      StaticText, <address>, {{30.0, 178.0}, {15.5, 24.0}}, identifier: 'watch-cardio-main-heart-rate-value', label: 'Heart Rate', value: -- bpm
+                                      StaticText, <address>, {{49.5, 182.5}, {31.5, 18.0}}, label: 'bpm'
+                                      StaticText, <address>, {{148.5, 182.5}, {51.5, 18.0}}, identifier: 'watch-cardio-main-heart-rate-zone-label', label: 'Zone --'
+                                      Other, <address>, {{8.0, 210.5}, {192.0, 8.0}}, identifier: 'watch-cardio-main-heart-rate-zones', label: 'Heart Rate Zones', value: No heart rate
+                        Other, <address>, {{0.0, 230.0}, {208.0, 26.0}}, value: page 2 of 5
+              Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+                Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+                  Other, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+    Window (Main), <address>, {{200.0, 45.0}, {6.0, 46.0}}
+    Window, <address>, {{0.0, 0.0}, {208.0, 248.0}}
+      StatusBar, <address>, {{0.0, 0.0}, {208.0, 38.0}}
+        Other, <address>, {{0.0, 0.0}, {208.0, 38.0}}
+        Other, <address>, {{0.0, 0.0}, {208.0, 38.0}}
+Path to element:
+ →Application, <address>, label: 'Dune'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve.watchkitapp'
+  Output: {
+    Application, <address>, label: 'Dune'
+  }
+)

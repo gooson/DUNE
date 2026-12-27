@@ -489,6 +489,155 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         captureDesignState("F02", visible: WatchAXID.sessionSummaryScreen)
     }
 
+    private func captureEnvironment(named name: String) {
+        let image = XCTAttachment(data: app.screenshot().pngRepresentation, uniformTypeIdentifier: "public.png")
+        image.name = name
+        image.lifetime = .keepAlways
+        add(image)
+        let hierarchy = XCTAttachment(string: app.debugDescription)
+        hierarchy.name = "AX-\(name)"
+        hierarchy.lifetime = .keepAlways
+        add(hierarchy)
+    }
+
+    func testRunningEnvironmentRoundTripAndSummary() throws {
+        try startEnvironmentWorkout("running", mode: WatchAXID.workoutPreviewCardioIndoorButton)
+        assertEnvironment("Indoor")
+        switchEnvironment(confirm: false)
+        assertEnvironment("Indoor")
+        switchEnvironment()
+        assertEnvironment("Outdoor")
+        XCTAssertFalse(app.buttons["treadmill-incline-button"].exists)
+        captureEnvironment(named: "watch-design-map-C14-running-outdoor")
+        app.swipeLeft()
+        XCTAssertTrue(elementExists("watch-cardio-main-metrics"))
+        assertEnvironment("Outdoor")
+        captureEnvironment(named: "watch-design-map-C01-running-outdoor")
+        switchEnvironment()
+        assertEnvironment("Indoor")
+        captureEnvironment(named: "watch-design-map-C01-running-indoor")
+        app.swipeRight()
+        XCTAssertTrue(elementExists("watch-running-distance-metrics"))
+        assertEnvironment("Indoor")
+        XCTAssertTrue(app.buttons["treadmill-incline-button"].waitForExistence(timeout: 5))
+        captureEnvironment(named: "watch-design-map-C14-running-indoor")
+        finishEnvironmentWorkout(["Indoor", "Outdoor", "Indoor"])
+    }
+
+    func testRunningDistancePagePendingSwitchOnResume() throws {
+        try startEnvironmentWorkout("running", mode: WatchAXID.workoutPreviewCardioIndoorButton)
+        assertEnvironment("Indoor")
+        toggleEnvironmentPause(expected: "Resume", page: "watch-running-distance-metrics")
+        switchEnvironment()
+        assertEnvironment("Outdoor on resume")
+        captureEnvironment(named: "watch-design-map-C15-running-pending-outdoor")
+        XCTAssertTrue(tapElement("watch-cardio-environment"))
+        assertEnvironment("Indoor")
+        switchEnvironment()
+        toggleEnvironmentPause(expected: "Pause", page: "watch-running-distance-metrics")
+        assertEnvironment("Outdoor")
+        XCTAssertFalse(app.buttons["treadmill-incline-button"].exists)
+        finishEnvironmentWorkout(["Indoor", "Outdoor"])
+    }
+
+    func testWalkingEnvironmentPendingCancelAndResume() throws {
+        try startEnvironmentWorkout("walking", mode: WatchAXID.workoutPreviewCardioOutdoorButton)
+        assertEnvironment("Outdoor")
+        toggleEnvironmentPause(expected: "Resume")
+        switchEnvironment()
+        assertEnvironment("Indoor on resume")
+        captureEnvironment(named: "watch-design-map-C01-walking-pending-indoor")
+        XCTAssertTrue(tapElement("watch-cardio-environment"))
+        assertEnvironment("Outdoor")
+        switchEnvironment()
+        assertEnvironment("Indoor on resume")
+        toggleEnvironmentPause(expected: "Pause")
+        assertEnvironment("Indoor")
+        finishEnvironmentWorkout(["Outdoor", "Indoor"])
+    }
+
+    private func startEnvironmentWorkout(_ exercise: String, mode: String) throws {
+        var configuration = runningLaunchConfiguration()
+        // A previous simulated workout can leave the Health backup banner over the carousel.
+        configuration.additionalArguments += ["-workoutBackupIncomplete", "NO"]
+        if exercise == "walking" { configuration.additionalArguments.append("--ui-watch-treadmill-walking") }
+        launchApp(with: configuration)
+        openRunningExerciseList()
+        let item = try XCTUnwrap(findQuickStartExercise(identifier: "watch-quickstart-exercise-\(exercise)"))
+        item.tap()
+        XCTAssertTrue(tapElement(mode))
+        let page = exercise == "running" ? "watch-running-distance-metrics" : "watch-cardio-main-metrics"
+        XCTAssertTrue(elementExists(page, timeout: 10))
+    }
+
+    private func assertEnvironment(_ expected: String) {
+        let button = app.buttons["watch-cardio-environment"].firstMatch
+        let value = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value == %@ AND hittable == true", expected), object: button
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [value], timeout: 5), .completed, "Expected \(expected), got \(button)")
+        XCTAssertTrue(app.frame.contains(button.frame))
+    }
+
+    private func switchEnvironment(confirm: Bool = true) {
+        XCTAssertTrue(tapElement("watch-cardio-environment"))
+        let apply = app.buttons["watch-cardio-environment-confirm"].firstMatch
+        XCTAssertTrue(apply.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["watch-cardio-environment-cancel"].exists)
+        if !confirm { captureEnvironment(named: "watch-design-map-cardio-environment-confirmation") }
+        XCTAssertTrue(tapElement(confirm ? "watch-cardio-environment-confirm" : "watch-cardio-environment-cancel"))
+        XCTAssertTrue(apply.waitForNonExistence(timeout: 5))
+    }
+
+    private func toggleEnvironmentPause(expected: String, page: String = "watch-cardio-main-metrics") {
+        app.swipeRight()
+        XCTAssertTrue(elementExists(WatchAXID.sessionControlsScreen))
+        XCTAssertTrue(tapElement(WatchAXID.sessionControlsPauseResumeButton))
+        let control = app.buttons[WatchAXID.sessionControlsPauseResumeButton].firstMatch
+        let state = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", expected), object: control)
+        XCTAssertEqual(XCTWaiter.wait(for: [state], timeout: 5), .completed)
+        app.swipeLeft()
+        XCTAssertTrue(elementExists(page))
+    }
+
+    private func finishEnvironmentWorkout(_ expected: [String]) {
+        let segments = String(expected.count)
+        app.swipeRight()
+        XCTAssertTrue(elementExists(WatchAXID.sessionControlsScreen))
+        XCTAssertTrue(tapElement(WatchAXID.sessionControlsEndButton))
+        let confirm = app.buttons["End Workout"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+        if elementExists(WatchAXID.sessionSummaryEffortSheet, timeout: 5) {
+            XCTAssertTrue(tapElement(WatchAXID.sessionSummaryEffortDoneButton))
+        }
+        XCTAssertTrue(elementExists(WatchAXID.sessionSummaryScreen))
+        let status = app.staticTexts[WatchAXID.sessionSummarySaveStatus].firstMatch
+        let saved = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", "Saved"), object: status)
+        XCTAssertEqual(XCTWaiter.wait(for: [saved], timeout: 15), .completed)
+        let summary = app.descendants(matching: .any)["watch-cardio-environment-summary"].firstMatch
+        XCTAssertTrue(summary.waitForExistence(timeout: 5))
+        XCTAssertEqual(summary.value as? String, segments)
+        for (index, name) in expected.enumerated() {
+            let row = app.staticTexts["watch-cardio-environment-segment-\(index)"].firstMatch
+            XCTAssertTrue(row.waitForExistence(timeout: 4))
+            XCTAssertTrue(row.label.hasPrefix(name), row.label)
+        }
+        let first = app.staticTexts["watch-cardio-environment-segment-0"].firstMatch
+        for _ in 0..<4 where first.frame.minY > app.frame.height * 0.38 {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.48, dy: 0.56)).press(
+                forDuration: 0.1,
+                thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.48, dy: 0.28)),
+                withVelocity: .slow, thenHoldForDuration: 0.15
+            )
+        }
+        XCTAssertTrue(first.isHittable)
+        captureEnvironment(named: "watch-design-map-F02-environment-\(segments)-segments")
+        XCTAssertTrue(tapElement(WatchAXID.sessionSummaryDoneButton))
+        XCTAssertTrue(summary.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(elementExists(WatchAXID.homeRoot, timeout: 8))
+    }
+
     func testIndoorRunningRecordsInclineChanges() throws {
         launchApp(with: runningLaunchConfiguration())
         openRunningExerciseList()
@@ -714,6 +863,7 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         startStairZoneWorkout(arguments: ["--ui-watch-six-zones", "--ui-watch-first-zone"])
 
         XCTAssertTrue(app.staticTexts["watch-cardio-elapsed-time"].firstMatch.exists)
+        XCTAssertFalse(app.buttons["watch-cardio-environment"].exists)
         let zone = app.staticTexts["watch-cardio-main-heart-rate-zone-label"].firstMatch
         XCTAssertTrue(zone.waitForExistence(timeout: 5))
         XCTAssertTrue(zone.label.contains("1"))

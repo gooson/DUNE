@@ -26,6 +26,7 @@ struct CardioSessionRecord: Sendable {
     let locationPayload: WorkoutLocationPayload
     let endDate: Date
     let pauseIntervals: [DateInterval]
+    let environmentSegments: [CardioEnvironmentSegment]
 }
 
 /// Manages state for an iOS cardio live tracking session.
@@ -37,7 +38,79 @@ final class CardioSessionViewModel {
 
     let exercise: ExerciseDefinition
     let activityType: WorkoutActivityType
-    let isOutdoor: Bool
+    private var environment: CardioEnvironmentTimeline
+    var isOutdoor: Bool { environment.isOutdoor }
+    var canSwitchEnvironment: Bool {
+        cardioUnit.usesDistanceField && !cardioUnit.isIndoorOnly
+    }
+    var pendingEnvironmentSwitch: Bool { environment.pending }
+    var hasCompletedEnvironmentSegment: Bool { !environment.completed.isEmpty }
+    var currentSegmentSeconds: TimeInterval { max(0, elapsedSeconds - environment.completedSeconds) }
+    private var liveSegmentMeters: Double { max(0, liveDistanceMeters - environment.completedMeters) }
+    var currentSegmentMeters: Double { liveSegmentMeters + currentAdjustment.meters }
+    private(set) var hasCurrentGPSFix = false
+    private(set) var recordedRoutePoints: [WorkoutRoutePoint] = []
+    private var previousRouteEnd: Date?
+    var currentRoutePoints: [WorkoutRoutePoint] {
+        guard isOutdoor else { return [] }
+        // Only the live preview is bounded. Persistence uses the complete recorded route.
+        let cutoff = previousRouteEnd ?? .distantPast
+        return Array(recordedRoutePoints.suffix(150).drop { $0.timestamp <= cutoff })
+    }
+    private var segmentHasRoute: Bool {
+        isOutdoor && (recordedRoutePoints.last?.timestamp ?? .distantPast) > (previousRouteEnd ?? .distantPast)
+    }
+    private var segmentEstimatedMeters: Double = 0
+    private var completedCalories: Double = 0
+    private var completedElevation: Double = 0
+    private var segmentStartFloors: Double = 0
+    private var segmentStartGPSElevation: Double = 0
+    private var lastMotionDistance: Double = 0
+    private var lastGPSDistance: Double = 0
+
+    // Corrections stay outside the live sensor baselines. A query may complete after
+    // several switches, or after a pause that resumed in the same environment.
+    private struct MotionAdjustment {
+        var meters = 0.0
+        var ascent = 0.0
+        var calories: Double?
+
+        func adjusted(_ incline: TreadmillIncline?) -> TreadmillIncline? {
+            guard let incline, let calories else { return incline }
+            return TreadmillIncline(
+                changes: incline.changes,
+                estimatedActiveCalories: (incline.estimatedActiveCalories ?? 0) + calories
+            )
+        }
+    }
+
+    private var motionAdjustments: [Int: MotionAdjustment] = [:]
+    private var currentAdjustment: MotionAdjustment {
+        motionAdjustments[environment.completed.count] ?? MotionAdjustment()
+    }
+    private var intervalStart: Date?
+    private var intervalStartSteps = 0
+    private var intervalStartMeters = 0.0
+    private var intervalUsedGPS = false
+    private var lateSteps = 0
+    private var lateMeters = 0.0
+    private var closedSegmentCalories: [Double] = []
+    private var boundaryQueries: [UUID: Task<Void, Never>] = [:]
+
+    var environmentSegments: [CardioEnvironmentSegment] {
+        environment.segments(
+            elapsed: elapsedSeconds, distanceMeters: liveDistanceMeters, hasRoute: segmentHasRoute,
+            incline: segmentIncline, estimatedMeters: segmentEstimatedMeters
+        ).enumerated().map { index, segment in
+            guard let extra = motionAdjustments[index] else { return segment }
+            return CardioEnvironmentSegment(
+                isOutdoor: segment.isOutdoor, duration: segment.duration,
+                distanceMeters: segment.distanceMeters + extra.meters, hasRoute: segment.hasRoute,
+                incline: extra.adjusted(segment.incline),
+                estimatedMeters: segment.estimatedMeters + (segment.isOutdoor ? extra.meters : 0)
+            )
+        }
+    }
     private let initialIncline: Double?
 
     // MARK: - Session State
@@ -52,9 +125,11 @@ final class CardioSessionViewModel {
     private(set) var state: SessionState = .idle
     private(set) var startDate: Date?
     private(set) var elapsedSeconds: TimeInterval = 0
-    private(set) var totalDistanceMeters: Double = 0
+    private var liveDistanceMeters: Double = 0
+    var totalDistanceMeters: Double { liveDistanceMeters + lateMeters }
     private(set) var totalElevationGainMeters: Double = 0
-    private(set) var stepCount: Int = 0
+    private var liveSteps = 0
+    var stepCount: Int { min(200_000, liveSteps + lateSteps) }
     private(set) var cadenceStepsPerMinute: Double = 0
     private(set) var floorsAscended: Double = 0
     private var machineReportedFloors: Int?
@@ -135,11 +210,16 @@ final class CardioSessionViewModel {
 
     var supportsTreadmillIncline: Bool { !isOutdoor && showsDistance && activityType.supportsTreadmillIncline }
     var treadmillInclinePercent: Double? { inclineTracker.percent }
+    // A mixed workout only has segment-local grade histories.
     var treadmillIncline: TreadmillIncline? {
+        environment.completed.isEmpty ? currentAdjustment.adjusted(segmentIncline) : nil
+    }
+    private var segmentIncline: TreadmillIncline? {
         inclineTracker.summary(activity: activityType, bodyMassKg: bodyMassKg)
     }
     var treadmillAscentMeters: Double? {
-        treadmillInclinePercent != nil && inclineTracker.ascentMeters > 0 ? inclineTracker.ascentMeters : nil
+        let ascent = inclineTracker.ascentMeters + currentAdjustment.ascent
+        return treadmillInclinePercent != nil && ascent > 0 ? ascent : nil
     }
 
     var formattedCurrentMachineLevel: String {
@@ -157,11 +237,12 @@ final class CardioSessionViewModel {
 
     // MARK: - Dependencies
 
-    private let locationService: LocationTrackingServiceProtocol?
+    private var locationService: LocationTrackingServiceProtocol?
     private let motionService: MotionTrackingServiceProtocol
     private let calorieService: CalorieEstimating
     private let stepsService: StepsQuerying?
     private let vitalsService: VitalsQuerying?
+    private var motionStartTask: Task<Void, Never>?
     private var locationStartTask: Task<Void, Never>?
     private var completedAt: Date?
     private var pauseStartedAt: Date?
@@ -170,6 +251,7 @@ final class CardioSessionViewModel {
     private var pausedAccumulated: TimeInterval = 0
     private var lastResumeDate: Date?
     private var baselineDaySteps: Double?
+    private var completedWalkingSteps: Double = 0
     private var lastStepRefreshAt: Date?
     private var machineLevelWeightedSeconds: TimeInterval = 0
     private var machineLevelWeightedSum: Double = 0
@@ -196,9 +278,9 @@ final class CardioSessionViewModel {
     ) {
         self.exercise = exercise
         self.activityType = activityType
-        self.isOutdoor = isOutdoor
+        self.environment = CardioEnvironmentTimeline(isOutdoor: isOutdoor)
         self.initialIncline = initialIncline
-        self.locationService = isOutdoor ? (locationService ?? LocationTrackingService()) : nil
+        self.locationService = locationService
         self.motionService = motionService ?? MotionTrackingService()
         self.calorieService = calorieService
         self.bodyMassKg = CalorieEstimationService.bodyWeightRange.contains(bodyWeightKg)
@@ -220,85 +302,210 @@ final class CardioSessionViewModel {
         resetLiveMetrics()
         lastMachineLevelSampleDate = startDate
         state = .running
-        if supportsTreadmillIncline {
-            if let initialIncline { inclineTracker.setPercent(initialIncline, elapsed: 0) }
-            Task { [weak self] in
-                let weight = try? await BodyCompositionQueryService(manager: .shared).fetchLatestWeight(withinDays: 365)
-                guard let self, self.completedAt == nil, let weight,
-                      CalorieEstimationService.bodyWeightRange.contains(weight.value) else { return }
-                self.bodyMassKg = weight.value
-            }
-        }
+        if supportsTreadmillIncline, let initialIncline { inclineTracker.setPercent(initialIncline, elapsed: 0) }
+        if supportsTreadmillIncline { loadTreadmillWeight() }
         baselineDaySteps = nil
         lastStepRefreshAt = nil
         startTimer()
 
-        if let startDate {
-            Task {
-                do {
-                    try await motionService.startTracking(from: startDate)
-                } catch {
-                    errorMessage = String(localized: "Could not start motion tracking. Steps may be incomplete.")
-                    AppLogger.healthKit.error("[CardioSession] Motion start failed: \(error)")
-                }
-            }
-        }
-
+        if let startDate { startSensors(at: startDate) }
         if activityType == .walking {
             Task { @MainActor [weak self] in
                 await self?.establishWalkingStepBaseline()
             }
         }
+    }
 
-        if isOutdoor, let locationService {
-            locationStartTask?.cancel()
-            locationStartTask = Task {
-                do {
-                    try await locationService.startTracking()
-                    if Task.isCancelled || state == .finished {
-                        _ = await locationService.stopTracking()
-                    } else if state == .paused {
-                        locationService.pauseTracking()
-                    }
-                } catch {
-                    guard !Task.isCancelled else { return }
-                    errorMessage = String(localized: "Could not start GPS tracking. Distance will use step-based fallback.")
-                    AppLogger.healthKit.error("[CardioSession] Location start failed: \(error)")
-                }
+    private func loadTreadmillWeight() {
+        Task { [weak self] in
+            let weight = try? await BodyCompositionQueryService(manager: .shared).fetchLatestWeight(withinDays: 365)
+            guard let self, self.completedAt == nil, self.supportsTreadmillIncline, let weight,
+                  CalorieEstimationService.bodyWeightRange.contains(weight.value) else { return }
+            self.bodyMassKg = weight.value
+        }
+    }
+
+    private func startSensors(at date: Date) {
+        intervalStart = date
+        intervalStartSteps = liveSteps
+        intervalStartMeters = lastMotionDistance
+        intervalUsedGPS = false
+        motionStartTask = Task { [weak self, motionService] in
+            guard !Task.isCancelled else { return }
+            do {
+                try await motionService.startTracking(from: date)
+            } catch {
+                guard !Task.isCancelled else { return }
+                self?.errorMessage = String(localized: "Could not start motion tracking. Steps may be incomplete.")
+                AppLogger.healthKit.error("[CardioSession] Motion start failed: \(error)")
             }
         }
+
+        guard isOutdoor else { return }
+        if locationStartTask != nil {
+            // Reuse a single route and outstanding permission request for the session.
+            locationService?.resumeTracking()
+            return
+        }
+        let service = locationService ?? LocationTrackingService()
+        locationService = service
+        locationStartTask = Task { [weak self] in
+            guard !Task.isCancelled else { return }
+            guard self?.isOutdoor == true, self?.state == .running else {
+                self?.locationStartTask = nil
+                return
+            }
+            do {
+                try await service.startTracking()
+            } catch {
+                guard !Task.isCancelled, let self else { return }
+                self.locationStartTask = nil
+                guard self.isOutdoor else { return }
+                self.hasCurrentGPSFix = false
+                AppLogger.healthKit.error("[CardioSession] Location start failed: \(error)")
+            }
+        }
+    }
+
+    private func freezeSensors(at date: Date) {
+        motionStartTask?.cancel()
+        motionService.pauseTracking()
+        updateElapsed(at: date)
+        sample(motionService.latestSnapshot, at: date)
+        reconcileMotion(through: date)
+        if isOutdoor { locationService?.pauseTracking() }
+        hasCurrentGPSFix = false
+    }
+
+    private func reconcileMotion(through end: Date) {
+        guard let start = intervalStart, start < end, currentSegmentSeconds > 0 else { return }
+        intervalStart = nil
+        let index = environment.completed.count
+        let steps = liveSteps - intervalStartSteps
+        let meters = lastMotionDistance - intervalStartMeters
+        let useDistance = !intervalUsedGPS
+        let tracker = inclineTracker
+        let distance = liveSegmentMeters
+        let seconds = currentSegmentSeconds
+        let mass = bodyMassKg
+        let id = UUID()
+        boundaryQueries[id] = Task { [weak self, motionService] in
+            let result = await motionService.intervalSnapshot(from: start, to: end)
+            guard let self else { return }
+            self.boundaryQueries[id] = nil
+            guard let result, self.state != .finished else { return }
+            if (0...200_000).contains(result.stepCount) {
+                self.lateSteps += max(0, result.stepCount - steps)
+            }
+            guard useDistance, let final = result.distanceMeters, final > meters,
+                  final.isFinite, self.totalDistanceMeters + (final - meters) < 500_000 else { return }
+            let delta = final - meters
+            var correction = MotionAdjustment()
+            correction.meters = delta
+            if tracker.percent != nil {
+                var resolved = tracker
+                // Only this leg's frozen grade history can apply to its delayed tail.
+                resolved.recordDistance(distance + delta, elapsed: seconds.nextUp)
+                correction.ascent = resolved.ascentMeters - tracker.ascentMeters
+                let activity = self.activityType
+                let before = tracker.estimatedActiveCalories(activity: activity, bodyMassKg: mass) ?? 0
+                if let after = resolved.estimatedActiveCalories(activity: activity, bodyMassKg: mass) {
+                    correction.calories = max(0, after - before)
+                }
+            }
+            self.applyCorrection(correction, to: index)
+        }
+    }
+
+    private func applyCorrection(_ correction: MotionAdjustment, to index: Int) {
+        var extra = motionAdjustments[index] ?? MotionAdjustment()
+        extra.meters += correction.meters
+        extra.ascent += correction.ascent
+        if let calories = correction.calories { extra.calories = (extra.calories ?? 0) + calories }
+        motionAdjustments[index] = extra
+        lateMeters += correction.meters
+        totalElevationGainMeters += correction.ascent
+        if index < environment.completed.count {
+            completedElevation += correction.ascent
+            if let calories = extra.adjusted(environment.completed[index].incline)?.estimatedActiveCalories {
+                let delta = calories - closedSegmentCalories[index]
+                closedSegmentCalories[index] = calories
+                completedCalories += delta
+                estimatedCalories += delta
+            }
+        } else {
+            updateCalories()
+        }
+        updateCurrentPace()
+        updateAveragePace()
+    }
+
+    func switchEnvironment() {
+        guard canSwitchEnvironment, completedAt == nil else { return }
+        switch state {
+        case .running:
+            let date = Date()
+            freezeSensors(at: date)
+            closeEnvironment()
+            startSensors(at: date)
+        case .paused:
+            environment.togglePending()
+        case .idle, .finished:
+            return
+        }
+    }
+
+    private func closeEnvironment() {
+        environment.switchNow(
+            elapsed: elapsedSeconds, distanceMeters: liveDistanceMeters, hasRoute: segmentHasRoute,
+            incline: segmentIncline, estimatedMeters: segmentEstimatedMeters
+        )
+        if closedSegmentCalories.count < environment.completed.count {
+            closedSegmentCalories.append(estimatedCalories - completedCalories)
+        }
+        completedCalories = estimatedCalories
+        completedElevation = totalElevationGainMeters
+        segmentStartFloors = floorsAscended
+        segmentStartGPSElevation = locationService?.totalElevationGainMeters ?? 0
+        previousRouteEnd = recordedRoutePoints.last?.timestamp
+        segmentEstimatedMeters = 0
+        gpsDistanceForCalories = 0
+        inclineTracker = TreadmillInclineTracker()
+        if supportsTreadmillIncline { loadTreadmillWeight() }
     }
 
     func pause() {
         guard state == .running, completedAt == nil else { return }
         let date = Date()
         captureMachineLevelSegment(until: date)
-        updateElapsed(at: date)
-        if supportsTreadmillIncline {
-            applyMotionSnapshot(motionService.latestSnapshot, at: date, isFinal: false)
-            updateCalories(at: date)
-        }
+        freezeSensors(at: date)
         if let resume = lastResumeDate {
             pausedAccumulated += date.timeIntervalSince(resume)
         }
         lastMachineLevelSampleDate = nil
         lastResumeDate = nil
         state = .paused
+        completedWalkingSteps = max(walkingStepCount, Double(stepCount))
+        baselineDaySteps = nil
         pauseStartedAt = date
-        locationService?.pauseTracking()
         timerTask?.cancel()
     }
 
     func resume() {
         guard state == .paused, completedAt == nil else { return }
-        lastResumeDate = Date()
+        let date = Date()
+        lastResumeDate = date
         if let pauseStartedAt, let lastResumeDate {
             pauseIntervals.append(DateInterval(start: pauseStartedAt, end: lastResumeDate))
         }
         pauseStartedAt = nil
         lastMachineLevelSampleDate = lastResumeDate
+        if pendingEnvironmentSwitch { closeEnvironment() }
         state = .running
-        locationService?.resumeTracking()
+        startSensors(at: date)
+        if activityType == .walking {
+            Task { [weak self] in await self?.establishWalkingStepBaseline() }
+        }
         startTimer()
     }
 
@@ -310,7 +517,9 @@ final class CardioSessionViewModel {
             pauseIntervals.append(DateInterval(start: pauseStartedAt, end: endDate))
             self.pauseStartedAt = nil
         }
+        if pendingEnvironmentSwitch { environment.togglePending() }
         locationStartTask?.cancel()
+        motionStartTask?.cancel()
 
         // Cancel timer FIRST to prevent race condition
         timerTask?.cancel()
@@ -325,23 +534,19 @@ final class CardioSessionViewModel {
         lastMachineLevelSampleDate = nil
         elapsedSeconds = pausedAccumulated
 
-        // Get final distance/elevation from GPS
-        if let locationService {
-            gpsDistanceForCalories = Swift.max(0, await locationService.stopTracking())
-            totalDistanceMeters = gpsDistanceForCalories
-            totalElevationGainMeters = Swift.max(0, locationService.totalElevationGainMeters)
+        // Ignore the final query while paused. No paused movement belongs to the workout.
+        var finalGPSDistance: Double?
+        let finalGPSFix = isOutdoor && locationService?.hasCurrentGPSFix == true
+        if let locationService, locationStartTask != nil {
+            finalGPSDistance = await locationService.stopTracking()
         }
-
-        // Get final motion snapshot
         let motionSnapshot = await motionService.stopTracking(at: endDate)
-        applyMotionSnapshot(motionSnapshot, at: endDate, isFinal: true)
-
-        updateCurrentPace()
-        updateAveragePace()
-        updateCalories(at: endDate)
-        if activityType == .walking {
-            await refreshWalkingSteps(force: true)
+        if state == .running {
+            sample(motionSnapshot, at: endDate, finalGPSDistance: finalGPSDistance, finalGPSFix: finalGPSFix)
+            if activityType == .walking { await refreshWalkingSteps(force: true) }
         }
+        // The queries were started concurrently at their boundaries, each with a deadline.
+        for query in Array(boundaryQueries.values) { await query.value }
         await fetchCardioFitness()
         state = .finished
     }
@@ -353,8 +558,8 @@ final class CardioSessionViewModel {
             updateElapsed(at: date)
             applyMotionSnapshot(motionService.latestSnapshot, at: date, isFinal: false)
         }
-        if inclineTracker.setPercent(percent, elapsed: elapsedSeconds) {
-            totalElevationGainMeters = treadmillAscentMeters ?? 0
+        if inclineTracker.setPercent(percent, elapsed: currentSegmentSeconds) {
+            totalElevationGainMeters = completedElevation + (treadmillAscentMeters ?? 0)
             updateCalories(at: date)
         }
     }
@@ -390,19 +595,7 @@ final class CardioSessionViewModel {
                 try? await Task.sleep(for: .seconds(1))
                 guard !Task.isCancelled else { break }
                 guard let self else { break }
-                let now = Date()
-                self.updateElapsed(at: now)
-
-                if let locationService = self.locationService {
-                    self.gpsDistanceForCalories = locationService.totalDistanceMeters
-                    self.totalDistanceMeters = self.gpsDistanceForCalories
-                    self.totalElevationGainMeters = locationService.totalElevationGainMeters
-                }
-
-                self.applyMotionSnapshot(self.motionService.latestSnapshot, at: now, isFinal: false)
-                self.updateCurrentPace()
-                self.updateAveragePace()
-                self.updateCalories(at: now)
+                self.refreshLiveMetrics()
                 if self.activityType == .walking {
                     Task { @MainActor [weak self] in
                         await self?.refreshWalkingSteps()
@@ -410,6 +603,13 @@ final class CardioSessionViewModel {
                 }
             }
         }
+    }
+
+    func refreshLiveMetrics() {
+        guard state == .running, completedAt == nil else { return }
+        let now = Date()
+        updateElapsed(at: now)
+        sample(motionService.latestSnapshot, at: now)
     }
 
     private func updateElapsed(at now: Date) {
@@ -452,9 +652,49 @@ final class CardioSessionViewModel {
         }
     }
 
-    private func applyMotionSnapshot(_ snapshot: MotionTrackingSnapshot, at date: Date, isFinal: Bool) {
-        if snapshot.stepCount > 0 {
-            stepCount = max(stepCount, snapshot.stepCount)
+    /// Both sensors are cumulative. Advance their baselines together, crediting at most
+    /// one source for each interval. A GPS fix never replaces an earlier estimate.
+    private func sample(
+        _ snapshot: MotionTrackingSnapshot, at date: Date,
+        finalGPSDistance: Double? = nil, finalGPSFix: Bool? = nil
+    ) {
+        var motionPredatesFix = false
+        if isOutdoor, let locationService {
+            let points = locationService.routePoints
+            let receivedPoint = points.last?.timestamp != recordedRoutePoints.last?.timestamp && !points.isEmpty
+            if receivedPoint {
+                // A delayed pedometer update can arrive in the same timer tick as
+                // the first GPS reading. Keep only samples ending before that fix.
+                if !hasCurrentGPSFix, let sampleEnd = snapshot.distanceEndDate {
+                    let previousEnd = recordedRoutePoints.last?.timestamp ?? .distantPast
+                    if let first = points.first(where: { $0.timestamp > previousEnd }) {
+                        motionPredatesFix = sampleEnd <= first.timestamp
+                    }
+                }
+                recordedRoutePoints = points
+            }
+            let distance = max(finalGPSDistance ?? 0, locationService.totalDistanceMeters)
+            let delta = (lastGPSDistance..<500_000).contains(distance) ? distance - lastGPSDistance : 0
+            hasCurrentGPSFix = (finalGPSFix ?? locationService.hasCurrentGPSFix)
+                || receivedPoint || delta > 0
+            if hasCurrentGPSFix { intervalUsedGPS = true }
+            if delta > 0 {
+                lastGPSDistance = distance
+                gpsDistanceForCalories += delta
+                liveDistanceMeters += delta
+            }
+        }
+        applyMotionSnapshot(snapshot, at: date, isFinal: completedAt != nil, motionPredatesFix: motionPredatesFix)
+        updateCurrentPace()
+        updateAveragePace()
+        updateCalories(at: date)
+    }
+
+    private func applyMotionSnapshot(
+        _ snapshot: MotionTrackingSnapshot, at date: Date, isFinal: Bool, motionPredatesFix: Bool = false
+    ) {
+        if (1...200_000).contains(snapshot.stepCount) {
+            liveSteps = max(liveSteps, snapshot.stepCount)
         }
 
         if let cadence = snapshot.cadenceStepsPerMinute,
@@ -468,22 +708,28 @@ final class CardioSessionViewModel {
         }
 
         if let motionDistance = snapshot.distanceMeters,
-           (0..<500_000).contains(motionDistance),
-           supportsTreadmillIncline || totalDistanceMeters <= 0 {
-            totalDistanceMeters = motionDistance
-            if supportsTreadmillIncline {
-                recordTreadmillDistance(motionDistance, sampleEnd: snapshot.distanceEndDate, observedAt: date)
+           (lastMotionDistance..<500_000).contains(motionDistance) {
+            let delta = motionDistance - lastMotionDistance
+            lastMotionDistance = motionDistance
+            if !hasCurrentGPSFix || motionPredatesFix {
+                liveDistanceMeters += delta
+                if isOutdoor { segmentEstimatedMeters += delta }
+                if supportsTreadmillIncline {
+                    recordTreadmillDistance(liveSegmentMeters, sampleEnd: snapshot.distanceEndDate, observedAt: date)
+                }
             }
         }
 
+        let gpsElevation = isOutdoor ? (locationService?.totalElevationGainMeters ?? 0) - segmentStartGPSElevation : 0
         if treadmillInclinePercent != nil {
-            totalElevationGainMeters = treadmillAscentMeters ?? 0
-        } else if totalElevationGainMeters <= 0, floorsAscended > 0 {
-            // Approximation fallback when absolute elevation data is unavailable.
-            totalElevationGainMeters = floorsAscended * 3.0
+            totalElevationGainMeters = completedElevation + (treadmillAscentMeters ?? 0)
+        } else if gpsElevation > 0, gpsElevation.isFinite {
+            totalElevationGainMeters = completedElevation + gpsElevation
+        } else {
+            totalElevationGainMeters = completedElevation + max(0, floorsAscended - segmentStartFloors) * 3
         }
 
-        if !usesGPSDistance || totalDistanceMeters <= 0 {
+        if !hasCurrentGPSFix {
             if let pace = snapshot.currentPaceSecondsPerKm, Self.isValidPace(pace) {
                 currentPaceSecondsPerKm = pace
             }
@@ -499,7 +745,7 @@ final class CardioSessionViewModel {
 
     private func recordTreadmillDistance(_ meters: Double, sampleEnd: Date?, observedAt date: Date) {
         guard let sampleEnd else {
-            if state == .running { inclineTracker.recordDistance(meters, elapsed: elapsedSeconds) }
+            if state == .running { inclineTracker.recordDistance(meters, elapsed: currentSegmentSeconds) }
             return
         }
         guard let startDate, sampleEnd >= startDate, sampleEnd <= date else { return }
@@ -507,15 +753,17 @@ final class CardioSessionViewModel {
         let pausedSeconds = pauseIntervals.reduce(0.0) { total, interval in
             total + max(0, min(sampleEnd, interval.end).timeIntervalSince(interval.start))
         }
-        inclineTracker.recordDistance(meters, elapsed: max(0, wallElapsed - pausedSeconds), wallElapsed: wallElapsed)
+        // The motion service restarts after each pause, so its totals already exclude paused movement.
+        let active = wallElapsed - pausedSeconds - environment.completedSeconds
+        if active > 0 { inclineTracker.recordDistance(meters, elapsed: active) }
     }
 
     private var effectiveCalorieMET: Double {
         guard usesGPSDistance, gpsDistanceForCalories > 0,
               activityType == .walking || activityType == .running else { return exercise.metValue }
         return CalorieEstimationService.outdoorPaceMET(
-            distanceMeters: gpsDistanceForCalories,
-            activeSeconds: elapsedSeconds,
+            distanceMeters: currentSegmentMeters,
+            activeSeconds: currentSegmentSeconds,
             isWalking: activityType == .walking
         ) ?? exercise.metValue
     }
@@ -524,17 +772,17 @@ final class CardioSessionViewModel {
         if state == .running, lastResumeDate != nil {
             captureMachineLevelSegment(until: now)
         }
-        guard elapsedSeconds > 0 else { return }
-        if let estimate = inclineTracker.estimatedActiveCalories(activity: activityType, bodyMassKg: bodyMassKg) {
-            estimatedCalories = estimate
+        guard currentSegmentSeconds > 0 else { return }
+        if let estimate = currentAdjustment.adjusted(segmentIncline)?.estimatedActiveCalories {
+            estimatedCalories = completedCalories + estimate
             return
         }
-        estimatedCalories = calorieService.estimate(
+        estimatedCalories = completedCalories + (calorieService.estimate(
             metValue: effectiveCalorieMET,
             bodyWeightKg: bodyMassKg,
-            durationSeconds: elapsedSeconds,
+            durationSeconds: currentSegmentSeconds,
             restSeconds: 0
-        ) ?? 0
+        ) ?? 0)
     }
 
     private func fetchCardioFitness() async {
@@ -553,9 +801,9 @@ final class CardioSessionViewModel {
     private func resetLiveMetrics() {
         inclineTracker = TreadmillInclineTracker()
         elapsedSeconds = 0
-        totalDistanceMeters = 0
+        liveDistanceMeters = 0
         totalElevationGainMeters = 0
-        stepCount = 0
+        liveSteps = 0
         cadenceStepsPerMinute = 0
         floorsAscended = 0
         machineReportedFloors = nil
@@ -576,21 +824,22 @@ final class CardioSessionViewModel {
     }
 
     private func establishWalkingStepBaseline() async {
-        guard let stepsService else { return }
+        guard let stepsService, state == .running, completedAt == nil else { return }
+        let interval = pauseIntervals.count
         do {
             let todaySteps = try await stepsService.fetchSteps(for: Date()) ?? 0
+            guard interval == pauseIntervals.count, state == .running, completedAt == nil else { return }
             baselineDaySteps = max(todaySteps, 0)
-            walkingStepCount = 0
         } catch {
-            // HealthKit steps are optional during session; keep silent fallback.
-            baselineDaySteps = nil
-            walkingStepCount = 0
+            // Motion tracking remains available if the daily baseline is unavailable.
+            return
         }
         await refreshWalkingSteps(force: true)
     }
 
     private func refreshWalkingSteps(force: Bool = false) async {
-        guard let stepsService else { return }
+        guard let stepsService, state == .running else { return }
+        let interval = pauseIntervals.count
         if !force,
            let lastStepRefreshAt,
            Date().timeIntervalSince(lastStepRefreshAt) < 8 {
@@ -599,11 +848,12 @@ final class CardioSessionViewModel {
 
         do {
             let todaySteps = try await stepsService.fetchSteps(for: Date()) ?? 0
+            guard interval == pauseIntervals.count, state == .running else { return }
             let baseline = baselineDaySteps ?? todaySteps
             baselineDaySteps = baseline
-            let delta = max(0, todaySteps - baseline)
+            let delta = completedWalkingSteps + max(0, todaySteps - baseline)
             if delta.isFinite, delta < 200_000 {
-                walkingStepCount = delta
+                walkingStepCount = max(walkingStepCount, delta)
             }
             lastStepRefreshAt = Date()
         } catch {
@@ -653,6 +903,9 @@ final class CardioSessionViewModel {
         let safeMaxMachineLevel = maxMachineLevel.flatMap { cardioUnit.normalizedMachineLevel($0) }
         let combinedSteps = max(stepCount, Int(walkingStepCount.rounded()))
 
+        let segments = environmentSegments
+        let startedOutside = segments.first?.isOutdoor ?? isOutdoor
+        let mixed = segments.contains { $0.isOutdoor != startedOutside }
         return CardioSessionRecord(
             exerciseID: exercise.id,
             exerciseName: exercise.name,
@@ -673,9 +926,12 @@ final class CardioSessionViewModel {
             autoIntensityRaw: cardioUnit.normalizedMachineLevelScore(safeAverageMachineLevel),
             startDate: startDate,
             cardioFitnessVO2Max: cardioFitnessVO2Max,
-            locationPayload: WorkoutLocationPayload(isIndoor: !isOutdoor, route: locationService?.routePoints ?? []),
+            locationPayload: WorkoutLocationPayload(
+                isIndoor: mixed ? nil : !startedOutside, route: recordedRoutePoints
+            ),
             endDate: completedAt ?? startDate.addingTimeInterval(elapsedSeconds),
-            pauseIntervals: pauseIntervals
+            pauseIntervals: pauseIntervals,
+            environmentSegments: segments
         )
     }
 }
