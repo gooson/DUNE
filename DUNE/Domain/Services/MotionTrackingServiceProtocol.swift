@@ -22,10 +22,12 @@ struct MotionTrackingSnapshot: Sendable {
 
 /// Domain-level protocol for CMPedometer-backed motion tracking.
 protocol MotionTrackingServiceProtocol: Sendable {
-    /// Start tracking from the given start date.
-    func startTracking(from startDate: Date) async throws
+    /// Begin an active interval, retaining totals from earlier intervals.
+    @MainActor func startTracking(from startDate: Date) async throws
+    /// Freeze the latest snapshot and reject updates from this interval.
+    @MainActor func pauseTracking()
     /// Stop tracking and return the latest/final snapshot.
-    func stopTracking(at endDate: Date) async -> MotionTrackingSnapshot
+    @MainActor func stopTracking(at endDate: Date) async -> MotionTrackingSnapshot
     /// Current motion snapshot (thread-safe, synchronous read).
     var latestSnapshot: MotionTrackingSnapshot { get }
 }
