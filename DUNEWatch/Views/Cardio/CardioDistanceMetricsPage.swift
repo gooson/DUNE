@@ -11,9 +11,12 @@ struct CardioDistanceMetricsPage: View {
         TimelineView(.periodic(from: .now, by: isLuminanceReduced ? 10 : 1)) { context in
             ScrollView(.vertical) {
                 VStack(alignment: .leading, spacing: usesCompactIncline ? 0 : DS.Spacing.xs) {
-                    if usesCompactIncline {
-                        compactDistanceHero
+                    if workoutManager.canSwitchEnvironment, !dynamicTypeSize.isAccessibilitySize {
+                        compactDistanceHero(at: context.date)
                     } else {
+                        if workoutManager.canSwitchEnvironment {
+                            CardioEnvironmentButton(date: context.date)
+                        }
                         distanceHeader
                         distanceValue
                     }
@@ -101,34 +104,34 @@ struct CardioDistanceMetricsPage: View {
         HStack(alignment: .firstTextBaseline) {
             distanceTitle
             Spacer(minLength: DS.Spacing.xs)
-            if workoutManager.isPaused {
+            if workoutManager.isPaused && !workoutManager.canSwitchEnvironment {
                 pausedLabel
             }
         }
     }
 
-    private var compactDistanceHero: some View {
+    private func compactDistanceHero(at date: Date) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            VStack(alignment: .leading, spacing: 0) {
-                distanceTitle
-                if workoutManager.isPaused {
-                    pausedLabel
+            HStack(alignment: .top, spacing: DS.Spacing.xxs) {
+                CardioEnvironmentButton(date: date, compact: true)
+                Spacer(minLength: 0)
+                if usesCompactIncline {
+                    TreadmillInclineButton(
+                        percent: workoutManager.treadmillInclinePercent,
+                        isCompact: true,
+                        onChange: workoutManager.setTreadmillIncline
+                    )
+                    .fixedSize()
+                } else {
+                    distanceTitle
                 }
             }
-            .frame(minHeight: 35, alignment: .topLeading)
+            .frame(height: 35, alignment: .topLeading)
 
             distanceValue
                 // Preserve the rounded digits while reclaiming unused space below their baseline.
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(height: 42, alignment: .topLeading)
-        }
-        // The bottom of the target fits into the distance font's top inset.
-        .overlay(alignment: .topTrailing) {
-            TreadmillInclineButton(
-                percent: workoutManager.treadmillInclinePercent,
-                isCompact: true,
-                onChange: workoutManager.setTreadmillIncline
-            )
         }
     }
 

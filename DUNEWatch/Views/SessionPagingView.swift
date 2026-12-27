@@ -63,7 +63,7 @@ private struct CardioSessionPagingView: View {
                     .padding(.bottom, DS.Spacing.sm)
             }
         }
-        .onChange(of: workoutManager.workoutMode) { _, _ in
+        .onChange(of: workoutManager.startDate) { _, _ in
             selectedTab = nil
         }
         .onChange(of: selectedTab) { _, tab in

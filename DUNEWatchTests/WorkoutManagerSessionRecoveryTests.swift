@@ -10,6 +10,110 @@ struct WorkoutManagerSessionRecoveryTests {
     private let dismissedWorkoutKey = "com.raftel.dailve.dismissedWorkoutStartDate"
     private let start = Date(timeIntervalSince1970: 1_800_000_000)
 
+    @Test("Only workouts with a distance-based indoor and outdoor choice can switch")
+    func environmentEligibility() {
+        #expect(WatchCardioEnvironment(mode: .strength, unit: .km) == nil)
+        for unit: CardioSecondaryUnit in [.timeOnly, .floors, .count] {
+            #expect(WatchCardioEnvironment(mode: .cardio(activityType: .walking, isOutdoor: false), unit: unit) == nil)
+        }
+        for activity: WorkoutActivityType in [.running, .cycling, .walking, .swimming, .rowing] {
+            #expect(WatchCardioEnvironment(mode: .cardio(activityType: activity, isOutdoor: true), unit: nil) != nil)
+        }
+        #expect(WatchCardioEnvironment(mode: .cardio(activityType: .elliptical, isOutdoor: false), unit: nil) == nil)
+    }
+
+    @Test("Grade calories replace only the indoor leg while HealthKit totals remain cumulative")
+    func mixedEnergyAndDistance() throws {
+        var environment = try #require(WatchCardioEnvironment(
+            mode: .cardio(activityType: .running, isOutdoor: true), unit: .km
+        ))
+        environment.close(elapsed: 120, distance: 400, hasRoute: true, sensor: 50, incline: nil)
+        let incline = try #require(TreadmillIncline(
+            changes: [.init(elapsedSeconds: 0, percent: 5)], estimatedActiveCalories: 25
+        ))
+        #expect(environment.estimatedCalories(sensor: 70, currentEstimate: 25) == 75)
+        environment.close(elapsed: 220, distance: 600, hasRoute: false, sensor: 70, incline: incline)
+        let restored = try JSONDecoder().decode(WatchCardioEnvironment.self, from: JSONEncoder().encode(environment))
+        #expect(restored.estimatedCalories(sensor: 70, currentEstimate: nil) == 75)
+        #expect(restored.estimatedCalories(sensor: 80, currentEstimate: nil) == 85)
+        let segments = restored.timeline.segments(elapsed: 240, distanceMeters: 650)
+        #expect(segments.map(\.distanceMeters) == [400, 200, 50])
+        #expect(segments.map(\.duration) == [120, 100, 20])
+        #expect(segments.map(\.hasRoute) == [true, false, false])
+        #expect(segments.compactMap(\.incline) == [incline])
+    }
+
+    @Test("Pending switches can be cancelled, run once on resume, and clear grade on reentry")
+    func pendingEnvironmentRoundTrip() async throws {
+        try await withRecoveryDefaults {
+            let manager = WorkoutManager.shared
+            try await manager.startCardioSession(
+                activityType: .running, isOutdoor: false, secondaryUnit: .km, initialIncline: 7
+            )
+            manager.pause()
+            let frozen = manager.activeElapsedTime
+            manager.confirmEnvironmentSwitch()
+            #expect(manager.hasPendingEnvironment)
+            #expect(manager.treadmillInclinePercent == 7)
+            manager.cancelPendingEnvironmentSwitch()
+            #expect(!manager.hasPendingEnvironment)
+            manager.confirmEnvironmentSwitch()
+            #expect(manager.activeElapsedTime == frozen)
+            manager.resume()
+            #expect(!manager.hasPendingEnvironment)
+            #expect(manager.workoutMode == .cardio(activityType: .running, isOutdoor: true))
+            #expect(manager.treadmillIncline == nil)
+            manager.setTreadmillIncline(13)
+            manager.confirmEnvironmentSwitch()
+            #expect(manager.treadmillInclinePercent == nil)
+            manager.setTreadmillIncline(4)
+            manager.end()
+            #expect(manager.environmentSegments.map(\.isOutdoor) == [false, true, false])
+            #expect(manager.environmentSegments.compactMap { $0.incline?.maximumPercent } == [7, 4])
+            #expect(manager.treadmillIncline == nil)
+            #expect(!manager.canSwitchEnvironment)
+            #expect(abs(manager.environmentSegments.reduce(0) { $0 + $1.duration } - manager.activeElapsedTime) < 0.001)
+        }
+    }
+
+    @Test("Ending while paused discards a pending environment")
+    func endWithPendingEnvironment() async throws {
+        try await withRecoveryDefaults {
+            let manager = WorkoutManager.shared
+            try await manager.startCardioSession(activityType: .walking, isOutdoor: true)
+            manager.pause()
+            manager.confirmEnvironmentSwitch()
+            manager.end()
+            #expect(!manager.hasPendingEnvironment)
+            #expect(manager.environmentSegments.map(\.isOutdoor) == [true])
+        }
+    }
+
+    @Test("The original HealthKit configuration cannot overwrite a recovered switch or resume plan")
+    func recoveredEnvironment() async throws {
+        try await withRecoveryDefaults {
+            let manager = WorkoutManager.shared
+            try await manager.startCardioSession(activityType: .walking, isOutdoor: true, secondaryUnit: .km)
+            let start = try #require(manager.startDate)
+            manager.confirmEnvironmentSwitch()
+            manager.setTreadmillIncline(5)
+            manager.pause()
+            manager.confirmEnvironmentSwitch()
+            let saved = try #require(UserDefaults.standard.data(forKey: recoveryKey))
+            manager.reset()
+            UserDefaults.standard.set(saved, forKey: recoveryKey)
+            let config = configuration(.walking, outdoor: true)
+            manager.restoreRecoveredSessionState(.paused, at: .now, configuration: config, startDate: start)
+            #expect(manager.workoutMode == .cardio(activityType: .walking, isOutdoor: false))
+            #expect(manager.treadmillInclinePercent == 5)
+            #expect(manager.hasPendingEnvironment)
+            manager.restoreRecoveredSessionState(.running, at: .now, configuration: config, startDate: start)
+            #expect(manager.workoutMode == .cardio(activityType: .walking, isOutdoor: true))
+            #expect(manager.environmentSegments.compactMap { $0.incline?.maximumPercent } == [5])
+            #expect(!manager.hasPendingEnvironment)
+        }
+    }
+
     @Test("Stair recovery without a usable snapshot keeps single-workout saving", arguments: [false, true])
     func missingOrCorruptSnapshot(corrupt: Bool) {
         withRecoveryDefaults {

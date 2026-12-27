@@ -109,6 +109,28 @@ final class WorkoutManager: NSObject {
 
     /// Current workout mode — determines which metrics view is shown.
     private(set) var workoutMode: WorkoutMode = .strength
+    private var environment: WatchCardioEnvironment?
+    private var currentEnvironmentHasRoute = false
+    private(set) var routeStatus = WorkoutRouteRecorder.RouteStatus.waiting
+
+    var canSwitchEnvironment: Bool { environment != nil && isActive }
+    var hasPendingEnvironment: Bool { environment?.timeline.pending == true }
+    var environmentSegments: [CardioEnvironmentSegment] {
+        environment?.timeline.segments(
+            elapsed: activeElapsedTime, distanceMeters: distance,
+            hasRoute: currentEnvironmentHasRoute, incline: currentIncline
+        ) ?? []
+    }
+
+    private func environmentElapsed(at date: Date) -> TimeInterval {
+        max(0, activeElapsedTime(at: date) - (environment?.timeline.completedSeconds ?? 0))
+    }
+
+    func currentLegDuration(at date: Date) -> TimeInterval? {
+        guard environment?.timeline.completed.isEmpty == false else { return nil }
+        return environmentElapsed(at: date)
+    }
+
     /// Session-level cardio unit metadata used by Watch cardio UI.
     private(set) var cardioSecondaryUnit: CardioSecondaryUnit?
 
@@ -216,15 +238,21 @@ final class WorkoutManager: NSObject {
     var treadmillInclinePercent: Double? { inclineTracker.percent }
     var treadmillAscentMeters: Double? {
         let ascent = inclineTracker.ascentMeters
-        return supportsTreadmillIncline && ascent > 0 && ascent < 20_000 ? ascent : nil
+        return treadmillIncline != nil && ascent > 0 && ascent < 20_000 ? ascent : nil
     }
     var treadmillIncline: TreadmillIncline? {
+        // A segment grade must never become metadata for an entire mixed workout.
+        environment?.timeline.completed.isEmpty == false ? nil : currentIncline
+    }
+    private var currentIncline: TreadmillIncline? {
         guard supportsTreadmillIncline, case .cardio(let activity, _) = workoutMode else { return nil }
         return inclineTracker.summary(activity: activity, bodyMassKg: inclineBodyMassKg)
     }
     var treadmillActiveCalories: Double? {
-        guard supportsTreadmillIncline, case .cardio(let activity, _) = workoutMode else { return nil }
-        return inclineTracker.estimatedActiveCalories(activity: activity, bodyMassKg: inclineBodyMassKg)
+        guard case .cardio(let activity, _) = workoutMode else { return nil }
+        let estimate = inclineTracker.estimatedActiveCalories(activity: activity, bodyMassKg: inclineBodyMassKg)
+        guard let environment else { return estimate }
+        return environment.estimatedCalories(sensor: activeCalories, currentEstimate: estimate)
     }
 
     /// Running samples for average HR calculation.
@@ -510,6 +538,7 @@ final class WorkoutManager: NSObject {
         self.menuRoutine = menuRoutine
         self.planEntryID = planEntryID
         let previousMode = workoutMode
+        let previousEnvironment = environment
         let previousCardioSecondaryUnit = cardioSecondaryUnit
         let previousDistance = distance
         let previousSteps = steps
@@ -525,6 +554,8 @@ final class WorkoutManager: NSObject {
         let previousIncline = inclineTracker
 
         self.workoutMode = .cardio(activityType: activityType, isOutdoor: isOutdoor)
+        self.cardioSecondaryUnit = secondaryUnit
+        environment = WatchCardioEnvironment(mode: workoutMode, unit: secondaryUnit)
         inclineTracker = TreadmillInclineTracker()
         inclineBodyMassKg = WatchConnectivityManager.shared.workoutBodyWeightKg
         inclineRecoverySavedAt = nil
@@ -532,7 +563,6 @@ final class WorkoutManager: NSObject {
             inclineTracker.setPercent(initialIncline, elapsed: 0)
         }
         self.currentSetWeightKg = nil
-        self.cardioSecondaryUnit = secondaryUnit
         self.distance = 0
         self.lastAnnouncedKilometer = 0
         self.latestDistanceMilestone = nil
@@ -582,6 +612,7 @@ final class WorkoutManager: NSObject {
             self.planEntryID = nil
             // Restore state on failure to prevent inconsistent workoutMode
             workoutMode = previousMode
+            environment = previousEnvironment
             cardioSecondaryUnit = previousCardioSecondaryUnit
             distance = previousDistance
             steps = previousSteps
@@ -605,6 +636,7 @@ final class WorkoutManager: NSObject {
         menuRoutine = snapshot.routine
         planEntryID = snapshot.planEntryID
         self.workoutMode = .strength
+        environment = nil
         inclineTracker = TreadmillInclineTracker()
         self.currentSetWeightKg = nil
         self.cardioSecondaryUnit = nil
@@ -645,6 +677,9 @@ final class WorkoutManager: NSObject {
     /// Common HK session setup shared by strength and cardio flows.
     private func startHKSession(config: HKWorkoutConfiguration, templateName: String) async throws {
         sessionGeneration = UUID()
+        currentEnvironmentHasRoute = false
+        routeStatus = .waiting
+        WorkoutRouteRecorder.clearCheckpoint()
         routeRecorder?.cancel()
         routeRecorder = nil
         liveElevation = WatchElevationProfile()
@@ -704,8 +739,15 @@ final class WorkoutManager: NSObject {
         // enable explicitly so workoutBuilder(_:didCollectDataOf:) receives updates.
         dataSource.enableCollection(for: HKQuantityType(.stepCount), predicate: nil)
         dataSource.enableCollection(for: HKQuantityType(.flightsClimbed), predicate: nil)
-        if case .cardio(let activityType, _) = workoutMode, activityType.isStairBased {
-            dataSource.enableCollection(for: HKQuantityType(.distanceWalkingRunning), predicate: nil)
+        if case .cardio(let activityType, _) = workoutMode {
+            // Explicitly customized data sources don't change their collected types with an activity.
+            if activityType.isStairBased || [WorkoutActivityType.walking, .running, .hiking].contains(activityType) {
+                dataSource.enableCollection(for: HKQuantityType(.distanceWalkingRunning), predicate: nil)
+            } else if activityType == .cycling {
+                dataSource.enableCollection(for: HKQuantityType(.distanceCycling), predicate: nil)
+            } else if activityType == .swimming {
+                dataSource.enableCollection(for: HKQuantityType(.distanceSwimming), predicate: nil)
+            }
         }
         newBuilder.dataSource = dataSource
 
@@ -812,6 +854,7 @@ final class WorkoutManager: NSObject {
         }
         if ProcessInfo.processInfo.arguments.contains("--ui-watch-outdoor-elevation"),
            case .cardio(_, true) = workoutMode {
+            routeStatus = .recording
             let now = Date()
             for index in 0..<25 {
                 liveElevation.observe(altitude: 100 + Double(index) * 2, at: now.addingTimeInterval(Double(index - 24) * 15), beginsSegment: index == 0)
@@ -880,10 +923,60 @@ final class WorkoutManager: NSObject {
         setMachineLevel(baseline + delta)
     }
 
+    func confirmEnvironmentSwitch() {
+        guard canSwitchEnvironment, !hasPendingEnvironment else { return }
+        let now = Date()
+        if isPaused {
+            environment?.timeline.togglePending()
+        } else {
+            switchEnvironment(at: now)
+        }
+        lastInteractionDate = now
+        persistRecoveryState()
+    }
+
+    func cancelPendingEnvironmentSwitch() {
+        guard canSwitchEnvironment, isPaused, hasPendingEnvironment else { return }
+        environment?.timeline.togglePending()
+        persistRecoveryState()
+    }
+
+    private func switchEnvironment(at date: Date) {
+        guard var next = environment, case .cardio(let activity, let wasOutdoor) = workoutMode else { return }
+        let elapsed = activeElapsedTime(at: date)
+        guard elapsed >= next.timeline.completedSeconds else { return }
+        stopRouteCapture(at: date)
+        if currentEnvironmentHasRoute, let startDate {
+            WorkoutRouteRecorder.checkpoint(capturedRoute, for: startDate)
+        }
+        next.close(
+            elapsed: elapsed, distance: distance, hasRoute: currentEnvironmentHasRoute,
+            sensor: activeCalories, incline: currentIncline
+        )
+        environment = next
+        workoutMode = .cardio(activityType: activity, isOutdoor: !wasOutdoor)
+        currentEnvironmentHasRoute = false
+        capturedPlace = nil
+        routeStatus = .waiting
+        liveElevation = WatchElevationProfile()
+        inclineTracker = TreadmillInclineTracker()
+        inclineTracker.rebase(distanceMeters: distance, elapsed: 0)
+        inclineRecoverySavedAt = nil
+        fetchTreadmillBodyMassIfNeeded()
+
+        // A new activity closes the preceding one while the builder keeps cumulative statistics.
+        if let session {
+            let config = session.workoutConfiguration
+            config.locationType = next.timeline.isOutdoor ? .outdoor : .indoor
+            session.beginNewActivity(configuration: config, date: date, metadata: nil)
+        }
+        startRouteCaptureIfNeeded(at: date)
+    }
+
     func setTreadmillIncline(_ percent: Double) {
         guard isActive, supportsTreadmillIncline else { return }
         let now = Date()
-        if inclineTracker.setPercent(percent, elapsed: activeElapsedTime(at: now)) {
+        if inclineTracker.setPercent(percent, elapsed: environmentElapsed(at: now)) {
             lastInteractionDate = now
             persistRecoveryState()
         }
@@ -922,9 +1015,9 @@ final class WorkoutManager: NSObject {
 
     func resume() {
         if let session {
+            session.resume()
             endPause(at: Date())
             enqueueMirrorSnapshot()
-            session.resume()
             return
         }
         if isSimulatedSessionActive {
@@ -944,7 +1037,7 @@ final class WorkoutManager: NSObject {
         let endDate = Date()
         stairIntervalCueTask?.cancel()
         stairIntervalCueTask = nil
-        stopRouteCapture()
+        stopRouteCapture(at: endDate)
         completedDuration = activeElapsedTime(at: endDate)
         captureFitnessMachineFloors(at: endDate)
         captureMachineLevelSegment(until: endDate)
@@ -1290,6 +1383,9 @@ final class WorkoutManager: NSObject {
     }
 
     func reset() {
+        environment = nil
+        currentEnvironmentHasRoute = false
+        routeStatus = .waiting
         stairStepCounter = StairMachineStepCounter()
         completedFitnessMachineFloors = nil
         // Keep the acknowledgement after clearing the recovery snapshot. A later recovery
@@ -1402,7 +1498,7 @@ final class WorkoutManager: NSObject {
             restoreRecoveredSessionState(
                 recovered.state,
                 at: Date(),
-                configuration: recovered.workoutConfiguration,
+                configuration: recovered.currentActivity.workoutConfiguration,
                 startDate: recoveredStartDate
             )
 
@@ -1438,7 +1534,7 @@ final class WorkoutManager: NSObject {
                 }
             }
             if supportsTreadmillIncline {
-                inclineTracker.rebase(distanceMeters: distance, elapsed: activeElapsedTime)
+                inclineTracker.rebase(distanceMeters: distance, elapsed: environmentElapsed(at: Date()))
                 fetchTreadmillBodyMassIfNeeded()
             }
             runningVoiceFeedback.resetProgress(
@@ -1475,7 +1571,7 @@ final class WorkoutManager: NSObject {
             if let stats = builder.statistics(for: type),
                let meters = stats.sumQuantity()?.doubleValue(for: .meter()),
                meters > 0, meters < 500_000 {
-                distance = meters
+                distance = environment == nil ? meters : max(distance, meters)
                 updatePace()
                 break
             }
@@ -1538,7 +1634,10 @@ final class WorkoutManager: NSObject {
             strengthExerciseStartedAt: workoutMode == .strength ? strengthExerciseStartedAt : nil,
             strengthBodyWeightKg: workoutMode == .strength ? strengthBodyWeightKg : nil,
             isStrengthExerciseProposed: workoutMode == .strength ? isStrengthExerciseProposed : nil,
-            inclineTracker: supportsTreadmillIncline && treadmillInclinePercent != nil ? inclineTracker : nil
+            inclineTracker: supportsTreadmillIncline && treadmillInclinePercent != nil ? inclineTracker : nil,
+            environment: environment,
+            environmentDistance: environment == nil ? nil : distance,
+            environmentCalories: environment == nil ? nil : activeCalories
         )
         guard let data = try? JSONEncoder().encode(state),
               data.count < 64_000 else { return }
@@ -1552,6 +1651,7 @@ final class WorkoutManager: NSObject {
         configuration: HKWorkoutConfiguration? = nil,
         startDate recoveredStartDate: Date? = nil
     ) {
+        environment = nil
         restoreRecoveryState(matching: recoveredStartDate)
         // HealthKit retains the session identity even when our local snapshot is unavailable.
         // Resolve it before pause accounting, which can persist another recovery snapshot.
@@ -1559,15 +1659,26 @@ final class WorkoutManager: NSObject {
         if let configuration {
             if configuration.activityType == .traditionalStrengthTraining {
                 workoutMode = .strength
+                environment = nil
                 cardioSecondaryUnit = nil
             } else {
+                let activity = WorkoutActivityType(healthKit: configuration.activityType)
+                if case .cardio(let saved, _) = workoutMode, saved != activity {
+                    environment = nil
+                }
                 workoutMode = .cardio(
-                    activityType: WorkoutActivityType(healthKit: configuration.activityType),
-                    isOutdoor: configuration.locationType == .outdoor
+                    activityType: activity,
+                    isOutdoor: environment?.timeline.isOutdoor ?? (configuration.locationType == .outdoor)
                 )
                 templateSnapshot = nil
                 completedSetsData = []
             }
+        }
+        if environment == nil {
+            environment = WatchCardioEnvironment(mode: workoutMode, unit: cardioSecondaryUnit)
+        }
+        if let startDate, environment?.timeline.completed.contains(where: \.hasRoute) == true {
+            capturedRoute = WorkoutRouteRecorder.restoreCheckpoint(for: startDate)
         }
         isRecoveredSession = !isCardioMode && templateSnapshot == nil
         if isStairMachineWorkout, recoveredState == .paused || pauseStart != nil || stairStepCounter.isTrackingPause {
@@ -1606,6 +1717,11 @@ final class WorkoutManager: NSObject {
         completedSetsData = state.completedSets
         startDate = state.startDate
         workoutMode = state.workoutMode ?? .strength
+        environment = state.environment
+        if let environment {
+            distance = max(environment.timeline.completedMeters, state.environmentDistance ?? 0)
+            activeCalories = state.environmentCalories ?? 0
+        }
         strengthElapsedByExerciseID = state.strengthElapsedByExerciseID ?? [:]
         strengthExerciseStartedAt = state.strengthExerciseStartedAt
         isStrengthExerciseProposed = state.isStrengthExerciseProposed ?? false
@@ -1640,6 +1756,7 @@ final class WorkoutManager: NSObject {
 
     private func clearRecoveryState() {
         UserDefaults.standard.removeObject(forKey: Self.recoveryKey)
+        WorkoutRouteRecorder.clearCheckpoint()
         clearMachineLevelRecoveryHistory()
     }
 
@@ -1887,16 +2004,18 @@ final class WorkoutManager: NSObject {
         guard !Self.isSimulatorRuntime, !isSessionEnded, !isPaused,
               routeRecorder == nil, session?.state == .running,
               WorkoutRouteRecorder.shouldRecord(mode: workoutMode)
-                || WorkoutRouteRecorder.shouldCapturePlace(mode: workoutMode) else { return }
+                || (WorkoutRouteRecorder.shouldCapturePlace(mode: workoutMode)
+                    && environment?.timeline.completed.isEmpty != false) else { return }
         let recorder = WorkoutRouteRecorder()
         recorder.onElevationUpdate = { [weak self] profile in self?.liveElevation = profile }
+        recorder.onRouteStatus = { [weak self] status in self?.routeStatus = status }
         routeRecorder = recorder
         recorder.start(at: date, capturesPlaceOnly: WorkoutRouteRecorder.shouldCapturePlace(mode: workoutMode))
     }
 
-    private func stopRouteCapture() {
+    private func stopRouteCapture(at date: Date) {
         guard let routeRecorder else { return }
-        capturedRoute = routeRecorder.stop()
+        currentEnvironmentHasRoute = routeRecorder.finishEnvironment(at: date, appendingTo: &capturedRoute)
         capturedPlace = routeRecorder.capturedPlace
         self.routeRecorder = nil
     }
@@ -1904,10 +2023,10 @@ final class WorkoutManager: NSObject {
     static func finishCardioWorkout(
         builder: HKWorkoutBuilder, mode: WorkoutMode, capturedPlace: WorkoutPlace?,
         startedAt: Date?, endedAt: Date, treadmillIncline: TreadmillIncline? = nil,
-        treadmillAscentMeters: Double? = nil
+        treadmillAscentMeters: Double? = nil, allowsPlaceLookup: Bool = true
     ) async throws -> HKWorkout? {
         var place = capturedPlace
-        if place == nil, WorkoutRouteRecorder.shouldCapturePlace(mode: mode), let startedAt {
+        if allowsPlaceLookup, place == nil, WorkoutRouteRecorder.shouldCapturePlace(mode: mode), let startedAt {
             let recorder = WorkoutRouteRecorder()
             place = await recorder.capturePlaceAtWorkoutEnd(
                 workoutStartedAt: startedAt, endedAt: endedAt
@@ -2046,10 +2165,11 @@ final class WorkoutManager: NSObject {
             lastMachineLevelSampleDate = date
         }
         if wasPaused, supportsTreadmillIncline {
-            inclineTracker.rebase(distanceMeters: distance, elapsed: activeElapsedTime(at: date))
+            inclineTracker.rebase(distanceMeters: distance, elapsed: environmentElapsed(at: date))
         }
         isPaused = false
         if wasPaused, announcesResume, !isSessionEnded {
+            if hasPendingEnvironment { switchEnvironment(at: date) }
             routeRecorder?.resume(at: date)
             startRouteCaptureIfNeeded(at: date)
             startStairExitMonitoringIfNeeded()
@@ -2059,6 +2179,7 @@ final class WorkoutManager: NSObject {
             )
             announceRunning(.resumed)
         }
+        if !announcesResume, hasPendingEnvironment { environment?.timeline.togglePending() }
         lastInteractionDate = date
         persistRecoveryState()
     }
@@ -2302,7 +2423,7 @@ extension WorkoutManager: HKWorkoutSessionDelegate {
                 beginPause(at: date)
                 enqueueMirrorSnapshot()
             case .ended:
-                stopRouteCapture()
+                stopRouteCapture(at: date)
                 let endedRoute = capturedRoute
                 capturedRoute = []
                 let endedPlace = capturedPlace
@@ -2325,7 +2446,8 @@ extension WorkoutManager: HKWorkoutSessionDelegate {
                 isFinalizingWorkout = true
                 notifyWorkoutEndedIfNeeded()
                 // Keep the normal HealthKit save budget after the optional end-time lookup.
-                let needsPlace = endedPlace == nil && WorkoutRouteRecorder.shouldCapturePlace(mode: endedWorkoutMode)
+                let needsPlace = environment?.timeline.completed.isEmpty != false
+                    && endedPlace == nil && WorkoutRouteRecorder.shouldCapturePlace(mode: endedWorkoutMode)
                 let lookupAllowance = needsPlace ? WorkoutRouteRecorder.finalPlaceWaitSeconds : 0
                 startFinalizationTimeoutWatchdog(timeout: 6 + lookupAllowance)
                 defer {
@@ -2353,7 +2475,8 @@ extension WorkoutManager: HKWorkoutSessionDelegate {
                         let workout = try await Self.finishCardioWorkout(
                             builder: endedBuilder, mode: endedWorkoutMode, capturedPlace: endedPlace,
                             startedAt: endedStartDate, endedAt: date,
-                            treadmillIncline: treadmillIncline, treadmillAscentMeters: treadmillAscentMeters
+                            treadmillIncline: treadmillIncline, treadmillAscentMeters: treadmillAscentMeters,
+                            allowsPlaceLookup: needsPlace
                         )
                         if session === workoutSession,
                            let workoutID = workout?.uuid.uuidString, !workoutID.isEmpty {
@@ -2510,7 +2633,7 @@ extension WorkoutManager: HKLiveWorkoutBuilderDelegate {
                 heartRateSamples.append(bpm)
             }
             if let kcal = caloriesValue {
-                activeCalories = kcal
+                activeCalories = environment == nil ? kcal : max(activeCalories, kcal)
             }
             if let meters = distanceValue {
                 updateDistance(meters)
@@ -2531,10 +2654,12 @@ extension WorkoutManager: HKLiveWorkoutBuilderDelegate {
 
     private func updateDistance(_ meters: Double) {
         guard meters.isFinite, (0..<500_000).contains(meters) else { return }
+        // Live builder totals are cumulative. A delayed sample must not move a boundary backwards.
+        guard environment == nil || meters >= distance else { return }
         distance = meters
         if supportsTreadmillIncline, !isPaused, !isSessionEnded {
             let now = Date()
-            inclineTracker.recordDistance(meters, elapsed: activeElapsedTime(at: now))
+            inclineTracker.recordDistance(meters, elapsed: environmentElapsed(at: now))
             if treadmillInclinePercent != nil, now.timeIntervalSince(inclineRecoverySavedAt ?? .distantPast) >= 15 {
                 persistRecoveryState()
             }
@@ -2746,6 +2871,35 @@ struct WorkoutSessionTemplate: Codable, Sendable {
     }
 }
 
+/// Replaces only the current graded treadmill portion of a cumulative HealthKit energy reading.
+struct WatchCardioEnvironment: Codable {
+    var timeline: CardioEnvironmentTimeline
+    private var sensorAtBoundary = 0.0
+    private var estimateAtBoundary: Double?
+
+    init?(mode: WorkoutMode, unit: CardioSecondaryUnit?) {
+        guard case .cardio(let activity, let isOutdoor) = mode else { return nil }
+        // Direct starts and pre-unit recovery snapshots use the preview's distance fallback.
+        let usesDistance = unit?.usesDistanceField ?? (activity.isDistanceBased && activity != .elliptical)
+        guard usesDistance, unit?.isIndoorOnly != true else { return nil }
+        timeline = CardioEnvironmentTimeline(isOutdoor: isOutdoor)
+    }
+
+    func estimatedCalories(sensor: Double, currentEstimate: Double?) -> Double? {
+        guard currentEstimate != nil || estimateAtBoundary != nil else { return nil }
+        let current = currentEstimate ?? max(0, sensor - sensorAtBoundary)
+        let total = (estimateAtBoundary ?? sensorAtBoundary) + current
+        return (0..<10_000).contains(total) ? total : nil
+    }
+
+    mutating func close(elapsed: TimeInterval, distance: Double, hasRoute: Bool,
+                        sensor: Double, incline: TreadmillIncline?) {
+        estimateAtBoundary = estimatedCalories(sensor: sensor, currentEstimate: incline?.estimatedActiveCalories)
+        sensorAtBoundary = sensor
+        timeline.switchNow(elapsed: elapsed, distanceMeters: distance, hasRoute: hasRoute, incline: incline)
+    }
+}
+
 /// Persisted state for crash recovery (C4).
 private struct WorkoutRecoveryState: Codable {
     let template: WorkoutSessionTemplate?
@@ -2775,6 +2929,9 @@ private struct WorkoutRecoveryState: Codable {
     let strengthBodyWeightKg: Double?
     let isStrengthExerciseProposed: Bool?
     let inclineTracker: TreadmillInclineTracker?
+    let environment: WatchCardioEnvironment?
+    let environmentDistance: Double?
+    let environmentCalories: Double?
 }
 
 private struct MachineLevelRecoveryEntry: Codable {

@@ -95,6 +95,10 @@ struct SessionSummaryView: View {
                 }
                 .padding(.vertical, DS.Spacing.xs)
 
+                if summarySegments.count > 1 {
+                    environmentSummary
+                }
+
                 if let saveError {
                     VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                         Label("Save Error", systemImage: "exclamationmark.circle.fill")
@@ -189,9 +193,43 @@ struct SessionSummaryView: View {
         }
     }
 
+    private var summarySegments: [CardioEnvironmentSegment] {
+        guard workoutManager.isCardioMode else { return [] }
+        if hasSaved, let record = savedRecords.first { return record.environmentSegments }
+        return workoutManager.environmentSegments
+    }
+
+    private var environmentSummary: some View {
+        let segments = summarySegments
+        return VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+            Text("Workout segments")
+                .font(DS.Typography.tileTitle)
+                .accessibilityValue(Text(segments.count.formatted()))
+                .accessibilityIdentifier("watch-cardio-environment-summary")
+            ForEach(segments.enumerated(), id: \.offset) { index, segment in
+                let duration = Duration.seconds(segment.duration).formatted(.time(pattern: .minuteSecond))
+                let distance = (segment.distanceMeters / 1_000).formatted(.number.precision(.fractionLength(2)))
+                VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                    HStack {
+                        Text(segment.isOutdoor ? String(localized: "Outdoor") : String(localized: "Indoor"))
+                            .foregroundStyle(segment.isOutdoor ? DS.Color.positive : DS.Color.warmGlow)
+                        Spacer(minLength: DS.Spacing.xs)
+                        Text(duration).monospacedDigit()
+                    }
+                    Text(verbatim: "\(distance) km")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+                .font(.caption.weight(.semibold))
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("watch-cardio-environment-segment-\(index)")
+            }
+        }
+    }
+
     private var summaryActions: some View {
         HStack(spacing: DS.Spacing.xs) {
-            if workoutManager.treadmillIncline != nil {
+            if workoutManager.treadmillIncline != nil || summarySegments.contains(where: { $0.incline != nil }) {
                 Button {
                     showInclineHistory = true
                 } label: {
@@ -235,16 +273,27 @@ struct SessionSummaryView: View {
             .scrollBounceBehavior(.basedOnSize)
         }
         .sheet(isPresented: $showInclineHistory) {
-            if let incline = workoutManager.treadmillIncline {
-                ScrollView {
+            ScrollView {
+                if let incline = workoutManager.treadmillIncline {
                     TreadmillInclineHistoryView(
                         incline: incline, duration: workoutManager.activeElapsedTime(at: endDate),
                         estimatedAscentMeters: workoutManager.treadmillAscentMeters, showsCalories: false
                     )
                     .padding()
+                } else {
+                    ForEach(summarySegments.enumerated(), id: \.offset) { index, segment in
+                        if let incline = segment.incline {
+                            Text("Segment \(index + 1)")
+                                .font(.caption)
+                            TreadmillInclineHistoryView(
+                                incline: incline, duration: segment.duration, showsCalories: false
+                            )
+                            .padding()
+                        }
+                    }
                 }
-                .scrollBounceBehavior(.basedOnSize)
             }
+            .scrollBounceBehavior(.basedOnSize)
         }
         .sheet(isPresented: $showEffortInput) {
             SessionEffortInputSheet(
@@ -914,6 +963,7 @@ struct SessionSummaryView: View {
             rpe: effort,
             autoIntensityRaw: workoutManager.cardioMachineAutoIntensityRaw
         )
+        record.environmentSegments = workoutManager.environmentSegments
         record.stairFloorEstimate = workoutManager.stairFloorEstimate
         modelContext.insert(record)
         if let place = workoutManager.completedPlace, case let .cardio(_, isOutdoor) = workoutManager.workoutMode {

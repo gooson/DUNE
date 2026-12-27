@@ -44,6 +44,39 @@ struct WorkoutRouteRecorderTests {
         }
     }
 
+    @Test("A short indoor break never bridges outdoor fixes, even after a recovery")
+    func outdoorLegsAndLateFixes() {
+        defer { WorkoutRouteRecorder.clearCheckpoint() }
+        var route: [WorkoutRoutePoint] = []
+        let first = WorkoutRouteRecorder(locationManager: LocationProvider())
+        first.start(at: date)
+        first.receive([location(1), location(3, longitude: 127.0001), location(5)], at: date.addingTimeInterval(4))
+        let recordedFirst = first.finishEnvironment(at: date.addingTimeInterval(4), appendingTo: &route)
+        #expect(recordedFirst)
+        #expect(route.count == 2)
+        first.receive([location(6)], at: date.addingTimeInterval(6))
+        WorkoutRouteRecorder.checkpoint(route, for: date)
+        #expect(WorkoutRouteRecorder.restoreCheckpoint(for: date.addingTimeInterval(1)).isEmpty)
+        route = WorkoutRouteRecorder.restoreCheckpoint(for: date)
+        let second = WorkoutRouteRecorder(locationManager: LocationProvider())
+        second.start(at: date.addingTimeInterval(9))
+        second.receive([location(8), location(10), location(12, longitude: 127.0001)], at: date.addingTimeInterval(12))
+        let recordedSecond = second.finishEnvironment(at: date.addingTimeInterval(13), appendingTo: &route)
+        #expect(recordedSecond)
+        #expect(WorkoutRouteSaveJob.segments(route).map(\.count) == [2, 2])
+        #expect(route.map { $0.timestamp.timeIntervalSince(date) } == [1, 3, 10, 12])
+        let denied = LocationProvider()
+        denied.authorizationStatus = .denied
+        let third = WorkoutRouteRecorder(locationManager: denied)
+        var status = WorkoutRouteRecorder.RouteStatus.waiting
+        third.onRouteStatus = { status = $0 }
+        third.start(at: date.addingTimeInterval(14))
+        #expect(status == .unavailable)
+        let recordedThird = third.finishEnvironment(at: date.addingTimeInterval(15), appendingTo: &route)
+        #expect(!recordedThird)
+        #expect(route.count == 4)
+    }
+
     @Test("Permission is requested once; denial and a late grant after stop never start GPS")
     func authorizationLifecycle() {
         let provider = LocationProvider()

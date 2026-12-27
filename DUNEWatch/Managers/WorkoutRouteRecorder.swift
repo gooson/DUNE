@@ -22,6 +22,8 @@ extension CLLocationManager: WorkoutRouteLocationProviding {}
 /// Collects real Watch GPS points only. HealthKit remains the source of workout distance.
 @MainActor
 final class WorkoutRouteRecorder: NSObject, CLLocationManagerDelegate {
+    enum RouteStatus { case waiting, unavailable, recording }
+    var onRouteStatus: ((RouteStatus) -> Void)?
     static let finalPlaceWaitSeconds: TimeInterval = 3
     private let locationManager: any WorkoutRouteLocationProviding
     private(set) var points: [WorkoutRoutePoint] = []
@@ -104,6 +106,44 @@ final class WorkoutRouteRecorder: NSObject, CLLocationManagerDelegate {
         return WorkoutLocationPayload.normalizedRoute(points)
     }
 
+    /// Each newly started recorder owns a separate outdoor leg, even across short indoor breaks.
+    func finishEnvironment(at date: Date, appendingTo previous: inout [WorkoutRoutePoint]) -> Bool {
+        let points = stop().filter { $0.timestamp <= date }
+        guard !WorkoutRouteSaveJob.segments(points).isEmpty else { return false }
+        previous = WorkoutLocationPayload.normalizedRoute(previous + points)
+        return true
+    }
+
+    private struct Checkpoint: Codable {
+        let start: Date
+        let points: [WorkoutRoutePoint]
+    }
+
+    // Coordinates do not belong in UserDefaults. Retain only the bounded, closed outdoor legs
+    // in a protected, non-backed-up cache until the workout summary is dismissed.
+    private static var checkpointURL: URL { URL.cachesDirectory.appending(path: "watch-outdoor-legs.json") }
+
+    static func checkpoint(_ points: [WorkoutRoutePoint], for start: Date) {
+        do {
+            let data = try JSONEncoder().encode(Checkpoint(start: start, points: points))
+            try data.write(to: checkpointURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+        } catch {
+            Logger(subsystem: "com.raftel.dailve", category: "WatchWorkoutRoute")
+                .warning("Could not checkpoint outdoor route for recovery")
+        }
+    }
+
+    static func restoreCheckpoint(for start: Date) -> [WorkoutRoutePoint] {
+        guard let data = try? Data(contentsOf: checkpointURL),
+              let saved = try? JSONDecoder().decode(Checkpoint.self, from: data),
+              saved.start == start else { return [] }
+        return WorkoutLocationPayload.normalizedRoute(saved.points)
+    }
+
+    static func clearCheckpoint() {
+        try? FileManager.default.removeItem(at: checkpointURL)
+    }
+
     func cancel() {
         _ = stop()
         points = []
@@ -129,12 +169,14 @@ final class WorkoutRouteRecorder: NSObject, CLLocationManagerDelegate {
                 if latestPlaceSample == nil { schedulePlaceRetries() }
                 locationManager.requestLocation()
             } else {
+                onRouteStatus?(.waiting)
                 locationManager.startUpdatingLocation()
             }
         case .notDetermined:
             if requestsPermission { locationManager.requestWhenInUseAuthorization() }
         default:
             previousPoint = nil
+            onRouteStatus?(.unavailable)
             stopUpdates()
         }
     }
@@ -225,6 +267,7 @@ final class WorkoutRouteRecorder: NSObject, CLLocationManagerDelegate {
                 point.startsNewSegment = interval > 30 || previousPoint.distance(to: point) >= 100
             }
             points.append(point)
+            if !point.startsNewSegment { onRouteStatus?(.recording) }
             elevationProfile.observe(altitude: point.altitude, at: point.timestamp, beginsSegment: point.startsNewSegment)
             onElevationUpdate?(elevationProfile)
             previousPoint = point
