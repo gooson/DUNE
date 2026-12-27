@@ -2,16 +2,19 @@
 """Clean local refs/worktrees only after confirming a merged GitHub PR."""
 
 import argparse
-from contextlib import ExitStack, redirect_stderr, redirect_stdout
+from contextlib import ExitStack, closing, redirect_stderr, redirect_stdout
 import fcntl
 import hashlib
 import importlib.util
 import json
 import os
+import plistlib
 from pathlib import Path
 import re
 import shlex
 import shutil
+import sqlite3
+import stat
 import subprocess
 import sys
 import tempfile
@@ -77,7 +80,17 @@ def repository(root):
     return match[1]
 
 
-def merged_pr(root, repo, head, base):
+def merged_pr(root, repo, head, base, connector=None):
+    if connector is not None:
+        if (connector.get("merged") is not True or connector.get("base") != "main"
+                or connector.get("head_repo_full_name") != repo
+                or connector.get("head_sha") != head):
+            return None
+        merge = connector.get("merge_commit_sha", "")
+        if (re.fullmatch(r"[0-9a-f]{40,64}", merge) and ancestor(root, merge, base)
+                and git(root, "rev-parse", merge + "^2").stdout.strip() == head):
+            return connector["number"]
+        return None
     result = run(["gh", "api", "--hostname", "github.com",
                   f"repos/{repo}/commits/{head}/pulls?per_page=100"], timeout=10)
     pulls = json.loads(result.stdout)
@@ -91,7 +104,7 @@ def merged_pr(root, repo, head, base):
             merge = pr.get("merge_commit_sha", "")
             if (re.fullmatch(r"[0-9a-f]{40,64}", pr_head)
                     and re.fullmatch(r"[0-9a-f]{40,64}", merge)
-                    and ancestor(root, head, pr_head) and ancestor(root, merge, base)):
+                    and head == pr_head and ancestor(root, merge, base)):
                 return pr["number"]
     return None
 
@@ -104,11 +117,106 @@ def process_uses(path):
     lsof = shutil.which("lsof")
     if lsof is None:
         raise RuntimeError("lsof unavailable; cannot check active files and directories")
-    result = run([lsof, "-nP", "-Fn"], timeout=10, check=False)
+    result = run([lsof, "-nP", "-p", f"^{os.getpid()}", "-Fn"], timeout=10, check=False)
     if result.returncode != 0 or not result.stdout.strip():
         raise RuntimeError("Cannot inspect active files and working directories")
     return any(Path(line[1:]).is_relative_to(path)
                for line in result.stdout.splitlines() if line.startswith("n/"))
+
+
+def archived_owner(path, branch):
+    database = Path.home() / ".codex/state_5.sqlite"
+    with closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True, timeout=1)) as db:
+        rows = db.execute(
+            "SELECT id, cwd, git_branch, archived, source FROM threads "
+            "WHERE cwd = ? OR instr(cwd, ? || '/') = 1 OR git_branch = ?",
+            (str(path), str(path), branch)).fetchall()
+    owners = set()
+    linked = set()
+    for thread, cwd, ref, archived, source in rows:
+        if source.startswith("{"):
+            agent = json.loads(source).get("subagent")
+            if isinstance(agent, dict):
+                if cwd == str(path) and ref == branch and archived == 1:
+                    linked.add(agent.get("thread_spawn", {}).get("parent_thread_id"))
+                continue
+        if archived != 1:
+            return False
+        if cwd == str(path):
+            owners.add(thread)
+            if ref == branch:
+                linked.add(thread)
+    return path is None or bool(owners & linked)
+
+
+def verification_files(path, ignored):
+    """Only accept pipeline records and artifacts referenced by those records."""
+    allowed = {"", ".codex-checks/worktree-simulators.json",
+               ".codex-checks/worktree-simulators.lock", ".codex-checks/pipeline/worktree.lock"}
+    caches = set()
+    for name in ignored:
+        if not name:
+            continue
+        file = path / name
+        if name.startswith(".deriveddata/"):
+            cache = path.joinpath(*Path(name).parts[:2])
+            if cache not in caches:
+                info = cache / "info.plist"
+                if info.resolve() != info or not info.is_file():
+                    return False
+                workspace = plistlib.loads(info.read_bytes()).get("WorkspacePath")
+                if workspace != str(path / "DUNE/DUNE.xcodeproj"):
+                    return False
+                caches.add(cache)
+            parts = Path(name).parts
+            if (len(parts) < 3 or ".git" in parts or parts[2] not in {
+                    "Build", "Logs", "TestResults", "info.plist", "ModuleCache.noindex",
+                    "SDKExplicitPrecompiledModules", "CompilationCache.noindex", "SDKStatCaches.noindex"}):
+                return False
+            allowed.add(name)
+            continue
+        if file.resolve() != file or not stat.S_ISREG(file.lstat().st_mode) or file.stat().st_nlink != 1:
+            return False
+        if re.fullmatch(r"\.xcodebuild/[^/]+\.log\.result\.json", name):
+            result = json.loads(file.read_text())
+            log = name.removesuffix(".result.json")
+            if (result.get("schema_version") == 1 and result.get("log_path") == str(path / log)
+                    and result.get("status") in ("passed", "failed")):
+                allowed.update((name, log, log + ".host.json"))
+        match = re.fullmatch(r"\.codex-checks/pipeline/(check|phase)-([a-f0-9]{24})\.json", name)
+        if not match:
+            continue
+        record = json.loads(file.read_text())
+        kind, key = match.groups()
+        identifier = record.get("id" if kind == "check" else "phase")
+        if (record.get("schema_version") != 1 or record.get("worktree") != str(path)
+                or not isinstance(identifier, str) or hashlib.sha256(identifier.encode()).hexdigest()[:24] != key):
+            return False
+        allowed.add(name)
+        if kind == "check":
+            attempts = record.get("attempts")
+            if (not attempts or attempts[-1].get("status") not in ("success", "failed", "timeout", "interrupted")
+                    or attempts[-1].get("pending_group_exit")):
+                return False
+            for attempt in attempts:
+                log = attempt.get("log", "")
+                if re.fullmatch(rf"check-{key}-[a-f0-9]{{32}}\.log", log):
+                    relative = ".codex-checks/pipeline/" + log
+                    if relative in ignored:
+                        if hashlib.sha256((path / relative).read_bytes()).hexdigest() != attempt.get("log_hash"):
+                            return False
+                        allowed.add(relative)
+                if any(arg in (".codex-checks/theme-ship/verify-existing.py",
+                               str(path / ".codex-checks/theme-ship/verify-existing.py"))
+                       for arg in attempt.get("command", [])):
+                    allowed.add(".codex-checks/theme-ship/verify-existing.py")
+        else:
+            review = record.get("review", {})
+            if (review.get("file") == ".codex-checks/theme-ship/review.md"
+                    and review["file"] in ignored
+                    and hashlib.sha256((path / review["file"]).read_bytes()).hexdigest() == review.get("hash")):
+                allowed.add(review["file"])
+    return set(ignored) <= allowed
 
 
 def protected(root, item, caller, primary, head):
@@ -127,9 +235,10 @@ def protected(root, item, caller, primary, head):
     if git(path, "status", "--porcelain", "--untracked-files=all").stdout:
         return "uncommitted or untracked files"
     ignored = git(path, "ls-files", "--others", "--ignored", "--exclude-standard", "-z").stdout.split("\0")
-    owned_records = {"", ".codex-checks/worktree-simulators.json", ".codex-checks/worktree-simulators.lock"}
-    if any(name not in owned_records for name in ignored):
-        return "ignored files outside the verified simulator registry"
+    if not verification_files(path, ignored):
+        return "unrecognized ignored files or unfinished verification"
+    if not archived_owner(path, item["branch"].removeprefix("refs/heads/")):
+        return "user session is active or archived ownership is unverified"
     if process_uses(path):
         return "active process uses checkout"
     return None
@@ -161,7 +270,13 @@ def remove_worktree(root, item, caller, primary, head, apply):
     path = Path(item["worktree"]).resolve()
     locks = load_helper("lib/simulator-test-lock.py")
     with ExitStack() as stack:
-        for lock_path in (locks.worktree_lock_path(path)[0], locks.lock_path(path)):
+        lock_paths = [locks.worktree_lock_path(path)[0]]
+        pipeline_lock = path / ".codex-checks/pipeline/worktree.lock"
+        if pipeline_lock.exists():
+            if pipeline_lock.resolve() != pipeline_lock:
+                raise RuntimeError("Unsafe pipeline lock path")
+            lock_paths.append(pipeline_lock)
+        for lock_path in lock_paths:
             fd = locks.open_lock(lock_path)
             stack.callback(os.close, fd)
             fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -182,13 +297,19 @@ def remove_worktree(root, item, caller, primary, head, apply):
             print(f"Removed worktree: {path}")
 
 
-def cleanup(root, apply=False):
+def cleanup(root, apply=False, target=None, connector=None):
     caller = Path(git(root, "rev-parse", "--show-toplevel").stdout.strip()).resolve()
     entries = worktrees(root)
     primary = Path(entries[0]["worktree"]).resolve()
     base = git(root, "rev-parse", "refs/remotes/origin/main^{commit}").stdout.strip()
     repo = repository(root)
     attached = {w["branch"]: w for w in entries if "branch" in w}
+    if target is not None and not any(w["worktree"] == str(target) for w in attached.values()):
+        raise ValueError("Target is not a registered branch checkout")
+    if apply:
+        remote = git(root, "ls-remote", "--symref", "origin", "HEAD", "refs/heads/main").stdout.splitlines()
+        if remote != ["ref: refs/heads/main\tHEAD", f"{base}\tHEAD", f"{base}\trefs/heads/main"]:
+            raise ValueError("origin/main is stale or is not the remote default branch")
     refs = git(root, "for-each-ref", "--format=%(refname) %(objectname)", "refs/heads").stdout.splitlines()
     removed = 0
     failures = 0
@@ -197,10 +318,14 @@ def cleanup(root, apply=False):
         if ref == "refs/heads/main" or not ancestor(root, head, base):
             continue
         item = attached.get(ref)
+        if target is not None and (not item or item["worktree"] != str(target)):
+            continue
         if item and Path(item["worktree"]).resolve() in (caller, primary):
             continue
         try:
-            pr = merged_pr(root, repo, head, base)
+            if connector is not None and connector.get("head") != ref.removeprefix("refs/heads/"):
+                raise ValueError("Connector branch mismatch")
+            pr = merged_pr(root, repo, head, base, connector)
             if pr is None:
                 print(f"Preserved: {ref} (no merged PR proof)")
                 continue
@@ -208,6 +333,8 @@ def cleanup(root, apply=False):
             if item:
                 remove_worktree(root, item, caller, primary, head, apply)
             if apply:
+                if not archived_owner(None, ref.removeprefix("refs/heads/")):
+                    raise RuntimeError("Active user session on branch")
                 if any(w.get("branch") == ref for w in worktrees(root)):
                     raise RuntimeError("Branch is now checked out")
                 # Compare-and-delete prevents deleting a branch that advanced after inspection.
@@ -217,7 +344,8 @@ def cleanup(root, apply=False):
                 config = git(primary, "config", "--remove-section", "branch." + ref.removeprefix("refs/heads/"), check=False)
                 if config.returncode not in (0, 128):
                     raise RuntimeError("Branch removed but tracking config could not be cleaned")
-        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError, StopIteration) as error:
+        except (OSError, ValueError, RuntimeError, sqlite3.Error, subprocess.SubprocessError,
+                StopIteration, AttributeError, TypeError, KeyError) as error:
             failures += 1
             detail = getattr(error, "stderr", None) or str(error)
             print(f"Preserved: {ref} ({detail.strip()})", file=sys.stderr)
@@ -295,14 +423,20 @@ def main():
     group.add_argument("--install", action="store_true", help="Install and enable the shared local hook")
     group.add_argument("--apply", action="store_true", help="Delete verified merged local branches/worktrees")
     group.add_argument("--hook", metavar="STATE", help=argparse.SUPPRESS)
+    parser.add_argument("--worktree", type=Path, help="Limit cleanup to this absolute linked checkout")
+    parser.add_argument("--connector-pr", action="store_true", help="Read verified GitHub fetch_pr pull_request JSON from stdin")
     args = parser.parse_args()
+    if args.connector_pr and not args.worktree:
+        parser.error("--connector-pr requires --worktree")
+    if args.worktree and not args.worktree.is_absolute():
+        parser.error("--worktree requires an absolute path")
     try:
         if args.hook is not None:
             hook(args.hook)
         elif args.install:
             install(Path.cwd())
         else:
-            return cleanup(Path.cwd(), args.apply)
+            return cleanup(Path.cwd(), args.apply, args.worktree, json.load(sys.stdin) if args.connector_pr else None)
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         detail = getattr(error, "stderr", None) or str(error)
         print(f"Merged-worktree cleanup: {detail.strip()}", file=sys.stderr)
