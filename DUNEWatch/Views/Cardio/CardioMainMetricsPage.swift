@@ -367,8 +367,11 @@ struct CardioMainMetricsPage: View {
 struct CardioEnvironmentButton: View {
     @Environment(WorkoutManager.self) private var manager
     @Environment(\.dynamicTypeSize) private var dynamicType
-    @State private var isConfirming = false
-    @State private var locationDenied = false
+    private struct SwitchRequest: Identifiable {
+        let id = UUID()
+        let locationDenied: Bool
+    }
+    @State private var request: SwitchRequest?
     let date: Date
     var compact = false
 
@@ -398,11 +401,8 @@ struct CardioEnvironmentButton: View {
                 if manager.hasPendingEnvironment {
                     manager.cancelPendingEnvironmentSwitch()
                 } else {
-                    if !outdoor {
-                        let status = CLLocationManager().authorizationStatus
-                        locationDenied = status == .denied || status == .restricted
-                    }
-                    isConfirming = true
+                    let status = CLLocationManager().authorizationStatus
+                    request = SwitchRequest(locationDenied: status == .denied || status == .restricted)
                 }
             } label: {
                 HStack(spacing: DS.Spacing.xxs) {
@@ -426,7 +426,9 @@ struct CardioEnvironmentButton: View {
             .accessibilityLabel(manager.hasPendingEnvironment ? Text("Cancel switch") : Text("Workout environment"))
             .accessibilityValue(Text(label))
             .accessibilityIdentifier("watch-cardio-environment")
-            .sheet(isPresented: $isConfirming) { confirmation }
+            .sheet(item: $request) { item in
+                confirmation(locationDenied: item.locationDenied)
+            }
 
             status
                 .padding(.top, dynamicType.isAccessibilitySize ? 0 : compact ? 22 : 27)
@@ -452,7 +454,7 @@ struct CardioEnvironmentButton: View {
         }
     }
 
-    private var confirmation: some View {
+    private func confirmation(locationDenied: Bool) -> some View {
         ScrollView {
             VStack(spacing: DS.Spacing.sm) {
                 Text(outdoor ? String(localized: "Switch indoors?") : String(localized: "Switch outdoors?"))
@@ -485,12 +487,12 @@ struct CardioEnvironmentButton: View {
                     ? AnyLayout(VStackLayout(spacing: DS.Spacing.xs))
                     : AnyLayout(HStackLayout(spacing: DS.Spacing.xs))
                 layout {
-                    Button("Cancel") { isConfirming = false }
+                    Button("Cancel") { request = nil }
                         .tint(.gray)
                         .foregroundStyle(.primary)
                         .accessibilityIdentifier("watch-cardio-environment-cancel")
                     Button {
-                        isConfirming = false
+                        request = nil
                         manager.confirmEnvironmentSwitch()
                     } label: {
                         if manager.isPaused {

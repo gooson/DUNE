@@ -30,8 +30,11 @@ private enum EnvironmentLabel {
 
 struct CardioEnvironmentButton: View {
     let session: CardioSessionViewModel
-    @State private var confirming = false
-    @State private var locationDenied = false
+    private struct SwitchRequest: Identifiable {
+        let id = UUID()
+        let locationDenied: Bool
+    }
+    @State private var request: SwitchRequest?
     @Environment(\.dynamicTypeSize) private var dynamicType
 
     private var target: Bool { !session.isOutdoor }
@@ -49,11 +52,8 @@ struct CardioEnvironmentButton: View {
             if pending {
                 session.switchEnvironment()
             } else {
-                if target {
-                    let status = CLLocationManager().authorizationStatus
-                    locationDenied = status == .denied || status == .restricted
-                }
-                confirming = true
+                let status = CLLocationManager().authorizationStatus
+                request = SwitchRequest(locationDenied: status == .denied || status == .restricted)
             }
         } label: {
             HStack(spacing: DS.Spacing.xs) {
@@ -73,8 +73,8 @@ struct CardioEnvironmentButton: View {
         .disabled(session.state == .idle || session.state == .finished)
         .accessibilityIdentifier("cardio-environment")
         .accessibilityValue(Text(verbatim: accessibilityStatus))
-        .sheet(isPresented: $confirming) {
-            confirmation
+        .sheet(item: $request) { item in
+            confirmation(locationDenied: item.locationDenied)
                 .presentationDragIndicator(.visible)
                 .presentationDetents(dynamicType.isAccessibilitySize ? [.large] : [.height(335), .large])
         }
@@ -85,7 +85,7 @@ struct CardioEnvironmentButton: View {
         return target ? String(localized: "Switch to Outdoor") : String(localized: "Switch to Indoor")
     }
 
-    private var explanation: String {
+    private func explanation(locationDenied: Bool) -> String {
         if paused { return String(localized: "Your next segment starts when you resume.") }
         if target && locationDenied {
             return isStepActivity
@@ -98,7 +98,7 @@ struct CardioEnvironmentButton: View {
             : String(localized: "GPS recording stops. Your previous route is kept.")
     }
 
-    private var confirmation: some View {
+    private func confirmation(locationDenied: Bool) -> some View {
         ScrollView {
             VStack(spacing: DS.Spacing.md) {
                 HStack(spacing: DS.Spacing.lg) {
@@ -109,7 +109,7 @@ struct CardioEnvironmentButton: View {
                 .accessibilityHidden(true)
                 Text(target ? String(localized: "Switch to Outdoor?") : String(localized: "Switch to Indoor?"))
                     .font(.title2.bold())
-                Text(explanation)
+                Text(explanation(locationDenied: locationDenied))
                     .font(.subheadline)
                     .foregroundStyle(DS.Color.textSecondary)
                     .multilineTextAlignment(.center)
@@ -123,14 +123,14 @@ struct CardioEnvironmentButton: View {
                 .background(DS.Color.cardBackground, in: RoundedRectangle(cornerRadius: DS.Radius.md))
                 let buttons = dynamicType.isAccessibilitySize ? AnyLayout(VStackLayout()) : AnyLayout(HStackLayout())
                 buttons {
-                    Button { confirming = false } label: {
+                    Button { request = nil } label: {
                         Text("Cancel").frame(minWidth: 60, minHeight: 38)
                     }
                     .buttonStyle(.bordered)
                     .accessibilityIdentifier("cardio-environment-cancel")
                     Button {
-                        guard confirming else { return }
-                        confirming = false
+                        guard request != nil else { return }
+                        request = nil
                         session.switchEnvironment()
                     } label: {
                         Text(action).frame(maxWidth: .infinity, minHeight: 38)
