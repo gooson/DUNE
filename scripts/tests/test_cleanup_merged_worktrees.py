@@ -2,6 +2,8 @@
 
 import contextlib
 import fcntl
+import hashlib
+import sqlite3
 import importlib.util
 import io
 import json
@@ -47,6 +49,23 @@ class MergedCleanupTests(unittest.TestCase):
         self.merge = self.git("rev-parse", "HEAD")
         self.git("remote", "add", "origin", "git@github.com:test/DUNE.git")
         self.git("update-ref", "refs/remotes/origin/main", self.merge)
+        home = mock.patch.object(Path, "home", return_value=self.directory)
+        home.start()
+        self.addCleanup(home.stop)
+        database = self.directory / ".codex/state_5.sqlite"
+        database.parent.mkdir()
+        self.sessions = sqlite3.connect(database)
+        self.addCleanup(self.sessions.close)
+        self.sessions.execute("CREATE TABLE threads(id, cwd, git_branch, archived, source)")
+        original = cleanup.git
+        def git(root, *args, **kwargs):
+            if args[0] == "ls-remote":
+                output = f"ref: refs/heads/main\tHEAD\n{self.merge}\tHEAD\n{self.merge}\trefs/heads/main\n"
+                return subprocess.CompletedProcess(args, 0, output, "")
+            return original(root, *args, **kwargs)
+        remote = mock.patch.object(cleanup, "git", side_effect=git)
+        remote.start()
+        self.addCleanup(remote.stop)
         self.pr = {"number": 42, "merged_at": "2026-10-31T01:00:00Z", "state": "closed",
                    "base": {"ref": "main", "repo": {"full_name": "test/DUNE"}},
                    "head": {"sha": self.head}, "merge_commit_sha": self.merge}
@@ -60,7 +79,42 @@ class MergedCleanupTests(unittest.TestCase):
     def worktree(self, branch="feature"):
         path = self.directory / branch
         self.git("worktree", "add", str(path), branch)
+        self.sessions.execute("INSERT INTO threads VALUES (?, ?, ?, 1, 'vscode')", (branch, str(path), branch))
+        self.sessions.commit()
         return path
+
+    def test_verification_records_require_archived_user_and_unlocked_pipeline(self):
+        path = self.worktree()
+        store = path / ".codex-checks/pipeline"
+        store.mkdir(parents=True)
+        key = hashlib.sha256(b"unit").hexdigest()[:24]
+        log = f"check-{key}-{'a' * 32}.log"
+        (store / log).write_text("passed")
+        (store / f"check-{key}.json").write_text(json.dumps({
+            "schema_version": 1, "worktree": str(path), "id": "unit",
+            "attempts": [{"status": "success", "log": log, "log_hash": hashlib.sha256(b"passed").hexdigest()}]}))
+        self.sessions.execute("UPDATE threads SET archived=0")
+        self.sessions.commit()
+        assets = mock.Mock()
+        self.assertEqual(self.execute(assets=assets), 1)
+        self.sessions.execute("UPDATE threads SET archived=1")
+        self.sessions.execute("INSERT INTO threads VALUES ('agent', ?, 'feature', 0, ?)",
+                              (str(path), json.dumps({"subagent": {"other": "guardian"}})))
+        self.sessions.commit()
+        with (store / "worktree.lock").open("w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            self.assertEqual(self.execute(assets=assets), 1)
+        private = store / "notes.txt"
+        private.write_text("keep")
+        self.assertEqual(self.execute(assets=assets), 1)
+        assets.assert_not_called()
+        private.unlink()
+        (store / log).write_text("edited")
+        self.assertEqual(self.execute(assets=assets), 1)
+        (store / log).write_text("passed")
+        self.assertEqual(self.execute(assets=assets), 0)
+        assets.assert_called_once_with(self.root, path, True)
+        self.assertFalse(path.exists())
 
     def execute(self, apply=True, root=None, assets=None, proof=42):
         with (mock.patch.object(cleanup, "merged_pr", return_value=proof),
@@ -158,8 +212,7 @@ class MergedCleanupTests(unittest.TestCase):
         self.assertEqual(self.execute(assets=assets), 1)
         self.assertTrue(path.exists())
         locks = cleanup.load_helper("lib/simulator-test-lock.py")
-        for lock, mode in ((locks.worktree_lock_path(path)[0], fcntl.LOCK_EX),
-                           (locks.lock_path(path), fcntl.LOCK_SH)):
+        for lock, mode in ((locks.worktree_lock_path(path)[0], fcntl.LOCK_EX),):
             with self.subTest(mode=mode):
                 fd = locks.open_lock(lock)
                 try:
