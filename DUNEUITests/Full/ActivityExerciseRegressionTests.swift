@@ -6483,17 +6483,29 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         XCTAssertTrue(apply.waitForNonExistence(timeout: 5))
     }
 
+    private func handleCardioPermissions() {
+        // SpringBoard keeps the simulator language even when the app runs in English.
+        let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        for _ in 0..<2 {
+            let permission = system.alerts.firstMatch
+            guard permission.waitForExistence(timeout: 1) else { break }
+            let allow = permission.buttons.matching(NSPredicate(
+                format: "identifier == %@ OR label IN %@", "kTCCServiceMotion-allow-button",
+                ["Allow While Using App", "Allow Once", "Allow", "OK",
+                 "앱을 사용하는 동안 허용", "앱 사용 중에만 허용", "한 번 허용", "허용", "확인",
+                 "アプリの使用中は許可", "一度だけ許可", "許可"]
+            )).firstMatch
+            guard allow.waitForExistence(timeout: 2) else {
+                XCTFail("Unexpected permission dialog: \(permission.debugDescription)")
+                return
+            }
+            allow.tap()
+        }
+    }
+
     private func assertEnvironment(_ expected: String) {
         let button = app.buttons["cardio-environment"].firstMatch
-        let permission = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
-        if permission.waitForExistence(timeout: 1) {
-            let allow = permission.buttons.matching(NSPredicate(
-                format: "label IN %@", ["Allow While Using App", "Allow Once", "Allow", "OK"]
-            )).firstMatch
-            XCTAssertTrue(allow.exists, "Expected a location or motion permission request")
-            allow.tap()
-            XCTAssertTrue(permission.waitForNonExistence(timeout: 5))
-        }
+        handleCardioPermissions()
         let notice = app.alerts["Notice"].firstMatch
         if notice.waitForExistence(timeout: 1) { notice.buttons["OK"].tap() }
         let value = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", expected), object: button)
@@ -6505,9 +6517,14 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         tapEnvironmentControl(AXID.cardioSessionConfirmEnd)
         let summary = app.descendants(matching: .any)[AXID.cardioSessionSummaryScreen].firstMatch
         XCTAssertTrue(summary.waitForExistence(timeout: 10))
+        handleCardioPermissions()
         let summaryID = "cardio-environment-summary"
         XCTAssertTrue(app.revealFullyVisible(summaryID, in: summary.scrollViews.firstMatch))
         XCTAssertEqual(app.descendants(matching: .any)[summaryID].firstMatch.value as? String, expected)
+        let heading = app.descendants(matching: .any)[summaryID].firstMatch
+        if heading.frame.minY > app.frame.height * 0.58 {
+            summary.scrollViews.firstMatch.swipeUp(velocity: .slow)
+        }
         captureEnvironment(named: "W25-\(exercise)-environment-summary")
         tapEnvironmentControl(AXID.cardioSessionSummarySave)
         XCTAssertTrue(summary.waitForNonExistence(timeout: 10))
