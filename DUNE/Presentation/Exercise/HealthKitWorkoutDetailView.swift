@@ -83,6 +83,7 @@ struct HealthKitWorkoutDetailView: View {
         return ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.lg) {
                 workoutHeader
+                CardioEnvironmentHistoryView(segments: record?.environmentSegments ?? [])
                 WorkoutPeriodHistoryCard(
                     scope: .healthKit(workout, linkedRecord: record),
                     title: resolvedTitle, referenceDate: workout.date, initialWorkout: workout,

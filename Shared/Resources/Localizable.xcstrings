@@ -18934,6 +18934,23 @@
         }
       }
     },
+    "Cancel Switch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切り替えをキャンセル"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전환 취소"
+          }
+        }
+      }
+    },
     "Cancel this analysis?" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -32786,6 +32803,23 @@
         }
       }
     },
+    "Distance is estimated from your steps. No route is recorded." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "歩数から距離を推定します。経路は記録しません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "걸음으로 거리를 추정하고 경로는 기록하지 않아요."
+          }
+        }
+      }
+    },
     "Distance OK" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -36405,6 +36439,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "추정 상승고도"
+          }
+        }
+      }
+    },
+    "Estimated distance: %@ km" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推定距離 %@ km"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추정 거리 %@ km"
           }
         }
       }
@@ -42923,6 +42974,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "GPS 거리 추적"
+          }
+        }
+      }
+    },
+    "GPS is recording your route." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPSで経路を記録中です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS로 경로를 기록하고 있어요."
+          }
+        }
+      }
+    },
+    "GPS recording stops. Distance is estimated from your steps." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPSでの経路記録を停止し、歩数から距離を推定します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS 경로 기록을 멈추고 걸음으로 거리를 추정해요."
+          }
+        }
+      }
+    },
+    "GPS recording stops. Your previous route is kept." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS記録を停止します。これまでの経路は残ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS 기록을 멈춰요. 이전 경로는 그대로 남아요."
+          }
+        }
+      }
+    },
+    "GPS route" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS経路"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS 경로"
           }
         }
       }
@@ -49714,6 +49833,23 @@
         }
       }
     },
+    "Indoor on resume" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再開時に屋内へ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "재개 시 실내로 전환"
+          }
+        }
+      }
+    },
     "Indoor run with treadmill incline set to 10 percent" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -49733,6 +49869,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "경사도 10%로 설정한 실내 달리기"
+          }
+        }
+      }
+    },
+    "Indoor segment" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屋内区間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "실내 구간"
           }
         }
       }
@@ -55425,6 +55578,23 @@
         }
       }
     },
+    "Location access is off. No route is recorded." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "位置情報が許可されていないため、経路は記録されません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "위치 권한이 없어 경로를 기록하지 않아요."
+          }
+        }
+      }
+    },
     "Location excluded" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -57041,6 +57211,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "최대 경사도"
+          }
+        }
+      }
+    },
+    "Max incline: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最大傾斜 %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최대 경사도 %@"
           }
         }
       }
@@ -62781,6 +62968,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "받아온 혈당 기록이 없어요."
+          }
+        }
+      }
+    },
+    "No GPS route indoors." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屋内では経路を記録しません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "실내에서는 경로를 기록하지 않아요."
+          }
+        }
+      }
+    },
+    "No GPS route recorded" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS経路なし"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS 경로 없음"
           }
         }
       }
@@ -69530,6 +69751,23 @@
     "Outdoor mode will request location permission." : {
       "extractionState" : "manual"
     },
+    "Outdoor on resume" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再開時に屋外へ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "재개 시 실외로 전환"
+          }
+        }
+      }
+    },
     "Outdoor Run" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -69572,6 +69810,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "시간, 심박수, 칼로리와 거리가 보이는 실외 달리기 실시간 현황"
+          }
+        }
+      }
+    },
+    "Outdoor segment" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屋外区間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "실외 구간"
           }
         }
       }
@@ -73622,6 +73877,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "지난 회차 결과"
+          }
+        }
+      }
+    },
+    "Previous segments" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前の区間の合計"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 구간 합계"
           }
         }
       }
@@ -82599,6 +82871,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "위치는 공개하고 심박수는 제외한 경로 포스터 설정"
+          }
+        }
+      }
+    },
+    "Route recording paused." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "経路記録を一時停止しました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "경로 기록을 일시 정지했어요."
           }
         }
       }
@@ -96491,6 +96780,23 @@
         }
       }
     },
+    "Switch on Resume" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再開時に切り替える"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "재개 시 전환"
+          }
+        }
+      }
+    },
     "Switch to %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -96550,6 +96856,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "친구로 전환해 확인 가능한 친구 기록을 살펴보세요."
+          }
+        }
+      }
+    },
+    "Switch to Indoor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屋内に切り替える"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금부터 실내로"
+          }
+        }
+      }
+    },
+    "Switch to Indoor?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屋内に切り替えますか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "실내로 바꿀까요?"
+          }
+        }
+      }
+    },
+    "Switch to Outdoor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屋外に切り替える"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금부터 실외로"
+          }
+        }
+      }
+    },
+    "Switch to Outdoor?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屋外に切り替えますか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "실외로 바꿀까요?"
           }
         }
       }
@@ -108312,6 +108686,23 @@
         }
       }
     },
+    "Waiting for GPS. Your route will start when a signal is available." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPSを受信すると経路の記録を開始します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS 신호를 기다리고 있어요. 신호가 잡히면 경로를 기록해요."
+          }
+        }
+      }
+    },
     "Waiting for readiness and sleep" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -113320,6 +113711,23 @@
         }
       }
     },
+    "Workout segments" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトの区間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 구간"
+          }
+        }
+      }
+    },
     "Workout Settings" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -113333,6 +113741,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 설정"
+          }
+        }
+      }
+    },
+    "Workout so far" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これまでの記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금까지 기록"
           }
         }
       }
@@ -115406,6 +115831,23 @@
         }
       }
     },
+    "Your next segment starts when you resume." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再開すると新しい区間が始まります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동을 재개하면 새 구간을 시작해요."
+          }
+        }
+      }
+    },
     "Your nickname and scores may be visible to all Game Center players, even when you view only friends." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -115614,6 +116056,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록을 열 수 없어요."
+          }
+        }
+      }
+    },
+    "Your route starts when GPS is available. Earlier segments stay unchanged." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPSを受信すると経路を記録します。前の区間の記録は変わりません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS가 잡히면 경로를 기록해요. 이전 구간은 그대로 남아요."
           }
         }
       }

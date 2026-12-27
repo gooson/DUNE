@@ -21,6 +21,13 @@ struct CardioSessionSummaryView: View {
             VStack(spacing: DS.Spacing.xl) {
                 completionHeader
                 metricsGrid
+                let segments = viewModel.environmentSegments
+                if segments.count > 1 {
+                    if !viewModel.recordedRoutePoints.isEmpty {
+                        CardioAtlasMapView(location: WorkoutLocationPayload(route: viewModel.recordedRoutePoints))
+                    }
+                    CardioEnvironmentHistoryView(segments: segments, isSummary: true)
+                }
                 CardioMachineLevelHistoryView(
                     changes: viewModel.machineLevelChanges, duration: viewModel.elapsedSeconds
                 )
@@ -215,6 +222,7 @@ struct CardioSessionSummaryView: View {
             cardioFitnessVO2Max: data.cardioFitnessVO2Max.flatMap { (10.0...90.0).contains($0) ? $0 : nil }
         )
 
+        record.environmentSegments = data.environmentSegments
         modelContext.insert(record)
         let locationRecord = WorkoutLocationRecord(localRecordID: record.id, payload: data.locationPayload)
         modelContext.insert(locationRecord)

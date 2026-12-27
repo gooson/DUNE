@@ -70,6 +70,7 @@ struct ExerciseSessionDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.lg) {
                 sessionHeader
+                CardioEnvironmentHistoryView(segments: record.environmentSegments)
                 WorkoutPeriodHistoryCard(
                     scope: .manual(record, activity: resolvedActivityType),
                     title: resolvedTitle, referenceDate: record.date,

@@ -59,7 +59,9 @@ struct CardioSessionView: View {
                     distanceSection
                 }
                 secondaryMetrics
-                if !dynamicTypeSize.isAccessibilitySize {
+                if showsEnvironmentSwitch {
+                    CardioCurrentEnvironmentView(session: viewModel)
+                } else if !dynamicTypeSize.isAccessibilitySize {
                     controlButtons
                 }
             }
@@ -67,7 +69,7 @@ struct CardioSessionView: View {
             .padding(.bottom, DS.Spacing.lg)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            if dynamicTypeSize.isAccessibilitySize {
+            if dynamicTypeSize.isAccessibilitySize || showsEnvironmentSwitch {
                 controlButtons
                     .padding(.horizontal, DS.Spacing.lg)
                     .padding(.vertical, DS.Spacing.sm)
@@ -163,24 +165,28 @@ struct CardioSessionView: View {
     }
 
 
+    private var showsEnvironmentSwitch: Bool {
+        fitnessMachine == nil && viewModel.canSwitchEnvironment
+    }
+
     private var headerBar: some View {
         HStack {
-            WorkoutSymbolView(symbol: viewModel.activityType.workoutSymbol, size: 32)
-                .font(.subheadline)
-                .foregroundStyle(DS.Color.activity)
-
-            Text(viewModel.isOutdoor
-                 ? String(localized: "Outdoor")
-                 : String(localized: "Indoor"))
-                .font(.subheadline)
-                .foregroundStyle(DS.Color.textSecondary)
-
+            if showsEnvironmentSwitch {
+                CardioEnvironmentButton(session: viewModel)
+            } else {
+                WorkoutSymbolView(symbol: viewModel.activityType.workoutSymbol, size: 32)
+                    .font(.subheadline)
+                    .foregroundStyle(DS.Color.activity)
+                Text(viewModel.isOutdoor ? "Outdoor" : "Indoor")
+                    .font(.subheadline)
+                    .foregroundStyle(DS.Color.textSecondary)
+            }
             Spacer()
-
             statusBadge
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("cardio-session-screen")
         }
         .padding(.top, DS.Spacing.md)
-        .accessibilityIdentifier("cardio-session-screen")
     }
 
     private var statusBadge: some View {
@@ -422,6 +428,8 @@ struct CardioSessionView: View {
             }
             .buttonStyle(.borderedProminent)
             .tint(DS.Color.caution)
+            .accessibilityIdentifier("cardio-session-pause-resume")
+            .accessibilityLabel(viewModel.state == .paused ? Text("Resume") : Text("Pause"))
             .foregroundStyle(DS.Color.onBrightAction)
             .disabled(viewModel.state == .idle || viewModel.state == .finished)
 
