@@ -11,29 +11,34 @@ struct CompactConditionRing: View {
     let accessibilityLabel: LocalizedStringKey
     var accessibilityIdentifier: String = "dashboard-hero-ring"
 
+    @Environment(\.appTheme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var progress: Double { Double(max(0, min(100, score))) / 100 }
 
     var body: some View {
         ZStack {
-            Circle()
-                .inset(by: 3.5)
-                .stroke(trackColor.opacity(0.3), lineWidth: 7)
+            if theme == .nacre {
+                NacreRing(progress: progress, width: 7)
+            } else {
+                Circle()
+                    .inset(by: 3.5)
+                    .stroke(trackColor.opacity(0.3), lineWidth: 7)
 
-            if score >= 100 {
-                Circle()
-                    .inset(by: 3.5)
-                    .stroke(ringGradient, lineWidth: 7)
-                    .rotationEffect(.degrees(-90))
-            } else if score > 0 {
-                Circle()
-                    .inset(by: 3.5)
-                    .trim(from: 0, to: progress)
-                    .stroke(ringGradient, style: StrokeStyle(lineWidth: 7, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
+                if score >= 100 {
+                    Circle()
+                        .inset(by: 3.5)
+                        .stroke(ringGradient, lineWidth: 7)
+                        .rotationEffect(.degrees(-90))
+                } else if score > 0 {
+                    Circle()
+                        .inset(by: 3.5)
+                        .trim(from: 0, to: progress)
+                        .stroke(ringGradient, style: StrokeStyle(lineWidth: 7, lineCap: .round))
+                        .rotationEffect(.degrees(-90))
+                }
+
             }
-
             Text(score.formatted())
                 .font(.system(size: 36, weight: .semibold, design: .rounded))
                 .monospacedDigit()

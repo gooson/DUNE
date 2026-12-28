@@ -24,8 +24,14 @@ extension AppIconStyle {
 }
 
 extension AppTheme {
-    /// Red Breath reuses the crimson launch artwork.
-    var iconAssetTheme: AppTheme { self == .redBreath ? .crimsonWake : self }
+    /// Editions with matching launch palettes share the existing brand assets.
+    var iconAssetTheme: AppTheme {
+        switch self {
+        case .redBreath: .crimsonWake
+        case .nacre: .waterLilies
+        default: self
+        }
+    }
 
     var appIconPaletteName: String {
         switch self {
@@ -36,7 +42,7 @@ extension AppTheme {
         case .arcticDawn: String(localized: "Ice × Denim")
         case .solarPop: String(localized: "Ultramarine × Coral")
         case .contourAtlas: String(localized: "Moss × Jade")
-        case .waterLilies: String(localized: "Violet × Mint")
+        case .waterLilies, .nacre: String(localized: "Violet × Mint")
         case .patisserie: String(localized: "Rose × Cream")
         case .crimsonWake: String(localized: "Crimson × Brass")
         case .quietHand: String(localized: "Oxblood × Amber")

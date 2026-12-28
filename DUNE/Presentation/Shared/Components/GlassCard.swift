@@ -213,7 +213,7 @@ private enum GlassCardGradients {
         case .sakuraCalm:  sakuraHeroBorder
         case .arcticDawn:  arcticHeroBorder
         case .solarPop:    solarHeroBorder
-        case .contourAtlas, .patisserie, .crimsonWake, .quietHand, .redBreath: clearBorder
+        case .contourAtlas, .patisserie, .crimsonWake, .quietHand, .redBreath, .nacre: clearBorder
         case .waterLilies: lilyHeroBorder
         }
     }
@@ -225,7 +225,7 @@ private enum GlassCardGradients {
         case .sakuraCalm:  sakuraDarkBorder
         case .arcticDawn:  arcticDarkBorder
         case .solarPop:    solarDarkBorder
-        case .contourAtlas, .patisserie, .crimsonWake, .quietHand, .redBreath: clearBorder
+        case .contourAtlas, .patisserie, .crimsonWake, .quietHand, .redBreath, .nacre: clearBorder
         case .waterLilies: lilyDarkBorder
         }
     }
@@ -237,7 +237,7 @@ private enum GlassCardGradients {
         case .sakuraCalm:  sakuraBottomSeparator
         case .arcticDawn:  arcticBottomSeparator
         case .solarPop:    solarBottomSeparator
-        case .contourAtlas, .patisserie, .crimsonWake, .quietHand, .redBreath: clearBorder
+        case .contourAtlas, .patisserie, .crimsonWake, .quietHand, .redBreath, .nacre: clearBorder
         case .waterLilies: lilyBottomSeparator
         }
     }
@@ -299,7 +299,7 @@ private enum GlassCardGradients {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
-        case .contourAtlas, .patisserie, .crimsonWake, .quietHand, .redBreath:
+        case .contourAtlas, .patisserie, .crimsonWake, .quietHand, .redBreath, .nacre:
             clearBorder
         }
     }
@@ -360,7 +360,7 @@ private enum GlassCardGradients {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
-        case .contourAtlas, .patisserie, .crimsonWake, .quietHand, .redBreath:
+        case .contourAtlas, .patisserie, .crimsonWake, .quietHand, .redBreath, .nacre:
             clearBorder
         }
     }
@@ -406,7 +406,7 @@ private enum GlassCardGradients {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
-        case .desertWarm, .oceanCool, .forestGreen, .contourAtlas, .patisserie, .crimsonWake, .quietHand, .redBreath:
+        case .desertWarm, .oceanCool, .forestGreen, .contourAtlas, .patisserie, .crimsonWake, .quietHand, .redBreath, .nacre:
             clearBorder
         }
     }
@@ -453,7 +453,7 @@ private enum GlassCardGradients {
                 startPoint: .top,
                 endPoint: .bottom
             )
-        case .desertWarm, .oceanCool, .forestGreen, .contourAtlas, .patisserie, .crimsonWake, .quietHand, .redBreath:
+        case .desertWarm, .oceanCool, .forestGreen, .contourAtlas, .patisserie, .crimsonWake, .quietHand, .redBreath, .nacre:
             clearBorder
         }
     }
@@ -500,7 +500,7 @@ private enum GlassCardGradients {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
-        case .desertWarm, .oceanCool, .forestGreen, .contourAtlas, .patisserie, .crimsonWake, .quietHand, .redBreath:
+        case .desertWarm, .oceanCool, .forestGreen, .contourAtlas, .patisserie, .crimsonWake, .quietHand, .redBreath, .nacre:
             clearBorder
         }
     }
@@ -516,13 +516,13 @@ struct ArtistCardSurface: View {
     @Environment(\.colorScheme) private var colorScheme
 
     private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: cornerRadius, style: .continuous) }
-    private var fill: Color { isScoreSurface ? edition.hero : edition.surface(for: colorScheme) }
-    private var rim: Color { isScoreSurface ? edition.highlight.opacity(0.36) : edition.rim(for: colorScheme) }
+    private var fill: Color { isScoreSurface && edition.theme != .nacre ? edition.hero : edition.surface(for: colorScheme) }
+    private var rim: Color { edition.theme == .nacre ? edition.rim(for: colorScheme).opacity(0.3) : isScoreSurface ? edition.highlight.opacity(0.36) : edition.rim(for: colorScheme) }
 
     var body: some View {
         shape.fill(fill)
             .overlay {
-                if isScoreSurface || emphasized || edition.theme == .arcticDawn {
+                if edition.theme != .nacre && (isScoreSurface || emphasized || edition.theme == .arcticDawn) {
                     shape.fill(LinearGradient(
                         colors: [edition.highlight.opacity(isScoreSurface ? 0.17 : 0.09), .clear],
                         startPoint: .topTrailing,
@@ -531,7 +531,7 @@ struct ArtistCardSurface: View {
                 }
             }
             .overlay {
-                if isScoreSurface, edition.theme != .redBreath, let poster = edition.poster {
+                if isScoreSurface, !edition.usesTabArtwork, let poster = edition.poster {
                     GeometryReader { proxy in
                         Image(uiImage: poster)
                             .resizable()
