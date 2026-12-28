@@ -150,7 +150,7 @@ struct DashboardView: View {
             .padding(.top, DS.Spacing.sm)
             .padding(sizeClass == .regular ? DS.Spacing.xxl : DS.Spacing.lg)
             .frame(maxWidth: sizeClass == .regular ? DS.Layout.rootContentMaxWidth : .infinity)
-            .padding(.top, theme == .nacre ? 72 : 0)
+            .padding(.top, theme.tabArtworkTopPadding)
             .frame(maxWidth: .infinity)
             .coordinateSpace(name: TabHeroStartLine.coordinateSpace)
         }

@@ -217,7 +217,7 @@ struct WellnessView: View {
                 }
                 .padding(isRegular ? DS.Spacing.xxl : DS.Spacing.lg)
                 .frame(maxWidth: isRegular ? DS.Layout.rootContentMaxWidth : .infinity)
-                .padding(.top, theme == .nacre ? 72 : 0)
+                .padding(.top, theme.tabArtworkTopPadding)
                 .frame(maxWidth: .infinity)
                 .coordinateSpace(name: TabHeroStartLine.coordinateSpace)
             }

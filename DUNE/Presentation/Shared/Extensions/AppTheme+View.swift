@@ -299,6 +299,9 @@ extension AppTheme {
 // MARK: - Card Surface
 
 extension AppTheme {
+    /// Leave space between the navigation controls and the first card for the full artwork.
+    var tabArtworkTopPadding: CGFloat { self == .nacre ? 72 : 0 }
+
     var cardBackground: Color {
         themedColor(defaultAsset: "CardBackground", variantSuffix: "CardBackground")
     }
