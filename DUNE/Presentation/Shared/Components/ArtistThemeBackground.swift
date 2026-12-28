@@ -51,8 +51,9 @@ struct ArtistThemeBackground: View {
             let height = nacre && placement == .tab
                 ? min(proxy.size.height, shortPhone ? 164 : 254)
                 : min(proxy.size.height, maximum, max(118, proxy.size.width * 0.47))
+            let shortInset: CGFloat = preset == .today && placement == .tab ? 78 : 56
             let topInset: CGFloat = nacre && placement != .sheet
-                ? min(height * 0.65, shortPhone ? 56 : (placement == .tab ? 106 : 76)) : 0
+                ? min(height * 0.65, shortPhone ? shortInset : (placement == .tab ? 106 : 76)) : 0
             let artHeight = height - topInset
             let artWidth = nacre && shortPhone ? proxy.size.width - 86 : proxy.size.width
             let art = edition.artworkLayout(in: CGSize(width: artWidth, height: artHeight),
