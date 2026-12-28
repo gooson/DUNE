@@ -30,6 +30,8 @@ extension AppTheme {
             "QuietHand"
         case .redBreath:
             "RedBreath"
+        case .nacre:
+            "Nacre"
         }
     }
 
@@ -288,7 +290,7 @@ extension AppTheme {
     /// Whether this theme uses a glass-style card border with custom surface gradients.
     var usesGlassBorder: Bool {
         switch self {
-        case .sakuraCalm, .arcticDawn, .solarPop, .waterLilies, .patisserie, .crimsonWake, .quietHand, .redBreath: true
+        case .sakuraCalm, .arcticDawn, .solarPop, .waterLilies, .patisserie, .crimsonWake, .quietHand, .redBreath, .nacre: true
         case .desertWarm, .oceanCool, .forestGreen, .contourAtlas: false
         }
     }
@@ -297,6 +299,9 @@ extension AppTheme {
 // MARK: - Card Surface
 
 extension AppTheme {
+    /// Leave space between the navigation controls and the first card for the full artwork.
+    var tabArtworkTopPadding: CGFloat { self == .nacre ? 72 : 0 }
+
     var cardBackground: Color {
         themedColor(defaultAsset: "CardBackground", variantSuffix: "CardBackground")
     }
@@ -364,6 +369,7 @@ extension AppTheme {
         case .crimsonWake: "Crimson Wake"
         case .quietHand: "The Quiet Hand"
         case .redBreath: "Red Breath"
+        case .nacre: "Nacre"
         }
     }
 

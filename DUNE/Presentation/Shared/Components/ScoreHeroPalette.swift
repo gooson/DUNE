@@ -11,6 +11,7 @@ struct ScoreHeroPalette {
     var isDesert: Bool { theme == .desertWarm }
     /// Every direction preview uses an opaque dark Today hero in both appearances.
     var surface: Color {
+        if theme == .nacre { return theme.cardBackground }
         if let edition { return edition.hero }
         return switch theme {
         case .desertWarm: Color(red: 0.208, green: 0.180, blue: 0.161)
@@ -24,10 +25,12 @@ struct ScoreHeroPalette {
         case .patisserie: Color("PatisserieHero")
         case .crimsonWake: Color("CrimsonWakeHero")
         case .quietHand: Color("QuietHandHero")
+        case .nacre: Color("NacreHero")
         case .redBreath: Color("RedBreathHero")
         }
     }
     var track: Color {
+        if theme == .nacre { return theme.accentColor }
         if let edition { return edition.highlight }
         return isDesert ? Color(red: 0.435, green: 0.353, blue: 0.227) : heroAccent
     }
@@ -46,6 +49,7 @@ struct ScoreHeroPalette {
         case .patisserie: Color("PatisserieShadow")
         case .crimsonWake: Color("CrimsonWakeShadow")
         case .quietHand: Color("QuietHandShadow")
+        case .nacre: Color("NacreShadow")
         case .redBreath: Color("RedBreathShadow")
         }
     }
@@ -54,6 +58,7 @@ struct ScoreHeroPalette {
     /// The card stays dark in light appearance, while these three themes use
     /// dark accents on the surrounding light canvas.
     var heroAccent: Color {
+        if theme == .nacre { return theme.accentColor }
         if let edition { return edition.highlight }
         guard colorScheme == .light else { return gold }
         return switch theme {
@@ -65,6 +70,7 @@ struct ScoreHeroPalette {
         }
     }
     var heroHighlight: Color {
+        if theme == .nacre { return Color("NacreInk") }
         if let edition { return edition.heroInk }
         if colorScheme == .light && (theme == .sakuraCalm || theme == .contourAtlas || theme == .waterLilies) {
             return ink
@@ -73,8 +79,9 @@ struct ScoreHeroPalette {
     }
     /// Data must stay readable on the opaque dark hero in either appearance.
     /// The dusk highlight belongs to the ring, where it is only a gradient stop.
-    var trendLine: Color { edition?.highlight ?? (isDesert ? heroHighlight : heroAccent) }
+    var trendLine: Color { theme == .nacre ? theme.accentColor : edition?.highlight ?? (isDesert ? heroHighlight : heroAccent) }
     var heroPositive: Color {
+        if theme == .nacre { return theme.scoreGood }
         if edition != nil {
             var environment = EnvironmentValues()
             environment.colorScheme = .dark
@@ -90,11 +97,13 @@ struct ScoreHeroPalette {
         return theme.scoreGood
     }
     var muted: Color {
+        if theme == .nacre { return Color("NacreSand") }
         if let edition { return edition.heroInk.opacity(0.80) }
         return isDesert ? Color(red: 0.831, green: 0.784, blue: 0.722) : ink.opacity(0.76)
     }
 
     var ink: Color {
+        if theme == .nacre { return Color("NacreInk") }
         if let edition { return edition.heroInk }
         return switch theme {
         case .desertWarm: Color(red: 1, green: 0.961, blue: 0.910)
@@ -106,7 +115,7 @@ struct ScoreHeroPalette {
         case .contourAtlas: Color(red: 0.953, green: 0.973, blue: 0.914)
         case .waterLilies: Color(red: 1, green: 0.965, blue: 0.984)
         case .patisserie: Color(red: 1, green: 0.945, blue: 0.867)
-        case .crimsonWake, .quietHand, .redBreath: Color(red: 0.969, green: 0.957, blue: 0.937)
+        case .crimsonWake, .quietHand, .redBreath, .nacre: Color(red: 0.969, green: 0.957, blue: 0.937)
         }
     }
 

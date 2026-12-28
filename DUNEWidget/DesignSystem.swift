@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Widget-specific Design System subset. Uses shared Colors.xcassets.
 enum WidgetDS {
-    private static var themeRawValue: String {
+    fileprivate static var themeRawValue: String {
         WidgetScoreData.sharedDefaults()?.string(forKey: "com.raftel.dailve.app_theme") ?? "desertWarm"
     }
 
@@ -10,7 +10,7 @@ enum WidgetDS {
         let raw = themeRawValue
         if ["articDawn", "artic"].contains(raw) { return "WidgetArt-arcticDawn" }
         let theme = ["oceanCool", "forestGreen", "sakuraCalm", "arcticDawn", "solarPop",
-                     "contourAtlas", "waterLilies", "patisserie", "crimsonWake", "quietHand", "redBreath"]
+                     "contourAtlas", "waterLilies", "patisserie", "crimsonWake", "quietHand", "redBreath", "nacre"]
             .contains(raw) ? raw : "desertWarm"
         return "WidgetArt-\(theme)"
     }
@@ -35,6 +35,7 @@ enum WidgetDS {
         case "patisserie": assetName = "PatisserieAccent"
         case "crimsonWake": assetName = "CrimsonWakeAccent"
         case "quietHand": assetName = "QuietHandAccent"
+        case "nacre": assetName = "NacreAccent"
         case "redBreath": assetName = "RedBreathAccent"
         default: assetName = "AccentColor"
         }
@@ -44,6 +45,7 @@ enum WidgetDS {
     enum Color {
         static var paper: SwiftUI.Color {
             switch WidgetDS.themeRawValue {
+            case "nacre": SwiftUI.Color("NacreCardBackground")
             case "redBreath": SwiftUI.Color("RedBreathCardBackground")
             case "desertWarm": warmSurface
             default: cardBackground
@@ -175,7 +177,7 @@ enum WidgetDS {
 
 private struct WidgetSurfaceModifier: ViewModifier {
     func body(content: Content) -> some View {
-        if WidgetDS.isDesertWarm || WidgetDS.isRedBreath {
+        if WidgetDS.isDesertWarm || WidgetDS.isRedBreath || WidgetDS.themeRawValue == "nacre" {
             content.containerBackground(for: .widget) {
                 WidgetDS.Color.paper
             }

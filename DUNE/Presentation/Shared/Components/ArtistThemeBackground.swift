@@ -38,20 +38,41 @@ struct ArtistThemeBackground: View {
         let stencil = edition.theme == .redBreath
         let preset = tabPreset
         let artwork = edition.artwork(for: preset, scheme: scheme)
-        let placementAllowsMotion = stencil ? placement == .tab && tabPlaybackVisible : placement != .sheet
+        let placementAllowsMotion = edition.usesTabArtwork ? placement == .tab && tabPlaybackVisible : placement != .sheet
         GeometryReader { proxy in
             let maximum: CGFloat = switch placement {
             case .tab: 228
             case .detail: 197
             case .sheet: 132
             }
-            let height = min(proxy.size.height, maximum, max(118, proxy.size.width * 0.47))
-            let art = edition.artworkLayout(in: CGSize(width: proxy.size.width, height: height), preset: preset)
+            let nacre = edition.theme == .nacre
+            // A short phone viewport can place the tab controls in a vertical rail.
+            let shortPhone = proxy.size.height < 710 && proxy.size.width < 500
+            let widePhone = proxy.size.width > proxy.size.height && proxy.size.height < 710
+            let height = nacre && placement == .tab
+                ? min(proxy.size.height, shortPhone ? 164 : (widePhone ? 178 : 254))
+                : min(proxy.size.height, maximum, max(118, proxy.size.width * 0.47))
+            let shortInset: CGFloat = preset == .today && placement == .tab ? 78 : 56
+            let topInset: CGFloat = nacre && placement != .sheet
+                ? min(height * 0.65, shortPhone ? shortInset : (placement == .tab ? 106 : 76)) : 0
+            let artHeight = height - topInset
+            let railWidth: CGFloat = shortPhone ? 86 : (widePhone ? 108 : 0)
+            let artWidth = nacre ? max(1, proxy.size.width - railWidth) : proxy.size.width
+            let art = edition.artworkLayout(in: CGSize(width: artWidth, height: artHeight),
+                                           preset: preset, compact: placement == .detail)
             ZStack(alignment: .top) {
                 ground
                 ZStack {
                     if let image = artwork.poster {
+                        let motion = placementAllowsMotion && Self.playsMotion(
+                            visible: visible, phase: scenePhase, reduced: reducedMotion, lowPower: lowPower
+                        )
                         Image(uiImage: image).resizable().scaledToFill()
+                            .overlay {
+                                if nacre && motion && preset != .wellness {
+                                    NacreReflection(image: image, scheme: scheme)
+                                }
+                            }
                             .frame(width: art.size.width, height: art.size.height).clipped()
                             .offset(art.offset)
                     }
@@ -64,25 +85,30 @@ struct ArtistThemeBackground: View {
                             .offset(art.offset)
                     }
                 }
-                .frame(width: proxy.size.width, height: height)
+                .frame(width: artWidth, height: artHeight)
+                .frame(width: proxy.size.width, alignment: .leading)
+                .offset(y: topInset)
+                .frame(width: proxy.size.width, height: height, alignment: .top)
                 .clipped()
-                .opacity(scheme == .dark ? 0.70 : 0.96)
+                .opacity(nacre ? 1 : (scheme == .dark ? 0.70 : 0.96))
                 .overlay {
                     // Keep the artwork continuous behind the title and the content.
                     LinearGradient(stops: [
-                        .init(color: ground.opacity(0.32), location: 0),
-                        .init(color: ground.opacity(0.12), location: 0.4),
-                        .init(color: ground.opacity(0.32), location: 1)
+                        .init(color: ground.opacity(nacre ? 0 : 0.32), location: 0),
+                        .init(color: ground.opacity(nacre ? 0 : 0.12), location: 0.4),
+                        .init(color: ground.opacity(nacre ? 0 : 0.32), location: 1)
                     ], startPoint: .top, endPoint: .bottom)
                 }
                 .overlay {
                     LinearGradient(stops: [
-                        .init(color: .clear, location: placement == .tab ? 0.69 : 0.80),
+                        .init(color: .clear, location: nacre ? 0.94 : (placement == .tab ? 0.69 : 0.80)),
                         .init(color: ground, location: 1)
                     ], startPoint: .top, endPoint: .bottom)
                 }
                 .overlay {
-                    if stencil {
+                    if nacre {
+                        LinearGradient(colors: [ground, .clear], startPoint: .leading, endPoint: .center)
+                    } else if stencil {
                         LinearGradient(stops: [
                             .init(color: ground.opacity(0.90), location: 0.04),
                             .init(color: ground.opacity(0.63), location: 0.43),
@@ -128,6 +154,33 @@ struct ArtistThemeBackground: View {
         }
     }
 
+}
+
+/// The shell catches a narrow band of light while the underlying drawing stays fixed.
+private struct NacreReflection: View {
+    let image: UIImage
+    let scheme: ColorScheme
+    @State private var traveling = false
+
+    var body: some View {
+        GeometryReader { proxy in
+            Image(uiImage: image).resizable().scaledToFill()
+                .saturation(1.6)
+                .brightness(scheme == .dark ? 0.08 : 0.02)
+                .opacity(0.72)
+                .mask {
+                    LinearGradient(colors: [.clear, .black, .clear], startPoint: .leading, endPoint: .trailing)
+                        .frame(width: proxy.size.width * 0.36, height: proxy.size.height * 1.5)
+                        .rotationEffect(.degrees(22))
+                        .offset(x: proxy.size.width * (traveling ? 1.35 : -0.55))
+                }
+                .task {
+                    withAnimation(.easeInOut(duration: 4).delay(3).repeatForever(autoreverses: false)) {
+                        traveling = true
+                    }
+                }
+        }
+    }
 }
 
 /// Only the decorative artwork is video. A poster under the transparent layer

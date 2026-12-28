@@ -20,6 +20,7 @@ struct ActivityRingPalette {
         case .patisserie: colors = ("f695aa ffd79c 93dcc6", "a83858 825118 226654", "372435")
         case .crimsonWake: colors = ("fa7365 e7c189 7ec7da", "ac342b 7b581c 236579", "0d202b")
         case .quietHand: colors = ("e86355 f5a451 f2d5ac", "a5322f 924708 725433", "29130f")
+        case .nacre: colors = ("9aded0 c2b7e7 e9ce9d", "106d69 675488 896025", "0c1515")
         case .redBreath: colors = ("f66752 d8b184 f5efe1", "af2c23 7e512c 49413b", "211e1b")
         }
         enamel = colors.0.split(separator: " ").map { Color(hex: String($0)) ?? .primary }
@@ -59,7 +60,7 @@ struct ActivityRingDial: View {
                 let color = palette.enamel[index]
                 let base = Path(ellipseIn: CGRect(x: center.x - radius, y: center.y - radius,
                                                   width: radius * 2, height: radius * 2))
-                if !large || progress < 1 {
+                if !large || progress < 1 || theme == .nacre {
                     context.stroke(base, with: .color(palette.face), lineWidth: width + (large ? side * 0.013 : 0))
                     context.stroke(base, with: .color(color.opacity(0.22)), lineWidth: width)
                 }
@@ -73,7 +74,7 @@ struct ActivityRingDial: View {
                 let angle = Angle.degrees(360 * fraction.truncatingRemainder(dividingBy: 1) - 90)
                 var arc = Path()
                 arc.addArc(center: center, radius: radius, startAngle: .degrees(-90), endAngle: angle, clockwise: false)
-                if !large || progress < 1 {
+                if !large || progress < 1 || theme == .nacre {
                     context.stroke(progress == 1 ? base : arc, with: .color(color),
                                    style: StrokeStyle(lineWidth: width, lineCap: .round))
                 }

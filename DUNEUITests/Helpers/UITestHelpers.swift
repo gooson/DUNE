@@ -83,8 +83,9 @@ enum VisualAudit {
             try? FileManager.default.removeItem(at: hierarchyURL)
         }
         XCTContext.runActivity(named: "Visual audit: \(action) [\(file):\(line)]") { activity in
-            let screens = hostOnly ? [] : XCUIScreen.screens
             let requestedIndex = ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_SCREEN_INDEX"].flatMap(Int.init)
+            // The simulator exposes inactive panels too. The main screen follows the active Duo panel.
+            let screens = hostOnly ? [] : (requestedIndex == nil ? [XCUIScreen.main] : XCUIScreen.screens)
             let validIndex = requestedIndex.flatMap { screens.indices.contains($0) ? $0 : nil }
             for (index, screen) in screens.enumerated() where validIndex == nil || validIndex == index {
                 let screenshot = screen.screenshot()

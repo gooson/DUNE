@@ -42,34 +42,38 @@ struct ProgressRingView: View {
 
     var body: some View {
         ZStack {
-            // Background track
-            Circle()
-                .stroke(ringColor.opacity(DS.Opacity.border), style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
-
-            // Progress arc
-            Circle()
-                .trim(from: 0, to: animatedProgress)
-                .stroke(
-                    AngularGradient(
-                        stops: gradientStops,
-                        center: .center,
-                        startAngle: .degrees(0),
-                        endAngle: .degrees(arcDegrees)
-                    ),
-                    style: StrokeStyle(lineWidth: lineWidth, lineCap: .round)
-                )
-                .rotationEffect(.degrees(-90))
-
-            if showsTravelingHighlight && isVisible && scenePhase == .active && !reduceMotion && animatedProgress > 0.05 {
+            if theme == .nacre {
+                NacreRing(progress: animatedProgress, width: lineWidth)
+            } else {
+                // Background track
                 Circle()
-                    .trim(from: 0, to: 0.035)
+                    .stroke(ringColor.opacity(DS.Opacity.border), style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+
+                // Progress arc
+                Circle()
+                    .trim(from: 0, to: animatedProgress)
                     .stroke(
-                        Color.white.opacity(0.95),
-                        style: StrokeStyle(lineWidth: lineWidth * 0.42, lineCap: .round)
+                        AngularGradient(
+                            stops: gradientStops,
+                            center: .center,
+                            startAngle: .degrees(0),
+                            endAngle: .degrees(arcDegrees)
+                        ),
+                        style: StrokeStyle(lineWidth: lineWidth, lineCap: .round)
                     )
-                    .shadow(color: theme.accentColor.opacity(0.85), radius: 4)
-                    .rotationEffect(.degrees(-90 + highlightPosition * arcDegrees))
-                    .accessibilityHidden(true)
+                    .rotationEffect(.degrees(-90))
+
+                if showsTravelingHighlight && isVisible && scenePhase == .active && !reduceMotion && animatedProgress > 0.05 {
+                    Circle()
+                        .trim(from: 0, to: 0.035)
+                        .stroke(
+                            Color.white.opacity(0.95),
+                            style: StrokeStyle(lineWidth: lineWidth * 0.42, lineCap: .round)
+                        )
+                        .shadow(color: theme.accentColor.opacity(0.85), radius: 4)
+                        .rotationEffect(.degrees(-90 + highlightPosition * arcDegrees))
+                        .accessibilityHidden(true)
+                }
             }
         }
         .frame(width: size, height: size)
@@ -196,7 +200,7 @@ struct ProgressRingView: View {
                     .init(color: tipColor, location: 0.95),
                     .init(color: patisserieGlint, location: 1)
                 ]
-            case .crimsonWake, .quietHand, .redBreath:
+            case .crimsonWake, .quietHand, .redBreath, .nacre:
                 return [
                     .init(color: base.opacity(0.72), location: 0),
                     .init(color: base, location: 0.84),
@@ -245,19 +249,23 @@ struct TabHeroScoreRing: View {
 
     var body: some View {
         ZStack {
-            Circle()
-                .stroke(resolvedTrackColor.opacity(0.3), lineWidth: 11)
-            Circle()
-                .trim(from: 0, to: min(1, max(0, progress)))
-                .stroke(
-                    AngularGradient(
-                        colors: [resolvedRingColor.opacity(0.55), resolvedRingColor, resolvedHighlightColor, tipColor],
-                        center: .center
-                    ),
-                    style: StrokeStyle(lineWidth: 11, lineCap: .round)
-                )
-                .rotationEffect(.degrees(-90))
-                .shadow(color: resolvedHighlightColor.opacity(reduceMotion ? 0 : 0.4), radius: 5)
+            if theme == .nacre {
+                NacreRing(progress: progress, width: 9)
+            } else {
+                Circle()
+                    .stroke(resolvedTrackColor.opacity(0.3), lineWidth: 11)
+                Circle()
+                    .trim(from: 0, to: min(1, max(0, progress)))
+                    .stroke(
+                        AngularGradient(
+                            colors: [resolvedRingColor.opacity(0.55), resolvedRingColor, resolvedHighlightColor, tipColor],
+                            center: .center
+                        ),
+                        style: StrokeStyle(lineWidth: 11, lineCap: .round)
+                    )
+                    .rotationEffect(.degrees(-90))
+                    .shadow(color: resolvedHighlightColor.opacity(reduceMotion ? 0 : 0.4), radius: 5)
+            }
             VStack(spacing: 2) {
                 Text(value)
                     .font(.system(size: 36, weight: .bold, design: .rounded))
@@ -280,6 +288,57 @@ struct TabHeroScoreRing: View {
 }
 
 // MARK: - All-Levels Preview
+
+struct NacreRing: View {
+    let progress: CGFloat
+    let width: CGFloat
+    @Environment(\.colorScheme) private var scheme
+
+    private static let darkColors = ["C2B7E7", "92DBCE", "FFEFD0", "8DBFCE", "D5C3DE", "9AE4D9", "FAF2DA"]
+        .compactMap { Color(hex: $0) }
+    private static let lightColors = ["67799A", "376055", "E4BE82", "4DACA9", "23696C", "AC8FB3", "34666D"]
+        .compactMap { Color(hex: $0) }
+
+    private var colors: [Color] { scheme == .dark ? Self.darkColors : Self.lightColors }
+
+    var body: some View {
+        let fraction = min(1, max(0, progress))
+        let gold = Color("NacreBronze")
+        ZStack {
+            Circle().stroke(gold.opacity(0.65), lineWidth: 0.6)
+            Circle().inset(by: width + 2).stroke(gold.opacity(0.5), lineWidth: 0.6)
+            Circle().inset(by: width / 2 + 1)
+                .stroke(gold.opacity(0.18), lineWidth: width)
+            Circle().inset(by: width / 2 + 1)
+                .trim(from: 0, to: fraction)
+                .stroke(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing),
+                        lineWidth: width)
+                .rotationEffect(.degrees(-90))
+            Canvas { context, size in
+                let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                let radius = min(size.width, size.height) / 2 - 1
+                var path = Path()
+                for index in 0..<64 where CGFloat(index) / 64 < fraction {
+                    let angle = CGFloat(index) * .pi / 32
+                    path.move(to: CGPoint(x: center.x + sin(angle) * (radius - width),
+                                          y: center.y - cos(angle) * (radius - width)))
+                    path.addLine(to: CGPoint(x: center.x + sin(angle + 0.09) * radius,
+                                             y: center.y - cos(angle + 0.09) * radius))
+                }
+                context.stroke(path, with: .color(.black.opacity(0.45)), lineWidth: 0.55)
+            }
+            if fraction > 0 {
+                Circle().fill(Color("NacreAccent"))
+                    .frame(width: width * 0.75, height: width * 0.75)
+                    .overlay { Circle().stroke(gold, lineWidth: 1) }
+                    .frame(maxHeight: .infinity, alignment: .top)
+                    .padding(.top, 1 + width * 0.125)
+                    .rotationEffect(.degrees(360 * fraction))
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}
 
 #Preview("Ring Gradient — All Levels") {
     let levels: [(score: Int, status: ConditionScore.Status)] = [
