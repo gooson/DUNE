@@ -174,7 +174,7 @@ private struct NacreReflection: View {
                         .rotationEffect(.degrees(22))
                         .offset(x: proxy.size.width * (traveling ? 1.35 : -0.55))
                 }
-                .onAppear {
+                .task {
                     withAnimation(.easeInOut(duration: 4).delay(3).repeatForever(autoreverses: false)) {
                         traveling = true
                     }
