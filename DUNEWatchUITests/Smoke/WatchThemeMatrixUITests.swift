@@ -14,6 +14,7 @@ final class WatchThemeMatrixUITests: WatchUITestBaseCase {
     func testPatisserieWorkoutTheme() { captureWorkoutTheme("patisserie", named: "Pâtisserie") }
     func testCrimsonWakeWorkoutTheme() { captureWorkoutTheme("crimsonWake", named: "Crimson Wake") }
     func testQuietHandWorkoutTheme() { captureWorkoutTheme("quietHand", named: "The Quiet Hand") }
+    func testNacreWorkoutTheme() { captureWorkoutTheme("nacre", named: "Nacre") }
     func testRedBreathWorkoutTheme() { captureWorkoutTheme("redBreath", named: "Red Breath") }
 
     func testDesertHomeAndExerciseList() { captureHomeAndExerciseList("desertWarm", named: "Desert") }
@@ -51,6 +52,7 @@ final class WatchThemeMatrixUITests: WatchUITestBaseCase {
     func testPatisserieHomeAndExerciseList() { captureHomeAndExerciseList("patisserie", named: "Pâtisserie") }
     func testCrimsonWakeHomeAndExerciseList() { captureHomeAndExerciseList("crimsonWake", named: "Crimson Wake") }
     func testQuietHandHomeAndExerciseList() { captureHomeAndExerciseList("quietHand", named: "The Quiet Hand") }
+    func testNacreHomeAndExerciseList() { captureHomeAndExerciseList("nacre", named: "Nacre") }
     func testRedBreathHomeAndExerciseList() { captureHomeAndExerciseList("redBreath", named: "Red Breath") }
 
     func testWeightRepsDesignMapCapture() {

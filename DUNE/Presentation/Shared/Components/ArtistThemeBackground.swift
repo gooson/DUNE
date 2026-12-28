@@ -46,13 +46,16 @@ struct ArtistThemeBackground: View {
             case .sheet: 132
             }
             let nacre = edition.theme == .nacre
+            // A short phone viewport can place the tab controls in a vertical rail.
+            let shortPhone = proxy.size.height < 710 && proxy.size.width < 500
             let height = nacre && placement == .tab
-                ? min(proxy.size.height, 254)
+                ? min(proxy.size.height, shortPhone ? 164 : 254)
                 : min(proxy.size.height, maximum, max(118, proxy.size.width * 0.47))
             let topInset: CGFloat = nacre && placement != .sheet
-                ? min(height * 0.65, placement == .tab ? 106 : 76) : 0
+                ? min(height * 0.65, shortPhone ? 56 : (placement == .tab ? 106 : 76)) : 0
             let artHeight = height - topInset
-            let art = edition.artworkLayout(in: CGSize(width: proxy.size.width, height: artHeight),
+            let artWidth = nacre && shortPhone ? proxy.size.width - 86 : proxy.size.width
+            let art = edition.artworkLayout(in: CGSize(width: artWidth, height: artHeight),
                                            preset: preset, compact: placement == .detail)
             ZStack(alignment: .top) {
                 ground
@@ -79,7 +82,8 @@ struct ArtistThemeBackground: View {
                             .offset(art.offset)
                     }
                 }
-                .frame(width: proxy.size.width, height: artHeight)
+                .frame(width: artWidth, height: artHeight)
+                .frame(width: proxy.size.width, alignment: .leading)
                 .offset(y: topInset)
                 .frame(width: proxy.size.width, height: height, alignment: .top)
                 .clipped()
