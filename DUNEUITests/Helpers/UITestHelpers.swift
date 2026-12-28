@@ -83,17 +83,10 @@ enum VisualAudit {
             try? FileManager.default.removeItem(at: hierarchyURL)
         }
         XCTContext.runActivity(named: "Visual audit: \(action) [\(file):\(line)]") { activity in
-            let screens = hostOnly ? [] : XCUIScreen.screens
             let requestedIndex = ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_SCREEN_INDEX"].flatMap(Int.init)
-            // On a folded Duo, XCTest lists the inactive inner display but cannot capture it.
-            let viewport = XCUIApplication().windows.firstMatch.frame.size
-            let duoPanel: Int? = switch (min(viewport.width, viewport.height), max(viewport.width, viewport.height)) {
-            case (466, 678): 0
-            case (669, 951): 1
-            default: nil
-            }
-            let activeIndex = requestedIndex ?? (screens.count == 2 ? duoPanel : nil)
-            let validIndex = activeIndex.flatMap { screens.indices.contains($0) ? $0 : nil }
+            // The simulator exposes inactive panels too. The main screen follows the active Duo panel.
+            let screens = hostOnly ? [] : (requestedIndex == nil ? [XCUIScreen.main] : XCUIScreen.screens)
+            let validIndex = requestedIndex.flatMap { screens.indices.contains($0) ? $0 : nil }
             for (index, screen) in screens.enumerated() where validIndex == nil || validIndex == index {
                 let screenshot = screen.screenshot()
                 let image = screenshot.image
