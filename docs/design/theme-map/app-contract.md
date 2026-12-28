@@ -7,6 +7,10 @@ status: complete
 
 # DUNE 테마 앱 적용 맵
 
+## 2026-12-29 · 자개
+
+설정의 테마 목록에서 자개를 고르면 네 탭과 상세에서 각 장면을 공유한다. 점수 링에는 금선과 자개 조각을 적용한다. 오늘·활동·생활은 활성 상태에서만 빛이 움직인다. 웰니스·동작 줄이기·저전력·상세·시트는 정지한다. [기기별 실제 화면](../phone-design-map/actual/nacre-2026-12-29/index.html)
+
 ## 2026-12-01 · 두 항해 테마 추가
 
 Crimson Wake (`crimsonWake`, 붉은 항적)와 The Quiet Hand (`quietHand`, 정적을 가르는 손)는 기존 아홉 선택값과 별도로 저장되는 테마 식별자다. [두 방향의 원화 연구](themes/pressure-line-direction.html)는 브라우저 시안으로 보존하고, [11개 비교](themes/artist-editions.html)에서 밝음·어두움 네 탭과 공통 상세의 표현을 볼 수 있다. 두 테마는 [화면 배치 계약](../layout-map/maritime-theme-editions.md)에 따라 제목 뒤의 정지 원화와 한 번만 재생되는 무음 장면을 사용한다. 의미를 가진 건강 상태색과 값·조작의 가독성은 테마 장식보다 우선한다.
