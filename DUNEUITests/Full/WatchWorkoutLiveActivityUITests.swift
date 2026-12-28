@@ -287,6 +287,13 @@ final class SystemWidgetDesignTests: UITestBaseCase {
         try captureSystemWidgets()
     }
 
+    func testNacreSystemWidgetFamilies() throws {
+        var configuration = launchConfiguration
+        configuration.additionalArguments = Self.widgetLaunchArguments(theme: "nacre")
+        launchApp(with: configuration)
+        try captureSystemWidgets()
+    }
+
     private func captureSystemWidgets() throws {
         // WidgetKit gallery uses its own preview snapshot. Score calculation in
         // unrelated tabs is not a prerequisite for inspecting that native host.
