@@ -111,9 +111,9 @@ struct ArtistThemeEdition {
     }()
 
     /// Use the same framing in the settings gallery, preview, and live title backdrop.
-    func artworkLayout(in viewport: CGSize, preset: WavePreset = .today) -> (size: CGSize, offset: CGSize) {
+    func artworkLayout(in viewport: CGSize, preset: WavePreset = .today, compact: Bool = false) -> (size: CGSize, offset: CGSize) {
         if theme == .nacre {
-            let width = min(viewport.width * 0.72, viewport.height * 1.5)
+            let width = min(viewport.width * (compact ? 0.33 : 0.72), viewport.height * 1.5)
             let size = CGSize(width: width, height: width / 1.5)
             return (size, CGSize(width: (viewport.width - width) / 2 - viewport.width * 0.025,
                                  height: (viewport.height - size.height) * 0.3))

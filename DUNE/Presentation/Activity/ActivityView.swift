@@ -251,6 +251,7 @@ struct ActivityView: View {
                 }
                 .padding()
                 .frame(maxWidth: contentMaxWidth)
+                .padding(.top, theme == .nacre ? 72 : 0)
                 .frame(maxWidth: .infinity)
                 .coordinateSpace(name: TabHeroStartLine.coordinateSpace)
             }

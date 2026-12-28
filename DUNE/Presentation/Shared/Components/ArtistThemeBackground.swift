@@ -45,10 +45,15 @@ struct ArtistThemeBackground: View {
             case .detail: 197
             case .sheet: 132
             }
-            let height = min(proxy.size.height, maximum, max(118, proxy.size.width * 0.47))
             let nacre = edition.theme == .nacre
-            let topInset = nacre && placement == .tab ? min(44, height * 0.22) : 0
-            let art = edition.artworkLayout(in: CGSize(width: proxy.size.width, height: height - topInset), preset: preset)
+            let height = nacre && placement == .tab
+                ? min(proxy.size.height, 254)
+                : min(proxy.size.height, maximum, max(118, proxy.size.width * 0.47))
+            let topInset: CGFloat = nacre && placement != .sheet
+                ? min(height * 0.65, placement == .tab ? 106 : 76) : 0
+            let artHeight = height - topInset
+            let art = edition.artworkLayout(in: CGSize(width: proxy.size.width, height: artHeight),
+                                           preset: preset, compact: placement == .detail)
             ZStack(alignment: .top) {
                 ground
                 ZStack {
@@ -74,7 +79,7 @@ struct ArtistThemeBackground: View {
                             .offset(art.offset)
                     }
                 }
-                .frame(width: proxy.size.width, height: height - topInset)
+                .frame(width: proxy.size.width, height: artHeight)
                 .offset(y: topInset)
                 .frame(width: proxy.size.width, height: height, alignment: .top)
                 .clipped()
