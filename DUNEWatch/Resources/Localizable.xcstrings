@@ -28,6 +28,16 @@
     "%@" : {
       "extractionState" : "manual"
     },
+    "%@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
     "%@ · %lld → %lld min" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8725,6 +8735,9 @@
           }
         }
       }
+    },
+    "Segment %@" : {
+
     },
     "Segment %lld" : {
       "extractionState" : "manual",
