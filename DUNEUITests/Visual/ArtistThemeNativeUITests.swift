@@ -372,9 +372,14 @@ final class ArtistThemeNativeUITests: ActivityExerciseSeededUITestBaseCase {
         dismissIconConfirmation()
 
         func capturePair(_ screenID: String, showing identifier: String) {
-            for frame in 1...2 {
-                capture("\(screenID) frame \(frame)", showing: identifier, prefix: "Artist nacre \(style) motion")
-            }
+            let prefix = "Artist nacre \(style) motion"
+            capture("\(screenID) frame 1", showing: identifier, prefix: prefix)
+            // A second hierarchy walk can take exactly one 3.6-second loop on Duo.
+            let screenshot = XCUIScreen.main.screenshot()
+            let attachment = XCTAttachment(screenshot: screenshot)
+            attachment.name = "\(prefix) \(screenID) frame 2"
+            attachment.lifetime = .keepAlways
+            add(attachment)
         }
 
         navigateToDashboard()
