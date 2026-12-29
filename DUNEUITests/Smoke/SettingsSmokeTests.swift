@@ -964,9 +964,18 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
                                                           direction: .down))
         XCTAssertEqual(release110.value as? String, "Expanded",
                        "Returning from detail preserves the expanded group")
+        // On the unfolded Duo, a header behind the floating bar can still report isHittable.
+        // Both versions contain Red Breath, so collapse 1.1.0 before looking up that row.
+        let top = app.navigationBars["Previous Versions"].firstMatch.frame.maxY
+        if release110.frame.midY <= top {
+            history.swipeDown(velocity: .slow)
+        }
+        XCTAssertTrue(release110.isHittable && release110.frame.midY > top)
         release110.auditTap()
+        XCTAssertEqual(release110.value as? String, "Collapsed")
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("whatsnew-history-release-1.0.0", maxSwipes: 20))
         release100.auditTap()
+        XCTAssertEqual(release100.value as? String, "Expanded")
         VisualAudit.capture("S10 Expanded release 1.0.0")
         let initialFeature = AXID.whatsNewRow("redBreathTheme")
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(initialFeature, maxSwipes: 20),
