@@ -64,27 +64,27 @@ struct ArtistThemeBackground: View {
                 ground
                 ZStack {
                     if let image = artwork.poster {
-                        let motion = placementAllowsMotion && Self.playsMotion(
-                            visible: visible, phase: scenePhase, reduced: reducedMotion, lowPower: lowPower
-                        )
                         Image(uiImage: image).resizable().scaledToFill()
-                            .overlay {
-                                if nacre && motion && preset != .wellness {
-                                    NacreReflection(image: image, scheme: scheme)
-                                }
-                            }
-                            .frame(width: art.size.width, height: art.size.height).clipped()
-                            .offset(art.offset)
                     }
                     // A sheet can share the window with a still-visible animated tab.
                     if placementAllowsMotion, (!edition.playsOnce || !oneShotConsumed),
                        Self.playsMotion(visible: visible, phase: scenePhase, reduced: reducedMotion, lowPower: lowPower),
                        let movieURL = artwork.movieURL {
                         ArtistMotionPlayer(url: movieURL, playsOnce: edition.playsOnce)
-                            .frame(width: art.size.width, height: art.size.height)
-                            .offset(art.offset)
                     }
                 }
+                .frame(width: art.size.width, height: art.size.height)
+                .clipped()
+                .overlay {
+                    if nacre {
+                        // Blend the lacquer at the artwork's own edge, including the still fallback.
+                        LinearGradient(stops: [
+                            .init(color: ground, location: 0),
+                            .init(color: .clear, location: 0.19)
+                        ], startPoint: .leading, endPoint: .trailing)
+                    }
+                }
+                .offset(art.offset)
                 .frame(width: artWidth, height: artHeight)
                 .frame(width: proxy.size.width, alignment: .leading)
                 .offset(y: topInset)
@@ -154,33 +154,6 @@ struct ArtistThemeBackground: View {
         }
     }
 
-}
-
-/// The shell catches a narrow band of light while the underlying drawing stays fixed.
-private struct NacreReflection: View {
-    let image: UIImage
-    let scheme: ColorScheme
-    @State private var traveling = false
-
-    var body: some View {
-        GeometryReader { proxy in
-            Image(uiImage: image).resizable().scaledToFill()
-                .saturation(1.6)
-                .brightness(scheme == .dark ? 0.08 : 0.02)
-                .opacity(0.72)
-                .mask {
-                    LinearGradient(colors: [.clear, .black, .clear], startPoint: .leading, endPoint: .trailing)
-                        .frame(width: proxy.size.width * 0.36, height: proxy.size.height * 1.5)
-                        .rotationEffect(.degrees(22))
-                        .offset(x: proxy.size.width * (traveling ? 1.35 : -0.55))
-                }
-                .task {
-                    withAnimation(.easeInOut(duration: 4).delay(3).repeatForever(autoreverses: false)) {
-                        traveling = true
-                    }
-                }
-        }
-    }
 }
 
 /// Only the decorative artwork is video. A poster under the transparent layer

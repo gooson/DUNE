@@ -27,7 +27,7 @@ struct ArtistThemeEdition {
               let data = try? Data(contentsOf: json),
               let palette = try? JSONDecoder().decode(Palette.self, from: data) else { return nil }
         let movie = Bundle.main.url(forResource: name, withExtension: "mp4", subdirectory: folder)
-        guard theme == .nacre || movie != nil else { return nil }
+        guard movie != nil else { return nil }
         return (theme, Self(theme: theme, posterURL: poster, movieURL: movie, palette: palette))
     })
 

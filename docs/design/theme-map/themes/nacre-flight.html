@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자개 · 까치의 하루</title>
+<style>
+*{box-sizing:border-box}
+body{background:radial-gradient(ellipse at 50% 15%,#1e2b29,#0b1111 75%);color:#f4f2e9;font:15px -apple-system,sans-serif;margin:0;min-height:100svh}
+main{max-width:1100px;margin:auto;padding:clamp(14px,3vw,44px);display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
+header,footer{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font:normal 36px Georgia,serif;letter-spacing:-.04em;margin:0}
+h1 span{font:18px "AppleMyungjo",serif;color:#e7cc9f;letter-spacing:.08em}
+button{font:inherit;background:none;color:inherit;cursor:pointer;min-height:44px;padding:0 16px;border:1px solid #ffffff26;border-radius:24px}
+button[aria-pressed=true]{color:#0a2824;background:#a5dbd2}
+button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+nav{display:flex;gap:6px}
+#scenes{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#scenes button{display:flex;align-items:center;gap:12px;text-align:left;border-radius:14px;padding:6px 12px}
+#scenes img{width:76px;aspect-ratio:1.5;object-fit:contain;border-radius:6px}
+#scenes span{display:block;line-height:1.7}
+#scenes small{display:block;color:inherit;opacity:.83}
+#scenes button[aria-pressed=true]{background:#23413d;color:#def7ef;border-color:#9aded0}
+@media(max-width:800px){#scenes button{flex-direction:column;text-align:center;gap:2px;padding:7px 0}#scenes img{width:70%;max-width:88px}#scenes small{display:none}#scenes{gap:5px}}
+figure{margin:0;min-width:0}
+figcaption{margin:0 0 12px;color:#c0cac5;font-size:14px}
+figure:last-of-type figcaption{color:#e7cc9f}
+.screen{position:relative;overflow:hidden;border-radius:24px;box-shadow:0 0 0 1px #ffffff20,0 18px 35px #0004}
+img{display:block;width:100%;height:auto}
+canvas{position:absolute;left:0;top:0;width:100%;height:auto}
+.screen{aspect-ratio:1320/810}
+.screen img{position:absolute;top:0}
+.full .screen{aspect-ratio:1320/2868}
+footer{justify-content:flex-start}
+input{accent-color:#e7cc9f;flex:1;min-width:120px;height:44px}
+output{font-variant-numeric:tabular-nums;min-width:52px;color:#e7cc9f}
+small{font-size:13px;color:#aab6b2}
+@media(max-width:650px){main{grid-template-columns:1fr;gap:15px}h1{font-size:28px}nav{width:100%}button{font-size:13px;padding:0 12px}footer{gap:8px;grid-row:4}figure:last-of-type{grid-row:3}}
+</style>
+<main>
+<header><h1>Nacre <span>　까치의 하루</span></h1>
+<nav aria-label="화면 설정"><button id="dark" aria-pressed="true">흑칠</button><button id="light" aria-pressed="false">백자</button><button id="full" aria-pressed="false">전체 화면</button></nav></header>
+<nav id="scenes" aria-label="탭 선택"></nav>
+<figure><figcaption>현재 화면 · 정지 캡처</figcaption><div class="screen"><img id="original" alt="기존 화면"></div></figure>
+<figure><figcaption>새 시안 · 두 번의 날갯짓과 활공</figcaption><div class="screen"><img id="sample" alt="새 자개 시안"><canvas id="flight" width="1320" height="810" aria-label="깃털에 빛이 흐르며 까치가 날갯짓하는 모습"></canvas></div></figure>
+<footer><button id="play">일시 정지</button><input id="time" type="range" min="0" max="3.6" step="0.01" value="0" aria-label="재생 위치"><output id="elapsed">0.0초</output><button id="restart">다시 보기</button></footer>
+<small>네 탭의 기존 화면과 새 움직임을 비교하는 시안입니다.</small>
+</main>
+<script>
+const byId = id => document.getElementById(id)
+const flight = byId('flight')
+const ctx = flight.getContext('2d')
+const original = byId('original')
+const sample = byId('sample')
+const time = byId('time')
+const play = byId('play')
+const elapsed = byId('elapsed')
+const scenes = [
+    {id:'T03', name:'오늘', title:'달과 까치', suffix:'', motion:'꼬리깃을 펼치는 까치'},
+    {id:'A01', name:'활동', title:'비상', suffix:'-activity', motion:'두 번의 날갯짓과 활공'},
+    {id:'H01', name:'웰니스', title:'잠든 새', suffix:'-wellness', motion:'초승달과 잠든 새의 숨결'},
+    {id:'L01', name:'생활', title:'둥지', suffix:'-life', motion:'바람에 흔들리는 잎과 반딧불'}
+]
+let scene = scenes[1]
+const screen = (mode, item) => '../../phone-design-map/actual/nacre-2026-12-29/contrast-' + mode + '-' + item.id + '.png'
+const bird = new Image()
+const layer = document.createElement('canvas')
+layer.width = 768
+layer.height = 512
+const feathers = layer.getContext('2d', {willReadFrequently:true})
+const highlight = document.createElement('canvas')
+highlight.width = 768
+highlight.height = 512
+const light = highlight.getContext('2d')
+let ground
+function prepare() {
+    if (!bird.complete || !sample.complete || !bird.naturalWidth || !sample.naturalWidth) return
+    feathers.drawImage(sample, 500, 360, 1, 1, 0, 0, 1, 1)
+    const base = feathers.getImageData(0, 0, 1, 1).data
+    ground = 'rgb(' + [base[0], base[1], base[2]].join(',') + ')'
+    feathers.clearRect(0, 0, 768, 512)
+    feathers.drawImage(bird, 0, 0)
+    const image = feathers.getImageData(0, 0, 768, 512)
+    const data = image.data
+    for (let i = 0; i < data.length; i += 4) {
+        const diff = Math.max(Math.abs(data[i] - base[0]), Math.abs(data[i+1] - base[1]), Math.abs(data[i+2] - base[2]))
+        data[i+3] = Math.round(255 * Math.min(1, Math.max(0, (diff - 9) / 19)))
+    }
+    feathers.putImageData(image, 0, 0)
+    render()
+}
+const art = (mode, item) => '../../../../DUNE/Resources/ArtistEditions/nacre' + item.suffix + (mode === 'dark' ? '-dark' : '') + '.jpg'
+let mode = 'dark'
+let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches
+let position = 0
+let last = 0
+const upper = new Path2D('M350 197 L392 168 L427 119 L440 0 H650 L640 132 L563 198 L500 235 L450 232 L417 204 Z')
+const lower = new Path2D('M309 283 L341 244 L405 222 L478 227 L539 246 L547 338 L477 450 L344 511 L107 511 L110 380 L235 343 Z')
+const body = new Path2D('M239 208 Q250 202 270 202 Q297 180 328 192 Q351 201 389 196 Q435 188 464 211 L495 226 Q454 233 409 256 L345 284 L334 268 Q310 255 280 222 L239 210 Z')
+const tail = new Path2D('M442 236 L480 224 L526 204 L674 80 L758 0 H768 V285 L578 281 L516 262 L486 241 Z')
+const flecks = new Path2D('M649 10 H694 V93 H649 Z M585 290 H622 V320 H585 Z M634 258 H687 V282 H634 Z')
+function paint(path, angle, pivotX, pivotY, scale, phase) {
+    ctx.save()
+    ctx.translate(pivotX, pivotY)
+    ctx.rotate(angle)
+    ctx.scale(1, scale)
+    ctx.translate(-pivotX, -pivotY)
+    ctx.clip(path)
+    ctx.drawImage(path === body ? bird : layer, 0, 0)
+    // Reflections follow the moving wing, with the dark lacquer kept at its base tone.
+    if (phase > 0 && phase < 1) {
+        const x = 980 * phase - 110
+        const shine = ctx.createLinearGradient(x - 118, 0, x + 118, 80)
+        shine.addColorStop(0, 'transparent')
+        shine.addColorStop(.5, mode === 'dark' ? '#9bd8ee8c' : '#7e649454')
+        shine.addColorStop(1, 'transparent')
+        ctx.globalCompositeOperation = "source-atop"
+        ctx.fillStyle = shine
+        ctx.fillRect(0, 0, 768, 512)
+    }
+    ctx.restore()
+}
+function beat(t, start, length) {
+    const part = Math.max(0, Math.min(1, (t - start) / length))
+    return Math.sin(Math.PI * part) ** 2
+}
+function reflectShell() {
+    // Only the reflective shell is lit, leaving the lacquer and black plumage dark.
+    const phase = position / 3.6
+    if (phase <= 0 || phase >= 1) return
+    light.clearRect(0, 0, 768, 512)
+    light.save()
+    if (scene.id === 'T03') {
+        light.clip(new Path2D('M354 209 L416 225 L529 316 L768 512 L634 462 L451 325 L368 294 Z'))
+    }
+    light.drawImage(layer, 0, 0)
+    light.restore()
+    light.globalCompositeOperation = 'source-in'
+    const x = scene.id === 'T03' ? 270 + 590 * phase : 960 * phase - 100
+    const band = light.createLinearGradient(x - 100, 0, x + 105, 60)
+    band.addColorStop(0, 'transparent')
+    band.addColorStop(.5, mode === 'dark' ? '#dbf9ff9e' : '#39788e66')
+    band.addColorStop(1, 'transparent')
+    light.fillStyle = band
+    light.fillRect(0, 0, 768, 512)
+    ctx.save()
+    ctx.globalCompositeOperation = mode === 'dark' ? 'screen' : 'multiply'
+    ctx.drawImage(highlight, 0, 0)
+    ctx.restore()
+}
+
+const longTail = new Path2D('M437 286 L500 289 L577 334 L768 469 V512 H590 L491 353 Z')
+const perched = new Path2D('M261 154 Q310 100 361 110 L426 161 L460 220 L466 305 L407 332 L336 308 L298 235 Z')
+const asleep = new Path2D('M279 205 L355 150 Q438 119 499 177 L510 219 L543 241 L571 327 L534 383 L358 371 L287 328 Z')
+const crescent = new Path2D('M480 0 H620 V141 H480 Z')
+const whole = new Path2D('M0 0 H768 V512 H0 Z')
+function except(path) {
+    const mask = new Path2D(whole)
+    mask.addPath(path)
+    ctx.save()
+    ctx.clip(mask, 'evenodd')
+    ctx.drawImage(layer, 0, 0)
+    ctx.restore()
+}
+function glow(x, y, size, intensity) {
+    ctx.save()
+    ctx.globalAlpha = intensity
+    const light = ctx.createRadialGradient(x, y, 0, x, y, size)
+    light.addColorStop(0, mode === 'dark' ? '#fff7dc' : '#b97929')
+    light.addColorStop(.16, '#eac47eaa')
+    light.addColorStop(1, '#edb56a00')
+    ctx.fillStyle = light
+    ctx.fillRect(x-size, y-size, size*2, size*2)
+    ctx.restore()
+}
+function today(wave) {
+    ctx.translate(12 - 48 * wave, 9)
+    ctx.scale(.94, .94)
+    except(longTail)
+    paint(longTail, -.31 * wave, 453, 298, 1, -1)
+    ctx.save()
+    ctx.clip(perched)
+    ctx.drawImage(bird, 0, 0)
+    ctx.restore()
+    reflectShell()
+    glow(329, 141, 10, wave * .55)
+}
+function wellness(wave) {
+    ctx.save()
+    ctx.translate(-168 * wave, 14 * wave)
+    glow(580, 73, 110, .22 + .22 * wave)
+    paint(crescent, -.38 * wave, 550, 78, 1, -1)
+    ctx.restore()
+    ctx.save()
+    ctx.translate(0, 386)
+    ctx.scale(1, 1 - .12 * wave)
+    ctx.translate(0, -386)
+    except(crescent)
+    ctx.clip(asleep)
+    ctx.drawImage(bird, 0, 0)
+    ctx.restore()
+}
+function life(phase) {
+    // The nest stays anchored while the tips of the twigs move in the breeze.
+    ctx.translate(0, 8)
+    ctx.scale(.93, .96)
+    for (let y = 0; y < 512; y += 4) {
+        const sway = Math.sin(phase - y / 120) * 55 * Math.max(0, 1 - y / 240) ** 2
+        ctx.drawImage(layer, 0, y, 768, 4, sway, y, 768, 4)
+    }
+    reflectShell()
+    for (let i = 0; i < 7; i++) {
+        const a = phase + i * 2.4
+        const x = 325 + 227 * Math.cos(a)
+        const y = 243 + 181 * Math.sin(a)
+        const intensity = .6 + .4 * Math.sin(2 * a)
+        glow(x, y, 25, intensity)
+        glow(x, y, 6, intensity)
+    }
+}
+function render() {
+    if (!ground || !bird.complete || !bird.naturalWidth) return
+    const phase = position * Math.PI / 1.8
+    const wave = (1 - Math.cos(phase)) / 2
+    ctx.clearRect(0, 0, 1320, 810)
+    ctx.save()
+    ctx.imageSmoothingQuality = 'high'
+    ctx.beginPath()
+    ctx.rect(580, 318, 740, 455)
+    ctx.clip()
+    ctx.translate(621, 318)
+    ctx.scale(666 / 768, 666 / 768)
+    if (scene.id === 'A01') {
+        const lift = beat(position, 0, 1.25) + .88 * beat(position, 1.25, 1.15)
+        ctx.translate(20 - 125 * wave, 28 * lift)
+        ctx.scale(.94, .94)
+        paint(upper, .38 * lift, 405, 198, 1 - .54 * lift, position / 3.6)
+        paint(tail, -.12 * lift, 450, 228, 1, -1)
+        paint(lower, .36 * lift, 367, 252, 1 - .48 * lift, position / 3.6)
+        paint(body, 0, 0, 0, 1, -1)
+        paint(flecks, 0, 0, 0, 1, -1)
+    } else if (scene.id === 'T03') today(wave)
+    else if (scene.id === 'H01') wellness(wave)
+    else life(phase)
+    ctx.restore()
+    ctx.save()
+    ctx.globalCompositeOperation = 'destination-over'
+    ctx.fillStyle = ground
+    ctx.fillRect(580, 318, 740, 455)
+    ctx.restore()
+    time.value = position
+    elapsed.value = position.toFixed(1) + '초'
+}
+function select(value) {
+    ground = null
+    ctx.clearRect(0, 0, 1320, 810)
+    mode = value
+    original.src = sample.src = screen(mode, scene)
+    bird.src = art(mode, scene)
+    byId('scenes').querySelectorAll('button').forEach((button, i) => {
+        button.setAttribute('aria-pressed', scene === scenes[i])
+        button.querySelector('img').src = art(mode, scenes[i])
+    })
+    document.querySelector('figure:last-of-type figcaption').textContent = '새 시안 · ' + scene.motion
+    flight.setAttribute('aria-label', scene.title + ' · ' + scene.motion)
+    byId('dark').setAttribute('aria-pressed', mode === 'dark')
+    byId('light').setAttribute('aria-pressed', mode === 'light')
+}
+function setPlaying(value) {
+    playing = value
+    play.textContent = playing ? '일시 정지' : '재생'
+}
+function tick(now) {
+    if (playing && last && !document.hidden) {
+        position = (position + Math.min(now - last, 100) / 1000) % 3.6
+        render()
+    }
+    last = now
+    requestAnimationFrame(tick)
+}
+bird.onload = sample.onload = prepare
+byId('dark').onclick = () => select('dark')
+byId('light').onclick = () => select('light')
+byId('full').onclick = () => {
+    const expanded = document.body.classList.toggle('full')
+    byId('full').setAttribute('aria-pressed', expanded)
+    byId('full').textContent = expanded ? '상단 비교' : '전체 화면'
+}
+time.oninput = () => { setPlaying(false); position = +time.value; render() }
+play.onclick = () => setPlaying(!playing)
+byId('restart').onclick = () => { position = 0; setPlaying(true); render() }
+byId('scenes').innerHTML = scenes.map(item => '<button aria-pressed="false"><img alt=""><span>' + item.name + '<small>' + item.title + '</small></span></button>').join('')
+byId('scenes').querySelectorAll('button').forEach((button, i) => {
+    button.onclick = () => {
+        scene = scenes[i]
+        position = 0
+        setPlaying(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        select(mode)
+    }
+})
+select('dark')
+setPlaying(playing)
+requestAnimationFrame(tick)
+</script>
+</html>

@@ -1846,6 +1846,20 @@
       }
     },
     {
+      "id": "nacre-flight",
+      "name": "자개 · 까치의 하루",
+      "title": "Today · Activity · Wellness · Life",
+      "file": "nacre-flight.html",
+      "motif": "보름달과 까치, 비상, 잠든 새와 초승달, 진주알 둥지",
+      "motion": "오늘은 까치가 꼬리깃을 펼치고 활동은 두 번 날갯짓하며 활공한다. 웰니스는 초승달이 움직이고 잠든 새가 숨을 쉰다. 생활은 잎이 흔들리고 반딧불이 둥지 주위를 돈다.",
+      "detail": "네 탭의 실제 캡처와 새 시안을 흑칠과 백자색으로 비교한다. 밝기 전환과 정지, 재생 위치 조절을 지원한다.",
+      "colors": ["#020907", "#FBF9F2", "#9ADED0", "#E9CE9D"],
+      "implementation": {
+        "layout": "../layout-map/index.html",
+        "status": "proposal"
+      }
+    },
+    {
       "id": "nacre-direction",
       "name": "자개",
       "title": "Nacre",
