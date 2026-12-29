@@ -139,3 +139,4 @@ status: approved
 - **numeric input dismiss는 keyboard accessory toolbar보다 inset bar 우선**: SwiftUI `ToolbarItemGroup(placement: .keyboard)`는 iOS simulator/runtime에서 placeholder keyboard constraint warning을 유발할 수 있으므로, numberPad/decimalPad dismiss는 `safeAreaInset(edge: .bottom)` 기반 dismiss bar로 우선 구현한다 (#222)
 
 - **stacked PR의 부모 브랜치는 의존 PR 기준 전환 후 삭제**: 부모 머지 후 열린 의존 PR을 main 기준으로 바꾸고 확인한 뒤 부모 ref를 정리한다. 부모 ref를 먼저 지우면 의존 PR이 자동 닫힐 수 있다. base 편집은 기본 PR workflow의 실행 이벤트가 아니므로 새 CI가 실행됐다고 추정하지 않는다.
+- **Duo 펼침에서 상단 바와 겹치는 목록 항목**은 `isHittable`만 믿고 가운데를 탭하면 이전 화면으로 돌아갈 수 있다. 머리말과 행 모두 실제로 보이는 영역을 확인하고 탭 후 버전과 펼침 상태를 검증한다. [이전 버전 검증 사례](solutions/testing/2026-12-30-duo-release-history-visible-tap.md)
