@@ -19,10 +19,11 @@ class UITestBaseCase: XCTestCase {
         var initialTabSelectionArgument: String?
         var additionalArguments: [String] = []
         var additionalEnvironment: [String: String] = [:]
+        var capturesMotion = false
 
         var launchArguments: [String] {
             var args = ["--uitesting"]
-            if ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_STATIC"] == "1" {
+            if !capturesMotion && ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_STATIC"] == "1" {
                 args.append("--ui-disable-animations")
             }
             if resetState {

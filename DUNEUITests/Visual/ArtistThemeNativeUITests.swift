@@ -25,6 +25,8 @@ final class ArtistThemeNativeUITests: ActivityExerciseSeededUITestBaseCase {
     func testNacreSelectionPersistsAfterRelaunch() { verifySelectionPersists("nacre", named: "Nacre") }
     func testNacreLightRoots() throws { try captureTabArtwork("nacre", style: "light") }
     func testNacreDarkRoots() throws { try captureTabArtwork("nacre", style: "dark") }
+    func testNacreDarkMotion() throws { try captureNacreMotion(style: "dark") }
+    func testNacreLightMotion() throws { try captureNacreMotion(style: "light") }
 
     func testNacrePreviewControls() {
         launchApp(with: themeLaunchConfiguration("desertWarm", style: "light"))
@@ -356,6 +358,38 @@ final class ArtistThemeNativeUITests: ActivityExerciseSeededUITestBaseCase {
         XCTAssertTrue(app.revealFullyVisible(row, in: restoredGallery, maxMoves: 20))
         XCTAssertTrue(app.buttons[row].firstMatch.isSelected, "\(displayName) must persist without a theme override")
         captureThemeScreen("Artist \(theme) light selected after relaunch")
+    }
+
+    private func captureNacreMotion(style: String) throws {
+        guard VisualAudit.isEnabled else { throw XCTSkip("Nacre motion requires a visual audit test plan") }
+        XCTAssertFalse(UIAccessibility.isReduceMotionEnabled)
+        XCTAssertFalse(ProcessInfo.processInfo.isLowPowerModeEnabled)
+        var configuration = themeLaunchConfiguration("nacre", style: style)
+        configuration.capturesMotion = true
+        launchApp(with: configuration)
+        reassertDuoOpenLandscapeIfNeeded()
+        XCTAssertTrue(app.hasPrimaryNavigation(timeout: 15))
+        dismissIconConfirmation()
+
+        func capturePair(_ screenID: String, showing identifier: String) {
+            let prefix = "Artist nacre \(style) motion"
+            capture("\(screenID) frame 1", showing: identifier, prefix: prefix)
+            // A second hierarchy walk can take exactly one 3.6-second loop on Duo.
+            let screenshot = XCUIScreen.main.screenshot()
+            let attachment = XCTAttachment(screenshot: screenshot)
+            attachment.name = "\(prefix) \(screenID) frame 2"
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+
+        navigateToDashboard()
+        capturePair("T03", showing: AXID.dashboardHeroCondition)
+        navigateToActivity()
+        capturePair("A01", showing: AXID.activityHeroReadiness)
+        navigateToWellness()
+        capturePair("H01", showing: AXID.wellnessHeroScore)
+        navigateToLife()
+        capturePair("L01", showing: AXID.lifeHeroProgress)
     }
 
     private func captureTabArtwork(_ theme: String, style: String) throws {

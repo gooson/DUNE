@@ -165,7 +165,6 @@ struct ArtistThemeEditionTests {
             let edition = try #require(ArtistThemeEdition.forTheme(theme), "Incomplete edition: \(name)")
             let poster = try #require(edition.poster)
             #expect(poster.size.width > poster.size.height)
-            if theme == .nacre { continue }
             let movie = AVURLAsset(url: try #require(edition.movieURL))
             let videos = try await movie.loadTracks(withMediaType: .video)
             let audio = try await movie.loadTracks(withMediaType: .audio)
@@ -177,13 +176,26 @@ struct ArtistThemeEditionTests {
         }
     }
 
-    @Test func nacreUsesEightDistinctPostersWithoutVideo() throws {
+    @Test func nacreUsesEightDistinctSilentLoops() async throws {
         let edition = try #require(ArtistThemeEdition.forTheme(.nacre))
+        #expect(!edition.playsOnce)
         var urls = Set<URL>()
         for preset in [WavePreset.today, .train, .wellness, .life] {
             for scheme in [ColorScheme.light, .dark] {
                 let art = edition.artwork(for: preset, scheme: scheme)
-                #expect(art.movieURL == nil)
+                let movie = try #require(art.movieURL)
+                #expect(movie.deletingPathExtension() == art.posterURL.deletingPathExtension())
+                let asset = AVURLAsset(url: movie)
+                let track = try #require(try await asset.loadTracks(withMediaType: .video).first)
+                #expect(try await asset.loadTracks(withMediaType: .audio).isEmpty)
+                #expect(try await track.load(.naturalSize) == CGSize(width: 768, height: 512))
+                #expect(abs(try await asset.load(.duration).seconds - 3.6) < 0.01)
+                let generator = AVAssetImageGenerator(asset: asset)
+                generator.requestedTimeToleranceBefore = .zero
+                generator.requestedTimeToleranceAfter = .zero
+                let start = try await generator.image(at: .zero).image
+                let peak = try await generator.image(at: CMTime(seconds: 0.63, preferredTimescale: 30)).image
+                #expect(start.dataProvider?.data != peak.dataProvider?.data)
                 let poster = try #require(art.poster)
                 #expect(poster.size == CGSize(width: 768, height: 512))
                 urls.insert(art.posterURL)

@@ -7,13 +7,15 @@ status: in-progress
 
 # DUNE 테마 맵
 
+[자개 · 까치의 하루](themes/nacre-flight.html)은 네 탭에서 원화 왼쪽 경계를 부드럽게 처리하고 꼬리깃의 움직임, 두 번의 날갯짓과 활공, 초승달과 잠든 새의 숨결, 잎사귀와 반딧불을 비교하는 후속 시안이다. 앱은 시안의 네 장면을 밝기별 무음 영상으로 3.6초마다 반복한다. [실제 재생 화면](../phone-design-map/actual/nacre-motion-2026-12-29/index.html)에서 각 탭의 두 시점을 비교할 수 있다.
+
 2026-12-29 자개를 앱의 13번째 테마로 추가했다. [실제 화면](../phone-design-map/actual/nacre-2026-12-29/index.html)에서 원화와 점수 링, 기기별 배치와 설정 미리보기를 확인할 수 있다. 밝은 배경은 백자색, 어두운 배경은 흑칠이다.
 
 2026-12-28 [자개 · Nacre](themes/nacre-direction.html)는 [네 탭의 정보 순서](../layout-map/index.html)를 따라 상단 원화 영역을 넓힌 테마 제안이다. 오늘은 달과 까치, 활동은 비상, 웰니스는 잠든 새, 생활은 둥지를 그렸다. 흑칠과 백자색 바탕을 나란히 비교하고 좁은 화면에서는 하나씩 선택한다. 원화 보기와 화면 보기, 빛 멈춤과 재생을 지원한다. 합성 기록을 사용한 브라우저 시안으로 현재 앱의 테마 목록과 실제 화면은 변경하지 않았다.
 
 | 추가 제안 | 원화와 링 | 결정 상태 |
 |---|---|---|
-| [자개 · Nacre](themes/nacre-direction.html) | 두 바탕의 나전 원화, 금선과 조각으로 두른 링, 웰니스는 정지 | [앱 적용 및 실제 화면](../phone-design-map/actual/nacre-2026-12-29/index.html) |
+| [자개 · Nacre](themes/nacre-direction.html) | 두 바탕의 나전 원화, 금선과 조각으로 두른 링, 네 탭의 반복 애니메이션 | [앱 적용 및 실제 화면](../phone-design-map/actual/nacre-motion-2026-12-29/index.html) |
 
 2026-12-26 [활동 링과 배지 12개 테마 비교](themes/activity-rings.html?view=compare)는 각 테마의 원화와 색을 따라 링의 중심 그림과 표면 무늬를 다르게 표현한다. 같은 예시 기록을 라이트·다크로 비교하고 테마를 선택해 주간 기록, 월력, 배지까지 확인한다. [A01 배치 시안](../layout-map/activity-rings-proposal.html)
 
