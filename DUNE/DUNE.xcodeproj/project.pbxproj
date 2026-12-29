@@ -906,6 +906,7 @@
 		73122E3BA43FF103BE00126C /* CardioStartSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BF5891EE9B8437AD351BA9E /* CardioStartSheet.swift */; };
 		734B3D25B864CA55015DE907 /* SharedHealthDataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B82DD86C6FF988A7E8FFCAD9 /* SharedHealthDataService.swift */; };
 		7351A643B9BECB1F5170BEB6 /* SpecializedSharePoster.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F8D73844272E84F21194CC9 /* SpecializedSharePoster.swift */; };
+		7362A3756A92008F87D202FE /* 1.5.0.json in Resources */ = {isa = PBXBuildFile; fileRef = B64DAD4F696D35C7D9CEDCFD /* 1.5.0.json */; };
 		73DBFEF01F335F9351E7BA2C /* SeasonalMissionEvaluatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CBD5ED14CC7D41B5B9581AE /* SeasonalMissionEvaluatorTests.swift */; };
 		73E54F8EF3F53E92F9EAEA1B /* TimeOfDayCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C01CDBF251188548E7F079F6 /* TimeOfDayCard.swift */; };
 		73EBF6C6163C24CB5A46A6E5 /* CorrectiveExerciseUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D9D9FA17FE45254EB02540A /* CorrectiveExerciseUseCaseTests.swift */; };
@@ -3317,6 +3318,7 @@
 		B5F46B181F96C02FD8E6533B /* WorkoutReportDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutReportDetailView.swift; sourceTree = "<group>"; };
 		B5FF5944B290D1438338F979 /* NapDetectionCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NapDetectionCard.swift; sourceTree = "<group>"; };
 		B64806B2BC71A03ACBEC0446 /* WaterIntakeHero.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterIntakeHero.swift; sourceTree = "<group>"; };
+		B64DAD4F696D35C7D9CEDCFD /* 1.5.0.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = 1.5.0.json; sourceTree = "<group>"; };
 		B6ADFD2E691EA5714A7B86BD /* SleepPredictionDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepPredictionDetailView.swift; sourceTree = "<group>"; };
 		B6DE03565362D85C2DD366A9 /* WorkoutReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutReport.swift; sourceTree = "<group>"; };
 		B6EFD7A632EBC96A8B48D7B9 /* TodayBriefUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayBriefUITests.swift; sourceTree = "<group>"; };
@@ -4246,6 +4248,7 @@
 				BB60E4E6D6A8F14B14A10D2E /* 1.2.0.json */,
 				7E7C562857BB8EC9A8FAD7FC /* 1.3.0.json */,
 				5920C6C71C557924B4834228 /* 1.4.0.json */,
+				B64DAD4F696D35C7D9CEDCFD /* 1.5.0.json */,
 				3B86E4DA2F54DAF3728251E2 /* catalog.json */,
 			);
 			path = "whats-new";
@@ -6798,6 +6801,7 @@
 				80542D368F8196F88E01C231 /* 1.2.0.json in Resources */,
 				8E208B9679A96CD1D284CBD4 /* 1.3.0.json in Resources */,
 				27692B83B4A5F34674DA4C37 /* 1.4.0.json in Resources */,
+				7362A3756A92008F87D202FE /* 1.5.0.json in Resources */,
 				0BA696BB9323CC16009DE5CE /* AppIcon-flow-desertWarm.icon in Resources */,
 				030F375C144DF28245BBA5A7 /* AppIcon-ocean-desertWarm.icon in Resources */,
 				FA971E12F5DB62A46119AD3F /* AppIcon.icon in Resources */,
