@@ -1,6 +1,6 @@
 ---
 date: 2026-12-29
-status: active
+status: completed
 tags: [nacre, artwork, motion, ios]
 ---
 
