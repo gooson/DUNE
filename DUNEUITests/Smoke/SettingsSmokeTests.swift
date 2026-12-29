@@ -846,15 +846,25 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
                       "Dismissing the video returns to the feature detail")
     }
 
-    private func collapseReleaseHeader(_ header: XCUIElement, in history: XCUIElement) {
-        // On the unfolded Duo a header behind the floating bar can still report isHittable.
-        let top = app.navigationBars["Previous Versions"].firstMatch.frame.maxY
-        if header.frame.midY <= top {
-            history.swipeDown(velocity: .slow)
+    private func tapHistoryItem(_ item: XCUIElement, in history: XCUIElement) {
+        // On Duo a hittable row can still have its center behind the floating navigation bar.
+        let bar = app.navigationBars["Previous Versions"].firstMatch
+        let list = history.frame
+        let visible = list.divided(atDistance: max(0, bar.frame.maxY - list.minY), from: .minYEdge).remainder
+        let origin = history.coordinate(withNormalizedOffset: .zero)
+        if item.frame.intersection(visible).height < 32 {
+            // Move a short distance without momentum so the first row stays onscreen.
+            let delta = visible.height * (item.frame.midY < visible.midY ? 0.3 : -0.3)
+            let start = history.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: delta)),
+                        withVelocity: .slow, thenHoldForDuration: 0.3)
         }
-        XCTAssertTrue(header.isHittable && header.frame.midY > top)
-        header.auditTap()
-        XCTAssertEqual(header.value as? String, "Collapsed")
+        let target = item.frame.intersection(visible)
+        guard item.isHittable, target.height >= 32, target.width >= 32 else {
+            XCTFail("History item outside the visible list: \(item.identifier) at \(item.frame)")
+            return
+        }
+        origin.withOffset(CGVector(dx: target.midX - list.minX, dy: target.midY - list.minY)).auditTap()
     }
 
     func testReleaseHistorySeparatesVersions() throws {
@@ -976,25 +986,29 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         XCTAssertEqual(release110.value as? String, "Expanded",
                        "Returning from detail preserves the expanded group")
         // Both versions contain Red Breath. Check the collapse before selecting that shared row.
-        collapseReleaseHeader(release110, in: history)
+        tapHistoryItem(release110, in: history)
+        XCTAssertEqual(release110.value as? String, "Collapsed")
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("whatsnew-history-release-1.0.0", maxSwipes: 20))
-        release100.auditTap()
+        tapHistoryItem(release100, in: history)
         XCTAssertEqual(release100.value as? String, "Expanded")
         VisualAudit.capture("S10 Expanded release 1.0.0")
         let initialFeature = AXID.whatsNewRow("redBreathTheme")
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(initialFeature, maxSwipes: 20),
                       "The initial 1.0.0 release contains its feature list")
-        app.descendants(matching: .any)[initialFeature].firstMatch.auditTap()
+        tapHistoryItem(history.buttons[initialFeature].firstMatch, in: history)
         let detail100 = app.scrollViews["whatsnew-detail-redBreathTheme"].firstMatch
         XCTAssertTrue(detail100.waitForExistence(timeout: 5))
         XCTAssertTrue(detail100.staticTexts["1.0.0"].firstMatch.waitForExistence(timeout: 5),
                       "The initial feature detail shows 1.0.0")
+        VisualAudit.capture("S06 Historical 1.0.0 feature detail")
         app.buttons["BackButton"].firstMatch.auditTap()
         XCTAssertTrue(history.waitForExistence(timeout: 5))
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("whatsnew-history-release-1.0.0", maxSwipes: 20,
                                                           direction: .down))
         XCTAssertEqual(release100.value as? String, "Expanded")
-        collapseReleaseHeader(release100, in: history)
+        tapHistoryItem(release100, in: history)
+        XCTAssertEqual(release100.value as? String, "Collapsed")
+        VisualAudit.capture("S10 Collapsed release 1.0.0")
         // Duo exposes its floating back button outside the navigation bar.
         let historyBack = app.buttons["BackButton"].firstMatch
         XCTAssertTrue(historyBack.waitForExistence(timeout: 5))
