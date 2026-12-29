@@ -146,6 +146,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-29 [자개 테마의 움직임](actual/nacre-motion-2026-12-29/index.html)에 iPhone, iPad, Duo 접힘·펼침의 T03·A01·H01·L01을 밝기별로 두 시점씩 촬영한 실제 PNG 64장을 등록했다. 캡처 쌍마다 원화 영역의 픽셀 변화를 확인했다.
+
 2026-12-29 [자개 테마 실제 화면](actual/nacre-2026-12-29/index.html)에 iPhone·iPad·Duo 접힘과 펼침의 T03·T04·A01·A02·H01·L01, 설정 미리보기와 선택, Watch 홈·운동 목록·운동 중 및 위젯 갤러리를 등록했다. 예시 기록을 사용한 71장의 [출처와 커밋](actual/nacre-2026-12-29/capture-index.json)을 기록했다. Duo는 활성 패널과 앱 표시 크기로 구분했다.
 
 2026-12-27 [운동 중 실내외 전환](actual/cardio-environment-2026-12-27/index.html)에 테스트용 운동으로 확인한 실제 화면과 접근성 정보 30쌍을 등록했다. iPhone 17과 Watch Series 12에서 달리기와 걷기의 전환·취소·재개 및 저장을 확인했다. iPad Pro 13형과 Duo 외부 LCD·내부 LCD-1은 달리기 왕복과 저장 후 상세를 확인했다. Duo의 숫자 각도는 조회할 수 없어 실행 전후의 활성 화면과 캡처 크기를 대조했다. Watch 요약은 아래로 스크롤하는 화면의 일부이며 운동별 구간 순서와 값은 [각 캡처의 AX 기록](actual/cardio-environment-2026-12-27/sources.json)에서 확인할 수 있다.
