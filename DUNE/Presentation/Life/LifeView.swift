@@ -121,6 +121,7 @@ struct LifeView: View {
     @State private var isShowingTemplateSheet = false
     @Environment(\.modelContext) private var modelContext
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.appTheme) private var theme
     @Environment(\.artistTabPlaybackVisible) private var artistTabPlaybackVisible
     @Environment(\.scenePhase) private var scenePhase
 
@@ -181,6 +182,7 @@ struct LifeView: View {
                 }
                 .padding(isRegular ? DS.Spacing.xxl : DS.Spacing.lg)
                 .frame(maxWidth: isRegular ? DS.Layout.rootContentMaxWidth : .infinity)
+                .padding(.top, theme.tabArtworkTopPadding)
                 .frame(maxWidth: .infinity)
                 .coordinateSpace(name: TabHeroStartLine.coordinateSpace)
             }

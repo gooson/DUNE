@@ -6,7 +6,7 @@ import UIKit
 struct ArtistThemeEdition {
     let theme: AppTheme
     let posterURL: URL
-    let movieURL: URL
+    let movieURL: URL?
     private let palette: Palette
 
     @MainActor
@@ -24,9 +24,10 @@ struct ArtistThemeEdition {
         let name = theme.rawValue
         guard let json = Bundle.main.url(forResource: name, withExtension: "json", subdirectory: folder),
               let poster = Bundle.main.url(forResource: name, withExtension: "jpg", subdirectory: folder),
-              let movie = Bundle.main.url(forResource: name, withExtension: "mp4", subdirectory: folder),
               let data = try? Data(contentsOf: json),
               let palette = try? JSONDecoder().decode(Palette.self, from: data) else { return nil }
+        let movie = Bundle.main.url(forResource: name, withExtension: "mp4", subdirectory: folder)
+        guard theme == .nacre || movie != nil else { return nil }
         return (theme, Self(theme: theme, posterURL: poster, movieURL: movie, palette: palette))
     })
 
@@ -58,9 +59,9 @@ struct ArtistThemeEdition {
         scheme == .dark ? palette.dark : palette.light
     }
 
-    var hero: Color { palette.hero.color }
-    var highlight: Color { palette.highlight.color }
-    var heroInk: Color { Color(red: 1.0, green: 0.977, blue: 0.945) }
+    var hero: Color { theme == .nacre ? Color("NacreHero") : palette.hero.color }
+    var highlight: Color { theme == .nacre ? Color("NacreHighlight") : palette.highlight.color }
+    var heroInk: Color { theme == .nacre ? Color("NacreInk") : Color(red: 1.0, green: 0.977, blue: 0.945) }
     var hasRaisedEdge: Bool { palette.raisedEdge == true }
     /// The maritime studies have a beginning and a held final cel. Earlier editions remain loops.
     var playsOnce: Bool { theme == .crimsonWake || theme == .quietHand }
@@ -73,39 +74,50 @@ struct ArtistThemeEdition {
     }
 
     func artwork(for preset: WavePreset, scheme: ColorScheme) -> Artwork {
-        guard theme == .redBreath else { return Artwork(posterURL: posterURL, movieURL: movieURL) }
-        let key = Self.redBreathAssetName(for: preset, scheme: scheme)
-        return Self.redBreathArtwork[key] ?? Artwork(posterURL: posterURL, movieURL: nil)
+        guard usesTabArtwork else { return Artwork(posterURL: posterURL, movieURL: movieURL) }
+        let key = Self.tabAssetName(theme: theme, for: preset, scheme: scheme)
+        return Self.tabArtwork[key] ?? Artwork(posterURL: posterURL, movieURL: nil)
     }
 
-    private static func redBreathAssetName(for preset: WavePreset, scheme: ColorScheme) -> String {
+    private static let tabThemes: Set<AppTheme> = [.redBreath, .nacre]
+    var usesTabArtwork: Bool { Self.tabThemes.contains(theme) }
+
+    private static func tabAssetName(theme: AppTheme, for preset: WavePreset, scheme: ColorScheme) -> String {
         let tabSuffix = switch preset {
         case .today: ""
         case .train: "-activity"
         case .wellness: "-wellness"
         case .life: "-life"
         }
-        return "redBreath" + tabSuffix + (scheme == .dark ? "-dark" : "")
+        return theme.rawValue + tabSuffix + (scheme == .dark ? "-dark" : "")
     }
 
-    private static let redBreathArtwork: [String: Artwork] = {
+    private static let tabArtwork: [String: Artwork] = {
         var artwork: [String: Artwork] = [:]
-        for preset in [WavePreset.today, .train, .wellness, .life] {
-            for scheme in [ColorScheme.light, .dark] {
-                let name = redBreathAssetName(for: preset, scheme: scheme)
-                let folder = "ArtistEditions"
-                guard let poster = Bundle.main.url(forResource: name, withExtension: "jpg", subdirectory: folder) else {
-                    continue
+        for theme in tabThemes {
+            for preset in [WavePreset.today, .train, .wellness, .life] {
+                for scheme in [ColorScheme.light, .dark] {
+                    let name = tabAssetName(theme: theme, for: preset, scheme: scheme)
+                    let folder = "ArtistEditions"
+                    guard let poster = Bundle.main.url(forResource: name, withExtension: "jpg", subdirectory: folder) else {
+                        continue
+                    }
+                    let movie = Bundle.main.url(forResource: name, withExtension: "mp4", subdirectory: folder)
+                    artwork[name] = Artwork(posterURL: poster, movieURL: movie)
                 }
-                let movie = Bundle.main.url(forResource: name, withExtension: "mp4", subdirectory: folder)
-                artwork[name] = Artwork(posterURL: poster, movieURL: movie)
             }
         }
         return artwork
     }()
 
     /// Use the same framing in the settings gallery, preview, and live title backdrop.
-    func artworkLayout(in viewport: CGSize, preset: WavePreset = .today) -> (size: CGSize, offset: CGSize) {
+    func artworkLayout(in viewport: CGSize, preset: WavePreset = .today, compact: Bool = false) -> (size: CGSize, offset: CGSize) {
+        if theme == .nacre {
+            let width = min(viewport.width * (compact ? 0.33 : 0.72), viewport.height * 1.5)
+            let size = CGSize(width: width, height: width / 1.5)
+            return (size, CGSize(width: (viewport.width - width) / 2 - viewport.width * 0.025,
+                                 height: (viewport.height - size.height) * 0.3))
+        }
         guard playsOnce || theme == .redBreath else { return (viewport, .zero) }
         let aspect: CGFloat = theme == .redBreath ? 2.5 : 1.5
         let focus: CGPoint

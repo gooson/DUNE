@@ -33,7 +33,7 @@ struct AppThemeTests {
 
     @Test("CaseIterable includes all themes")
     func allCases() {
-        #expect(AppTheme.allCases.count == 12)
+        #expect(AppTheme.allCases.count == 13)
         #expect(AppTheme.allCases.contains(.desertWarm))
         #expect(AppTheme.allCases.contains(.oceanCool))
         #expect(AppTheme.allCases.contains(.forestGreen))
@@ -46,6 +46,7 @@ struct AppThemeTests {
         #expect(AppTheme.allCases.contains(.crimsonWake))
         #expect(AppTheme.allCases.contains(.quietHand))
         #expect(AppTheme.allCases.contains(.redBreath))
+        #expect(AppTheme.allCases.contains(.nacre))
     }
 
     @Test("Init from unknown rawValue returns nil")
@@ -81,7 +82,7 @@ struct AppThemeTests {
 
     @Test("usesGlassBorder returns true for glass-border themes")
     func glassBorderThemes() {
-        let glassThemes: [AppTheme] = [.sakuraCalm, .arcticDawn, .solarPop, .waterLilies, .patisserie, .crimsonWake, .quietHand, .redBreath]
+        let glassThemes: [AppTheme] = [.sakuraCalm, .arcticDawn, .solarPop, .waterLilies, .patisserie, .crimsonWake, .quietHand, .redBreath, .nacre]
         let plainThemes: [AppTheme] = [.desertWarm, .oceanCool, .forestGreen, .contourAtlas]
 
         for theme in glassThemes {
@@ -167,7 +168,7 @@ struct AppThemeTests {
     @Test("Maritime accent remains readable on its card surface")
     @MainActor
     func maritimeAccentContrast() throws {
-        for prefix in ["CrimsonWake", "QuietHand"] {
+        for prefix in ["CrimsonWake", "QuietHand", "Nacre"] {
             for style in [UIUserInterfaceStyle.light, .dark] {
                 let traits = UITraitCollection(userInterfaceStyle: style)
                 let accent = try #require(UIColor(named: "\(prefix)Accent")).resolvedColor(with: traits)

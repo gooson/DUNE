@@ -96,7 +96,7 @@ struct ArtistThemeEditionTests {
         }
         defer { observation.invalidate() }
 
-        view.configure(url: edition.movieURL, playsOnce: edition.playsOnce)
+        view.configure(url: try #require(edition.movieURL), playsOnce: edition.playsOnce)
         host.view.addSubview(view)
         view.removeFromSuperview()
         host.view.addSubview(view)
@@ -113,7 +113,7 @@ struct ArtistThemeEditionTests {
         #expect(player.currentTime().seconds > 0)
         #expect(attachments.withLock { $0 } == 1)
         if edition.playsOnce {
-            let duration = try await AVURLAsset(url: edition.movieURL).load(.duration)
+            let duration = try await AVURLAsset(url: try #require(edition.movieURL)).load(.duration)
             while ContinuousClock.now < deadline && player.timeControlStatus != .paused {
                 try await Task.sleep(for: .milliseconds(20))
             }
@@ -157,7 +157,7 @@ struct ArtistThemeEditionTests {
         let folder = try #require(Bundle.main.url(forResource: "ArtistEditions", withExtension: nil))
         let files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
         let keys = Set(files.filter {
-            ["json", "jpg", "mp4"].contains($0.pathExtension) && !$0.lastPathComponent.hasPrefix("redBreath-")
+            ["json", "jpg", "mp4"].contains($0.pathExtension) && !$0.lastPathComponent.hasPrefix("redBreath-") && !$0.lastPathComponent.hasPrefix("nacre-")
         }
             .map { $0.deletingPathExtension().lastPathComponent })
         for name in keys.sorted() {
@@ -165,7 +165,8 @@ struct ArtistThemeEditionTests {
             let edition = try #require(ArtistThemeEdition.forTheme(theme), "Incomplete edition: \(name)")
             let poster = try #require(edition.poster)
             #expect(poster.size.width > poster.size.height)
-            let movie = AVURLAsset(url: edition.movieURL)
+            if theme == .nacre { continue }
+            let movie = AVURLAsset(url: try #require(edition.movieURL))
             let videos = try await movie.loadTracks(withMediaType: .video)
             let audio = try await movie.loadTracks(withMediaType: .audio)
             let duration = try await movie.load(.duration)
@@ -174,6 +175,21 @@ struct ArtistThemeEditionTests {
             #expect(duration.seconds >= (edition.playsOnce ? 1.15 : 3))
             if edition.playsOnce { #expect(duration.seconds <= 1.3) }
         }
+    }
+
+    @Test func nacreUsesEightDistinctPostersWithoutVideo() throws {
+        let edition = try #require(ArtistThemeEdition.forTheme(.nacre))
+        var urls = Set<URL>()
+        for preset in [WavePreset.today, .train, .wellness, .life] {
+            for scheme in [ColorScheme.light, .dark] {
+                let art = edition.artwork(for: preset, scheme: scheme)
+                #expect(art.movieURL == nil)
+                let poster = try #require(art.poster)
+                #expect(poster.size == CGSize(width: 768, height: 512))
+                urls.insert(art.posterURL)
+            }
+        }
+        #expect(urls.count == 8)
     }
 
     @Test func redBreathResolvesASeparateSilentLoopForEveryTabAndAppearance() async throws {

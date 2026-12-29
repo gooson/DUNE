@@ -73,7 +73,7 @@ struct AppIconStyleTests {
         #expect(AppTheme.crimsonWake.appIconPaletteName == String(localized: "Crimson × Brass"))
         #expect(AppTheme.quietHand.appIconPaletteName == String(localized: "Oxblood × Amber"))
         #expect(AppTheme.redBreath.appIconPaletteName == AppTheme.crimsonWake.appIconPaletteName)
-        #expect(Set(AppTheme.allCases.map(\.appIconPaletteName)).count == AppTheme.allCases.count - 1)
+        #expect(Set(AppTheme.allCases.map(\.appIconPaletteName)).count == AppTheme.allCases.count - 2)
     }
 
     @Test("Persisted icon choice survives defaults round trip")

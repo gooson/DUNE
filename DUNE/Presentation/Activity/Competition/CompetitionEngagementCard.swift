@@ -52,7 +52,7 @@ struct TodayCompetitionCard: View {
                                 .frame(maxWidth: .infinity, minHeight: 32)
                         }
                         .buttonStyle(.borderedProminent)
-                        .tint(theme.accentColor)
+                        .tint(theme == .nacre ? Color(hex: "106D69") ?? theme.accentColor : theme.accentColor)
                         .accessibilityIdentifier("today-competition-join")
                     }
                 }

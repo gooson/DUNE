@@ -287,6 +287,13 @@ final class SystemWidgetDesignTests: UITestBaseCase {
         try captureSystemWidgets()
     }
 
+    func testNacreSystemWidgetFamilies() throws {
+        var configuration = launchConfiguration
+        configuration.additionalArguments = Self.widgetLaunchArguments(theme: "nacre")
+        launchApp(with: configuration)
+        try captureSystemWidgets()
+    }
+
     private func captureSystemWidgets() throws {
         // WidgetKit gallery uses its own preview snapshot. Score calculation in
         // unrelated tabs is not a prerequisite for inspecting that native host.
@@ -373,8 +380,8 @@ final class SystemWidgetDesignTests: UITestBaseCase {
         // configurable Single Metric widget.
         let search = springboard.searchFields.firstMatch
         if search.waitForExistence(timeout: 3) && search.isHittable { search.tap(); search.typeText("DUNE") }
-        let category = springboard.cells.matching(NSPredicate(format: "label == %@", "DUNE")).firstMatch
-        if category.exists && category.isHittable {
+        let category = springboard.cells.matching(NSPredicate(format: "label IN %@", ["DUNE", "DUNE 듄"])).firstMatch
+        if category.waitForExistence(timeout: 5) && category.isHittable {
             category.tap()
         } else if let today = visible(["DUNE Today", "오늘의 DUNE", "今日のDUNE"]) {
             today.tap()

@@ -244,6 +244,7 @@ private struct ThemePoster: View {
                 theme.accentColor
                 if let edition = ArtistThemeEdition.forTheme(theme),
                    let poster = edition.artwork(for: preset, scheme: colorScheme).poster {
+                    edition.ground(for: colorScheme)
                     let art = edition.artworkLayout(in: proxy.size, preset: preset)
                     Image(uiImage: poster)
                         .resizable()
@@ -329,8 +330,8 @@ private struct ThemeTabSample: View {
                 .overlay(alignment: .bottomLeading) {
                     Text(verbatim: tab.section.title)
                         .font(.title.weight(.bold))
-                        .foregroundStyle(theme == .redBreath ? Color.primary : .white)
-                        .shadow(color: theme == .redBreath ? .clear : .black.opacity(0.55), radius: 4)
+                        .foregroundStyle(theme == .redBreath || theme == .nacre ? Color.primary : .white)
+                        .shadow(color: theme == .redBreath || theme == .nacre ? .clear : .black.opacity(0.55), radius: 4)
                         .padding(DS.Spacing.lg)
                 }
                 .accessibilityHidden(true)

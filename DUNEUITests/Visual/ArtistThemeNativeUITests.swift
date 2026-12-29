@@ -19,9 +19,56 @@ final class ArtistThemeNativeUITests: ActivityExerciseSeededUITestBaseCase {
     func testQuietHandDark() { captureMaritimeDark("quietHand") }
     func testCrimsonWakeLayouts() throws { try captureMaritimeLayouts("crimsonWake") }
     func testQuietHandLayouts() throws { try captureMaritimeLayouts("quietHand") }
-    func testRedBreathSelectionPersistsAfterRelaunch() { verifyRedBreathSelectionPersists() }
-    func testRedBreathLightRoots() throws { try captureRedBreathRoots(style: "light") }
-    func testRedBreathDarkRoots() throws { try captureRedBreathRoots(style: "dark") }
+    func testRedBreathSelectionPersistsAfterRelaunch() { verifySelectionPersists("redBreath", named: "Red Breath") }
+    func testRedBreathLightRoots() throws { try captureTabArtwork("redBreath", style: "light") }
+    func testRedBreathDarkRoots() throws { try captureTabArtwork("redBreath", style: "dark") }
+    func testNacreSelectionPersistsAfterRelaunch() { verifySelectionPersists("nacre", named: "Nacre") }
+    func testNacreLightRoots() throws { try captureTabArtwork("nacre", style: "light") }
+    func testNacreDarkRoots() throws { try captureTabArtwork("nacre", style: "dark") }
+
+    func testNacrePreviewControls() {
+        launchApp(with: themeLaunchConfiguration("desertWarm", style: "light"))
+        XCTAssertTrue(app.hasPrimaryNavigation(timeout: 15))
+        dismissIconConfirmation()
+        navigateToSettings()
+        openSettingsCategory(AXID.settingsSectionAppearance)
+        let gallery = app.scrollViews[AXID.settingsThemeGallery].firstMatch
+        let row = "settings-theme-nacre"
+        XCTAssertTrue(app.revealFullyVisible(row, in: gallery, maxMoves: 20))
+        let choice = app.buttons[row].firstMatch
+        XCTAssertFalse(choice.isSelected)
+        choice.auditTap()
+        let preview = app.scrollViews["settings-theme-preview-scroll"].firstMatch
+        XCTAssertTrue(preview.waitForExistence(timeout: 5))
+
+        func tapPreview(_ id: String) {
+            XCTAssertTrue(app.revealFullyVisible(id, in: preview))
+            let button = app.buttons[id].firstMatch
+            XCTAssertTrue(button.waitForExistence(timeout: 5) && button.isEnabled)
+            button.auditTap()
+        }
+
+        for style in ["dark", "light"] {
+            let appearance = "settings-preview-\(style)"
+            tapPreview(appearance)
+            XCTAssertTrue(app.buttons[appearance].firstMatch.isSelected)
+            for tab in ["today", "activity", "wellness", "life"] {
+                let id = "settings-preview-tab-\(tab)"
+                tapPreview(id)
+                XCTAssertTrue(app.buttons[id].firstMatch.isSelected)
+                _ = waitForElement("settings-theme-sample")
+                captureThemeScreen("Artist nacre \(style) preview \(tab)")
+            }
+            tapPreview("settings-preview-detail-open")
+            _ = waitForElement("settings-preview-detail")
+            captureThemeScreen("Artist nacre \(style) preview detail")
+            tapPreview("settings-preview-detail-back")
+            XCTAssertTrue(app.buttons["settings-preview-detail-open"].firstMatch.waitForExistence(timeout: 5))
+        }
+        settingsBackButton.auditTap()
+        XCTAssertTrue(app.revealFullyVisible(row, in: gallery, maxMoves: 20))
+        XCTAssertFalse(choice.isSelected)
+    }
     func testSakuraCalmDuoLight() throws { try captureTheme("sakuraCalm", styles: ["light"]) }
     func testSakuraCalmDuoDark() throws { try captureTheme("sakuraCalm", styles: ["dark"]) }
 
@@ -267,30 +314,31 @@ final class ArtistThemeNativeUITests: ActivityExerciseSeededUITestBaseCase {
         return configuration
     }
 
-    private func verifyRedBreathSelectionPersists() {
+    private func verifySelectionPersists(_ theme: String, named displayName: String) {
         var configuration = themeLaunchConfiguration("desertWarm", style: "light")
         launchApp(with: configuration)
         XCTAssertTrue(app.hasPrimaryNavigation(timeout: 15))
         dismissIconConfirmation()
         navigateToSettings()
         openSettingsCategory(AXID.settingsSectionAppearance)
-        let row = "settings-theme-redBreath"
+        let row = "settings-theme-\(theme)"
         let gallery = app.scrollViews[AXID.settingsThemeGallery].firstMatch
         XCTAssertTrue(app.revealFullyVisible(row, in: gallery, maxMoves: 20))
         let choice = app.buttons[row].firstMatch
-        XCTAssertEqual(choice.label, "Red Breath")
+        XCTAssertEqual(choice.label, displayName)
         XCTAssertFalse(choice.isSelected)
         choice.auditTap()
         let apply = app.buttons[AXID.settingsThemeApply].firstMatch
         XCTAssertTrue(apply.waitForExistence(timeout: 5) && apply.isEnabled)
-        captureThemeScreen("Artist redBreath light preview")
+        captureThemeScreen("Artist \(theme) light preview")
+        XCTAssertTrue(app.revealFullyVisible(AXID.settingsThemeApply, in: app.scrollViews["settings-theme-preview-scroll"].firstMatch))
         apply.auditTap()
         dismissIconConfirmation()
         navigateToSettings()
         openSettingsCategory(AXID.settingsSectionAppearance)
         XCTAssertTrue(app.revealFullyVisible(row, in: app.scrollViews[AXID.settingsThemeGallery].firstMatch, maxMoves: 20))
         XCTAssertTrue(choice.isSelected)
-        captureThemeScreen("Artist redBreath light selected settings")
+        captureThemeScreen("Artist \(theme) light selected settings")
 
         configuration.resetState = false
         configuration.shouldSeedMockData = false
@@ -306,17 +354,17 @@ final class ArtistThemeNativeUITests: ActivityExerciseSeededUITestBaseCase {
         openSettingsCategory(AXID.settingsSectionAppearance)
         let restoredGallery = app.scrollViews[AXID.settingsThemeGallery].firstMatch
         XCTAssertTrue(app.revealFullyVisible(row, in: restoredGallery, maxMoves: 20))
-        XCTAssertTrue(app.buttons[row].firstMatch.isSelected, "Red Breath must persist without a theme override")
-        captureThemeScreen("Artist redBreath light selected after relaunch")
+        XCTAssertTrue(app.buttons[row].firstMatch.isSelected, "\(displayName) must persist without a theme override")
+        captureThemeScreen("Artist \(theme) light selected after relaunch")
     }
 
-    private func captureRedBreathRoots(style: String) throws {
-        guard VisualAudit.isEnabled else { throw XCTSkip("Red Breath captures require a visual audit plan") }
-        launchApp(with: themeLaunchConfiguration("redBreath", style: style))
+    private func captureTabArtwork(_ theme: String, style: String) throws {
+        guard VisualAudit.isEnabled else { throw XCTSkip("\(theme) captures require a visual audit plan") }
+        launchApp(with: themeLaunchConfiguration(theme, style: style))
         reassertDuoOpenLandscapeIfNeeded()
         XCTAssertTrue(app.hasPrimaryNavigation(timeout: 15))
         dismissIconConfirmation()
-        let prefix = "Artist redBreath \(style)"
+        let prefix = "Artist \(theme) \(style)"
         navigateToDashboard()
         capture("T03", showing: AXID.dashboardHeroCondition, prefix: prefix)
         open(AXID.dashboardHeroCondition)
