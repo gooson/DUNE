@@ -1,0 +1,126 @@
+{
+  "numericHingeAngleMeasured": false,
+  "postureSetterSourceRevision": "7acb090dd7d28fb0aea8e1907211ceff15aa450e",
+  "states": [
+    {
+      "pngSize": [
+        1398,
+        2034
+      ],
+      "pose": "folded",
+      "stage": "before",
+      "source": "xcrun devicectl device info displays",
+      "activeDisplay": {
+        "displayId": 1,
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "backlightState": "activeOn",
+        "active": true
+      }
+    },
+    {
+      "pngSize": [
+        1398,
+        2034
+      ],
+      "pose": "folded",
+      "stage": "after",
+      "source": "xcrun devicectl device info displays",
+      "activeDisplay": {
+        "displayId": 1,
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "backlightState": "activeOn",
+        "active": true
+      }
+    },
+    {
+      "pngSize": [
+        2006,
+        2852
+      ],
+      "pose": "open",
+      "stage": "before",
+      "source": "xcrun devicectl device info displays",
+      "activeDisplay": {
+        "displayId": 3,
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "backlightState": "activeOn",
+        "active": true
+      }
+    },
+    {
+      "pngSize": [
+        2006,
+        2852
+      ],
+      "pose": "open",
+      "stage": "after",
+      "source": "xcrun devicectl device info displays",
+      "activeDisplay": {
+        "displayId": 3,
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "backlightState": "activeOn",
+        "active": true
+      }
+    },
+    {
+      "pngSize": [
+        2006,
+        2852
+      ],
+      "pose": "open-history",
+      "stage": "before",
+      "source": "xcrun devicectl device info displays",
+      "activeDisplay": {
+        "displayId": 3,
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "backlightState": "activeOn",
+        "active": true
+      }
+    },
+    {
+      "pngSize": [
+        2006,
+        2852
+      ],
+      "pose": "open-history",
+      "stage": "after",
+      "source": "xcrun devicectl device info displays",
+      "activeDisplay": {
+        "displayId": 3,
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "backlightState": "activeOn",
+        "active": true
+      }
+    }
+  ]
+}
