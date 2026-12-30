@@ -1,0 +1,72 @@
+{
+  "device": "Duo 접힘",
+  "runtime": "27.3",
+  "device_sha256": "4ee0b32aab95d5b3d4431b7348593ea8ffe93cccce4ce2884c1161ec0fff349e",
+  "xcresult": "Test-DUNEUITests-2026.12.30_22-35-54-+0900.xcresult",
+  "captures": [
+    {
+      "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+      "name": "meal-photo-readback",
+      "screen": "L27",
+      "title": "저장한 개수와 중량",
+      "ax": "folded/L27-meal-photo-readback.txt",
+      "ax_sha256": "8c33dcfc760b89cb10347a27f0c83bc9eaa2c1aec5a27143a30987f4357b4f8a",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "image": "folded/L27-meal-photo-readback.png",
+      "image_sha256": "df77e08ab5f1e4f2ca655e32baa51ce3dc8c092a6973beb0f31ae1aef6415a61"
+    },
+    {
+      "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+      "name": "meal-photo-before-confirm",
+      "screen": "L29",
+      "title": "원본과 분량 검토",
+      "ax": "folded/L29-meal-photo-before-confirm.txt",
+      "ax_sha256": "a5c4db98764e1160efb1124477c5ad9aa01bd8bc2f12229bf08bd8f7ff1ed7e6",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "image": "folded/L29-meal-photo-before-confirm.png",
+      "image_sha256": "783e7284f8c036ced493c12e4f431d26c6c46e8aef8850a178222aa9933417a2"
+    },
+    {
+      "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+      "name": "meal-photo-chosen",
+      "screen": "L30",
+      "title": "식품 선택",
+      "ax": "folded/L30-meal-photo-chosen.txt",
+      "ax_sha256": "38b6a7d708ffb37137022cc7d4eae9b7bbd31aa8d4a9d90a2a65b8a4f0871f83",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "image": "folded/L30-meal-photo-chosen.png",
+      "image_sha256": "6c6805364456c62b8044448e2fc6b0c9abbf68ae1afea8908102079610888838"
+    },
+    {
+      "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+      "name": "meal-photo-suggestions",
+      "screen": "L30",
+      "title": "위치와 개수",
+      "ax": "folded/L30-meal-photo-suggestions.txt",
+      "ax_sha256": "f4df0a64da2127b8dc467a5e0fd9fa7a8d65a0b2df182943b511c68195a7dc4d",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "image": "folded/L30-meal-photo-suggestions.png",
+      "image_sha256": "601e36d3ca9ba26e1f2e30c649d35190226726552322b7a362a1c7bd21299e7a"
+    }
+  ],
+  "native_display_pixels_before_after": [
+    "1398x2034",
+    "1398x2034"
+  ],
+  "active_display": {
+    "before": "LCD",
+    "after": "LCD"
+  }
+}

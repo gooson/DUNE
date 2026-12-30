@@ -1728,6 +1728,7 @@
 		D95CC532675EC2008547DE4D /* SharedHealthDataServiceImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56CDA83256547CEFFCD8AE71 /* SharedHealthDataServiceImpl.swift */; };
 		D96DE262BE8A6B0BC9F9C7B5 /* OneRMEstimationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C91B7F7B485757CCDC1CD2F8 /* OneRMEstimationService.swift */; };
 		D9BAB65D12D313D9091AEE83 /* WorkoutWriteService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F6BCCC360255EBFACA74469 /* WorkoutWriteService.swift */; };
+		DA0C0F5B3E9643FC3FBA11EF /* MealPhotoSuggestions.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD1EE7B97CEDBA895C4BF5D4 /* MealPhotoSuggestions.swift */; };
 		DA83780193707D20D1192F26 /* TrainingReadinessDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31EB0F6599391E9252AB9C07 /* TrainingReadinessDetailView.swift */; };
 		DA851D962539A19F20470FDD /* ChartAccessibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7F56436EA9C1B83199F8F58 /* ChartAccessibility.swift */; };
 		DA8BCD5423CFC8560A21CC82 /* GenerateWorkoutReportUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3695A3B5D774D651672BB880 /* GenerateWorkoutReportUseCase.swift */; };
@@ -3461,6 +3462,7 @@
 		CCCE1A4E28D7EBDE8CCE21DC /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		CCD0FFDAC8D19ECD3178CB71 /* WatchHeartRateHistoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchHeartRateHistoryTests.swift; sourceTree = "<group>"; };
 		CCD21C30C84440FB06D3BEB1 /* WatchSeasonalMissionUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSeasonalMissionUITests.swift; sourceTree = "<group>"; };
+		CD1EE7B97CEDBA895C4BF5D4 /* MealPhotoSuggestions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealPhotoSuggestions.swift; sourceTree = "<group>"; };
 		CD26532450CE762CDA3F5F56 /* WorkoutMenuRoutineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutMenuRoutineTests.swift; sourceTree = "<group>"; };
 		CD368331A74E7D7C21FE142B /* ChangeBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangeBadge.swift; sourceTree = "<group>"; };
 		CD4A9582729CADB916413859 /* IntakeLedgerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntakeLedgerTests.swift; sourceTree = "<group>"; };
@@ -5447,6 +5449,7 @@
 			isa = PBXGroup;
 			children = (
 				B5A9C63F7884CCA4788B12CD /* MealCaptureSheet.swift */,
+				CD1EE7B97CEDBA895C4BF5D4 /* MealPhotoSuggestions.swift */,
 			);
 			path = Nutrition;
 			sourceTree = "<group>";
@@ -7390,6 +7393,7 @@
 				0807EA1041C4CB1572F0D253 /* MealNutrition.swift in Sources */,
 				525205BA1DBBF6324024FF83 /* MealNutritionLabelParser.swift in Sources */,
 				A8CA3185A2FD286CC311C925 /* MealNutritionSection.swift in Sources */,
+				DA0C0F5B3E9643FC3FBA11EF /* MealPhotoSuggestions.swift in Sources */,
 				CCDB99EEA5E5FC189E252DF8 /* MealPresentation.swift in Sources */,
 				F798BA3C5410FEF660EC35B2 /* MealRecognition.swift in Sources */,
 				7500619193424CC05F4982AE /* MealRecognizing.swift in Sources */,

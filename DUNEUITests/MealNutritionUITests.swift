@@ -5,13 +5,16 @@ final class MealNutritionUITests: UITestBaseCase {
     override var initialTabSelectionArgument: String? { "life" }
     override var additionalLaunchArguments: [String] {
         let koreanDark = name.contains("testKoreanDarkMealAndWellness")
-        let korean = koreanDark || name.contains("testKoreanSaltBread")
+        let korean = koreanDark || name.contains("testKoreanSaltBread") || name.contains("testKoreanPhoto")
         var arguments = [
             "-AppleLanguages", korean ? "(ko)" : "(en)",
             "-AppleLocale", korean ? "ko_KR" : "en_US",
             "-morningBriefingDisabled", "YES",
             "--ui-test-meal-capture", "--ui-test-meal-glucose", "--ui-test-meal-health"
         ]
+        if name.contains("testKoreanPhoto") {
+            arguments.append("--ui-test-meal-suggestions")
+        }
         if koreanDark {
             arguments += ["--ui-test-style", "dark", "--ui-test-theme", "desertWarm"]
         }
@@ -547,6 +550,52 @@ final class MealNutritionUITests: UITestBaseCase {
         tap("meal-capture-cancel")
         XCTAssertTrue(element("meal-editor-photo").waitForExistence(timeout: 5))
         XCTAssertFalse(element("meal-editor-item").exists)
+    }
+
+    func testKoreanPhotoSuggestionsAndPieces() throws {
+        addMeal()
+        tap("meal-editor-photo")
+        tap("meal-capture-fixture")
+        XCTAssertTrue(element("meal-photo-options").waitForExistence(timeout: 30))
+        XCTAssertEqual(element("meal-photo-count").label, "2개")
+        XCTAssertTrue(app.staticTexts["왼쪽 위"].exists)
+        captureMeal("meal-photo-suggestions")
+        tap("meal-photo-options")
+        let first = app.buttons["meal-photo-option-0"].firstMatch
+        guard first.waitForExistence(timeout: 4) else {
+            captureMeal("meal-options-failure")
+            return XCTFail("Expected individual food suggestions")
+        }
+        XCTAssertTrue(first.label.contains("에그타르트"))
+        for index in [1, 2, 0] {
+            let option = reveal("meal-photo-option-\(index)")
+            option.tap()
+            XCTAssertTrue(option.isSelected)
+        }
+        first.tap()
+        XCTAssertFalse(first.isSelected)
+        first.tap()
+        XCTAssertTrue(first.isSelected)
+        captureMeal("meal-photo-chosen")
+        tap("meal-photo-options")
+        XCTAssertTrue(element("meal-photo-options").label.contains("에그타르트"))
+        tap("meal-capture-review")
+        XCTAssertTrue(element("meal-editor-item").waitForExistence(timeout: 5))
+        XCTAssertFalse(element("meal-editor-save").isEnabled)
+        tap("meal-editor-item")
+        let name = try XCTUnwrap(reveal("meal-item-name").value as? String)
+        XCTAssertTrue(name.contains("에그타르트"))
+        XCTAssertEqual(reveal("meal-item-review-evidence").label, "노란색 필링")
+        captureMeal("meal-photo-before-confirm")
+        tap("meal-item-use-pieces")
+        XCTAssertEqual(reveal("meal-item-pieces").value as? String, "2")
+        enter("meal-item-piece-weight", "50")
+        tap("meal-item-confirm")
+        saveMeal()
+        assertMeal(name)
+        tap("life-meal-record")
+        XCTAssertTrue(reveal("meal-editor-item").label.contains("100 g"))
+        captureMeal("meal-photo-readback")
     }
 
     func testSyntheticPhotoCandidateReview() {

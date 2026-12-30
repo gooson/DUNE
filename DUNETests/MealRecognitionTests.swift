@@ -124,3 +124,79 @@ struct MealRecognitionTests {
         }
     }
 }
+
+@Suite("Photo recognition and review")
+struct MealPhotoSuggestionTests {
+    @Test func invalidNamesAndUnsafePortions() throws {
+        for invalid in [" ", "타입", "TYPE", "Unknown", "—"] {
+            #expect(MealPhotoCandidate.recognized(name: invalid, evidence: "", position: "",
+                                                  pieceCount: nil, estimatedGrams: nil) == nil)
+        }
+        let candidate = try #require(MealPhotoCandidate.recognized(
+            name: " Rice ", evidence: " grains ", position: " center ", pieceCount: 101, estimatedGrams: .nan
+        ))
+        #expect(candidate.name == "Rice")
+        #expect(candidate.position == "center")
+        #expect(candidate.evidence == "grains")
+        #expect(candidate.pieceCount == nil)
+        #expect(candidate.estimatedGrams == nil)
+    }
+
+    @Test func rankedCandidatesDoNotTransferPreviousPortions() throws {
+        let photo = MealPhotoCandidate(name: "타르트", evidence: "노란 속", estimatedGrams: nil, pieceCount: 2)
+        let prior = try #require(MealItem.manual(name: "에그 타르트").withPieces(4, grams: 55))
+        var generic = MealItem.manual(name: "타르트")
+        generic.quantity = 360
+        generic.packageAmount = 360
+        generic.servingAmount = 90
+        let options = MealPhotoSuggestions(photo).ranked(
+            history: [generic, prior, .manual(name: "피자")],
+            catalog: [.manual(name: "에그타르트"), .manual(name: "호두타르트"), .manual(name: "딸기타르트")]
+        )
+        #expect(options.map(\.name) == ["에그 타르트", "타르트", "호두타르트"])
+        #expect(options[0].id != prior.id)
+        #expect(options[0].quantity == 110)
+        #expect(options[0].pieceCount == 2)
+        #expect(options[1].quantity == nil)
+        #expect(options.allSatisfy { $0.isEstimated })
+        let measured = MealPhotoCandidate(name: "타르트", evidence: "", estimatedGrams: 127, pieceCount: 2)
+        let result = try #require(MealPhotoSuggestions(measured).ranked(history: [prior], catalog: []).first)
+        #expect(result.quantity == 127)
+        #expect(result.gramsPerPiece == nil)
+    }
+
+    @Test func distinctPiecesAndHiddenFillings() {
+        let photo = MealPhotoCandidate(name: "pastry", evidence: "flaky crust", estimatedGrams: nil, pieceCount: 1)
+        let plain = MealItem.manual(name: "페이스트리")
+        let options = MealPhotoSuggestions(photo).ranked(history: [], catalog: [
+            .manual(name: "파인애플"), .manual(name: "파이/만주 사과파이"), plain
+        ])
+        #expect(options.map(\.name) == [plain.name])
+        #expect(MealPhotoSuggestions(photo).ranked(history: [], catalog: []).isEmpty)
+    }
+
+    @Test func genericPieNeedsEvidenceForSpecificFillings() {
+        let catalog = ["사과파이", "미트파이", "파인애플", "pierogi", "파이"].map { MealItem.manual(name: $0) }
+        for name in ["파이", "pie"] {
+            let plain = MealPhotoCandidate(name: name, evidence: "갈색 껍질", estimatedGrams: nil)
+            let apple = MealPhotoCandidate(name: name, evidence: "사과 조각", estimatedGrams: nil)
+            #expect(MealPhotoSuggestions(plain).ranked(history: [], catalog: catalog).map(\.name) == ["파이"])
+            #expect(MealPhotoSuggestions(apple).ranked(history: [], catalog: catalog).map(\.name) == ["사과파이", "파이"])
+        }
+    }
+
+    @MainActor
+    @Test func frequentlyConfirmedFoodsRankAheadOfRecentOneOffs() throws {
+        let store = try MealStore(inMemory: true)
+        let first = MealItem.manual(name: "치킨파이")
+        let second = MealItem.manual(name: "미트파이")
+        for (index, items) in [[first], [first.newItem()], [second, second.newItem()]].enumerated() {
+            try store.save(MealRecord(consumedAt: .now.addingTimeInterval(Double(index - 4) * 60),
+                                      kind: .lunch, items: items))
+        }
+        let history = try store.photoHistory()
+        #expect(history.map(\.name) == [first.name, second.name])
+        let photo = MealPhotoCandidate(name: "페이스트리", evidence: "", estimatedGrams: nil)
+        #expect(MealPhotoSuggestions(photo).ranked(history: history, catalog: []).first?.name == first.name)
+    }
+}
