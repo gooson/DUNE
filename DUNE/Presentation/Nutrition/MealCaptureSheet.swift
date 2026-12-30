@@ -26,6 +26,7 @@ enum MealCaptureResult: Sendable {
 /// included in a meal record, favorite, catalog entry or HealthKit write.
 struct MealCaptureReview {
     let result: MealCaptureResult
+    let choices: [UUID: MealItem]
     let previewData: Data
 }
 
@@ -41,6 +42,7 @@ struct MealItemCaptureContext {
 
 struct MealCaptureSheet: View {
     let mode: MealCaptureMode
+    private let store: MealStore
     private let recognizer: any MealRecognizing
     let onResult: (MealCaptureReview) -> Void
 
@@ -53,6 +55,9 @@ struct MealCaptureSheet: View {
     @State private var result: MealCaptureResult?
     @State private var failure: LocalizedStringKey?
     @State private var busy = false
+    @State private var suggestions: [UUID: [MealItem]] = [:]
+    @State private var expanded = Set<UUID>()
+    @State private var choices: [UUID: MealItem] = [:]
 
     private enum Source {
         case photo(PhotosPickerItem)
@@ -64,9 +69,10 @@ struct MealCaptureSheet: View {
         let source: Source
     }
 
-    init(mode: MealCaptureMode, recognizer: any MealRecognizing = MealImageRecognizer(),
+    init(mode: MealCaptureMode, store: MealStore, recognizer: any MealRecognizing = MealImageRecognizer(),
          onResult: @escaping (MealCaptureReview) -> Void) {
         self.mode = mode
+        self.store = store
         #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments
         self.recognizer = arguments.contains("--uitesting") && arguments.contains("--ui-test-meal-capture")
@@ -107,7 +113,7 @@ struct MealCaptureSheet: View {
                     if let result, let previewData {
                         review(result)
                         Button {
-                            onResult(MealCaptureReview(result: result, previewData: previewData))
+                            onResult(MealCaptureReview(result: result, choices: choices, previewData: previewData))
                             dismiss()
                         } label: {
                             Text("Review Results").frame(maxWidth: .infinity)
@@ -185,17 +191,38 @@ struct MealCaptureSheet: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             ForEach(candidates) { candidate in
-                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                    Text(candidate.name).font(.headline)
-                    if !candidate.evidence.isEmpty {
-                        Text(candidate.evidence).font(.caption).foregroundStyle(.secondary)
-                    }
-                    if let grams = candidate.estimatedGrams {
-                        Text("Estimated amount: \(grams.formatted()) g").font(.caption)
-                    } else {
-                        Text("Amount unknown").font(.caption)
+                VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                    MealPhotoDetails(candidate: candidate)
+                    if let options = suggestions[candidate.id], !options.isEmpty {
+                        let isOpen = expanded.contains(candidate.id)
+                        Button {
+                            if isOpen { expanded.remove(candidate.id) }
+                            else { expanded.insert(candidate.id) }
+                        } label: {
+                            HStack {
+                                if let choice = choices[candidate.id] {
+                                    Image(systemName: "checkmark.circle.fill")
+                                    Text(verbatim: choice.displayName)
+                                } else {
+                                    Text("Suggested foods")
+                                }
+                                Spacer()
+                                Image(systemName: isOpen ? "chevron.up" : "chevron.down")
+                                    .font(.caption)
+                            }
+                            .frame(minHeight: 44)
+                            .contentShape(Rectangle())
+                        }
+                        .accessibilityIdentifier("meal-photo-options")
+                        if isOpen {
+                            ForEach(Array(options.enumerated()), id: \.element.id) { index, food in
+                                suggestionButton(food, for: candidate, index: index)
+                            }
+                        }
                     }
                 }
+                .padding(.vertical, DS.Spacing.xs)
+                Divider()
             }
         case .label(let label):
             Text("Compare the recognized text with the package.")
@@ -211,7 +238,35 @@ struct MealCaptureSheet: View {
         }
     }
 
+    private func suggestionButton(_ food: MealItem, for candidate: MealPhotoCandidate, index: Int) -> some View {
+        let selected = choices[candidate.id]?.id == food.id
+        return Button {
+            choices[candidate.id] = selected ? nil : food
+        } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    Text(verbatim: food.displayName).font(.subheadline.weight(.medium))
+                    Text(verbatim: food.source).font(.caption).foregroundStyle(.secondary)
+                    if let grams = food.quantity {
+                        Text("Estimated amount: \(grams.formatted()) g").font(.caption)
+                    }
+                }
+                Spacer()
+                Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                    .foregroundStyle(.tint)
+            }
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityIdentifier("meal-photo-option-\(index)")
+    }
+
     private func begin(_ source: Source) {
+        expanded = []
+        choices = [:]
+        suggestions = [:]
         result = nil
         failure = nil
         preview = nil
@@ -246,7 +301,14 @@ struct MealCaptureSheet: View {
 
             let recognition: MealCaptureResult
             switch mode {
-            case .food: recognition = .foods(try await recognizer.recognizeFoods(imageData: data))
+            case .food:
+                let candidates = try await recognizer.recognizeFoods(imageData: data)
+                try Task.checkCancellation()
+                let history = ((try? store.photoHistory()) ?? []) + ((try? store.favorites()) ?? [])
+                let options = try await MealPhotoSuggestions.load(candidates, history: history)
+                guard request?.id == capture.id else { return }
+                suggestions = options
+                recognition = .foods(candidates)
             case .label: recognition = .label(try await recognizer.recognizeLabel(imageData: data))
             case .barcode: recognition = .barcodes(try await recognizer.recognizeBarcodes(imageData: data))
             }
@@ -298,6 +360,37 @@ struct MealCaptureSheet: View {
     }
 }
 
+struct MealPhotoDetails: View {
+    let candidate: MealPhotoCandidate
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+            if !candidate.position.isEmpty {
+                Text(verbatim: candidate.position).font(.caption.weight(.medium)).foregroundStyle(.secondary)
+            }
+            Text(verbatim: candidate.name).font(.headline)
+            if !candidate.evidence.isEmpty {
+                Text(verbatim: candidate.evidence)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("meal-item-review-evidence")
+            }
+            HStack {
+                if let count = candidate.pieceCount {
+                    Text("\(count.formatted()) pcs")
+                        .accessibilityIdentifier("meal-photo-count")
+                }
+                if let grams = candidate.estimatedGrams {
+                    Text("Estimated amount: \(grams.formatted()) g")
+                } else {
+                    Text("Amount unknown")
+                }
+            }
+            .font(.caption)
+        }
+    }
+}
+
 private struct MealCameraPicker: UIViewControllerRepresentable {
     let completion: (Data?) -> Void
 
@@ -339,6 +432,10 @@ private struct MealCaptureFixture: MealRecognizing {
 
     func recognizeFoods(imageData: Data) async throws -> [MealPhotoCandidate] {
         if unavailable { throw MealRecognitionError.unavailable }
+        if ProcessInfo.processInfo.arguments.contains("--ui-test-meal-suggestions") {
+            return [MealPhotoCandidate(name: "타르트", evidence: "노란색 필링", estimatedGrams: nil,
+                                       position: "왼쪽 위", pieceCount: 2)]
+        }
         return [MealPhotoCandidate(name: "Synthetic rice", evidence: "Synthetic grain photo", estimatedGrams: nil)]
     }
 

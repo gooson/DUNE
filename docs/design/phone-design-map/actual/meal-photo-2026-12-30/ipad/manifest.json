@@ -1,0 +1,64 @@
+{
+  "device": "iPad Pro 13형",
+  "runtime": "27.3",
+  "device_sha256": "e1f45980a676eba78f6ff81a7fbe0cb83a5ccac8f9ce98dc13935a5979817b55",
+  "xcresult": "Test-DUNEUITests-2026.12.30_22-32-22-+0900.xcresult",
+  "captures": [
+    {
+      "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+      "name": "meal-photo-readback",
+      "screen": "L27",
+      "title": "저장한 개수와 중량",
+      "ax": "ipad/L27-meal-photo-readback.txt",
+      "ax_sha256": "4187d31f7a2ef240d16e98fc6773511a7a11339c8f5612eaf21481df05190762",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "image": "ipad/L27-meal-photo-readback.png",
+      "image_sha256": "f42b3e9f73140b55f72f502582d8c98d1c95146303fd24dc274c0834a501b98d"
+    },
+    {
+      "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+      "name": "meal-photo-before-confirm",
+      "screen": "L29",
+      "title": "원본과 분량 검토",
+      "ax": "ipad/L29-meal-photo-before-confirm.txt",
+      "ax_sha256": "2950260083baef0f6edf8e26bbad7d328413d400068cdc4758215e8a23083e16",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "image": "ipad/L29-meal-photo-before-confirm.png",
+      "image_sha256": "41c030df2b70cb49b6e72bb558e9cab2e9bd40e60d7b785f0f2830c20df22966"
+    },
+    {
+      "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+      "name": "meal-photo-chosen",
+      "screen": "L30",
+      "title": "식품 선택",
+      "ax": "ipad/L30-meal-photo-chosen.txt",
+      "ax_sha256": "b12ff45a22448a262a95bdef00ca94cc48e49b71fa5fee96dcd2784cded97b40",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "image": "ipad/L30-meal-photo-chosen.png",
+      "image_sha256": "2729ad6a5834f700130d490152834c76cfc0ec91ddf26254bb237595ac7ac582"
+    },
+    {
+      "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+      "name": "meal-photo-suggestions",
+      "screen": "L30",
+      "title": "위치와 개수",
+      "ax": "ipad/L30-meal-photo-suggestions.txt",
+      "ax_sha256": "937a19553e68b2a80ffbb0974f24a2849b9462c2d4cbcd7c8171f5b1f7ef25a0",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "image": "ipad/L30-meal-photo-suggestions.png",
+      "image_sha256": "893041a2b72c662341afe76db38feb918f47975fe2e8876e09d272b89895a87f"
+    }
+  ]
+}

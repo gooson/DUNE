@@ -1,0 +1,72 @@
+{
+  "device": "Duo 펼침",
+  "runtime": "27.3",
+  "device_sha256": "4ee0b32aab95d5b3d4431b7348593ea8ffe93cccce4ce2884c1161ec0fff349e",
+  "xcresult": "Test-DUNEUITests-2026.12.30_22-40-11-+0900.xcresult",
+  "captures": [
+    {
+      "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+      "name": "meal-photo-readback",
+      "screen": "L27",
+      "title": "저장한 개수와 중량",
+      "ax": "open/L27-meal-photo-readback.txt",
+      "ax_sha256": "2b6505c341094d2195bb34c7ea1a971d7f8ee9a85ac0062d22987f8ff5433a0f",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "image": "open/L27-meal-photo-readback.png",
+      "image_sha256": "4a9d548e0ed0ee08f66eda5cdf291e80e77db12a0d275da97d1a3e7e3c446d79"
+    },
+    {
+      "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+      "name": "meal-photo-before-confirm",
+      "screen": "L29",
+      "title": "원본과 분량 검토",
+      "ax": "open/L29-meal-photo-before-confirm.txt",
+      "ax_sha256": "db22e8f8051c9d65c955727ba927b2919ac34b96ed8a2522ba587fdd87813bec",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "image": "open/L29-meal-photo-before-confirm.png",
+      "image_sha256": "3b45a98df3fb89c9e395507a6c05be4771e79edd34403c76c9bc1f568f5ccc7b"
+    },
+    {
+      "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+      "name": "meal-photo-chosen",
+      "screen": "L30",
+      "title": "식품 선택",
+      "ax": "open/L30-meal-photo-chosen.txt",
+      "ax_sha256": "131d9cd9a1ca0c6840ac56466beb3e2393700ae4e15b034d8b9a454a93d39e4e",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "image": "open/L30-meal-photo-chosen.png",
+      "image_sha256": "8ff4496da7e885fd8d344e1cdaffbbadedcf2732a9b31114ca7710447ed18553"
+    },
+    {
+      "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+      "name": "meal-photo-suggestions",
+      "screen": "L30",
+      "title": "위치와 개수",
+      "ax": "open/L30-meal-photo-suggestions.txt",
+      "ax_sha256": "de7caaa52970253d1f717903f25ac794677118df3de95ba2dfaa8017bd42a4d0",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "image": "open/L30-meal-photo-suggestions.png",
+      "image_sha256": "c6366e6636a9ea6d825ba4bc792e7aa1e688d854fa22df5bef087db149a63e55"
+    }
+  ],
+  "native_display_pixels_before_after": [
+    "2853x2007",
+    "2853x2007"
+  ],
+  "active_display": {
+    "before": "LCD-1",
+    "after": "LCD-1"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "device": "iPhone 18 Pro",
+  "runtime": "27.3",
+  "device_sha256": "03c10ea112bb2fd1fb9f82c190f9d611e4bba4a0f128163cfa41f6448978321d",
+  "xcresult": "Test-DUNEUITests-2026.12.30_22-30-10-+0900.xcresult",
+  "captures": [
+    {
+      "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+      "name": "meal-photo-readback",
+      "screen": "L27",
+      "title": "저장한 개수와 중량",
+      "ax": "phone/L27-meal-photo-readback.txt",
+      "ax_sha256": "5e6de9875f44da5165585fed2b4211b7e6c7c74746b1336312f60645b0b27c68",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "image": "phone/L27-meal-photo-readback.png",
+      "image_sha256": "adcba4e197629b9af92baedd81addadf090b1a9f13f1996107944228993b6307"
+    },
+    {
+      "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+      "name": "meal-photo-before-confirm",
+      "screen": "L29",
+      "title": "원본과 분량 검토",
+      "ax": "phone/L29-meal-photo-before-confirm.txt",
+      "ax_sha256": "09ccdfc5a284607ba02602e76621fdf601c6ecf2426b6f8fcb2aec7fab5e3f68",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "image": "phone/L29-meal-photo-before-confirm.png",
+      "image_sha256": "acd64eb21eb8f92e25310968a1c8944230e88e18ce0cedb6d6f8c4b50d93d579"
+    },
+    {
+      "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+      "name": "meal-photo-chosen",
+      "screen": "L30",
+      "title": "식품 선택",
+      "ax": "phone/L30-meal-photo-chosen.txt",
+      "ax_sha256": "d0641587db3d74456adfd149af2f38d53925f62369562348788a04233db3bfba",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "image": "phone/L30-meal-photo-chosen.png",
+      "image_sha256": "e5b6641f2dba9c3f279479232cf5f1f3081747d2f0d961c734228379546ea64b"
+    },
+    {
+      "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+      "name": "meal-photo-suggestions",
+      "screen": "L30",
+      "title": "위치와 개수",
+      "ax": "phone/L30-meal-photo-suggestions.txt",
+      "ax_sha256": "5370a48313b55a455e6cfb9547b681b005fd6a9b53f68f46af547750ad6069ea",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "image": "phone/L30-meal-photo-suggestions.png",
+      "image_sha256": "efe18c0d497177cb607e5a9d58a7f6c1ed023aa5710beed82d30540e6ef0d73d"
+    }
+  ]
+}

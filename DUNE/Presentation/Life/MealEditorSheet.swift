@@ -230,7 +230,7 @@ struct MealEditorSheet: View {
         .sheet(item: $captureMode, onDismiss: {
             if let pendingResult { self.pendingResult = nil; consumeCapture(pendingResult) }
         }) { mode in
-            MealCaptureSheet(mode: mode, onResult: { pendingResult = $0 })
+            MealCaptureSheet(mode: mode, store: store, onResult: { pendingResult = $0 })
         }
     }
 
@@ -260,7 +260,7 @@ struct MealEditorSheet: View {
         switch review.result {
         case .foods(let candidates):
             for candidate in candidates.prefix(max(0, 100 - record.items.count)) {
-                let item = MealItem.fromPhoto(candidate)
+                let item = review.choices[candidate.id] ?? MealItem.fromPhoto(candidate)
                 captureContexts[item.id] = MealItemCaptureContext(
                     previewData: review.previewData, content: .candidate(candidate)
                 )
@@ -470,11 +470,15 @@ struct MealItemEditorSheet: View {
                             .accessibilityIdentifier("meal-item-use-weight")
                     } else {
                     if allowPieces && item.supportsPieces {
-                        let weight = item.name.contains("빵") ? item.packageAmount ?? item.servingAmount ?? item.quantity : nil
+                        let weight = captureContext == nil && item.name.contains("빵") ? item.packageAmount ?? item.servingAmount ?? item.quantity : nil
                         Button {
                             usesPieces = true
                             pieceWeight = weight
-                            pieces = 1
+                            if case .candidate(let candidate) = captureContext?.content {
+                                pieces = Double(candidate.pieceCount ?? 1)
+                            } else {
+                                pieces = 1
+                            }
                         } label: {
                             if let weight { Text("One piece · \(MealDisplay.value(weight)) g") }
                             else { Text("Enter pieces") }
@@ -629,18 +633,7 @@ struct MealItemEditorSheet: View {
 
             switch context.content {
             case .candidate(let candidate):
-                Text(verbatim: candidate.name).font(.headline)
-                if !candidate.evidence.isEmpty {
-                    Text(verbatim: candidate.evidence)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .accessibilityIdentifier("meal-item-review-evidence")
-                }
-                if let grams = candidate.estimatedGrams {
-                    Text("Estimated amount: \(grams.formatted()) g").font(.caption)
-                } else {
-                    Text("Amount unknown").font(.caption)
-                }
+                MealPhotoDetails(candidate: candidate)
             case .label(let text):
                 DisclosureGroup(isExpanded: $showRecognizedText) {
                     Text(verbatim: text)

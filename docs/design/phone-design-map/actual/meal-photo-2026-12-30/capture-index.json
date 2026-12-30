@@ -1,0 +1,58 @@
+{
+  "source_base": "38ffd84cb9147ee5f85e95c485480314ca598004",
+  "uncommitted_source_digest": "48739d5a146dbcbb4d009d8636660e422ded6c84f0803ac55d06967fdd87c871",
+  "runs": [
+    {
+      "device": "iPhone 18 Pro",
+      "runtime": "27.3",
+      "device_sha256": "03c10ea112bb2fd1fb9f82c190f9d611e4bba4a0f128163cfa41f6448978321d",
+      "xcresult": "Test-DUNEUITests-2026.12.30_22-30-10-+0900.xcresult",
+      "manifest": "phone/manifest.json",
+      "manifest_sha256": "bf84535a2e39952855693bb8d5c7169d3dc467f3bd1b43db1fbc2ebb49837fa7",
+      "count": 4
+    },
+    {
+      "device": "iPad Pro 13형",
+      "runtime": "27.3",
+      "device_sha256": "e1f45980a676eba78f6ff81a7fbe0cb83a5ccac8f9ce98dc13935a5979817b55",
+      "xcresult": "Test-DUNEUITests-2026.12.30_22-32-22-+0900.xcresult",
+      "manifest": "ipad/manifest.json",
+      "manifest_sha256": "dce2da60700734bd26139d04fa672777bf33f6249c3efebea5814af216fdbb20",
+      "count": 4
+    },
+    {
+      "device": "Duo 접힘",
+      "runtime": "27.3",
+      "device_sha256": "4ee0b32aab95d5b3d4431b7348593ea8ffe93cccce4ce2884c1161ec0fff349e",
+      "xcresult": "Test-DUNEUITests-2026.12.30_22-35-54-+0900.xcresult",
+      "native_display_pixels_before_after": [
+        "1398x2034",
+        "1398x2034"
+      ],
+      "active_display": {
+        "before": "LCD",
+        "after": "LCD"
+      },
+      "manifest": "folded/manifest.json",
+      "manifest_sha256": "72f193bb6879551022827cc650a8df7645193f568e8e41277e78da56bc4c7ba0",
+      "count": 4
+    },
+    {
+      "device": "Duo 펼침",
+      "runtime": "27.3",
+      "device_sha256": "4ee0b32aab95d5b3d4431b7348593ea8ffe93cccce4ce2884c1161ec0fff349e",
+      "xcresult": "Test-DUNEUITests-2026.12.30_22-40-11-+0900.xcresult",
+      "native_display_pixels_before_after": [
+        "2853x2007",
+        "2853x2007"
+      ],
+      "active_display": {
+        "before": "LCD-1",
+        "after": "LCD-1"
+      },
+      "manifest": "open/manifest.json",
+      "manifest_sha256": "c51b889ed1a11eb0ff6b454e2b3eb87c9ecda206abe1ef48bf517701993d4aee",
+      "count": 4
+    }
+  ]
+}

@@ -142,17 +142,36 @@ final class MealStore {
         try recentFoods().map(\.item)
     }
 
-    func recentFoods() throws -> [RecentMealFood] {
+    private func recentMeals() throws -> [MealRecord] {
         _ = revision
         var descriptor = FetchDescriptor<MealRecordEntity>(
             predicate: #Predicate { $0.importedHealthID == nil },
             sortBy: [SortDescriptor(\.consumedAt, order: .reverse)]
         )
         descriptor.fetchLimit = 30
+        return try requiredContext().fetch(descriptor).map { try decode($0.payload, as: MealRecord.self) }
+    }
+
+    // Count uses across meals, not repeated pieces on a single plate.
+    func photoHistory() throws -> [MealItem] {
+        var seen = Set<String>()
+        var recent: [MealItem] = []
+        var counts: [String: Int] = [:]
+        for meal in try recentMeals() {
+            var keys = Set<String>()
+            for item in meal.items where item.isReusable && !item.isEstimated {
+                let key = item.favoriteKey
+                if keys.insert(key).inserted { counts[key, default: 0] += 1 }
+                if seen.insert(key).inserted { recent.append(item) }
+            }
+        }
+        return recent.sorted { counts[$0.favoriteKey, default: 0] > counts[$1.favoriteKey, default: 0] }
+    }
+
+    func recentFoods() throws -> [RecentMealFood] {
         var seen = Set<String>()
         var recent: [RecentMealFood] = []
-        for entity in try requiredContext().fetch(descriptor) {
-            let record = try decode(entity.payload, as: MealRecord.self)
+        for record in try recentMeals() {
             for item in record.items where item.isReusable && seen.insert(item.favoriteKey).inserted {
                 recent.append(RecentMealFood(item: item, consumedAt: record.consumedAt))
                 if recent.count == 20 { return recent }
