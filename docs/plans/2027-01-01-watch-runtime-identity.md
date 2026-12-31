@@ -17,13 +17,15 @@ related_brainstorms: []
 
 Watch 런타임 식별자 중복을 입력 순서와 무관하게 거부한다. 서로 다른 식별자의 동등한 버전과 다른 플랫폼은 기존 규칙을 따른다.
 
-## Affected files
+## Affected Files
 
-- scripts/lib/watch-simulator-preflight.py
-- scripts/tests/test_watch_simulator_preflight.py
-- docs/solutions/testing/2027-01-01-watch-runtime-identity.md
+| File | Change Type | Description |
+|------|-------------|-------------|
+| scripts/lib/watch-simulator-preflight.py | 수정 | 중복 Watch 식별자 검사 |
+| scripts/tests/test_watch_simulator_preflight.py | 수정 | 입력 순서와 목적지 지정 방식 회귀 검증 |
+| docs/solutions/testing/2027-01-01-watch-runtime-identity.md | 추가 | 원인과 실행기 검증 결과 기록 |
 
-## Implementation
+## Implementation Steps
 
 1. 두 순서의 중복 항목을 자동 선택, 명시적 ID, 이름과 최신 OS, 복제 원본 대조에서 재현한다.
 2. 두 선택 경로의 런타임 인덱싱을 통합하고 중복 Watch ID에 ValueError를 발생시킨다.
