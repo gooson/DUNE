@@ -1595,6 +1595,7 @@ final class CloudSyncConsentRegressionTests: UITestBaseCase {
         let consentView = app.descendants(matching: .any)[AXID.cloudSyncConsentView].firstMatch
         XCTAssertTrue(consentView.waitForExistence(timeout: 5), "Consent hook should present cloud sync consent sheet")
         XCTAssertTrue(app.staticTexts["iCloud Sync"].exists, "Consent title should identify the decision")
+        XCTAssertTrue(app.staticTexts["iCloud syncs favorites, routines and all water, caffeine, meal and habit records you log in DUNE."].exists)
         XCTAssertTrue(app.staticTexts["Exercise Library"].exists, "Privacy explanation should be visible")
         XCTAssertTrue(app.staticTexts["Apple Health"].exists, "Sync explanation should be visible")
         XCTAssertTrue(app.staticTexts["On this device"].exists, "Local option should be visible")

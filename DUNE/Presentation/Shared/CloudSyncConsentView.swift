@@ -3,7 +3,7 @@ import SwiftUI
 struct CloudSyncConsentView: View {
     @Environment(\.appTheme) private var theme
     @Environment(\.colorScheme) private var colorScheme
-    @AppStorage("hasShownCloudSyncConsent") private var hasShownConsent = false
+    @AppStorage(CloudSyncPreferenceStore.consentKey) private var hasShownConsent = false
     @AppStorage(CloudSyncPreferenceStore.storageKey) private var storedCloudSyncEnabled: Bool?
     @Binding var isPresented: Bool
     @ScaledMetric(relativeTo: .largeTitle) private var heroSymbolSize: CGFloat = 48
@@ -107,7 +107,7 @@ struct CloudSyncConsentView: View {
                 .font(.largeTitle.bold())
                 .foregroundStyle(palette.ink)
 
-            Text("Choose whether to sync favorites and routine plans with iCloud.")
+            Text("iCloud syncs favorites, routines and all water, caffeine, meal and habit records you log in DUNE.")
                 .font(.subheadline)
                 .foregroundStyle(palette.muted)
                 .fixedSize(horizontal: false, vertical: true)

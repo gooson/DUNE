@@ -10,7 +10,7 @@ final class WellnessFirstLaunchSmokeTests: XCTestCase {
             "--healthkit-permission-uitest", "--ui-reset",
             "--ui-test-style", "dark", "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR",
             // Treat iCloud setup as complete without writing to an account's sync preferences.
-            "-hasShownCloudSyncConsent", "YES", "-isCloudSyncEnabled", "NO",
+            "-hasShownCloudSyncConsent.v2", "YES", "-isCloudSyncEnabled", "NO",
             "-hasRequestedNotificationAuthorization", "YES"
         ]
         app.launch()

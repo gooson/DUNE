@@ -4,6 +4,8 @@ import SwiftData
 enum CloudSyncPreferenceStore {
     static let storageKey = "isCloudSyncEnabled"
     static let defaultEnabled = true
+    // The original disclosure covered the exercise library only.
+    static let consentKey = "hasShownCloudSyncConsent.v2"
 
     enum RuntimeRefreshAction: Equatable {
         case noChange(resolvedValue: Bool)
