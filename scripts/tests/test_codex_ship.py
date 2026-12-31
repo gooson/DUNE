@@ -154,6 +154,66 @@ class ShipTests(unittest.TestCase):
         self.assertEqual((self.primary / "user-edits").read_text(), "preserve\n")
         self.assertIn("known PR", self.observe(self.snapshot(pr=False, remote=False), root=self.primary, ok=False))
 
+    def test_regen_plan_uses_only_the_confirmed_merge(self):
+        self.begin()
+        self.attach()
+        self.assertIn("not confirmed", self.command("regen-plan", ok=False))
+        for name in ("docs/plan.md", "scripts/lib/watch-simulator-preflight.py", ".codex/skill-compat.md"):
+            path = self.linked / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("change")
+        self.git(self.linked, "add", ".")
+        self.git(self.linked, "commit", "-m", "tooling")
+        self.head = self.git(self.linked, "rev-parse", "HEAD")
+        self.begin()
+        self.git(self.primary, "merge", "--no-ff", BRANCH, "-m", "merge tooling")
+        merged = self.git(self.primary, "rev-parse", "HEAD")
+        self.observe(self.snapshot(state="merged", merge=merged))
+        (self.primary / "DUNE").mkdir()
+        (self.primary / "DUNE/project.yml").write_text("later change")
+        self.git(self.primary, "add", ".")
+        self.git(self.primary, "commit", "-m", "later project update")
+        plan = self.command("regen-plan", root=self.primary)
+        self.assertEqual(plan["decision"], "skip")
+        self.assertEqual(plan["changed_count"], 4)
+        self.assertEqual(plan["project_inputs"], [])
+        self.mark("project-regen", "skipped", root=self.primary)
+
+    def test_regen_plan_includes_project_inputs(self):
+        paths = ["DUNE/project.yml", "DUNE/DUNE.xcodeproj/project.pbxproj",
+                 "Shared/Resources/Asset.png", "DUNEWatch/Watch.swift",
+                 "DUNETests/Tests.swift", "scripts/lib/regen-project.sh"]
+        for name in paths:
+            path = self.linked / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(name)
+        self.git(self.linked, "add", ".")
+        self.git(self.linked, "commit", "-m", "project changes")
+        self.head = self.git(self.linked, "rev-parse", "HEAD")
+        self.begin()
+        self.git(self.primary, "merge", "--no-ff", BRANCH, "-m", "merge project")
+        merged = self.git(self.primary, "rev-parse", "HEAD")
+        self.observe(self.snapshot(state="merged", merge=merged))
+        plan = self.command("regen-plan", root=self.primary)
+        self.assertEqual(plan["decision"], "regenerate")
+        self.assertCountEqual(plan["project_inputs"], paths)
+        self.assertIn("cannot be skipped", self.mark("project-regen", "skipped", ok=False))
+
+    def test_regen_plan_detects_renames_out_of_a_target(self):
+        (self.primary / "DUNEWatch").mkdir()
+        (self.primary / "DUNEWatch/Watch.swift").write_text("fixture")
+        self.git(self.primary, "add", ".")
+        self.git(self.primary, "commit", "-m", "add Watch source on main")
+        self.git(self.linked, "merge", "main", "-m", "sync main")
+        self.git(self.linked, "mv", "DUNEWatch/Watch.swift", "Watch.swift")
+        self.git(self.linked, "commit", "-m", "move out of target")
+        self.head = self.git(self.linked, "rev-parse", "HEAD")
+        self.begin()
+        self.git(self.primary, "merge", "--no-ff", BRANCH, "-m", "merge move")
+        merged = self.git(self.primary, "rev-parse", "HEAD")
+        self.observe(self.snapshot(state="merged", merge=merged))
+        self.assertEqual(self.command("regen-plan")["project_inputs"], ["DUNEWatch/Watch.swift"])
+
     def test_completed_shipment_can_reuse_branch_without_old_pr_identity(self):
         self.begin()
         self.attach()
