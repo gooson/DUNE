@@ -116,7 +116,12 @@ struct LifeCloudSyncTests {
         let device = try store()
         let food = MealItem(name: "Rice", quantity: 100, unit: .grams, basisAmount: 100,
                             basisNutrients: MealNutrients(energyKcal: 130), source: "Fixture")
-        try device.meals.save(MealRecord(consumedAt: .now, kind: .snack, items: [food], importedHealthID: UUID()))
+        var imported = MealRecord(consumedAt: .now, kind: .snack, items: [food], importedHealthID: UUID())
+        try device.meals.save(imported)
+        imported.importedHealthID = nil
+        #expect(throws: MealStoreError.self) {
+            try device.meals.applyCloudRecords([imported.id: imported])
+        }
         let habit = HabitDefinition(name: "Exercise", iconCategory: .health, habitType: .check,
                                     goalValue: 1, goalUnit: nil, frequency: .daily)
         let log = HabitLog(date: .now, value: 1, isAutoCompleted: true)
@@ -166,6 +171,63 @@ struct LifeCloudSyncTests {
             saves += 1
             return String(saves)
         }
+    }
+
+    @Test(arguments: [true, false])
+    func freshDeviceRejectsWatchReplayAfterDeletion(replayBeforeSync: Bool) async throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let cloud = Cloud()
+        let record = IntakeRecord(kind: .water, amount: 270, consumedAt: .now, source: .watch)
+        let key = "intake/" + record.id.uuidString
+        _ = try await cloud.save(.init(rows: [key: Data()]), owner: Data([1]))
+        var ledger = IntakeLedger()
+        if replayBeforeSync { ledger.insert(record) }
+        let device = try store()
+        let sync = LifeCloudSync(checkpointURL: folder.appending(path: "state"))
+        try await sync.exchange(transport: cloud, local: device,
+                                readIntake: { ledger }, saveIntake: { ledger = $0 })
+        #expect(ledger.deleted.contains(record.id))
+        ledger.insert(record)
+        #expect(ledger.records.isEmpty)
+        var reads = 0
+        try await sync.exchange(transport: cloud, local: device, readIntake: {
+            reads += 1
+            return ledger
+        }, saveIntake: { _ in Issue.record("Unexpected save") })
+        #expect(reads == 1)
+        #expect(await cloud.saves == 1)
+    }
+
+    @Test func partialFailureDoesNotTurnNextMealEditIntoConflict() async throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let cloud = Cloud()
+        let food = MealItem(name: "Rice", quantity: 100, unit: .grams, basisAmount: 100,
+                            basisNutrients: MealNutrients(energyKcal: 130), source: "Fixture")
+        var meal = MealRecord(consumedAt: .now, kind: .snack, items: [food])
+        let water = IntakeRecord(kind: .water, amount: 220, consumedAt: .now, source: .phone)
+        let key = "meal/" + meal.id.uuidString
+        var doc = LifeCloudDocument(rows: [key: try LifeCloudDocument.encode(meal),
+            "intake/" + water.id.uuidString: try LifeCloudDocument.encode(water)])
+        _ = try await cloud.save(doc, owner: Data([1]))
+        let device = try store()
+        let sync = LifeCloudSync(checkpointURL: folder.appending(path: "state"))
+        var ledger = IntakeLedger()
+        do {
+            try await sync.exchange(transport: cloud, local: device, readIntake: { ledger },
+                                    saveIntake: { _ in throw CocoaError(.fileWriteOutOfSpace) })
+            Issue.record("Expected disk failure")
+        } catch CocoaError.fileWriteOutOfSpace {}
+        #expect(try device.meals.cloudRecords() == [meal])
+        meal.kind = .lunch
+        doc.rows[key] = try LifeCloudDocument.encode(meal)
+        _ = try await cloud.save(doc, owner: Data([1]))
+        try await sync.exchange(transport: cloud, local: device,
+                                readIntake: { ledger }, saveIntake: { ledger = $0 })
+        #expect(try device.meals.cloudRecords() == [meal])
+        #expect(ledger.records[water.id] == water)
+        #expect(await cloud.saves == 2)
     }
 
     @Test func checkpointsSurviveOfflineRetryRelaunchAndAccountChange() async throws {

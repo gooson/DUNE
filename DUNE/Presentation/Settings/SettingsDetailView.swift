@@ -467,7 +467,16 @@ struct SettingsDetailView: View {
             }
 
             Toggle(isOn: cloudSyncBinding) {
-                Label("iCloud Sync", systemImage: "icloud")
+                Label {
+                    VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                        Text("iCloud Sync")
+                        Text("iCloud syncs favorites, routines and all water, caffeine, meal and habit records you log in DUNE.")
+                            .font(.caption)
+                            .foregroundStyle(DS.Color.textSecondary)
+                    }
+                } icon: {
+                    Image(systemName: "icloud")
+                }
             }
             .accessibilityIdentifier("settings-row-icloud-sync")
 

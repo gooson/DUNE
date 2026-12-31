@@ -72,7 +72,7 @@ final class LifeCloudSync {
     nonisolated static var isEnabled: Bool {
         let process = ProcessInfo.processInfo
         return isEnabled(in: .standard)
-            && UserDefaults.standard.bool(forKey: "hasShownCloudSyncConsent")
+            && UserDefaults.standard.bool(forKey: CloudSyncPreferenceStore.consentKey)
             && process.environment["XCTestConfigurationFilePath"] == nil
             && !process.arguments.contains("--uitesting") && !process.arguments.contains("--ui-test-intake")
             && Bundle.main.object(forInfoDictionaryKey: "DUNECodeSigningAllowed") as? String != "NO"
@@ -163,42 +163,64 @@ final class LifeCloudSync {
             }
             return (ledger, try local.capture(ledger: ledger))
         }
-        let (_, before) = try readLocal()
-        let unchanged = state.base.filter { $0.value != LifeCloudDocument.tombstone } == before.fingerprints
-        guard let (remote, tag) = try await transport.read(knownTag: unchanged ? state.tag : nil) else {
-            try state.check(await transport.account())
-            guard try readLocal().1 == before else { throw LifeCloudDocument.Failure.changedDuringSync }
-            return
-        }
-        guard tag != nil || state.tag == nil else { throw LifeCloudDocument.Failure.unavailable }
+        var response = try await transport.read(knownTag: state.tag)
         try state.check(await transport.account())
-        let (_, snapshot) = try readLocal()
+        if response == nil {
+            let (_, current) = try readLocal()
+            if state.base.filter({ $0.value != LifeCloudDocument.tombstone }) == current.fingerprints { return }
+            response = try await transport.read(knownTag: nil)
+            try state.check(await transport.account())
+        }
+        guard let (remote, tag) = response, tag != nil || state.tag == nil else {
+            throw LifeCloudDocument.Failure.unavailable
+        }
+        let (initialLedger, snapshot) = try readLocal()
+        var ledger = initialLedger
         let result = try remote.reconcile(local: snapshot, base: state.base)
         let merged = result.upload
         var savedTag = tag
         if merged != remote {
             savedTag = try await transport.save(merged, owner: state.owner)
             try state.check(await transport.account())
-        }
-        let (ledger, current) = try readLocal()
-        guard current == snapshot else {
-            // Track only the edits actually sent. Incoming rows have not yet been
-            // installed, so their absence must not be interpreted as deletion.
-            var partial = state
-            partial.tag = nil
-            let fingerprints = snapshot.fingerprints
-            for key in Set(state.base.keys).union(snapshot.rows.keys) {
-                guard !result.conflicts.contains(key), merged.rows[key] == (snapshot.rows[key] ?? Data()) else { continue }
-                partial.base[key] = fingerprints[key] ?? LifeCloudDocument.tombstone
+            let (latest, current) = try readLocal()
+            ledger = latest
+            guard current == snapshot else {
+                // Track only the edits actually sent. Incoming rows have not yet been
+                // installed, so their absence must not be interpreted as deletion.
+                var partial = state
+                partial.tag = nil
+                let fingerprints = snapshot.fingerprints
+                for key in Set(state.base.keys).union(snapshot.rows.keys) {
+                    guard !result.conflicts.contains(key), merged.rows[key] == (snapshot.rows[key] ?? Data()) else { continue }
+                    partial.base[key] = fingerprints[key] ?? LifeCloudDocument.tombstone
+                }
+                try persist(partial)
+                throw LifeCloudDocument.Failure.changedDuringSync
             }
-            try persist(partial)
-            throw LifeCloudDocument.Failure.changedDuringSync
         }
-        if result.download.rows.filter({ !$0.value.isEmpty }) != current.rows {
-            try local.apply(result.download, previous: current, ledger: ledger, saveIntake: saveIntake)
+        let base = result.checkpoint(previous: state.base)
+        let missingDeletion = result.download.rows.contains { key, data in
+            key.hasPrefix("intake/") && data.isEmpty && state.base[key] != LifeCloudDocument.tombstone
         }
-        try persist(Checkpoint(owner: state.owner, tag: result.conflicts.isEmpty ? savedTag : nil,
-                               base: result.checkpoint(previous: state.base)))
+        if missingDeletion || result.download.rows.filter({ !$0.value.isEmpty }) != snapshot.rows {
+            var committed = Set<LifeCloudStore.CommittedStore>()
+            do {
+                try local.apply(result.download, previous: snapshot, ledger: ledger,
+                                didCommit: { committed.insert($0) }, saveIntake: saveIntake)
+            } catch {
+                // A retry must compare already committed stores against their new baseline.
+                if !committed.isEmpty {
+                    var partial = state
+                    partial.tag = nil
+                    for (key, value) in base where committed.contains(where: { key.hasPrefix($0.rawValue) }) {
+                        partial.base[key] = value
+                    }
+                    try persist(partial)
+                }
+                throw error
+            }
+        }
+        try persist(Checkpoint(owner: state.owner, tag: result.conflicts.isEmpty ? savedTag : nil, base: base))
         if !result.conflicts.isEmpty { throw LifeCloudDocument.Failure.conflict }
     }
 }

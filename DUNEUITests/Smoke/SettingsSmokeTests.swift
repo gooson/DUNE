@@ -224,6 +224,47 @@ final class SettingsSmokeTests: UITestBaseCase {
         XCTAssertFalse(app.buttons["backup-file-external"].exists)
     }
 
+    func testLifeUsesExistingCloudSync() throws {
+        openSettingsCategory(AXID.settingsHubPrivacy)
+        let cloud = app.switches[AXID.settingsRowICloudSync].firstMatch
+        func tapCloudSwitch() {
+            // On Duo the navigation rail occupies the trailing inset in both postures.
+            let thumb = cloud.switches.firstMatch
+            if thumb.exists && thumb.isHittable {
+                thumb.tap()
+            } else {
+                cloud.coordinate(withNormalizedOffset: CGVector(dx: 1, dy: 0.5))
+                    .withOffset(CGVector(dx: -22, dy: 0)).tap()
+            }
+        }
+        XCTAssertTrue(cloud.waitForExistence(timeout: 5))
+        XCTAssertEqual(cloud.value as? String, "1")
+        let scope = app.descendants(matching: .any).matching(NSPredicate(
+            format: "label CONTAINS[c] %@ OR label CONTAINS %@ OR label CONTAINS %@",
+            "caffeine", "카페인", "カフェイン"
+        )).firstMatch
+        XCTAssertTrue(scope.waitForExistence(timeout: 3), "The iCloud row should describe Life records")
+        let force = app.buttons["settings-row-force-sync"].firstMatch
+        XCTAssertTrue(force.waitForExistence(timeout: 5))
+        XCTAssertTrue(force.isEnabled)
+        addScreenshotAttachment(named: "S01-life-cloud")
+        force.auditTap()
+        XCTAssertTrue(cloud.isHittable)
+        tapCloudSwitch()
+        expectation(for: NSPredicate(format: "enabled == false"), evaluatedWith: force)
+        waitForExpectations(timeout: 5)
+        launchApp(with: LaunchConfiguration(resetState: false))
+        navigateToSettings()
+        openSettingsCategory(AXID.settingsHubPrivacy)
+        XCTAssertTrue(cloud.waitForExistence(timeout: 5))
+        XCTAssertEqual(cloud.value as? String, "0")
+        XCTAssertFalse(force.isEnabled)
+        tapCloudSwitch()
+        expectation(for: NSPredicate(format: "enabled == true"), evaluatedWith: force)
+        waitForExpectations(timeout: 5)
+        XCTAssertEqual(cloud.value as? String, "1")
+    }
+
     func testDataPrivacySectionExists() throws {
         openSettingsCategory(AXID.settingsHubPrivacy)
         _ = app.scrollToElementIfNeeded(AXID.settingsRowICloudSync)

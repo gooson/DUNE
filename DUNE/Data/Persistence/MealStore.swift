@@ -358,17 +358,31 @@ extension MealStore {
 
     func applyCloudRecords(_ records: [UUID: MealRecord]) throws {
         let context = try requiredContext()
-        let local = try cloudRecords()
+        guard !isExporting else { throw MealStoreError.busy }
         var remaining = records
-        var changes = [UUID: MealRecord?]()
-        for record in local {
-            let replacement = remaining.removeValue(forKey: record.id)
-            if replacement != record { changes.updateValue(replacement, forKey: record.id) }
+        var changes = [(MealRecordEntity, MealRecord?)]()
+        for entity in try context.fetch(FetchDescriptor<MealRecordEntity>()) {
+            if entity.importedHealthID != nil {
+                guard records[entity.id] == nil else { throw MealStoreError.alreadyImported }
+                continue
+            }
+            let record = try decode(entity.payload, as: MealRecord.self)
+            guard record.id == entity.id, record.importedHealthID == nil, record.isValid else {
+                throw MealStoreError.invalidRecord
+            }
+            let replacement = remaining.removeValue(forKey: entity.id)
+            if replacement != record { changes.append((entity, replacement)) }
         }
         guard !changes.isEmpty || !remaining.isEmpty else { return }
+        var exports = [UUID: MealExportEntity]()
+        if !changes.isEmpty {
+            for export in try context.fetch(FetchDescriptor<MealExportEntity>()) {
+                exports[export.id] = export
+            }
+        }
         try perform(context) {
-            for (id, replacement) in changes {
-                guard let entity = try findRecord(id, in: context) else { throw MealStoreError.missingRecord }
+            for (entity, replacement) in changes {
+                let id = entity.id
                 if let replacement {
                     entity.consumedAt = replacement.consumedAt
                     entity.payload = try JSONEncoder().encode(replacement)
@@ -376,7 +390,7 @@ extension MealStore {
                     context.delete(entity)
                 }
                 // Only the original device's existing Health export job may be revised.
-                if let export = try findExport(id, in: context) {
+                if let export = exports[id] {
                     var job = try decode(export.payload, as: MealExportJob.self)
                     job.revise(to: replacement)
                     export.payload = try JSONEncoder().encode(job)
@@ -384,7 +398,6 @@ extension MealStore {
                 }
             }
             for record in remaining.values {
-                guard try findRecord(record.id, in: context) == nil else { throw MealStoreError.alreadyImported }
                 context.insert(try MealRecordEntity(record: record))
             }
         }

@@ -49,6 +49,9 @@ struct LifeCloudDocument: Codable, Equatable, Sendable {
             let before = base[key]
             let current = rows[key]
             if current == candidate || before == Data(SHA256.hash(data: candidate)) { continue }
+            // A delayed Watch delivery may reach a new install before its first cloud read.
+            // A known deletion wins over that replay, but not over a later explicit undo.
+            if before == nil, current?.isEmpty == true, key.hasPrefix("intake/") { continue }
             if let current, before != Data(SHA256.hash(data: current)) {
                 conflicts.insert(key)
             } else {
@@ -102,6 +105,11 @@ struct LifeCloudDocument: Codable, Equatable, Sendable {
             try record.validate(now: .now, allowance: 300)
             next.deleted.remove(id)
         }
+        for (key, data) in rows where key.hasPrefix("intake/") && data.isEmpty {
+            guard let id = UUID(uuidString: String(key.dropFirst(7))),
+                  key == "intake/" + id.uuidString else { throw Failure.invalid }
+            next.deleted.insert(id)
+        }
         next.deleted.formUnion(Set(ledger.records.keys).subtracting(records.keys))
         next.records = records
         for (id, record) in records where record.inclusion == .pending {
@@ -138,10 +146,12 @@ struct LifeCloudStore {
         return document
     }
 
-    /// Validate all stores before writing. If a later disk write fails the checkpoint
-    /// stays unchanged and applying the same rows again is idempotent.
+    /// Each independent store reports its durable changes before the next write.
+    enum CommittedStore: String { case meals = "meal/", intake = "intake/" }
+
     func apply(_ document: LifeCloudDocument, previous: LifeCloudDocument,
-               ledger: IntakeLedger, saveIntake: (IntakeLedger) throws -> Void) throws {
+               ledger: IntakeLedger, didCommit: (CommittedStore) -> Void = { _ in },
+               saveIntake: (IntakeLedger) throws -> Void) throws {
         guard !context.hasChanges, document.version == 1 else { throw LifeCloudDocument.Failure.unavailable }
         let nextLedger = try document.applyingIntake(to: ledger)
         let pins = try document.values("pin", as: Bool.self).keys
@@ -152,7 +162,9 @@ struct LifeCloudStore {
         do {
             try AppOwnedBackup.stageLifeHabits(document, previous: previous, context: context)
             try meals.applyCloudRecords(records)
+            didCommit(.meals)
             if nextLedger != ledger { try saveIntake(nextLedger) }
+            didCommit(.intake)
             if context.hasChanges { try context.save() }
             let pinned = pins.map(\.uuidString).sorted().joined(separator: ",")
             if pinned != (defaults.string(forKey: LifeJournalPins.key) ?? "") {

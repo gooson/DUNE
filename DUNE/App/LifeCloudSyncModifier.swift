@@ -6,7 +6,7 @@ struct LifeCloudSyncModifier: ViewModifier {
     @Environment(\.scenePhase) private var phase
     @Environment(\.modelContext) private var context
     @AppStorage(CloudSyncPreferenceStore.storageKey) private var cloud = CloudSyncPreferenceStore.defaultEnabled
-    @AppStorage("hasShownCloudSyncConsent") private var hasShownConsent = false
+    @AppStorage(CloudSyncPreferenceStore.consentKey) private var hasShownConsent = false
     @AppStorage(LifeJournalPins.key) private var pins = ""
     @State private var revision = 0
 
