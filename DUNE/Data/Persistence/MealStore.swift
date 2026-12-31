@@ -342,3 +342,51 @@ final class MealStore {
         try JSONDecoder().decode(type, from: data)
     }
 }
+
+extension MealStore {
+    func cloudRecords() throws -> [MealRecord] {
+        guard !isExporting else { throw MealStoreError.busy }
+        let descriptor = FetchDescriptor<MealRecordEntity>(predicate: #Predicate { $0.importedHealthID == nil })
+        return try requiredContext().fetch(descriptor).map { entity in
+            let record = try decode(entity.payload, as: MealRecord.self)
+            guard record.id == entity.id, record.importedHealthID == nil, record.isValid else {
+                throw MealStoreError.invalidRecord
+            }
+            return record
+        }
+    }
+
+    func applyCloudRecords(_ records: [UUID: MealRecord]) throws {
+        let context = try requiredContext()
+        let local = try cloudRecords()
+        var remaining = records
+        var changes = [UUID: MealRecord?]()
+        for record in local {
+            let replacement = remaining.removeValue(forKey: record.id)
+            if replacement != record { changes.updateValue(replacement, forKey: record.id) }
+        }
+        guard !changes.isEmpty || !remaining.isEmpty else { return }
+        try perform(context) {
+            for (id, replacement) in changes {
+                guard let entity = try findRecord(id, in: context) else { throw MealStoreError.missingRecord }
+                if let replacement {
+                    entity.consumedAt = replacement.consumedAt
+                    entity.payload = try JSONEncoder().encode(replacement)
+                } else {
+                    context.delete(entity)
+                }
+                // Only the original device's existing Health export job may be revised.
+                if let export = try findExport(id, in: context) {
+                    var job = try decode(export.payload, as: MealExportJob.self)
+                    job.revise(to: replacement)
+                    export.payload = try JSONEncoder().encode(job)
+                    export.pending = job.pending
+                }
+            }
+            for record in remaining.values {
+                guard try findRecord(record.id, in: context) == nil else { throw MealStoreError.alreadyImported }
+                context.insert(try MealRecordEntity(record: record))
+            }
+        }
+    }
+}

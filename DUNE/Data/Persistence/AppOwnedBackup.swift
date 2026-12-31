@@ -232,7 +232,10 @@ enum AppOwnedBackup {
     private struct Table {
         let name: String
         let capture: (ModelContext) throws -> [Row]
-        let stage: ([Row], ModelContext, inout Parents) throws -> Void
+        let upsert: ([Row], ModelContext, inout Parents, Bool) throws -> Void
+        func stage(_ rows: [Row], _ context: ModelContext, _ parents: inout Parents) throws {
+            try upsert(rows, context, &parents, false)
+        }
         let importCloud: ([CKRecord], ModelContext, [CKRecord.ID: UUID], inout Parents) throws -> Int
 
         init<M: PersistentModel>(_ name: String, create: @escaping (Row) throws -> M,
@@ -310,19 +313,26 @@ enum AppOwnedBackup {
                 }
                 return inserted
             }
-            stage = { rows, context, parents in
+            upsert = { rows, context, parents, updateExisting in
+                guard !rows.isEmpty else { return }
+                var existing: [String: M] = [:]
+                if updateExisting {
+                    for model in try context.fetch(FetchDescriptor<M>()) {
+                        guard existing.updateValue(model, forKey: identity(model)) == nil else { throw Failure.duplicateIdentity }
+                    }
+                }
                 var seen = Set<String>()
                 for row in rows {
                     guard seen.insert(row.identity).inserted else { throw Failure.duplicateIdentity }
                     guard row.fields.count == fields.count else { throw Failure.invalidArchive }
-                    let model = try create(row)
+                    let model = try existing[row.identity] ?? create(row)
                     for field in fields {
                         guard let value = row.fields[field.name] else { throw Failure.invalidArchive }
                         try field.restore(model, value)
                     }
                     guard row.identity == identity(model) else { throw Failure.invalidArchive }
                     try connect(model, row.parent, &parents)
-                    context.insert(model)
+                    if existing[row.identity] == nil { context.insert(model) }
                 }
             }
         }
@@ -1375,3 +1385,50 @@ enum AppOwnedBackup {
         )
     }
 }
+
+#if os(iOS)
+extension AppOwnedBackup {
+    /// Reuse only the two habit field lists. Nothing else from the recovery archive
+    /// (photos, workout history or preferences) is part of Life sync.
+    static func captureLifeHabits(_ context: ModelContext, into document: inout LifeCloudDocument) throws {
+        for row in try habitDefinitionTable.capture(context) {
+            document.rows["habit/" + row.identity] = try LifeCloudDocument.encode(row)
+        }
+        for row in try habitLogTable.capture(context) {
+            guard let automatic = row.fields["isAutoCompleted"] else { throw Failure.invalidArchive }
+            if try JSONDecoder().decode(Bool.self, from: automatic) { continue }
+            guard let parent = row.parent, document.rows["habit/" + parent.uuidString] != nil else {
+                throw Failure.missingParent
+            }
+            document.rows["log/" + row.identity] = try LifeCloudDocument.encode(row)
+        }
+    }
+
+    static func stageLifeHabits(_ document: LifeCloudDocument, previous: LifeCloudDocument,
+                                context: ModelContext) throws {
+        let definitions = try document.values("habit", as: Row.self)
+        let logs = try document.values("log", as: Row.self)
+        guard definitions.allSatisfy({ $0.value.identity == $0.key.uuidString && $0.value.parent == nil }),
+              logs.allSatisfy({ $0.value.identity == $0.key.uuidString && $0.value.parent.flatMap { definitions[$0] } != nil })
+        else { throw Failure.invalidArchive }
+        var parents = Parents()
+        for habit in try context.fetch(FetchDescriptor<HabitDefinition>()) {
+            if definitions[habit.id] == nil { context.delete(habit) }
+            else { parents.habits[habit.id] = habit }
+        }
+        let changedHabits = definitions.values.filter { row in
+            let key = "habit/" + row.identity
+            return previous.rows[key] != document.rows[key]
+        }
+        try habitDefinitionTable.upsert(Array(changedHabits), context, &parents, true)
+        for log in try context.fetch(FetchDescriptor<HabitLog>()) {
+            if !log.isAutoCompleted && logs[log.id] == nil { context.delete(log) }
+        }
+        let changedLogs = logs.values.filter { row in
+            let key = "log/" + row.identity
+            return previous.rows[key] != document.rows[key]
+        }
+        try habitLogTable.upsert(Array(changedLogs), context, &parents, true)
+    }
+}
+#endif

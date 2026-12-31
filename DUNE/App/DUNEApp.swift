@@ -416,6 +416,7 @@ struct DUNEApp: App {
             primarySceneContent
                 .workoutBackupWarnings()
                 .modifier(NearbyWorkoutSyncModifier(healthService: runtime.sharedHealthDataService))
+                .modifier(LifeCloudSyncModifier())
                 .modifier(WorkoutPlanWidgetPublisher())
                 .onReceive(NotificationCenter.default.mainThreadPublisher(for: NearbyWorkoutCache.didChange)) { _ in
                     Task { await runtime.refreshCoordinator.forceRefresh() }

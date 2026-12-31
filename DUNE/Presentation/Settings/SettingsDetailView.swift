@@ -586,12 +586,11 @@ struct SettingsDetailView: View {
 
         let favoritesSynced = QuickStartFavoriteSync.synchronize(in: modelContext)
         let routinesSynced = ExerciseLibraryBackup.synchronize(in: modelContext)
-        if favoritesSynced && routinesSynced {
-            lastCloudSyncDate = Date()
-        }
-
         Task {
-            try? await Task.sleep(nanoseconds: 2_000_000_000)
+            let lifeSynced = await LifeCloudSync.shared.synchronize(in: modelContext)
+            if favoritesSynced && routinesSynced && lifeSynced && isCloudSyncEnabled {
+                lastCloudSyncDate = Date()
+            }
             isSyncing = false
         }
     }
