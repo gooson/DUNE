@@ -24,6 +24,10 @@ REPO = "gooson/DUNE"
 SHA = re.compile(r"[0-9a-f]{40}")
 STEPS = ("attachment", "main-sync", "project-regen", "owned-resources", "worktree", "local-branch", "remote-branch")
 CHECK_RESULTS = ("pass", "pending", "infrastructure", "fail", "unknown", "skipped", "accepted_skip")
+PROJECT_ROOTS = (
+    "DUNE/", "Shared/", "DUNEWatch/", "DUNEWidget/", "DUNEVision/", "DUNEVisionWidgets/",
+    "DUNETests/", "DUNEWatchTests/", "DUNEUITests/", "DUNEWatchUITests/",
+)
 
 
 def git(root, *args):
@@ -302,6 +306,33 @@ def observe(root, store, events, branch, raw):
                                          "snapshot": snapshot, "local": local, "decision": decision, "reason": reason})
 
 
+def merge_parent(root, merge, head):
+    parents = git(root, "rev-list", "--parents", "-n", "1", merge).split()
+    if len(parents) != 3 or parents[2] != head:
+        raise ValueError("commit is not the verified ordinary merge of this head")
+    return parents[1]
+
+
+def merged_pr(events, contract):
+    observed = last_event(events, "observation", contract_sequence=contract["sequence"])
+    if not observed or observed["decision"] != "merged":
+        raise ValueError("remote merge is not confirmed")
+    return observed["snapshot"]["pr"]
+
+
+def regen_plan(root, events, contract):
+    merge = merged_pr(events, contract)["merge_sha"]
+    parent = merge_parent(root, merge, contract["head"])
+    # Compare the actual merge to its first parent, even after later main updates.
+    # Disabling rename detection keeps both sides of moves across target boundaries.
+    paths = PIPELINE.CHECK.git(root, "diff", "--name-only", "--no-renames", "-z", parent, merge, "--")
+    changed = [os.fsdecode(path) for path in paths.split(b"\0") if path]
+    inputs = [path for path in changed if path.startswith(PROJECT_ROOTS)
+              or path == "scripts/lib/regen-project.sh"]
+    return {"merge_sha": merge, "first_parent": parent, "changed_count": len(changed),
+            "project_inputs": inputs, "decision": "regenerate" if inputs else "skip"}
+
+
 def finalize(root, store, events, branch, args):
     contract = contract_for(events)
     observed = last_event(events, "observation", contract_sequence=contract["sequence"])
@@ -314,6 +345,9 @@ def finalize(root, store, events, branch, args):
         raise ValueError("finalization requires confirmed remote merge")
     if args.pr != pr["number"] or args.head != contract["head"]:
         raise ValueError("finalization does not match verified PR and head")
+    if args.step == "project-regen" and args.status == "skipped":
+        if regen_plan(root, events, contract)["decision"] != "skip":
+            raise ValueError("project inputs changed; regeneration cannot be skipped")
     if args.step == "attachment" and chat_identity() is None:
         raise ValueError("attachment needs the current Codex chat identity")
     if args.status == "done":
@@ -342,18 +376,13 @@ def finalize(root, store, events, branch, args):
 def cleanup_check(root, events, branch):
     """Read-only proof for the current shipment's owner-scoped cleanup."""
     contract = contract_for(events)
-    observed = last_event(events, "observation", contract_sequence=contract["sequence"])
-    if not observed or observed["decision"] != "merged":
-        raise ValueError("remote merge is not confirmed")
-    pr = observed["snapshot"]["pr"]
+    pr = merged_pr(events, contract)
     if git(root, "remote", "get-url", "origin") not in (
             "git@github.com:gooson/DUNE.git", "git@github.com:gooson/DUNE",
             "https://github.com/gooson/DUNE.git", "https://github.com/gooson/DUNE"):
         raise ValueError("unexpected origin for cleanup")
     merge = require_sha(pr["merge_sha"])
-    parents = git(root, "rev-list", "--parents", "-n", "1", merge).split()
-    if len(parents) != 3 or parents[2] != contract["head"]:
-        raise ValueError("commit is not the verified ordinary merge of this head")
+    merge_parent(root, merge, contract["head"])
     git(root, "merge-base", "--is-ancestor", merge, "refs/remotes/origin/main")
     ref = f"refs/heads/{branch}"
     entries = [dict(field.partition(" ")[::2] for field in record.split("\0") if field)
@@ -415,7 +444,7 @@ def read_snapshot(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
-    for action in ("begin", "observe", "finalize", "cleanup-check", "report"):
+    for action in ("begin", "observe", "finalize", "cleanup-check", "regen-plan", "report"):
         item = sub.add_parser(action)
         item.add_argument("--branch", required=True)
         if action == "begin":
@@ -450,6 +479,8 @@ def main():
                 result = finalize(root, store, events, branch, args)
             elif args.action == "cleanup-check":
                 result = cleanup_check(root, events, branch)
+            elif args.action == "regen-plan":
+                result = regen_plan(root, events, contract_for(events))
             else:
                 result = report(events, args.history)
         print(json.dumps(result, indent=2))
