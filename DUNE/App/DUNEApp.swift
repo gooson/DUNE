@@ -37,7 +37,7 @@ struct DUNEApp: App {
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage(AppTheme.storageKey) private var selectedTheme: AppTheme = .desertWarm
     @AppStorage(AppIconStyle.storageKey) private var selectedIconStyle: AppIconStyle = .defaultStyle
-    @AppStorage("hasShownCloudSyncConsent") private var hasShownConsent = false
+    @AppStorage(CloudSyncPreferenceStore.consentKey) private var hasShownConsent = false
     @AppStorage(CloudSyncPreferenceStore.storageKey) private var storedCloudSyncEnabled: Bool?
     @AppStorage("hasRequestedHealthKitAuthorization") private var hasRequestedHealthKitAuthorization = false
     @AppStorage("hasRequestedNotificationAuthorization") private var hasRequestedNotificationAuthorization = false
@@ -416,6 +416,7 @@ struct DUNEApp: App {
             primarySceneContent
                 .workoutBackupWarnings()
                 .modifier(NearbyWorkoutSyncModifier(healthService: runtime.sharedHealthDataService))
+                .modifier(LifeCloudSyncModifier())
                 .modifier(WorkoutPlanWidgetPublisher())
                 .onReceive(NotificationCenter.default.mainThreadPublisher(for: NearbyWorkoutCache.didChange)) { _ in
                     Task { await runtime.refreshCoordinator.forceRefresh() }

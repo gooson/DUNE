@@ -215,7 +215,7 @@ enum TestDataSeeder {
     static func resetUserDefaults(defaults: UserDefaults = .standard) {
         let bundleID = Bundle.main.bundleIdentifier ?? "com.dailve"
         let keys = [
-            "hasShownCloudSyncConsent",
+            CloudSyncPreferenceStore.consentKey,
             CloudSyncPreferenceStore.storageKey,
             NearbyWorkoutTransfer.preferenceKey,
             "hasRequestedHealthKitAuthorization",

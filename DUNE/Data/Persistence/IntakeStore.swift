@@ -213,6 +213,13 @@ final class IntakePhoneStore {
         try commit(next)
     }
 
+    func applyCloudLedger(_ next: IntakeLedger) throws {
+        guard allowsConnectivity else { throw IntakeError.storageUnavailable }
+        try commit(next)
+        undo = nil
+        WatchSessionManager.shared.publishIntakeSnapshot()
+    }
+
     private func commitUserChange(_ next: IntakeLedger) throws {
         let previous = ledger
         try commit(next)
@@ -231,6 +238,7 @@ final class IntakePhoneStore {
         next.revision = ledger.revision + 1
         try file.save(next)
         ledger = next
+        NotificationCenter.default.post(name: LifeCloudSync.recordsChanged, object: nil)
         NotificationCenter.default.post(name: .badgeUniverseEvidenceDidChange, object: nil)
         if let goal = confirmedWaterGoal(on: now), goal.value >= goal.goal,
            previousGoal?.value != goal.value || previousGoal?.goal != goal.goal {
