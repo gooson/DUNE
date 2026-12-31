@@ -289,6 +289,26 @@ run_suite() { echo "suite:$3" >&2; }
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(result.stdout.strip(), '')
 
+    def test_duplicate_watch_runtime_stops_destination_resolution_in_either_order(self):
+        available = self.runtimes['runtimes'][0]
+        unavailable = dict(available, isAvailable=False)
+        for entries in ([available, unavailable], [unavailable, available]):
+            for arguments in (('--select', 'Watch', '27.0'), (DEST,),
+                              ('platform=watchOS Simulator,name=Watch,OS=latest',),
+                              (DEST, '--match-source', ID)):
+                with self.subTest(entries=entries, arguments=arguments):
+                    result = self.run_preflight_cli(*arguments, devices=self.devices,
+                                                    runtimes={'runtimes': entries})
+                    self.assertEqual(result.returncode, 1)
+                    self.assertEqual(result.stdout, '')
+                    self.assertIn('duplicate Watch runtime identifier', result.stderr)
+
+    def test_unrelated_runtime_duplicates_do_not_block_watch(self):
+        ios = {'identifier': 'com.apple.CoreSimulator.SimRuntime.iOS-27-0'}
+        self.runtimes['runtimes'].extend([ios, ios])
+        self.assertEqual(preflight.validate(DEST, self.devices, self.runtimes), DEST)
+        self.assertEqual(preflight.select('Watch', '27.0', self.devices, self.runtimes), DEST)
+
     def test_select_rejects_broken_simctl_json(self):
         devices, runtimes = self.select_fixture()
         for bad_devices, bad_runtimes in (('{', json.dumps(runtimes)),

@@ -11,6 +11,20 @@ WATCH_RUNTIME_PREFIX = 'com.apple.CoreSimulator.SimRuntime.watchOS-'
 UDID_PATTERN = r'[0-9A-Fa-f]{8}(?:-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}'
 
 
+def installed_watch_runtimes(runtimes):
+    installed = {}
+    for runtime in runtimes.get('runtimes', []):
+        identifier = runtime['identifier']
+        if not isinstance(identifier, str):
+            raise ValueError('invalid simulator runtime identifier')
+        if not identifier.startswith(WATCH_RUNTIME_PREFIX):
+            continue
+        if identifier in installed:
+            raise ValueError(f'duplicate Watch runtime identifier: {identifier}')
+        installed[identifier] = runtime
+    return installed
+
+
 def validated_id(runtime_id, device, installed):
     runtime = installed.get(runtime_id)
     if not runtime_id.startswith(WATCH_RUNTIME_PREFIX) or not runtime or runtime.get('isAvailable') is not True:
@@ -84,7 +98,7 @@ def validate(destination, devices, runtimes, source_id=None):
     requested_version = parse_version(os_version) if fixed_version else ()
     if identifier is None and os_version == 'latest' and not name:
         raise ValueError('OS=latest requires a Watch simulator name')
-    installed = {r['identifier']: r for r in runtimes.get('runtimes', [])}
+    installed = installed_watch_runtimes(runtimes)
     candidates = []
     for runtime_id, entries in devices.get('devices', {}).items():
         if fixed_version:
@@ -112,7 +126,7 @@ def validate(destination, devices, runtimes, source_id=None):
 
 def select(name, requested_os, devices, runtimes):
     requested_version = parse_version(requested_os)
-    installed = {r['identifier']: r for r in runtimes.get('runtimes', [])}
+    installed = installed_watch_runtimes(runtimes)
     candidates = []
     rejected = {}
     for runtime_id, entries in devices.get('devices', {}).items():
