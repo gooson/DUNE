@@ -239,7 +239,13 @@ Codex가 iOS·iPadOS·Duo·watchOS의 보이는 화면 배치, 글자, 상태, �
 
 - Step 1에서 `git worktree list --porcelain`으로 대상 checkout의 절대 경로, HEAD, 브랜치, primary checkout과 main checkout을 기록한다. 원격 머지가 실패하면 로컬 자원을 보존한다.
 - linked worktree에서는 Step 3의 일반 머지를 앞 절의 head SHA 고정 명령으로 실행하고 로컬 브랜치 정리를 뒤로 미룬다. 사용자가 지정한 다른 머지 방식은 유지한다. 원격 머지를 확인한 뒤 깨끗한 main checkout에서 `DUNE_AUTO_CLEANUP_RUNNING=1 git pull --ff-only`를 실행하고 해당 PR의 머지 커밋이 main에 포함됐는지 확인한다. primary가 기존 변경으로 dirty이면 이를 보존하고 `main-sync`와 필요한 `project-regen`을 deferred로 기록한다. 원격 머지와 `origin/main` 갱신을 확인한 뒤 `codex-ship.py cleanup-check --branch <작업 브랜치>`로 실제 일반 merge의 두 번째 부모가 저장한 head와 일치하고 머지 커밋이 최신 origin/main에 포함되며 소유 대상 ref/checkout이 그대로인지 검증한다. 이 조건과 아래 종료 절차가 모두 충족된 현재 작업의 own linked worktree는 primary를 수정하지 않고 정리할 수 있다. 원격/로컬 proof 또는 소유·잠금·자원 확인이 실패하면 해당 자원과 복구 자료를 보존한다.
-- 이후 아래 **워크트리 종료 절차**를 따른다. linked worktree 내부의 빌드 산출물은 해당 worktree와 함께 제거되므로 main에서 원본 Step 5의 캐시 삭제를 실행하지 않는다. 원격 정리는 [머지 후 원격 브랜치 삭제](#머지-후-원격-브랜치-삭제)를 따르고 갱신된 main에서 Step 6 프로젝트 재생성을 수행한다. primary checkout에서 브랜치만 정리하는 경우 외부 캐시와 primary의 빌드 캐시는 보존한다. primary의 기존 변경이나 `.claude/**`를 자동 커밋하지 않는다.
+- 이후 아래 **워크트리 종료 절차**를 따른다. linked worktree 내부의 빌드 산출물은 해당 worktree와 함께 제거되므로 main에서 원본 Step 5의 캐시 삭제를 실행하지 않는다. 원격 정리는 [머지 후 원격 브랜치 삭제](#머지-후-원격-브랜치-삭제)를 따른다. primary checkout에서 브랜치만 정리하는 경우 외부 캐시와 primary의 빌드 캐시는 보존한다. primary의 기존 변경이나 `.claude/**`를 자동 커밋하지 않는다.
+
+#### 머지 후 XcodeGen 재생성 조건
+
+- Codex의 `$run`, `$work`, `$ship`, `$review-ship`과 자동 개선에서 이 조건을 원본 Ship Step 6보다 우선 적용한다. 일반 머지를 `observe`로 확인한 뒤 `python3 -B scripts/codex-ship.py regen-plan --branch <작업 브랜치>`를 실행한다. 검증된 머지의 첫 부모와 머지 커밋을 비교한 결과를 증거로 남긴다. 작업 브랜치를 정리한 뒤에도 저장한 브랜치 이름으로 조회할 수 있다.
+- `decision: skip`이면 XcodeGen 설치 확인과 실행을 생략한다. `finalize --step project-regen --status skipped`에 머지 SHA와 앱·프로젝트 입력 변경 0건을 근거로 기록한다. 문서, 자동화 지침, 테스트 실행기만 변경한 경우가 여기에 해당한다. 이 생략은 Ship 실패가 아니다.
+- `decision: regenerate`이면 해당 앱·공유 코드·리소스·테스트 타깃·프로젝트 설정 또는 재생성 스크립트의 변경 경로를 확인하고 동기화된 깨끗한 main에서 기존 Step 6을 수행한다. 재생성이 필요하지만 main 동기화가 보류됐거나 머지·diff 확인에 실패하면 사유와 함께 `deferred`로 기록한다.
 
 ### /cleanup
 
