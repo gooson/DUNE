@@ -1,0 +1,229 @@
+{
+  "source": "c0f3207e15c7481457b5b8d1de147389316a4e19",
+  "count": 15,
+  "runs": [
+    {
+      "device": "iPhone 18 Pro",
+      "xcresult": "Test-DUNEUITests-2027.01.02_05-45-14-+0900.xcresult",
+      "captures": [
+        {
+          "test": "MealNutritionUITests/testMealHistoryCalendar()",
+          "screen": "L39",
+          "title": "달력에서 날짜 선택",
+          "png": "phone/L39-meal-history-calendar.png",
+          "png_sha256": "c856b6d6e6252b2d7d8c322adecb8375c402d605e1b5fbafdb0fc01513f45930",
+          "ax": "phone/L39-meal-history-calendar.txt",
+          "ax_sha256": "bd03d4d960c6da9bfcf1131e4dc424f7c7a565b66d594b0d2781a7d897a51c38",
+          "pixels": [
+            1206,
+            2622
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testMealHistoryDayNavigation()",
+          "screen": "L01",
+          "title": "어제 식사와 영양소 합계",
+          "png": "phone/L01-meal-history-yesterday.png",
+          "png_sha256": "079b6e7875eb4d2eb0dae0893008d536cffd0c9905762e78610b2b3e4678842f",
+          "ax": "phone/L01-meal-history-yesterday.txt",
+          "ax_sha256": "f6c0f91af778747c2fb535e64e5e1d800f0123454f2004f74a7786cb1b470028",
+          "pixels": [
+            1206,
+            2622
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testMealHistoryRangesAndMetrics()",
+          "screen": "L01",
+          "title": "오늘 기록이 없는 날의 7일 그래프",
+          "png": "phone/L01-meal-history-week-empty.png",
+          "png_sha256": "98c3f89538964e0fcd6c40349ed6af7fe8f894633de093b21b78c09e6a998eee",
+          "ax": "phone/L01-meal-history-week-empty.txt",
+          "ax_sha256": "8ade2f991133ca6fb3fdc1902678cc8f9eb5516e6731c77d7860ae7d3b71cae7",
+          "pixels": [
+            1206,
+            2622
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testMealHistoryRangesAndMetrics()",
+          "screen": "L01",
+          "title": "30일 그래프와 날짜 선택",
+          "png": "phone/L01-meal-history-month.png",
+          "png_sha256": "6264880008f58510615ce478c1c58ba253923d2fcd34800240c361ba3b9c4f1e",
+          "ax": "phone/L01-meal-history-month.txt",
+          "ax_sha256": "4026a199bf5d144c85a0bcb59fb1a8f16876fc499cb32c24af596f2d97c91255",
+          "pixels": [
+            1206,
+            2622
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testMealHistoryRepeatAndReadBack()",
+          "screen": "L27",
+          "title": "다시 기록할 식사 확인",
+          "png": "phone/L27-meal-history-repeat-editor.png",
+          "png_sha256": "106ddda5e98494e9951d96714fcc4dd792029a44dd4721d3457c4546f75e5aea",
+          "ax": "phone/L27-meal-history-repeat-editor.txt",
+          "ax_sha256": "3290cee6dce8da990c02a5bb65f8511ffebc6a1afd59f944feba039fdea45b5c",
+          "pixels": [
+            1206,
+            2622
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testMealHistoryRepeatAndReadBack()",
+          "screen": "L01",
+          "title": "오늘 저장한 식사",
+          "png": "phone/L01-meal-history-repeat-saved.png",
+          "png_sha256": "6605facc274be7280c2256c006a0d9c030367974c4bf6f938c378c0676517e15",
+          "ax": "phone/L01-meal-history-repeat-saved.txt",
+          "ax_sha256": "3bd16a7e62e01fb05bd81df269d67e88aacefa42ea62a66fc91934681aefcf22",
+          "pixels": [
+            1206,
+            2622
+          ]
+        }
+      ]
+    },
+    {
+      "device": "iPad Pro 13형 (M5)",
+      "xcresult": "Test-DUNEUITests-2027.01.02_05-39-32-+0900.xcresult",
+      "captures": [
+        {
+          "test": "MealNutritionUITests/testMealHistoryDayNavigation()",
+          "screen": "L01",
+          "title": "어제 식사와 영양소 합계",
+          "png": "ipad/L01-meal-history-yesterday.png",
+          "png_sha256": "31b3d863902348952717c3f8df0061217f971b4930474a996a8d34715ec3f2c1",
+          "ax": "ipad/L01-meal-history-yesterday.txt",
+          "ax_sha256": "24307372cc8a586656223ea6b903e39ed4670f0f3d3e8270fe798816652f8eab",
+          "pixels": [
+            2064,
+            2752
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testMealHistoryRangesAndMetrics()",
+          "screen": "L01",
+          "title": "오늘 기록이 없는 날의 7일 그래프",
+          "png": "ipad/L01-meal-history-week-empty.png",
+          "png_sha256": "26b898998b907ca25271f288fa0afc9ce9878ea5ccd0d0812341eb9dc181a6e8",
+          "ax": "ipad/L01-meal-history-week-empty.txt",
+          "ax_sha256": "3f5053812620c6de2e1acbfc011780f073664c271bb625ce1988ec483545a7af",
+          "pixels": [
+            2064,
+            2752
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testMealHistoryRangesAndMetrics()",
+          "screen": "L01",
+          "title": "30일 그래프와 날짜 선택",
+          "png": "ipad/L01-meal-history-month.png",
+          "png_sha256": "67a0f91d7bc020361ee788f3c5994dda3a4b9c768b90b5f38b6161c984d6f3e0",
+          "ax": "ipad/L01-meal-history-month.txt",
+          "ax_sha256": "5c9f2135cbdf47132b8b86acbc14368af3a9e9bde1388a8c62da9d85a91faede",
+          "pixels": [
+            2064,
+            2752
+          ]
+        }
+      ]
+    },
+    {
+      "device": "Duo 접힘",
+      "xcresult": "Test-DUNEUITests-2027.01.02_05-42-14-+0900.xcresult",
+      "captures": [
+        {
+          "test": "MealNutritionUITests/testMealHistoryDayNavigation()",
+          "screen": "L01",
+          "title": "어제 식사와 영양소 합계",
+          "png": "folded/L01-meal-history-yesterday.png",
+          "png_sha256": "d1271f74d273b55fd0da311b36568e93b74bbfdabcacf7958825e05a4a370d2b",
+          "ax": "folded/L01-meal-history-yesterday.txt",
+          "ax_sha256": "7dbb27246755e9a8a6787b6220051d3b33605385af3b20911908d0b1dccaed15",
+          "pixels": [
+            1398,
+            2034
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testMealHistoryRangesAndMetrics()",
+          "screen": "L01",
+          "title": "오늘 기록이 없는 날의 7일 그래프",
+          "png": "folded/L01-meal-history-week-empty.png",
+          "png_sha256": "7a3a8c466466603d8d8b5a7ff9e36ff63fcc1097f911fb502f8d93aa848a9faa",
+          "ax": "folded/L01-meal-history-week-empty.txt",
+          "ax_sha256": "d3ecdac74b47f39939418648d257cbf1228ca61c35c0784600dbfc8e5f126c0a",
+          "pixels": [
+            1398,
+            2034
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testMealHistoryRangesAndMetrics()",
+          "screen": "L01",
+          "title": "30일 그래프와 날짜 선택",
+          "png": "folded/L01-meal-history-month.png",
+          "png_sha256": "5814cedf420a302ad839faaa72688fe3ee35e991eb43488a2c03c8ba9678b1ad",
+          "ax": "folded/L01-meal-history-month.txt",
+          "ax_sha256": "4f6dc535979056697138dd99acbe38d756084274207cc6a2ced6b6eb175e66b5",
+          "pixels": [
+            1398,
+            2034
+          ]
+        }
+      ],
+      "displays": "LCD",
+      "after": "LCD"
+    },
+    {
+      "device": "Duo 펼침",
+      "xcresult": "Test-DUNEUITests-2027.01.02_05-51-00-+0900.xcresult",
+      "captures": [
+        {
+          "test": "MealNutritionUITests/testMealHistoryDayNavigation()",
+          "screen": "L01",
+          "title": "어제 식사와 영양소 합계",
+          "png": "open/L01-meal-history-yesterday.png",
+          "png_sha256": "f4aecbc409518d8b6d50e9f8c22babb09cf305c64b74f3a50ead13d01672dd23",
+          "ax": "open/L01-meal-history-yesterday.txt",
+          "ax_sha256": "fe6342a7b697287372ea8fe3b53661844f6584877f4526d54f0588d070499d92",
+          "pixels": [
+            2006,
+            2852
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testMealHistoryRangesAndMetrics()",
+          "screen": "L01",
+          "title": "오늘 기록이 없는 날의 7일 그래프",
+          "png": "open/L01-meal-history-week-empty.png",
+          "png_sha256": "13583f7aac88cd20850afeab95a9dbef61e996c2cdd88124217948b0528d50b8",
+          "ax": "open/L01-meal-history-week-empty.txt",
+          "ax_sha256": "911fc1e180ab580baf3537f4264e6d1704786b0edb4fe841b2c286eb31bbdff2",
+          "pixels": [
+            2006,
+            2852
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testMealHistoryRangesAndMetrics()",
+          "screen": "L01",
+          "title": "30일 그래프와 날짜 선택",
+          "png": "open/L01-meal-history-month.png",
+          "png_sha256": "ee34f313aa8fa66f2aa1606b713c36f8b7559d96cca62df5db2deb8545ecea75",
+          "ax": "open/L01-meal-history-month.txt",
+          "ax_sha256": "e9fccca4ea5c064b688605aa8025ed8875890d79986fdb7163eda71ddc7ca1c9",
+          "pixels": [
+            2006,
+            2852
+          ]
+        }
+      ],
+      "open": "LCD-1",
+      "open-after": "LCD-1"
+    }
+  ]
+}
