@@ -16,6 +16,9 @@ final class MealNutritionUITests: UITestBaseCase {
         if koreanReceipt {
             arguments.append("--ui-test-meal-receipt")
         }
+        if name.contains("testMealHistory") {
+            arguments.append("--ui-test-meal-history")
+        }
         if name.contains("testKoreanPhoto") {
             arguments.append("--ui-test-meal-suggestions")
         }
@@ -115,12 +118,7 @@ final class MealNutritionUITests: UITestBaseCase {
         guard app.keyboards.firstMatch.exists else { return }
         let done = app.buttons["meal-item-keyboard-done"].firstMatch
         if done.exists {
-            if done.isHittable {
-                done.tap()
-                return
-            }
-            // In Duo landscape the keyboard toolbar is outside the form's
-            // sheet. XCTest can report the visible Done button as unhittable.
+            // The keyboard toolbar can be visible before XCTest resolves its activation point.
             let window = app.windows.firstMatch
             let frame = done.frame
             if !frame.isEmpty, window.frame.contains(frame) {
@@ -171,6 +169,104 @@ final class MealNutritionUITests: UITestBaseCase {
         let row = reveal("life-meal-record")
         XCTAssertTrue(row.label.contains(name), "Saved record should include \(name): \(row.label)")
         if let energy { XCTAssertTrue(row.label.contains(energy), "Saved record should include \(energy): \(row.label)") }
+    }
+
+    func testMealHistoryRangesAndMetrics() {
+        navigateToLife()
+        XCTAssertTrue(reveal("life-meal-history").exists)
+        let yesterday = element("life-meal-day-1")
+        XCTAssertTrue(waitForLabel(yesterday, containing: "300"))
+        XCTAssertTrue(waitForLabel(element("life-meal-average"), containing: "300"))
+        captureMeal("meal-history-week-empty")
+
+        tap("life-meal-span-30")
+        XCTAssertTrue(element("life-meal-day-29").waitForExistence(timeout: 5))
+        let slider = app.sliders["life-meal-day-slider"]
+        XCTAssertTrue(slider.waitForExistence(timeout: 5))
+        let selected = element("life-meal-selected-date")
+        let initialDate = selected.label
+        XCTAssertTrue(element("life-meal-record").exists)
+        // A full drag across the track avoids the thumb covering the adjacent day.
+        slider.adjust(toNormalizedSliderPosition: 0.5)
+        XCTAssertTrue(element("life-meal-empty").waitForExistence(timeout: 5))
+        XCTAssertNotEqual(selected.label, initialDate)
+        XCTAssertFalse(element("life-meal-record").exists)
+        tap("life-meal-day-1")
+        XCTAssertTrue(waitForLabel(element("life-meal-record"), containing: "History oats"))
+        captureMeal("meal-history-month")
+        tap("life-meal-span-7")
+        XCTAssertTrue(element("life-meal-day-29").waitForNonExistence(timeout: 5))
+        for (metric, amount) in [(1, "45"), (2, "9"), (3, "7.5"), (0, "300")] {
+            tap("life-meal-metric-\(metric)")
+            XCTAssertTrue(waitForLabel(yesterday, containing: amount))
+            XCTAssertTrue(waitForLabel(element("life-meal-average"), containing: amount))
+        }
+    }
+
+    func testMealHistoryDayNavigation() {
+        navigateToLife()
+        tap("life-meal-day-0")
+        let selectedDate = reveal("life-meal-selected-date")
+        let today = selectedDate.label
+        tap("life-meal-day-1")
+        XCTAssertTrue(waitForLabel(element("life-meal-record"), containing: "History oats"))
+        let yesterday = selectedDate.label
+        XCTAssertNotEqual(yesterday, today)
+        captureMeal("meal-history-yesterday")
+        tap("life-meal-day-0")
+        XCTAssertTrue(element("life-meal-empty").waitForExistence(timeout: 5))
+        XCTAssertFalse(element("life-meal-record").exists)
+        XCTAssertEqual(selectedDate.label, today)
+
+        tap("life-meal-previous")
+        XCTAssertTrue(waitForLabel(element("life-meal-record"), containing: "History oats"))
+        XCTAssertEqual(selectedDate.label, yesterday)
+        tap("life-meal-next")
+        XCTAssertTrue(element("life-meal-empty").waitForExistence(timeout: 5))
+        XCTAssertEqual(selectedDate.label, today)
+        XCTAssertFalse(element("life-meal-next").isEnabled)
+    }
+
+    func testMealHistoryCalendar() {
+        navigateToLife()
+        tap("life-meal-history")
+        tap("life-meal-archive-0")
+        XCTAssertTrue(element("life-meal-empty").waitForExistence(timeout: 5))
+        tap("life-meal-calendar")
+        let picker = app.datePickers.matching(NSPredicate(format: "label == 'Meal date'")).firstMatch
+        XCTAssertTrue(picker.waitForExistence(timeout: 5))
+        let yesterday = Calendar.current.date(byAdding: .day, value: -1, to: .now)!
+        let day = yesterday.formatted(.dateTime.weekday(.wide).month(.wide).day().locale(Locale(identifier: "en_US")))
+        picker.buttons[day].tap()
+        captureMeal("meal-history-calendar")
+        app.navigationBars.buttons["Done"].tap()
+        XCTAssertTrue(picker.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(waitForLabel(element("life-meal-record"), containing: "History oats"))
+    }
+
+    func testMealHistoryRepeatAndReadBack() {
+        navigateToLife()
+        tap("life-meal-day-0")
+        let today = reveal("life-meal-selected-date").label
+        tap("life-meal-day-1")
+        tap("life-meal-repeat")
+        XCTAssertTrue(app.navigationBars["Add meal"].waitForExistence(timeout: 5))
+        XCTAssertTrue(reveal("meal-editor-item").label.contains("History oats"))
+        captureMeal("meal-history-repeat-editor")
+        saveMeal()
+        XCTAssertTrue(waitForLabel(element("life-meal-day-0"), containing: "300"))
+        tap("life-meal-day-0")
+        XCTAssertTrue(waitForLabel(element("life-meal-record"), containing: "History oats"))
+        XCTAssertEqual(element("life-meal-selected-date").label, today)
+        assertMeal("History oats", energy: "300 kcal")
+        captureMeal("meal-history-repeat-saved")
+        tap("life-meal-record")
+        tap("meal-editor-item")
+        XCTAssertEqual(element("meal-item-name").value as? String, "History oats")
+        tap("meal-item-cancel")
+        tap("meal-editor-cancel")
+        tap("life-meal-day-1")
+        assertMeal("History oats", energy: "300 kcal")
     }
 
     func testManualMealCreateEditDelete() {

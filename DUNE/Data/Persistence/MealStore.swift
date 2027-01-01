@@ -100,6 +100,15 @@ final class MealStore {
         context = ModelContext(container)
         context?.autosaveEnabled = false
         #if DEBUG
+        if inMemory && ProcessInfo.processInfo.arguments.contains("--ui-test-meal-history"),
+           let yesterday = Calendar.current.date(byAdding: .day, value: -1, to: .now) {
+            let oats = MealItem(name: "History oats", quantity: 100, unit: .grams, basisAmount: 100,
+                                basisNutrients: MealNutrients(energyKcal: 300, carbohydratesG: 45, proteinG: 9, fatG: 7.5),
+                                source: "Fixture")
+            let record = MealRecord(consumedAt: yesterday, kind: .breakfast, items: [oats])
+            context?.insert(try MealRecordEntity(record: record))
+            try context?.save()
+        }
         if inMemory && ProcessInfo.processInfo.arguments.contains("--ui-test-legacy-bread") {
             let bread = MealItem(name: "소금빵 소금빵", quantity: 65, unit: .grams, basisAmount: 100,
                                  basisNutrients: MealNutrients(energyKcal: 318, proteinG: 9.23),

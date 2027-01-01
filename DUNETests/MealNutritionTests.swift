@@ -10,6 +10,43 @@ struct MealNutritionTests {
                  source: "Fixture")
     }
 
+    @Test func historyUsesLocalDaysAndKnownValues() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "America/New_York"))
+        let end = try #require(calendar.date(from: DateComponents(year: 2026, month: 3, day: 9)))
+        let before = end.addingTimeInterval(-1)
+        var partial = food()
+        partial.basisNutrients = MealNutrients(proteinG: 10)
+        let meals = [
+            MealRecord(consumedAt: before, kind: .dinner, items: [food(), food()]),
+            MealRecord(consumedAt: end, kind: .breakfast, items: [partial])
+        ]
+        let history = MealHistory(records: meals, endingOn: end, count: 7, calendar: calendar)
+        #expect(history.days.count == 7)
+        #expect(history.days[5].records.count == 1)
+        #expect(history.days[6].records.count == 1)
+        #expect(history.average(\.energyKcal).value == 390)
+        #expect(history.average(\.energyKcal).count == 1)
+        #expect(history.average(\.proteinG).value == 12)
+        #expect(history.average(\.fatG).value == 0)
+        #expect(history.average(\.sodiumMG).value == nil)
+    }
+
+    @Test func repeatDraftPreservesPortionsAndSeparatesIdentity() throws {
+        let store = try MealStore(inMemory: true)
+        var original = MealRecord(consumedAt: .now, kind: .lunch, items: [food()], hasExplicitPortions: true)
+        try store.save(original)
+        let draft = try #require(original.repeatDraft(at: .now))
+        #expect(draft.id != original.id)
+        #expect(draft.items.first?.id != original.items.first?.id)
+        #expect(draft.nutrients == original.nutrients)
+        #expect(draft.hasExplicitPortions == true)
+        try store.save(draft)
+        #expect(try store.records(on: .now).count == 2)
+        original.importedHealthID = UUID()
+        #expect(original.repeatDraft(at: .now) == nil)
+    }
+
     @Test func pieceWeightAndLegacyRecords() throws {
         var bread = food(amount: 65)
         bread.name = "소금빵"
