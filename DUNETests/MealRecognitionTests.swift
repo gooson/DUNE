@@ -262,6 +262,21 @@ struct MealReceiptParserTests {
         #expect(items.first?.unit == .grams)
     }
 
+    @Test func splitCostsDoNotAdmitContactDetails() throws {
+        let items = try #require(parser.parse(rows: [
+            "영수증", "받는 분 테스트", "5,000원", "비빔밥", "연락처 000 1111 2222", "2,000원", "합계"
+        ]))
+        #expect(items.map(\.name) == ["비빔밥"])
+    }
+
+    @Test func overlappingMenuQueriesShowEachFoodOnce() throws {
+        let items = try #require(parser.parse(rows: ["영수증", "마일드 체다 치즈 1,000원", "합계"]))
+        let search = MealPhotoSuggestions(try #require(items.first))
+        let exact = MealItem.manual(name: "마일드 체다 치즈")
+        let options = search.ranked(history: [], catalog: [exact, exact.newItem(), .manual(name: "체다치즈")])
+        #expect(options.map(\.name) == ["마일드 체다 치즈", "체다치즈"])
+    }
+
     @Test func excessiveMenusAreBounded() throws {
         let rows = ["영수증"] + Array(repeating: "비빔밥 7,000원", count: 50) + ["주문금액"]
         #expect(parser.parse(rows: rows)?.count == 30)

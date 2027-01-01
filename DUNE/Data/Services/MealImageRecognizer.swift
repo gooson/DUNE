@@ -216,11 +216,13 @@ struct MealReceiptParser {
         // Vision sometimes merges two adjacent prices into one box. Within a
         // bounded item list, keep the adjacent option names even without prices.
         let price = /[+₩-]?\s*[0-9][0-9,]*\s*원[)]?$/
+        let privateFields = ["결제", "카드", "주소", "배송", "요청사항", "전화", "배달정보",
+                             "수령인", "받는분", "받는사람", "보내는분", "연락처", "고객명", "주문자"]
         var items: [MealPhotoCandidate] = []
         for index in (header + 1)..<limit {
             let line = lines[index]
             let key = keys[index]
-            if ["결제", "카드", "주소", "배송", "요청사항", "전화", "배달정보"].contains(where: key.contains) {
+            if privateFields.contains(where: key.contains) {
                 if items.isEmpty { continue }
                 break
             }
@@ -232,7 +234,7 @@ struct MealReceiptParser {
                 .trimmingCharacters(in: CharacterSet(charactersIn: " \t·•+|-"))
             guard !menu.isEmpty, menu.count <= 100, !menu.contains(price),
                   !menu.contains(where: { "*@:#".contains($0) }),
-                  !menu.contains(/[\d-]{6,}/),
+                  !key.contains(/[\d-]{6,}/),
                   !["주문", "할인", "쿠폰", "포인트", "수수료", "배달", "일회용", "수저", "포크", "포장비"]
                     .contains(where: key.hasPrefix),
                   let item = candidate(for: menu) else { continue }

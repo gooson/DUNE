@@ -5,7 +5,7 @@ final class MealNutritionUITests: UITestBaseCase {
     override var initialTabSelectionArgument: String? { "life" }
     override var additionalLaunchArguments: [String] {
         let koreanDark = name.contains("testKoreanDarkMealAndWellness")
-        let koreanReceipt = name.contains("testKoreanReceiptSelectionReadback")
+        let koreanReceipt = name.contains("testKoreanReceipt")
         let korean = koreanDark || koreanReceipt || name.contains("testKoreanSaltBread") || name.contains("testKoreanPhoto")
         var arguments = [
             "-AppleLanguages", korean ? "(ko)" : "(en)",
@@ -556,6 +556,36 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertFalse(element("meal-editor-item").exists)
     }
 
+    func testKoreanReceiptCatalogReadback() {
+        addMeal()
+        tap("meal-editor-photo")
+        tap("meal-capture-fixture")
+        XCTAssertTrue(element("meal-receipt-options-0").waitForExistence(timeout: 30))
+        tap("meal-receipt-item-2")
+        tap("meal-receipt-item-1")
+        tap("meal-receipt-options-0")
+        let option = reveal("meal-receipt-option-0-0")
+        XCTAssertTrue(option.label.replacingOccurrences(of: " ", with: "").contains("치즈버거"))
+        option.tap()
+        XCTAssertTrue(option.isSelected)
+        captureMeal("meal-receipt-suggestion")
+        tap("meal-capture-review")
+        let row = reveal("meal-editor-item")
+        XCTAssertTrue(row.label.contains("분량 미확인"))
+        row.tap()
+        XCTAssertEqual(reveal("meal-item-review-evidence").label, "더 치즈버거 200g 세트")
+        let name = (reveal("meal-item-name").value as? String) ?? ""
+        XCTAssertTrue(name.replacingOccurrences(of: " ", with: "").contains("치즈버거"))
+        tap("meal-item-confirm")
+        saveMeal()
+        assertMeal(name)
+        tap("life-meal-record")
+        let saved = reveal("meal-editor-item")
+        XCTAssertTrue(saved.label.contains(name))
+        XCTAssertTrue(saved.label.contains("분량 미확인"))
+        captureMeal("meal-receipt-catalog")
+    }
+
     func testKoreanReceiptSelectionReadback() {
         addMeal()
         tap("meal-editor-photo")
@@ -573,12 +603,6 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertTrue(burger.label.contains("분량 미확인"))
         captureMeal("meal-receipt-items")
 
-        tap("meal-receipt-options-0")
-        let option = reveal("meal-receipt-option-0-0")
-        XCTAssertTrue(option.label.replacingOccurrences(of: " ", with: "").contains("치즈버거"))
-        option.tap()
-        XCTAssertTrue(option.isSelected)
-        tap("meal-receipt-options-0")
         for index in foods.indices {
             let item = reveal("meal-receipt-item-\(index)")
             item.tap()
