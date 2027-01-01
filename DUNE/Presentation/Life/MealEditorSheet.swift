@@ -39,13 +39,17 @@ struct MealEditorSheet: View {
         var id: UUID { item.id }
     }
 
-    init(record: MealRecord, store: MealStore) {
+    private let onSave: (Date) -> Void
+
+    init(record: MealRecord, store: MealStore, isDraft: Bool = false, onSave: @escaping (Date) -> Void = { _ in }) {
+        self.onSave = onSave
         original = record
+        isExisting = !isDraft && !record.items.isEmpty
         _record = State(initialValue: record)
         self.store = store
     }
 
-    private var isExisting: Bool { !original.items.isEmpty }
+    private let isExisting: Bool
     private var isImported: Bool { record.importedHealthID != nil }
     private var hasExport: Bool { (try? store.exportJob(for: record.id)) != nil }
     private var canExport: Bool { record.canExportToHealth }
@@ -302,6 +306,7 @@ struct MealEditorSheet: View {
         defer { isSaving = false }
         do {
             try store.save(record, exportRequested: exportRequested)
+            onSave(record.consumedAt)
             if exportRequested {
                 do {
                     try await MealHealthService.shared.requestWriteAccess()

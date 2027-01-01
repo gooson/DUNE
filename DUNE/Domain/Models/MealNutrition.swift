@@ -176,6 +176,12 @@ struct MealRecord: Codable, Equatable, Identifiable, Sendable {
 
     var nutrients: MealNutrients { .sum(items.map(\.consumedNutrients)) }
 
+    func repeatDraft(at date: Date) -> MealRecord? {
+        guard importedHealthID == nil, !items.isEmpty, items.allSatisfy(\.isReusable) else { return nil }
+        return MealRecord(consumedAt: date, kind: kind, items: items.map { $0.newItem() },
+                          hasExplicitPortions: hasExplicitPortions)
+    }
+
     /// Only unmarked records can offer the legacy conversion. A user may have
     /// deliberately entered the same number of grams several times.
     func legacyBreadGroup(for item: MealItem) -> (combined: MealItem, ids: Set<UUID>)? {
@@ -222,6 +228,33 @@ struct MealNutritionSummary: Equatable, Sendable {
 
     static func records(_ records: [MealRecord], in interval: DateInterval) -> [MealRecord] {
         records.filter { $0.consumedAt >= interval.start && $0.consumedAt < interval.end }
+    }
+}
+
+struct MealHistory: Sendable {
+    struct Day: Identifiable, Sendable {
+        let id: Date
+        let records: [MealRecord]
+        let summary: MealNutritionSummary
+    }
+
+    let days: [Day]
+
+    init(records: [MealRecord], endingOn date: Date, count: Int, calendar: Calendar = .current) {
+        let grouped = Dictionary(grouping: records) { calendar.startOfDay(for: $0.consumedAt) }
+        let end = calendar.startOfDay(for: date)
+        days = (0..<count).reversed().compactMap { offset in
+            guard let date = calendar.date(byAdding: .day, value: -offset, to: end) else { return nil }
+            let day = calendar.startOfDay(for: date)
+            let meals = grouped[day, default: []]
+            return Day(id: day, records: meals, summary: MealNutritionSummary(records: meals, calendar: calendar))
+        }
+    }
+
+    func average(_ key: KeyPath<MealNutrients, Double?>) -> (value: Double?, count: Int) {
+        let values = days.compactMap { $0.summary.nutrients[keyPath: key] }
+        guard !values.isEmpty else { return (nil, 0) }
+        return (values.reduce(0, +) / Double(values.count), values.count)
     }
 }
 

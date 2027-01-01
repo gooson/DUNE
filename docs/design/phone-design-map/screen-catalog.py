@@ -148,7 +148,7 @@ GROUPS = {
         "FormBarbellCalibrationSheet|바벨 측정 보정|운동 세트 분석·바벨 경로|sheet|영상 영역/기준 길이/보정",
     ],
     "라이프 · 습관": [
-        "LifeView|라이프|탭|root|날짜별 고정 습관/카페인·수분/오늘의 습관과 식사 기록/완료 차트/히트맵",
+        "LifeView|라이프|탭|root|날짜별 고정 습관/카페인·수분/식사 7·30일 추이와 지난 기록/완료 차트/히트맵",
         "HabitFormSheet|습관 추가·수정|라이프·관리|sheet|이름/반복/알림",
         "HabitTemplateSheet|습관 템플릿|라이프|sheet|템플릿/미리보기/추가",
         "HabitManagementView|습관 관리|라이프|push|활성/보관/순서",
@@ -178,6 +178,7 @@ GROUPS = {
         "BadgeUniverseSeriesView|배지 시리즈|도감|push|획득일/배지별 진행도",
         "BadgeUniverseDetailView|도감 배지 상세|도감 또는 활동 링 배지|push|최초 획득/기록 출처/공유/활동 링 획득일 기록",
         "BadgeUniverseFilterSheet|도감 필터|도감|sheet|활동·운동 습관/획득 상태/연도",
+        "LifeMealSection|식사 날짜 선택|L01 식사 달력|sheet|날짜 선택/완료/선택일의 영양소와 식사 목록",
     ],
     "설정 · 기타": [
         "SettingsView|설정|오늘 도구막대|push|운동 기본값/테마/권한",
