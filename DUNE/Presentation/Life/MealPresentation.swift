@@ -51,7 +51,7 @@ extension MealItem {
     }
 
     static func fromPhoto(_ candidate: MealPhotoCandidate) -> Self {
-        MealItem(name: candidate.name, quantity: candidate.estimatedGrams, unit: .grams, basisAmount: 100,
+        MealItem(name: candidate.name, quantity: candidate.estimatedAmount, unit: candidate.unit, basisAmount: 100,
                  basisNutrients: MealNutrients(), source: String(localized: "Photo candidate"), isEstimated: true)
     }
 }

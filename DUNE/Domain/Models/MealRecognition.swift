@@ -6,16 +6,21 @@ struct MealPhotoCandidate: Sendable, Equatable, Identifiable {
     var catalogQuery: String?
     let position: String
     let pieceCount: Int?
-    let estimatedGrams: Double?
+    let estimatedAmount: Double?
+    let unit: MealQuantityUnit
+    let isReceiptItem: Bool
     let id: UUID
 
-    init(name: String, evidence: String, estimatedGrams: Double?, position: String = "",
+    init(name: String, evidence: String, estimatedAmount: Double?, unit: MealQuantityUnit = .grams,
+         isReceiptItem: Bool = false, position: String = "",
          pieceCount: Int? = nil, id: UUID = UUID()) {
         self.position = position
         self.pieceCount = pieceCount.flatMap { (1...100).contains($0) ? $0 : nil }
         self.name = name
         self.evidence = evidence
-        self.estimatedGrams = estimatedGrams.flatMap { $0.isFinite && $0 > 0 && $0 <= 10_000 ? $0 : nil }
+        self.unit = unit
+        self.isReceiptItem = isReceiptItem
+        self.estimatedAmount = estimatedAmount.flatMap { $0.isFinite && $0 > 0 && $0 <= 10_000 ? $0 : nil }
         self.id = id
     }
 }
@@ -72,7 +77,7 @@ extension MealPhotoCandidate {
         let key = FoodCatalogEntry.searchKey(title)
         guard !key.isEmpty, !["타입", "종류", "음식", "미확인", "알수없음", "type", "food", "unknown",
                              "none", "null", "na", "不明", "タイプ"].contains(key) else { return nil }
-        return Self(name: title, evidence: clean(evidence, limit: 300), estimatedGrams: estimatedGrams,
+        return Self(name: title, evidence: clean(evidence, limit: 300), estimatedAmount: estimatedGrams,
                     position: clean(position, limit: 48), pieceCount: pieceCount)
     }
 }

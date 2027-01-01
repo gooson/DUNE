@@ -12,6 +12,20 @@ struct MealPhotoSuggestions {
     init(_ candidate: MealPhotoCandidate) {
         self.candidate = candidate
         let names = [candidate.name, candidate.catalogQuery].compactMap { $0 }.map(FoodCatalogEntry.searchKey)
+        if candidate.isReceiptItem {
+            // A menu line is literal, not a description of possible fillings.
+            // For example, "치즈프라이" should not search for every cheese product.
+            var terms = names
+            let words = candidate.name.split(whereSeparator: \.isWhitespace)
+            if words.count >= 3 {
+                terms.append(FoodCatalogEntry.searchKey(words.dropFirst().joined()))
+            }
+            categories = terms
+            queries = terms
+            clues = []
+            broadPastry = false
+            return
+        }
         let evidence = FoodCatalogEntry.searchKey(candidate.evidence)
         var categories = names
         var clues: [String] = []
@@ -52,6 +66,11 @@ struct MealPhotoSuggestions {
         for (index, item) in (history + catalog).enumerated() where item.isReusable && item.isValid {
             let name = FoodCatalogEntry.searchKey(item.name)
             let matches = categories.contains { term in
+                if candidate.isReceiptItem {
+                    // Korean catalog names often start with a category, e.g.
+                    // "버거 치즈 버거". Do not match "치즈버거 피자".
+                    return name == term || (term.count > 1 && name.hasSuffix(term))
+                }
                 if term == "pie" || term == "pies" { return name.hasSuffix(term) }
                 if term == "파이" {
                     return name.hasSuffix(term) || (name.hasPrefix("파이만주") && name.dropFirst(4).contains(term))
@@ -62,7 +81,8 @@ struct MealPhotoSuggestions {
             let clue = clues.contains { name.contains($0) }
             // A generic pastry alone does not imply any particular filling or brand.
             if broadPastry && !clue && index >= history.count && !categories.contains(name) { continue }
-            let score = (clue ? 8 : 0) + (index < history.count ? 4 : 0) + (categories.contains(name) ? 2 : 0)
+            let exactMenu = candidate.isReceiptItem && name == categories.first
+            let score = (clue || exactMenu ? 8 : 0) + (index < history.count ? 4 : 0) + (categories.contains(name) ? 2 : 0)
             scored.append((item, score))
         }
         return scored.sorted { $0.score > $1.score }.prefix(3).map { suggestion(for: $0.item) }
@@ -71,7 +91,7 @@ struct MealPhotoSuggestions {
     private func suggestion(for food: MealItem) -> MealItem {
         var item = food.newItem()
         item.isEstimated = true
-        item.quantity = item.unit == .grams ? candidate.estimatedGrams : nil
+        item.quantity = item.unit == candidate.unit ? candidate.estimatedAmount : nil
         item.gramsPerPiece = nil
         if item.quantity == nil, let weight = food.gramsPerPiece, let count = candidate.pieceCount,
            let estimated = item.withPieces(Double(count), grams: weight) {

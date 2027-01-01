@@ -116,6 +116,9 @@ struct MealRecognitionTests {
     @Test("Recognition rejects malformed image data")
     func invalidImages() async {
         let recognizer = MealImageRecognizer()
+        await #expect(throws: MealRecognitionError.invalidImage) {
+            try await recognizer.recognizeFoods(imageData: Data())
+        }
         await #expect(throws: MealRecognitionError.self) {
             try await recognizer.recognizeLabel(imageData: Data())
         }
@@ -139,11 +142,11 @@ struct MealPhotoSuggestionTests {
         #expect(candidate.position == "center")
         #expect(candidate.evidence == "grains")
         #expect(candidate.pieceCount == nil)
-        #expect(candidate.estimatedGrams == nil)
+        #expect(candidate.estimatedAmount == nil)
     }
 
     @Test func rankedCandidatesDoNotTransferPreviousPortions() throws {
-        let photo = MealPhotoCandidate(name: "타르트", evidence: "노란 속", estimatedGrams: nil, pieceCount: 2)
+        let photo = MealPhotoCandidate(name: "타르트", evidence: "노란 속", estimatedAmount: nil, pieceCount: 2)
         let prior = try #require(MealItem.manual(name: "에그 타르트").withPieces(4, grams: 55))
         var generic = MealItem.manual(name: "타르트")
         generic.quantity = 360
@@ -159,14 +162,14 @@ struct MealPhotoSuggestionTests {
         #expect(options[0].pieceCount == 2)
         #expect(options[1].quantity == nil)
         #expect(options.allSatisfy { $0.isEstimated })
-        let measured = MealPhotoCandidate(name: "타르트", evidence: "", estimatedGrams: 127, pieceCount: 2)
+        let measured = MealPhotoCandidate(name: "타르트", evidence: "", estimatedAmount: 127, pieceCount: 2)
         let result = try #require(MealPhotoSuggestions(measured).ranked(history: [prior], catalog: []).first)
         #expect(result.quantity == 127)
         #expect(result.gramsPerPiece == nil)
     }
 
     @Test func distinctPiecesAndHiddenFillings() {
-        let photo = MealPhotoCandidate(name: "pastry", evidence: "flaky crust", estimatedGrams: nil, pieceCount: 1)
+        let photo = MealPhotoCandidate(name: "pastry", evidence: "flaky crust", estimatedAmount: nil, pieceCount: 1)
         let plain = MealItem.manual(name: "페이스트리")
         let options = MealPhotoSuggestions(photo).ranked(history: [], catalog: [
             .manual(name: "파인애플"), .manual(name: "파이/만주 사과파이"), plain
@@ -178,8 +181,8 @@ struct MealPhotoSuggestionTests {
     @Test func genericPieNeedsEvidenceForSpecificFillings() {
         let catalog = ["사과파이", "미트파이", "파인애플", "pierogi", "파이"].map { MealItem.manual(name: $0) }
         for name in ["파이", "pie"] {
-            let plain = MealPhotoCandidate(name: name, evidence: "갈색 껍질", estimatedGrams: nil)
-            let apple = MealPhotoCandidate(name: name, evidence: "사과 조각", estimatedGrams: nil)
+            let plain = MealPhotoCandidate(name: name, evidence: "갈색 껍질", estimatedAmount: nil)
+            let apple = MealPhotoCandidate(name: name, evidence: "사과 조각", estimatedAmount: nil)
             #expect(MealPhotoSuggestions(plain).ranked(history: [], catalog: catalog).map(\.name) == ["파이"])
             #expect(MealPhotoSuggestions(apple).ranked(history: [], catalog: catalog).map(\.name) == ["사과파이", "파이"])
         }
@@ -196,7 +199,86 @@ struct MealPhotoSuggestionTests {
         }
         let history = try store.photoHistory()
         #expect(history.map(\.name) == [first.name, second.name])
-        let photo = MealPhotoCandidate(name: "페이스트리", evidence: "", estimatedGrams: nil)
+        let photo = MealPhotoCandidate(name: "페이스트리", evidence: "", estimatedAmount: nil)
         #expect(MealPhotoSuggestions(photo).ranked(history: history, catalog: []).first?.name == first.name)
+    }
+}
+
+@Suite("Meal receipt recognition")
+struct MealReceiptParserTests {
+    let parser = MealReceiptParser()
+
+    @Test func koreanDeliveryOrderWithMergedPrices() throws {
+        let items = try #require(parser.parse(rows: [
+            "과거 주문 내역 준비중", "영수증", "테스트 버거 매장", "주문번호: ABC123", "2026-01-02 12:30",
+            "더 치즈버거 200g 세트 20,600원", "1/2 치즈프라이 900원", "닥터페퍼 제로 355ml 0원",
+            "마일드 체다 치즈", "6,890원)", "치즈브릭", "주문금액 28,800원", "배달비 0원", "할인금액 0원",
+            "카드 결제 28,800원", "배달주소 테스트", "결제완료", "주문내역 삭제"
+        ]))
+        #expect(items.map(\.name) == ["치즈버거", "치즈프라이", "닥터페퍼 제로", "마일드 체다 치즈", "치즈브릭"])
+        guard items.count == 5 else { return }
+        #expect(items.allSatisfy { $0.isReceiptItem && $0.pieceCount == nil && $0.position.isEmpty })
+        #expect(items[0].evidence == "더 치즈버거 200g 세트")
+        #expect(items[1].evidence == "1/2 치즈프라이")
+        #expect(items.compactMap(\.estimatedAmount) == [355])
+        let drink = MealItem.fromPhoto(items[2])
+        #expect(drink.name == "닥터페퍼 제로")
+        #expect(drink.unit == .milliliters && drink.quantity == 355)
+        #expect(drink.isEstimated && !drink.basisNutrients.hasKnownValue)
+        #expect(!items.contains { $0.evidence.contains("원") })
+    }
+
+    @Test func literalMenusAvoidUnrelatedProductsAndStalePortions() throws {
+        let items = try #require(parser.parse(rows: [
+            "주문 상세", "치즈프라이 1,000원", "주스 250 mL 2,000 원", "총 결제금액 3,000원"
+        ]))
+        let fries = try #require(items.first)
+        let options = MealPhotoSuggestions(fries).ranked(history: [], catalog: [
+            .manual(name: "트리플치즈프라이 피자"), .manual(name: "치즈"), .manual(name: "감자튀김 치즈 프라이")
+        ])
+        #expect(options.map(\.name) == ["감자튀김 치즈 프라이"])
+        let juice = try #require(items.last)
+        var previous = MealItem.manual(name: "주스")
+        previous.quantity = 999
+        var volume = MealItem.manual(name: "과일 주스")
+        volume.unit = .milliliters
+        let suggestions = MealPhotoSuggestions(juice).ranked(history: [previous], catalog: [volume])
+        #expect(suggestions.map(\.quantity) == [nil, 250])
+    }
+
+    @Test func documentBoundariesAndUnsafeAmounts() throws {
+        #expect(parser.parse(rows: ["샐러드 120 g", "단백질 12 g", "영수증"]) == nil)
+        #expect(parser.parse(rows: ["메뉴판", "샐러드 5,000원", "사과 1,500원"]) == nil)
+        #expect(parser.parse(rows: ["영수증", "주문번호 A123", "배달비 2,000원", "카드결제 2,000원"]) == [])
+        let items = try #require(parser.parse(rows: [
+            "영 수 증", "주문번호 A123", "주먹밥 120g 3,000원", "주먹밥 120g 3,000원",
+            "수저 0원", "쿠폰할인 -1,000원", "우유 0ml 0원", "물 12000mL 2,000원",
+            "샌드위치 2개 300g 12,000원", "커피 250ml + 우유 100ml 1,500원",
+            "배달주소 테스트", "과일 8,000원", "합계 0원"
+        ]))
+        #expect(items.count == 6)
+        #expect(Set(items.map(\.id)).count == 6)
+        #expect(items.compactMap(\.estimatedAmount) == [120, 120])
+        #expect(items.first?.unit == .grams)
+    }
+
+    @Test func splitCostsDoNotAdmitContactDetails() throws {
+        let items = try #require(parser.parse(rows: [
+            "영수증", "받는 분 테스트", "5,000원", "비빔밥", "연락처 000 1111 2222", "2,000원", "합계"
+        ]))
+        #expect(items.map(\.name) == ["비빔밥"])
+    }
+
+    @Test func overlappingMenuQueriesShowEachFoodOnce() throws {
+        let items = try #require(parser.parse(rows: ["영수증", "마일드 체다 치즈 1,000원", "합계"]))
+        let search = MealPhotoSuggestions(try #require(items.first))
+        let exact = MealItem.manual(name: "마일드 체다 치즈")
+        let options = search.ranked(history: [], catalog: [exact, exact.newItem(), .manual(name: "체다치즈")])
+        #expect(options.map(\.name) == ["마일드 체다 치즈", "체다치즈"])
+    }
+
+    @Test func excessiveMenusAreBounded() throws {
+        let rows = ["영수증"] + Array(repeating: "비빔밥 7,000원", count: 50) + ["주문금액"]
+        #expect(parser.parse(rows: rows)?.count == 30)
     }
 }

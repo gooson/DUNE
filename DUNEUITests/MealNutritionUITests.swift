@@ -5,13 +5,17 @@ final class MealNutritionUITests: UITestBaseCase {
     override var initialTabSelectionArgument: String? { "life" }
     override var additionalLaunchArguments: [String] {
         let koreanDark = name.contains("testKoreanDarkMealAndWellness")
-        let korean = koreanDark || name.contains("testKoreanSaltBread") || name.contains("testKoreanPhoto")
+        let koreanReceipt = name.contains("testKoreanReceipt")
+        let korean = koreanDark || koreanReceipt || name.contains("testKoreanSaltBread") || name.contains("testKoreanPhoto")
         var arguments = [
             "-AppleLanguages", korean ? "(ko)" : "(en)",
             "-AppleLocale", korean ? "ko_KR" : "en_US",
             "-morningBriefingDisabled", "YES",
             "--ui-test-meal-capture", "--ui-test-meal-glucose", "--ui-test-meal-health"
         ]
+        if koreanReceipt {
+            arguments.append("--ui-test-meal-receipt")
+        }
         if name.contains("testKoreanPhoto") {
             arguments.append("--ui-test-meal-suggestions")
         }
@@ -550,6 +554,90 @@ final class MealNutritionUITests: UITestBaseCase {
         tap("meal-capture-cancel")
         XCTAssertTrue(element("meal-editor-photo").waitForExistence(timeout: 5))
         XCTAssertFalse(element("meal-editor-item").exists)
+    }
+
+    func testKoreanReceiptCatalogReadback() {
+        addMeal()
+        tap("meal-editor-photo")
+        tap("meal-capture-fixture")
+        XCTAssertTrue(element("meal-receipt-options-0").waitForExistence(timeout: 30))
+        tap("meal-receipt-item-2")
+        tap("meal-receipt-item-1")
+        tap("meal-receipt-options-0")
+        let option = reveal("meal-receipt-option-0-0")
+        XCTAssertTrue(option.label.replacingOccurrences(of: " ", with: "").contains("치즈버거"))
+        option.tap()
+        XCTAssertTrue(option.isSelected)
+        captureMeal("meal-receipt-suggestion")
+        tap("meal-capture-review")
+        let row = reveal("meal-editor-item")
+        XCTAssertTrue(row.label.contains("분량 미확인"))
+        row.tap()
+        XCTAssertEqual(reveal("meal-item-review-evidence").label, "더 치즈버거 200g 세트")
+        let name = (reveal("meal-item-name").value as? String) ?? ""
+        XCTAssertTrue(name.replacingOccurrences(of: " ", with: "").contains("치즈버거"))
+        tap("meal-item-confirm")
+        saveMeal()
+        assertMeal(name)
+        tap("life-meal-record")
+        let saved = reveal("meal-editor-item")
+        XCTAssertTrue(saved.label.contains(name))
+        XCTAssertTrue(saved.label.contains("분량 미확인"))
+        captureMeal("meal-receipt-catalog")
+    }
+
+    func testKoreanReceiptSelectionReadback() {
+        addMeal()
+        tap("meal-editor-photo")
+        tap("meal-capture-fixture")
+        let review = element("meal-capture-review")
+        XCTAssertTrue(review.waitForExistence(timeout: 30))
+        let foods = ["치즈버거", "닥터페퍼 제로", "체다 치즈"]
+        for (index, food) in foods.enumerated() {
+            let item = reveal("meal-receipt-item-\(index)")
+            XCTAssertTrue(item.isSelected)
+            XCTAssertTrue(item.label.contains(food))
+        }
+        let burger = reveal("meal-receipt-item-0")
+        XCTAssertTrue(burger.label.contains("더 치즈버거 200g 세트"))
+        XCTAssertTrue(burger.label.contains("분량 미확인"))
+        captureMeal("meal-receipt-items")
+
+        for index in foods.indices {
+            let item = reveal("meal-receipt-item-\(index)")
+            item.tap()
+            XCTAssertFalse(item.isSelected)
+        }
+        XCTAssertFalse(review.isEnabled)
+        let beverage = reveal("meal-receipt-item-1")
+        beverage.tap()
+        XCTAssertTrue(beverage.isSelected)
+        XCTAssertTrue(review.isEnabled)
+        captureMeal("meal-receipt-beverage")
+        tap("meal-capture-review")
+        XCTAssertTrue(review.waitForNonExistence(timeout: 5))
+
+        let rows = app.buttons.matching(identifier: "meal-editor-item")
+        func assertOnlyBeverage() {
+            let row = reveal("meal-editor-item")
+            XCTAssertEqual(rows.count, 1)
+            XCTAssertTrue(row.label.contains(foods[1]))
+            XCTAssertTrue(row.label.contains("355 mL"))
+        }
+        assertOnlyBeverage()
+        captureMeal("meal-receipt-editor")
+        XCTAssertFalse(element("meal-editor-save").isEnabled)
+        tap("meal-editor-item")
+        XCTAssertTrue(element("meal-item-confirm").waitForExistence(timeout: 5))
+        XCTAssertEqual(reveal("meal-item-review-evidence").label, "닥터페퍼 제로 355ml")
+        captureMeal("meal-receipt-confirm")
+        tap("meal-item-confirm")
+        XCTAssertTrue(element("meal-item-confirm").waitForNonExistence(timeout: 5))
+        saveMeal()
+        assertMeal(foods[1])
+        tap("life-meal-record")
+        assertOnlyBeverage()
+        captureMeal("meal-receipt-readback")
     }
 
     func testKoreanPhotoSuggestionsAndPieces() throws {

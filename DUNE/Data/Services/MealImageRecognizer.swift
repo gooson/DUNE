@@ -42,12 +42,21 @@ struct MealImageRecognizer: MealRecognizing {
 
     @concurrent
     func recognizeFoods(imageData: Data) async throws -> [MealPhotoCandidate] {
+        let image = try decode(imageData)
+        // Read an order before asking a visual model to describe a plate.
+        // OCR is also available on devices without a generative vision model.
+        let lines = try? recognizedRows(in: image)
+        try Task.checkCancellation()
+        if let lines, let items = MealReceiptParser().parse(rows: lines) {
+            guard !items.isEmpty else { throw MealRecognitionError.noResult }
+            return items
+        }
+
         let model = SystemLanguageModel.default
         guard model.isAvailable, model.capabilities.contains(.vision),
               model.capabilities.contains(.guidedGeneration) else {
             throw MealRecognitionError.unavailable
         }
-        let image = try decode(imageData)
         let session = LanguageModelSession(model: model)
         let response = try await session.respond(
             generating: GeneratedMealFoods.self, options: GenerationOptions(samplingMode: .greedy)
@@ -96,7 +105,7 @@ struct MealImageRecognizer: MealRecognizing {
         return zip(foods, translated).map { original, text in
             guard var result = MealPhotoCandidate.recognized(
                 name: text.name, evidence: text.evidence, position: text.position,
-                pieceCount: original.pieceCount, estimatedGrams: original.estimatedGrams
+                pieceCount: original.pieceCount, estimatedGrams: original.estimatedAmount
             ) else { return original }
             if language != "ko" && !japanese {
                 var english = original
@@ -110,7 +119,12 @@ struct MealImageRecognizer: MealRecognizing {
 
     @concurrent
     func recognizeLabel(imageData: Data) async throws -> MealLabelDraft {
-        let image = try decode(imageData)
+        let text = try recognizedRows(in: decode(imageData)).joined(separator: "\n")
+        guard !text.isEmpty else { throw MealRecognitionError.noResult }
+        return MealNutritionLabelParser().parse(text: text)
+    }
+
+    private func recognizedRows(in image: CGImage) throws -> [String] {
         let request = VNRecognizeTextRequest()
         request.recognitionLevel = .accurate
         let supported = try request.supportedRecognitionLanguages()
@@ -123,9 +137,7 @@ struct MealImageRecognizer: MealRecognizing {
             guard let candidate = observation.topCandidates(1).first else { return nil }
             return TextBox(text: candidate.string, bounds: observation.boundingBox)
         }
-        let text = rows(from: boxes).joined(separator: "\n")
-        guard !text.isEmpty else { throw MealRecognitionError.noResult }
-        return MealNutritionLabelParser().parse(text: text)
+        return rows(from: boxes)
     }
 
     @concurrent
@@ -177,6 +189,82 @@ struct MealImageRecognizer: MealRecognizing {
         return lines.map { line in
             line.sorted { $0.bounds.minX < $1.bounds.minX }.map(\.text).joined(separator: " ")
         }
+    }
+}
+
+/// Only menu names and their portion hints leave this parser. A nil result
+/// allows ordinary meal photos to continue to visual recognition. An empty
+/// result means we recognized an order but cannot safely identify its items.
+struct MealReceiptParser {
+    func parse(rows: [String]) -> [MealPhotoCandidate]? {
+        let lines = rows.prefix(800).map {
+            String($0.prefix(240)).precomposedStringWithCompatibilityMapping
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        let keys = lines.map { $0.filter { !$0.isWhitespace } }
+        guard let header = keys.firstIndex(where: {
+            $0.hasSuffix("영수증") || $0.hasPrefix("주문번호") || $0 == "주문내역" || $0 == "주문상세"
+        }) else { return nil }
+        let body = keys.dropFirst(header + 1)
+        let totals = ["주문금액", "총주문금액", "상품금액", "총상품금액", "배달비", "배달팁",
+                      "할인금액", "합계", "소계", "결제금액", "총결제", "결제정보", "배달주소"]
+        let end = body.firstIndex { key in totals.contains { key.hasPrefix($0) } }
+        guard end != nil || body.contains(where: { $0.hasPrefix("주문번호") }) else { return nil }
+        let limit = end ?? lines.count
+
+        // Start at the first priced menu row, after the shop, order ID and time.
+        // Vision sometimes merges two adjacent prices into one box. Within a
+        // bounded item list, keep the adjacent option names even without prices.
+        let price = /[+₩-]?\s*[0-9][0-9,]*\s*원[)]?$/
+        let privateFields = ["결제", "카드", "주소", "배송", "요청사항", "전화", "배달정보",
+                             "수령인", "받는분", "받는사람", "보내는분", "연락처", "고객명", "주문자"]
+        var items: [MealPhotoCandidate] = []
+        for index in (header + 1)..<limit {
+            let line = lines[index]
+            let key = keys[index]
+            if privateFields.contains(where: key.contains) {
+                if items.isEmpty { continue }
+                break
+            }
+            let cost = line.firstMatch(of: price)
+            let splitPrice = (index + 1 < limit && lines[index + 1].wholeMatch(of: price) != nil)
+                || (index > header + 1 && lines[index - 1].wholeMatch(of: price) != nil)
+            guard cost != nil || (splitPrice && end != nil) else { continue }
+            let menu = String(line[..<(cost?.range.lowerBound ?? line.endIndex)])
+                .trimmingCharacters(in: CharacterSet(charactersIn: " \t·•+|-"))
+            guard !menu.isEmpty, menu.count <= 100, !menu.contains(price),
+                  !menu.contains(where: { "*@:#".contains($0) }),
+                  !key.contains(/[\d-]{6,}/),
+                  !["주문", "할인", "쿠폰", "포인트", "수수료", "배달", "일회용", "수저", "포크", "포장비"]
+                    .contains(where: key.hasPrefix),
+                  let item = candidate(for: menu) else { continue }
+            items.append(item)
+            if items.count == 30 { break }
+        }
+        return items
+    }
+
+    private func candidate(for menu: String) -> MealPhotoCandidate? {
+        let measure = /(?i)([0-9]+(?:\.[0-9]+)?)\s*(ml|g)(?![a-z])/
+        let fraction = #/^[0-9]+\s*[/⁄]\s*[0-9]+\s*/#
+        let amount = menu.firstMatch(of: measure)
+        let isSingle = !menu.contains(fraction) && !menu.contains(/세트|콤보|[+×*]|[xX]\s*\d|\d+\s*(개|인분|잔)/)
+        // A weight within a set may be the patty size. Only a single trailing
+        // measure on an individual item is suitable for the editable estimate.
+        var quantity: Double?
+        if isSingle, let amount, amount.range.upperBound == menu.endIndex,
+           !menu[..<amount.range.lowerBound].contains(/[-.,]\s*$/) {
+            quantity = Double(amount.1)
+        }
+        let title = menu.replacing(fraction, with: "")
+            .replacing(measure, with: " ").trimmingCharacters(in: .whitespaces)
+            .replacing(/\s+세트$/, with: "")
+            .replacing(/^더\s+/, with: "")
+            .split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        guard title.contains(where: \.isLetter) else { return nil }
+        let unit: MealQuantityUnit = amount?.2.lowercased() == "ml" ? .milliliters : .grams
+        return MealPhotoCandidate(name: title, evidence: title == menu ? "" : menu,
+                                  estimatedAmount: quantity, unit: unit, isReceiptItem: true)
     }
 }
 #endif

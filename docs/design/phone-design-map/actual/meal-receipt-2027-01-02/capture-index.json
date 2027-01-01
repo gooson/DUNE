@@ -1,0 +1,568 @@
+{
+  "source": "974f581daaf259ac29e9024fc3c5bcbc4f41b6ef",
+  "count": 28,
+  "runs": [
+    {
+      "xcresult": "Test-DUNEUITests-2027.01.02_03-32-11-+0900.xcresult",
+      "device_sha256": "956d509a7e7f4fec1b5d8f5305ccfb3d9e4eea002663412d0fe24db04b987f96",
+      "captures": [
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptCatalogReadback()",
+          "screen": "L30",
+          "title": "치즈버거 추천 선택",
+          "png": "phone/L30-meal-receipt-suggestion.png",
+          "png_sha256": "770ab4d4d535663893c66f78e88a24ee33485e4bfd62a18d0b1efab995f28da9",
+          "ax": "phone/L30-meal-receipt-suggestion.txt",
+          "ax_sha256": "61b244561f07d69c11bec906b7dc256b710c42f9598d61a7479e28ee1bc7dd1d",
+          "pixels": [
+            1206,
+            2622
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptCatalogReadback()",
+          "screen": "L27",
+          "title": "저장한 식품 다시 열기",
+          "png": "phone/L27-meal-receipt-catalog.png",
+          "png_sha256": "a6e18ae27e726f5288bf1717acb2a0529dcb37a6c9e6d808bad09fd78d472123",
+          "ax": "phone/L27-meal-receipt-catalog.txt",
+          "ax_sha256": "fa79b35e2f3a70869b4ae61a0d92e5101f1636f00bafc203a1d87e73d0ce8322",
+          "pixels": [
+            1206,
+            2622
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptSelectionReadback()",
+          "screen": "L30",
+          "title": "영수증에서 찾은 메뉴",
+          "png": "phone/L30-meal-receipt-items.png",
+          "png_sha256": "90a6640dc592cbfac326981df582de363cb138165e00cb1406f268f46601076f",
+          "ax": "phone/L30-meal-receipt-items.txt",
+          "ax_sha256": "7a4167c6efd5b8db391a25fb1ba35338e5bd821074ec3b4f6c392d4179aed43c",
+          "pixels": [
+            1206,
+            2622
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptSelectionReadback()",
+          "screen": "L30",
+          "title": "음료만 선택",
+          "png": "phone/L30-meal-receipt-beverage.png",
+          "png_sha256": "e5de76f88fb346691632cf496fb8588aba7e65660d3fb058df95dda39339f465",
+          "ax": "phone/L30-meal-receipt-beverage.txt",
+          "ax_sha256": "9ce43c6227944a28d9a88de2e7d2c68c57e827dc8b8dabe0b238e1cd6dd94176",
+          "pixels": [
+            1206,
+            2622
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptSelectionReadback()",
+          "screen": "L27",
+          "title": "확인 전 식사",
+          "png": "phone/L27-meal-receipt-editor.png",
+          "png_sha256": "6082ad38e7bcdf9bfd7ed1e055a72adce0e453a38d7e9415286615e96991cf46",
+          "ax": "phone/L27-meal-receipt-editor.txt",
+          "ax_sha256": "68cc0d9e07f6b6a185fb81c3950441585c7e65644b569959f1302c0bee923673",
+          "pixels": [
+            1206,
+            2622
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptSelectionReadback()",
+          "screen": "L29",
+          "title": "음료와 용량 확인",
+          "png": "phone/L29-meal-receipt-confirm.png",
+          "png_sha256": "5a1f9fc07abd274a43b7f7e2ede2ed4b7044a1e24802e53a8f131b40aabfc124",
+          "ax": "phone/L29-meal-receipt-confirm.txt",
+          "ax_sha256": "373011e0037a5a01d7de1366c30a6a5974f9b91b7e51c194e2b4af8f0305530c",
+          "pixels": [
+            1206,
+            2622
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptSelectionReadback()",
+          "screen": "L27",
+          "title": "저장한 음료 다시 열기",
+          "png": "phone/L27-meal-receipt-readback.png",
+          "png_sha256": "2548cc3024283f92f10fdc8e597ba570faa11f39c2af9c452c6b3b4c93a4d646",
+          "ax": "phone/L27-meal-receipt-readback.txt",
+          "ax_sha256": "849658f279afc881312e1e0985ab57d9a5f0501ac8db71fd90ac2a706e031d9a",
+          "pixels": [
+            1206,
+            2622
+          ]
+        }
+      ],
+      "execution": {
+        "counts": {
+          "executed": 4,
+          "passed": 4,
+          "skipped": 0,
+          "failed": 0
+        },
+        "tests": [
+          "DUNEUITests/MealNutritionUITests/testKoreanReceiptSelectionReadback",
+          "DUNEUITests/MealNutritionUITests/testKoreanReceiptCatalogReadback",
+          "DUNEUITests/MealNutritionUITests/testCaptureEntryAndCancel",
+          "DUNEUITests/MealNutritionUITests/testSyntheticNutritionLabelReview"
+        ]
+      },
+      "device": "iPhone 18 Pro",
+      "runtime": "27.3",
+      "locale": "ko_KR",
+      "source": "974f581daaf259ac29e9024fc3c5bcbc4f41b6ef"
+    },
+    {
+      "xcresult": "Test-DUNEUITests-2027.01.02_03-40-28-+0900.xcresult",
+      "device_sha256": "ca151584924f9c9676562fd848c2a5f0392bd5747c1f7576b71c3638dcc65d8d",
+      "captures": [
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptCatalogReadback()",
+          "screen": "L30",
+          "title": "치즈버거 추천 선택",
+          "png": "ipad/L30-meal-receipt-suggestion.png",
+          "png_sha256": "c89bd89d5a89c8b815568f283274f771075bc46aa37628a0a07a2f19e8a9199b",
+          "ax": "ipad/L30-meal-receipt-suggestion.txt",
+          "ax_sha256": "f5494ca8e62231321a063b917d2b9b9191b8f9e9a02a86a22384503332530800",
+          "pixels": [
+            2064,
+            2752
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptCatalogReadback()",
+          "screen": "L27",
+          "title": "저장한 식품 다시 열기",
+          "png": "ipad/L27-meal-receipt-catalog.png",
+          "png_sha256": "141935f5f77b348f9cad1f63da94dcf477476721f3e0007b91a375da5356aaeb",
+          "ax": "ipad/L27-meal-receipt-catalog.txt",
+          "ax_sha256": "d9c08e9143aa01fb67b36844472db990f9058885a351127b6c2deab6f713d9f0",
+          "pixels": [
+            2064,
+            2752
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptSelectionReadback()",
+          "screen": "L30",
+          "title": "영수증에서 찾은 메뉴",
+          "png": "ipad/L30-meal-receipt-items.png",
+          "png_sha256": "519aa6cde5a68a6d34939814f6674879a60a4246eef17f49fb613db765c59c18",
+          "ax": "ipad/L30-meal-receipt-items.txt",
+          "ax_sha256": "6264f49efd75411c8ca3af0e2e090d089c3fb26732e776173dc479381fbc2dc7",
+          "pixels": [
+            2064,
+            2752
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptSelectionReadback()",
+          "screen": "L30",
+          "title": "음료만 선택",
+          "png": "ipad/L30-meal-receipt-beverage.png",
+          "png_sha256": "931108a579f3bf51374a06df0f34c4530f8d1283fdc4a5507bad385e692ccf9b",
+          "ax": "ipad/L30-meal-receipt-beverage.txt",
+          "ax_sha256": "671ee9ccf80543cc80d00fdc941f4b91ea989ee1036ea0a0c68c1701b2d21b64",
+          "pixels": [
+            2064,
+            2752
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptSelectionReadback()",
+          "screen": "L27",
+          "title": "확인 전 식사",
+          "png": "ipad/L27-meal-receipt-editor.png",
+          "png_sha256": "a15d9eebc824c6cf64f95b0cfa02e535d20e1cf9389c269d1dd455108bb7c31c",
+          "ax": "ipad/L27-meal-receipt-editor.txt",
+          "ax_sha256": "937f00558676b9202a42370c8a417266dcec3de6854dfc36d17bed17e181decd",
+          "pixels": [
+            2064,
+            2752
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptSelectionReadback()",
+          "screen": "L29",
+          "title": "음료와 용량 확인",
+          "png": "ipad/L29-meal-receipt-confirm.png",
+          "png_sha256": "424aa94b6c68e2fdc11bc4e939df023cfb9d9cc76a14e0290aa112ace3721d8a",
+          "ax": "ipad/L29-meal-receipt-confirm.txt",
+          "ax_sha256": "2def0c9589d204c824d59d20ae59f97ce4b1ed04f108812fd0b25e986597f6a5",
+          "pixels": [
+            2064,
+            2752
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptSelectionReadback()",
+          "screen": "L27",
+          "title": "저장한 음료 다시 열기",
+          "png": "ipad/L27-meal-receipt-readback.png",
+          "png_sha256": "5696785a0f166106d2407cfe0e5f10c22870e2f254bdf8e84e2f11ac1290f44c",
+          "ax": "ipad/L27-meal-receipt-readback.txt",
+          "ax_sha256": "94c0a4f7ace39c3d271a2fd3fd69f877d9570979d1dfb2ce1966094979a0e87c",
+          "pixels": [
+            2064,
+            2752
+          ]
+        }
+      ],
+      "execution": {
+        "counts": {
+          "executed": 2,
+          "passed": 2,
+          "skipped": 0,
+          "failed": 0
+        },
+        "tests": [
+          "DUNEUITests/MealNutritionUITests/testKoreanReceiptSelectionReadback",
+          "DUNEUITests/MealNutritionUITests/testKoreanReceiptCatalogReadback"
+        ]
+      },
+      "device": "iPad Pro 13형 (M5)",
+      "runtime": "27.3",
+      "locale": "ko_KR",
+      "source": "974f581daaf259ac29e9024fc3c5bcbc4f41b6ef"
+    },
+    {
+      "xcresult": "Test-DUNEUITests-2027.01.02_03-44-06-+0900.xcresult",
+      "device_sha256": "260a111d1e6820c4b2cbe082f7e6c3a1ed6634dd8a06e4170390fabc5d633336",
+      "captures": [
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptCatalogReadback()",
+          "screen": "L30",
+          "title": "치즈버거 추천 선택",
+          "png": "folded/L30-meal-receipt-suggestion.png",
+          "png_sha256": "c8762a4de8026adc54aaaba83b4f53c7b8da8f0d478417c26dc9eeffff1da8ed",
+          "ax": "folded/L30-meal-receipt-suggestion.txt",
+          "ax_sha256": "7bbdcc36426161265b5b3345de05b214137049a96a8ce6aaa8924369dfe80fcc",
+          "pixels": [
+            1398,
+            2034
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptCatalogReadback()",
+          "screen": "L27",
+          "title": "저장한 식품 다시 열기",
+          "png": "folded/L27-meal-receipt-catalog.png",
+          "png_sha256": "3ab25828ba6997bfe26707ebac1dc0de7c36e04e180d0d4c27df7068531cf81c",
+          "ax": "folded/L27-meal-receipt-catalog.txt",
+          "ax_sha256": "cca5d2ef9d3ba2794de9ebf7382b9d1235840d7896b939a00f40d48b1015c7c5",
+          "pixels": [
+            1398,
+            2034
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptSelectionReadback()",
+          "screen": "L30",
+          "title": "영수증에서 찾은 메뉴",
+          "png": "folded/L30-meal-receipt-items.png",
+          "png_sha256": "d2203105fe8b0e999c3fadb18d5eea8e2b120011ec9c07b63399935f84e07d0c",
+          "ax": "folded/L30-meal-receipt-items.txt",
+          "ax_sha256": "622229823ae2f2f4d359895acae1528058f2937de92b1fcde10c890eb57c53d2",
+          "pixels": [
+            1398,
+            2034
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptSelectionReadback()",
+          "screen": "L30",
+          "title": "음료만 선택",
+          "png": "folded/L30-meal-receipt-beverage.png",
+          "png_sha256": "66dfbbbadcb6d4ff0f7fba60a9afba9afd0a304c50dd8392c6b6f8c102aab4e5",
+          "ax": "folded/L30-meal-receipt-beverage.txt",
+          "ax_sha256": "80293db4f017f9cce40b7d630a8edb70f234dcc8e6978d22a9f6324c9f058d14",
+          "pixels": [
+            1398,
+            2034
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptSelectionReadback()",
+          "screen": "L27",
+          "title": "확인 전 식사",
+          "png": "folded/L27-meal-receipt-editor.png",
+          "png_sha256": "585d41e80e5fa299c2d08d5d0934a4538b47c90951544dcc2ef76969091cc789",
+          "ax": "folded/L27-meal-receipt-editor.txt",
+          "ax_sha256": "ea6d1963c6e6464f7ec3ec68608ad4a502b1f7c6a1d506833dde437113919541",
+          "pixels": [
+            1398,
+            2034
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptSelectionReadback()",
+          "screen": "L29",
+          "title": "음료와 용량 확인",
+          "png": "folded/L29-meal-receipt-confirm.png",
+          "png_sha256": "4f027ecc443998444aea4fe5719f7406f35395dc48bfadd6e807e98bd80c6fec",
+          "ax": "folded/L29-meal-receipt-confirm.txt",
+          "ax_sha256": "1080666d230f60fc636e776228c5b3a3de4dadae64748e422e494d9b1e4f51c5",
+          "pixels": [
+            1398,
+            2034
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptSelectionReadback()",
+          "screen": "L27",
+          "title": "저장한 음료 다시 열기",
+          "png": "folded/L27-meal-receipt-readback.png",
+          "png_sha256": "4f1a824f7c29532cf9a9c834df6e03101d87ecdc1016c1d807b7671610fce0c7",
+          "ax": "folded/L27-meal-receipt-readback.txt",
+          "ax_sha256": "a023f3a8e2707861ad9c02500291649282f14ff6d4f8e6c11f24cd0e3a150d56",
+          "pixels": [
+            1398,
+            2034
+          ]
+        }
+      ],
+      "execution": {
+        "counts": {
+          "executed": 2,
+          "passed": 2,
+          "skipped": 0,
+          "failed": 0
+        },
+        "tests": [
+          "DUNEUITests/MealNutritionUITests/testKoreanReceiptSelectionReadback",
+          "DUNEUITests/MealNutritionUITests/testKoreanReceiptCatalogReadback"
+        ]
+      },
+      "viewportPoints": [
+        466,
+        678
+      ],
+      "nativeDisplayPixels": [
+        1398,
+        2034
+      ],
+      "displays": {
+        "before": [
+          {
+            "displayId": 1,
+            "name": "LCD",
+            "active": true,
+            "nativeSize": [
+              1398,
+              2034
+            ],
+            "currentOrientation": "rot0"
+          },
+          {
+            "displayId": 3,
+            "name": "LCD-1",
+            "active": false,
+            "nativeSize": [
+              2007,
+              2853
+            ],
+            "currentOrientation": "rot90"
+          }
+        ],
+        "after": [
+          {
+            "displayId": 1,
+            "name": "LCD",
+            "active": true,
+            "nativeSize": [
+              1398,
+              2034
+            ],
+            "currentOrientation": "rot0"
+          },
+          {
+            "displayId": 3,
+            "name": "LCD-1",
+            "active": false,
+            "nativeSize": [
+              2007,
+              2853
+            ],
+            "currentOrientation": "rot90"
+          }
+        ]
+      },
+      "device": "Duo 접힘",
+      "runtime": "27.3",
+      "locale": "ko_KR",
+      "source": "974f581daaf259ac29e9024fc3c5bcbc4f41b6ef"
+    },
+    {
+      "xcresult": "Test-DUNEUITests-2027.01.02_03-47-32-+0900.xcresult",
+      "device_sha256": "260a111d1e6820c4b2cbe082f7e6c3a1ed6634dd8a06e4170390fabc5d633336",
+      "captures": [
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptCatalogReadback()",
+          "screen": "L30",
+          "title": "치즈버거 추천 선택",
+          "png": "open/L30-meal-receipt-suggestion.png",
+          "png_sha256": "8d0de1e5078b49356a93da101bde042de1b2b1221fecebad7297f4bfe2783047",
+          "ax": "open/L30-meal-receipt-suggestion.txt",
+          "ax_sha256": "30c4863d15207519a37928e30c6d2db33fa0de687d158d335a319205eb0b0398",
+          "pixels": [
+            2006,
+            2852
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptCatalogReadback()",
+          "screen": "L27",
+          "title": "저장한 식품 다시 열기",
+          "png": "open/L27-meal-receipt-catalog.png",
+          "png_sha256": "bd8d2b89be65be861e56521b08df07d79faf0fb818eda78173fed89e99d146b9",
+          "ax": "open/L27-meal-receipt-catalog.txt",
+          "ax_sha256": "1a2df1eadebe6fdcf4af6c31ea0b9089409a5c18330fa2d3114f01068bb8478c",
+          "pixels": [
+            2006,
+            2852
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptSelectionReadback()",
+          "screen": "L30",
+          "title": "영수증에서 찾은 메뉴",
+          "png": "open/L30-meal-receipt-items.png",
+          "png_sha256": "ab64c5e6c46af1b6db4f0065585d117ad9e9018c21e98f7e811340b497ee73f1",
+          "ax": "open/L30-meal-receipt-items.txt",
+          "ax_sha256": "df5266092902e6973b55d885a823ac9be5b32112b8e5824fae21876f9492ac63",
+          "pixels": [
+            2006,
+            2852
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptSelectionReadback()",
+          "screen": "L30",
+          "title": "음료만 선택",
+          "png": "open/L30-meal-receipt-beverage.png",
+          "png_sha256": "bb9e597d1ef26a6b9c920a9aa9c03fa175596a264306e32511101a11d400fc55",
+          "ax": "open/L30-meal-receipt-beverage.txt",
+          "ax_sha256": "9d2d8fcce23ab422cf339a76c3dbc52c2cf10da51f209f4a8a6ac5ca37e3fbb1",
+          "pixels": [
+            2006,
+            2852
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptSelectionReadback()",
+          "screen": "L27",
+          "title": "확인 전 식사",
+          "png": "open/L27-meal-receipt-editor.png",
+          "png_sha256": "a9ec621f41fa25d1c481507820f52709e73d72a7865ca4efcf2d8d8dcead8778",
+          "ax": "open/L27-meal-receipt-editor.txt",
+          "ax_sha256": "663554ab057bc0fcfd2dbdc139e77082ee4af16fa8eb11697f36efa78ecf6769",
+          "pixels": [
+            2006,
+            2852
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptSelectionReadback()",
+          "screen": "L29",
+          "title": "음료와 용량 확인",
+          "png": "open/L29-meal-receipt-confirm.png",
+          "png_sha256": "e81c61a1601ef366cae6a923cc5e5e989841c2ba7139213cb9f8839e3a9abad7",
+          "ax": "open/L29-meal-receipt-confirm.txt",
+          "ax_sha256": "6d6fd70517b97e867b36554414ccc32663efc347f77860420b5cff39882d79ff",
+          "pixels": [
+            2006,
+            2852
+          ]
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptSelectionReadback()",
+          "screen": "L27",
+          "title": "저장한 음료 다시 열기",
+          "png": "open/L27-meal-receipt-readback.png",
+          "png_sha256": "e9dcc651170d260c70908eb3d3bf8631d9268569b9dc5fc581c936e8cc82e66a",
+          "ax": "open/L27-meal-receipt-readback.txt",
+          "ax_sha256": "63b76f868b320008c24709552c726c68d53fc2f87ca62c3de9d0d1a3de8cbb70",
+          "pixels": [
+            2006,
+            2852
+          ]
+        }
+      ],
+      "execution": {
+        "counts": {
+          "executed": 2,
+          "passed": 2,
+          "skipped": 0,
+          "failed": 0
+        },
+        "tests": [
+          "DUNEUITests/MealNutritionUITests/testKoreanReceiptSelectionReadback",
+          "DUNEUITests/MealNutritionUITests/testKoreanReceiptCatalogReadback"
+        ]
+      },
+      "viewportPoints": [
+        951,
+        669
+      ],
+      "nativeDisplayPixels": [
+        2853,
+        2007
+      ],
+      "displays": {
+        "before": [
+          {
+            "displayId": 1,
+            "name": "LCD",
+            "active": false,
+            "nativeSize": [
+              1398,
+              2034
+            ],
+            "currentOrientation": "rot0"
+          },
+          {
+            "displayId": 3,
+            "name": "LCD-1",
+            "active": true,
+            "nativeSize": [
+              2007,
+              2853
+            ],
+            "currentOrientation": "rot90"
+          }
+        ],
+        "after": [
+          {
+            "displayId": 1,
+            "name": "LCD",
+            "active": false,
+            "nativeSize": [
+              1398,
+              2034
+            ],
+            "currentOrientation": "rot0"
+          },
+          {
+            "displayId": 3,
+            "name": "LCD-1",
+            "active": true,
+            "nativeSize": [
+              2007,
+              2853
+            ],
+            "currentOrientation": "rot90"
+          }
+        ]
+      },
+      "device": "Duo 펼침",
+      "runtime": "27.3",
+      "locale": "ko_KR",
+      "source": "974f581daaf259ac29e9024fc3c5bcbc4f41b6ef"
+    }
+  ]
+}
