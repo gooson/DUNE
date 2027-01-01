@@ -230,7 +230,9 @@ struct MealEditorSheet: View {
         .sheet(item: $captureMode, onDismiss: {
             if let pendingResult { self.pendingResult = nil; consumeCapture(pendingResult) }
         }) { mode in
-            MealCaptureSheet(mode: mode, store: store, onResult: { pendingResult = $0 })
+            MealCaptureSheet(mode: mode, store: store, remainingItems: max(0, 100 - record.items.count)) {
+                pendingResult = $0
+            }
         }
     }
 

@@ -8003,6 +8003,23 @@
         }
       }
     },
+    "A meal can have up to 100 foods. Deselect some items to continue." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1回の食事には100品まで追加できます。いくつかの選択を外してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한 끼에 음식은 100개까지 담을 수 있어요. 선택한 항목을 줄여 주세요."
+          }
+        }
+      }
+    },
     "A moderate workout fits your condition well." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -36916,6 +36933,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "추정 분량: %@ g"
+          }
+        }
+      }
+    },
+    "Estimated amount: %@ mL" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推定量：%@ mL"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추정 분량: %@ mL"
           }
         }
       }
@@ -88653,6 +88687,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "오늘 탭 상단에 표시할 지표를 최대 3개 선택하세요."
+          }
+        }
+      }
+    },
+    "Select what you ate. Skip options already included in a dish." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "食べたものを選んでください。料理に含まれるオプションは外せます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "먹은 메뉴를 선택해 주세요. 이미 메뉴에 포함된 옵션은 빼세요."
           }
         }
       }
