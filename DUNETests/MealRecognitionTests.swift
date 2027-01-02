@@ -130,6 +130,47 @@ struct MealRecognitionTests {
 
 @Suite("Photo recognition and review")
 struct MealPhotoSuggestionTests {
+    @Test func longMenuFindsRestaurantDishInBundledCatalog() async throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = FoodCatalogStore(directory: directory, selectionURL: directory.appending(path: "selection.json"))
+        let candidates = [true, false].map {
+            MealPhotoCandidate(name: "누룽지 토종닭백숙 (넉넉한누룽지죽)", evidence: "",
+                               estimatedAmount: nil, isReceiptItem: $0)
+        }
+        let results = try await MealPhotoSuggestions.load(candidates, history: [], catalog: store)
+        for candidate in candidates {
+            let suggestions = try #require(results[candidate.id])
+            #expect(suggestions.map(\.name) == ["닭백숙", "누룽지", "닭죽"])
+            #expect(suggestions.first?.sourceID?.contains("D405-214000000-0001") == true)
+            #expect(suggestions.first?.quantity == nil)
+        }
+    }
+
+    @Test func menuFallbacksRequireExactNamesAndKeepFullMenuFirst() {
+        let name = "수제 진한소고기죽 (곱빼기)"
+        let candidate = MealPhotoCandidate(name: name, evidence: "", estimatedAmount: nil, isReceiptItem: true)
+        let search = MealPhotoSuggestions(candidate)
+        let catalog = ["소고기죽", "소고기죽 피자", "버섯 소고기죽", "소고기", name].map { MealItem.manual(name: $0) }
+        #expect(search.queries.count <= 6)
+        #expect(search.ranked(history: [], catalog: catalog).map(\.name) == [name, "소고기죽"])
+    }
+
+    @Test func linkedHistoryUsesReferenceNameAndSkipsNameOnlyRecords() {
+        let candidate = MealPhotoCandidate(name: "비빔밥", evidence: "", estimatedAmount: nil, isReceiptItem: true)
+        var linked = MealItem.manual(name: "오늘의 점심")
+        linked.recognizedFood = true
+        linked.nutritionReferenceName = "비빔밥"
+        linked.quantity = 300
+        var nameOnly = MealItem.manual(name: "비빔밥")
+        nameOnly.recognizedFood = true
+        let search = MealPhotoSuggestions(candidate)
+        #expect(search.ranked(history: [nameOnly], catalog: []).isEmpty)
+        let options = search.ranked(history: [nameOnly, linked], catalog: [.manual(name: "비빔밥")])
+        #expect(options.map(\.name) == ["비빔밥"])
+        #expect(options.first?.quantity == nil)
+    }
+
     @Test func invalidNamesAndUnsafePortions() throws {
         for invalid in [" ", "타입", "TYPE", "Unknown", "—"] {
             #expect(MealPhotoCandidate.recognized(name: invalid, evidence: "", position: "",
@@ -222,7 +263,7 @@ struct MealReceiptParserTests {
         #expect(items[1].evidence == "1/2 치즈프라이")
         #expect(items.compactMap(\.estimatedAmount) == [355])
         let drink = MealItem.fromPhoto(items[2])
-        #expect(drink.name == "닥터페퍼 제로")
+        #expect(drink.name == "닥터페퍼 제로 355ml")
         #expect(drink.unit == .milliliters && drink.quantity == 355)
         #expect(drink.isEstimated && !drink.basisNutrients.hasKnownValue)
         #expect(!items.contains { $0.evidence.contains("원") })
