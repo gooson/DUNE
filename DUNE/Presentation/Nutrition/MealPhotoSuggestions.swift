@@ -6,22 +6,25 @@ struct MealPhotoSuggestions {
     let candidate: MealPhotoCandidate
     let queries: [String]
     private let categories: [String]
+    private let menuTerms: [String]
     private let clues: [String]
     private let broadPastry: Bool
 
     init(_ candidate: MealPhotoCandidate) {
         self.candidate = candidate
         let names = [candidate.name, candidate.catalogQuery].compactMap { $0 }.map(FoodCatalogEntry.searchKey)
+        menuTerms = Self.menuTerms(for: candidate.name)
         if candidate.isReceiptItem {
             // A menu line is literal, not a description of possible fillings.
             // For example, "치즈프라이" should not search for every cheese product.
             var terms = names
             let words = candidate.name.split(whereSeparator: \.isWhitespace)
-            if words.count >= 3 {
+            if words.count >= 3 && menuTerms.isEmpty {
                 terms.append(FoodCatalogEntry.searchKey(words.dropFirst().joined()))
             }
             categories = terms
-            queries = terms
+            var seen = Set<String>()
+            queries = Array((terms + menuTerms).filter { !$0.isEmpty && seen.insert($0).inserted }.prefix(6))
             clues = []
             broadPastry = false
             return
@@ -57,14 +60,48 @@ struct MealPhotoSuggestions {
         self.categories = categories.filter { !$0.isEmpty && seen.insert($0).inserted }
         self.clues = clues
         seen.removeAll()
-        queries = Array((self.categories + queryClues).filter { seen.insert($0).inserted }.prefix(6))
+        queries = Array((self.categories + menuTerms + queryClues).filter { seen.insert($0).inserted }.prefix(6))
+    }
+
+    // Keep the full menu and its literal matches ahead of any inferred components.
+    // Only accept exact catalog names for shorter terms to avoid matching unrelated products.
+    private static func menuTerms(for name: String) -> [String] {
+        let sections = name.split(maxSplits: 1, whereSeparator: { $0 == "(" || $0 == "（" })
+        guard let title = sections.first else { return [] }
+        let words = title.split(whereSeparator: \.isWhitespace).map { FoodCatalogEntry.searchKey(String($0)) }
+        guard let main = words.last, sections.count > 1 || (words.count > 1 && main.count >= 5) else {
+            return []
+        }
+        var terms = [FoodCatalogEntry.searchKey(String(title))]
+        let korean = main.unicodeScalars.allSatisfy { (0xAC00...0xD7A3).contains($0.value) }
+        if korean && main.count >= 5 {
+            terms.append(String(main.suffix(4)))
+            terms.append(String(main.suffix(3)))
+        } else {
+            terms.append(main)
+        }
+        if sections.count > 1, let modifier = words.dropLast().last, modifier.count >= 3 {
+            terms.append(modifier)
+        }
+        // A porridge option can share the main dish's ingredient, e.g. 닭백숙 + 죽.
+        if korean, main.hasSuffix("백숙"), main.count >= 3, sections.count > 1,
+           FoodCatalogEntry.searchKey(String(sections[1])).hasSuffix("죽") {
+            terms.append(String(main.suffix(3).prefix(1)) + "죽")
+        }
+        var seen = Set<String>()
+        return terms.filter { $0.count >= 2 && seen.insert($0).inserted }
     }
 
     func ranked(history: [MealItem], catalog: [MealItem]) -> [MealItem] {
         var seen = Set<String>()
         var scored: [(item: MealItem, score: Int)] = []
-        for (index, item) in (history + catalog).enumerated() where item.isReusable && item.isValid {
-            let name = FoodCatalogEntry.searchKey(item.name)
+        for (index, item) in (history + catalog).enumerated() where item.isReusable && item.isValid && item.basisNutrients.hasKnownValue {
+            guard !item.isRecognizedFood || item.nutritionReferenceName != nil else { continue }
+            var reference = item
+            reference.name = item.nutritionReferenceName ?? item.name
+            reference.nutritionReferenceName = nil
+            reference.recognizedFood = nil
+            let name = FoodCatalogEntry.searchKey(reference.name)
             let matches = categories.contains { term in
                 if candidate.isReceiptItem {
                     // Korean catalog names often start with a category, e.g.
@@ -77,13 +114,15 @@ struct MealPhotoSuggestions {
                 }
                 return name == term || (term.count > 1 && name.contains(term))
             }
-            guard matches, seen.insert(name).inserted else { continue }
+            let fallback = menuTerms.firstIndex(of: name)
+            guard matches || fallback != nil, seen.insert(name).inserted else { continue }
             let clue = clues.contains { name.contains($0) }
             // A generic pastry alone does not imply any particular filling or brand.
             if broadPastry && !clue && index >= history.count && !categories.contains(name) { continue }
             let exactMenu = candidate.isReceiptItem && name == categories.first
             let score = (clue || exactMenu ? 8 : 0) + (index < history.count ? 4 : 0) + (categories.contains(name) ? 2 : 0)
-            scored.append((item, score))
+            let priority = matches ? score : -1 - (fallback ?? 0)
+            scored.append((reference, priority))
         }
         return scored.sorted { $0.score > $1.score }.prefix(3).map { suggestion(for: $0.item) }
     }
@@ -108,7 +147,7 @@ struct MealPhotoSuggestions {
         for candidate in candidates {
             let search = MealPhotoSuggestions(candidate)
             var matches: [MealItem] = []
-            for query in search.queries {
+            for query in search.queries where !query.isEmpty {
                 try Task.checkCancellation()
                 if cache[query] == nil {
                     let entries = (try? await catalog.search(query, limit: 24)) ?? []

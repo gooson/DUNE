@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>음식 이름과 영양 정보 연결 · DUNE 시안</title>
+<style>body{margin:0;padding:16px 0;background:#878c8c18;color-scheme:light dark}</style>
+<body>
+<div class="viz-dotted-background" lang="ko" id="dune-receipt">
+  <section class="meal" aria-label="음식 이름과 영양 정보">
+    <div class="art" aria-hidden="true"></div>
+    <div class="screen"></div>
+  </section>
+</div>
+<style>
+#dune-receipt{padding:10px 0;container-type:inline-size}
+#dune-receipt .meal{
+  color-scheme:light dark;
+  --paper:light-dark(#f2f6f4,#050e0c);--surface:light-dark(#fff,#262829);
+  --ink:light-dark(#14221e,#f4f7f5);--sub:light-dark(#596661,#b1bab7);
+  --mint:light-dark(#006c5d,#9bdfd1);--soft:light-dark(#e1f1ec,#1a3430);
+  --line:light-dark(#e2e9e5,#404646);--fill:light-dark(#006a5c,#9bdfd1);--on:light-dark(white,#09271f);
+  --curve:21px;position:relative;isolation:isolate;overflow:hidden;max-width:414px;margin:auto;
+  background:var(--paper);color:var(--ink);border-radius:30px;
+  font:15px/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;
+  box-shadow:0 2px 12px #001a1410,inset 0 0 0 1px #81988d33
+}
+#dune-receipt *{box-sizing:border-box}
+#dune-receipt .art{position:absolute;right:0;top:0;width:149px;height:101px;z-index:-1;
+  background:center right/contain no-repeat url('../../../DUNE/Resources/ArtistEditions/nacre-life.jpg');
+  mask-image:linear-gradient(90deg,transparent,#000 37%),linear-gradient(0deg,transparent,#000 28%);mask-composite:intersect}
+@media(prefers-color-scheme:dark){#dune-receipt .art{background-image:url('../../../DUNE/Resources/ArtistEditions/nacre-life-dark.jpg')}}
+#dune-receipt .screen{padding:22px 17px 17px}
+#dune-receipt :is(button,input,textarea){font:inherit;color:inherit;letter-spacing:inherit;min-width:0;border:0;background:none;padding:0;margin:0}
+#dune-receipt button{display:flex;align-items:center;justify-content:center;gap:8px;text-align:left;min-height:44px;color:var(--mint);font-weight:550;touch-action:manipulation;border-radius:12px}
+#dune-receipt button:active{opacity:.62}
+#dune-receipt button:disabled{opacity:.4}
+#dune-receipt svg{flex:none;width:19px;height:19px;display:block}
+#dune-receipt :is(h1,h2,p){font-family:inherit;margin:0;color:inherit;letter-spacing:inherit}
+#dune-receipt .kicker{height:48px;margin:0 0 8px 4px;display:flex;align-items:center;color:var(--mint);font-weight:600;gap:7px;font-size:14px}
+#dune-receipt h1{font-size:24px;line-height:1.3;letter-spacing:-.042em;font-weight:720;min-width:0}
+#dune-receipt .identity{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 0 4px;padding-top:6px}
+#dune-receipt .identity button{background:var(--soft);border-radius:50%;flex:none;width:44px}
+#dune-receipt .qualifier{display:block;font-size:.78em;font-weight:520;margin-top:4px;letter-spacing:-.025em}
+#dune-receipt .bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#dune-receipt h2{font-size:17px;font-weight:660;line-height:1.4}
+#dune-receipt .section{margin:23px 4px 10px}
+#dune-receipt .section button{margin:-9px 0;min-width:44px;font-size:14px}
+#dune-receipt :is(.sub,small){display:block;font-size:13px;color:var(--sub);font-weight:400;line-height:1.5}
+#dune-receipt .hint{margin:6px 4px 13px}
+#dune-receipt .list{border-radius:var(--curve);background:var(--surface);padding:0 16px;overflow:hidden}
+#dune-receipt .list>*+*{border-top:1px solid var(--line)}
+#dune-receipt .choice{width:100%;color:var(--ink);padding:15px 0;gap:11px;justify-content:flex-start;border-radius:0}
+#dune-receipt .item{flex:1;min-width:0}
+#dune-receipt strong{font-size:17px;font-weight:630}
+#dune-receipt .item small{margin-top:3px}
+#dune-receipt .measure{text-align:right;white-space:nowrap;font-size:15px;font-weight:600}
+#dune-receipt .measure small{font-size:12px}
+#dune-receipt .radio{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--sub);flex:none}
+#dune-receipt .picked{background:var(--mint);color:var(--paper);display:grid;place-items:center;box-shadow:none}
+#dune-receipt .picked svg{width:16px;height:16px}
+#dune-receipt .search{min-height:53px;width:100%;border-radius:0;justify-content:flex-start;gap:12px}
+#dune-receipt .cta{width:100%;background:var(--fill);color:var(--on);border-radius:16px;min-height:50px;font-size:17px;font-weight:640;margin-top:20px}
+#dune-receipt .quiet{width:100%;margin-top:9px;font-size:15px}
+#dune-receipt .fields{padding:14px 16px;background:var(--surface);border-radius:var(--curve)}
+#dune-receipt .fields input,#dune-receipt textarea{width:100%;font-size:17px;line-height:1.4}
+#dune-receipt .fields input::placeholder{color:var(--sub)}
+#dune-receipt textarea{resize:vertical}
+#dune-receipt .quantity{flex:1;text-align:right;font-weight:650}
+#dune-receipt .portions{display:flex;gap:6px;margin-top:13px}
+#dune-receipt .portions button{flex:1;background:var(--paper);font-size:14px;gap:2px;flex-direction:column;padding:5px 0}
+#dune-receipt .portions button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--mint);background:var(--soft)}
+#dune-receipt .portions small{font-size:12px}
+#dune-receipt .summary{margin-top:13px;padding:13px 16px;border-radius:var(--curve);background:var(--surface)}
+#dune-receipt .summary b{font-size:25px;line-height:1.2;font-weight:690}
+#dune-receipt .macros{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+#dune-receipt .macros small{display:flex;gap:5px;align-items:center}
+#dune-receipt .macros small:before{content:"";width:7px;height:7px;background:var(--dot);border-radius:50%}
+#dune-receipt .info{padding:14px 0}
+#dune-receipt .info span{color:var(--sub);flex:none}
+#dune-receipt .info b{font-weight:550;text-align:right}
+#dune-receipt .warning{color:light-dark(#a23829,#ffa997);font-size:14px;margin-top:8px}
+#dune-receipt .warning:empty{display:none}
+#dune-receipt .results{margin-top:10px}
+#dune-receipt .empty{padding:20px 0}
+@container(max-width:355px){
+ #dune-receipt .screen{padding:14px 12px}#dune-receipt .list{padding:0 12px}
+ #dune-receipt .choice{gap:8px}#dune-receipt h1{font-size:21px}#dune-receipt .art{width:118px;height:80px}
+ #dune-receipt .kicker{font-size:13px}#dune-receipt .measure{font-size:14px}
+}
+</style>
+<script>
+(()=>{
+ const root=document.getElementById('dune-receipt'), screen=root.querySelector('.screen')
+ const original='누룽지 토종닭백숙 (넉넉한누룽지죽)'
+ // food-kr, 식품의약품안전처 2026-11-25. Values per 100 mL or 100 g.
+ const foods=[
+  ['닭백숙','외식','mL',610,56,4.49,4.23,2.11],
+  ['누룽지','외식','mL',600,87,19.17,1.5,.06],
+  ['닭죽','외식','mL',400,138,22.72,9.2,.67],
+  ['삼계탕','외식','mL',900,88,5.64,7.42,3.75],
+  ['닭곰탕','외식','mL',450,50,1.71,6.35,1.8],
+  ['오리백숙','외식','mL',810,124,5.57,7.36,7.72],
+  ['삼계탕','가정식','g',900,101,3.84,10.68,4.8],
+  ['닭죽','가정식','g',400,44,7.14,2.68,.57],
+  ['전복죽','가정식','g',400,79,9.62,1.82,3.73],
+  ['갈비탕','가정식','g',670,54,.4,8.51,2.06]
+ ].map(([name,type,unit,base,kcal,c,p,f],id)=>({id,name,type,unit,base,kcal,macros:[c,p,f]}))
+ const paths={
+  receipt:'M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2z M9 9h6M9 13h5',
+  edit:'M14 6l4 4M4 20l5-1L21 7a1.5 1.5 0 0 0 0-2l-2-2a1.5 1.5 0 0 0-2 0L5 15z',
+  search:'M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0',
+  check:'M4 12l5 5L20 6',
+  link:'M10 14l4-4M9 7l3-3a5.66 5.66 0 0 1 8 8l-3 3M15 17l-3 3a5.66 5.66 0 0 1-8-8l3-3',
+  meal:'M4 3v5q0 3 3 3t3-3V3M7 3v18M19 21V3q-5 3-5 11h5'
+ }
+ const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`
+ const btn=(action,title,cls='',attrs='')=>`<button type="button" class="cursor-interaction ${cls}" data-action="${action}" ${attrs}>${title}</button>`
+ const bar=(title,extra='')=>`<div class="section bar"><h2>${title}</h2>${extra}</div>`
+ const safe=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+ const key=t=>t.normalize('NFC').replace(/[^가-힣A-Za-z0-9]/g,'').toLowerCase()
+ const format=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:2})
+ const initial={name:original,food:null,amount:null,page:'choose'}
+ let state={...initial}
+ const selected=()=>foods[state.food]
+ const validAmount=n=>Number.isFinite(n)&&n>0&&n<=100000
+ function restore(s){
+  const x=s?.privateContent
+  if(!x||typeof x.name!=='string'||!x.name.trim()||x.name.length>100||!['choose','portion','review','saved'].includes(x.page))return
+  const food=Number.isInteger(x.food)&&foods[x.food]?x.food:null
+  state={name:x.name,food,amount:food!==null&&validAmount(x.amount)?x.amount:null,page:x.page==='portion'&&food===null?'choose':x.page}
+ }
+ function remember(){
+  window.openai?.setWidgetState?.({privateContent:{...state,page:['edit','search'].includes(state.page)?'choose':state.page},modelContent:{nutritionSource:selected()?.name??null}})?.catch(()=>{})
+ }
+ function go(page){state.page=page;render();remember()}
+ function suggestions(){
+  const title=key(state.name),main=key(state.name.split('(')[0])
+  const score=f=>main===f.name?100:main.includes(f.name)?50+f.name.length:title.includes(f.name)?20+f.name.length:
+    f.id===0&&main.includes('백숙')&&!main.includes('오리')?40:
+    f.id===2&&title.includes('닭')&&title.includes('죽')?10:0
+  const seen=new Set()
+  return foods.filter(f=>score(f)>0&&!seen.has(f.name)&&seen.add(f.name)).sort((a,b)=>score(b)-score(a)).slice(0,3)
+ }
+ function row(f,linked=false){
+  const active=state.food===f.id
+  const label=linked?'연결한 영양 정보':f.name
+  const value=`<span class="radio ${active?'picked':''}">${active?icon('check'):''}</span>
+   <span class="item"><strong>${f.name}</strong><small>식약처 · ${f.type}</small></span>
+   <span class="measure">${f.kcal} kcal<small>100 ${f.unit}당</small></span>`
+  return btn('pick-'+f.id,value,'choice',`aria-pressed="${active}" aria-label="${label} ${linked?f.name:''} ${f.type} 100 ${f.unit}당 ${f.kcal} kcal"`)
+ }
+ function results(query){
+  const term=key(query)
+  const hits=term?foods.filter(f=>key(f.name+f.type).includes(term)):foods.slice(0,5)
+  return hits.map(f=>row(f)).join('')||'<div class="empty">일치하는 식품이 없어요.<small>음식 이름의 일부로 다시 찾아보세요.</small></div>'
+ }
+ function choices(){
+  const list=suggestions()
+  if(selected()&&!list.includes(selected()))list.unshift(selected())
+  return bar('영양 정보 추천',selected()?btn('back','취소'):'')+
+   '<p class="sub hint">'+(list.length?'음식 이름은 그대로 두고 선택한 식품의 영양 정보만 연결해요.':'이 이름으로 추천할 식품을 찾지 못했어요.')+'</p>'+
+   '<div class="list">'+list.map(f=>row(f)).join('')+btn('search',icon('search')+'다른 식품 찾기','search')+'</div>'+
+   (selected()?btn('unlink','연결 해제','quiet'):btn('review','이름만 기록하기','quiet'))
+ }
+ function summary(){
+  const f=selected(),q=state.amount
+  if(!f)return ''
+  if(!q)return '<div class="summary sub">먹은 양을 입력하면 열량과 영양소를 계산해요.</div>'
+  return `<div class="summary"><div class="bar"><h2>예상 섭취량</h2><span><b>${format(Math.round(f.kcal*q/100))}</b> kcal</span></div>
+   <div class="macros">${['탄수화물','단백질','지방'].map((name,i)=>`<div><small style="--dot:${['#e79742','#27b2c5','#be64be'][i]}">${name}</small>${(f.macros[i]*q/100).toFixed(1)} g</div>`).join('')}</div></div>`
+ }
+ function quantity(){
+  const f=selected()
+  return bar('연결한 영양 정보',btn('choose','변경'))+'<div class="list">'+row(f,true)+'</div>'+
+   bar('먹은 양',`<span class="sub">표시 분량 ${f.base} ${f.unit}</span>`)+
+   `<div class="fields"><label class="bar"><input aria-label="먹은 양" class="quantity" type="number" min="0.01" step="any" inputmode="decimal" placeholder="직접 입력" value="${state.amount??''}"><span>${f.unit}</span></label>
+   <div class="portions">${[.25,.5,1].map((part,i)=>btn('amount-'+part,`${['1/4','절반','전체'][i]}<small>${format(f.base*part)} ${f.unit}</small>`,'',`aria-pressed="${state.amount===f.base*part}"`)).join('')}</div><div class="warning" role="alert"></div></div>
+   <div class="total" aria-live="polite">${summary()}</div>`+
+   btn('review',state.amount?'식사에 추가':'분량 없이 추가','cta')+btn('unlink','연결 해제','quiet')
+ }
+ function review(){
+  const f=selected(), saved=state.page==='saved'
+  const info=(key,val)=>`<div class="bar info"><span>${key}</span><b>${val}</b></div>`
+  return bar('저녁',saved?'':btn('back','수정'))+
+   '<div class="list">'+info('영양 기준',f?f.name:'연결 안 함')+
+   (f?info('출처','식약처 · '+f.type)+info('먹은 양',state.amount?format(state.amount)+' '+f.unit:'분량 미확인'):'')+'</div>'+
+   (state.amount?summary():f?'<p class="sub hint">분량을 입력하기 전까지 영양 합계에 포함되지 않아요.</p>':'')+
+   (saved?btn('back','기록 수정','cta')+btn('reset','처음부터 다시 보기','quiet'):btn('saved','식사 저장','cta'))
+ }
+ function render(){
+  const page=state.page, rest=['saved','review'].includes(page)
+  const heading=page==='saved'?'식사를 저장했어요':page==='review'?'식사 추가':state.name===original?'영수증에서 읽은 음식':'기록할 음식'
+  const title=safe(state.name).replace(/ (\([^()]+\))$/,'<span class="qualifier">$1</span>')
+  const identity=`<div class="identity"><h1>${title}</h1>${!rest&&page!=='search'?btn('edit',icon('edit'),'','aria-label="음식 이름 수정"'):''}</div>`
+  const edit=bar('음식 이름',btn('back','취소'))+`<div class="fields"><textarea aria-label="음식 이름" rows="2" maxlength="100">${safe(state.name)}</textarea></div>`+
+    (selected()?'<p class="hint sub">이름을 바꿔도 연결한 영양 정보는 유지돼요.</p>':'')+btn('rename','이름 적용','cta')+btn('original','인식한 이름으로 되돌리기','quiet')
+  const find=()=>bar('식품 찾기',btn('choose','취소'))+'<div class="fields bar">'+icon('search')+'<input type="search" aria-label="식품 검색" placeholder="닭백숙, 삼계탕, 닭죽 등"></div><div class="list results" aria-live="polite">'+results('')+'</div>'
+  screen.innerHTML=`<div class="kicker">${icon(page==='saved'?'check':rest?'meal':'receipt')}${heading}</div>`+
+   (page==='edit'?edit:identity+(rest?review():page==='search'?find():page==='portion'?quantity():choices()))
+ }
+ screen.addEventListener('click',e=>{
+  const b=e.target.closest('button')
+  if(!b||b.disabled)return
+  const [action,arg]=b.dataset.action.split('-')
+  if(action==='pick'){
+   const f=foods[Number(arg)]
+   if(state.page==='portion')return go('choose')
+   if(selected()?.unit!==f.unit)state.amount=null
+   state.food=f.id
+   return go('portion')
+  }
+  if(action==='amount'){state.amount=selected().base*Number(arg);return go('portion')}
+  if(action==='unlink'){state.food=null;state.amount=null;return go('choose')}
+  if(action==='reset'){state={...initial};return go('choose')}
+  if(action==='original'||action==='rename'){
+   const name=action==='original'?original:screen.querySelector('textarea').value.trim()
+   if(!name)return
+   state.name=name
+   return go('choose')
+  }
+  if(action==='back')return go(selected()?'portion':'choose')
+  go(action)
+ })
+ screen.addEventListener('input',e=>{
+  const input=e.target
+  if(input.type==='search'){screen.querySelector('.results').innerHTML=results(input.value);return}
+  if(input.tagName==='TEXTAREA'){screen.querySelector('[data-action=rename]').disabled=!input.value.trim();return}
+  if(input.type!=='number')return
+  const n=input.valueAsNumber, blank=!input.value&&!input.validity.badInput,ok=validAmount(n)
+  state.amount=ok?n:null
+  const invalid=!ok&&!blank
+  screen.querySelector('.warning').textContent=invalid?'0보다 크고 100,000 이하인 양을 입력해 주세요.':''
+  const add=screen.querySelector('[data-action=review]')
+  add.disabled=invalid
+  add.textContent=ok?'식사에 추가':'분량 없이 추가'
+  screen.querySelectorAll('.portions button').forEach(b=>b.setAttribute('aria-pressed',String(n===selected().base*Number(b.dataset.action.split('-')[1]))))
+  screen.querySelector('.total').innerHTML=summary()
+  if(!invalid)remember()
+ })
+ restore(window.openai?.widgetState)
+ render()
+ window.addEventListener('openai:set_globals',e=>{
+  const snapshot=e.detail?.globals?.widgetState
+  if(!snapshot||screen.contains(document.activeElement)&&document.activeElement.matches('input,textarea'))return
+  restore(snapshot);render()
+ })
+ if(globalThis.Tweak){
+  const box=root.querySelector('.meal'),style={curve:21,art:true}
+  const tweak=new Tweak({container:box,onChange:()=>{
+   box.style.setProperty('--curve',style.curve+'px')
+   root.querySelector('.art').hidden=!style.art
+  }})
+  tweak.addToggle(style,'art',{label:'자개 원화'})
+  tweak.addSlider(style,'curve',{label:'모서리 둥글기',min:8,max:28,unit:'px'})
+ }
+})()
+</script>
+</body>
+</html>

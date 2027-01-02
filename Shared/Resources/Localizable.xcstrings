@@ -19843,6 +19843,23 @@
         }
       }
     },
+    "Change" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "変更"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "변경"
+          }
+        }
+      }
+    },
     "Change comparison group" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -23461,6 +23478,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "필터 초기화"
+          }
+        }
+      }
+    },
+    "Clear food name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear food name"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "食品名を消去"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음식 이름 지우기"
           }
         }
       }
@@ -36555,6 +36595,23 @@
         }
       }
     },
+    "Enter the amount you ate to calculate nutrition." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "食べた量を入力すると、カロリーと栄養素を計算します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "먹은 양을 입력하면 열량과 영양소를 계산해요."
+          }
+        }
+      }
+    },
     "Enter the floor count shown on the machine." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -37041,6 +37098,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "추정 거리 %@ km"
+          }
+        }
+      }
+    },
+    "Estimated energy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推定カロリー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예상 열량"
           }
         }
       }
@@ -40241,6 +40315,23 @@
         }
       }
     },
+    "Find another food" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "他の食品を探す"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다른 식품 찾기"
+          }
+        }
+      }
+    },
     "Find available wellness records" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -42164,6 +42255,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "좌우 비교를 위해서는 정면 촬영이 필요합니다."
+          }
+        }
+      }
+    },
+    "Full amount" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全量"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전체"
           }
         }
       }
@@ -44527,6 +44635,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "하프"
+          }
+        }
+      }
+    },
+    "Half amount" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "半量"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "절반"
           }
         }
       }
@@ -55742,6 +55867,40 @@
         }
       }
     },
+    "Link nutrition only. The food name stays the same." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "料理名は変えずに、選んだ食品の栄養情報だけを関連付けます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음식 이름은 그대로 두고 선택한 식품의 영양 정보만 연결해요."
+          }
+        }
+      }
+    },
+    "Linked nutrition" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "関連付けた栄養情報"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연결한 영양 정보"
+          }
+        }
+      }
+    },
     "Linked to Apple Health" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -65878,6 +66037,23 @@
         }
       }
     },
+    "No suggestions for this name." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この名前に合う食品が見つかりません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 이름으로 추천할 식품을 찾지 못했어요."
+          }
+        }
+      }
+    },
     "No Symmetry Data" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -67512,6 +67688,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "영양 점수"
+          }
+        }
+      }
+    },
+    "Nutrition suggestions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "栄養情報の候補"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "영양 정보 추천"
           }
         }
       }
@@ -76003,6 +76196,23 @@
         }
       }
     },
+    "Quarter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4分の1"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/4"
+          }
+        }
+      }
+    },
     "Question" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -78306,6 +78516,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "더 많이 기록하면 추세를 확인할 수 있어요"
+          }
+        }
+      }
+    },
+    "Record name only" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名前のみ記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이름만 기록"
           }
         }
       }
@@ -97795,23 +98022,6 @@
         }
       }
     },
-    "Suggested foods" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "食品の候補"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "추천 식품"
-          }
-        }
-      }
-    },
     "Suggested Plan" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -107045,6 +107255,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 미확인"
+          }
+        }
+      }
+    },
+    "Unlink nutrition" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "栄養情報の関連付けを解除"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "영양 정보 연결 해제"
           }
         }
       }

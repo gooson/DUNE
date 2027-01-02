@@ -10,6 +10,69 @@ struct MealNutritionTests {
                  source: "Fixture")
     }
 
+    @Test func recognizedFoodKeepsIdentityAcrossLinkChangesAndRemoval() throws {
+        let original = MealItem.fromPhoto(MealPhotoCandidate(
+            name: "누룽지 토종닭백숙 (넉넉한누룽지죽)", evidence: "설명", estimatedAmount: nil
+        ))
+        var soup = MealItem(name: "닭백숙", quantity: 999, unit: .milliliters, basisAmount: 100,
+                            basisNutrients: MealNutrients(energyKcal: 56), source: "Fixture",
+                            sourceID: "soup", sourceRelease: "v1", packageAmount: 610)
+        var linked = original.linkingNutrition(from: soup)
+        #expect(linked.id == original.id && linked.displayName == original.name)
+        #expect(linked.nutritionReferenceName == "닭백숙")
+        #expect(linked.sourceID == soup.sourceID && linked.sourceRelease == "v1")
+        #expect(linked.quantity == nil && linked.packageAmount == 610)
+        #expect(!linked.consumedNutrients.hasKnownValue)
+        linked.quantity = 305
+        #expect(abs((linked.consumedNutrients.energyKcal ?? 0) - 170.8) < 0.001)
+        linked.name = "저녁 저녁"
+        soup.name = "다른 음식"
+        soup.sourceID = "other"
+        let changed = linked.linkingNutrition(from: soup)
+        #expect(changed.displayName == "저녁 저녁" && changed.nutritionReferenceName == "다른 음식")
+        #expect(changed.quantity == 305 && changed.id == original.id)
+        #expect(changed.linkingNutrition(from: food()).quantity == nil)
+        let detached = changed.unlinkingNutrition()
+        #expect(detached.isRecognizedFood && detached.name == linked.name && detached.id == original.id)
+        #expect(detached.sourceID == nil && detached.nutritionReferenceName == nil && detached.sourceRelease == nil)
+        #expect(detached.quantity == 305 && detached.packageAmount == nil && !detached.basisNutrients.hasKnownValue)
+        #expect(detached.isValid)
+        var unknown = detached
+        unknown.quantity = nil
+        let earlier = try #require(food().withPieces(2, grams: 50))
+        #expect(unknown.linkingNutrition(from: earlier).quantity == nil)
+        var padded = detached
+        padded.name = " " + detached.name + " "
+        #expect(padded.favoriteKey == detached.favoriteKey)
+    }
+
+    @Test func recognizedNamesSurviveStorageAndDoNotCollideWithFavorites() throws {
+        let store = try MealStore(inMemory: true)
+        var reference = food()
+        reference.sourceID = "rice"
+        let oldBytes = try JSONEncoder().encode(reference)
+        #expect(!String(decoding: oldBytes, as: UTF8.self).contains("recognizedFood"))
+        #expect(try JSONDecoder().decode(MealItem.self, from: oldBytes) == reference)
+        let candidate = MealPhotoCandidate(name: "Rice bowl", evidence: "private observation", estimatedAmount: 120)
+        var item = MealItem.fromPhoto(candidate).linkingNutrition(from: reference)
+        item.isEstimated = false
+        let meal = MealRecord(consumedAt: Date.now.addingTimeInterval(-60), kind: .lunch, items: [item])
+        try store.save(meal)
+        let loaded = try #require(store.records(on: meal.consumedAt).first?.items.first)
+        #expect(loaded == item && loaded.nutritionReferenceName == "Rice")
+        #expect(!String(decoding: try JSONEncoder().encode(loaded), as: UTF8.self).contains(candidate.evidence))
+        // Editing an existing meal can create another favorite with the same item UUID.
+        var another = item
+        another.name = "Lunch plate"
+        for value in [reference, item, another] { try store.toggleFavorite(value) }
+        let favorites = try store.favorites()
+        #expect(favorites.filter { $0.id == item.id }.count == 2)
+        #expect(Set(favorites.map(\.favoriteKey)).count == 3)
+        try store.toggleFavorite(another)
+        #expect(try store.favorites().contains(item))
+        #expect(try !store.favorites().contains(another))
+    }
+
     @Test func historyUsesLocalDaysAndKnownValues() throws {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = try #require(TimeZone(identifier: "America/New_York"))

@@ -3,6 +3,7 @@ import SwiftUI
 struct MealFoodSearchSheet: View {
     @Environment(\.dismiss) private var dismiss
     let store: MealStore
+    let nutritionOnly: Bool
     @State private var query: String
     let onSelection: (MealItem) -> Void
     @State private var results: [FoodCatalogEntry] = []
@@ -14,8 +15,9 @@ struct MealFoodSearchSheet: View {
     @State private var failed = false
     @State private var showPacks = false
 
-    init(store: MealStore, initialQuery: String = "", onSelection: @escaping (MealItem) -> Void) {
+    init(store: MealStore, initialQuery: String = "", nutritionOnly: Bool = false, onSelection: @escaping (MealItem) -> Void) {
         self.store = store
+        self.nutritionOnly = nutritionOnly
         _query = State(initialValue: initialQuery)
         self.onSelection = onSelection
     }
@@ -25,7 +27,9 @@ struct MealFoodSearchSheet: View {
         let recent = recents.filter { $0.matches(trimmedQuery) }
         let visibleRecents = recent.prefix(showAllRecents || !trimmedQuery.isEmpty ? 20 : 3)
         let recentIDs = Set(visibleRecents.compactMap { $0.item.sourceID })
-        let catalogMatches = results.filter { !recentIDs.contains($0.id) }
+        let catalogMatches = results.filter {
+            !recentIDs.contains($0.id) && (!nutritionOnly || $0.nutrients.hasKnownValue)
+        }
         NavigationStack {
             List {
                 if !recent.isEmpty {
@@ -50,14 +54,16 @@ struct MealFoodSearchSheet: View {
                 }
                 if trimmedQuery.isEmpty && !favorites.isEmpty {
                     Section("Favorites") {
-                        ForEach(favorites) { item in itemRow(item, identifier: "meal-search-favorite") }
+                        ForEach(favorites, id: \.favoriteKey) { item in
+                            itemRow(item, identifier: "meal-search-favorite")
+                        }
                     }
                 }
                 Section(trimmedQuery.isEmpty ? "Food catalog" : "Search results") {
                     if isSearching || resultQuery != query { ProgressView().accessibilityIdentifier("meal-search-loading") }
                     else if failed { Text("Food search is unavailable.").foregroundStyle(.secondary) }
                     else if catalogMatches.isEmpty && recent.isEmpty {
-                        Text("No matching food. Try a different name or enter it manually.")
+                        Text(nutritionOnly ? "No suggestions for this name." : "No matching food. Try a different name or enter it manually.")
                             .foregroundStyle(.secondary)
                             .accessibilityIdentifier("meal-search-empty")
                     }
@@ -97,6 +103,10 @@ struct MealFoodSearchSheet: View {
             .onAppear {
                 recents = (try? store.recentFoods()) ?? []
                 favorites = (try? store.favorites()) ?? []
+                if nutritionOnly {
+                    recents.removeAll { !$0.item.basisNutrients.hasKnownValue }
+                    favorites.removeAll { !$0.basisNutrients.hasKnownValue }
+                }
             }
         }
     }
@@ -109,6 +119,9 @@ struct MealFoodSearchSheet: View {
             HStack {
                 VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                     Text(verbatim: item.displayName).font(.body.weight(.medium))
+                    if let reference = item.nutritionReferenceName {
+                        Label(reference, systemImage: "link").font(.caption)
+                    }
                     Text(verbatim: item.source).font(.caption).foregroundStyle(.secondary)
                     if let date {
                         Text(verbatim: date.formatted(.dateTime.month().day().hour().minute()) + " · " + MealDisplay.amount(item))

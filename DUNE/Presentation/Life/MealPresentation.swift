@@ -22,7 +22,7 @@ extension MealKind {
 
 extension MealItem {
     var displayName: String {
-        sourceID == nil ? name : MealDisplay.name(name)
+        isRecognizedFood || sourceID == nil ? name : MealDisplay.name(name)
     }
 
     static func fromCatalog(_ entry: FoodCatalogEntry, preserving item: MealItem? = nil) -> Self {
@@ -51,9 +51,40 @@ extension MealItem {
     }
 
     static func fromPhoto(_ candidate: MealPhotoCandidate) -> Self {
-        MealItem(name: candidate.name, quantity: candidate.estimatedAmount, unit: candidate.unit, basisAmount: 100,
-                 basisNutrients: MealNutrients(), source: String(localized: "Photo candidate"), isEstimated: true)
+        MealItem(name: candidate.recordedName, quantity: candidate.estimatedAmount, unit: candidate.unit, basisAmount: 100,
+                 basisNutrients: MealNutrients(), source: String(localized: "Photo candidate"),
+                 isEstimated: true, recognizedFood: true)
     }
+
+    /// Transfer the reference snapshot, never the other meal's identity or consumed amount.
+    func linkingNutrition(from food: Self, usePhotoEstimate: Bool = false) -> Self {
+        guard isRecognizedFood, food.isReusable, food.isValid, food.basisNutrients.hasKnownValue else { return self }
+        var linked = food
+        linked.id = id
+        linked.name = name
+        linked.recognizedFood = true
+        linked.nutritionReferenceName = food.nutritionReferenceName ?? food.displayName
+        linked.isEstimated = true
+        linked.quantity = unit == food.unit ? quantity : nil
+        linked.gramsPerPiece = sourceID != nil && sourceID == food.sourceID && unit == food.unit ? gramsPerPiece : nil
+        if usePhotoEstimate, quantity == nil, food.gramsPerPiece != nil, food.pieceCount != nil {
+            linked.quantity = food.quantity
+            linked.gramsPerPiece = food.gramsPerPiece
+        }
+        return linked
+    }
+
+    func unlinkingNutrition() -> Self {
+        guard isRecognizedFood else { return self }
+        return MealItem(id: id, name: name, quantity: quantity, unit: unit, basisAmount: 100,
+                        basisNutrients: MealNutrients(), source: String(localized: "Photo candidate"),
+                        isEstimated: true, recognizedFood: true)
+    }
+}
+
+extension MealPhotoCandidate {
+    // Only receipt parsing supplies a validated menu line as evidence.
+    var recordedName: String { isReceiptItem && !evidence.isEmpty ? evidence : name }
 }
 
 enum MealDisplay {
