@@ -6,13 +6,17 @@ final class MealNutritionUITests: UITestBaseCase {
     override var additionalLaunchArguments: [String] {
         let koreanDark = name.contains("testKoreanDarkMealAndWellness")
         let koreanReceipt = name.contains("testKoreanReceipt")
-        let korean = koreanDark || koreanReceipt || name.contains("testKoreanSaltBread") || name.contains("testKoreanPhoto")
+        let singleReceipt = name.contains("testKoreanSingleReceipt")
+        let korean = koreanDark || koreanReceipt || singleReceipt || name.contains("testKoreanSaltBread") || name.contains("testKoreanPhoto")
         var arguments = [
             "-AppleLanguages", korean ? "(ko)" : "(en)",
             "-AppleLocale", korean ? "ko_KR" : "en_US",
             "-morningBriefingDisabled", "YES",
             "--ui-test-meal-capture", "--ui-test-meal-glucose", "--ui-test-meal-health"
         ]
+        if singleReceipt {
+            arguments.append("--ui-test-meal-single-receipt")
+        }
         if koreanReceipt {
             arguments.append("--ui-test-meal-receipt")
         }
@@ -667,11 +671,12 @@ final class MealNutritionUITests: UITestBaseCase {
         captureMeal("meal-receipt-suggestion")
         tap("meal-capture-review")
         let row = reveal("meal-editor-item")
+        XCTAssertTrue(row.label.contains("더 치즈버거 200g 세트"))
         XCTAssertTrue(row.label.contains("분량 미확인"))
         row.tap()
         XCTAssertEqual(reveal("meal-item-review-evidence").label, "더 치즈버거 200g 세트")
         let name = (reveal("meal-item-name").value as? String) ?? ""
-        XCTAssertTrue(name.replacingOccurrences(of: " ", with: "").contains("치즈버거"))
+        XCTAssertEqual(name, "더 치즈버거 200g 세트")
         tap("meal-item-confirm")
         saveMeal()
         assertMeal(name)
@@ -688,7 +693,7 @@ final class MealNutritionUITests: UITestBaseCase {
         tap("meal-capture-fixture")
         let review = element("meal-capture-review")
         XCTAssertTrue(review.waitForExistence(timeout: 30))
-        let foods = ["치즈버거", "닥터페퍼 제로", "체다 치즈"]
+        let foods = ["더 치즈버거 200g 세트", "닥터페퍼 제로 355ml", "체다 치즈"]
         for (index, food) in foods.enumerated() {
             let item = reveal("meal-receipt-item-\(index)")
             XCTAssertTrue(item.isSelected)
@@ -725,7 +730,8 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertFalse(element("meal-editor-save").isEnabled)
         tap("meal-editor-item")
         XCTAssertTrue(element("meal-item-confirm").waitForExistence(timeout: 5))
-        XCTAssertEqual(reveal("meal-item-review-evidence").label, "닥터페퍼 제로 355ml")
+        XCTAssertEqual(reveal("meal-item-name").value as? String, foods[1])
+        XCTAssertEqual(reveal("meal-item-review-evidence").label, foods[1])
         captureMeal("meal-receipt-confirm")
         tap("meal-item-confirm")
         XCTAssertTrue(element("meal-item-confirm").waitForNonExistence(timeout: 5))
@@ -736,39 +742,160 @@ final class MealNutritionUITests: UITestBaseCase {
         captureMeal("meal-receipt-readback")
     }
 
-    func testKoreanPhotoSuggestionsAndPieces() throws {
+    private let singleMenu = "누룽지 토종닭백숙 (넉넉한누룽지죽)"
+
+    private func openSingleCandidate(_ expectedName: String) {
         addMeal()
         tap("meal-editor-photo")
         tap("meal-capture-fixture")
-        XCTAssertTrue(element("meal-photo-options").waitForExistence(timeout: 30))
-        XCTAssertEqual(element("meal-photo-count").label, "2개")
-        XCTAssertTrue(app.staticTexts["왼쪽 위"].exists)
-        captureMeal("meal-photo-suggestions")
-        tap("meal-photo-options")
-        let first = app.buttons["meal-photo-option-0"].firstMatch
-        guard first.waitForExistence(timeout: 4) else {
-            captureMeal("meal-options-failure")
-            return XCTFail("Expected individual food suggestions")
-        }
-        XCTAssertTrue(first.label.contains("에그타르트"))
-        for index in [1, 2, 0] {
-            let option = reveal("meal-photo-option-\(index)")
-            option.tap()
-            XCTAssertTrue(option.isSelected)
-        }
-        first.tap()
-        XCTAssertFalse(first.isSelected)
-        first.tap()
-        XCTAssertTrue(first.isSelected)
-        captureMeal("meal-photo-chosen")
-        tap("meal-photo-options")
-        XCTAssertTrue(element("meal-photo-options").label.contains("에그타르트"))
-        tap("meal-capture-review")
-        XCTAssertTrue(element("meal-editor-item").waitForExistence(timeout: 5))
-        XCTAssertFalse(element("meal-editor-save").isEnabled)
+        let field = app.textFields["meal-item-name"].firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 30))
+        XCTAssertEqual(field.value as? String, expectedName)
+        XCTAssertFalse(element("meal-capture-review").exists)
+        XCTAssertFalse(element("meal-editor-item").exists)
+        XCTAssertFalse(element("meal-item-reference").exists)
+    }
+
+    private func assertReference(_ reference: String, name: String) {
+        let label = app.staticTexts["meal-item-reference"].firstMatch
+        XCTAssertTrue(label.waitForExistence(timeout: 5))
+        XCTAssertTrue(waitForLabel(label, containing: reference))
+        XCTAssertEqual(label.label, reference)
+        XCTAssertEqual(element("meal-item-name").value as? String, name)
+        XCTAssertFalse(element("meal-item-suggestion-0").exists)
+    }
+
+    private func linkChickenSoup() {
+        openSingleCandidate(singleMenu)
+        let suggestion = element("meal-item-suggestion-0")
+        XCTAssertTrue(suggestion.waitForExistence(timeout: 30))
+        XCTAssertTrue(suggestion.label.contains("닭백숙"))
+        XCTAssertTrue(suggestion.label.contains("식품의약품안전처"))
+        captureMeal("meal-single-suggestions")
+        tap("meal-item-suggestion-0")
+        assertReference("닭백숙", name: singleMenu)
+        XCTAssertFalse(element("meal-editor-item").exists)
+    }
+
+    private func reopenSingleMenu() {
+        assertMeal(singleMenu)
+        tap("life-meal-record")
+        XCTAssertTrue(reveal("meal-editor-item").label.contains(singleMenu))
         tap("meal-editor-item")
-        let name = try XCTUnwrap(reveal("meal-item-name").value as? String)
-        XCTAssertTrue(name.contains("에그타르트"))
+        XCTAssertTrue(element("meal-item-name").waitForExistence(timeout: 5))
+        XCTAssertEqual(element("meal-item-name").value as? String, singleMenu)
+    }
+
+    func testKoreanSingleReceiptReferenceReadback() {
+        executionTimeAllowance = 480
+        linkChickenSoup()
+        for (portion, amount) in [("quarter", "152.5"), ("full", "610"), ("half", "305")] {
+            tap("meal-item-portion-\(portion)")
+            XCTAssertEqual(reveal("meal-item-amount").value as? String, amount)
+        }
+        captureMeal("meal-single-half")
+        tap("meal-item-confirm")
+        XCTAssertTrue(element("meal-item-confirm").waitForNonExistence(timeout: 5))
+        let row = reveal("meal-editor-item")
+        XCTAssertTrue(row.label.contains(singleMenu))
+        XCTAssertTrue(row.label.contains("305 mL"))
+        captureMeal("meal-single-editor")
+        saveMeal()
+        reopenSingleMenu()
+        assertReference("닭백숙", name: singleMenu)
+        XCTAssertEqual(reveal("meal-item-amount").value as? String, "305")
+        captureMeal("meal-single-readback")
+
+        tap("meal-item-change-reference")
+        let alternative = element("meal-item-suggestion-1")
+        XCTAssertTrue(alternative.waitForExistence(timeout: 30))
+        XCTAssertTrue(alternative.label.contains("누룽지"))
+        captureMeal("meal-single-change")
+        tap("meal-item-suggestion-1")
+        let changed = element("meal-item-reference")
+        assertReference("누룽지", name: singleMenu)
+        captureMeal("meal-single-changed")
+        tap("meal-item-unlink")
+        XCTAssertTrue(changed.waitForNonExistence(timeout: 5))
+        XCTAssertEqual(element("meal-item-name").value as? String, singleMenu)
+        captureMeal("meal-single-unlinked")
+        tap("meal-item-confirm")
+        saveMeal()
+        reopenSingleMenu()
+        XCTAssertFalse(element("meal-item-reference").exists)
+        XCTAssertTrue(element("meal-item-suggestion-0").waitForExistence(timeout: 30))
+        captureMeal("meal-single-name-only")
+    }
+
+    func testKoreanSingleReceiptSearchAndCancel() {
+        linkChickenSoup()
+        tap("meal-item-portion-half")
+        tap("meal-item-confirm")
+        saveMeal()
+        reopenSingleMenu()
+        tap("meal-item-catalog")
+        XCTAssertTrue(element("meal-search-packs").waitForExistence(timeout: 5))
+        app.navigationBars["음식 찾기"].buttons["취소"].tap()
+        XCTAssertTrue(element("meal-search-packs").waitForNonExistence(timeout: 5))
+        assertReference("닭백숙", name: singleMenu)
+        tap("meal-item-catalog")
+        let search = app.searchFields.firstMatch
+        if !search.waitForExistence(timeout: 2) {
+            app.buttons["검색"].firstMatch.tap()
+        }
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        if let query = search.value as? String, !query.isEmpty, query != search.placeholderValue {
+            search.typeKey("a", modifierFlags: .command)
+            search.typeText(XCUIKeyboardKey.delete.rawValue)
+        }
+        search.typeText("현미밥")
+        let rice = app.buttons.matching(NSPredicate(format: "identifier == %@ AND label CONTAINS %@",
+                                                    "meal-search-result", "현미밥")).firstMatch
+        XCTAssertTrue(rice.waitForExistence(timeout: 30))
+        captureMeal("meal-single-search")
+        rice.tap()
+        XCTAssertTrue(element("meal-search-packs").waitForNonExistence(timeout: 5))
+        assertReference("현미밥", name: singleMenu)
+        captureMeal("meal-single-search-linked")
+        tap("meal-item-cancel")
+        XCTAssertTrue(element("meal-item-name").waitForNonExistence(timeout: 5))
+        XCTAssertTrue(reveal("meal-editor-item").label.contains("305 mL"))
+        tap("meal-editor-item")
+        assertReference("닭백숙", name: singleMenu)
+        XCTAssertEqual(reveal("meal-item-amount").value as? String, "305")
+        captureMeal("meal-single-search-cancelled")
+    }
+
+    func testKoreanSingleReceiptRenameWithoutSuggestions() {
+        openSingleCandidate(singleMenu)
+        XCTAssertTrue(element("meal-item-suggestion-0").waitForExistence(timeout: 30))
+        let renamed = "Zzzqvx987"
+        enter("meal-item-name", renamed)
+        XCTAssertTrue(element("meal-item-no-suggestions").waitForExistence(timeout: 30))
+        XCTAssertFalse(element("meal-item-suggestion-0").exists)
+        XCTAssertTrue(reveal("meal-item-catalog").isEnabled)
+        captureMeal("meal-single-no-suggestions")
+        tap("meal-item-confirm")
+        saveMeal()
+        assertMeal(renamed)
+        tap("life-meal-record")
+        tap("meal-editor-item")
+        XCTAssertTrue(element("meal-item-name").waitForExistence(timeout: 5))
+        XCTAssertEqual(element("meal-item-name").value as? String, renamed)
+        XCTAssertFalse(element("meal-item-reference").exists)
+        captureMeal("meal-single-renamed")
+    }
+
+    func testKoreanPhotoSuggestionsAndPieces() {
+        openSingleCandidate("타르트")
+        let first = element("meal-item-suggestion-0")
+        XCTAssertTrue(first.waitForExistence(timeout: 30))
+        XCTAssertTrue(first.label.contains("에그타르트"))
+        captureMeal("meal-photo-suggestions")
+        tap("meal-item-suggestion-0")
+        assertReference("에그타르트", name: "타르트")
+        captureMeal("meal-photo-chosen")
         XCTAssertEqual(reveal("meal-item-review-evidence").label, "노란색 필링")
         captureMeal("meal-photo-before-confirm")
         tap("meal-item-use-pieces")
@@ -776,25 +903,17 @@ final class MealNutritionUITests: UITestBaseCase {
         enter("meal-item-piece-weight", "50")
         tap("meal-item-confirm")
         saveMeal()
-        assertMeal(name)
+        assertMeal("타르트")
         tap("life-meal-record")
         XCTAssertTrue(reveal("meal-editor-item").label.contains("100 g"))
         captureMeal("meal-photo-readback")
+        tap("meal-editor-item")
+        assertReference("에그타르트", name: "타르트")
     }
 
     func testSyntheticPhotoCandidateReview() {
-        addMeal()
-        tap("meal-editor-photo")
-        tap("meal-capture-fixture")
-        XCTAssertTrue(element("meal-capture-review").waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["Synthetic rice"].exists)
-        XCTAssertTrue(app.staticTexts["Amount unknown"].exists)
+        openSingleCandidate("Synthetic rice")
         captureMeal("meal-photo-candidate-review")
-        tap("meal-capture-review")
-        XCTAssertTrue(element("meal-editor-item").waitForExistence(timeout: 5))
-        XCTAssertFalse(element("meal-editor-save").isEnabled)
-        tap("meal-editor-item")
-        XCTAssertEqual(element("meal-item-name").value as? String, "Synthetic rice")
         XCTAssertEqual(reveal("meal-item-review-evidence").label, "Synthetic grain photo")
         tap("meal-item-review-photo")
         XCTAssertTrue(element("meal-item-review-photo-done").waitForExistence(timeout: 5))
