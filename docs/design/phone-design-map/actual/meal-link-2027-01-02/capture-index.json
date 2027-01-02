@@ -1,0 +1,1015 @@
+{
+  "count": 74,
+  "runs": [
+    {
+      "source_commit": "d53fa38101d12820bbfc12caa72ca2eb7b49f7de",
+      "device": "iPhone 18 Pro",
+      "xcresult": "Test-DUNEUITests-2027.01.02_19-25-40-+0900.xcresult",
+      "device_sha256": "fde8dff542e699af424a06442af13b2029d54c1c0ed263f9b34f559b640fdb19",
+      "captures": [
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptSearchAndCancel()",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "png_sha256": "24710f987a0b95b71343d11b25c2a434c6457c442c6eba653f4f854241737eab",
+          "screen": "L29",
+          "title": "인식한 이름과 영양 정보 추천",
+          "png": "phone/L29-meal-single-suggestions.png",
+          "ax": "phone/L29-meal-single-suggestions.txt",
+          "ax_sha256": "4c7c349920b1bd1f2310bb3b07e0a7b958a663c1047cb3f9fdd3b4c8932c2467"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptSearchAndCancel()",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "png_sha256": "e4b70f38f69e00df90d4f1bba61e897bd8aa94ae2b023af1e0eb4bee5b201a50",
+          "screen": "L28",
+          "title": "기준 식품 검색",
+          "png": "phone/L28-meal-single-search.png",
+          "ax": "phone/L28-meal-single-search.txt",
+          "ax_sha256": "6fbe2848fe22a21772acc13aa065c0c76e7c71edaabd1abe548852305a1149cd"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptSearchAndCancel()",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "png_sha256": "151fe352bff2ab6b5bc65e379f502db8136d9b9beb2081149c11298102740aff",
+          "screen": "L29",
+          "title": "검색 결과 연결",
+          "png": "phone/L29-meal-single-search-linked.png",
+          "ax": "phone/L29-meal-single-search-linked.txt",
+          "ax_sha256": "422d67bcd1b39cc12a1c728ca4f3329056840cb9928d013147ddf0272b9875a0"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptSearchAndCancel()",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "png_sha256": "897a4927b33e836401beb208722bb47bef8686db6dee808022d0c8d7beeb8a40",
+          "screen": "L29",
+          "title": "편집 취소 후 기준 확인",
+          "png": "phone/L29-meal-single-search-cancelled.png",
+          "ax": "phone/L29-meal-single-search-cancelled.txt",
+          "ax_sha256": "509bccfcb4c7d7dd1e73a9e365c24f1fb3ae48e1f6d927c4ca9d4c73dc8ccab3"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptRenameWithoutSuggestions()",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "png_sha256": "0dd8401f6548039109661510cf6f69369ab6a84776d5b01b1e549bbbc7a66de1",
+          "screen": "L29",
+          "title": "이름 수정 뒤 추천 없음",
+          "png": "phone/L29-meal-single-no-suggestions.png",
+          "ax": "phone/L29-meal-single-no-suggestions.txt",
+          "ax_sha256": "ca712c9a5422cddf0e508cf791c57cb2bf513e03ca6b928a321561d63b1551f3"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptRenameWithoutSuggestions()",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "png_sha256": "ad6f53eae07675a13e9f5091ed25cf4a90c644d3a52d0c2bde0e10e08cad30b5",
+          "screen": "L29",
+          "title": "수정한 이름 다시 열기",
+          "png": "phone/L29-meal-single-renamed.png",
+          "ax": "phone/L29-meal-single-renamed.txt",
+          "ax_sha256": "947a0ab4c18b20e24889787ebb07cf08915500b7d29eb2e004c492e85702e530"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "png_sha256": "134e9c9acfc5b52ce2df7fd2eddd2c81a4a42ce2e852ad142a6951d4a12e3fb9",
+          "screen": "L29",
+          "title": "일반 사진의 추천",
+          "png": "phone/L29-meal-photo-suggestions.png",
+          "ax": "phone/L29-meal-photo-suggestions.txt",
+          "ax_sha256": "666e571e00128d0661b4d5d65b74fa57481e808b6cf7694f595a46129952e593"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "png_sha256": "40b6d0c9b6488c79adb646dda880613033003ccbf79925d882b7bd4136ac8627",
+          "screen": "L29",
+          "title": "타르트에 에그타르트 영양 연결",
+          "png": "phone/L29-meal-photo-chosen.png",
+          "ax": "phone/L29-meal-photo-chosen.txt",
+          "ax_sha256": "b9f6a0aa8a62487c8aff7cc94b0c01a80a7561dc1789beaa27f65754802a9bb9"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "png_sha256": "aabd76dda8deff1aae06c722d783ae4a133e807626537aea3e64e34b3ce7a117",
+          "screen": "L27",
+          "title": "개수로 확인한 섭취량",
+          "png": "phone/L27-meal-photo-readback.png",
+          "ax": "phone/L27-meal-photo-readback.txt",
+          "ax_sha256": "8e38178f9b58bb51f3fd9449555f6fc931b90d7f181cb88b0c5c228ccb19a027"
+        }
+      ]
+    },
+    {
+      "source_commit": "dc45324532c40c01ecfd3b60d2a55366d0343347",
+      "device": "iPhone 18 Pro",
+      "xcresult": "Test-DUNEUITests-2027.01.02_19-10-29-+0900.xcresult",
+      "device_sha256": "fde8dff542e699af424a06442af13b2029d54c1c0ed263f9b34f559b640fdb19",
+      "captures": [
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "png_sha256": "fda3a1f3ca5fe2f71618a6c2574925621c2b2a7ac454c12de2b5e6d3e963222f",
+          "screen": "L29",
+          "title": "닭백숙 표시 분량의 절반",
+          "png": "phone/L29-meal-single-half.png",
+          "ax": "phone/L29-meal-single-half.txt",
+          "ax_sha256": "34418d4185b59a3890a8d9d860204b7c1d9ab65f6fa8ea2614f2f6f7029d270e"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "png_sha256": "f016d170c4091b2ea66f959c9b2d722b3152f10f7c86db23f9dfb1eb964e3381",
+          "screen": "L27",
+          "title": "원래 이름과 연결한 영양 기준",
+          "png": "phone/L27-meal-single-editor.png",
+          "ax": "phone/L27-meal-single-editor.txt",
+          "ax_sha256": "e7d1304b03c98db1aac7d23fa039899e4b5099e467590300d29e43a9c9048b5a"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "png_sha256": "f6fb04c611528bf9369b517292bb36577cd4204a37ed3f112df87f76241fbba1",
+          "screen": "L29",
+          "title": "저장 후 이름과 영양 기준 확인",
+          "png": "phone/L29-meal-single-readback.png",
+          "ax": "phone/L29-meal-single-readback.txt",
+          "ax_sha256": "97f5787afd204f4a8664476c05295b6909f00ad02b53dd7eff9817815be9fd05"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "png_sha256": "ec7660ab9afa374ce7c0ac06ae0681fac635ec919fcf248526257f6ad5179df3",
+          "screen": "L29",
+          "title": "다른 영양 기준 선택",
+          "png": "phone/L29-meal-single-change.png",
+          "ax": "phone/L29-meal-single-change.txt",
+          "ax_sha256": "c4834497d6e3d6f3a4292a8e3790122c4564d30d22c9e7d0b843fbcb54d28614"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "png_sha256": "92e8a1d9a07baf7b3c95e3bdf2a30207f1fc5e0c2c8509be24ffacfc4a14b29c",
+          "screen": "L29",
+          "title": "누룽지로 기준 변경",
+          "png": "phone/L29-meal-single-changed.png",
+          "ax": "phone/L29-meal-single-changed.txt",
+          "ax_sha256": "47e34dd90440199d567de575761feb1a4798bde098aea5c0bc52695dc762e0bc"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "png_sha256": "0b680c745d671b10b7681bfd2e449a850a371ab4d9a67ea074065127b693d0df",
+          "screen": "L29",
+          "title": "연결 해제와 분량 유지",
+          "png": "phone/L29-meal-single-unlinked.png",
+          "ax": "phone/L29-meal-single-unlinked.txt",
+          "ax_sha256": "9b93ed2eefb543d3c76ff8ccb62306b3a3f5911c6f5929f577311e0fff0f43ed"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptCatalogReadback()",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "png_sha256": "acdac4091c556f6b0f0ca325bff920c90e37e0bc452f04bd2d5c47595df748ce",
+          "screen": "L30",
+          "title": "여러 메뉴 중 기준 선택",
+          "png": "phone/L30-meal-receipt-suggestion.png",
+          "ax": "phone/L30-meal-receipt-suggestion.txt",
+          "ax_sha256": "d16ae7549042c27a7df131447abee6e92a2c7913d249a6541982ead2a65217b8"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptCatalogReadback()",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "png_sha256": "612232cfef1fcb03bc46e090c22a66236270d7bf651a9b83c6e017f51e3e96ec",
+          "screen": "L27",
+          "title": "원문과 연결한 식품 다시 열기",
+          "png": "phone/L27-meal-receipt-catalog.png",
+          "ax": "phone/L27-meal-receipt-catalog.txt",
+          "ax_sha256": "e8ed2b2cae136c9218aa65dc0d4790d125f7d1be3bc7acb0a6ab0d1820e683f1"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptSelectionReadback()",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "png_sha256": "74ecea769541641b2a53aa51288e33b3965685b1bdd780d1f7d50be0f33ced71",
+          "screen": "L30",
+          "title": "여러 메뉴 포함 여부 선택",
+          "png": "phone/L30-meal-receipt-items.png",
+          "ax": "phone/L30-meal-receipt-items.txt",
+          "ax_sha256": "94fe1642161718cd789d5269270090eb30e913a3a109b3954f0d65483e79bb72"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptSelectionReadback()",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "png_sha256": "f8a4ce445e2523aa9530b12c534138c0d98b96a5dc2888c326225d1e2c1bbfcc",
+          "screen": "L29",
+          "title": "음료 원문과 용량 확인",
+          "png": "phone/L29-meal-receipt-confirm.png",
+          "ax": "phone/L29-meal-receipt-confirm.txt",
+          "ax_sha256": "7fa376d3d49985f47e8808a2cc3a5eb97790eb5b33d2f428e070633997db02bc"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptSelectionReadback()",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "png_sha256": "82165d405bd2f3ca388135d70cc80ce8b2dc350068f2f08508cd51262c9d4e41",
+          "screen": "L27",
+          "title": "음료 저장 후 다시 열기",
+          "png": "phone/L27-meal-receipt-readback.png",
+          "ax": "phone/L27-meal-receipt-readback.txt",
+          "ax_sha256": "8d0ede9b3c3a3582c074c021119affd467d42c636db22a8bcb5e709af33b8429"
+        }
+      ]
+    },
+    {
+      "source_commit": "d53fa38101d12820bbfc12caa72ca2eb7b49f7de",
+      "device": "iPad Pro 13형 (M5)",
+      "xcresult": "Test-DUNEUITests-2027.01.02_19-35-03-+0900.xcresult",
+      "device_sha256": "a8d4cce2365481418fb3269ca2db73bd35565df13bfcfbe0577108f0ee5f8529",
+      "captures": [
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptSearchAndCancel()",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "png_sha256": "2cec9e54ede2bac34cab9d7f0ac3e07fba0b8c5a71d026ecb9b3f48c6268a4b1",
+          "screen": "L29",
+          "title": "인식한 이름과 영양 정보 추천",
+          "png": "ipad/L29-meal-single-suggestions.png",
+          "ax": "ipad/L29-meal-single-suggestions.txt",
+          "ax_sha256": "5bbf809d341f3f2e768f7c4d70c5cea0e81b74c4eda1dd8ffa743b1b40b23cf8"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "png_sha256": "f8b96faa813cfdb4d2d1b25b1177d216466d8c6efc65ba83008ea8cfecb51ef0",
+          "screen": "L29",
+          "title": "닭백숙 표시 분량의 절반",
+          "png": "ipad/L29-meal-single-half.png",
+          "ax": "ipad/L29-meal-single-half.txt",
+          "ax_sha256": "94bcf6c27593788415a40a860cd2cb9805984ebf61a48aeb2c3b0eb5718bc68f"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "png_sha256": "ea0993fe10393f11bc384b6beac1f81fb635396001ba2cf9c1311a96ac4c0d71",
+          "screen": "L27",
+          "title": "원래 이름과 연결한 영양 기준",
+          "png": "ipad/L27-meal-single-editor.png",
+          "ax": "ipad/L27-meal-single-editor.txt",
+          "ax_sha256": "a0cb24f842566cc4918debc29b265bd27faf8fcd0dd5ec50faedc1a829d316ac"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "png_sha256": "16ed369f5a1611d6fff342de74b48021ec578f8d5050223687bfa3e8c6924cca",
+          "screen": "L29",
+          "title": "저장 후 이름과 영양 기준 확인",
+          "png": "ipad/L29-meal-single-readback.png",
+          "ax": "ipad/L29-meal-single-readback.txt",
+          "ax_sha256": "f5e9b5575db3295564797ff291c6c441ab773053ae5acdc31ee3b16ba3773a25"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "png_sha256": "10ac9518547b08c2f699527c45cdd1253f7eec39784a6c5ff75d63e798fa35d5",
+          "screen": "L29",
+          "title": "다른 영양 기준 선택",
+          "png": "ipad/L29-meal-single-change.png",
+          "ax": "ipad/L29-meal-single-change.txt",
+          "ax_sha256": "86ca87b4fe1a0e43fe70534d34b93b25ed76ad64a3c6654cf804bd942e066781"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "png_sha256": "191a16ffdec0abb691fd9853b43eada1c037d0f9aba7810661bded01420cc238",
+          "screen": "L29",
+          "title": "누룽지로 기준 변경",
+          "png": "ipad/L29-meal-single-changed.png",
+          "ax": "ipad/L29-meal-single-changed.txt",
+          "ax_sha256": "301259d7bbd1323056b13aaa4d6069210c62df3fd760be404747d3de03b3c5d6"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "png_sha256": "d6c6f8006bc871a7d8a808a5064d4c41038fc1e2de84edd2bd6f478a7cdb17bc",
+          "screen": "L29",
+          "title": "연결 해제와 분량 유지",
+          "png": "ipad/L29-meal-single-unlinked.png",
+          "ax": "ipad/L29-meal-single-unlinked.txt",
+          "ax_sha256": "68439e306cae4898d43f9ebfad3463320a16d64bf863a98895cb30b73a1f9161"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "png_sha256": "ea1a3fb4fe71419877df77df914762fe70a3482238e17ae89227aefe3a308b41",
+          "screen": "L29",
+          "title": "이름만 저장한 뒤 다시 열기",
+          "png": "ipad/L29-meal-single-name-only.png",
+          "ax": "ipad/L29-meal-single-name-only.txt",
+          "ax_sha256": "9c8ff1da521db7adb7396c0241441c1a7811cb4a0855b1f4a3750c2338ace5ef"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptSearchAndCancel()",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "png_sha256": "9ce0f2135e0394e4d22b6d59af709b3c216ce50d888f69104ddce2329867249b",
+          "screen": "L28",
+          "title": "기준 식품 검색",
+          "png": "ipad/L28-meal-single-search.png",
+          "ax": "ipad/L28-meal-single-search.txt",
+          "ax_sha256": "2335d615053e3f741fb9be3a82fc3f3ff0a5080e5a9178d40b43e16432be2f35"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptSearchAndCancel()",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "png_sha256": "ca72ea23bede177f1a79485a076a3b65d6510489aa3f1ba560af00f66628ecd5",
+          "screen": "L29",
+          "title": "검색 결과 연결",
+          "png": "ipad/L29-meal-single-search-linked.png",
+          "ax": "ipad/L29-meal-single-search-linked.txt",
+          "ax_sha256": "bf887844515933329e3e5b39f96bff2e9cfc033e3efa02c50ee3f99a6e45b4cf"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptSearchAndCancel()",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "png_sha256": "04e40aea1f11dcf0e4f1cdac114c83215c85a6c9f6247ed432bbd57510f26fc8",
+          "screen": "L29",
+          "title": "편집 취소 후 기준 확인",
+          "png": "ipad/L29-meal-single-search-cancelled.png",
+          "ax": "ipad/L29-meal-single-search-cancelled.txt",
+          "ax_sha256": "af0ca4dc072e52460e3dde235e17846fbb230dbd7470983ff4fc4af572569333"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptRenameWithoutSuggestions()",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "png_sha256": "472a16477d8c03a61934ca3abf564cf0b0c80c1f64f664f090652e12a893dda1",
+          "screen": "L29",
+          "title": "이름 수정 뒤 추천 없음",
+          "png": "ipad/L29-meal-single-no-suggestions.png",
+          "ax": "ipad/L29-meal-single-no-suggestions.txt",
+          "ax_sha256": "daa484fd42ba2a47bbf9d6c08554a031bc784c5e3906d164712cb85ae61ad56f"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptRenameWithoutSuggestions()",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "png_sha256": "1848decd5a39eeb767ece5c467af260ce66dc420a5665914bf7c7235ab19acb7",
+          "screen": "L29",
+          "title": "수정한 이름 다시 열기",
+          "png": "ipad/L29-meal-single-renamed.png",
+          "ax": "ipad/L29-meal-single-renamed.txt",
+          "ax_sha256": "e12386c42c7d0da8075659e5a90a34d27da2b5777db4973cb68afa8c84abbc33"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "png_sha256": "b541361a9568d6f8d6018b36006247c82d55f90f650382fbcc673f3c41795363",
+          "screen": "L29",
+          "title": "일반 사진의 추천",
+          "png": "ipad/L29-meal-photo-suggestions.png",
+          "ax": "ipad/L29-meal-photo-suggestions.txt",
+          "ax_sha256": "0ca0632a96193d114ec76f8370d1ec2084ef6216a286b3e2d0e34cdf12bc5548"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "png_sha256": "b1481ae41df8e2cc5347ff7e3a9dac2da70c3e63f9bf98af2f6b0fe09e50c5ea",
+          "screen": "L29",
+          "title": "타르트에 에그타르트 영양 연결",
+          "png": "ipad/L29-meal-photo-chosen.png",
+          "ax": "ipad/L29-meal-photo-chosen.txt",
+          "ax_sha256": "f62024a2e2d48278d8c99fc1dfc8f78ec3ebaeb0d03fda9ce9d9c355402c13f9"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "png_sha256": "a4a6139960816bb47accf3ffb9a0de57ca32daa8fc640ff49729f28e7569d404",
+          "screen": "L27",
+          "title": "개수로 확인한 섭취량",
+          "png": "ipad/L27-meal-photo-readback.png",
+          "ax": "ipad/L27-meal-photo-readback.txt",
+          "ax_sha256": "1b925b1510288245a6ef7688582a7355c7934627723409086431e134ed62e474"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptCatalogReadback()",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "png_sha256": "c9baba8b02839b85976c53b1f0b04a961a1ea4318729d2f24847f16efa562d18",
+          "screen": "L30",
+          "title": "여러 메뉴 중 기준 선택",
+          "png": "ipad/L30-meal-receipt-suggestion.png",
+          "ax": "ipad/L30-meal-receipt-suggestion.txt",
+          "ax_sha256": "f7ca0378bc7a06ea3e370829153cba68a9e3b0076e511e84fe824844cb04b26b"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptCatalogReadback()",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "png_sha256": "79058e9d661093bfec7c0c0c573cb059289f1e84d8330475abb695a5b82d05d6",
+          "screen": "L27",
+          "title": "원문과 연결한 식품 다시 열기",
+          "png": "ipad/L27-meal-receipt-catalog.png",
+          "ax": "ipad/L27-meal-receipt-catalog.txt",
+          "ax_sha256": "8aa94e32ced2a7f192b4cd76b5464749a2abcc459cf5d794849e8f33e62e2b54"
+        }
+      ]
+    },
+    {
+      "source_commit": "d53fa38101d12820bbfc12caa72ca2eb7b49f7de",
+      "device": "iPhone Duo 접힘",
+      "xcresult": "Test-DUNEUITests-2027.01.02_19-43-34-+0900.xcresult",
+      "device_sha256": "ca5b2c370b205978c1c8fea5edb95b08064b240cd4ffa0c637aa9abfae64c527",
+      "captures": [
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptSearchAndCancel()",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "png_sha256": "023629548e11ecf0938ae377a01faeeebf7feca987ded3cab43f05d997d99a0c",
+          "screen": "L29",
+          "title": "인식한 이름과 영양 정보 추천",
+          "png": "folded/L29-meal-single-suggestions.png",
+          "ax": "folded/L29-meal-single-suggestions.txt",
+          "ax_sha256": "b43c71f2cf0176c7715bd1e7e3876eb796b8207794f577d95729bb82ef4f1dd5"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "png_sha256": "2165ebcc29ecec05501eafa6333d200e3c1e64a224508c345a293e4a1871844c",
+          "screen": "L29",
+          "title": "닭백숙 표시 분량의 절반",
+          "png": "folded/L29-meal-single-half.png",
+          "ax": "folded/L29-meal-single-half.txt",
+          "ax_sha256": "15e2ccf70b34e8b807233129f85f912028d1eab638371dbcec249139220f4a16"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "png_sha256": "dcfd595f57fcf8f50c4733754df1908dee10434faf493014be83d9626c28849f",
+          "screen": "L27",
+          "title": "원래 이름과 연결한 영양 기준",
+          "png": "folded/L27-meal-single-editor.png",
+          "ax": "folded/L27-meal-single-editor.txt",
+          "ax_sha256": "f8d30f0755f9a5f10fcfae3d709bfe42adec85729dfbc48bc3e1afc34132c056"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "png_sha256": "e21b0a4cb2cbf4c030eaacd97b901b64c92ae1b4d6439d98ed5ccd9a23fb780c",
+          "screen": "L29",
+          "title": "저장 후 이름과 영양 기준 확인",
+          "png": "folded/L29-meal-single-readback.png",
+          "ax": "folded/L29-meal-single-readback.txt",
+          "ax_sha256": "237fa0c510b1a76171a59c42ca1c259bdf650b43a8102a4d9f13672c82fd78ec"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "png_sha256": "5b546a8ff45c9c412bbf5817f456b54fd9466fe46a6605897d6f43a0b3a8b6e3",
+          "screen": "L29",
+          "title": "다른 영양 기준 선택",
+          "png": "folded/L29-meal-single-change.png",
+          "ax": "folded/L29-meal-single-change.txt",
+          "ax_sha256": "be02bbfa6fa97f2869b900df69960be0a01b13edf4f5f20603c51a8894008ddc"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "png_sha256": "c58ee17687d7649cd6e2ff3f9e70f9bbf1a929b602f8aa6aacfaee86922aa456",
+          "screen": "L29",
+          "title": "누룽지로 기준 변경",
+          "png": "folded/L29-meal-single-changed.png",
+          "ax": "folded/L29-meal-single-changed.txt",
+          "ax_sha256": "16ac8a85351b56f6d50a1a34623378802e47bab101dbbb01ef79b1c4da21c1d3"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "png_sha256": "b7a89c2612afbf79b31bd5df53c0a6bcb00e6dcb890733fcffa892e99e1cd720",
+          "screen": "L29",
+          "title": "연결 해제와 분량 유지",
+          "png": "folded/L29-meal-single-unlinked.png",
+          "ax": "folded/L29-meal-single-unlinked.txt",
+          "ax_sha256": "e4c1ff453d601ffebfcbb20e0f3727893159c5d5510b1b5f6b5b2b582e28a08b"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "png_sha256": "5bf118f735fb3e6d1bebe50c832ad48d071927c0ca2d27c084fe209612897fe8",
+          "screen": "L29",
+          "title": "이름만 저장한 뒤 다시 열기",
+          "png": "folded/L29-meal-single-name-only.png",
+          "ax": "folded/L29-meal-single-name-only.txt",
+          "ax_sha256": "e96c70be05a184088671c5718d68a9f5d21f5ea38724f234b67172dfefa88bc8"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptSearchAndCancel()",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "png_sha256": "403f8a84fa35d8e2a9b0d64202333275f170c74cd679373f3874688c5481325a",
+          "screen": "L28",
+          "title": "기준 식품 검색",
+          "png": "folded/L28-meal-single-search.png",
+          "ax": "folded/L28-meal-single-search.txt",
+          "ax_sha256": "3c6217f9b8e120c96b8145d920194c11a747689f38daf5f4b5e920f8dbe698ec"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptSearchAndCancel()",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "png_sha256": "cae864ea0ae5a8e8cf06abaed52f94b6b50a533619529c4ffd2a8e0d4846ebcb",
+          "screen": "L29",
+          "title": "검색 결과 연결",
+          "png": "folded/L29-meal-single-search-linked.png",
+          "ax": "folded/L29-meal-single-search-linked.txt",
+          "ax_sha256": "136d949301e3755c79ab9eb8d833b99ee94dc1d784cbc63f66361b4b559c1191"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptSearchAndCancel()",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "png_sha256": "c5afc70b52e91c117ea7bdb17705f45be5973b1b6c2ccec9947085b61dabc4fa",
+          "screen": "L29",
+          "title": "편집 취소 후 기준 확인",
+          "png": "folded/L29-meal-single-search-cancelled.png",
+          "ax": "folded/L29-meal-single-search-cancelled.txt",
+          "ax_sha256": "20d8155fa75e9961e2e430758232ef8b53fea581155840604e06be67dce40074"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptRenameWithoutSuggestions()",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "png_sha256": "05ad05f41c175321d15f5824b5832b370b988ab050c849127c2c4bea3230340c",
+          "screen": "L29",
+          "title": "이름 수정 뒤 추천 없음",
+          "png": "folded/L29-meal-single-no-suggestions.png",
+          "ax": "folded/L29-meal-single-no-suggestions.txt",
+          "ax_sha256": "af21febac9b6d065a57bd5ed1a900c97370eb7a532d1703858daa9ae75799d61"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptRenameWithoutSuggestions()",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "png_sha256": "20e1e1e7a21483817e434b61672247b5ca8bd6d73660baf684ae0fe9b3499420",
+          "screen": "L29",
+          "title": "수정한 이름 다시 열기",
+          "png": "folded/L29-meal-single-renamed.png",
+          "ax": "folded/L29-meal-single-renamed.txt",
+          "ax_sha256": "64ac3e4b3d023ef0d9b9f9d748b65409529aee0dfa1bb4f7163053f25d60baa3"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "png_sha256": "552110ae49bad7f378144874eddd0c28dc86410f23d168692134864aeb87f491",
+          "screen": "L29",
+          "title": "일반 사진의 추천",
+          "png": "folded/L29-meal-photo-suggestions.png",
+          "ax": "folded/L29-meal-photo-suggestions.txt",
+          "ax_sha256": "08876662eca97f533eb5849ecae7cfcf63c530facb748fb3efc909d8d7d84f42"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "png_sha256": "5702b8b2f8b75313eabe236f12539782ba430256129d72f6a8b8db45ae5fb4eb",
+          "screen": "L29",
+          "title": "타르트에 에그타르트 영양 연결",
+          "png": "folded/L29-meal-photo-chosen.png",
+          "ax": "folded/L29-meal-photo-chosen.txt",
+          "ax_sha256": "e5e116b477f6ec0c3bad8cba1e6692222193bb307d2650295849600cefe4e804"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "png_sha256": "a690556306116172e3f32f334b8687b3d5a695422da7ca087c8af864e72a610d",
+          "screen": "L27",
+          "title": "개수로 확인한 섭취량",
+          "png": "folded/L27-meal-photo-readback.png",
+          "ax": "folded/L27-meal-photo-readback.txt",
+          "ax_sha256": "0c26f71174a7a32d5179f0710dad73601ba947107ba68b0b9ef5c1bbe5604c56"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptCatalogReadback()",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "png_sha256": "d6cb3b40640fdf67c309f55e1ebc5b56e5a2936231acb44c408e53f75cd33d14",
+          "screen": "L30",
+          "title": "여러 메뉴 중 기준 선택",
+          "png": "folded/L30-meal-receipt-suggestion.png",
+          "ax": "folded/L30-meal-receipt-suggestion.txt",
+          "ax_sha256": "b3a21938c18550d73f50cab5257310480796fe872ed28df2ac78d04fcf9e9e77"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptCatalogReadback()",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "png_sha256": "0df46f796761ca3aafb8503660f42467f4ebe4c5871938c5d21d34981a71fef4",
+          "screen": "L27",
+          "title": "원문과 연결한 식품 다시 열기",
+          "png": "folded/L27-meal-receipt-catalog.png",
+          "ax": "folded/L27-meal-receipt-catalog.txt",
+          "ax_sha256": "422a18ac3d24ead840cc5150e73cccb22696d4d8d3c4e890331b1e641d9e4e6b"
+        }
+      ]
+    },
+    {
+      "source_commit": "ca0b48677bbff9409501071becdc2f7139d403aa",
+      "device": "iPhone Duo 펼침",
+      "xcresult": "Test-DUNEUITests-2027.01.02_19-59-54-+0900.xcresult",
+      "device_sha256": "ca5b2c370b205978c1c8fea5edb95b08064b240cd4ffa0c637aa9abfae64c527",
+      "captures": [
+        {
+          "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "png_sha256": "0a4739b2e72256312eafee188f5bdb1ae0d36396e8a225da6a22a95a646627f8",
+          "screen": "L29",
+          "title": "일반 사진의 추천",
+          "png": "open/L29-meal-photo-suggestions.png",
+          "ax": "open/L29-meal-photo-suggestions.txt",
+          "ax_sha256": "5bf8e89419f7849f4e8befa5c8166bbf9926d1041b0d3145a9eb054df2440c0e"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "png_sha256": "f778dbb8e6d72f3ce344708b59b57b9c0e5ffbac93c7a13e3e4542e38e93f9e7",
+          "screen": "L29",
+          "title": "타르트에 에그타르트 영양 연결",
+          "png": "open/L29-meal-photo-chosen.png",
+          "ax": "open/L29-meal-photo-chosen.txt",
+          "ax_sha256": "3418dba73cc2a631578080c63b07cfe12b5a0e07ad7c21ed22220af2af321ddc"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanPhotoSuggestionsAndPieces()",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "png_sha256": "57893b15b9350c3284c9e546bc4dc66201d9bb0f99b81de02139f8f185e9c208",
+          "screen": "L27",
+          "title": "개수로 확인한 섭취량",
+          "png": "open/L27-meal-photo-readback.png",
+          "ax": "open/L27-meal-photo-readback.txt",
+          "ax_sha256": "836af8c80818b6345a805e7697a43ba3f6969c71152a4b5a506259d651a3e078"
+        }
+      ]
+    },
+    {
+      "source_commit": "d53fa38101d12820bbfc12caa72ca2eb7b49f7de",
+      "device": "iPhone Duo 펼침",
+      "xcresult": "Test-DUNEUITests-2027.01.02_19-52-16-+0900.xcresult",
+      "device_sha256": "ca5b2c370b205978c1c8fea5edb95b08064b240cd4ffa0c637aa9abfae64c527",
+      "captures": [
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptSearchAndCancel()",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "png_sha256": "a2e7943321ed928287dbe13ba63eef7b2ba246d02e42fff4bdea0701a25e0705",
+          "screen": "L29",
+          "title": "인식한 이름과 영양 정보 추천",
+          "png": "open/L29-meal-single-suggestions.png",
+          "ax": "open/L29-meal-single-suggestions.txt",
+          "ax_sha256": "5ed9940afc944d93e2c1d6c8c0161c2c21f931c10b506c721cf41d9546d93da6"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "png_sha256": "3b6b7b832db4d0b290eb50346243f8c437162e0e8e249cbdfbfec53c4fb2cf70",
+          "screen": "L29",
+          "title": "닭백숙 표시 분량의 절반",
+          "png": "open/L29-meal-single-half.png",
+          "ax": "open/L29-meal-single-half.txt",
+          "ax_sha256": "742616f9f5c854830bcd742ac9ee65acc948c29cd4759b19bba184b4077d81de"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "png_sha256": "59b64bb0c90974a44373910be3120253ce834ba522cf49dd2ca37a6d3870beb0",
+          "screen": "L27",
+          "title": "원래 이름과 연결한 영양 기준",
+          "png": "open/L27-meal-single-editor.png",
+          "ax": "open/L27-meal-single-editor.txt",
+          "ax_sha256": "41d6fce5267cbd68570fc0a0f128813d3bffa9e7970a3497220e6bb4cb794659"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "png_sha256": "aafac90d2cb37d2cc18d146791734eeaed62f83cea8d4d97a21624be091164b7",
+          "screen": "L29",
+          "title": "저장 후 이름과 영양 기준 확인",
+          "png": "open/L29-meal-single-readback.png",
+          "ax": "open/L29-meal-single-readback.txt",
+          "ax_sha256": "4b931ccd47f8ca6141189c7d1c9d8b57339645fc19d3019dd8ceff11f79261a6"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "png_sha256": "67939b324797949ef236f975245aa390b459e2a7986a4da3039fffb1a7361c4c",
+          "screen": "L29",
+          "title": "다른 영양 기준 선택",
+          "png": "open/L29-meal-single-change.png",
+          "ax": "open/L29-meal-single-change.txt",
+          "ax_sha256": "d16feab1dd1e16639edcad953d1476e7fadb3f50e7025d601609f946dc995b1e"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "png_sha256": "1676fea24486fb6e15958ba174d5e845b9a866c60b2b20c77c63d31fdeedfb78",
+          "screen": "L29",
+          "title": "누룽지로 기준 변경",
+          "png": "open/L29-meal-single-changed.png",
+          "ax": "open/L29-meal-single-changed.txt",
+          "ax_sha256": "bc8dc3925bd3db9e60d178efd586dede5d0c7a8521a3488a3d97b48de6aae664"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "png_sha256": "06dbaf6ef7fda75f069c11f89124c049527803717a870b432f607fa464dedc0a",
+          "screen": "L29",
+          "title": "연결 해제와 분량 유지",
+          "png": "open/L29-meal-single-unlinked.png",
+          "ax": "open/L29-meal-single-unlinked.txt",
+          "ax_sha256": "3ef243f0cb1b57cd1f5816c586ba8495fe95266993f0b0754565bba3254bc3eb"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptReferenceReadback()",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "png_sha256": "98706fe62215a2c26633fb46a7f40b27e308474a742269165f7b28a36396e59c",
+          "screen": "L29",
+          "title": "이름만 저장한 뒤 다시 열기",
+          "png": "open/L29-meal-single-name-only.png",
+          "ax": "open/L29-meal-single-name-only.txt",
+          "ax_sha256": "10bef12f1926f343bc67a75cfe7a6c82e0f6c6d8b1d30d1ec96cfdf5f53bfb95"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptSearchAndCancel()",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "png_sha256": "74ed41f48cb73b0db1318e1b0a266f9553cc7a347022d3284d7b527329178cd5",
+          "screen": "L28",
+          "title": "기준 식품 검색",
+          "png": "open/L28-meal-single-search.png",
+          "ax": "open/L28-meal-single-search.txt",
+          "ax_sha256": "16a0a1bd818d27c603a495a28ce5770268f8dbe8938e1f5d5b61b938cfa0a55f"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptSearchAndCancel()",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "png_sha256": "f542d9135f8a8aabde43113832cf7f7f12f3b8f7b13f6353d0168a4987ce4365",
+          "screen": "L29",
+          "title": "검색 결과 연결",
+          "png": "open/L29-meal-single-search-linked.png",
+          "ax": "open/L29-meal-single-search-linked.txt",
+          "ax_sha256": "960f376e04bed6deaca3994decc6a3c9d717227fe69e2fa10476f4c5c4193de0"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptSearchAndCancel()",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "png_sha256": "dd37116af3216611f0012a8badb4e22ec85639befadd82d12fba08130eed7bd4",
+          "screen": "L29",
+          "title": "편집 취소 후 기준 확인",
+          "png": "open/L29-meal-single-search-cancelled.png",
+          "ax": "open/L29-meal-single-search-cancelled.txt",
+          "ax_sha256": "95c6618b335dbe097a6e310b2564b15b4a57f21a37636a96c498999126d90c7a"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptRenameWithoutSuggestions()",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "png_sha256": "0764d4936aa8ad269f619d9a5648cb16ce7e9483237c898c811958b111215275",
+          "screen": "L29",
+          "title": "이름 수정 뒤 추천 없음",
+          "png": "open/L29-meal-single-no-suggestions.png",
+          "ax": "open/L29-meal-single-no-suggestions.txt",
+          "ax_sha256": "29d5144a1e2f1a4f4f628c4145753f2b71c16576a7e2cb8d27fef4f52af64a08"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptRenameWithoutSuggestions()",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "png_sha256": "749b62aea0095a83ac2cf615c686f5711181255e381b65ca477c536ca3c529f4",
+          "screen": "L29",
+          "title": "수정한 이름 다시 열기",
+          "png": "open/L29-meal-single-renamed.png",
+          "ax": "open/L29-meal-single-renamed.txt",
+          "ax_sha256": "0a9b66a717391e1df4c8f79946ab580bf43191b72551fe68d200d6992a7fcd68"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptCatalogReadback()",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "png_sha256": "2a809d0adbe2ccf94a7bea4a11b0ca724c5f4bda74a136a9398212000dd75a62",
+          "screen": "L30",
+          "title": "여러 메뉴 중 기준 선택",
+          "png": "open/L30-meal-receipt-suggestion.png",
+          "ax": "open/L30-meal-receipt-suggestion.txt",
+          "ax_sha256": "223f48060c80b0288999422c63caf4aa8bd79f0201cb0f3c19335b2db301a2c4"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanReceiptCatalogReadback()",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "png_sha256": "75391366b590718a03c0f96295e36b800e3003f60c283796c4332349b878fcd4",
+          "screen": "L27",
+          "title": "원문과 연결한 식품 다시 열기",
+          "png": "open/L27-meal-receipt-catalog.png",
+          "ax": "open/L27-meal-receipt-catalog.txt",
+          "ax_sha256": "b16243b13043bc6dca9ef239013f195f3ff83ec0d427a68c0ca846f238b4e7bd"
+        }
+      ]
+    }
+  ]
+}
