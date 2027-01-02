@@ -164,12 +164,27 @@ final class CardioAtlasLiveRestorePresentationTests: XCTestCase {
         let result = try AppOwnedBackup.restore(restored, into: ModelContext(destination), defaults: defaults)
         XCTAssertEqual(result.archiveRowCount, 3)
 
-        // Wait for live queries in the existing window. The assertion reads only the guest pixels.
+        let reader = ModelContext(destination)
+        let restoredPin = try XCTUnwrap(reader.fetch(FetchDescriptor<WorkoutLocationRecord>()).first)
+        let restoredRecord = try XCTUnwrap(reader.fetch(FetchDescriptor<ExerciseRecord>()).first)
+        XCTAssertEqual(restoredPin.payload?.place?.name, place.name)
+        XCTAssertEqual(restoredPin.localRecordID, restoredRecord.id)
+        XCTAssertEqual(restoredRecord.healthKitWorkoutID, workoutID)
+
+        // History and heart rate cards resize as they load. Scan overlapping viewports
+        // in the same open detail, including the text below the map.
         var final: UIImage?
+        var direction: CGFloat = 1
         for attempt in 0..<15 {
-            if attempt == 7, let scroll = detailScrollView(in: host.view) {
-                let offset = min(scroll.bounds.height / 3, scroll.contentSize.height - scroll.bounds.height)
-                scroll.setContentOffset(CGPoint(x: 0, y: max(offset, 0)), animated: false)
+            if attempt > 0, let scroll = detailScrollView(in: host.view) {
+                let inset = scroll.adjustedContentInset
+                let top = -inset.top
+                let bottom = max(top, scroll.contentSize.height - scroll.bounds.height + inset.bottom)
+                let step = (scroll.bounds.height - inset.top - inset.bottom) / 2
+                let offset = min(bottom, max(top, scroll.contentOffset.y + direction * step))
+                scroll.setContentOffset(CGPoint(x: 0, y: offset), animated: false)
+                if offset == bottom { direction = -1 }
+                if offset == top { direction = 1 }
             }
             try await Task.sleep(for: .milliseconds(200))
             let image = capture(window)
