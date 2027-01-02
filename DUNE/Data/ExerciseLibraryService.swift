@@ -8,7 +8,7 @@ struct ExerciseLibraryService: ExerciseLibraryQuerying {
         let representativeByCanonicalKey: [String: ExerciseDefinition]
     }
 
-    private let exercises: [ExerciseDefinition]
+    private let searchIndex: [(exercise: ExerciseDefinition, index: ExerciseSearchIndex)]
     private let exerciseByID: [String: ExerciseDefinition]
     private let visibleExercises: [ExerciseDefinition]
     private let representativeByCanonicalKey: [String: ExerciseDefinition]
@@ -18,32 +18,21 @@ struct ExerciseLibraryService: ExerciseLibraryQuerying {
               let data = try? Data(contentsOf: url)
         else {
             AppLogger.data.error("Exercise library JSON not found in bundle")
-            self.exercises = []
-            self.exerciseByID = [:]
-            self.visibleExercises = []
-            self.representativeByCanonicalKey = [:]
+            self.init(exercises: [])
             return
         }
         do {
             let decoded = try JSONDecoder().decode([ExerciseDefinition].self, from: data)
-            let canonicalIndex = Self.buildCanonicalIndex(from: decoded)
-            self.exercises = decoded
-            self.exerciseByID = Dictionary(decoded.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-            self.visibleExercises = canonicalIndex.visibleExercises
-            self.representativeByCanonicalKey = canonicalIndex.representativeByCanonicalKey
+            self.init(exercises: decoded)
         } catch {
             AppLogger.data.error("Exercise library JSON decode failed: \(error.localizedDescription)")
-            self.exercises = []
-            self.exerciseByID = [:]
-            self.visibleExercises = []
-            self.representativeByCanonicalKey = [:]
+            self.init(exercises: [])
         }
     }
 
-    /// For testing: initialize with an explicit array
     init(exercises: [ExerciseDefinition]) {
         let canonicalIndex = Self.buildCanonicalIndex(from: exercises)
-        self.exercises = exercises
+        searchIndex = exercises.map { ($0, ExerciseSearchIndex($0)) }
         self.exerciseByID = Dictionary(exercises.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         self.visibleExercises = canonicalIndex.visibleExercises
         self.representativeByCanonicalKey = canonicalIndex.representativeByCanonicalKey
@@ -61,12 +50,13 @@ struct ExerciseLibraryService: ExerciseLibraryQuerying {
     }
 
     func search(query: String) -> [ExerciseDefinition] {
-        guard !query.isEmpty else { return visibleExercises }
+        guard !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return visibleExercises }
+        let filter = ExerciseSearchIndex.Query(query)
 
         var seenCanonicalKeys = Set<String>()
         var results: [ExerciseDefinition] = []
 
-        for exercise in exercises where Self.matchesSearchQuery(query, exercise: exercise) {
+        for (exercise, index) in searchIndex where index.matches(filter) {
             let canonicalKey = Self.canonicalKey(for: exercise)
             guard seenCanonicalKeys.insert(canonicalKey).inserted else { continue }
             results.append(representativeByCanonicalKey[canonicalKey] ?? exercise)
@@ -144,12 +134,6 @@ struct ExerciseLibraryService: ExerciseLibraryQuerying {
             exercise.localizedName.count,
             exercise.id
         )
-    }
-
-    private static func matchesSearchQuery(_ query: String, exercise: ExerciseDefinition) -> Bool {
-        exercise.localizedName.localizedCaseInsensitiveContains(query)
-            || exercise.name.localizedCaseInsensitiveContains(query)
-            || (exercise.aliases ?? []).contains { $0.localizedCaseInsensitiveContains(query) }
     }
 }
 

@@ -22,7 +22,6 @@ struct ExerciseDefinitionTests {
     @Test("Library exposes consolidated base exercises")
     func loadsConsolidatedExercises() {
         let all = library.allExercises()
-        // After variant consolidation: ~133 base exercises
         #expect(all.count >= 100)
         #expect(all.count < 200)
         #expect(all.contains { $0.id == "running" })
@@ -94,6 +93,91 @@ struct ExerciseDefinitionTests {
 
         let yoga = library.representativeExercise(byID: "yoga-recovery-flow")
         #expect(yoga?.id == "yoga")
+    }
+
+    @Test("Every bundled name and alias finds its own canonical exercise exactly once")
+    func completeSearchCoverage() throws {
+        let url = try #require(Bundle.main.url(forResource: "exercises", withExtension: "json"))
+        let definitions = try JSONDecoder().decode([ExerciseDefinition].self, from: Data(contentsOf: url))
+        #expect(definitions.count == Set(definitions.map(\.id)).count)
+        for exercise in definitions {
+            let target = try #require(library.representativeExercise(byID: exercise.id))
+            let names = Set([exercise.name, exercise.localizedName] + (exercise.aliases ?? []))
+            for name in names {
+                let hits = library.search(query: name).filter { $0.id == target.id }
+                #expect(hits.count == 1, "\(name) → \(exercise.id)")
+            }
+        }
+    }
+
+    @Test("Machine names, gym labels, abbreviations and assisted movements keep distinct identities")
+    func machineSearch() throws {
+        let queries = [
+            "암컬": "preacher-curl-machine", "프리쳐컬머신": "preacher-curl-machine",
+            "ㅍㄹㅊㅋㅁㅅ": "preacher-curl-machine", "BICEPS-CURL": "preacher-curl-machine",
+            "머신 프리처컬": "preacher-curl-machine", "롱풀": "seated-cable-row",
+            "멀티로우": "seated-row-machine", "사레레머신": "lateral-raise-machine",
+            "힙스러스트머신": "hip-thrust-machine", "펜듈럼X": "pendulum-squat",
+            "이너타이": "hip-adduction-machine", "아웃타이": "hip-abduction-machine",
+            "D.Y. Row": "dy-row-machine", "어시스트딥스": "assisted-dip", "보조턱걸이": "assisted-pull-up"
+        ]
+        for (term, id) in queries {
+            let hits = QuickStartSupport.mergedSearchResults(for: term, library: library)
+            #expect(hits.contains { $0.id == id }, "\(term) → \(id)")
+        }
+        #expect(library.search(query: "암 컬").map(\.id) == ["preacher-curl-machine"])
+        #expect(Set(library.search(query: "어시스트 친딥").map(\.id)) == ["assisted-dip", "assisted-pull-up"])
+        #expect(library.search(query: "프리처 컬").count == 3)
+        for id in ["assisted-pull-up", "assisted-dip"] {
+            #expect(library.exercise(byID: id)?.inputType == .setsReps)
+        }
+        let curl = try #require(library.exercise(byID: "preacher-curl-machine"))
+        #expect(curl.equipment == .machine && curl.inputType == .setsRepsWeight)
+        #expect(curl.primaryMuscles == [.biceps])
+    }
+
+    @Test("Every machine addition is discoverable in both languages and has an explicit icon")
+    func machineCatalogCoverage() throws {
+        let ids = [
+            "preacher-curl-machine", "triceps-extension-machine", "seated-dip-machine", "seated-row-machine",
+            "high-row-machine", "lateral-raise-machine", "hip-thrust-machine", "glute-kickback-machine",
+            "abdominal-crunch-machine", "back-extension-machine", "chest-supported-t-bar-row", "low-row-machine",
+            "pullover-machine", "torso-rotation-machine", "pendulum-squat", "belt-squat", "v-squat",
+            "kneeling-leg-curl-machine", "seated-calf-raise", "lunge-machine", "assisted-pull-up", "assisted-dip",
+            "standing-hip-abduction-machine", "decline-pec-fly-machine", "glute-press-machine",
+            "front-lat-pulldown-machine", "dy-row-machine", "decline-chest-press-machine",
+            "wide-chest-press-machine", "vertical-leg-press", "seated-leg-press", "squat-press-machine",
+            "standing-leg-curl-machine", "shrug-machine", "reverse-hyperextension", "glute-ham-raise",
+            "smith-machine-bench-press", "smith-machine-shoulder-press", "smith-machine-hip-thrust", "smith-machine-lunge"
+        ]
+        for term in ["머신", "machine"] {
+            let matches = Set(library.search(query: term).map(\.id))
+            #expect(Set(ids).subtracting(matches).isEmpty)
+        }
+        for id in ids {
+            let exercise = try #require(library.exercise(byID: id))
+            #expect(Equipment.machine.pickerEquipment.contains(exercise.equipment))
+            #expect(WorkoutSymbolCatalog.exerciseSymbols[id] != nil)
+        }
+    }
+
+    @Test("Search normalizes separators, initials and word order across names and aliases")
+    func searchNormalization() throws {
+        let bench = try #require(library.exercise(byID: "barbell-bench-press"))
+        for query in ["플랫벤치", "ㅍㄹㅂㅊ", "bench barbell", "barbell-bench", "  BaRbEll_Bench ", "바벨벤치프레스"] {
+            #expect(library.search(query: query).contains { $0.id == bench.id })
+            #expect(QuickStartSupport.matchesSearchQuery(query, in: bench))
+        }
+        #expect(library.search(query: " - ").isEmpty)
+        #expect(library.search(query: "  ").count == library.allExercises().count)
+        #expect(!QuickStartSupport.matchesSearchQuery("암 컬", in: bench))
+    }
+
+    @Test("Machine filters include specific stations without leaking unrelated equipment")
+    func pickerEquipment() {
+        #expect(Equipment.machine.pickerEquipment.isSuperset(of: [.machine, .legPressMachine, .pecDeckMachine, .cable, .cableMachine]))
+        #expect(Equipment.legPressMachine.pickerEquipment == [.legPressMachine])
+        #expect(Equipment.cableMachine.pickerEquipment == [.cableMachine, .cable])
     }
 
     @Test("Search finds exercises by name")

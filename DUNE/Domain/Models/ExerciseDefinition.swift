@@ -62,3 +62,88 @@ struct ExerciseDefinition: Codable, Identifiable, Sendable, Hashable {
         self.cardioSecondaryUnit = cardioSecondaryUnit
     }
 }
+
+/// Shared by the phone library, custom exercises and the Watch picker.
+/// Keep each name separate so a match cannot span two unrelated aliases.
+struct ExerciseSearchIndex: Sendable {
+    struct Query {
+        let compact: String
+        let initialsOnly: Bool
+        let terms: [String]
+
+        init(_ raw: String) {
+            compact = normalize(raw)
+            initialsOnly = !compact.isEmpty && compact.allSatisfy(\.isHangulInitialConsonant)
+            let words = raw.split(whereSeparator: \.isWhitespace).map { normalize(String($0)) }
+            // "암 컬" must not match every "싱글 암 … 컬" variant.
+            terms = words.count > 1 && words.allSatisfy { $0.count > 1 } ? words : []
+        }
+    }
+
+    private let names: [String]
+    private let initials: [String]
+
+    init(_ exercise: ExerciseDefinition) {
+        self.init(names: [exercise.name, exercise.localizedName] + (exercise.aliases ?? []))
+    }
+
+    init(names: [String]) {
+        self.names = names.map(Self.normalize)
+        initials = self.names.map(\.hangulInitialConsonants).filter { !$0.isEmpty }
+    }
+
+    func matches(_ query: Query) -> Bool {
+        guard !query.compact.isEmpty else { return false }
+        let candidates = query.initialsOnly ? initials : names
+        return candidates.contains { name in
+            name.contains(query.compact) || (!query.terms.isEmpty && query.terms.allSatisfy { name.contains($0) })
+        }
+    }
+
+    private static func normalize(_ raw: String) -> String {
+        raw.precomposedStringWithCanonicalMapping
+            .folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+            .filter { $0.isLetter || $0.isNumber }
+    }
+}
+
+private extension Character {
+    var isHangulInitialConsonant: Bool {
+        guard let scalar = unicodeScalars.first, unicodeScalars.count == 1 else { return false }
+        return HangulInitialConsonantMatcher.initialConsonants.contains(scalar)
+    }
+}
+
+private enum HangulInitialConsonantMatcher {
+    static let initialConsonants = Set("ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ".unicodeScalars)
+    static let table: [Character] = ["ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅉ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"]
+    static let hangulSyllableStart: UInt32 = 0xAC00
+    static let hangulSyllableEnd: UInt32 = 0xD7A3
+    static let choseongCycle: UInt32 = 588
+}
+
+private extension String {
+    var hangulInitialConsonants: String {
+        var result = String()
+
+        for scalar in unicodeScalars {
+            let value = scalar.value
+            if HangulInitialConsonantMatcher.initialConsonants.contains(scalar) {
+                result.append(Character(scalar))
+                continue
+            }
+
+            guard value >= HangulInitialConsonantMatcher.hangulSyllableStart,
+                  value <= HangulInitialConsonantMatcher.hangulSyllableEnd else {
+                continue
+            }
+
+            let offset = value - HangulInitialConsonantMatcher.hangulSyllableStart
+            let initialIndex = Int(offset / HangulInitialConsonantMatcher.choseongCycle)
+            guard HangulInitialConsonantMatcher.table.indices.contains(initialIndex) else { continue }
+            result.append(HangulInitialConsonantMatcher.table[initialIndex])
+        }
+
+        return result
+    }
+}

@@ -95,7 +95,7 @@ struct ExercisePickerView: View {
 
         // Apply equipment filter
         if let equipment = selectedEquipment {
-            let allowedEquipment = equipment.compatibleLibraryValues
+            let allowedEquipment = equipment.pickerEquipment
             libraryResults = libraryResults.filter { allowedEquipment.contains($0.equipment) }
             customResults = customResults.filter { allowedEquipment.contains($0.equipment) }
         }
@@ -552,10 +552,10 @@ struct ExercisePickerView: View {
                 }
             } label: {
                 exerciseRowContent(exercise)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .contentShape(Rectangle())
             .accessibilityIdentifier("picker-row-\(exercise.id)")
         } else {
             exerciseRowContent(exercise)

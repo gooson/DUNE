@@ -28,6 +28,17 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         captureDesignState("D05", visible: "watch-quickstart-empty-title")
     }
 
+    func testMachineAliasOpensWatchPreview() throws {
+        relaunchApp(withAdditionalArguments: ["--ui-watch-machine-search"])
+        openAllExercises()
+        let id = "watch-quickstart-exercise-preacher-curl-machine"
+        let curl = try XCTUnwrap(findQuickStartExercise(identifier: id))
+        XCTAssertFalse(app.buttons[WatchAXID.quickStartExerciseSquat].exists)
+        captureDesignState("D02-machine", visible: id)
+        curl.tap()
+        captureDesignState("P01-machine", visible: WatchAXID.workoutPreviewStartButton)
+    }
+
     func testCaptureSearchDesignMap() throws {
         openAllExercises()
         let search = app.textFields.firstMatch

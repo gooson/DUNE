@@ -1,0 +1,455 @@
+Attributes: Application, 0x1076a35c0, pid: 73843, label: '듄'
+Element subtree:
+ →Application, 0x1076a35c0, pid: 73843, label: '듄'
+    Window (Main), 0x1076a3480, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1076a2e40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1076a30c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1076a3340, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1076a2bc0, {{-402.0, -874.0}, {1206.0, 2622.0}}
+          Other, 0x1076a3980, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1076a3700, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1076a2d00, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1076a3840, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1076a0780, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10a41b0c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10a418f00, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x10a41bc00, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10a419cc0, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x10a41bac0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Templates'
+                              Button, 0x10a41abc0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Exercise'
+                              StaticText, 0x10a418780, {{159.7, 73.7}, {82.7, 20.7}}, label: 'Templates'
+                              Button, 0x10a41ad00, {{287.3, 66.0}, {41.0, 36.0}}, identifier: 'workout-weekly-plan-open', label: '주간 운동 계획'
+                              Other, 0x10a419400, {{344.3, 66.0}, {37.7, 36.0}}
+                                Other, 0x10a41b480, {{344.3, 66.0}, {37.7, 36.0}}
+                                  Button, 0x10a41a6c0, {{344.3, 66.0}, {37.7, 36.0}}, identifier: 'workout-template-list-add', label: '추가'
+                            Other, 0x10a41b700, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10a41a300, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x10a4183c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x10a419f40, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Image, 0x10a419680, {{-35.3, 0.0}, {472.7, 874.0}}
+                                    CollectionView, 0x10a41ae40, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'workout-template-list-screen'
+                                      Other, 0x10a418b40, {{-16.0, -1632.0}, {434.0, 3715.0}}
+                                      Other, 0x10a4192c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x10a419900, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x10a41b5c0, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x10a41a940, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Cell, 0x10a41b200, {{16.0, 151.0}, {370.0, 82.0}}
+                                        Other, 0x10a41af80, {{16.0, 151.0}, {370.0, 82.0}}
+                                          Other, 0x10a419b80, {{16.0, 151.0}, {370.0, 82.0}}
+                                        Other, 0x10a4197c0, {{16.0, 151.0}, {370.0, 82.0}}
+                                          Other, 0x10a419180, {{16.0, 151.0}, {370.0, 82.0}}
+                                            Other, 0x10a41be80, {{16.0, 151.0}, {370.0, 82.0}}
+                                              Button, 0x10a41aa80, {{16.0, 151.0}, {370.0, 82.0}}, identifier: 'workout-template-row-codex-circuit-builder', label: 'Codex Circuit Builder, 2종목, ·, Squat, Bench Press'
+                                                StaticText, 0x10a41b980, {{36.0, 169.7}, {167.7, 20.3}}, label: 'Codex Circuit Builder'
+                                                Image, 0x10a41a1c0, {{344.3, 170.0}, {20.0, 20.0}}, identifier: 'play.circle.fill', label: '재생'
+                                                StaticText, 0x10a41b840, {{36.0, 198.5}, {28.3, 14.3}}, label: '2종목'
+                                                StaticText, 0x10a41a080, {{68.3, 195.5}, {4.7, 20.3}}, label: '·'
+                                                StaticText, 0x10a41a440, {{77.0, 198.5}, {110.3, 14.3}}, label: 'Squat, Bench Press'
+                                      Cell, 0x10a41a800, {{16.0, 233.0}, {370.0, 82.0}}
+                                        Other, 0x10a41a580, {{16.0, 233.0}, {370.0, 82.0}}
+                                          Other, 0x10a419a40, {{16.0, 233.0}, {370.0, 82.0}}
+                                        Other, 0x10e274000, {{16.0, 233.0}, {370.0, 82.0}}
+                                          Other, 0x10e274140, {{16.0, 233.0}, {370.0, 82.0}}
+                                            Other, 0x10e274280, {{16.0, 233.0}, {370.0, 82.0}}
+                                              Button, 0x10e2743c0, {{16.0, 233.0}, {370.0, 82.0}}, identifier: 'workout-template-row-codex-strength-starter', label: 'Codex Strength Starter, 1종목, ·, Bench Press'
+                                                StaticText, 0x10e274500, {{36.0, 251.7}, {184.3, 20.3}}, label: 'Codex Strength Starter'
+                                                Image, 0x10e274640, {{344.3, 252.0}, {20.0, 20.0}}, identifier: 'play.circle.fill', label: '재생'
+                                                StaticText, 0x10e274780, {{36.0, 280.5}, {26.3, 14.3}}, label: '1종목'
+                                                StaticText, 0x10e2748c0, {{66.3, 277.5}, {4.7, 20.3}}, label: '·'
+                                                StaticText, 0x10e274a00, {{75.0, 280.5}, {70.3, 14.3}}, label: 'Bench Press'
+                                      Other, 0x10e274b40, {{36.0, 232.0}, {330.0, 1.0}}
+                                      Other, 0x10e274c80, {{369.0, 116.0}, {30.0, 675.0}}, label: '수직 스크롤 막대, 1페이지', value: 0%
+                                        Other, 0x10e274dc0, {{396.0, 781.0}, {3.0, 7.0}}
+                                      Other, 0x10e274f00, {{369.0, 116.0}, {30.0, 675.0}}, label: '수직 스크롤 막대, 1페이지', value: 0%
+                                        Other, 0x10e275040, {{396.0, 781.0}, {3.0, 7.0}}
+                            Toolbar, 0x10e275180, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: '도구 막대'
+                              Other, 0x10e2752c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10e275400, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10e275540, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x10e275680, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x10e2757c0, {{0.0, 791.0}, {402.0, 83.0}}, label: '탭 막대'
+                        Other, 0x10e275900, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x10e275a40, {{21.0, 791.0}, {95.0, 54.0}}
+                          Other, 0x10e275b80, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x10e275cc0, {{25.0, 795.0}, {95.0, 54.0}}, label: 'Today'
+                              Image, 0x10e275e00, {{60.0, 798.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: '채워진 텍스트 클립보드에 있는 하트'
+                            Button, 0x10e275f40, {{110.7, 795.0}, {95.0, 54.0}}, label: 'Activity', Selected
+                              Image, 0x10e276080, {{146.7, 799.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: '불꽃'
+                            Button, 0x10e2761c0, {{196.3, 795.0}, {95.0, 54.0}}, label: 'Wellness'
+                              Image, 0x10e276300, {{229.7, 802.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: '나뭇잎'
+                            Button, 0x10e276440, {{282.0, 795.0}, {95.0, 54.0}}, label: 'Life'
+                              Image, 0x10e276580, {{313.7, 801.3}, {32.0, 27.3}}, identifier: 'checklist', label: '체크 표시가 있는 체크리스트'
+                          Other, 0x10e2766c0, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x10e276800, {{110.7, 795.0}, {95.0, 54.0}}
+                            Other, 0x10e276940, {{110.7, 795.0}, {95.0, 54.0}}
+                              Other, 0x10e276a80, {{110.7, 795.0}, {95.0, 54.0}}
+                              Other, 0x10e276bc0, {{110.7, 795.0}, {95.0, 54.0}}
+                                Other, 0x10e276d00, {{110.7, 795.0}, {95.0, 54.0}}
+                                  Other, 0x10e276e40, {{110.7, 795.0}, {95.0, 54.0}}
+                                    Other, 0x10e276f80, {{110.7, 795.0}, {95.0, 54.0}}
+                                  Other, 0x10e2770c0, {{110.7, 795.0}, {95.0, 54.0}}
+                                Other, 0x10e277200, {{110.7, 795.0}, {95.0, 54.0}}
+                    Other, 0x10e277340, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x10e277480, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x10e2775c0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x10e277700, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x10e277840, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x10e277980, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x10e277ac0, {{0.0, 62.0}, {402.0, 778.0}}
+              Other, 0x10e277c00, {{201.0, 451.0}, {0.0, 0.0}}
+      Other, 0x10e277d40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10e277e80, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x10ad58000, {{16.0, 62.0}, {370.0, 747.4}}
+          Other, 0x10ad58140, {{16.0, 62.0}, {370.0, 747.4}}
+            Other, 0x10ad58280, {{-354.0, -685.4}, {1110.0, 2242.1}}
+            Other, 0x10ad583c0, {{16.0, 62.0}, {370.0, 747.4}}
+              Other, 0x10ad58500, {{16.0, 62.0}, {370.0, 747.4}}
+                Other, 0x10ad58640, {{16.0, 62.0}, {370.0, 747.4}}
+                  NavigationBar, 0x10ad58780, {{16.0, 76.7}, {370.0, 49.7}}, identifier: 'New Template'
+                    Other, 0x10ad588c0, {{34.4, 80.4}, {49.4, 33.1}}
+                      Other, 0x10ad58a00, {{34.4, 80.4}, {49.4, 33.1}}
+                        Button, 0x10ad58b40, {{34.4, 80.4}, {49.4, 33.1}}, identifier: 'template-form-cancel', label: '취소'
+                    StaticText, 0x10ad58c80, {{148.8, 87.5}, {104.3, 19.0}}, label: 'New Template'
+                    Other, 0x10ad58dc0, {{318.2, 80.4}, {49.4, 33.1}}
+                      Other, 0x10ad58f00, {{318.2, 80.4}, {49.4, 33.1}}
+                        Button, 0x10ad59040, {{318.2, 80.4}, {49.4, 33.1}}, identifier: 'template-form-save', label: '저장', Disabled
+                  Other, 0x10ad59180, {{16.0, 62.0}, {370.0, 747.4}}
+                    Other, 0x10ad592c0, {{16.0, 62.0}, {370.0, 747.4}}
+                      Other, 0x10ad59400, {{16.0, 62.0}, {370.0, 747.4}}
+                        Other, 0x10ad59540, {{16.0, 62.0}, {370.0, 747.4}}
+                          Image, 0x10ad59680, {{16.0, 48.8}, {370.0, 760.6}}
+                          CollectionView, 0x10ad597c0, {{16.0, 62.0}, {370.0, 747.4}}, identifier: 'template-form-screen'
+                            Other, 0x10ad59900, {{1.3, -1368.3}, {399.5, 1719.9}}
+                            Other, 0x10ad59a40, {{16.0, 62.0}, {370.0, 747.4}}
+                              Other, 0x10ad59b80, {{16.0, 62.0}, {370.0, 101.2}}
+                            Other, 0x10ad59cc0, {{16.0, 62.0}, {370.0, 747.4}}
+                            Cell, 0x10ad59e00, {{30.7, 126.4}, {340.5, 37.1}}
+                              Other, 0x10ad59f40, {{30.7, 126.4}, {340.5, 37.1}}
+                              Other, 0x10ad5a080, {{30.7, 126.4}, {340.5, 37.1}}
+                                Other, 0x10ad5a1c0, {{30.7, 126.4}, {340.5, 37.1}}
+                                  Other, 0x10ad5a300, {{30.7, 126.4}, {340.5, 37.1}}
+                                    StaticText, 0x10ad5a440, {{30.7, 126.4}, {340.5, 37.1}}, label: 'AI 운동 생성기'
+                            Cell, 0x10ad5a580, {{30.7, 163.6}, {340.5, 66.6}}
+                              Other, 0x10ad5a6c0, {{30.7, 163.6}, {340.5, 66.6}}
+                                Other, 0x10ad5a800, {{30.7, 163.6}, {340.5, 66.6}}
+                              Other, 0x10ad5a940, {{30.7, 163.6}, {340.5, 66.6}}
+                                Other, 0x10ad5aa80, {{30.7, 163.6}, {340.5, 66.6}}
+                                  Other, 0x10ad5abc0, {{30.7, 163.6}, {340.5, 66.6}}
+                                    TextField, 0x10ad5ad00, {{49.1, 177.4}, {303.7, 39.0}}, identifier: 'template-form-ai-prompt', placeholderValue: '예: 30분짜리 어깨 운동을 만들어줘'
+                                      Other, 0x10ad5ae40, {{49.1, 194.1}, {303.7, 19.5}}, label: '수평 스크롤 막대, 1페이지', value: 0%
+                                        Other, 0x10ad5af80, {{51.9, 210.8}, {298.2, 2.8}}
+                            Cell, 0x10ad5b0c0, {{30.7, 230.1}, {340.5, 57.1}}
+                              Other, 0x10ad5b200, {{30.7, 230.1}, {340.5, 57.1}}
+                                Other, 0x10ad5b340, {{30.7, 230.1}, {340.5, 57.1}}
+                              Other, 0x10ad5b480, {{30.7, 230.1}, {340.5, 57.1}}
+                                Other, 0x10ad5b5c0, {{30.7, 230.1}, {340.5, 57.1}}
+                                  Other, 0x10ad5b700, {{30.7, 230.1}, {340.5, 57.1}}
+                                    Button, 0x10ad5b840, {{30.7, 230.1}, {340.5, 57.1}}, identifier: 'template-form-ai-generate', label: '템플릿 생성', Disabled
+                                      Image, 0x10ad5b980, {{61.4, 251.6}, {14.1, 14.1}}, identifier: 'wand.and.stars', label: '별이 있는 마술 지팡이', Disabled
+                                      StaticText, 0x10ad5bac0, {{81.0, 250.4}, {63.2, 16.6}}, label: '템플릿 생성', Disabled
+                            Other, 0x10ad5bc00, {{49.1, 229.2}, {303.7, 0.9}}
+                            Cell, 0x10ad5bd40, {{30.7, 287.2}, {340.5, 48.2}}
+                              Other, 0x10ad5be80, {{30.7, 287.2}, {340.5, 48.2}}
+                                Other, 0x10ad44000, {{30.7, 287.2}, {340.5, 48.2}}
+                              Other, 0x10ad44140, {{30.7, 287.2}, {340.5, 48.2}}
+                                Other, 0x10ad44280, {{30.7, 287.2}, {340.5, 48.2}}
+                                  Other, 0x10ad443c0, {{30.7, 287.2}, {340.5, 48.2}}
+                                    StaticText, 0x10ad44500, {{30.7, 287.2}, {340.5, 48.2}}, identifier: 'template-form-ai-availability', label: '템플릿을 생성하면 현재 운동 목록이 대체됩니다.'
+                            Other, 0x10ad44640, {{81.0, 286.3}, {271.8, 0.9}}
+                            Other, 0x10ad44780, {{1.3, 351.6}, {399.5, 101.6}}
+                            Cell, 0x10ad448c0, {{30.7, 351.6}, {340.5, 37.1}}
+                              Other, 0x10ad44a00, {{30.7, 351.6}, {340.5, 37.1}}
+                              Other, 0x10ad44b40, {{30.7, 351.6}, {340.5, 37.1}}
+                                Other, 0x10ad44c80, {{30.7, 351.6}, {340.5, 37.1}}
+                                  Other, 0x10ad44dc0, {{30.7, 351.6}, {340.5, 37.1}}
+                                    StaticText, 0x10ad44f00, {{30.7, 351.6}, {340.5, 37.1}}, label: '템플릿 이름'
+                            Cell, 0x10ad45040, {{30.7, 388.7}, {340.5, 48.2}}
+                              Other, 0x10ad45180, {{30.7, 388.7}, {340.5, 48.2}}
+                                Other, 0x10ad452c0, {{30.7, 388.7}, {340.5, 48.2}}
+                              Other, 0x10ad45400, {{30.7, 388.7}, {340.5, 48.2}}
+                                Other, 0x10ad45540, {{30.7, 388.7}, {340.5, 48.2}}
+                                  Other, 0x10ad45680, {{30.7, 388.7}, {340.5, 48.2}}
+                                    TextField, 0x10ad457c0, {{49.1, 402.5}, {303.7, 20.2}}, identifier: 'template-form-name', placeholderValue: 'e.g. Push Day, Leg Day'
+                            Other, 0x10ad45900, {{1.3, 452.9}, {399.5, 1598.4}}
+                            Cell, 0x10ad45a40, {{30.7, 452.9}, {340.5, 37.1}}
+                              Other, 0x10ad45b80, {{30.7, 452.9}, {340.5, 37.1}}
+                              Other, 0x10ad45cc0, {{30.7, 452.9}, {340.5, 37.1}}
+                                Other, 0x10ad45e00, {{30.7, 452.9}, {340.5, 37.1}}
+                                  Other, 0x10ad45f40, {{30.7, 452.9}, {340.5, 37.1}}
+                                    StaticText, 0x10ad46080, {{30.7, 452.9}, {340.5, 37.1}}, label: 'Exercises (0)'
+                            Cell, 0x10ad461c0, {{30.7, 490.0}, {340.5, 48.2}}
+                              Other, 0x10ad46300, {{30.7, 490.0}, {340.5, 48.2}}
+                                Other, 0x10ad46440, {{30.7, 490.0}, {340.5, 48.2}}
+                              Other, 0x10ad46580, {{30.7, 490.0}, {340.5, 48.2}}
+                                Other, 0x10ad466c0, {{30.7, 490.0}, {340.5, 48.2}}
+                                  Other, 0x10ad46800, {{30.7, 490.0}, {340.5, 48.2}}
+                                    Button, 0x10ad46940, {{30.7, 490.0}, {340.5, 48.2}}, identifier: 'template-form-add-exercise', label: '운동 추가'
+                                      Image, 0x10ad46a80, {{50.4, 504.1}, {19.9, 19.9}}, identifier: 'plus.circle', label: '추가'
+                                      StaticText, 0x10ad46bc0, {{50.4, 504.1}, {93.9, 19.9}}, label: '운동 추가'
+                            Other, 0x10ad46d00, {{355.6, 126.4}, {27.6, 625.9}}, label: '수직 스크롤 막대, 1페이지', value: 0%
+                              Other, 0x10ad46e40, {{380.5, 350.7}, {2.8, 398.8}}
+                            Other, 0x10ad46f80, {{355.6, 126.4}, {27.6, 625.9}}, label: '수직 스크롤 막대, 1페이지', value: 0%
+                              Other, 0x10ad470c0, {{380.5, 350.7}, {2.8, 398.8}}
+                  Toolbar, 0x10ad47200, {{16.0, 62.0}, {370.0, 747.4}}, identifier: 'Toolbar', label: '도구 막대'
+                    Other, 0x10ad47340, {{16.0, 62.0}, {370.0, 747.4}}
+      Other, 0x10ad47480, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10ad475c0, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x10ad47700, {{0.0, 72.0}, {402.0, 802.0}}
+          Other, 0x10ad47840, {{0.0, 72.0}, {402.0, 802.0}}
+            Other, 0x10ad47980, {{0.0, 72.0}, {402.0, 802.0}}
+              Other, 0x10ad47ac0, {{0.0, 72.0}, {402.0, 802.0}}
+                Other, 0x10ad47c00, {{0.0, 72.0}, {402.0, 802.0}}
+                  NavigationBar, 0x10ad47d40, {{0.0, 88.0}, {402.0, 54.0}}, identifier: 'Select Exercise'
+                    Other, 0x10ad47e80, {{20.0, 92.0}, {53.7, 36.0}}
+                      Other, 0x10ad64000, {{20.0, 92.0}, {53.7, 36.0}}
+                        Button, 0x10ad64140, {{20.0, 92.0}, {53.7, 36.0}}, identifier: 'picker-cancel-button', label: '취소'
+                    StaticText, 0x10ad64280, {{140.3, 99.7}, {121.0, 20.7}}, label: 'Select Exercise'
+                    Other, 0x10ad643c0, {{346.0, 92.0}, {36.0, 36.0}}
+                      Other, 0x10ad64500, {{346.0, 92.0}, {36.0, 36.0}}
+                        Button, 0x10ad64640, {{350.3, 92.0}, {27.3, 36.0}}, identifier: 'picker-create-custom-button', label: '추가'
+                  Other, 0x10ad64780, {{0.0, 72.0}, {402.0, 802.0}}
+                    Other, 0x10ad648c0, {{0.0, 72.0}, {402.0, 802.0}}
+                      Other, 0x10ad64a00, {{0.0, 72.0}, {402.0, 802.0}}
+                        Other, 0x10ad64b40, {{0.0, 72.0}, {402.0, 802.0}}
+                          Image, 0x10ad64c80, {{0.0, 57.7}, {402.0, 816.3}}
+                          CollectionView, 0x10ad64dc0, {{0.0, 72.0}, {402.0, 802.0}}, identifier: 'picker-root-list'
+                            Other, 0x10ad64f00, {{-16.0, -1462.0}, {434.0, 1813.7}}
+                            Other, 0x10ad65040, {{0.0, 72.0}, {402.0, 802.0}}
+                              Other, 0x10ad65180, {{0.0, 72.0}, {402.0, 110.0}}
+                              Other, 0x10ad652c0, {{0.0, 748.0}, {402.0, 126.0}}
+                            Other, 0x10ad65400, {{0.0, 72.0}, {402.0, 802.0}}
+                              Other, 0x10ad65540, {{0.0, 748.0}, {402.0, 126.0}}
+                            Cell, 0x10ad65680, {{16.0, 177.0}, {370.0, 52.3}}
+                              Other, 0x10ad657c0, {{16.0, 177.0}, {370.0, 52.3}}
+                                Other, 0x10ad65900, {{16.0, 177.0}, {370.0, 52.3}}
+                                  Other, 0x10ad65a40, {{16.0, 177.0}, {370.0, 52.3}}
+                                    Other, 0x10ad65b80, {{16.0, 177.0}, {370.0, 52.3}}
+                              Other, 0x10ad65cc0, {{16.0, 177.0}, {370.0, 52.3}}
+                                Other, 0x10ad65e00, {{16.0, 177.0}, {370.0, 52.3}}
+                                  Other, 0x10ad65f40, {{16.0, 177.0}, {370.0, 52.3}}
+                                    ScrollView, 0x10ad66080, {{16.0, 192.0}, {370.0, 22.3}}, identifier: 'picker-filter-category-scroll'
+                                      Other, 0x10ad661c0, {{16.0, 192.0}, {490.0, 22.3}}
+                                        Button, 0x10ad66300, {{32.0, 192.0}, {39.0, 22.3}}, identifier: 'picker-filter-category-all', label: 'All'
+                                        Button, 0x10ad66440, {{79.0, 192.0}, {45.0, 22.3}}, identifier: 'picker-filter-category-strength', label: '근력'
+                                        Button, 0x10ad66580, {{132.0, 192.0}, {55.3, 22.3}}, identifier: 'picker-filter-category-cardio', label: '유산소'
+                                        Button, 0x10ad666c0, {{195.3, 192.0}, {48.0, 22.3}}, identifier: 'picker-filter-category-hiit', label: 'HIIT'
+                                        Button, 0x10ad66800, {{251.3, 192.0}, {55.3, 22.3}}, identifier: 'picker-filter-category-flexibility', label: '유연성'
+                                        Button, 0x10ad66940, {{314.7, 192.0}, {45.0, 22.3}}, identifier: 'picker-filter-category-bodyweight', label: '맨몸'
+                                        Button, 0x10ad66a80, {{367.7, 192.0}, {122.3, 22.3}}, identifier: 'picker-filter-user-category-11111111-1111-4111-8111-111111111111', label: 'Codex Mobility'
+                                          Image, 0x10ad66bc0, {{380.7, 197.7}, {8.0, 11.0}}, identifier: 'figure.cooldown', label: '운동 후 마무리 운동을 하는 사람'
+                                          StaticText, 0x10ad66d00, {{391.7, 196.0}, {86.3, 14.3}}, label: 'Codex Mobility'
+                            Cell, 0x10ad66e40, {{16.0, 229.3}, {370.0, 52.3}}
+                              Other, 0x10ad66f80, {{16.0, 229.3}, {370.0, 52.3}}
+                                Other, 0x10ad670c0, {{16.0, 229.3}, {370.0, 52.3}}
+                                  Other, 0x10ad67200, {{16.0, 229.3}, {370.0, 52.3}}
+                                    Other, 0x10ad67340, {{16.0, 229.3}, {370.0, 52.3}}
+                              Other, 0x10ad67480, {{16.0, 229.3}, {370.0, 52.3}}
+                                Other, 0x10ad675c0, {{16.0, 229.3}, {370.0, 52.3}}
+                                  Other, 0x10ad67700, {{16.0, 229.3}, {370.0, 52.3}}
+                                    ScrollView, 0x10ad67840, {{16.0, 247.0}, {370.0, 17.0}}, identifier: 'picker-filter-muscle-scroll'
+                                      Other, 0x10ad67980, {{16.0, 247.0}, {596.7, 17.0}}
+                                        Image, 0x10ad67ac0, {{33.3, 249.0}, {13.0, 13.3}}, identifier: 'figure.strengthtraining.traditional', label: '전통 근력 운동을 하는 사람'
+                                        Button, 0x10ad67c00, {{51.7, 247.0}, {35.3, 17.3}}, identifier: 'picker-filter-muscle-chest', label: '가슴'
+                                        Button, 0x10ad67d40, {{91.0, 247.0}, {25.7, 17.3}}, identifier: 'picker-filter-muscle-back', label: '등'
+                                        Button, 0x10ad67e80, {{120.7, 247.0}, {35.3, 17.3}}, identifier: 'picker-filter-muscle-shoulders', label: '어깨'
+                                        Button, 0x10ad78000, {{160.0, 247.0}, {35.3, 17.3}}, identifier: 'picker-filter-muscle-biceps', label: '이두'
+                                        Button, 0x10ad78140, {{199.3, 247.0}, {35.3, 17.3}}, identifier: 'picker-filter-muscle-triceps', label: '삼두'
+                                        Button, 0x10ad78280, {{238.7, 247.0}, {54.3, 17.3}}, identifier: 'picker-filter-muscle-quadriceps', label: '대퇴사두'
+                                        Button, 0x10ad783c0, {{297.0, 247.0}, {54.3, 17.3}}, identifier: 'picker-filter-muscle-hamstrings', label: '햄스트링'
+                                        Button, 0x10ad78500, {{355.3, 247.0}, {35.3, 17.3}}, identifier: 'picker-filter-muscle-glutes', label: '둔근'
+                                        Button, 0x10ad78640, {{394.7, 247.0}, {44.7, 17.3}}, identifier: 'picker-filter-muscle-calves', label: '종아리'
+                                        Button, 0x10ad78780, {{443.3, 247.0}, {35.3, 17.3}}, identifier: 'picker-filter-muscle-core', label: '코어'
+                                        Button, 0x10ad788c0, {{482.7, 247.0}, {35.3, 17.3}}, identifier: 'picker-filter-muscle-forearms', label: '전완'
+                                        Button, 0x10ad78a00, {{522.0, 247.0}, {35.3, 17.3}}, identifier: 'picker-filter-muscle-traps', label: '승모'
+                                        Button, 0x10ad78b40, {{561.3, 247.0}, {35.3, 17.3}}, identifier: 'picker-filter-muscle-lats', label: '광배'
+                            Other, 0x10ad78c80, {{36.0, 228.3}, {330.0, 1.0}}
+                            Cell, 0x10ad78dc0, {{16.0, 281.7}, {370.0, 52.3}}
+                              Other, 0x10ad78f00, {{16.0, 281.7}, {370.0, 52.3}}
+                                Other, 0x10ad79040, {{16.0, 281.7}, {370.0, 52.3}}
+                                  Other, 0x10ad79180, {{16.0, 281.7}, {370.0, 52.3}}
+                                    Other, 0x10ad792c0, {{16.0, 281.7}, {370.0, 52.3}}
+                              Other, 0x10ad79400, {{16.0, 281.7}, {370.0, 52.3}}
+                                Other, 0x10ad79540, {{16.0, 281.7}, {370.0, 52.3}}
+                                  Other, 0x10ad79680, {{16.0, 281.7}, {370.0, 52.3}}
+                                    ScrollView, 0x10ad797c0, {{16.0, 299.0}, {370.0, 17.7}}, identifier: 'picker-filter-equipment-scroll'
+                                      Other, 0x10ad79900, {{-218.3, 299.0}, {1956.7, 17.7}}
+                                        Image, 0x10ad79a40, {{-201.0, 304.0}, {14.0, 8.0}}, identifier: 'dumbbell', label: '덤벨 웨이트'
+                                        Button, 0x10ad79b80, {{-181.7, 299.0}, {51.3, 18.0}}, identifier: 'picker-filter-equipment-barbell', label: '바벨'
+                                          Image, 0x10ad79cc0, {{-173.7, 305.7}, {14.0, 4.7}}, identifier: 'barbell', label: 'barbell'
+                                          StaticText, 0x10ad79e00, {{-157.7, 301.3}, {19.3, 13.3}}, label: '바벨'
+                                        Button, 0x10ad79f40, {{-126.3, 299.0}, {51.3, 18.0}}, identifier: 'picker-filter-equipment-dumbbell', label: '덤벨'
+                                          Image, 0x10ad7a080, {{-118.3, 304.0}, {14.0, 8.0}}, identifier: 'dumbbell', label: '덤벨 웨이트'
+                                          StaticText, 0x10ad7a1c0, {{-102.3, 301.3}, {19.3, 13.3}}, label: '덤벨'
+                                        Button, 0x10ad7a300, {{-71.0, 299.0}, {60.7, 18.0}}, identifier: 'picker-filter-equipment-kettlebell', label: '케틀벨'
+                                          Image, 0x10ad7a440, {{-60.0, 302.7}, {8.0, 10.7}}, identifier: 'kettlebell', label: 'kettlebell'
+                                          StaticText, 0x10ad7a580, {{-47.0, 301.3}, {28.7, 13.3}}, label: '케틀벨'
+                                        Button, 0x10ad7a6c0, {{-6.3, 299.0}, {60.7, 18.0}}, identifier: 'picker-filter-equipment-ezBar', label: '이지바'
+                                          Image, 0x10ad7a800, {{1.7, 305.7}, {14.0, 4.7}}, identifier: 'curl.bar', label: 'curl.bar'
+                                          StaticText, 0x10ad7a940, {{17.7, 301.3}, {28.7, 13.3}}, label: '이지바'
+                                        Button, 0x10ad7aa80, {{58.3, 299.0}, {60.7, 18.0}}, identifier: 'picker-filter-equipment-trapBar', label: '트랩바'
+                                          Image, 0x10ad7abc0, {{66.3, 301.0}, {14.0, 14.0}}, label: 'WorkoutSymbols/trap-bar'
+                                          StaticText, 0x10ad7ad00, {{82.3, 301.3}, {28.7, 13.3}}, label: '트랩바'
+                                        Button, 0x10ad7ae40, {{123.0, 299.0}, {82.7, 18.0}}, identifier: 'picker-filter-equipment-smithMachine', label: '스미스 머신'
+                                          Image, 0x10ad7af80, {{131.0, 301.0}, {14.0, 14.0}}, label: 'WorkoutSymbols/smith'
+                                          StaticText, 0x10ad7b0c0, {{147.0, 301.3}, {50.7, 13.3}}, label: '스미스 머신'
+                                        Button, 0x10ad7b200, {{209.7, 299.0}, {105.0, 18.0}}, identifier: 'picker-filter-equipment-legPressMachine', label: '레그 프레스 머신'
+                                          Image, 0x10ad7b340, {{217.7, 301.0}, {14.0, 14.0}}, label: 'WorkoutSymbols/leg-press'
+                                          StaticText, 0x10ad7b480, {{233.7, 301.3}, {73.0, 13.3}}, label: '레그 프레스 머신'
+                                        Button, 0x10ad7b5c0, {{318.7, 299.0}, {95.3, 18.0}}, identifier: 'picker-filter-equipment-hackSquatMachine', label: '핵 스쿼트 머신'
+                                          Image, 0x10ad7b700, {{326.7, 301.0}, {14.0, 14.0}}, label: 'WorkoutSymbols/hack-squat'
+                                          StaticText, 0x10ad7b840, {{342.7, 301.3}, {63.3, 13.3}}, label: '핵 스쿼트 머신'
+                                        Button, 0x10ad7b980, {{418.0, 299.0}, {114.3, 18.0}}, identifier: 'picker-filter-equipment-chestPressMachine', label: '체스트 프레스 머신'
+                                          Image, 0x10ad7bac0, {{426.0, 301.0}, {14.0, 14.0}}, label: 'WorkoutSymbols/chest-press'
+                                          StaticText, 0x10ad7bc00, {{442.0, 301.3}, {82.3, 13.3}}, label: '체스트 프레스 머신'
+                                        Button, 0x10ad7bd40, {{536.3, 299.0}, {105.0, 18.0}}, identifier: 'picker-filter-equipment-shoulderPressMachine', label: '숄더 프레스 머신'
+                                          Image, 0x10ad7be80, {{544.3, 301.0}, {14.0, 14.0}}, label: 'WorkoutSymbols/shoulder-press'
+                                          StaticText, 0x10e260000, {{560.3, 301.3}, {73.0, 13.3}}, label: '숄더 프레스 머신'
+                                        Button, 0x10e260140, {{645.3, 299.0}, {95.3, 18.0}}, identifier: 'picker-filter-equipment-latPulldownMachine', label: '랫 풀다운 머신'
+                                          Image, 0x10e260280, {{656.0, 302.7}, {8.7, 10.7}}, identifier: 'lat.pulldown.machine', label: 'lat.pulldown.machine'
+                                          StaticText, 0x10e2603c0, {{669.3, 301.3}, {63.3, 13.3}}, label: '랫 풀다운 머신'
+                                        Button, 0x10e260500, {{744.7, 299.0}, {114.3, 18.0}}, identifier: 'picker-filter-equipment-legExtensionMachine', label: '레그 익스텐션 머신'
+                                          Image, 0x10e260640, {{752.7, 301.0}, {14.0, 14.0}}, label: 'WorkoutSymbols/leg-extension'
+                                          StaticText, 0x10e260780, {{768.7, 301.3}, {82.3, 13.3}}, label: '레그 익스텐션 머신'
+                                        Button, 0x10e2608c0, {{863.0, 299.0}, {86.0, 18.0}}, identifier: 'picker-filter-equipment-legCurlMachine', label: '레그 컬 머신'
+                                          Image, 0x10e260a00, {{871.0, 301.0}, {14.0, 14.0}}, label: 'WorkoutSymbols/lying-curl'
+                                          StaticText, 0x10e260b40, {{887.0, 301.3}, {54.0, 13.3}}, label: '레그 컬 머신'
+                                        Button, 0x10e260c80, {{953.0, 299.0}, {73.3, 18.0}}, identifier: 'picker-filter-equipment-pecDeckMachine', label: '펙덱 머신'
+                                          Image, 0x10e260dc0, {{961.0, 301.0}, {14.0, 14.0}}, label: 'WorkoutSymbols/pec-deck'
+                                          StaticText, 0x10e260f00, {{977.0, 301.3}, {41.3, 13.3}}, label: '펙덱 머신'
+                                        Button, 0x10e261040, {{1030.3, 299.0}, {82.7, 18.0}}, identifier: 'picker-filter-equipment-cableMachine', label: '케이블 머신'
+                                          Image, 0x10e261180, {{1040.3, 302.7}, {10.0, 10.7}}, identifier: 'cable.pulley.machine', label: 'cable.pulley.machine'
+                                          StaticText, 0x10e2612c0, {{1054.3, 301.3}, {50.7, 13.3}}, label: '케이블 머신'
+                                        Button, 0x10e261400, {{1117.0, 299.0}, {51.3, 18.0}}, identifier: 'picker-filter-equipment-machine', label: '머신'
+                                          Image, 0x10e261540, {{1125.0, 301.0}, {14.0, 14.0}}, label: 'WorkoutSymbols/machine'
+                                          StaticText, 0x10e261680, {{1141.0, 301.3}, {19.3, 13.3}}, label: '머신'
+                                        Button, 0x10e2617c0, {{1172.3, 299.0}, {60.7, 18.0}}, identifier: 'picker-filter-equipment-cable', label: '케이블'
+                                          Image, 0x10e261900, {{1182.3, 302.7}, {10.0, 10.7}}, identifier: 'cable.pulley.machine', label: 'cable.pulley.machine'
+                                          StaticText, 0x10e261a40, {{1196.3, 301.3}, {28.7, 13.3}}, label: '케이블'
+                                        Button, 0x10e261b80, {{1237.0, 299.0}, {51.3, 18.0}}, identifier: 'picker-filter-equipment-bodyweight', label: '맨몸'
+                                          Image, 0x10e261cc0, {{1248.7, 302.7}, {6.7, 10.7}}, identifier: 'figure.arms.open', label: '팔을 벌린 사람'
+                                          StaticText, 0x10e261e00, {{1261.0, 301.3}, {19.3, 13.3}}, label: '맨몸'
+                                        Button, 0x10e261f40, {{1292.3, 299.0}, {63.7, 18.0}}, identifier: 'picker-filter-equipment-pullUpBar', label: '풀업 바'
+                                          Image, 0x10e262080, {{1302.7, 302.7}, {9.3, 10.7}}, identifier: 'pullup.bar', label: 'pullup.bar'
+                                          StaticText, 0x10e2621c0, {{1316.3, 301.3}, {31.7, 13.3}}, label: '풀업 바'
+                                        Button, 0x10e262300, {{1360.0, 299.0}, {63.7, 18.0}}, identifier: 'picker-filter-equipment-dipStation', label: '딥스 바'
+                                          Image, 0x10e262440, {{1368.0, 301.0}, {14.0, 14.0}}, label: 'WorkoutSymbols/dip-station'
+                                          StaticText, 0x10e262580, {{1384.0, 301.3}, {31.7, 13.3}}, label: '딥스 바'
+                                        Button, 0x10e2626c0, {{1427.7, 299.0}, {51.3, 18.0}}, identifier: 'picker-filter-equipment-band', label: '밴드'
+                                          Image, 0x10e262800, {{1435.7, 303.7}, {14.0, 8.7}}, identifier: 'resistance.band', label: 'resistance.band'
+                                          StaticText, 0x10e262940, {{1451.7, 301.3}, {19.3, 13.3}}, label: '밴드'
+                                        Button, 0x10e262a80, {{1483.0, 299.0}, {54.3, 18.0}}, identifier: 'picker-filter-equipment-trx', label: 'TRX'
+                                          Image, 0x10e262bc0, {{1492.0, 302.7}, {12.0, 10.7}}, identifier: 'suspension.trainer', label: 'suspension.trainer'
+                                          StaticText, 0x10e262d00, {{1507.0, 301.3}, {22.3, 13.3}}, label: 'TRX'
+                                        Button, 0x10e262e40, {{1541.3, 299.0}, {70.3, 18.0}}, identifier: 'picker-filter-equipment-medicineBall', label: '메디신볼'
+                                          Image, 0x10e262f80, {{1549.3, 301.0}, {14.0, 14.0}}, label: 'WorkoutSymbols/medicine-ball'
+                                          StaticText, 0x10e2630c0, {{1565.3, 301.3}, {38.3, 13.3}}, label: '메디신볼'
+                                        Button, 0x10e263200, {{1615.7, 299.0}, {51.3, 18.0}}, identifier: 'picker-filter-equipment-stabilityBall', label: '짐볼'
+                                          Image, 0x10e263340, {{1623.7, 301.0}, {14.0, 14.0}}, label: 'WorkoutSymbols/stability-ball'
+                                          StaticText, 0x10e263480, {{1639.7, 301.3}, {19.3, 13.3}}, label: '짐볼'
+                                        Button, 0x10e2635c0, {{1671.0, 299.0}, {51.3, 18.0}}, identifier: 'picker-filter-equipment-other', label: '기타'
+                                          Image, 0x10e263700, {{1680.7, 302.7}, {10.7, 10.7}}, identifier: 'ellipsis.circle', label: '더 보기'
+                                          StaticText, 0x10e263840, {{1695.0, 301.3}, {19.3, 13.3}}, label: '기타'
+                            Other, 0x10e263980, {{36.0, 280.7}, {330.0, 1.0}}
+                            Other, 0x10e263ac0, {{-16.0, 351.7}, {434.0, 2109.3}}
+                            Cell, 0x10e263c00, {{16.0, 351.7}, {370.0, 40.3}}
+                              Other, 0x10e263d40, {{16.0, 351.7}, {370.0, 40.3}}
+                              Other, 0x10e263e80, {{16.0, 351.7}, {370.0, 40.3}}
+                                Other, 0x10e264000, {{16.0, 351.7}, {370.0, 40.3}}
+                                  Other, 0x10e264140, {{16.0, 351.7}, {370.0, 40.3}}
+                                    StaticText, 0x10e264280, {{36.0, 361.7}, {40.0, 20.3}}, label: '5종목'
+                                    Button, 0x10e2643c0, {{310.7, 364.7}, {55.3, 14.3}}, identifier: 'picker-clear-filters', label: '필터 초기화'
+                            Cell, 0x10e264500, {{16.0, 392.0}, {370.0, 89.0}}
+                              Other, 0x10e264640, {{16.0, 392.0}, {370.0, 89.0}}
+                                Other, 0x10e264780, {{16.0, 392.0}, {370.0, 89.0}}
+                              Other, 0x10e2648c0, {{16.0, 392.0}, {370.0, 89.0}}
+                                Other, 0x10e264a00, {{16.0, 392.0}, {370.0, 89.0}}
+                                  Other, 0x10e264b40, {{16.0, 392.0}, {370.0, 89.0}}
+                                    Button, 0x10e264c80, {{70.0, 407.0}, {78.0, 20.3}}, identifier: 'picker-row-leg-press', label: '레그 프레스'
+                                    Button, 0x10e264dc0, {{322.0, 414.7}, {44.0, 44.0}}, identifier: 'picker-detail-leg-press', label: '정보'
+                                    Button, 0x10e264f00, {{36.0, 423.7}, {26.0, 26.0}}, identifier: 'picker-row-leg-press', label: 'WorkoutSymbols/leg-press'
+                                    Button, 0x10e265040, {{70.0, 429.3}, {55.7, 14.3}}, identifier: 'picker-row-leg-press', label: 'Leg Press'
+                                    Button, 0x10e265180, {{70.0, 448.7}, {69.3, 14.3}}, identifier: 'picker-row-leg-press', label: '대퇴사두, 둔근'
+                                    Button, 0x10e2652c0, {{143.3, 445.7}, {4.7, 20.3}}, identifier: 'picker-row-leg-press', label: '·'
+                                    Button, 0x10e265400, {{158.0, 448.7}, {113.7, 14.3}}, identifier: 'picker-row-leg-press', label: '레그 프레스 머신'
+                                    Button, 0x10e265540, {{158.0, 449.7}, {12.0, 12.0}}, identifier: 'picker-row-leg-press', label: 'WorkoutSymbols/leg-press'
+                            Cell, 0x10e265680, {{16.0, 481.0}, {370.0, 89.0}}
+                              Other, 0x10e2657c0, {{16.0, 481.0}, {370.0, 89.0}}
+                                Other, 0x10e265900, {{16.0, 481.0}, {370.0, 89.0}}
+                              Other, 0x10e265a40, {{16.0, 481.0}, {370.0, 89.0}}
+                                Other, 0x10e265b80, {{16.0, 481.0}, {370.0, 89.0}}
+                                  Other, 0x10e265cc0, {{16.0, 481.0}, {370.0, 89.0}}
+                                    Button, 0x10e265e00, {{70.0, 496.0}, {175.0, 20.3}}, identifier: 'picker-row-narrow-stance-leg-press', label: '내로우 스탠스 레그 프레스'
+                                    Button, 0x10e265f40, {{322.0, 503.7}, {44.0, 44.0}}, identifier: 'picker-detail-narrow-stance-leg-press', label: '정보'
+                                    Button, 0x10e266080, {{36.0, 512.7}, {26.0, 26.0}}, identifier: 'picker-row-narrow-stance-leg-press', label: 'WorkoutSymbols/leg-press'
+                                    Button, 0x10e2661c0, {{70.0, 518.3}, {142.3, 14.3}}, identifier: 'picker-row-narrow-stance-leg-press', label: 'Narrow Stance Leg Press'
+                                    Button, 0x10e266300, {{70.0, 537.7}, {41.7, 14.3}}, identifier: 'picker-row-narrow-stance-leg-press', label: '대퇴사두'
+                                    Button, 0x10e266440, {{115.7, 534.7}, {4.7, 20.3}}, identifier: 'picker-row-narrow-stance-leg-press', label: '·'
+                                    Button, 0x10e266580, {{130.3, 537.7}, {113.7, 14.3}}, identifier: 'picker-row-narrow-stance-leg-press', label: '레그 프레스 머신'
+                                    Button, 0x10e2666c0, {{130.3, 538.7}, {12.0, 12.0}}, identifier: 'picker-row-narrow-stance-leg-press', label: 'WorkoutSymbols/leg-press'
+                            Other, 0x10e266800, {{192.0, 480.0}, {174.0, 1.0}}
+                            Cell, 0x10e266940, {{16.0, 570.0}, {370.0, 89.0}}
+                              Other, 0x10e266a80, {{16.0, 570.0}, {370.0, 89.0}}
+                                Other, 0x10e266bc0, {{16.0, 570.0}, {370.0, 89.0}}
+                              Other, 0x10e266d00, {{16.0, 570.0}, {370.0, 89.0}}
+                                Other, 0x10e266e40, {{16.0, 570.0}, {370.0, 89.0}}
+                                  Other, 0x10e266f80, {{16.0, 570.0}, {370.0, 89.0}}
+                                    Button, 0x10e2670c0, {{70.0, 585.0}, {126.7, 20.3}}, identifier: 'picker-row-vertical-leg-press', label: '버티컬 레그 프레스'
+                                    Button, 0x10e267200, {{322.0, 592.7}, {44.0, 44.0}}, identifier: 'picker-detail-vertical-leg-press', label: '정보'
+                                    Button, 0x10e267340, {{36.0, 601.7}, {26.0, 26.0}}, identifier: 'picker-row-vertical-leg-press', label: 'WorkoutSymbols/vertical-leg'
+                                    Button, 0x10e267480, {{70.0, 607.3}, {101.7, 14.3}}, identifier: 'picker-row-vertical-leg-press', label: 'Vertical Leg Press'
+                                    Button, 0x10e2675c0, {{70.0, 626.7}, {69.3, 14.3}}, identifier: 'picker-row-vertical-leg-press', label: '대퇴사두, 둔근'
+                                    Button, 0x10e267700, {{143.3, 623.7}, {4.7, 20.3}}, identifier: 'picker-row-vertical-leg-press', label: '·'
+                                    Button, 0x10e267840, {{158.0, 626.7}, {113.7, 14.3}}, identifier: 'picker-row-vertical-leg-press', label: '레그 프레스 머신'
+                                    Button, 0x10e267980, {{158.0, 627.7}, {12.0, 12.0}}, identifier: 'picker-row-vertical-leg-press', label: 'WorkoutSymbols/leg-press'
+                            Other, 0x10e267ac0, {{164.3, 569.0}, {201.7, 1.0}}
+                            Cell, 0x10e267c00, {{16.0, 659.0}, {370.0, 89.0}}
+                              Other, 0x10e267d40, {{16.0, 659.0}, {370.0, 89.0}}
+                                Other, 0x10e267e80, {{16.0, 659.0}, {370.0, 89.0}}
+                              Other, 0x10e268000, {{16.0, 659.0}, {370.0, 89.0}}
+                                Other, 0x10e268140, {{16.0, 659.0}, {370.0, 89.0}}
+                                  Other, 0x10e268280, {{16.0, 659.0}, {370.0, 89.0}}
+                                    Button, 0x10e2683c0, {{70.0, 674.0}, {126.7, 20.3}}, identifier: 'picker-row-seated-leg-press', label: '시티드 레그 프레스'
+                                    Button, 0x10e268500, {{322.0, 681.7}, {44.0, 44.0}}, identifier: 'picker-detail-seated-leg-press', label: '정보'
+                                    Button, 0x10e268640, {{36.0, 690.7}, {26.0, 26.0}}, identifier: 'picker-row-seated-leg-press', label: 'WorkoutSymbols/seated-leg'
+                                    Button, 0x10e268780, {{70.0, 696.3}, {98.7, 14.3}}, identifier: 'picker-row-seated-leg-press', label: 'Seated Leg Press'
+                                    Button, 0x10e2688c0, {{70.0, 715.7}, {69.3, 14.3}}, identifier: 'picker-row-seated-leg-press', label: '대퇴사두, 둔근'
+                                    Button, 0x10e268a00, {{143.3, 712.7}, {4.7, 20.3}}, identifier: 'picker-row-seated-leg-press', label: '·'
+                                    Button, 0x10e268b40, {{158.0, 715.7}, {113.7, 14.3}}, identifier: 'picker-row-seated-leg-press', label: '레그 프레스 머신'
+                                    Button, 0x10e268c80, {{158.0, 716.7}, {12.0, 12.0}}, identifier: 'picker-row-seated-leg-press', label: 'WorkoutSymbols/leg-press'
+                            Other, 0x10e268dc0, {{192.0, 658.0}, {174.0, 1.0}}
+                            Cell, 0x10e268f00, {{16.0, 748.0}, {370.0, 89.0}}
+                              Other, 0x10e269040, {{16.0, 748.0}, {370.0, 89.0}}
+                                Other, 0x10e269180, {{16.0, 748.0}, {370.0, 89.0}}
+                              Other, 0x10e2692c0, {{16.0, 748.0}, {370.0, 89.0}}
+                                Other, 0x10e269400, {{16.0, 748.0}, {370.0, 89.0}}
+                                  Other, 0x10e269540, {{16.0, 748.0}, {370.0, 89.0}}
+                                    Button, 0x10e269680, {{70.0, 763.0}, {126.7, 20.3}}, identifier: 'picker-row-squat-press-machine', label: '스쿼트 프레스 머신'
+                                    Button, 0x10e2697c0, {{322.0, 770.7}, {44.0, 44.0}}, identifier: 'picker-detail-squat-press-machine', label: '정보'
+                                    Button, 0x10e269900, {{36.0, 779.7}, {26.0, 26.0}}, identifier: 'picker-row-squat-press-machine', label: 'WorkoutSymbols/leg-press'
+                                    Button, 0x10e269a40, {{70.0, 785.3}, {119.0, 14.3}}, identifier: 'picker-row-squat-press-machine', label: 'Squat Press Machine'
+                                    Button, 0x10e269b80, {{70.0, 804.7}, {69.3, 14.3}}, identifier: 'picker-row-squat-press-machine', label: '대퇴사두, 둔근'
+                                    Button, 0x10e269cc0, {{143.3, 801.7}, {4.7, 20.3}}, identifier: 'picker-row-squat-press-machine', label: '·'
+                                    Button, 0x10e269e00, {{158.0, 804.7}, {113.7, 14.3}}, identifier: 'picker-row-squat-press-machine', label: '레그 프레스 머신'
+                                    Button, 0x10e269f40, {{158.0, 805.7}, {12.0, 12.0}}, identifier: 'picker-row-squat-press-machine', label: 'WorkoutSymbols/leg-press'
+                            Other, 0x10e26a080, {{192.0, 747.0}, {174.0, 1.0}}
+                            Other, 0x10e26a1c0, {{369.0, 142.0}, {30.0, 670.0}}, label: '수직 스크롤 막대, 2페이지', value: 0%
+                              Other, 0x10e26a300, {{396.0, 145.0}, {3.0, 55.3}}
+                            Other, 0x10e26a440, {{369.0, 142.0}, {30.0, 670.0}}, label: '수직 스크롤 막대, 2페이지', value: 0%
+                              Other, 0x10e26a580, {{396.0, 145.0}, {3.0, 55.3}}
+                  Toolbar, 0x10e26a6c0, {{0.0, 72.0}, {402.0, 802.0}}, identifier: 'Toolbar', label: '도구 막대'
+                    Other, 0x10e26a800, {{0.0, 72.0}, {402.0, 802.0}}
+                      Other, 0x10e26a940, {{0.0, 72.0}, {402.0, 802.0}}
+                        Other, 0x10e26aa80, {{0.0, 72.0}, {402.0, 802.0}}
+                          Other, 0x10e26abc0, {{0.0, 72.0}, {0.0, 0.0}}
+                            Other, 0x10e26ad00, {{28.0, 798.0}, {346.0, 48.0}}
+                              Other, 0x10e26ae40, {{28.0, 798.0}, {346.0, 48.0}}
+                                Other, 0x10e26af80, {{28.0, 808.0}, {346.0, 28.0}}
+                                  SearchField, 0x10e26b0c0, {{28.0, 808.0}, {346.0, 28.0}}, label: '운동 검색', placeholderValue: '운동 검색'
+                                    Image, 0x10e26b200, {{40.0, 812.0}, {20.7, 19.3}}, identifier: 'magnifyingglass', label: '검색'
+Path to element:
+ →Application, 0x1076a35c0, pid: 73843, label: '듄'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10e26b340, pid: 73843, label: '듄'
+  }
