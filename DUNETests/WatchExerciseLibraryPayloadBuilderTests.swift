@@ -13,9 +13,15 @@ struct WatchExerciseLibraryPayloadBuilderTests {
         )
         let decoded = try JSONDecoder().decode([WatchExerciseInfo].self, from: JSONEncoder().encode(payload))
         #expect(decoded.count == definitions.count)
-        for (exercise, item) in zip(definitions, decoded) {
-            #expect(item.id == exercise.id)
+        #expect(decoded.map(\.id) == definitions.map(\.id))
+        // Watch receives only the canonical rows. Names from hidden variants must survive, too.
+        let url = try #require(Bundle.main.url(forResource: "exercises", withExtension: "json"))
+        let bundled = try JSONDecoder().decode([ExerciseDefinition].self, from: Data(contentsOf: url))
+        for exercise in bundled {
+            let representative = try #require(library.representativeExercise(byID: exercise.id))
+            let item = try #require(decoded.first { $0.id == representative.id })
             let names = Set([item.name] + (item.aliases ?? []))
+            #expect(names.contains(exercise.localizedName))
             #expect(names.contains(exercise.name))
             #expect(names.isSuperset(of: exercise.aliases ?? []))
         }
