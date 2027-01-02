@@ -8,7 +8,6 @@ struct MealEditorSheet: View {
     @State private var searchRequest: SearchRequest?
     @State private var itemEditor: ItemEditorRequest?
     @State private var replacement: MealItem?
-    @State private var pendingResult: MealCaptureReview?
     @State private var captureContexts: [UUID: MealItemCaptureContext] = [:]
     @State private var pendingItem: MealItem?
     @State private var chooseFoodAfterEdit = false
@@ -231,13 +230,10 @@ struct MealEditorSheet: View {
             ForEach(barcodeChoices, id: \.self) { code in Button(code) { lookupCode(code) } }
             Button("Cancel", role: .cancel) {}
         }
-        .sheet(item: $captureMode, onDismiss: {
-            if let pendingResult { self.pendingResult = nil; consumeCapture(pendingResult) }
-        }) { mode in
-            MealCaptureSheet(mode: mode, store: store, remainingItems: max(0, 100 - record.items.count)) {
-                pendingResult = $0
-            }
-        }
+        .modifier(MealCaptureFlow(
+            mode: $captureMode, store: store, remainingItems: max(0, 100 - record.items.count),
+            onResult: consumeCapture
+        ))
     }
 
     private func editItem(_ item: MealItem, captureContext: MealItemCaptureContext? = nil) {

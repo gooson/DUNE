@@ -207,7 +207,7 @@ SwiftUI View와 인라인 프레젠테이션 **190개**를 화면 단위로 대�
 | L27 | 식사 추가·수정 | L01 식사 카드 | sheet | 음식·분량·개수 증감/시각/저장·삭제 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Life/MealEditorSheet.swift` |
 | L28 | 음식 찾기 | L27 | sheet | 최근 기록 우선 검색/즐겨찾기/카탈로그 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Life/MealFoodSearchSheet.swift` |
 | L29 | 음식과 분량 | L27·L28 | sheet | 출처/개당 무게/개수·g 전환/영양 기준/확인 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Life/MealEditorSheet.swift` |
-| L30 | 식사·영수증·영양표·바코드 인식 | L27 | sheet | 사진 선택/영수증 메뉴 포함·제외/추천 식품/분량 검토/복귀 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Nutrition/MealCaptureSheet.swift` |
+| L30 | 식사·영수증·영양표·바코드 인식 | L27 | sheet | [가로 타일과 촬영 대체 경로](actual/meal-source-2027-01-02/index.html) · 사진 선택/영수증 메뉴 포함·제외/추천 식품/분량 검토/복귀 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Nutrition/MealCaptureSheet.swift` |
 | L31 | 식품 DB | L28 | sheet | 기본·선택 팩/설치·삭제 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Life/MealFoodSearchSheet.swift` |
 | L32 | 건강 앱 영양 가져오기 | L01 | sheet | 출처/중복 후보/가져오기 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Life/MealHealthSheets.swift` |
 | L33 | 건강 앱 동기화 | L01 | sheet | 저장·삭제 대기/재시도 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Life/MealHealthSheets.swift` |

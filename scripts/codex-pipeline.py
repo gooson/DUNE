@@ -201,6 +201,7 @@ PARALLEL_LOCK_SOURCE_PROFILES = {
     "546636ba4a6dcddba123a69a066b19e685145d6f2962816953daa328ccee831b",
     "9b3af5d3f838cde508b3b1a553709c71310565f222506254fd90ea7af48e1f68",  # simulator inventory validation before clone
     "d634da3aa27512cc079d48538abcec27ec933f89c380bbe384127e97893f85bf",  # dedicated simulator guard after lock acquisition
+    "fd4a556a703941688f5e37b1bbffc4b0bde0568485c7dc3a75a1eff2e769fe21",  # a4177f4cc: scheme normalization and signing after lock acquisition
 }
 LOCK_SOURCE_PROFILES = {
     "90cbfa3a0ddf8cbd59be62a6f6483251e6f0a2830df5d27ca76563a0b98552dd",  # a9d4cecc
