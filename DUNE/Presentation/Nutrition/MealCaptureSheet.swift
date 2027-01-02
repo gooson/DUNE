@@ -83,7 +83,9 @@ struct MealCaptureFlow: ViewModifier {
 
     @State private var handoff = MealCaptureHandoff()
     @State private var action: MealCaptureAction?
+    // Retakes replace the same input without presenting another review or retaining the first JPEG.
     @State private var request: MealImageRequest?
+    @State private var showReview = false
     @State private var failure: LocalizedStringKey?
     @State private var pendingResult: MealCaptureReview?
 
@@ -100,17 +102,19 @@ struct MealCaptureFlow: ViewModifier {
             }
             .modifier(MealMediaPicker(action: $action, mode: handoff.mode) { source in
                 request = MealImageRequest(source: source)
+                showReview = true
             } onCameraFailure: { message in
                 failure = message
                 mode = handoff.mode
             })
-            .sheet(item: $request, onDismiss: {
+            .sheet(isPresented: $showReview, onDismiss: {
+                request = nil
                 if let pendingResult {
                     self.pendingResult = nil
                     onResult(pendingResult)
                 }
-            }) { image in
-                MealCaptureSheet(mode: handoff.mode, store: store, remainingItems: remainingItems, image: image) {
+            }) {
+                MealCaptureSheet(mode: handoff.mode, store: store, remainingItems: remainingItems, request: $request) {
                     pendingResult = $0
                 }
             }
@@ -281,7 +285,7 @@ private struct MealCaptureSheet: View {
 
     @Environment(\.dismiss) private var dismiss
     @State private var action: MealCaptureAction?
-    @State private var request: MealImageRequest
+    @Binding private var request: MealImageRequest?
     @State private var preview: UIImage?
     @State private var previewData: Data?
     @State private var result: MealCaptureResult?
@@ -292,10 +296,11 @@ private struct MealCaptureSheet: View {
     @State private var choices: [UUID: MealItem] = [:]
     @State private var excluded = Set<UUID>()
 
-    init(mode: MealCaptureMode, store: MealStore, remainingItems: Int, image: MealImageRequest,
+    init(mode: MealCaptureMode, store: MealStore, remainingItems: Int,
+         request: Binding<MealImageRequest?>,
          recognizer: any MealRecognizing = MealImageRecognizer(),
          onResult: @escaping (MealCaptureReview) -> Void) {
-        _request = State(initialValue: image)
+        _request = request
         self.mode = mode
         self.store = store
         self.remainingItems = remainingItems
@@ -378,8 +383,8 @@ private struct MealCaptureSheet: View {
         .modifier(MealMediaPicker(action: $action, mode: mode, onImage: begin) { message in
             failure = message
         })
-        .task(id: request.id) {
-            await process(request)
+        .task(id: request?.id) {
+            if let request { await process(request) }
         }
     }
 
@@ -533,7 +538,7 @@ private struct MealCaptureSheet: View {
                 data = imageData
             }
             try Task.checkCancellation()
-            guard request.id == capture.id,
+            guard request?.id == capture.id,
                   let image = InBodyReportRecognizer.thumbnail(from: data, maxEdge: 1800) else {
                 throw MealRecognitionError.invalidImage
             }
@@ -551,18 +556,18 @@ private struct MealCaptureSheet: View {
                 try Task.checkCancellation()
                 let history = ((try? store.photoHistory()) ?? []) + ((try? store.favorites()) ?? [])
                 let options = try await MealPhotoSuggestions.load(candidates, history: history)
-                guard request.id == capture.id else { return }
+                guard request?.id == capture.id else { return }
                 suggestions = options
                 recognition = .foods(candidates)
             case .label: recognition = .label(try await recognizer.recognizeLabel(imageData: data))
             case .barcode: recognition = .barcodes(try await recognizer.recognizeBarcodes(imageData: data))
             }
             try Task.checkCancellation()
-            guard request.id == capture.id else { return }
+            guard request?.id == capture.id else { return }
             result = recognition
             busy = false
         } catch {
-            guard !Task.isCancelled, request.id == capture.id else { return }
+            guard !Task.isCancelled, request?.id == capture.id else { return }
             failure = errorMessage(error)
             busy = false
         }

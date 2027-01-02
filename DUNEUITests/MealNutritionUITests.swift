@@ -747,6 +747,13 @@ final class MealNutritionUITests: UITestBaseCase {
         guard app.frame.width < 600 else { throw XCTSkip("Phone photo grid") }
         addMeal()
         tap("meal-editor-photo")
+        selectFirstLibraryImage()
+        selectFirstLibraryImage()
+        tap("meal-capture-cancel")
+        assertReturnedToMealEditor("meal-editor-photo")
+    }
+
+    private func selectFirstLibraryImage() {
         tap("meal-capture-photo")
         let photos = app.descendants(matching: .any).matching(NSPredicate(format: "label IN %@",
             ["Photos", "Photo Library", "사진", "사진 보관함", "写真"])).firstMatch
@@ -759,8 +766,6 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertTrue(photos.waitForNonExistence(timeout: 10))
         XCTAssertTrue(element("meal-capture-review").waitForExistence(timeout: 20))
         XCTAssertTrue(app.staticTexts["Synthetic rice"].exists)
-        tap("meal-capture-cancel")
-        assertReturnedToMealEditor("meal-editor-photo")
     }
 
     func testKoreanDarkMealSourceLargeText() {
