@@ -1,0 +1,320 @@
+{
+  "source_revision": "be64a8621a75ae90797b7046381c38a0ec5f78d4",
+  "origin": "XCTest, seeded simulator data",
+  "runs": [
+    {
+      "device": "iPhone 18 Pro",
+      "xcresult": "Test-DUNEUITests-2027.01.02_18-08-13-+0900.xcresult",
+      "captures": [
+        {
+          "id": "W02-lookup",
+          "title": "암 컬 검색 결과",
+          "test": "ActivityExercisePickerRegressionTests/testMachineAliasOpensPreacherCurlAndStart()",
+          "timestamp": 1798881137.038,
+          "image": {
+            "path": "phone/W02-lookup.png",
+            "sha256": "14b7f6dc1583cf9be98a7146870334255d24f116c8fec5cc3b4fcfa3aed5f730"
+          },
+          "pixels": [
+            1206,
+            2622
+          ],
+          "accessibility": {
+            "path": "phone/W02-lookup.txt",
+            "sha256": "13224d507e85f21b66285db3902ff78e04dbb889fc1714eabb714ca43be0ec0d"
+          }
+        },
+        {
+          "id": "W03",
+          "title": "프리처 컬 머신 정보",
+          "test": "ActivityExercisePickerRegressionTests/testMachineAliasOpensPreacherCurlAndStart()",
+          "timestamp": 1798881142.77,
+          "image": {
+            "path": "phone/W03.png",
+            "sha256": "82709de0efe8ab7c17b993614b561c989f02921af5e80e378705013252e5fb98"
+          },
+          "pixels": [
+            1206,
+            2622
+          ],
+          "accessibility": {
+            "path": "phone/W03.txt",
+            "sha256": "ea16a7d24f5cb46451ece47b93ea64fcaca87ecf8ee84cfda54dacc87197bae1"
+          }
+        },
+        {
+          "id": "W05",
+          "title": "프리처 컬 머신 시작 설정",
+          "test": "ActivityExercisePickerRegressionTests/testMachineAliasOpensPreacherCurlAndStart()",
+          "timestamp": 1798881151.394,
+          "image": {
+            "path": "phone/W05.png",
+            "sha256": "90a2c257f4065d2d8c3d9ebf288f668fdc94cae338b8e9efff2494945b159f7e"
+          },
+          "pixels": [
+            1206,
+            2622
+          ],
+          "accessibility": {
+            "path": "phone/W05.txt",
+            "sha256": "9f3a8f6ce9337df11e96a3e5d4ca6a0f7439b9a120a3e82c00364130052aa6de"
+          }
+        },
+        {
+          "id": "W02-leg",
+          "title": "레그 프레스 필터",
+          "test": "ActivityExercisePickerRegressionTests/testMachineFilterKeepsLegPressSeparate()",
+          "timestamp": 1798881218.72,
+          "image": {
+            "path": "phone/W02-leg.png",
+            "sha256": "9442be17188076fa0cee3f6ea68797969131166ddd5dbbc7c1a2cbcda319ef08"
+          },
+          "pixels": [
+            1206,
+            2622
+          ],
+          "accessibility": {
+            "path": "phone/W02-leg.txt",
+            "sha256": "c0670beaec6db4dd39b95eab2901f7b20926923fd51cd20da5d4d888d7df7918"
+          }
+        }
+      ],
+      "revision": "ea0b1f449ecf093ec1b27b0dd75d4c34d9976612",
+      "simulator": "iPhone 17 (iOS-27-3, iPhone-18-Pro)-wt-DUNE-5195-74a2753a5f54"
+    },
+    {
+      "device": "iPad Pro 13형 M5",
+      "xcresult": "Test-DUNEUITests-2027.01.02_18-23-43-+0900.xcresult",
+      "captures": [
+        {
+          "id": "W02-lookup",
+          "title": "암 컬 검색 결과",
+          "test": "ActivityExercisePickerRegressionTests/testMachineAliasOpensPreacherCurlAndStart()",
+          "timestamp": 1798881910.721,
+          "image": {
+            "path": "ipad-retry/W02-lookup.png",
+            "sha256": "672ee4ab488e5ccda6a15a9339ad874bf33bdecd32f4fc6475841bb273b66cae"
+          },
+          "pixels": [
+            2064,
+            2752
+          ],
+          "accessibility": {
+            "path": "ipad-retry/W02-lookup.txt",
+            "sha256": "cf51897dbcf70a2909847b11d8806cbba9ed5881315fab5d71310ea8827c1ad8"
+          }
+        },
+        {
+          "id": "W03",
+          "title": "프리처 컬 머신 정보",
+          "test": "ActivityExercisePickerRegressionTests/testMachineAliasOpensPreacherCurlAndStart()",
+          "timestamp": 1798881916.552,
+          "image": {
+            "path": "ipad-retry/W03.png",
+            "sha256": "6eea70e23e82348a3403cc7ed9e777ac26c354d488ecb7f2ff3504d5610a6d8c"
+          },
+          "pixels": [
+            2064,
+            2752
+          ],
+          "accessibility": {
+            "path": "ipad-retry/W03.txt",
+            "sha256": "bd70ec137f281ddea02ff609d4c223f50cb13ec528b57b3c163c8b6db5c41b26"
+          }
+        },
+        {
+          "id": "W05",
+          "title": "프리처 컬 머신 시작 설정",
+          "test": "ActivityExercisePickerRegressionTests/testMachineAliasOpensPreacherCurlAndStart()",
+          "timestamp": 1798881925.385,
+          "image": {
+            "path": "ipad-retry/W05.png",
+            "sha256": "7361dcf721b813bc67e3743aed68bed21cfec36ca67b633c943bb855789d206c"
+          },
+          "pixels": [
+            2064,
+            2752
+          ],
+          "accessibility": {
+            "path": "ipad-retry/W05.txt",
+            "sha256": "4ae8830f7abc90e6056a0867c404665cfd3fa24d9b0db4fc07c9f848e6f6318d"
+          }
+        }
+      ],
+      "revision": "be64a8621a75ae90797b7046381c38a0ec5f78d4",
+      "simulator": "iPad Pro 13-inch (M5) (iOS-27-3, iPad-Pro-13-inch-M5-12GB)-wt-DUNE-5195-74a2753a5f54"
+    },
+    {
+      "device": "iPhone Duo 접힘",
+      "xcresult": "Test-DUNEUITests-2027.01.02_18-17-28-+0900.xcresult",
+      "captures": [
+        {
+          "id": "W02-lookup",
+          "title": "암 컬 검색 결과",
+          "test": "ActivityExercisePickerRegressionTests/testMachineAliasOpensPreacherCurlAndStart()",
+          "timestamp": 1798881540.076,
+          "image": {
+            "path": "folded/W02-lookup.png",
+            "sha256": "a997cfb617eac911303bf3706377194bc8da018fc14ee83360957d442b5336dd"
+          },
+          "pixels": [
+            1398,
+            2034
+          ],
+          "accessibility": {
+            "path": "folded/W02-lookup.txt",
+            "sha256": "ce87fe1f2a11ed37b7216a1d5ff558a03d8337f2bc92e6eb3ffac66521714a2b"
+          }
+        },
+        {
+          "id": "W03",
+          "title": "프리처 컬 머신 정보",
+          "test": "ActivityExercisePickerRegressionTests/testMachineAliasOpensPreacherCurlAndStart()",
+          "timestamp": 1798881548.638,
+          "image": {
+            "path": "folded/W03.png",
+            "sha256": "5268af6f1ac2d5df3409a0f19a6e78e8f1454204c196d1f88582d248b9790710"
+          },
+          "pixels": [
+            1398,
+            2034
+          ],
+          "accessibility": {
+            "path": "folded/W03.txt",
+            "sha256": "dfb42a092cea808d0de8fbd845d875ccad6ffa6696947074482d27172a630e39"
+          }
+        },
+        {
+          "id": "W05",
+          "title": "프리처 컬 머신 시작 설정",
+          "test": "ActivityExercisePickerRegressionTests/testMachineAliasOpensPreacherCurlAndStart()",
+          "timestamp": 1798881562.63,
+          "image": {
+            "path": "folded/W05.png",
+            "sha256": "30a51968de97de73ebda1bfb1d5fc9a99286960af355effab4c598417d22c67f"
+          },
+          "pixels": [
+            1398,
+            2034
+          ],
+          "accessibility": {
+            "path": "folded/W05.txt",
+            "sha256": "ee3883782d578de9e9865b5080e8517923f7057124eb1b64fc8f40c67a2c2560"
+          }
+        }
+      ],
+      "before": [
+        "LCD"
+      ],
+      "after": [
+        "LCD"
+      ],
+      "revision": "ea0b1f449ecf093ec1b27b0dd75d4c34d9976612",
+      "simulator": "iPhone Duo (iOS-27-3, iPhone-Duo)-wt-DUNE-5195-74a2753a5f54"
+    },
+    {
+      "device": "iPhone Duo 펼침",
+      "xcresult": "Test-DUNEUITests-2027.01.02_18-19-34-+0900.xcresult",
+      "captures": [
+        {
+          "id": "W02-lookup",
+          "title": "암 컬 검색 결과",
+          "test": "ActivityExercisePickerRegressionTests/testMachineAliasOpensPreacherCurlAndStart()",
+          "timestamp": 1798881634.088,
+          "image": {
+            "path": "open/W02-lookup.png",
+            "sha256": "9a4a7727abcb1f3c02e361b647bf156a961c4dce84617b8f2cfdc93bd0162965"
+          },
+          "pixels": [
+            2006,
+            2852
+          ],
+          "accessibility": {
+            "path": "open/W02-lookup.txt",
+            "sha256": "bd6245f9b2fbaf6568e22006e707b0b80bb473fc1ef7b6c10dbf0e65cdaf1aaa"
+          }
+        },
+        {
+          "id": "W03",
+          "title": "프리처 컬 머신 정보",
+          "test": "ActivityExercisePickerRegressionTests/testMachineAliasOpensPreacherCurlAndStart()",
+          "timestamp": 1798881643.231,
+          "image": {
+            "path": "open/W03.png",
+            "sha256": "b1feda40d4c3bd0aa6c385a5d653a41c4534d81ab77162790a816905eecb5059"
+          },
+          "pixels": [
+            2006,
+            2852
+          ],
+          "accessibility": {
+            "path": "open/W03.txt",
+            "sha256": "b739ec7993479721e7d52f2ef47623bf68bfa6cce3c44921ac286ebf0c04c71d"
+          }
+        },
+        {
+          "id": "W05",
+          "title": "프리처 컬 머신 시작 설정",
+          "test": "ActivityExercisePickerRegressionTests/testMachineAliasOpensPreacherCurlAndStart()",
+          "timestamp": 1798881655.426,
+          "image": {
+            "path": "open/W05.png",
+            "sha256": "a3f2a56261fcfd370941765ba15ee1867dbfd5549027e7a6375862db5dc8c2c0"
+          },
+          "pixels": [
+            2006,
+            2852
+          ],
+          "accessibility": {
+            "path": "open/W05.txt",
+            "sha256": "bdc023dc328d19248f16c8613ffdba808e1a05a33742ad967925df79794d9e83"
+          }
+        }
+      ],
+      "before": [
+        "LCD-1"
+      ],
+      "after": [
+        "LCD-1"
+      ],
+      "revision": "be64a8621a75ae90797b7046381c38a0ec5f78d4",
+      "simulator": "iPhone Duo (iOS-27-3, iPhone-Duo)-wt-DUNE-5195-74a2753a5f54"
+    },
+    {
+      "device": "Apple Watch Series 12 46mm",
+      "xcresult": "Test-DUNEWatchUITests-2027.01.02_18-22-35-+0900.xcresult",
+      "captures": [
+        {
+          "id": "D02",
+          "title": "암컬 검색 결과",
+          "test": "WatchWorkoutFlowSmokeTests/testMachineAliasOpensWatchPreview()",
+          "timestamp": 1798881812.384,
+          "image": {
+            "path": "watch/D02.png",
+            "sha256": "366de20c3c0eb7f9528122a98e0312ab56e3ff0ffa19575925074a92a0437072"
+          },
+          "pixels": [
+            416,
+            496
+          ]
+        },
+        {
+          "id": "P01",
+          "title": "프리처 컬 머신 미리보기",
+          "test": "WatchWorkoutFlowSmokeTests/testMachineAliasOpensWatchPreview()",
+          "timestamp": 1798881813.086,
+          "image": {
+            "path": "watch/P01.png",
+            "sha256": "127d18dbf4b4495e3784c389b6579c78984f4857e99259a152e3e4f665b07120"
+          },
+          "pixels": [
+            416,
+            496
+          ]
+        }
+      ],
+      "revision": "be64a8621a75ae90797b7046381c38a0ec5f78d4",
+      "simulator": "DUNE-5195-machine-template-76826 (watchOS-27-3, Apple-Watch-Series-12-46mm)-wt-DUNE-5195-74a2753a5f54"
+    }
+  ]
+}
