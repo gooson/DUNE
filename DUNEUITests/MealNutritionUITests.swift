@@ -22,6 +22,9 @@ final class MealNutritionUITests: UITestBaseCase {
         if koreanSource {
             arguments += ["--ui-test-style", "dark", "--ui-test-theme", "nacre"]
         }
+        if name.contains("testKoreanDarkMealSourceLargeText") {
+            arguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        }
         if koreanReceipt {
             arguments.append("--ui-test-meal-receipt")
         }
@@ -740,6 +743,42 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertTrue(reveal("meal-editor-search").isHittable)
     }
 
+    func testCaptureLibraryImageReview() throws {
+        guard app.frame.width < 600 else { throw XCTSkip("Phone photo grid") }
+        addMeal()
+        tap("meal-editor-photo")
+        tap("meal-capture-photo")
+        let photos = app.descendants(matching: .any).matching(NSPredicate(format: "label IN %@",
+            ["Photos", "Photo Library", "사진", "사진 보관함", "写真"])).firstMatch
+        XCTAssertTrue(photos.waitForExistence(timeout: 15))
+        XCTAssertTrue(element("meal-capture-source-title").waitForNonExistence(timeout: 5))
+        // Photos exposes a remote grid. Use the same header-relative first cell as InBodyImportUITests.
+        let halfCell = app.frame.width / 6
+        app.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: halfCell, dy: photos.frame.maxY + halfCell)).tap()
+        XCTAssertTrue(photos.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(element("meal-capture-review").waitForExistence(timeout: 20))
+        XCTAssertTrue(app.staticTexts["Synthetic rice"].exists)
+        tap("meal-capture-cancel")
+        assertReturnedToMealEditor("meal-editor-photo")
+    }
+
+    func testKoreanDarkMealSourceLargeText() {
+        addMeal()
+        tap("meal-editor-photo")
+        let title = element("meal-capture-source-title")
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        XCTAssertEqual(title.label, "식사 사진")
+        for id in ["meal-capture-cancel", "meal-capture-photo", "meal-capture-camera"] {
+            let button = app.buttons[id]
+            XCTAssertTrue(waitForMealControl(button), id)
+            XCTAssertTrue(app.frame.contains(button.frame), id)
+        }
+        captureMeal("meal-ko-dark-source-large-text")
+        tap("meal-capture-cancel")
+        XCTAssertTrue(title.waitForNonExistence(timeout: 5))
+    }
+
     func testCaptureEntryAndCancel() {
         addMeal()
         tap("meal-editor-photo")
@@ -752,7 +791,7 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertTrue(photos.waitForExistence(timeout: 15))
         captureMeal("meal-capture-native-picker")
         let cancel = app.buttons.matching(NSPredicate(format: "label IN %@ AND NOT (identifier IN %@)",
-            ["Cancel", "취소"], ["meal-editor-cancel", "meal-capture-cancel"])).firstMatch
+            ["Cancel", "취소", "キャンセル"], ["meal-editor-cancel", "meal-capture-cancel"])).firstMatch
         guard waitForMealControl(cancel), !element("meal-editor-cancel").isHittable else {
             XCTFail("The native photo picker must expose a hittable cancel button")
             return
