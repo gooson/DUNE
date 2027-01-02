@@ -409,7 +409,7 @@ struct MealItemEditorSheet: View {
                     TextField("Food name", text: Binding(
                         get: { item.displayName },
                         set: { item.name = String($0.prefix(160)) }
-                    ), axis: .vertical)
+                    ), axis: item.isRecognizedFood ? .vertical : .horizontal)
                         .font(item.isRecognizedFood ? .title3.weight(.semibold) : .body)
                         .focused($textFocused, equals: "name")
                         .disabled(item.hasAbsoluteNutrients == true)

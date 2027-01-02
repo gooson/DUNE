@@ -748,7 +748,7 @@ final class MealNutritionUITests: UITestBaseCase {
         addMeal()
         tap("meal-editor-photo")
         tap("meal-capture-fixture")
-        let field = app.textFields["meal-item-name"].firstMatch
+        let field = element("meal-item-name")
         XCTAssertTrue(field.waitForExistence(timeout: 30))
         XCTAssertEqual(field.value as? String, expectedName)
         XCTAssertFalse(element("meal-capture-review").exists)
