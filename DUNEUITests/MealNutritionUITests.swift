@@ -749,23 +749,35 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertTrue(reveal("meal-editor-search").isHittable)
     }
 
-    func testCaptureLibraryImageReview() {
+    func testCaptureLibraryImageReview() throws {
         addMeal()
         tap("meal-editor-photo")
-        selectFirstLibraryImage()
-        selectFirstLibraryImage()
+        selectLibraryImage(at: 0)
+        let preview = app.images["Selected photo"].firstMatch
+        XCTAssertTrue(preview.waitForExistence(timeout: 5))
+        let original = try XCTUnwrap(preview.screenshot().image.cgImage?.dataProvider?.data) as Data
+        selectLibraryImage(at: 1)
+        // The recognizer fixture always returns rice. Verify the actual photo changed.
+        let replacement = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            guard preview.exists, !preview.frame.isEmpty,
+                  let pixels = preview.screenshot().image.cgImage?.dataProvider?.data else { return false }
+            return (pixels as Data) != original
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [replacement], timeout: 10), .completed)
+        XCTAssertTrue(waitForMealControl(element("meal-capture-review")))
+        XCTAssertTrue(app.staticTexts["Synthetic rice"].exists)
         tap("meal-capture-cancel")
         assertReturnedToMealEditor("meal-editor-photo")
     }
 
-    private func selectFirstLibraryImage() {
+    private func selectLibraryImage(at index: Int) {
         tap("meal-capture-photo")
         let photos = app.descendants(matching: .any).matching(NSPredicate(format: "label IN %@",
             ["Photos", "Photo Library", "사진", "사진 보관함", "写真"])).firstMatch
         XCTAssertTrue(photos.waitForExistence(timeout: 15))
         XCTAssertTrue(element("meal-capture-source-title").waitForNonExistence(timeout: 5))
         // The privacy banner above the grid is optional. Anchor the tap to the actual asset.
-        let asset = app.images.matching(identifier: "PXGGridLayout-Info").firstMatch
+        let asset = app.images.matching(identifier: "PXGGridLayout-Info").element(boundBy: index)
         guard asset.waitForExistence(timeout: 10), !asset.frame.isEmpty, app.frame.contains(asset.frame) else {
             XCTFail("Expected a selectable photo in the simulator library")
             return
