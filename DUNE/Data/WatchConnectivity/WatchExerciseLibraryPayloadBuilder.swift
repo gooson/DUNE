@@ -237,7 +237,7 @@ enum WatchExerciseLibraryPayloadBuilder {
                 usageCount: retained?.usageCount ?? entry?.usageCount ?? 0,
                 equipment: definition.equipment == .other ? nil : definition.equipment.rawValue,
                 cardioSecondaryUnit: definition.cardioSecondaryUnit?.rawValue,
-                aliases: definition.aliases,
+                aliases: definition.watchSearchAliases,
                 procedureSets: procedure?.sets ?? retained?.procedureSets,
                 procedureUpdatedAt: procedure?.updatedAt ?? retained?.procedureUpdatedAt,
                 progressionIncrementKg: progressionIncrement,
@@ -247,5 +247,13 @@ enum WatchExerciseLibraryPayloadBuilder {
                     : latestNotes[definition.id].flatMap { $0.text.isEmpty ? nil : $0.text }
             )
         }
+    }
+}
+
+private extension ExerciseDefinition {
+    // The Watch receives localizedName as its only display name.
+    var watchSearchAliases: [String]? {
+        guard name != localizedName, aliases?.contains(name) != true else { return aliases }
+        return [name] + (aliases ?? [])
     }
 }

@@ -10,6 +10,42 @@ final class ActivityExercisePickerRegressionTests: ActivityExerciseSeededUITestB
         static let createdTemplateName = "Codex Picker Template"
     }
 
+    func testMachineAliasOpensPreacherCurlAndStart() throws {
+        openQuickStartPicker()
+        XCTAssertTrue(app.fillTextInput(AXID.pickerSearchField, with: "ArmCurl"))
+        dismissSearchKeyboardIfPresent()
+        let id = "preacher-curl-machine"
+        let info = app.descendants(matching: .any)[AXID.pickerExerciseDetailButton(id)].firstMatch
+        XCTAssertTrue(info.waitForExistence(timeout: 8) && info.isHittable)
+        XCTAssertFalse(app.buttons[AXID.pickerExerciseRow("preacher-curl")].exists)
+        VisualAudit.capture("W02 curl machine alias")
+        info.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)[AXID.exerciseDetailScreen].firstMatch.waitForExistence(timeout: 8))
+        VisualAudit.capture("W03 curl machine detail")
+        XCTAssertTrue(app.waitAndTap(AXID.exerciseDetailClose))
+        let row = app.buttons[AXID.pickerExerciseRow(id)].firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 8) && row.isHittable)
+        row.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)[AXID.exerciseStartScreen].firstMatch.waitForExistence(timeout: 10))
+        VisualAudit.capture("W05 curl machine start")
+    }
+
+    func testMachineFilterKeepsLegPressSeparate() throws {
+        openTemplateFormPicker()
+        XCTAssertTrue(tapHorizontalPickerChip(
+            AXID.pickerFilterEquipment("legPressMachine"), in: AXID.pickerFilterEquipmentScroll
+        ))
+        let press = AXID.pickerExerciseDetailButton("vertical-leg-press")
+        XCTAssertTrue(scrollPickerToHittableElementIfNeeded(press, maxSwipes: 6))
+        XCTAssertFalse(app.descendants(matching: .any)[AXID.pickerExerciseDetailButton("preacher-curl-machine")].firstMatch.exists)
+        VisualAudit.capture("W02 leg press filter")
+        let rowID = AXID.pickerExerciseRow("vertical-leg-press")
+        let row = app.descendants(matching: .any)[rowID].firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5) && row.isHittable)
+        row.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)[AXID.templateFormScreen].firstMatch.waitForExistence(timeout: 8))
+    }
+
     func testQuickStartPickerShowsHubSectionsAndStartsTemplateLane() throws {
         openQuickStartPicker()
 

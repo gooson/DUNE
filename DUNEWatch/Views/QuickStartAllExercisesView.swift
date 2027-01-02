@@ -5,8 +5,12 @@ import SwiftUI
 struct QuickStartAllExercisesView: View {
     @Environment(WatchConnectivityManager.self) private var connectivity
 
-    @State private var searchText = ProcessInfo.processInfo.arguments.contains("--uitesting-watch")
-        && ProcessInfo.processInfo.arguments.contains("--ui-watch-no-search-results") ? "zzzxq" : ""
+    @State private var searchText: String = {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard arguments.contains("--uitesting-watch") else { return "" }
+        if arguments.contains("--ui-watch-no-search-results") { return "zzzxq" }
+        return arguments.contains("--ui-watch-machine-search") ? "암컬" : ""
+    }()
     @State private var selectedCategory: WatchExerciseCategory?
     @State private var cachedFiltered: [WatchExerciseInfo] = []
     @State private var cachedRecent: [WatchExerciseInfo] = []
@@ -16,18 +20,6 @@ struct QuickStartAllExercisesView: View {
 
     private var isSearching: Bool { !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
     private var isFilterActive: Bool { selectedCategory != nil }
-    private var exerciseLibrarySnapshot: [String] {
-        connectivity.exerciseLibrary.map { exercise in
-            let weight = exercise.defaultWeightKg?.description ?? "nil"
-            let reps = exercise.defaultReps.map(String.init) ?? "nil"
-            let equipment = exercise.equipment ?? "nil"
-            let lastUsedAt = exercise.lastUsedAt?.timeIntervalSince1970.description ?? "nil"
-            let procedureCount = exercise.procedureSets?.count ?? 0
-            let procedureUpdatedAt = exercise.procedureUpdatedAt?.timeIntervalSince1970.description ?? "nil"
-            let progressionIncrementKg = exercise.progressionIncrementKg?.description ?? "nil"
-            return "\(exercise.id)-\(exercise.inputType)-\(exercise.defaultSets)-\(reps)-\(weight)-\(equipment)-\(exercise.isPreferred)-\(lastUsedAt)-\(exercise.usageCount)-\(procedureCount)-\(procedureUpdatedAt)-\(progressionIncrementKg)"
-        }
-    }
 
     var body: some View {
         Group {
@@ -142,7 +134,7 @@ struct QuickStartAllExercisesView: View {
         }
         .onChange(of: searchText) { _, _ in rebuildLists() }
         .onChange(of: selectedCategory) { _, _ in rebuildLists() }
-        .onChange(of: exerciseLibrarySnapshot) { _, _ in rebuildLists() }
+        .onChange(of: connectivity.exerciseLibraryRevision) { _, _ in rebuildLists() }
     }
 
     private func exerciseRow(_ exercise: WatchExerciseInfo) -> some View {

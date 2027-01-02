@@ -46,7 +46,9 @@ struct WorkoutSymbolCatalogTests {
     func availabilityFallbacks() {
         let all = Array(WorkoutSymbolCatalog.exerciseSymbols.values) + Array(WorkoutSymbolCatalog.equipmentSymbols.values)
         let newerSymbols = all.filter { $0.fallback != nil }
-        #expect(newerSymbols.count == 14)
+        #expect(newerSymbols.count == 15)
+        #expect(WorkoutSymbolCatalog.exerciseSymbols["front-lat-pulldown-machine"] ==
+                .system("lat.pulldown.machine", fallback: "lat-pulldown"))
         for symbol in newerSymbols {
             #expect(symbol.resolved(supportsNewSymbols: true) == symbol.primary)
             #expect(symbol.resolved(supportsNewSymbols: false) == symbol.fallback)
