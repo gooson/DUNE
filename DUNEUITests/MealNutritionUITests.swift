@@ -648,9 +648,11 @@ final class MealNutritionUITests: UITestBaseCase {
         let cancel = app.buttons["meal-capture-cancel"]
         XCTAssertTrue(title.waitForExistence(timeout: 5))
         XCTAssertEqual(title.label, expectedTitle)
+        // On the unfolded Duo, controls use the rotated window's coordinates.
+        let viewport = app.windows.firstMatch.frame
         for control in [photo, camera, cancel] {
             XCTAssertTrue(waitForMealControl(control), control.identifier)
-            XCTAssertTrue(app.frame.contains(control.frame))
+            XCTAssertTrue(viewport.contains(control.frame), "\(control.identifier) \(control.frame) outside \(viewport)")
             XCTAssertFalse(control.label.isEmpty)
         }
         XCTAssertFalse(element("meal-capture-fixture").exists)
@@ -660,7 +662,7 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertEqual(photo.frame.width, camera.frame.width, accuracy: 1)
         XCTAssertEqual(photo.frame.height, camera.frame.height, accuracy: 1)
         XCTAssertGreaterThanOrEqual(photo.frame.height, 44)
-        XCTAssertLessThan(photo.frame.maxY - title.frame.minY, app.frame.height / 2)
+        XCTAssertLessThan(photo.frame.maxY - title.frame.minY, viewport.height / 2)
     }
 
     private func assertReturnedToMealEditor(_ entry: String) {
