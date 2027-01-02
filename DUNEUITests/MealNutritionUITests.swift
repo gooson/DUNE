@@ -716,7 +716,11 @@ final class MealNutritionUITests: UITestBaseCase {
         addMeal()
         tap("meal-editor-photo")
         assertCaptureSource("Meal Photo")
-        element("meal-capture-source-title").swipeDown()
+        let handle = app.buttons["SheetGrabber"].firstMatch
+        XCTAssertTrue(handle.waitForExistence(timeout: 5))
+        let start = handle.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.98))
+        start.press(forDuration: 0.1, thenDragTo: end, withVelocity: .fast, thenHoldForDuration: 0)
         assertReturnedToMealEditor("meal-editor-photo")
         tap("meal-editor-photo")
         assertCaptureSource("Meal Photo")
@@ -743,8 +747,7 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertTrue(reveal("meal-editor-search").isHittable)
     }
 
-    func testCaptureLibraryImageReview() throws {
-        guard app.frame.width < 600 else { throw XCTSkip("Phone photo grid") }
+    func testCaptureLibraryImageReview() {
         addMeal()
         tap("meal-editor-photo")
         selectFirstLibraryImage()
@@ -759,10 +762,13 @@ final class MealNutritionUITests: UITestBaseCase {
             ["Photos", "Photo Library", "사진", "사진 보관함", "写真"])).firstMatch
         XCTAssertTrue(photos.waitForExistence(timeout: 15))
         XCTAssertTrue(element("meal-capture-source-title").waitForNonExistence(timeout: 5))
-        // Photos exposes a remote grid. Use the same header-relative first cell as InBodyImportUITests.
-        let halfCell = app.frame.width / 6
-        app.coordinate(withNormalizedOffset: .zero)
-            .withOffset(CGVector(dx: halfCell, dy: photos.frame.maxY + halfCell)).tap()
+        // The privacy banner above the grid is optional. Anchor the tap to the actual asset.
+        let asset = app.images.matching(identifier: "PXGGridLayout-Info").firstMatch
+        guard asset.waitForExistence(timeout: 10), !asset.frame.isEmpty, app.frame.contains(asset.frame) else {
+            XCTFail("Expected a selectable photo in the simulator library")
+            return
+        }
+        asset.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         XCTAssertTrue(photos.waitForNonExistence(timeout: 10))
         XCTAssertTrue(element("meal-capture-review").waitForExistence(timeout: 20))
         XCTAssertTrue(app.staticTexts["Synthetic rice"].exists)
