@@ -400,6 +400,8 @@ final class WatchConnectivityManager: NSObject {
 
     /// Exercise library transferred from iPhone
     private(set) var exerciseLibrary: [WatchExerciseInfo] = []
+    /// WatchExerciseInfo equality compares IDs only. Also invalidate open lists on alias-only syncs.
+    private(set) var exerciseLibraryRevision = 0
     /// Cached exact-ID lookup for routine cards and preview resolution.
     private(set) var exerciseLibraryByID: [String: WatchExerciseInfo] = [:]
     /// Workout templates transferred from iPhone (fallback path when CloudKit is delayed/disabled).
@@ -524,6 +526,13 @@ final class WatchConnectivityManager: NSObject {
                     cardioSecondaryUnit: nil
                 )
             ]
+            if arguments.contains("--ui-watch-machine-search") {
+                exercises.append(WatchExerciseInfo(
+                    id: "preacher-curl-machine", name: "프리처 컬 머신", inputType: "setsRepsWeight",
+                    defaultSets: 3, defaultReps: 10, defaultWeightKg: nil, equipment: "machine",
+                    cardioSecondaryUnit: nil, aliases: ["암 컬", "Biceps Curl Machine"]
+                ))
+            }
             if resolvedUITestScenario == .responsiveLayout {
                 if arguments.contains("--ui-watch-treadmill-walking") {
                     exercises.append(WatchExerciseInfo(
@@ -1158,6 +1167,7 @@ extension WatchConnectivityManager {
 
     private func setExerciseLibrary(_ exercises: [WatchExerciseInfo]) {
         exerciseLibrary = exercises
+        exerciseLibraryRevision &+= 1
         exerciseLibraryByID = Dictionary(
             exercises.map { ($0.id, $0) },
             uniquingKeysWith: { first, _ in first }

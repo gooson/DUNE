@@ -528,6 +528,15 @@ enum WatchExerciseCategory: CaseIterable, Sendable {
         [.strength, .bodyweight, .cardio, .hiit, .flexibility, .other]
     }
 
+    init(exercise: WatchExerciseInfo) {
+        // Assisted stations use reps to keep counterweight out of added-load records.
+        if exercise.equipment == "machine", ["setsReps", "bodyweight_reps"].contains(exercise.inputType) {
+            self = .strength
+        } else {
+            self.init(inputTypeRaw: exercise.inputType)
+        }
+    }
+
     init(inputTypeRaw: String) {
         switch inputTypeRaw {
         case "setsRepsWeight", "weight_reps":
@@ -560,7 +569,7 @@ enum WatchExerciseCategory: CaseIterable, Sendable {
 func groupedWatchExercisesByCategory(
     _ exercises: [WatchExerciseInfo]
 ) -> [(category: WatchExerciseCategory, exercises: [WatchExerciseInfo])] {
-    let grouped = Dictionary(grouping: exercises) { WatchExerciseCategory(inputTypeRaw: $0.inputType) }
+    let grouped = Dictionary(grouping: exercises) { WatchExerciseCategory(exercise: $0) }
     return WatchExerciseCategory.ordered.compactMap { category in
         guard let items = grouped[category], !items.isEmpty else { return nil }
         return (category: category, exercises: items)
@@ -572,80 +581,42 @@ func filterWatchExercises(
     query: String,
     category: WatchExerciseCategory?
 ) -> [WatchExerciseInfo] {
-    let normalizedQuery = normalizedSearchToken(query)
-    let queryTerms = normalizedQuery.split(separator: " ").map(String.init)
-
+    let search = ExerciseSearchIndex.Query(query)
+    let terms = query.split(whereSeparator: \.isWhitespace).map { ExerciseSearchIndex.Query(String($0)) }
     return exercises.filter { exercise in
-        if let category, WatchExerciseCategory(inputTypeRaw: exercise.inputType) != category {
-            return false
-        }
-        guard !queryTerms.isEmpty else { return true }
-        let tokens = searchTokens(for: exercise)
-        return queryTerms.allSatisfy { term in
-            tokens.contains(where: { $0.contains(term) })
-        }
+        let exerciseCategory = WatchExerciseCategory(exercise: exercise)
+        if let category, exerciseCategory != category { return false }
+        guard !terms.isEmpty else { return true }
+        let names = [exercise.name, exercise.id] + (exercise.aliases ?? [])
+        let keywords = categorySearchKeywords(for: exerciseCategory)
+            + (exercise.equipment.map(equipmentSearchKeywords) ?? [])
+        let index = ExerciseSearchIndex(names: names + keywords)
+        if index.matches(search) { return true }
+        // Preserve combined category, equipment and name searches.
+        guard terms.count > 1, terms.allSatisfy({ index.matches($0) }) else { return false }
+        let keywordIndex = ExerciseSearchIndex(names: keywords)
+        return terms.contains(where: keywordIndex.matches)
     }
 }
 
-private func searchTokens(for exercise: WatchExerciseInfo) -> Set<String> {
-    var tokens: Set<String> = []
-    let category = WatchExerciseCategory(inputTypeRaw: exercise.inputType)
-
-    let baseCandidates = [exercise.name, exercise.id] + (exercise.aliases ?? [])
-    for candidate in baseCandidates {
-        let token = normalizedSearchToken(candidate)
-        if !token.isEmpty {
-            tokens.insert(token)
-        }
-    }
-
-    tokens.formUnion(categorySearchKeywords(for: category))
-
-    if let equipment = exercise.equipment {
-        tokens.formUnion(equipmentSearchKeywords(for: equipment))
-    }
-
-    return tokens
-}
-
-private func normalizedSearchToken(_ raw: String) -> String {
-    let camelSeparated = raw.replacingOccurrences(
-        of: "([a-z0-9])([A-Z])",
-        with: "$1 $2",
-        options: .regularExpression
-    )
-    let punctSeparated = camelSeparated.replacingOccurrences(
-        of: "[-_./]",
-        with: " ",
-        options: .regularExpression
-    )
-    let folded = punctSeparated.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: .current)
-    return folded
-        .lowercased()
-        .replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
-        .trimmingCharacters(in: .whitespacesAndNewlines)
-}
-
-private func categorySearchKeywords(for category: WatchExerciseCategory) -> Set<String> {
+private func categorySearchKeywords(for category: WatchExerciseCategory) -> [String] {
     switch category {
     case .strength:
-        return normalizedKeywordSet(["strength", "weights", "근력", "웨이트"])
+        return ["strength", "weights", "근력", "웨이트"]
     case .bodyweight:
-        return normalizedKeywordSet(["bodyweight", "맨몸", "체중", "calisthenics"])
+        return ["bodyweight", "맨몸", "체중", "calisthenics"]
     case .cardio:
-        return normalizedKeywordSet(["cardio", "유산소", "러닝", "런닝", "endurance"])
+        return ["cardio", "유산소", "러닝", "런닝", "endurance"]
     case .hiit:
-        return normalizedKeywordSet(["hiit", "interval", "인터벌"])
+        return ["hiit", "interval", "인터벌"]
     case .flexibility:
-        return normalizedKeywordSet(["flexibility", "stretch", "스트레칭", "유연성"])
+        return ["flexibility", "stretch", "스트레칭", "유연성"]
     case .other:
-        return normalizedKeywordSet(["other", "기타"])
+        return ["other", "기타"]
     }
 }
 
-private func equipmentSearchKeywords(for equipmentRaw: String) -> Set<String> {
-    let base = normalizedKeywordSet([equipmentRaw])
-
+private func equipmentSearchKeywords(for equipmentRaw: String) -> [String] {
     let knownKeywords: [String: [String]] = [
         "barbell": ["barbell", "바벨"],
         "dumbbell": ["dumbbell", "덤벨"],
@@ -674,13 +645,5 @@ private func equipmentSearchKeywords(for equipmentRaw: String) -> Set<String> {
         "other": ["other", "기타"]
     ]
 
-    guard let keywords = knownKeywords[equipmentRaw] else {
-        return base
-    }
-
-    return base.union(normalizedKeywordSet(keywords))
-}
-
-private func normalizedKeywordSet(_ rawKeywords: [String]) -> Set<String> {
-    Set(rawKeywords.map(normalizedSearchToken).filter { !$0.isEmpty })
+    return [equipmentRaw] + (knownKeywords[equipmentRaw] ?? [])
 }

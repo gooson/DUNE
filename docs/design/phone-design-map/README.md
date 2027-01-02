@@ -146,6 +146,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2027-01-02 [웨이트 머신 검색](actual/machine-exercises-2027-01-02/index.html)에 운동 선택과 기구 필터, 상세 및 시작 화면 등 15장을 등록했다. 전용 시뮬레이터와 테스트용 운동 기록을 사용했다. [기기별 원본 및 출처](actual/machine-exercises-2027-01-02/capture-index.json)에 기록했다.
+
 2027-01-02 [식사 기록과 섭취량 추이](actual/life-meal-history-2027-01-02/index.html)에 L01 그래프, L39 날짜 선택, L27 다시 기록과 저장 후 조회를 등록했다. iPhone 18 Pro, iPad Pro 13형(M5), Duo 접힘·펼침의 실제 화면 15장과 접근성 트리를 연결했다. iPhone에서 여섯 경로를 확인했고 iPad와 Duo에서는 기간·영양소 선택 및 날짜 이동을 확인했다. 기기별 실행과 화면 해시는 [캡처 출처](actual/life-meal-history-2027-01-02/capture-index.json)에 기록했다.
 
 2027-01-02 [영수증에서 식사 찾기](actual/meal-receipt-2027-01-02/index.html)에 L30 메뉴 선택·추천, L29 용량 확인, L27 저장 전후의 한국어 화면 28장과 접근성 기록을 등록했다. iPhone 18 Pro, iPad Pro 13형(M5), Duo 접힘·펼침에서 각각 추천한 치즈버거를 분량 미확인으로 저장하고 음료 한 항목만 355mL로 저장한 뒤 다시 열었다. 합성 영수증의 문장부터 실제 앱의 메뉴 추출과 식품 검색을 거쳤다. 이미지에서 글자를 읽는 단계는 Mac에서 별도 검증했다. Duo는 검사 전후 활성 디스플레이, 앱 창 크기와 원본 해상도를 대조했다. [기기별 실행 기록](actual/meal-receipt-2027-01-02/capture-index.json)과 [새 소식 초안](../../releases/meal-receipt-announcement.md)을 참고한다.

@@ -4,6 +4,29 @@ import Testing
 
 @Suite("WatchExerciseLibraryPayloadBuilder")
 struct WatchExerciseLibraryPayloadBuilderTests {
+    @Test("Watch library preserves English names and machine aliases after encoding")
+    func machineSnapshot() throws {
+        let library = ExerciseLibraryService.shared
+        let definitions = library.allExercises()
+        let payload = WatchExerciseLibraryPayloadBuilder.makePayload(
+            definitions: definitions, defaultRecords: [], exerciseRecords: [], library: library
+        )
+        let decoded = try JSONDecoder().decode([WatchExerciseInfo].self, from: JSONEncoder().encode(payload))
+        #expect(decoded.count == definitions.count)
+        #expect(decoded.map(\.id) == definitions.map(\.id))
+        // Watch receives only the canonical rows. Names from hidden variants must survive, too.
+        let url = try #require(Bundle.main.url(forResource: "exercises", withExtension: "json"))
+        let bundled = try JSONDecoder().decode([ExerciseDefinition].self, from: Data(contentsOf: url))
+        for exercise in bundled {
+            let representative = try #require(library.representativeExercise(byID: exercise.id))
+            let item = try #require(decoded.first { $0.id == representative.id })
+            let names = Set([item.name] + (item.aliases ?? []))
+            #expect(names.contains(exercise.localizedName))
+            #expect(names.contains(exercise.name))
+            #expect(names.isSuperset(of: exercise.aliases ?? []))
+        }
+    }
+
     @Test("Large exercise snapshot file preserves notes and has an owned cleanup path")
     func largeSnapshotFileRoundTrip() throws {
         let exercises = (0..<100).map { index in WatchExerciseInfo(
