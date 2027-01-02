@@ -35,8 +35,15 @@ struct MealNutritionTests {
         let detached = changed.unlinkingNutrition()
         #expect(detached.isRecognizedFood && detached.name == linked.name && detached.id == original.id)
         #expect(detached.sourceID == nil && detached.nutritionReferenceName == nil && detached.sourceRelease == nil)
-        #expect(detached.quantity == nil && detached.packageAmount == nil && !detached.basisNutrients.hasKnownValue)
+        #expect(detached.quantity == 305 && detached.packageAmount == nil && !detached.basisNutrients.hasKnownValue)
         #expect(detached.isValid)
+        var unknown = detached
+        unknown.quantity = nil
+        let earlier = try #require(food().withPieces(2, grams: 50))
+        #expect(unknown.linkingNutrition(from: earlier).quantity == nil)
+        var padded = detached
+        padded.name = " " + detached.name + " "
+        #expect(padded.favoriteKey == detached.favoriteKey)
     }
 
     @Test func recognizedNamesSurviveStorageAndDoNotCollideWithFavorites() throws {

@@ -818,7 +818,9 @@ final class MealNutritionUITests: UITestBaseCase {
         tap("meal-item-unlink")
         XCTAssertTrue(changed.waitForNonExistence(timeout: 5))
         XCTAssertEqual(element("meal-item-name").value as? String, singleMenu)
+        XCTAssertEqual(reveal("meal-item-amount").value as? String, "305")
         captureMeal("meal-single-unlinked")
+        setMealSwitch("meal-item-unknown", to: true)
         tap("meal-item-confirm")
         saveMeal()
         reopenSingleMenu()
@@ -894,7 +896,7 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertTrue(first.label.contains("에그타르트"))
         captureMeal("meal-photo-suggestions")
         tap("meal-item-suggestion-0")
-        assertReference("에그타르트", name: "타르트")
+        assertReference("타르트 에그타르트", name: "타르트")
         captureMeal("meal-photo-chosen")
         XCTAssertEqual(reveal("meal-item-review-evidence").label, "노란색 필링")
         captureMeal("meal-photo-before-confirm")
@@ -908,7 +910,7 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertTrue(reveal("meal-editor-item").label.contains("100 g"))
         captureMeal("meal-photo-readback")
         tap("meal-editor-item")
-        assertReference("에그타르트", name: "타르트")
+        assertReference("타르트 에그타르트", name: "타르트")
     }
 
     func testSyntheticPhotoCandidateReview() {

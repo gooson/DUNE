@@ -118,7 +118,7 @@ struct MealCaptureSheet: View {
                     if let result, let previewData {
                         review(result)
                         let selection = selectedResult(result)
-                        if case .foods(let foods) = result, foods.first?.isReceiptItem == true,
+                        if case .foods(let foods) = result,
                            foods.count - excluded.count > remainingItems {
                             Text("A meal can have up to 100 foods. Deselect some items to continue.")
                                 .font(.subheadline)
@@ -204,7 +204,7 @@ struct MealCaptureSheet: View {
         guard case .foods(let candidates) = result else { return result }
         let included = candidates.filter { !excluded.contains($0.id) }
         guard !included.isEmpty else { return nil }
-        if included.first?.isReceiptItem == true, included.count > remainingItems { return nil }
+        if included.count > remainingItems { return nil }
         return .foods(included)
     }
 
@@ -223,11 +223,7 @@ struct MealCaptureSheet: View {
             .foregroundStyle(.secondary)
             ForEach(Array(candidates.enumerated()), id: \.element.id) { index, candidate in
                 VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                    if candidate.isReceiptItem {
-                        receiptButton(candidate, index: index)
-                    } else {
-                        MealPhotoDetails(candidate: candidate)
-                    }
+                    inclusionButton(candidate, index: index)
                     if !excluded.contains(candidate.id), let options = suggestions[candidate.id], !options.isEmpty {
                         let isOpen = expanded.contains(candidate.id)
                         Button {
@@ -276,7 +272,7 @@ struct MealCaptureSheet: View {
         }
     }
 
-    private func receiptButton(_ candidate: MealPhotoCandidate, index: Int) -> some View {
+    private func inclusionButton(_ candidate: MealPhotoCandidate, index: Int) -> some View {
         let included = !excluded.contains(candidate.id)
         return Button {
             if included {
@@ -299,7 +295,7 @@ struct MealCaptureSheet: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(included ? .isSelected : [])
-        .accessibilityIdentifier("meal-receipt-item-\(index)")
+        .accessibilityIdentifier(candidate.isReceiptItem ? "meal-receipt-item-\(index)" : "meal-photo-item-\(index)")
     }
 
     private func suggestionButton(_ food: MealItem, for candidate: MealPhotoCandidate, row: Int, index: Int) -> some View {

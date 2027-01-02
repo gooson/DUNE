@@ -27,7 +27,9 @@ struct MealFoodSearchSheet: View {
         let recent = recents.filter { $0.matches(trimmedQuery) }
         let visibleRecents = recent.prefix(showAllRecents || !trimmedQuery.isEmpty ? 20 : 3)
         let recentIDs = Set(visibleRecents.compactMap { $0.item.sourceID })
-        let catalogMatches = results.filter { !recentIDs.contains($0.id) }
+        let catalogMatches = results.filter {
+            !recentIDs.contains($0.id) && (!nutritionOnly || $0.nutrients.hasKnownValue)
+        }
         NavigationStack {
             List {
                 if !recent.isEmpty {
@@ -59,7 +61,7 @@ struct MealFoodSearchSheet: View {
                     if isSearching || resultQuery != query { ProgressView().accessibilityIdentifier("meal-search-loading") }
                     else if failed { Text("Food search is unavailable.").foregroundStyle(.secondary) }
                     else if catalogMatches.isEmpty && recent.isEmpty {
-                        Text("No matching food. Try a different name or enter it manually.")
+                        Text(nutritionOnly ? "No suggestions for this name." : "No matching food. Try a different name or enter it manually.")
                             .foregroundStyle(.secondary)
                             .accessibilityIdentifier("meal-search-empty")
                     }

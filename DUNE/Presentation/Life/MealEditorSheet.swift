@@ -491,7 +491,7 @@ struct MealItemEditorSheet: View {
                         Button {
                             usesPieces = true
                             pieceWeight = weight
-                            if case .candidate(let candidate) = captureContext?.content {
+                            if let candidate = photoCandidate, candidate.recordedName == item.name {
                                 pieces = Double(candidate.pieceCount ?? 1)
                             } else {
                                 pieces = 1
@@ -659,7 +659,9 @@ struct MealItemEditorSheet: View {
     private var favoriteButton: some View {
         Button(isFavorite ? "Remove favorite" : "Add favorite", systemImage: isFavorite ? "star.fill" : "star") {
             guard let portion else { return }
-            do { try store.toggleFavorite(portion); isFavorite.toggle() } catch { self.error = true }
+            var favorite = portion
+            favorite.name = favorite.name.trimmingCharacters(in: .whitespacesAndNewlines)
+            do { try store.toggleFavorite(favorite); isFavorite.toggle() } catch { self.error = true }
         }
         .disabled(portion?.isValid != true)
         .accessibilityIdentifier("meal-item-favorite")
@@ -840,7 +842,7 @@ private struct MealNutritionReferenceSection: View {
     private func option(_ food: MealItem, index: Int) -> some View {
         Button {
             changing = false
-            onChange(item.linkingNutrition(from: food, usePhotoEstimate: item.nutritionReferenceName == nil))
+            onChange(item.linkingNutrition(from: food))
         } label: {
             HStack(spacing: DS.Spacing.md) {
                 Image(systemName: item.nutritionReferenceName == food.displayName && item.sourceID == food.sourceID

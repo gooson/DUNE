@@ -128,6 +128,12 @@ struct MealRecognitionTests {
     }
 }
 
+private func referenceFood(name: String) -> MealItem {
+    var item = MealItem.manual(name: name)
+    item.basisNutrients.energyKcal = 100
+    return item
+}
+
 @Suite("Photo recognition and review")
 struct MealPhotoSuggestionTests {
     @Test func longMenuFindsRestaurantDishInBundledCatalog() async throws {
@@ -151,14 +157,14 @@ struct MealPhotoSuggestionTests {
         let name = "수제 진한소고기죽 (곱빼기)"
         let candidate = MealPhotoCandidate(name: name, evidence: "", estimatedAmount: nil, isReceiptItem: true)
         let search = MealPhotoSuggestions(candidate)
-        let catalog = ["소고기죽", "소고기죽 피자", "버섯 소고기죽", "소고기", name].map { MealItem.manual(name: $0) }
+        let catalog = ["소고기죽", "소고기죽 피자", "버섯 소고기죽", "소고기", name].map { referenceFood(name: $0) }
         #expect(search.queries.count <= 6)
         #expect(search.ranked(history: [], catalog: catalog).map(\.name) == [name, "소고기죽"])
     }
 
     @Test func linkedHistoryUsesReferenceNameAndSkipsNameOnlyRecords() {
         let candidate = MealPhotoCandidate(name: "비빔밥", evidence: "", estimatedAmount: nil, isReceiptItem: true)
-        var linked = MealItem.manual(name: "오늘의 점심")
+        var linked = referenceFood(name: "오늘의 점심")
         linked.recognizedFood = true
         linked.nutritionReferenceName = "비빔밥"
         linked.quantity = 300
@@ -166,7 +172,9 @@ struct MealPhotoSuggestionTests {
         nameOnly.recognizedFood = true
         let search = MealPhotoSuggestions(candidate)
         #expect(search.ranked(history: [nameOnly], catalog: []).isEmpty)
-        let options = search.ranked(history: [nameOnly, linked], catalog: [.manual(name: "비빔밥")])
+        let empty = MealItem.manual(name: "비빔밥")
+        #expect(search.ranked(history: [empty], catalog: [referenceFood(name: "비빔밥")]).first?.basisNutrients.energyKcal == 100)
+        let options = search.ranked(history: [nameOnly, linked], catalog: [referenceFood(name: "비빔밥")])
         #expect(options.map(\.name) == ["비빔밥"])
         #expect(options.first?.quantity == nil)
     }
@@ -188,14 +196,14 @@ struct MealPhotoSuggestionTests {
 
     @Test func rankedCandidatesDoNotTransferPreviousPortions() throws {
         let photo = MealPhotoCandidate(name: "타르트", evidence: "노란 속", estimatedAmount: nil, pieceCount: 2)
-        let prior = try #require(MealItem.manual(name: "에그 타르트").withPieces(4, grams: 55))
-        var generic = MealItem.manual(name: "타르트")
+        let prior = try #require(referenceFood(name: "에그 타르트").withPieces(4, grams: 55))
+        var generic = referenceFood(name: "타르트")
         generic.quantity = 360
         generic.packageAmount = 360
         generic.servingAmount = 90
         let options = MealPhotoSuggestions(photo).ranked(
-            history: [generic, prior, .manual(name: "피자")],
-            catalog: [.manual(name: "에그타르트"), .manual(name: "호두타르트"), .manual(name: "딸기타르트")]
+            history: [generic, prior, referenceFood(name: "피자")],
+            catalog: [referenceFood(name: "에그타르트"), referenceFood(name: "호두타르트"), referenceFood(name: "딸기타르트")]
         )
         #expect(options.map(\.name) == ["에그 타르트", "타르트", "호두타르트"])
         #expect(options[0].id != prior.id)
@@ -211,16 +219,16 @@ struct MealPhotoSuggestionTests {
 
     @Test func distinctPiecesAndHiddenFillings() {
         let photo = MealPhotoCandidate(name: "pastry", evidence: "flaky crust", estimatedAmount: nil, pieceCount: 1)
-        let plain = MealItem.manual(name: "페이스트리")
+        let plain = referenceFood(name: "페이스트리")
         let options = MealPhotoSuggestions(photo).ranked(history: [], catalog: [
-            .manual(name: "파인애플"), .manual(name: "파이/만주 사과파이"), plain
+            referenceFood(name: "파인애플"), referenceFood(name: "파이/만주 사과파이"), plain
         ])
         #expect(options.map(\.name) == [plain.name])
         #expect(MealPhotoSuggestions(photo).ranked(history: [], catalog: []).isEmpty)
     }
 
     @Test func genericPieNeedsEvidenceForSpecificFillings() {
-        let catalog = ["사과파이", "미트파이", "파인애플", "pierogi", "파이"].map { MealItem.manual(name: $0) }
+        let catalog = ["사과파이", "미트파이", "파인애플", "pierogi", "파이"].map { referenceFood(name: $0) }
         for name in ["파이", "pie"] {
             let plain = MealPhotoCandidate(name: name, evidence: "갈색 껍질", estimatedAmount: nil)
             let apple = MealPhotoCandidate(name: name, evidence: "사과 조각", estimatedAmount: nil)
@@ -232,8 +240,8 @@ struct MealPhotoSuggestionTests {
     @MainActor
     @Test func frequentlyConfirmedFoodsRankAheadOfRecentOneOffs() throws {
         let store = try MealStore(inMemory: true)
-        let first = MealItem.manual(name: "치킨파이")
-        let second = MealItem.manual(name: "미트파이")
+        let first = referenceFood(name: "치킨파이")
+        let second = referenceFood(name: "미트파이")
         for (index, items) in [[first], [first.newItem()], [second, second.newItem()]].enumerated() {
             try store.save(MealRecord(consumedAt: .now.addingTimeInterval(Double(index - 4) * 60),
                                       kind: .lunch, items: items))
@@ -275,13 +283,13 @@ struct MealReceiptParserTests {
         ]))
         let fries = try #require(items.first)
         let options = MealPhotoSuggestions(fries).ranked(history: [], catalog: [
-            .manual(name: "트리플치즈프라이 피자"), .manual(name: "치즈"), .manual(name: "감자튀김 치즈 프라이")
+            referenceFood(name: "트리플치즈프라이 피자"), referenceFood(name: "치즈"), referenceFood(name: "감자튀김 치즈 프라이")
         ])
         #expect(options.map(\.name) == ["감자튀김 치즈 프라이"])
         let juice = try #require(items.last)
-        var previous = MealItem.manual(name: "주스")
+        var previous = referenceFood(name: "주스")
         previous.quantity = 999
-        var volume = MealItem.manual(name: "과일 주스")
+        var volume = referenceFood(name: "과일 주스")
         volume.unit = .milliliters
         let suggestions = MealPhotoSuggestions(juice).ranked(history: [previous], catalog: [volume])
         #expect(suggestions.map(\.quantity) == [nil, 250])
@@ -313,8 +321,8 @@ struct MealReceiptParserTests {
     @Test func overlappingMenuQueriesShowEachFoodOnce() throws {
         let items = try #require(parser.parse(rows: ["영수증", "마일드 체다 치즈 1,000원", "합계"]))
         let search = MealPhotoSuggestions(try #require(items.first))
-        let exact = MealItem.manual(name: "마일드 체다 치즈")
-        let options = search.ranked(history: [], catalog: [exact, exact.newItem(), .manual(name: "체다치즈")])
+        let exact = referenceFood(name: "마일드 체다 치즈")
+        let options = search.ranked(history: [], catalog: [exact, exact.newItem(), referenceFood(name: "체다치즈")])
         #expect(options.map(\.name) == ["마일드 체다 치즈", "체다치즈"])
     }
 

@@ -58,7 +58,7 @@ extension MealItem {
 
     /// Transfer the reference snapshot, never the other meal's identity or consumed amount.
     func linkingNutrition(from food: Self, usePhotoEstimate: Bool = false) -> Self {
-        guard isRecognizedFood, food.isReusable, food.isValid else { return self }
+        guard isRecognizedFood, food.isReusable, food.isValid, food.basisNutrients.hasKnownValue else { return self }
         var linked = food
         linked.id = id
         linked.name = name
@@ -76,7 +76,7 @@ extension MealItem {
 
     func unlinkingNutrition() -> Self {
         guard isRecognizedFood else { return self }
-        return MealItem(id: id, name: name, quantity: nil, unit: unit, basisAmount: 100,
+        return MealItem(id: id, name: name, quantity: quantity, unit: unit, basisAmount: 100,
                         basisNutrients: MealNutrients(), source: String(localized: "Photo candidate"),
                         isEstimated: true, recognizedFood: true)
     }

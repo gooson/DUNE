@@ -163,7 +163,8 @@ struct MealItem: Codable, Equatable, Identifiable, Sendable {
 
     var favoriteKey: String {
         if isRecognizedFood {
-            return "recognized|\(name.utf8.count):\(name)|\(sourceID ?? nutritionReferenceName ?? source)|\(unit.rawValue)"
+            let keyName = name.trimmingCharacters(in: .whitespacesAndNewlines)
+            return "recognized|\(keyName.utf8.count):\(keyName)|\(sourceID ?? nutritionReferenceName ?? source)|\(unit.rawValue)"
         }
         return sourceID ?? "\(name.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: .current))|\(unit.rawValue)|\(source)"
     }

@@ -95,7 +95,7 @@ struct MealPhotoSuggestions {
     func ranked(history: [MealItem], catalog: [MealItem]) -> [MealItem] {
         var seen = Set<String>()
         var scored: [(item: MealItem, score: Int)] = []
-        for (index, item) in (history + catalog).enumerated() where item.isReusable && item.isValid {
+        for (index, item) in (history + catalog).enumerated() where item.isReusable && item.isValid && item.basisNutrients.hasKnownValue {
             guard !item.isRecognizedFood || item.nutritionReferenceName != nil else { continue }
             var reference = item
             reference.name = item.nutritionReferenceName ?? item.name
