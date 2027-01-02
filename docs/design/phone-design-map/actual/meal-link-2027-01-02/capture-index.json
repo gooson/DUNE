@@ -1,5 +1,5 @@
 {
-  "count": 74,
+  "count": 76,
   "runs": [
     {
       "source_commit": "d53fa38101d12820bbfc12caa72ca2eb7b49f7de",
@@ -123,6 +123,40 @@
           "png": "phone/L27-meal-photo-readback.png",
           "ax": "phone/L27-meal-photo-readback.txt",
           "ax_sha256": "8e38178f9b58bb51f3fd9449555f6fc931b90d7f181cb88b0c5c228ccb19a027"
+        }
+      ]
+    },
+    {
+      "source_commit": "b1446f8b4ab4087e3770bcbd0bcd9a95facb50a9",
+      "device": "iPhone 18 Pro",
+      "xcresult": "Test-DUNEUITests-2027.01.02_20-05-42-+0900.xcresult",
+      "device_sha256": "fde8dff542e699af424a06442af13b2029d54c1c0ed263f9b34f559b640fdb19",
+      "captures": [
+        {
+          "test": "MealNutritionUITests/testKoreanSingleReceiptRenameWithoutSuggestions()",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "png_sha256": "fad9df2c74d777c12da1fee786b787e1e4f1c38f0f37cc637c061fb5a2a9a948",
+          "screen": "L29",
+          "title": "음식 이름 지우기",
+          "png": "phone/L29-meal-single-clear-name.png",
+          "ax": "phone/L29-meal-single-clear-name.txt",
+          "ax_sha256": "fd4022ae70b7875ff7f5d4d9c0d8d27d46505699d803404f757585af51553575"
+        },
+        {
+          "test": "MealNutritionUITests/testKoreanPhotoMultipleFoods()",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "png_sha256": "cf03d636a5337b12207df56e73eab7318c69cb1a203e22eccb460e7ca83e9c3d",
+          "screen": "L30",
+          "title": "여러 음식의 영양 기준 선택",
+          "png": "phone/L30-meal-photo-multiple.png",
+          "ax": "phone/L30-meal-photo-multiple.txt",
+          "ax_sha256": "44811f41e302507fb31925649de18a003b78f341dab0c8bdd89f58c02e4c6a21"
         }
       ]
     },

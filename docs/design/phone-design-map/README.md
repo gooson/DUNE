@@ -146,7 +146,7 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
-2027-01-02 [음식 이름과 영양 정보 연결](actual/meal-link-2027-01-02/index.html)에서 합성 사진·영수증 인식 결과와 앱의 식품 데이터를 사용한 L27–L30 화면 74장을 확인할 수 있다. [기기와 테스트별 캡처 목록](actual/meal-link-2027-01-02/capture-index.json)에 새 PNG와 접근성 트리, 결과 번들 및 해시를 기록했다. 개인 사진의 인식 정확도와 실기기 동기화는 검증 범위에서 제외했다.
+2027-01-02 [음식 이름과 영양 정보 연결](actual/meal-link-2027-01-02/index.html)에서 합성 사진·영수증 인식 결과와 앱의 식품 데이터를 사용한 L27–L30 화면 76장을 확인할 수 있다. [기기와 테스트별 캡처 목록](actual/meal-link-2027-01-02/capture-index.json)에 새 PNG와 접근성 트리, 결과 번들 및 해시를 기록했다. 개인 사진의 인식 정확도와 실기기 동기화는 검증 범위에서 제외했다.
 
 2027-01-02 [식사 기록과 섭취량 추이](actual/life-meal-history-2027-01-02/index.html)에 L01 그래프, L39 날짜 선택, L27 다시 기록과 저장 후 조회를 등록했다. iPhone 18 Pro, iPad Pro 13형(M5), Duo 접힘·펼침의 실제 화면 15장과 접근성 트리를 연결했다. iPhone에서 여섯 경로를 확인했고 iPad와 Duo에서는 기간·영양소 선택 및 날짜 이동을 확인했다. 기기별 실행과 화면 해시는 [캡처 출처](actual/life-meal-history-2027-01-02/capture-index.json)에 기록했다.
 
