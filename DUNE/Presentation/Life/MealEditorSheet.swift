@@ -381,6 +381,7 @@ struct MealItemEditorSheet: View {
     @State private var isFavorite = false
     @State private var error = false
     @State private var showReviewPhoto = false
+    @State private var searchingNutrition = false
     @State private var showRecognizedText = false
     @State private var pieceWeight: Double?
     @State private var usesPieces = false
@@ -406,46 +407,61 @@ struct MealItemEditorSheet: View {
             Form {
                 if let captureContext, !item.isRecognizedFood { captureReview(captureContext) }
                 Section(item.isRecognizedFood ? "Food name" : "Food") {
-                    TextField("Food name", text: Binding(
-                        get: { item.displayName },
-                        set: { item.name = String($0.prefix(160)) }
-                    ), axis: item.isRecognizedFood ? .vertical : .horizontal)
-                        .font(item.isRecognizedFood ? .title3.weight(.semibold) : .body)
-                        .focused($textFocused, equals: "name")
-                        .disabled(item.hasAbsoluteNutrients == true)
-                        .accessibilityIdentifier("meal-item-name")
-                    if !item.isRecognizedFood {
-                    if item.hasAbsoluteNutrients != true {
-                    Button("Choose food from catalog", systemImage: "magnifyingglass") {
-                        guard let portion else { return }
-                        dismiss()
-                        onChooseFood(portion)
-                    }
-                    .disabled(portion == nil)
-                    .accessibilityIdentifier("meal-item-catalog")
-                    favoriteButton
-                    }
-                    Text(verbatim: item.source)
-                        .foregroundStyle(.secondary)
-                    if let release = item.sourceRelease { Text(verbatim: release).font(.caption).foregroundStyle(.secondary) }
-                    if let evidence = item.importedEvidence {
-                        DisclosureGroup("Measurement source") {
-                            Text(verbatim: evidence.name)
-                            Text(verbatim: evidence.bundleIdentifier).font(.caption)
-                            if let device = evidence.device { Text(verbatim: device).font(.caption) }
-                            if let version = evidence.version { Text(verbatim: version).font(.caption) }
-                            Text(verbatim: evidence.id.uuidString).font(.caption2)
-                            ForEach(evidence.children, id: \.id) { child in
-                                Text(verbatim: "\(child.name) · \(child.id.uuidString)").font(.caption2)
+                    HStack {
+                        TextField("Food name", text: Binding(
+                            get: { item.displayName },
+                            set: { item.name = String($0.prefix(160)) }
+                        ), axis: item.isRecognizedFood ? .vertical : .horizontal)
+                            .font(item.isRecognizedFood ? .title3.weight(.semibold) : .body)
+                            .focused($textFocused, equals: "name")
+                            .disabled(item.hasAbsoluteNutrients == true)
+                            .accessibilityIdentifier("meal-item-name")
+                        if item.isRecognizedFood, textFocused == "name", !item.name.isEmpty {
+                            Button {
+                                item.name = ""
+                            } label: {
+                                Image(systemName: "xmark.circle.fill")
+                                    .foregroundStyle(.secondary)
+                                    .frame(width: 44, height: 44)
+                                    .contentShape(Rectangle())
                             }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("Clear")
+                            .accessibilityIdentifier("meal-item-name-clear")
                         }
-                        .accessibilityIdentifier("meal-item-import-source")
                     }
+                    if !item.isRecognizedFood {
+                        if item.hasAbsoluteNutrients != true {
+                            Button("Choose food from catalog", systemImage: "magnifyingglass") {
+                                guard let portion else { return }
+                                dismiss()
+                                onChooseFood(portion)
+                            }
+                            .disabled(portion == nil)
+                            .accessibilityIdentifier("meal-item-catalog")
+                            favoriteButton
+                        }
+                        Text(verbatim: item.source)
+                            .foregroundStyle(.secondary)
+                        if let release = item.sourceRelease { Text(verbatim: release).font(.caption).foregroundStyle(.secondary) }
+                        if let evidence = item.importedEvidence {
+                            DisclosureGroup("Measurement source") {
+                                Text(verbatim: evidence.name)
+                                Text(verbatim: evidence.bundleIdentifier).font(.caption)
+                                if let device = evidence.device { Text(verbatim: device).font(.caption) }
+                                if let version = evidence.version { Text(verbatim: version).font(.caption) }
+                                Text(verbatim: evidence.id.uuidString).font(.caption2)
+                                ForEach(evidence.children, id: \.id) { child in
+                                    Text(verbatim: "\(child.name) · \(child.id.uuidString)").font(.caption2)
+                                }
+                            }
+                            .accessibilityIdentifier("meal-item-import-source")
+                        }
                     }
                 }
                 if item.isRecognizedFood {
                     MealNutritionReferenceSection(item: portion ?? item, store: store, candidate: photoCandidate,
-                                                  onChange: updateReference)
+                                                  onSearch: { searchingNutrition = true }, onChange: updateReference)
                 }
                 Section("Amount eaten") {
                     if item.hasAbsoluteNutrients == true {
@@ -596,7 +612,7 @@ struct MealItemEditorSheet: View {
             .scrollContentBackground(.hidden)
             .background { SheetWaveBackground() }
             .scrollDismissesKeyboard(.interactively)
-            .navigationTitle("Food and amount")
+            .navigationTitle(nameOnly ? "Food" : "Food and amount")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() }.accessibilityIdentifier("meal-item-cancel") }
@@ -625,6 +641,11 @@ struct MealItemEditorSheet: View {
                 usesPieces = item.gramsPerPiece != nil
                 pieceWeight = item.gramsPerPiece
                 pieces = item.pieceCount
+            }
+            .sheet(isPresented: $searchingNutrition) {
+                MealFoodSearchSheet(store: store, nutritionOnly: true) { food in
+                    updateReference((portion ?? item).linkingNutrition(from: food))
+                }
             }
             .sheet(isPresented: $showReviewPhoto) {
                 if let captureContext, let image = UIImage(data: captureContext.previewData) {
@@ -775,9 +796,9 @@ private struct MealNutritionReferenceSection: View {
     let item: MealItem
     let store: MealStore
     let candidate: MealPhotoCandidate?
+    let onSearch: () -> Void
     let onChange: (MealItem) -> Void
     @State private var changing = false
-    @State private var searching = false
     @State private var options: [MealItem] = []
     @State private var loadedName: String?
 
@@ -815,7 +836,10 @@ private struct MealNutritionReferenceSection: View {
                     }
                 }
             }
-            Button("Find another food", systemImage: "magnifyingglass") { searching = true }
+            Button("Find another food", systemImage: "magnifyingglass") {
+                changing = false
+                onSearch()
+            }
                 .accessibilityIdentifier("meal-item-catalog")
             if item.nutritionReferenceName != nil {
                 Button("Unlink nutrition", systemImage: "xmark.circle") {
@@ -830,12 +854,6 @@ private struct MealNutritionReferenceSection: View {
         .task(id: showOptions ? item.name : nil) {
             guard showOptions else { return }
             await loadOptions(for: item.name)
-        }
-        .sheet(isPresented: $searching) {
-            MealFoodSearchSheet(store: store, nutritionOnly: true) { food in
-                changing = false
-                onChange(item.linkingNutrition(from: food))
-            }
         }
     }
 
