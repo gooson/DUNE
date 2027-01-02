@@ -95,6 +95,47 @@ struct ExerciseDefinitionTests {
         #expect(yoga?.id == "yoga")
     }
 
+    @Test("Every bundled name and alias finds its own canonical exercise exactly once")
+    func completeSearchCoverage() throws {
+        let url = try #require(Bundle.main.url(forResource: "exercises", withExtension: "json"))
+        let definitions = try JSONDecoder().decode([ExerciseDefinition].self, from: Data(contentsOf: url))
+        #expect(definitions.count == Set(definitions.map(\.id)).count)
+        for exercise in definitions {
+            let target = try #require(library.representativeExercise(byID: exercise.id))
+            let names = Set([exercise.name, exercise.localizedName] + (exercise.aliases ?? []))
+            for name in names {
+                let hits = library.search(query: name).filter { $0.id == target.id }
+                #expect(hits.count == 1, "\(name) → \(exercise.id)")
+            }
+        }
+    }
+
+    @Test("Machine names, gym labels, abbreviations and assisted movements keep distinct identities")
+    func machineSearch() throws {
+        let queries = [
+            "암컬": "preacher-curl-machine", "프리쳐컬머신": "preacher-curl-machine",
+            "ㅍㄹㅊㅋㅁㅅ": "preacher-curl-machine", "BICEPS-CURL": "preacher-curl-machine",
+            "머신 프리처컬": "preacher-curl-machine", "롱풀": "seated-cable-row",
+            "멀티로우": "seated-row-machine", "사레레머신": "lateral-raise-machine",
+            "힙스러스트머신": "hip-thrust-machine", "펜듈럼X": "pendulum-squat",
+            "이너타이": "hip-adduction-machine", "아웃타이": "hip-abduction-machine",
+            "D.Y. Row": "dy-row-machine", "어시스트딥스": "assisted-dip", "보조턱걸이": "assisted-pull-up"
+        ]
+        for (term, id) in queries {
+            let hits = QuickStartSupport.mergedSearchResults(for: term, library: library)
+            #expect(hits.contains { $0.id == id }, "\(term) → \(id)")
+        }
+        #expect(library.search(query: "암 컬").map(\.id) == ["preacher-curl-machine"])
+        #expect(Set(library.search(query: "어시스트 친딥").map(\.id)) == ["assisted-dip", "assisted-pull-up"])
+        #expect(library.search(query: "프리처 컬").count == 3)
+        for id in ["assisted-pull-up", "assisted-dip"] {
+            #expect(library.exercise(byID: id)?.inputType == .setsReps)
+        }
+        let curl = try #require(library.exercise(byID: "preacher-curl-machine"))
+        #expect(curl.equipment == .machine && curl.inputType == .setsRepsWeight)
+        #expect(curl.primaryMuscles == [.biceps])
+    }
+
     @Test("Search normalizes separators, initials and word order across names and aliases")
     func searchNormalization() throws {
         let bench = try #require(library.exercise(byID: "barbell-bench-press"))
