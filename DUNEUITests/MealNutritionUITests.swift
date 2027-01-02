@@ -23,7 +23,9 @@ final class MealNutritionUITests: UITestBaseCase {
         if name.contains("testMealHistory") {
             arguments.append("--ui-test-meal-history")
         }
-        if name.contains("testKoreanPhoto") {
+        if name.contains("testKoreanPhotoMultiple") {
+            arguments.append("--ui-test-meal-multiple-foods")
+        } else if name.contains("testKoreanPhoto") {
             arguments.append("--ui-test-meal-suggestions")
         }
         if koreanDark {
@@ -874,7 +876,10 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertTrue(element("meal-item-suggestion-0").waitForExistence(timeout: 30))
         let renamed = "Zzzqvx987"
         tap("meal-item-name")
-        tap("meal-item-name-clear")
+        let clear = reveal("meal-item-name-clear")
+        XCTAssertEqual(clear.label, "음식 이름 지우기")
+        captureMeal("meal-single-clear-name")
+        clear.tap()
         XCTAssertTrue(app.fillTextInput("meal-item-name", with: renamed, clearExisting: false))
         finishInput()
         XCTAssertTrue(element("meal-item-no-suggestions").waitForExistence(timeout: 30))
@@ -890,6 +895,36 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertEqual(element("meal-item-name").value as? String, renamed)
         XCTAssertFalse(element("meal-item-reference").exists)
         captureMeal("meal-single-renamed")
+    }
+
+    func testKoreanPhotoMultipleFoods() {
+        addMeal()
+        tap("meal-editor-photo")
+        tap("meal-capture-fixture")
+        XCTAssertTrue(element("meal-photo-options-1").waitForExistence(timeout: 30))
+        XCTAssertTrue(element("meal-photo-options-0").exists)
+        tap("meal-photo-options-1")
+        let second = reveal("meal-photo-option-1-0")
+        XCTAssertTrue(second.label.contains("닭백숙"))
+        second.tap()
+        XCTAssertTrue(second.isSelected)
+        tap("meal-photo-options-1")
+        tap("meal-photo-item-1")
+        XCTAssertFalse(element("meal-photo-item-1").isSelected)
+        tap("meal-photo-options-0")
+        let first = reveal("meal-photo-option-0-0")
+        XCTAssertFalse(first.isSelected)
+        XCTAssertTrue(first.label.contains("에그타르트"))
+        first.tap()
+        XCTAssertTrue(first.isSelected)
+        captureMeal("meal-photo-multiple")
+        tap("meal-capture-review")
+        let row = reveal("meal-editor-item")
+        XCTAssertEqual(app.buttons.matching(identifier: "meal-editor-item").count, 1)
+        XCTAssertTrue(row.label.contains("타르트"))
+        XCTAssertFalse(row.label.contains("닭백숙"))
+        row.tap()
+        assertReference("타르트 에그타르트", name: "타르트")
     }
 
     func testKoreanPhotoSuggestionsAndPieces() {

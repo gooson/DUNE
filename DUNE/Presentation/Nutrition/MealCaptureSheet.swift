@@ -244,7 +244,7 @@ struct MealCaptureSheet: View {
                             .frame(minHeight: 44)
                             .contentShape(Rectangle())
                         }
-                        .accessibilityIdentifier(candidate.isReceiptItem ? "meal-receipt-options-\(index)" : "meal-photo-options")
+                        .accessibilityIdentifier(candidate.isReceiptItem ? "meal-receipt-options-\(index)" : "meal-photo-options-\(index)")
                         if isOpen {
                             Text("Link nutrition only. The food name stays the same.")
                                 .font(.caption)
@@ -322,7 +322,7 @@ struct MealCaptureSheet: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? .isSelected : [])
-        .accessibilityIdentifier(candidate.isReceiptItem ? "meal-receipt-option-\(row)-\(index)" : "meal-photo-option-\(index)")
+        .accessibilityIdentifier(candidate.isReceiptItem ? "meal-receipt-option-\(row)-\(index)" : "meal-photo-option-\(row)-\(index)")
     }
 
     private func begin(_ source: Source) {
@@ -514,6 +514,12 @@ private struct MealCaptureFixture: MealRecognizing {
         }
         if ProcessInfo.processInfo.arguments.contains("--ui-test-meal-receipt") {
             return MealReceiptParser().parse(rows: Self.receipt.components(separatedBy: "\n")) ?? []
+        }
+        if ProcessInfo.processInfo.arguments.contains("--ui-test-meal-multiple-foods") {
+            return [
+                MealPhotoCandidate(name: "타르트", evidence: "노란색 필링", estimatedAmount: nil),
+                MealPhotoCandidate(name: "닭백숙", evidence: "", estimatedAmount: nil)
+            ]
         }
         if ProcessInfo.processInfo.arguments.contains("--ui-test-meal-suggestions") {
             return [MealPhotoCandidate(name: "타르트", evidence: "노란색 필링", estimatedAmount: nil,

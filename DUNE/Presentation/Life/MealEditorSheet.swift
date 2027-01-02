@@ -426,7 +426,7 @@ struct MealItemEditorSheet: View {
                                     .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
-                            .accessibilityLabel("Clear")
+                            .accessibilityLabel("Clear food name")
                             .accessibilityIdentifier("meal-item-name-clear")
                         }
                     }
