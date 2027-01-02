@@ -28,6 +28,7 @@ struct MealCaptureReview {
     let result: MealCaptureResult
     let choices: [UUID: MealItem]
     let previewData: Data
+    var opensSingleEditor = false
 }
 
 struct MealItemCaptureContext {
@@ -172,7 +173,10 @@ struct MealCaptureSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    Button("Cancel") {
+                        request = nil
+                        dismiss()
+                    }
                         .accessibilityIdentifier("meal-capture-cancel")
                 }
             }
@@ -235,7 +239,7 @@ struct MealCaptureSheet: View {
                                     Image(systemName: "checkmark.circle.fill")
                                     Text(verbatim: choice.displayName)
                                 } else {
-                                    Text("Suggested foods")
+                                    Text("Nutrition suggestions")
                                 }
                                 Spacer()
                                 Image(systemName: isOpen ? "chevron.up" : "chevron.down")
@@ -246,6 +250,9 @@ struct MealCaptureSheet: View {
                         }
                         .accessibilityIdentifier(candidate.isReceiptItem ? "meal-receipt-options-\(index)" : "meal-photo-options")
                         if isOpen {
+                            Text("Link nutrition only. The food name stays the same.")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
                             ForEach(Array(options.enumerated()), id: \.element.id) { option, food in
                                 suggestionButton(food, for: candidate, row: index, index: option)
                             }
@@ -304,9 +311,11 @@ struct MealCaptureSheet: View {
                 VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                     Text(verbatim: food.displayName).font(.subheadline.weight(.medium))
                     Text(verbatim: food.source).font(.caption).foregroundStyle(.secondary)
-                    if let quantity = food.quantity {
-                        estimatedAmount(quantity, unit: food.unit).font(.caption)
-                    }
+                    Text(verbatim: MealDisplay.energy(food.basisNutrients.energyKcal))
+                        .font(.caption)
+                    Text("Per \(MealDisplay.value(food.basisAmount)) \(food.unit.symbol)")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
                 Spacer()
                 Image(systemName: selected ? "checkmark.circle.fill" : "circle")
@@ -362,6 +371,13 @@ struct MealCaptureSheet: View {
             case .food:
                 let candidates = try await recognizer.recognizeFoods(imageData: data)
                 try Task.checkCancellation()
+                guard request?.id == capture.id else { return }
+                if candidates.count == 1, remainingItems > 0 {
+                    onResult(MealCaptureReview(result: .foods(candidates), choices: [:],
+                                               previewData: compressed, opensSingleEditor: true))
+                    dismiss()
+                    return
+                }
                 let history = ((try? store.photoHistory()) ?? []) + ((try? store.favorites()) ?? [])
                 let options = try await MealPhotoSuggestions.load(candidates, history: history)
                 guard request?.id == capture.id else { return }
@@ -497,6 +513,9 @@ private struct MealCaptureFixture: MealRecognizing {
 
     func recognizeFoods(imageData: Data) async throws -> [MealPhotoCandidate] {
         if unavailable { throw MealRecognitionError.unavailable }
+        if ProcessInfo.processInfo.arguments.contains("--ui-test-meal-single-receipt") {
+            return MealReceiptParser().parse(rows: Self.singleReceipt.components(separatedBy: "\n")) ?? []
+        }
         if ProcessInfo.processInfo.arguments.contains("--ui-test-meal-receipt") {
             return MealReceiptParser().parse(rows: Self.receipt.components(separatedBy: "\n")) ?? []
         }
@@ -514,6 +533,12 @@ private struct MealCaptureFixture: MealRecognizing {
     func recognizeBarcodes(imageData: Data) async throws -> [String] {
         ["8801234567893"]
     }
+
+    private static let singleReceipt = """
+    영수증
+    누룽지 토종닭백숙 (넉넉한누룽지죽) 10,000원
+    주문금액
+    """
 
     private static let receipt = """
     영수증
@@ -544,8 +569,12 @@ private struct MealCaptureFixture: MealRecognizing {
             let title: String
             switch mode {
             case .food:
-                title = ProcessInfo.processInfo.arguments.contains("--ui-test-meal-receipt")
-                    ? receipt : "Synthetic meal photograph"
+                let arguments = ProcessInfo.processInfo.arguments
+                if arguments.contains("--ui-test-meal-single-receipt") {
+                    title = singleReceipt
+                } else {
+                    title = arguments.contains("--ui-test-meal-receipt") ? receipt : "Synthetic meal photograph"
+                }
             case .label:
                 title = ProcessInfo.processInfo.arguments.contains("--ui-test-meal-capture-unknown-basis")
                     ? labelWithoutBasis : label

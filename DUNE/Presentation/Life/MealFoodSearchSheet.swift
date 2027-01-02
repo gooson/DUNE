@@ -3,6 +3,7 @@ import SwiftUI
 struct MealFoodSearchSheet: View {
     @Environment(\.dismiss) private var dismiss
     let store: MealStore
+    let nutritionOnly: Bool
     @State private var query: String
     let onSelection: (MealItem) -> Void
     @State private var results: [FoodCatalogEntry] = []
@@ -14,8 +15,9 @@ struct MealFoodSearchSheet: View {
     @State private var failed = false
     @State private var showPacks = false
 
-    init(store: MealStore, initialQuery: String = "", onSelection: @escaping (MealItem) -> Void) {
+    init(store: MealStore, initialQuery: String = "", nutritionOnly: Bool = false, onSelection: @escaping (MealItem) -> Void) {
         self.store = store
+        self.nutritionOnly = nutritionOnly
         _query = State(initialValue: initialQuery)
         self.onSelection = onSelection
     }
@@ -97,6 +99,10 @@ struct MealFoodSearchSheet: View {
             .onAppear {
                 recents = (try? store.recentFoods()) ?? []
                 favorites = (try? store.favorites()) ?? []
+                if nutritionOnly {
+                    recents.removeAll { !$0.item.basisNutrients.hasKnownValue }
+                    favorites.removeAll { !$0.basisNutrients.hasKnownValue }
+                }
             }
         }
     }
@@ -109,6 +115,9 @@ struct MealFoodSearchSheet: View {
             HStack {
                 VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                     Text(verbatim: item.displayName).font(.body.weight(.medium))
+                    if let reference = item.nutritionReferenceName {
+                        Label(reference, systemImage: "link").font(.caption)
+                    }
                     Text(verbatim: item.source).font(.caption).foregroundStyle(.secondary)
                     if let date {
                         Text(verbatim: date.formatted(.dateTime.month().day().hour().minute()) + " · " + MealDisplay.amount(item))
