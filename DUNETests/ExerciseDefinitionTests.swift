@@ -136,6 +136,31 @@ struct ExerciseDefinitionTests {
         #expect(curl.primaryMuscles == [.biceps])
     }
 
+    @Test("Every machine addition is discoverable in both languages and has an explicit icon")
+    func machineCatalogCoverage() throws {
+        let ids = [
+            "preacher-curl-machine", "triceps-extension-machine", "seated-dip-machine", "seated-row-machine",
+            "high-row-machine", "lateral-raise-machine", "hip-thrust-machine", "glute-kickback-machine",
+            "abdominal-crunch-machine", "back-extension-machine", "chest-supported-t-bar-row", "low-row-machine",
+            "pullover-machine", "torso-rotation-machine", "pendulum-squat", "belt-squat", "v-squat",
+            "kneeling-leg-curl-machine", "seated-calf-raise", "lunge-machine", "assisted-pull-up", "assisted-dip",
+            "standing-hip-abduction-machine", "decline-pec-fly-machine", "glute-press-machine",
+            "front-lat-pulldown-machine", "dy-row-machine", "decline-chest-press-machine",
+            "wide-chest-press-machine", "vertical-leg-press", "seated-leg-press", "squat-press-machine",
+            "standing-leg-curl-machine", "shrug-machine", "reverse-hyperextension", "glute-ham-raise",
+            "smith-machine-bench-press", "smith-machine-shoulder-press", "smith-machine-hip-thrust", "smith-machine-lunge"
+        ]
+        for term in ["머신", "machine"] {
+            let matches = Set(library.search(query: term).map(\.id))
+            #expect(Set(ids).subtracting(matches).isEmpty)
+        }
+        for id in ids {
+            let exercise = try #require(library.exercise(byID: id))
+            #expect(Equipment.machine.pickerEquipment.contains(exercise.equipment))
+            #expect(WorkoutSymbolCatalog.exerciseSymbols[id] != nil)
+        }
+    }
+
     @Test("Search normalizes separators, initials and word order across names and aliases")
     func searchNormalization() throws {
         let bench = try #require(library.exercise(byID: "barbell-bench-press"))
@@ -150,7 +175,7 @@ struct ExerciseDefinitionTests {
 
     @Test("Machine filters include specific stations without leaking unrelated equipment")
     func pickerEquipment() {
-        #expect(Equipment.machine.pickerEquipment.isSuperset(of: [.machine, .legPressMachine, .pecDeckMachine]))
+        #expect(Equipment.machine.pickerEquipment.isSuperset(of: [.machine, .legPressMachine, .pecDeckMachine, .cable, .cableMachine]))
         #expect(Equipment.legPressMachine.pickerEquipment == [.legPressMachine])
         #expect(Equipment.cableMachine.pickerEquipment == [.cableMachine, .cable])
     }

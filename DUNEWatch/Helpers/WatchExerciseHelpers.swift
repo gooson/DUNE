@@ -528,6 +528,15 @@ enum WatchExerciseCategory: CaseIterable, Sendable {
         [.strength, .bodyweight, .cardio, .hiit, .flexibility, .other]
     }
 
+    init(exercise: WatchExerciseInfo) {
+        // Assisted stations use reps to keep counterweight out of added-load records.
+        if exercise.equipment == "machine", ["setsReps", "bodyweight_reps"].contains(exercise.inputType) {
+            self = .strength
+        } else {
+            self.init(inputTypeRaw: exercise.inputType)
+        }
+    }
+
     init(inputTypeRaw: String) {
         switch inputTypeRaw {
         case "setsRepsWeight", "weight_reps":
@@ -560,7 +569,7 @@ enum WatchExerciseCategory: CaseIterable, Sendable {
 func groupedWatchExercisesByCategory(
     _ exercises: [WatchExerciseInfo]
 ) -> [(category: WatchExerciseCategory, exercises: [WatchExerciseInfo])] {
-    let grouped = Dictionary(grouping: exercises) { WatchExerciseCategory(inputTypeRaw: $0.inputType) }
+    let grouped = Dictionary(grouping: exercises) { WatchExerciseCategory(exercise: $0) }
     return WatchExerciseCategory.ordered.compactMap { category in
         guard let items = grouped[category], !items.isEmpty else { return nil }
         return (category: category, exercises: items)
@@ -575,7 +584,7 @@ func filterWatchExercises(
     let search = ExerciseSearchIndex.Query(query)
     let terms = query.split(whereSeparator: \.isWhitespace).map { ExerciseSearchIndex.Query(String($0)) }
     return exercises.filter { exercise in
-        let exerciseCategory = WatchExerciseCategory(inputTypeRaw: exercise.inputType)
+        let exerciseCategory = WatchExerciseCategory(exercise: exercise)
         if let category, exerciseCategory != category { return false }
         guard !terms.isEmpty else { return true }
         let names = [exercise.name, exercise.id] + (exercise.aliases ?? [])

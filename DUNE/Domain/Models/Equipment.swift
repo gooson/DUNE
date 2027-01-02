@@ -45,7 +45,7 @@ extension Equipment {
     var pickerEquipment: Set<Equipment> {
         switch self {
         case .machine:
-            return [.machine, .smithMachine, .legPressMachine, .hackSquatMachine,
+            return [.machine, .cable, .cableMachine, .smithMachine, .legPressMachine, .hackSquatMachine,
                     .chestPressMachine, .shoulderPressMachine, .latPulldownMachine,
                     .legExtensionMachine, .legCurlMachine, .pecDeckMachine]
         case .cableMachine, .cable:

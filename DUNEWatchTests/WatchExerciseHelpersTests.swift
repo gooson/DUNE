@@ -660,6 +660,14 @@ struct WatchExerciseHelpersTests {
         #expect(WatchExerciseCategory(inputTypeRaw: "unknown-type") == .other)
     }
 
+    @Test("Assisted machine movements appear in strength groups and keyword results")
+    func assistedMachineCategory() {
+        let dip = exercise(id: "assisted-dip", name: "어시스트 딥스", inputType: "setsReps", equipment: "machine")
+        #expect(groupedWatchExercisesByCategory([dip]).first?.category == .strength)
+        #expect(filterWatchExercises(exercises: [dip], query: "근력 어시스트", category: .strength).map(\.id) == [dip.id])
+        #expect(filterWatchExercises(exercises: [dip], query: "", category: .bodyweight).isEmpty)
+    }
+
     @Test("Machine aliases match compact spelling, separators and Korean initials on Watch")
     func machineAliases() {
         let curl = exercise(id: "preacher-curl-machine", name: "프리처 컬 머신", equipment: "machine",
