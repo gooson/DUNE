@@ -95,7 +95,7 @@ struct ExercisePickerView: View {
 
         // Apply equipment filter
         if let equipment = selectedEquipment {
-            let allowedEquipment = equipment.compatibleLibraryValues
+            let allowedEquipment = equipment.pickerEquipment
             libraryResults = libraryResults.filter { allowedEquipment.contains($0.equipment) }
             customResults = customResults.filter { allowedEquipment.contains($0.equipment) }
         }

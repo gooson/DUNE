@@ -22,7 +22,6 @@ struct ExerciseDefinitionTests {
     @Test("Library exposes consolidated base exercises")
     func loadsConsolidatedExercises() {
         let all = library.allExercises()
-        // After variant consolidation: ~133 base exercises
         #expect(all.count >= 100)
         #expect(all.count < 200)
         #expect(all.contains { $0.id == "running" })
@@ -94,6 +93,25 @@ struct ExerciseDefinitionTests {
 
         let yoga = library.representativeExercise(byID: "yoga-recovery-flow")
         #expect(yoga?.id == "yoga")
+    }
+
+    @Test("Search normalizes separators, initials and word order across names and aliases")
+    func searchNormalization() throws {
+        let bench = try #require(library.exercise(byID: "barbell-bench-press"))
+        for query in ["플랫벤치", "ㅍㄹㅂㅊ", "bench barbell", "barbell-bench", "  BaRbEll_Bench ", "바벨벤치프레스"] {
+            #expect(library.search(query: query).contains { $0.id == bench.id })
+            #expect(QuickStartSupport.matchesSearchQuery(query, in: bench))
+        }
+        #expect(library.search(query: " - ").isEmpty)
+        #expect(library.search(query: "  ").count == library.allExercises().count)
+        #expect(!QuickStartSupport.matchesSearchQuery("암 컬", in: bench))
+    }
+
+    @Test("Machine filters include specific stations without leaking unrelated equipment")
+    func pickerEquipment() {
+        #expect(Equipment.machine.pickerEquipment.isSuperset(of: [.machine, .legPressMachine, .pecDeckMachine]))
+        #expect(Equipment.legPressMachine.pickerEquipment == [.legPressMachine])
+        #expect(Equipment.cableMachine.pickerEquipment == [.cableMachine, .cable])
     }
 
     @Test("Search finds exercises by name")

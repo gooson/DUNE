@@ -40,6 +40,21 @@ enum Equipment: String, Codable, CaseIterable, Sendable {
 }
 
 extension Equipment {
+    /// The picker knows each bundled machine's type. A leg press filter
+    /// should never include a generic arm curl or cardio machine.
+    var pickerEquipment: Set<Equipment> {
+        switch self {
+        case .machine:
+            return [.machine, .smithMachine, .legPressMachine, .hackSquatMachine,
+                    .chestPressMachine, .shoulderPressMachine, .latPulldownMachine,
+                    .legExtensionMachine, .legCurlMachine, .pecDeckMachine]
+        case .cableMachine, .cable:
+            return [.cableMachine, .cable]
+        default:
+            return [self]
+        }
+    }
+
     /// Fallback mapping while exercises.json still uses legacy generic equipment values.
     /// Example: selecting `legPressMachine` should still surface entries tagged as `.machine`.
     var compatibleLibraryValues: Set<Equipment> {

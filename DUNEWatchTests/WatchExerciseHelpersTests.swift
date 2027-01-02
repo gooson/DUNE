@@ -660,6 +660,16 @@ struct WatchExerciseHelpersTests {
         #expect(WatchExerciseCategory(inputTypeRaw: "unknown-type") == .other)
     }
 
+    @Test("Machine aliases match compact spelling, separators and Korean initials on Watch")
+    func machineAliases() {
+        let curl = exercise(id: "preacher-curl-machine", name: "프리처 컬 머신", equipment: "machine",
+                            aliases: ["암 컬", "프리쳐 컬 머신", "Biceps Curl Machine"])
+        let bar = exercise(id: "barbell-curl", name: "바벨 컬", equipment: "barbell", aliases: ["싱글 암 바벨 컬"])
+        for term in ["암컬", "암 컬", "ㅍㄹㅊㅋㅁㅅ", "프리쳐컬", "biceps-curl", "근력 암컬"] {
+            #expect(filterWatchExercises(exercises: [curl, bar], query: term, category: nil).map(\.id) == [curl.id])
+        }
+    }
+
     @Test("filterWatchExercises matches aliases and equipment keywords")
     func filterWatchExercisesAliasAndEquipment() {
         let bench = exercise(
