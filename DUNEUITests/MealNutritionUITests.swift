@@ -5,14 +5,23 @@ final class MealNutritionUITests: UITestBaseCase {
     override var initialTabSelectionArgument: String? { "life" }
     override var additionalLaunchArguments: [String] {
         let koreanDark = name.contains("testKoreanDarkMealAndWellness")
+        let koreanSource = name.contains("testKoreanDarkMealSource")
         let koreanReceipt = name.contains("testKoreanReceipt")
-        let korean = koreanDark || koreanReceipt || name.contains("testKoreanSaltBread") || name.contains("testKoreanPhoto")
+        let korean = koreanDark || koreanSource || koreanReceipt || name.contains("testKoreanSaltBread") || name.contains("testKoreanPhoto")
         var arguments = [
             "-AppleLanguages", korean ? "(ko)" : "(en)",
             "-AppleLocale", korean ? "ko_KR" : "en_US",
             "-morningBriefingDisabled", "YES",
-            "--ui-test-meal-capture", "--ui-test-meal-glucose", "--ui-test-meal-health"
+            "--ui-test-meal-glucose", "--ui-test-meal-health"
         ]
+        let realSource = koreanSource || name.contains("testCaptureEntryAndCancel")
+            || name.contains("testCaptureSourceInteractiveDismissal")
+        if !realSource {
+            arguments.append("--ui-test-meal-capture")
+        }
+        if koreanSource {
+            arguments += ["--ui-test-style", "dark", "--ui-test-theme", "nacre"]
+        }
         if koreanReceipt {
             arguments.append("--ui-test-meal-receipt")
         }
@@ -622,34 +631,139 @@ final class MealNutritionUITests: UITestBaseCase {
         XCTAssertTrue(element("wellness-meal-summary").waitForExistence(timeout: 5))
     }
 
+    private func waitForMealControl(_ control: XCUIElement) -> Bool {
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            control.exists && control.isHittable && control.isEnabled
+        }, object: nil)
+        return XCTWaiter.wait(for: [ready], timeout: 10) == .completed
+    }
+
+    private func assertCaptureSource(_ expectedTitle: String) {
+        let title = element("meal-capture-source-title")
+        let photo = app.buttons["meal-capture-photo"]
+        let camera = app.buttons["meal-capture-camera"]
+        let cancel = app.buttons["meal-capture-cancel"]
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        XCTAssertEqual(title.label, expectedTitle)
+        for control in [photo, camera, cancel] {
+            XCTAssertTrue(waitForMealControl(control), control.identifier)
+            XCTAssertTrue(app.frame.contains(control.frame))
+            XCTAssertFalse(control.label.isEmpty)
+        }
+        XCTAssertFalse(element("meal-capture-fixture").exists)
+        XCTAssertLessThanOrEqual(title.frame.maxY, photo.frame.minY)
+        XCTAssertLessThanOrEqual(photo.frame.maxX, camera.frame.minX)
+        XCTAssertEqual(photo.frame.midY, camera.frame.midY, accuracy: 1)
+        XCTAssertEqual(photo.frame.width, camera.frame.width, accuracy: 1)
+        XCTAssertEqual(photo.frame.height, camera.frame.height, accuracy: 1)
+        XCTAssertGreaterThanOrEqual(photo.frame.height, 44)
+        XCTAssertLessThan(photo.frame.maxY - title.frame.minY, app.frame.height / 2)
+    }
+
+    private func assertReturnedToMealEditor(_ entry: String) {
+        XCTAssertTrue(element("meal-capture-source-title").waitForNonExistence(timeout: 5))
+        XCTAssertTrue(waitForMealControl(element(entry)))
+        XCTAssertFalse(element("meal-editor-item").exists)
+        XCTAssertFalse(element("meal-capture-review").exists)
+    }
+
+    private func verifyKoreanCaptureSource(_ mode: String, title: String) {
+        addMeal()
+        let entry = "meal-editor-" + mode
+        tap(entry)
+        assertCaptureSource(title)
+        XCTAssertEqual(app.buttons["meal-capture-photo"].label, "사진 선택")
+        XCTAssertEqual(app.buttons["meal-capture-camera"].label, "사진 촬영")
+        captureMeal("meal-ko-dark-source-" + mode)
+        tap("meal-capture-cancel")
+        assertReturnedToMealEditor(entry)
+        tap(entry)
+        assertCaptureSource(title)
+        tap("meal-capture-cancel")
+        assertReturnedToMealEditor(entry)
+    }
+
+    func testKoreanDarkMealSourcePhoto() {
+        verifyKoreanCaptureSource("photo", title: "식사 사진")
+    }
+
+    func testKoreanDarkMealSourceLabel() {
+        verifyKoreanCaptureSource("label", title: "영양표")
+    }
+
+    func testKoreanDarkMealSourceBarcode() {
+        verifyKoreanCaptureSource("barcode", title: "바코드")
+    }
+
+    func testKoreanDarkMealSourceCameraFallback() {
+        addMeal()
+        tap("meal-editor-photo")
+        assertCaptureSource("식사 사진")
+        tap("meal-capture-camera")
+        let error = element("meal-capture-error")
+        XCTAssertTrue(error.waitForExistence(timeout: 10))
+        XCTAssertEqual(error.label, "카메라를 사용할 수 없어요. 사진을 선택해 주세요.")
+        assertCaptureSource("식사 사진")
+        captureMeal("meal-ko-dark-source-camera-unavailable")
+        tap("meal-capture-cancel")
+        assertReturnedToMealEditor("meal-editor-photo")
+    }
+
+    func testCaptureSourceInteractiveDismissal() {
+        addMeal()
+        tap("meal-editor-photo")
+        assertCaptureSource("Meal Photo")
+        element("meal-capture-source-title").swipeDown()
+        assertReturnedToMealEditor("meal-editor-photo")
+        tap("meal-editor-photo")
+        assertCaptureSource("Meal Photo")
+        tap("meal-capture-cancel")
+        assertReturnedToMealEditor("meal-editor-photo")
+    }
+
     func testCaptureUnavailableAndCameraFallback() {
         addMeal()
         tap("meal-editor-photo")
         XCTAssertTrue(element("meal-capture-photo").waitForExistence(timeout: 5))
         tap("meal-capture-camera")
-        XCTAssertTrue(element("meal-capture-error").waitForExistence(timeout: 5))
+        let error = element("meal-capture-error")
+        XCTAssertTrue(error.waitForExistence(timeout: 10))
+        XCTAssertEqual(error.label, "Camera is unavailable. Choose a photo instead.")
+        XCTAssertTrue(waitForMealControl(element("meal-capture-fixture")))
         captureMeal("meal-capture-camera-unavailable")
         tap("meal-capture-fixture")
-        XCTAssertTrue(element("meal-capture-error").waitForExistence(timeout: 5))
-        XCTAssertTrue(element("meal-capture-error").label.contains("unavailable on this device"))
+        XCTAssertTrue(waitForLabel(error, containing: "unavailable on this device"))
         captureMeal("meal-capture-model-unavailable")
         tap("meal-capture-return-search")
-        XCTAssertTrue(element("meal-editor-search").waitForExistence(timeout: 5))
+        XCTAssertTrue(error.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(waitForMealControl(element("meal-editor-cancel")))
+        XCTAssertTrue(reveal("meal-editor-search").isHittable)
     }
 
     func testCaptureEntryAndCancel() {
         addMeal()
         tap("meal-editor-photo")
-        XCTAssertTrue(element("meal-capture-photo").waitForExistence(timeout: 5))
+        assertCaptureSource("Meal Photo")
         captureMeal("meal-capture-source")
         tap("meal-capture-photo")
-        let cancel = app.buttons.matching(NSPredicate(format: "label == %@", "Cancel")).allElementsBoundByIndex.last
-        XCTAssertTrue(cancel?.exists == true)
-        cancel?.tap()
-        XCTAssertTrue(element("meal-capture-photo").waitForExistence(timeout: 5))
+        XCTAssertTrue(element("meal-capture-source-title").waitForNonExistence(timeout: 5))
+        let photos = app.descendants(matching: .any).matching(NSPredicate(format: "label IN %@",
+            ["Photos", "Photo Library", "사진", "사진 보관함"])).firstMatch
+        XCTAssertTrue(photos.waitForExistence(timeout: 15))
+        captureMeal("meal-capture-native-picker")
+        let cancel = app.buttons.matching(NSPredicate(format: "label IN %@ AND NOT (identifier IN %@)",
+            ["Cancel", "취소"], ["meal-editor-cancel", "meal-capture-cancel"])).firstMatch
+        guard waitForMealControl(cancel), !element("meal-editor-cancel").isHittable else {
+            XCTFail("The native photo picker must expose a hittable cancel button")
+            return
+        }
+        cancel.tap()
+        XCTAssertTrue(photos.waitForNonExistence(timeout: 10))
+        assertReturnedToMealEditor("meal-editor-photo")
+        tap("meal-editor-photo")
+        assertCaptureSource("Meal Photo")
         tap("meal-capture-cancel")
-        XCTAssertTrue(element("meal-editor-photo").waitForExistence(timeout: 5))
-        XCTAssertFalse(element("meal-editor-item").exists)
+        assertReturnedToMealEditor("meal-editor-photo")
     }
 
     func testKoreanReceiptCatalogReadback() {
