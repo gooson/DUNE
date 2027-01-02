@@ -552,10 +552,10 @@ struct ExercisePickerView: View {
                 }
             } label: {
                 exerciseRowContent(exercise)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .contentShape(Rectangle())
             .accessibilityIdentifier("picker-row-\(exercise.id)")
         } else {
             exerciseRowContent(exercise)
