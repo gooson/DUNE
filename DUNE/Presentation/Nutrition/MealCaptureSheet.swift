@@ -40,7 +40,239 @@ struct MealItemCaptureContext {
     let content: Content
 }
 
-struct MealCaptureSheet: View {
+enum MealCaptureAction: Equatable {
+    case library, camera
+    #if DEBUG
+    case fixture
+    #endif
+}
+
+/// Hold the first choice until SwiftUI finishes dismissing the source sheet.
+struct MealCaptureHandoff {
+    private(set) var mode: MealCaptureMode = .food
+    private var pending: MealCaptureAction?
+
+    mutating func select(_ action: MealCaptureAction, for mode: MealCaptureMode) {
+        guard pending == nil else { return }
+        self.mode = mode
+        pending = action
+    }
+
+    mutating func take() -> MealCaptureAction? {
+        defer { pending = nil }
+        return pending
+    }
+}
+
+private enum MealImageSource {
+    case photo(PhotosPickerItem)
+    case camera(Data)
+}
+
+private struct MealImageRequest: Identifiable {
+    let id = UUID()
+    let source: MealImageSource
+}
+
+/// The editor stays mounted while the source, system picker and review take turns.
+struct MealCaptureFlow: ViewModifier {
+    @Binding var mode: MealCaptureMode?
+    let store: MealStore
+    let remainingItems: Int
+    let onResult: (MealCaptureReview) -> Void
+
+    @State private var handoff = MealCaptureHandoff()
+    @State private var action: MealCaptureAction?
+    @State private var request: MealImageRequest?
+    @State private var failure: LocalizedStringKey?
+    @State private var pendingResult: MealCaptureReview?
+
+    func body(content: Content) -> some View {
+        content
+            .sheet(item: $mode, onDismiss: {
+                failure = nil
+                action = handoff.take()
+            }) { current in
+                MealSourceSheet(mode: current, failure: failure) { choice in
+                    handoff.select(choice, for: current)
+                    mode = nil
+                }
+            }
+            .modifier(MealMediaPicker(action: $action, mode: handoff.mode) { source in
+                request = MealImageRequest(source: source)
+            } onCameraFailure: { message in
+                failure = message
+                mode = handoff.mode
+            })
+            .sheet(item: $request, onDismiss: {
+                if let pendingResult {
+                    self.pendingResult = nil
+                    onResult(pendingResult)
+                }
+            }) { image in
+                MealCaptureSheet(mode: handoff.mode, store: store, remainingItems: remainingItems, image: image) {
+                    pendingResult = $0
+                }
+            }
+    }
+}
+
+private struct MealMediaPicker: ViewModifier {
+    @Binding var action: MealCaptureAction?
+    let mode: MealCaptureMode
+    let onImage: (MealImageSource) -> Void
+    let onCameraFailure: (LocalizedStringKey) -> Void
+    @State private var pickerItem: PhotosPickerItem?
+    @State private var showLibrary = false
+    @State private var showCamera = false
+    @State private var cameraData: Data?
+
+    func body(content: Content) -> some View {
+        content
+            .photosPicker(isPresented: $showLibrary, selection: $pickerItem, matching: .images)
+            .onChange(of: pickerItem) { _, item in
+                guard let item else { return }
+                pickerItem = nil
+                onImage(.photo(item))
+            }
+            .fullScreenCover(isPresented: $showCamera, onDismiss: {
+                if let cameraData {
+                    self.cameraData = nil
+                    onImage(.camera(cameraData))
+                }
+            }) {
+                MealCameraPicker { data in
+                    cameraData = data
+                    showCamera = false
+                }
+                .ignoresSafeArea()
+            }
+            .task(id: action) {
+                guard let action else { return }
+                switch action {
+                case .library:
+                    showLibrary = true
+                case .camera:
+                    await prepareCamera()
+                #if DEBUG
+                case .fixture:
+                    onImage(.camera(MealCaptureFixture.image(for: mode)))
+                #endif
+                }
+                if !Task.isCancelled { self.action = nil }
+            }
+    }
+
+    private func prepareCamera() async {
+        guard UIImagePickerController.isSourceTypeAvailable(.camera) else {
+            onCameraFailure("Camera is unavailable. Choose a photo instead.")
+            return
+        }
+        let status = AVCaptureDevice.authorizationStatus(for: .video)
+        let granted = status == .notDetermined
+            ? await AVCaptureDevice.requestAccess(for: .video)
+            : status == .authorized
+        guard !Task.isCancelled else { return }
+        if granted {
+            showCamera = true
+        } else {
+            onCameraFailure("Camera access is disabled. Choose a photo instead.")
+        }
+    }
+}
+
+private struct MealSourceSheet: View {
+    let mode: MealCaptureMode
+    let failure: LocalizedStringKey?
+    let choose: (MealCaptureAction) -> Void
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.appTheme) private var theme
+    @State private var height: CGFloat = 196
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                HStack {
+                    Text(mode.title)
+                        .font(.title3.weight(.semibold))
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("meal-capture-source-title")
+                    Spacer()
+                    Button("Close", systemImage: "xmark") { dismiss() }
+                        .labelStyle(.iconOnly)
+                        .buttonStyle(.bordered)
+                        .buttonBorderShape(.circle)
+                        .controlSize(.large)
+                        .tint(.primary)
+                        .accessibilityIdentifier("meal-capture-cancel")
+                }
+                if let failure {
+                    Text(failure)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("meal-capture-error")
+                }
+                MealSourceTiles(choose: choose)
+                #if DEBUG
+                if ProcessInfo.processInfo.arguments.contains("--uitesting"),
+                   ProcessInfo.processInfo.arguments.contains("--ui-test-meal-capture") {
+                    Button { choose(.fixture) } label: { Text(verbatim: "Use synthetic test photo") }
+                        .accessibilityIdentifier("meal-capture-fixture")
+                }
+                #endif
+            }
+            .padding(DS.Spacing.lg)
+            .padding(.top, DS.Spacing.sm)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height.rounded(.up) } action: { height = $0 }
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .presentationDragIndicator(.visible)
+        .presentationDetents([.height(height)])
+        .presentationSizing(.form.fitted(horizontal: false, vertical: true))
+        .presentationBackground {
+            Color(uiColor: .systemBackground).overlay(theme.accentColor.opacity(0.09))
+        }
+    }
+}
+
+private struct MealSourceTiles: View {
+    let choose: (MealCaptureAction) -> Void
+    @Environment(\.appTheme) private var theme
+
+    var body: some View {
+        HStack(spacing: DS.Spacing.md) {
+            tile("Choose Photo", icon: "photo.on.rectangle", action: .library)
+                .accessibilityIdentifier("meal-capture-photo")
+            tile("Take Photo", icon: "camera", action: .camera)
+                .accessibilityIdentifier("meal-capture-camera")
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func tile(_ title: LocalizedStringKey, icon: String, action: MealCaptureAction) -> some View {
+        Button { choose(action) } label: {
+            VStack(spacing: DS.Spacing.sm) {
+                Image(systemName: icon)
+                    .symbolVariant(.fill)
+                    .symbolRenderingMode(.hierarchical)
+                    .font(.largeTitle)
+                    .foregroundStyle(theme.accentColor)
+                    .accessibilityHidden(true)
+                Text(title)
+                    .font(.headline)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(DS.Spacing.sm)
+            .frame(maxWidth: .infinity, minHeight: 104, maxHeight: .infinity)
+            .background(theme.accentColor.opacity(0.15), in: RoundedRectangle(cornerRadius: DS.Radius.xl))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+private struct MealCaptureSheet: View {
     let mode: MealCaptureMode
     private let store: MealStore
     private let remainingItems: Int
@@ -48,32 +280,22 @@ struct MealCaptureSheet: View {
     let onResult: (MealCaptureReview) -> Void
 
     @Environment(\.dismiss) private var dismiss
-    @State private var pickerItem: PhotosPickerItem?
-    @State private var request: CaptureRequest?
-    @State private var cameraPresented = false
+    @State private var action: MealCaptureAction?
+    @State private var request: MealImageRequest
     @State private var preview: UIImage?
     @State private var previewData: Data?
     @State private var result: MealCaptureResult?
     @State private var failure: LocalizedStringKey?
-    @State private var busy = false
+    @State private var busy = true
     @State private var suggestions: [UUID: [MealItem]] = [:]
     @State private var expanded = Set<UUID>()
     @State private var choices: [UUID: MealItem] = [:]
     @State private var excluded = Set<UUID>()
 
-    private enum Source {
-        case photo(PhotosPickerItem)
-        case camera(Data)
-    }
-
-    private struct CaptureRequest {
-        let id = UUID()
-        let source: Source
-    }
-
-    init(mode: MealCaptureMode, store: MealStore, remainingItems: Int,
+    init(mode: MealCaptureMode, store: MealStore, remainingItems: Int, image: MealImageRequest,
          recognizer: any MealRecognizing = MealImageRecognizer(),
          onResult: @escaping (MealCaptureReview) -> Void) {
+        _request = State(initialValue: image)
         self.mode = mode
         self.store = store
         self.remainingItems = remainingItems
@@ -134,32 +356,8 @@ struct MealCaptureSheet: View {
                         .disabled(selection == nil)
                         .accessibilityIdentifier("meal-capture-review")
                     }
-                    PhotosPicker(selection: $pickerItem, matching: .images) {
-                        Label("Choose Photo", systemImage: "photo.on.rectangle")
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.bordered)
-                    .accessibilityIdentifier("meal-capture-photo")
-                    Button {
-                        prepareCamera()
-                    } label: {
-                        Label("Take Photo", systemImage: "camera")
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.bordered)
-                    .accessibilityIdentifier("meal-capture-camera")
-
-                    #if DEBUG
-                    if ProcessInfo.processInfo.arguments.contains("--uitesting"),
-                       ProcessInfo.processInfo.arguments.contains("--ui-test-meal-capture") {
-                        Button {
-                            begin(.camera(MealCaptureFixture.image(for: mode)))
-                        } label: {
-                            Text(verbatim: "Use synthetic test photo")
-                        }
-                        .accessibilityIdentifier("meal-capture-fixture")
-                    }
-                    #endif
+                    MealSourceTiles { action = $0 }
+                        .disabled(busy)
                     if failure != nil {
                         Button("Back to meal") { dismiss() }
                             .accessibilityIdentifier("meal-capture-return-search")
@@ -177,21 +375,10 @@ struct MealCaptureSheet: View {
                 }
             }
         }
-        .onChange(of: pickerItem) { _, item in
-            if let item {
-                begin(.photo(item))
-                pickerItem = nil
-            }
-        }
-        .fullScreenCover(isPresented: $cameraPresented) {
-            MealCameraPicker { data in
-                cameraPresented = false
-                if let data { begin(.camera(data)) }
-            }
-            .ignoresSafeArea()
-        }
-        .task(id: request?.id) {
-            guard let request else { return }
+        .modifier(MealMediaPicker(action: $action, mode: mode, onImage: begin) { message in
+            failure = message
+        })
+        .task(id: request.id) {
             await process(request)
         }
     }
@@ -320,7 +507,7 @@ struct MealCaptureSheet: View {
         .accessibilityIdentifier(candidate.isReceiptItem ? "meal-receipt-option-\(row)-\(index)" : "meal-photo-option-\(index)")
     }
 
-    private func begin(_ source: Source) {
+    private func begin(_ source: MealImageSource) {
         excluded = []
         expanded = []
         choices = [:]
@@ -330,10 +517,10 @@ struct MealCaptureSheet: View {
         preview = nil
         previewData = nil
         busy = true
-        request = CaptureRequest(source: source)
+        request = MealImageRequest(source: source)
     }
 
-    private func process(_ capture: CaptureRequest) async {
+    private func process(_ capture: MealImageRequest) async {
         do {
             let data: Data
             switch capture.source {
@@ -346,7 +533,7 @@ struct MealCaptureSheet: View {
                 data = imageData
             }
             try Task.checkCancellation()
-            guard request?.id == capture.id,
+            guard request.id == capture.id,
                   let image = InBodyReportRecognizer.thumbnail(from: data, maxEdge: 1800) else {
                 throw MealRecognitionError.invalidImage
             }
@@ -364,18 +551,18 @@ struct MealCaptureSheet: View {
                 try Task.checkCancellation()
                 let history = ((try? store.photoHistory()) ?? []) + ((try? store.favorites()) ?? [])
                 let options = try await MealPhotoSuggestions.load(candidates, history: history)
-                guard request?.id == capture.id else { return }
+                guard request.id == capture.id else { return }
                 suggestions = options
                 recognition = .foods(candidates)
             case .label: recognition = .label(try await recognizer.recognizeLabel(imageData: data))
             case .barcode: recognition = .barcodes(try await recognizer.recognizeBarcodes(imageData: data))
             }
             try Task.checkCancellation()
-            guard request?.id == capture.id else { return }
+            guard request.id == capture.id else { return }
             result = recognition
             busy = false
         } catch {
-            guard !Task.isCancelled, request?.id == capture.id else { return }
+            guard !Task.isCancelled, request.id == capture.id else { return }
             failure = errorMessage(error)
             busy = false
         }
@@ -396,26 +583,6 @@ struct MealCaptureSheet: View {
         }
     }
 
-    private func prepareCamera() {
-        guard UIImagePickerController.isSourceTypeAvailable(.camera) else {
-            failure = "Camera is unavailable. Choose a photo instead."
-            return
-        }
-        switch AVCaptureDevice.authorizationStatus(for: .video) {
-        case .authorized:
-            cameraPresented = true
-        case .notDetermined:
-            Task {
-                if await AVCaptureDevice.requestAccess(for: .video) {
-                    cameraPresented = true
-                } else {
-                    failure = "Camera access is disabled. Choose a photo instead."
-                }
-            }
-        default:
-            failure = "Camera access is disabled. Choose a photo instead."
-        }
-    }
 }
 
 private func estimatedAmount(_ value: Double, unit: MealQuantityUnit) -> Text {

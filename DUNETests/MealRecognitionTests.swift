@@ -282,3 +282,28 @@ struct MealReceiptParserTests {
         #expect(parser.parse(rows: rows)?.count == 30)
     }
 }
+
+@Suite("Meal capture presentation")
+struct MealCaptureHandoffTests {
+    @Test("Closing without a choice never reopens the picker")
+    func cancelled() {
+        var handoff = MealCaptureHandoff()
+        #expect(handoff.take() == nil)
+        handoff.select(.library, for: .label)
+        #expect(handoff.take() == .library)
+        #expect(handoff.mode == .label)
+        #expect(handoff.take() == nil)
+    }
+
+    @Test("The first tap wins until dismissal, and subsequent presentations can change mode")
+    func doubleTap() {
+        var handoff = MealCaptureHandoff()
+        handoff.select(.camera, for: .barcode)
+        handoff.select(.library, for: .food)
+        #expect(handoff.mode == .barcode)
+        #expect(handoff.take() == .camera)
+        handoff.select(.library, for: .food)
+        #expect(handoff.mode == .food)
+        #expect(handoff.take() == .library)
+    }
+}
