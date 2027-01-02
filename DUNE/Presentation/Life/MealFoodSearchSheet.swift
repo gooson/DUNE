@@ -54,7 +54,9 @@ struct MealFoodSearchSheet: View {
                 }
                 if trimmedQuery.isEmpty && !favorites.isEmpty {
                     Section("Favorites") {
-                        ForEach(favorites) { item in itemRow(item, identifier: "meal-search-favorite") }
+                        ForEach(favorites, id: \.favoriteKey) { item in
+                            itemRow(item, identifier: "meal-search-favorite")
+                        }
                     }
                 }
                 Section(trimmedQuery.isEmpty ? "Food catalog" : "Search results") {

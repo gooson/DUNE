@@ -61,10 +61,16 @@ struct MealNutritionTests {
         let loaded = try #require(store.records(on: meal.consumedAt).first?.items.first)
         #expect(loaded == item && loaded.nutritionReferenceName == "Rice")
         #expect(!String(decoding: try JSONEncoder().encode(loaded), as: UTF8.self).contains(candidate.evidence))
-        var another = item.newItem()
+        // Editing an existing meal can create another favorite with the same item UUID.
+        var another = item
         another.name = "Lunch plate"
         for value in [reference, item, another] { try store.toggleFavorite(value) }
-        #expect(try store.favorites().count == 3)
+        let favorites = try store.favorites()
+        #expect(favorites.filter { $0.id == item.id }.count == 2)
+        #expect(Set(favorites.map(\.favoriteKey)).count == 3)
+        try store.toggleFavorite(another)
+        #expect(try store.favorites().contains(item))
+        #expect(try !store.favorites().contains(another))
     }
 
     @Test func historyUsesLocalDaysAndKnownValues() throws {
