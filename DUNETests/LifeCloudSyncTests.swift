@@ -24,6 +24,32 @@ struct LifeCloudSyncTests {
                               defaults: try #require(UserDefaults(suiteName: "LifeTest-" + UUID().uuidString)))
     }
 
+    @Test func recognizedMealReferenceRoundTripsAcrossLifeDocuments() throws {
+        let left = try store()
+        let right = try store()
+        let ledger = IntakeLedger()
+        let photo = MealPhotoCandidate(name: "Lunch bowl", evidence: "visual clue", estimatedAmount: 150)
+        let food = MealItem(name: "Rice", quantity: nil, unit: .grams, basisAmount: 100,
+                            basisNutrients: MealNutrients(energyKcal: 130), source: "Fixture", sourceID: "rice")
+        var linked = MealItem.fromPhoto(photo).linkingNutrition(from: food)
+        linked.isEstimated = false
+        var meal = MealRecord(consumedAt: Date.now.addingTimeInterval(-60), kind: .lunch, items: [linked])
+        try left.meals.save(meal)
+        let first = try left.capture(ledger: ledger)
+        let bytes = try PropertyListEncoder().encode(first)
+        let received = try PropertyListDecoder().decode(LifeCloudDocument.self, from: bytes)
+        try right.apply(received, previous: LifeCloudDocument(), ledger: ledger) { _ in }
+        #expect(try right.meals.cloudRecords().first?.items == [linked])
+        meal.items[0].name = "Edited bowl"
+        try right.meals.save(meal)
+        let edited = try right.capture(ledger: ledger)
+        try left.apply(edited, previous: first, ledger: ledger) { _ in }
+        #expect(try left.meals.cloudRecords().first?.items == meal.items)
+        try left.meals.delete(meal.id)
+        try right.apply(left.capture(ledger: ledger), previous: edited, ledger: ledger) { _ in }
+        #expect(try right.meals.cloudRecords().isEmpty)
+    }
+
     @Test func independentDevicesMergeEditAndDelete() throws {
         let phone = try store()
         let mac = try store()

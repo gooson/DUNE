@@ -95,6 +95,12 @@ struct MealItem: Codable, Equatable, Identifiable, Sendable {
     var requiresBasisConfirmation: Bool? = nil
     var importedEvidence: MealSourceEvidence? = nil
 
+    // Older records omit both keys. A name-only photo still needs the same editor on reopen.
+    var recognizedFood: Bool? = nil
+    var nutritionReferenceName: String? = nil
+
+    var isRecognizedFood: Bool { recognizedFood == true }
+
     // An imported quantity snapshot is not a reference food that can be reused.
     var isReusable: Bool { hasAbsoluteNutrients != true && importedEvidence == nil }
 
@@ -146,6 +152,7 @@ struct MealItem: Codable, Equatable, Identifiable, Sendable {
 
     var isValid: Bool {
         !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+            (nutritionReferenceName.map { isRecognizedFood && !$0.isEmpty && $0.count <= 160 } ?? true) &&
             name.count <= 160 && requiresBasisConfirmation != true && basisAmount.isFinite && basisAmount > 0 && basisAmount <= 100_000 &&
             (quantity.map { $0.isFinite && $0 > 0 && $0 <= 100_000 } ?? true) &&
             (servingAmount.map { $0.isFinite && $0 > 0 && $0 <= 100_000 } ?? true) &&
@@ -155,7 +162,10 @@ struct MealItem: Codable, Equatable, Identifiable, Sendable {
     }
 
     var favoriteKey: String {
-        sourceID ?? "\(name.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: .current))|\(unit.rawValue)|\(source)"
+        if isRecognizedFood {
+            return "recognized|\(name.utf8.count):\(name)|\(sourceID ?? nutritionReferenceName ?? source)|\(unit.rawValue)"
+        }
+        return sourceID ?? "\(name.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: .current))|\(unit.rawValue)|\(source)"
     }
 
     func newItem() -> Self {
