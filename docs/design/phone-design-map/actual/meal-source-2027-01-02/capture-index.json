@@ -1,0 +1,293 @@
+{
+  "runs": [
+    {
+      "source": "44deeccd6a4eda971a262e956b62e14aab8d6bd7",
+      "device": "iPhone 18 Pro",
+      "test": "MealNutritionUITests/testKoreanDarkMealSourcePhoto()",
+      "screen": "L30",
+      "title": "식사 사진",
+      "png": "phone/L30-photo.png",
+      "png_sha256": "235509f5862a9a6df669e5a3c03d2398f3bb11cb7081aaf6ff26abb2823fb45e",
+      "ax": "phone/L30-photo.txt",
+      "ax_sha256": "d7edce162cd9e9f7334cd1e875c3571bb2411e81e1f9004dd2b50be8d0192218",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "xcresult": "Test-DUNEUITests-2027.01.02_18-58-42-+0900.xcresult"
+    },
+    {
+      "source": "44deeccd6a4eda971a262e956b62e14aab8d6bd7",
+      "device": "iPhone 18 Pro",
+      "test": "MealNutritionUITests/testKoreanDarkMealSourceLabel()",
+      "screen": "L30",
+      "title": "영양표",
+      "png": "phone/L30-label.png",
+      "png_sha256": "4acecd13ef302b1344358414c00ef66c1f8116b1b983bd29b3ce9dd1cd55dfaa",
+      "ax": "phone/L30-label.txt",
+      "ax_sha256": "14d0ffdaa3945830047c694d782b3e845e2e33a349aaf0a2f7c73072c7660d72",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "xcresult": "Test-DUNEUITests-2027.01.02_18-58-42-+0900.xcresult"
+    },
+    {
+      "source": "44deeccd6a4eda971a262e956b62e14aab8d6bd7",
+      "device": "iPhone 18 Pro",
+      "test": "MealNutritionUITests/testKoreanDarkMealSourceBarcode()",
+      "screen": "L30",
+      "title": "바코드",
+      "png": "phone/L30-barcode.png",
+      "png_sha256": "fdcbdd38c38c60921bc359d3590ebec1dc075a4f4185c72b70b9df3e93474eb0",
+      "ax": "phone/L30-barcode.txt",
+      "ax_sha256": "0a2d37866936e6de6dba898103552b736d0e3cdfae8fd89d8e4cec9bcb8a2942",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "xcresult": "Test-DUNEUITests-2027.01.02_18-58-42-+0900.xcresult"
+    },
+    {
+      "source": "44deeccd6a4eda971a262e956b62e14aab8d6bd7",
+      "device": "iPhone 18 Pro",
+      "test": "MealNutritionUITests/testKoreanDarkMealSourceCameraFallback()",
+      "screen": "L30",
+      "title": "카메라를 사용할 수 없을 때",
+      "png": "phone/L30-camera-unavailable.png",
+      "png_sha256": "48ef34689669e62a8d53c6b07cc67cadf71a48b2cf5974615779218c7f17c358",
+      "ax": "phone/L30-camera-unavailable.txt",
+      "ax_sha256": "633da11c1d0dbc53cb8746cd71c3fc40790fe7410cb83fcb93cd6760c326f53f",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "xcresult": "Test-DUNEUITests-2027.01.02_18-58-42-+0900.xcresult"
+    },
+    {
+      "source": "44deeccd6a4eda971a262e956b62e14aab8d6bd7",
+      "device": "iPhone 18 Pro",
+      "test": "MealNutritionUITests/testKoreanDarkMealSourceLargeText()",
+      "screen": "L30",
+      "title": "가장 큰 글씨",
+      "png": "phone/L30-large-text.png",
+      "png_sha256": "f0e8a7b9ac00662cf733a964ea1bd5d991efd58739e2052244d0eb6837339661",
+      "ax": "phone/L30-large-text.txt",
+      "ax_sha256": "357f5eaac4355518570c885e90084606146b44eae80d8d256fe427b34dc2619f",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "xcresult": "Test-DUNEUITests-2027.01.02_18-58-42-+0900.xcresult"
+    },
+    {
+      "source": "44deeccd6a4eda971a262e956b62e14aab8d6bd7",
+      "device": "iPhone 18 Pro",
+      "test": "MealNutritionUITests/testSyntheticPhotoCandidateReview()",
+      "screen": "L30",
+      "title": "식사 사진 검토",
+      "png": "phone/L30-review.png",
+      "png_sha256": "e4d5c296e9e3fe97a1ce5df5c28bc41ec8589dee10d55887ff40ceac885dc300",
+      "ax": "phone/L30-review.txt",
+      "ax_sha256": "2752f85abaa47b390ed3e74a54e9c11adb7954aba9e4f63cc9d1e22acb3d69b0",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "xcresult": "Test-DUNEUITests-2027.01.02_18-58-42-+0900.xcresult"
+    },
+    {
+      "source": "e841c870862b7be8c5432fd42e7da80cf200a502",
+      "device": "iPad Pro 13형 (M5)",
+      "test": "MealNutritionUITests/testKoreanDarkMealSourcePhoto()",
+      "screen": "L30",
+      "title": "식사 사진",
+      "png": "ipad/L30-photo.png",
+      "png_sha256": "25e067cf084e42ea9443406f0654c7f7ebc60c102f2318391e8da7507ec7600a",
+      "ax": "ipad/L30-photo.txt",
+      "ax_sha256": "d3ce9c5761c9e5f55828a309be00c08a8a8c54ead9cb9b36e7e6fd55e94be4d4",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "xcresult": "Test-DUNEUITests-2027.01.02_19-22-22-+0900.xcresult"
+    },
+    {
+      "source": "e841c870862b7be8c5432fd42e7da80cf200a502",
+      "device": "iPad Pro 13형 (M5)",
+      "test": "MealNutritionUITests/testKoreanDarkMealSourceLabel()",
+      "screen": "L30",
+      "title": "영양표",
+      "png": "ipad/L30-label.png",
+      "png_sha256": "46af4d5657b6097d499a3f748357db388cf027af6b8caebccf9418003f3cbaa3",
+      "ax": "ipad/L30-label.txt",
+      "ax_sha256": "1e2d7d0c9646a828e2ab932dfedcd8d6fc9baadb335776b226e0ae5c2823fcaf",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "xcresult": "Test-DUNEUITests-2027.01.02_19-22-22-+0900.xcresult"
+    },
+    {
+      "source": "e841c870862b7be8c5432fd42e7da80cf200a502",
+      "device": "iPad Pro 13형 (M5)",
+      "test": "MealNutritionUITests/testKoreanDarkMealSourceBarcode()",
+      "screen": "L30",
+      "title": "바코드",
+      "png": "ipad/L30-barcode.png",
+      "png_sha256": "3f45d638cdbc6e97f6ffc72832cd5e64748fb5aa9c051d526c525b69145dcf95",
+      "ax": "ipad/L30-barcode.txt",
+      "ax_sha256": "7e4ced3a893ce007ebccfa8b0f016ded060bc4bb2ea815aeb48b275f87ced0d5",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "xcresult": "Test-DUNEUITests-2027.01.02_19-22-22-+0900.xcresult"
+    },
+    {
+      "source": "e841c870862b7be8c5432fd42e7da80cf200a502",
+      "device": "iPad Pro 13형 (M5)",
+      "test": "MealNutritionUITests/testKoreanDarkMealSourceCameraFallback()",
+      "screen": "L30",
+      "title": "카메라를 사용할 수 없을 때",
+      "png": "ipad/L30-camera-unavailable.png",
+      "png_sha256": "bee52414f4a30bf98e978449b5949ab6ed39b72f89abd98d5165f5f81802b1b7",
+      "ax": "ipad/L30-camera-unavailable.txt",
+      "ax_sha256": "b47108dd5904c2351acd31d251d79c506acffa35b72fed190f213d93f475a937",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "xcresult": "Test-DUNEUITests-2027.01.02_19-22-22-+0900.xcresult"
+    },
+    {
+      "source": "e841c870862b7be8c5432fd42e7da80cf200a502",
+      "device": "iPhone Duo 접힘",
+      "test": "MealNutritionUITests/testKoreanDarkMealSourcePhoto()",
+      "screen": "L30",
+      "title": "식사 사진",
+      "png": "folded/L30-photo.png",
+      "png_sha256": "22b08a4aa1512c03f480a1f8c83c56161ae02ab32592992ba3500d77541b57a0",
+      "ax": "folded/L30-photo.txt",
+      "ax_sha256": "71e44cfa92ed309109181637f6de469047f752df64a69d0d17b623208954e0a7",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "xcresult": "Test-DUNEUITests-2027.01.02_19-29-22-+0900.xcresult"
+    },
+    {
+      "source": "e841c870862b7be8c5432fd42e7da80cf200a502",
+      "device": "iPhone Duo 접힘",
+      "test": "MealNutritionUITests/testKoreanDarkMealSourceLabel()",
+      "screen": "L30",
+      "title": "영양표",
+      "png": "folded/L30-label.png",
+      "png_sha256": "bc6ba099c696878d34552b07622eb1ff9d4913639162f74bfd423dc915764cc2",
+      "ax": "folded/L30-label.txt",
+      "ax_sha256": "6525c0635223233e74d6943652ce0ccf2d95905e912961bf5072c6593a2b7b9d",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "xcresult": "Test-DUNEUITests-2027.01.02_19-29-22-+0900.xcresult"
+    },
+    {
+      "source": "e841c870862b7be8c5432fd42e7da80cf200a502",
+      "device": "iPhone Duo 접힘",
+      "test": "MealNutritionUITests/testKoreanDarkMealSourceBarcode()",
+      "screen": "L30",
+      "title": "바코드",
+      "png": "folded/L30-barcode.png",
+      "png_sha256": "aff89048597d7f456620c645a7b197210f3e0c1d2bbf7d9c8f855a36ad0aadec",
+      "ax": "folded/L30-barcode.txt",
+      "ax_sha256": "c82b606815e8d4880a958cfe89a731d1a78c232fd7fdef2d66af330784521f45",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "xcresult": "Test-DUNEUITests-2027.01.02_19-29-22-+0900.xcresult"
+    },
+    {
+      "source": "e841c870862b7be8c5432fd42e7da80cf200a502",
+      "device": "iPhone Duo 접힘",
+      "test": "MealNutritionUITests/testKoreanDarkMealSourceCameraFallback()",
+      "screen": "L30",
+      "title": "카메라를 사용할 수 없을 때",
+      "png": "folded/L30-camera-unavailable.png",
+      "png_sha256": "f5543e4c3dc649468295c6a9e94713fa1a06a9554db2d1b1a75fc0a9568cb784",
+      "ax": "folded/L30-camera-unavailable.txt",
+      "ax_sha256": "20d7005b1932b295dce132a2cb76f3a03048b3713a20cff04067c80c7a5e375d",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "xcresult": "Test-DUNEUITests-2027.01.02_19-29-22-+0900.xcresult"
+    },
+    {
+      "source": "7d58d8d2148fd88fd750e18eeef4cea2afa7b2a4",
+      "device": "iPhone Duo 펼침",
+      "test": "MealNutritionUITests/testKoreanDarkMealSourcePhoto()",
+      "screen": "L30",
+      "title": "식사 사진",
+      "png": "open/L30-photo.png",
+      "png_sha256": "f677e6a0fc7fae65f4d401583281f2f9f454251047a6a396ff8bb0b1e5b34f61",
+      "ax": "open/L30-photo.txt",
+      "ax_sha256": "36afc0bdb6e8d641fead3e9c679262b17b3f356e710aeed3d49a07855bf4b469",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "xcresult": "Test-DUNEUITests-2027.01.02_19-40-22-+0900.xcresult"
+    },
+    {
+      "source": "7d58d8d2148fd88fd750e18eeef4cea2afa7b2a4",
+      "device": "iPhone Duo 펼침",
+      "test": "MealNutritionUITests/testKoreanDarkMealSourceLabel()",
+      "screen": "L30",
+      "title": "영양표",
+      "png": "open/L30-label.png",
+      "png_sha256": "e492833d6620803ef395d572b49a2d0ea8de817f3c71fcbd5261c3c04e72b98d",
+      "ax": "open/L30-label.txt",
+      "ax_sha256": "297768ae087b8c049078cc658e6921e89b180d06d4e22d85f5134a3284fab63a",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "xcresult": "Test-DUNEUITests-2027.01.02_19-40-22-+0900.xcresult"
+    },
+    {
+      "source": "7d58d8d2148fd88fd750e18eeef4cea2afa7b2a4",
+      "device": "iPhone Duo 펼침",
+      "test": "MealNutritionUITests/testKoreanDarkMealSourceBarcode()",
+      "screen": "L30",
+      "title": "바코드",
+      "png": "open/L30-barcode.png",
+      "png_sha256": "3d8e040c482544a8ea94c5741a22f053638f281318f6118bb1be2097906dea7e",
+      "ax": "open/L30-barcode.txt",
+      "ax_sha256": "fa69b513910749c0922cf650177f20ccc502462a674f9179eec9fb32bb22dc0c",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "xcresult": "Test-DUNEUITests-2027.01.02_19-40-22-+0900.xcresult"
+    },
+    {
+      "source": "7d58d8d2148fd88fd750e18eeef4cea2afa7b2a4",
+      "device": "iPhone Duo 펼침",
+      "test": "MealNutritionUITests/testKoreanDarkMealSourceCameraFallback()",
+      "screen": "L30",
+      "title": "카메라를 사용할 수 없을 때",
+      "png": "open/L30-camera-unavailable.png",
+      "png_sha256": "572f111768c94420943fa6d30961ef7546dcb4551b0b70a8079e0eff87862155",
+      "ax": "open/L30-camera-unavailable.txt",
+      "ax_sha256": "f6ebe7cac40830798f6e308553169cb912d8db1630f7dcb5085fb597df857961",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "xcresult": "Test-DUNEUITests-2027.01.02_19-40-22-+0900.xcresult"
+    }
+  ],
+  "count": 18
+}
