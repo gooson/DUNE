@@ -1,7 +1,7 @@
 ---
 topic: 사진과 영수증 음식명 유지 및 영양 정보 연결
 date: 2027-01-02
-status: approved
+status: in-progress
 confidence: high
 related_solutions: [2026-12-30-meal-photo-suggestions, 2026-12-23-meal-nutrition-catalog-and-source-integrity]
 related_brainstorms: []
@@ -42,3 +42,8 @@ L30에서 선택한 식품 전체를 L27로 복사하고 L28 재검색도 같은
 
 ## Confidence Assessment
 기존 로컬 저장소와 선택 UI를 재사용한다. 이름과 기준을 별도로 저장하는 회귀 검증이 핵심이다.
+
+## 검증 결과
+
+- [구현과 재현 절차](../solutions/architecture/2027-01-02-meal-nutrition-link.md)와 [실제 시뮬레이터 76장](../design/phone-design-map/actual/meal-link-2027-01-02/index.html)을 연결했다. iOS 빌드, 선택한 단위 테스트 37건과 네 가지 화면 크기에서 24개 경로가 통과했다. 합성 인식 결과와 식품 팩을 사용했다.
+- Life 문서의 JSON에 선택 키가 추가됐다. 기존 CloudKit 필드 정의는 변경하지 않았다. 개발·운영 스키마 조회 인증과 업데이트한 실기기 두 대의 양방향 확인이 남아 병합을 보류한다.
